@@ -1,0 +1,114 @@
+{
+  "M1": [
+    {
+      "name": "get_definition",
+      "args": {
+        "metric": "return_rate"
+      }
+    },
+    {
+      "name": "get_counts",
+      "args": {
+        "period": "2026-02",
+        "group_by": "total"
+      }
+    },
+    {
+      "name": "get_unit",
+      "args": {
+        "unit_id": "percent"
+      }
+    },
+    {
+      "name": "finish",
+      "args": {
+        "numerator": "returned",
+        "denominator": "delivered"
+      }
+    }
+  ],
+  "M2": [
+    {
+      "name": "get_definition",
+      "args": {
+        "metric": "return_rate"
+      }
+    },
+    {
+      "name": "get_counts",
+      "args": {
+        "period": "2026-02",
+        "group_by": "channel"
+      }
+    },
+    {
+      "name": "get_unit",
+      "args": {
+        "unit_id": "percent"
+      }
+    },
+    {
+      "name": "finish",
+      "args": {
+        "numerator": "returned",
+        "denominator": "delivered"
+      }
+    }
+  ],
+  "M3": [
+    {
+      "name": "get_definition",
+      "args": {
+        "metric": "return_rate"
+      }
+    },
+    {
+      "name": "get_counts",
+      "args": {
+        "period": "2026-03",
+        "group_by": "total"
+      }
+    },
+    {
+      "name": "get_unit",
+      "args": {
+        "unit_id": "percent"
+      }
+    },
+    {
+      "name": "finish",
+      "args": {
+        "numerator": "returned",
+        "denominator": "delivered"
+      }
+    }
+  ],
+  "M4": [
+    {
+      "name": "get_definition",
+      "args": {
+        "metric": "return_rate"
+      }
+    },
+    {
+      "name": "get_counts",
+      "args": {
+        "period": "2026-04",
+        "group_by": "total"
+      }
+    },
+    {
+      "name": "get_unit",
+      "args": {
+        "unit_id": "percent"
+      }
+    },
+    {
+      "name": "finish",
+      "args": {
+        "numerator": "returned",
+        "denominator": "delivered"
+      }
+    }
+  ]
+}
