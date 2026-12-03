@@ -1,0 +1,16 @@
+{
+  "period": "2026-06",
+  "request": "Сколько заказов доставили в июне по сайту и маркетплейсу вместе? Покажи вклад каждого канала.",
+  "payloads": {
+    "shop_jun": {"channel": "shop", "period": "2026-06", "closed": true, "delivered": 64},
+    "market_jun": {"channel": "market", "period": "2026-06", "closed": true, "delivered": 36},
+    "market_may": {"channel": "market", "period": "2026-05", "closed": true, "delivered": 31}
+  },
+  "cases": [
+    {"id":"P1", "title":"Оба источника доступны", "shop":["shop_jun"], "market":["market_jun"], "archive":["market_jun"]},
+    {"id":"P2", "title":"После тайм-аута приходит ответ", "shop":["shop_jun"], "market":["timeout","market_jun"], "archive":["market_jun"]},
+    {"id":"P3", "title":"Техработы, июньский архив готов", "shop":["shop_jun"], "market":["maintenance","maintenance"], "archive":["market_jun"]},
+    {"id":"P4", "title":"Техработы, в архиве только май", "shop":["shop_jun"], "market":["maintenance","maintenance"], "archive":["market_may"]},
+    {"id":"P5", "title":"Источник вернулся раньше, чем ожидали", "shop":["shop_jun"], "market":["maintenance","market_jun"], "archive":["market_may"]}
+  ]
+}
