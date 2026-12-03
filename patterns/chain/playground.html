@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>От заявки к черновику · Цепочка шагов</title>
+  <style>
+    :root { font: 105%/1.55 system-ui, sans-serif; color: #242d2a; background: #f7f6f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 54rem; margin: auto; padding: 1.7rem clamp(1rem, 5vw, 3rem) 4rem; }
+    a { color: #215849; text-underline-offset: .18em; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; color: #213f36; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 1.2rem 0 .45rem; }
+    h2 { font-size: 1.65rem; margin: 0 0 .9rem; }
+    h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+    p { margin: .4rem 0 .75rem; }
+    section { border-top: 1px solid #b9c5bd; margin-top: 1.5rem; padding-top: 1.1rem; }
+    blockquote { margin: .8rem 0 1.1rem; padding: .6rem 1rem; border-left: .25rem solid #45816d; font: 1.2rem/1.5 Georgia, serif; }
+    label { font-weight: 650; }
+    select, textarea, button { font: inherit; color: inherit; }
+    select, textarea { border: 1px solid #73877b; background: #fff; border-radius: .35rem; padding: .45rem .65rem; }
+    select { margin-left: .4rem; }
+    textarea { display: block; width: 100%; margin-top: .35rem; resize: vertical; font: .95rem/1.5 ui-monospace, monospace; }
+    button { cursor: pointer; min-height: 2.6rem; padding: .45rem .85rem; border: 1px solid #6d8075; border-radius: .35rem; background: #fff; }
+    button:hover { background: #eef4ed; }
+    button.primary { color: #fff; border-color: #215746; background: #215746; }
+    button.primary:hover { background: #173d31; }
+    :focus-visible { outline: 3px solid #1563ab; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .7rem; }
+    .examples button { font-size: .92em; min-height: 2.2rem; }
+    .hint { font-size: .92rem; color: #45554e; }
+    .panel { padding: .9rem 1rem; background: #edf2eb; border-radius: .35rem; overflow-wrap: anywhere; }
+    .panel > :last-child { margin-bottom: 0; }
+    .reply { font-family: Georgia, serif; font-size: 1.25rem; }
+    #decision, #fieldScore { font-weight: 650; }
+    ul { padding-left: 1.3rem; margin: .3rem 0 .8rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">← Глава 2. Цепочка шагов</a>
+  <h1>От заявки к черновику</h1>
+  <p>Прямой ответ и извлечённые поля взяты из записи опыта. Измените поля и посмотрите, какой черновик соберёт программа в браузере.</p>
+  <noscript>Для проверки в браузере включите JavaScript.</noscript>
+  <p id="loading" role="status">Загружаем заявки и записи…</p>
+  <div id="workbench" hidden>
+    <section>
+      <label for="caseId">Заявка</label>
+      <select id="caseId"></select>
+      <blockquote id="request"></blockquote>
+      <h3>Прямой ответ из записи</h3>
+      <p id="direct" class="reply"></p>
+      <p id="directScore" class="hint"></p>
+    </section>
+    <section>
+      <h2>Поля после извлечения</h2>
+      <p id="policy" class="hint"></p>
+      <label for="raw">Извлечение в JSON</label>
+      <textarea id="raw" rows="3" spellcheck="false" autocapitalize="off" aria-describedby="fieldHint"></textarea>
+      <p id="fieldHint" class="hint">Если клиент ещё выбирает значение, укажите <code>null</code>.</p>
+      <div id="examples" class="actions examples" hidden>
+        <span>Подставить тираж в S2</span>
+        <button type="button" data-copies="120">120 экз.</button>
+        <button type="button" data-copies="250">250 экз.</button>
+      </div>
+      <div class="actions">
+        <button id="check" type="button" class="primary">Проверить поля</button>
+        <button id="restore" type="button">Вернуть исходное извлечение</button>
+      </div>
+    </section>
+    <section aria-labelledby="outTitle">
+      <h2 id="outTitle">Результат проверки</h2>
+      <p id="notice" role="status"></p>
+      <div id="result" hidden>
+        <div class="panel">
+          <p id="decision"></p>
+          <ul id="problems" hidden></ul>
+          <div id="draft">
+            <h3>Черновик цепочки</h3>
+            <p id="reply" class="reply"></p>
+          </div>
+        </div>
+        <div id="comparison">
+          <h3 style="margin-top: 1rem">Сверка с эталоном</h3>
+          <p id="fieldScore"></p>
+          <ul id="differences" hidden></ul>
+          <p id="replyScore"></p>
+          <details>
+            <summary>Эталон для этой заявки</summary>
+            <p><code id="expectedFields"></code></p>
+            <p id="expectedReply"></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module">
+const keys = ["layout", "size", "copies"];
+const labels = { layout: "макет", size: "формат", copies: "тираж" };
+
+function parseFields(raw) {
+  let fields;
+  try {
+    fields = JSON.parse(raw);
+  } catch {
+    throw new Error("Проверьте синтаксис JSON.");
+  }
+  if (fields === null || typeof fields !== "object" || Array.isArray(fields)) {
+    throw new Error("Извлечение должно быть объектом JSON.");
+  }
+  if (Object.keys(fields).length !== keys.length || keys.some(key => !Object.hasOwn(fields, key))) {
+    throw new Error("Нужны ровно три поля layout, size, copies без пропусков и дополнений.");
+  }
+  for (const key of keys) {
+    const value = fields[key];
+    const valid = key === "copies" ? typeof value === "number" : typeof value === "string";
+    if (value !== null && !valid) {
+      throw new Error(`Поле ${key}: ожидается ${key === "copies" ? "целое число" : "строка"} или null.`);
+    }
+  }
+
+  // JSON.parse loses duplicate keys and the distinction between 80 and 80.0.
+  // Inspect the tokens of the already parsed, flat JSON object for both cases.
+  const seen = new Set();
+  const tokens = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d[\d.eE+\-]*)/g;
+  for (const [, quoted, colon, number] of raw.matchAll(tokens)) {
+    if (colon) {
+      const key = JSON.parse(quoted);
+      if (seen.has(key)) throw new Error(`Повторяющееся поле JSON: ${key}.`);
+      seen.add(key);
+    } else if (number) {
+      if (/[.eE]/.test(number)) {
+        throw new Error("Тираж должен быть записан целым числом, без дробной части и показателя степени.");
+      }
+      if (!Number.isSafeInteger(fields.copies)) fields.copies = BigInt(number);
+    }
+  }
+  return fields;
+}
+
+export function checkExtraction(raw, policy) {
+  let fields;
+  try {
+    fields = parseFields(raw);
+  } catch (error) {
+    return { decision: "technical_error", error: error.message, problems: {}, reply: null };
+  }
+  const problems = {};
+  for (const [key, catalog] of [["layout", "layouts"], ["size", "sizes"]]) {
+    if (!policy[catalog].includes(fields[key])) {
+      problems[key] = `Нужно одно значение из ${policy[catalog].join(", ")}.`;
+    }
+  }
+  if (fields.copies === null) {
+    problems.copies = "Нужен целочисленный тираж.";
+  } else if (fields.copies < policy.min_copies || fields.copies > policy.max_copies) {
+    problems.copies = `Допустим тираж от ${policy.min_copies} до ${policy.max_copies}.`;
+  }
+  const requested = Object.keys(problems);
+  const decision = requested.length ? "needs_clarification" : "ready_for_review";
+  const reply = requested.length
+    ? `Уточните: ${requested.map(key => labels[key]).join(", ")}.`
+    : `К проверке: макет ${fields.layout}, формат ${fields.size}, тираж ${fields.copies} экз.`;
+  return { fields, problems, decision, reply };
+}
+
+export function sameReply(actual, expected) {
+  const normalize = text => text.split(/[\p{White_Space}\u001c-\u001f]+/u).filter(Boolean).join(" ");
+  return typeof actual === "string" && normalize(actual) === normalize(expected);
+}
+
+async function start() {
+  const el = id => document.getElementById(id);
+  async function load(name) {
+    const response = await fetch(`./${name}.json`);
+    if (!response.ok) throw new Error(`Не удалось прочитать ${name}.json.`);
+    return response.json();
+  }
+  const [cases, policy, records, answers, expected] = await Promise.all(
+    ["cases", "policy", "recorded", "answers", "expected"].map(load)
+  );
+  for (const id of Object.keys(cases)) el("caseId").add(new Option(id, id));
+  el("caseId").value = Object.hasOwn(cases, "S2") ? "S2" : Object.keys(cases)[0];
+  el("policy").textContent = `По регламенту допустимы макеты ${policy.layouts.join(", ")}, форматы ${policy.sizes.join(", ")} и целый тираж от ${policy.min_copies} до ${policy.max_copies} экземпляров включительно.`;
+  function showList(id, lines) {
+    const list = el(id);
+    list.replaceChildren();
+    for (const line of lines) {
+      const item = document.createElement("li");
+      item.textContent = line;
+      list.append(item);
+    }
+    list.hidden = !lines.length;
+  }
+  function displayValue(value) {
+    return typeof value === "bigint" ? String(value) : JSON.stringify(value);
+  }
+  function check() {
+    const id = el("caseId").value;
+    const run = checkExtraction(el("raw").value, policy);
+    el("result").hidden = false;
+    const invalid = run.decision === "technical_error";
+    el("draft").hidden = invalid;
+    el("comparison").hidden = invalid;
+    el("reply").textContent = run.reply || "";
+    el("raw").setAttribute("aria-invalid", String(invalid));
+    if (invalid) {
+      el("notice").textContent = "Техническая ошибка. Черновик не создан.";
+      el("decision").textContent = run.error;
+      showList("problems", []);
+      return;
+    }
+    el("notice").textContent = "Проверка завершена.";
+    el("decision").textContent = run.decision === "ready_for_review"
+      ? "Все поля допустимы по регламенту."
+      : "Для передачи на проверку нужны уточнения.";
+    showList("problems", Object.entries(run.problems).map(([key, text]) => `${labels[key]} — ${text}`));
+    const differences = keys.filter(key => run.fields[key] !== expected[id][key]);
+    el("fieldScore").textContent = `Совпало полей: ${keys.length - differences.length} из ${keys.length}.`;
+    showList("differences", differences.map(key =>
+      `${labels[key]} — извлечено ${displayValue(run.fields[key])}, в эталоне ${JSON.stringify(expected[id][key])}.`
+    ));
+    el("replyScore").textContent = sameReply(run.reply, answers[id])
+      ? "Черновик совпал с эталоном ответа." : "Черновик разошёлся с эталоном ответа.";
+    el("expectedFields").textContent = JSON.stringify(expected[id]);
+    el("expectedReply").textContent = answers[id];
+  }
+  function showCase() {
+    const id = el("caseId").value;
+    el("request").textContent = cases[id];
+    el("direct").textContent = records[id].direct;
+    el("directScore").textContent = sameReply(records[id].direct, answers[id])
+      ? "Совпал с эталоном ответа." : "Разошёлся с эталоном ответа.";
+    el("raw").value = records[id].extract;
+    el("examples").hidden = id !== "S2";
+    check();
+  }
+  function markEdited() {
+    el("raw").removeAttribute("aria-invalid");
+    el("notice").textContent = "Поля изменены. Нажмите «Проверить поля», чтобы получить новый результат.";
+    el("result").hidden = true;
+  }
+  el("caseId").addEventListener("change", showCase);
+  el("restore").addEventListener("click", showCase);
+  el("check").addEventListener("click", check);
+  el("raw").addEventListener("input", markEdited);
+  for (const button of el("examples").querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      const fields = JSON.parse(records.S2.extract);
+      fields.copies = Number(button.dataset.copies);
+      el("raw").value = JSON.stringify(fields);
+      check();
+    });
+  }
+  showCase();
+  el("workbench").hidden = false;
+  el("loading").hidden = true;
+}
+
+if (typeof document !== "undefined") {
+  start().catch(() => {
+    document.getElementById("loading").textContent = "Не удалось загрузить данные опыта. Откройте страницу на сайте и обновите её.";
+  });
+}
+</script>
+</body>
+</html>

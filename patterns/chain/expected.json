@@ -1,0 +1,7 @@
+{
+  "S1": {"layout":"M-104","size":"A5","copies":40},
+  "S2": {"layout":"M-207","size":"A4","copies":80},
+  "S3": {"layout":"M-104","size":null,"copies":60},
+  "S4": {"layout":"M-900","size":"A5","copies":250},
+  "S5": {"layout":"M-207","size":null,"copies":null}
+}
