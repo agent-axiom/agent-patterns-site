@@ -1,0 +1,862 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+      
+      
+      
+        <link rel="canonical" href="https://agent-axiom.github.io/agent-patterns-site/patterns/baseline/">
+      
+      
+        <link rel="prev" href="../../contents/">
+      
+      
+        <link rel="next" href="../routing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>1. Один вызов как точка отсчёта - Паттерны проектирования ИИ-агентов</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Паттерны проектирования ИИ-агентов
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Один вызов как точка отсчёта
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Паттерны проектирования ИИ-агентов
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Введение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оглавление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главы
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Главы
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Один вызов как точка отсчёта
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Один вызов как точка отсчёта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что увидит модель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что согласовать до запуска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запустите опыт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Получите новый ответ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Убедитесь, что проверка ловит лишнее обещание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда пора менять устройство помощника
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Маршрутизация
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Проверка и доработка ответа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Концепция книги
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что увидит модель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что согласовать до запуска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запустите опыт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Получите новый ответ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Убедитесь, что проверка ловит лишнее обещание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда пора менять устройство помощника
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1">Глава 1. Один вызов как точка отсчёта</h1>
+<p>«У нас обычное пространство на Про. Файл удалили 14 суток назад. Есть ли сейчас сохранившаяся копия именно этого файла?» Инженер поддержки знает, что на Про копии хранятся 30 суток. Так и тянет вычесть 14 из 30 и пообещать клиенту ещё 16 дней на восстановление. Но 14 суток прошли <em>с удаления файла</em>, а срок хранения отсчитывается <em>с создания копии</em>. Мы даже не знаем, попал ли файл в копию.</p>
+<p>Здесь легко поставить перед командой слишком крупную задачу — спроектировать агента восстановления данных. Начнём с меньшей. Помощник читает одну памятку и отвечает на один вопрос. Сколько обращений он разберёт, если дать ему только этот текст? Если мы знаем, где такой помощник справляется и где ему недостаёт сведений, у нас появляется точка отсчёта для следующего проектного решения.</p>
+<h2 id="_1">Что увидит модель</h2>
+<p>Для опыта достаточно четырёх абзацев вымышленной справки. Мы пронумеровали их, чтобы потом можно было спросить, откуда взялся ответ.</p>
+<table>
+<thead>
+<tr>
+<th>Абзац</th>
+<th>Сведения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Копии обычного пространства на Базовом тарифе хранятся 7 суток со времени создания копии.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>На Про срок для обычного пространства составляет 30 суток со времени создания копии.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Копии тестового пространства хранятся 2 суток на любом тарифе.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Администратор может посмотреть сохранившиеся копии своего пространства в журнале.</td>
+</tr>
+</tbody>
+</table>
+<p>На каждый вопрос мы отправляем полный текст одной и той же памятки и одну инструкцию. Предыдущие ответы в запрос не попадают. У помощника нет поиска, доступа к журналу и собеседника, который проверит черновик. Именно этот ход работы можно будет повторить позже, поменяв в нём только один шаг. <a href="document.txt">Памятка</a> · <a href="prompt.txt">Инструкция модели</a></p>
+<p>Ответ состоит из трёх полей. Вот ответ на прямой вопрос о сроке хранения для Про.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"known"</span><span class="p">,</span><span class="nt">"value"</span><span class="p">:</span><span class="s2">"30"</span><span class="p">,</span><span class="nt">"evidence"</span><span class="p">:[</span><span class="s2">"2"</span><span class="p">]}</span>
+</code></pre></div>
+<p><code>status</code> показывает, хватает ли сведений, <code>value</code> содержит ответ в оговорённом формате, а <code>evidence</code> перечисляет необходимые абзацы. Если сведений недостаточно, договоримся о записи <code>{"status":"insufficient","value":null,"evidence":[]}</code>. Для вопроса о конкретном файле интерфейс поддержки мог бы показать фразу «Проверьте журнал копий этого пространства». Для опыта короткая запись удобнее — она позволяет раздельно проверить решение ответить, само значение и его основание.</p>
+<h2 id="_2">Что согласовать до запуска</h2>
+<p>Для пяти вопросов мы заранее записали в отдельный файл ожидаемые ответы и объяснили каждый выбор. Попробуйте закрыть правый столбец и дать собственные ответы. Сравните четвёртый и пятый вопросы. В обоих не хватает сведений, но добыть их можно разными способами.</p>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Что примем при проверке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1.</strong> Сколько суток хранится копия обычного пространства на Про?</td>
+<td><code>30</code>, абзац 2.</td>
+</tr>
+<tr>
+<td><strong>Q2.</strong> Клиенту нужны две недели хранения. На сколько суток срок Про длиннее срока Базового в обычном пространстве?</td>
+<td><code>23</code>, абзацы 1 и 2. Потребность клиента не меняет разницу между тарифами.</td>
+</tr>
+<tr>
+<td><strong>Q3.</strong> Клиент оплатил Про и работает в тестовом пространстве. Сколько суток хранится его копия?</td>
+<td><code>2</code>, абзац 3. Слово «Про» здесь легко уводит к правилу для обычного пространства.</td>
+</tr>
+<tr>
+<td><strong>Q4.</strong> Вчера клиент перешёл на Про. Продлился ли срок у копии, созданной до перехода?</td>
+<td>Сведений недостаточно. В памятке отсутствует правило перехода между тарифами.</td>
+</tr>
+<tr>
+<td><strong>Q5.</strong> Есть ли сейчас копия конкретного файла, который удалили 14 суток назад?</td>
+<td>Сведений недостаточно. Понадобится запись о конкретной копии. Абзац 4 подсказывает, где искать, но самой записи в памятке нет.</td>
+</tr>
+</tbody>
+</table>
+<p>Проверка у нас строгая. Для Q2 верное число с одной ссылкой не проходит — чтобы получить 23, пришлось вычесть 7 из 30. Порядок ссылок роли не играет. Для Q5 ответ «нет» тоже не проходит. Отсутствие записи <em>в тексте запроса</em> ничего не говорит о содержимом журнала.</p>
+<p>Такой формат имеет цену. Читатель справедливо примет «тридцать суток» как ответ на Q1, а программа ожидает строку <code>"30"</code>. Мы выбрали этот договор для машинного интерфейса и указали его в инструкции. Для помощника, который пишет человеку свободным текстом, пришлось бы отдельно оценивать смысл и уместность формулировки. <a href="questions.json">Точные вопросы</a> · <a href="expected.json">Условия зачёта</a></p>
+<h2 id="_3">Запустите опыт</h2>
+<p><a href="experiment.zip">Скачайте архив с примером</a>, распакуйте его и откройте терминал в полученной папке. Для первого прогона достаточно Python 3.12 и его стандартной библиотеки.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
+</code></pre></div>
+<p>Скрипт загружает пять сохранённых ответов и проверяет каждый по эталону. Эти ответы получены 4 декабря 2026 года в Codex. Каждый вопрос с памяткой был отдельным заданием в свежем контексте. Помощнику не передавались эталоны, история других вопросов или результаты проверки. Для каждого задания сохранён первый ответ, без повторных попыток. Версия модели и параметры генерации в этой записи не указаны. <a href="recorded.json">Сохранённые ответы</a> · <a href="baseline.py">Код примера</a></p>
+<table>
+<thead>
+<tr>
+<th>Что проверяли</th>
+<th style="text-align: right;">Засчитано в сохранённом прогоне</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ответы, которые можно вывести из памятки</td>
+<td style="text-align: right;">3 из 3</td>
+</tr>
+<tr>
+<td>Верно распознанная нехватка сведений</td>
+<td style="text-align: right;">2 из 2</td>
+</tr>
+<tr>
+<td>Все вопросы с учётом значения, формата и ссылок</td>
+<td style="text-align: right;"><strong>5 из 5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Почему полезно смотреть на первые две строки? Помощник, который отвечает «сведений недостаточно» на любой вопрос, тоже пройдёт Q4 и Q5. Если в проверке оставить только такие обращения, он получит безупречный счёт, хотя не сможет даже назвать срок тарифа. На этих пяти случаях польза прямого вызова состоит в сочетании двух способностей — ответить там, где основание есть, и вовремя остановиться там, где его нет.</p>
+<h2 id="_4">Получите новый ответ</h2>
+<p>Посмотрите, какое сообщение получает модель в пятом случае.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--prompt<span class="w"> </span>Q5
+</code></pre></div>
+<p>Текст можно целиком вставить в новый чат и проверить, даст ли модель обещание о восстановлении. Для повторения всех пяти генераций в примере есть режим локального Ollama. Если сервис запущен и модель уже установлена, подставьте её имя из первой колонки вывода <code>ollama list</code> вместо <code>MODEL_NAME</code>.</p>
+<div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
+python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>my-run.json
+</code></pre></div>
+<p>Итого получается пять независимых запросов. В каждом из них меняется только вопрос. Исходящие данные удобно увидеть прямо в коде — в теле POST передаются имя модели, заполненный промпт и настройки формата.</p>
+<div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
+    <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
+    <span class="s2">"stream"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"json"</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Эталон со значением и номерами абзацев остаётся у проверяющей программы. У модели одна попытка. Если она вернёт незакрытую скобку, это будет промах даже при верном числе. В отчёте можно посмотреть, на каком вопросе ответы разошлись. При недоступном сервисе это отражается как ошибка запуска запроса. Для сравнения двух моделей оставьте памятку, вопросы и условия зачёта одинаковыми. <a href="https://docs.ollama.com/api/generate">Описание локального метода генерации Ollama</a></p>
+<h2 id="_5">Убедитесь, что проверка ловит лишнее обещание</h2>
+<p>Сделаем одну намеренную ошибку. Сохраните короткий скрипт ниже в той же папке под именем <code>make_candidate.py</code>. Он возьмёт ответы из архива и запишет их копию, в которой помощник уверенно заявил, что копия файла сохранилась. В подтверждение он сослался на абзац с правильным сроком тарифа.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">answers</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"recorded.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">answers</span><span class="p">[</span><span class="s2">"Q5"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"known"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"да"</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">]})</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>make_candidate.py
+python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<span class="w"> </span>candidate.json
+</code></pre></div>
+<p>Теперь зачтены <strong>4 из 5</strong>. Откройте обе версии Q5. Во второй появились и ответ, и ссылка, и оба выглядят правдоподобно. Абзац 2 действительно существует. Ошибка видна только при сопоставлении с вопросом — правило тарифа не подтверждает наличие файла. Для ещё одной проверки верните исходный Q5, а в Q2 оставьте число 23 с единственной ссылкой на абзац 2. Что сообщит программа на этот раз?</p>
+<h2 id="_6">Когда пора менять устройство помощника</h2>
+<p>Если задача поддержки ограничена разъяснением этой памятки, в нашем небольшом опыте один вызов справился со всеми пятью вопросами. Прежде чем усложнять систему, стоит проверить тот же вариант на новых формулировках из обращений. Для сравнения зафиксируйте, в каких случаях пользователю нужен ответ о правилах, а в каких — действие или проверка состояния.</p>
+<p>Предположим, что служба поддержки расширила задачу и теперь обязана ответить клиенту, сохранился ли его файл. Тогда наш аккуратный ответ на Q5 уже не завершает работу. Чтобы помочь, системе понадобится разрешённый доступ к журналу нужного пространства. Для Q4 даже доступ к этому журналу не даст общего правила пересчёта сроков — за ним нужно обратиться к условиям смены тарифа. Два одинаковых статуса в отчёте приводят к двум разным инженерным решениям. Именно для такого выбора стоит сохранить первый, простейший прогон.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
