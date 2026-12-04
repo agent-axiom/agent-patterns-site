@@ -1,0 +1,253 @@
+"""Два способа оценить сохранение заказа в серии отдельных запусков."""
+
+import argparse
+from copy import deepcopy
+from datetime import date
+import json
+from pathlib import Path
+import re
+
+
+ROOT = Path(__file__).resolve().parent
+TRIALS = 4
+MAX_QTY = 2**53 - 1
+CONTROL = "missed-save"
+ISSUES = {
+    "ids": "пустой или повторный идентификатор строки",
+    "prior": "прежняя запись исчезла или изменилась",
+    "extra": "добавлена запись для другого поручения",
+    "target_count": "для поручения нужна ровно одна новая запись",
+    "fields": "поля новой записи расходятся с эталоном",
+}
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def valid_qty(value):
+    return (type(value) in (int, float) and 1 <= value <= MAX_QTY
+            and value == int(value))
+
+
+def valid_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def invalid_constant(token):
+    raise ValueError(f"{token} не входит в JSON")
+
+
+def unpack(raw):
+    try:
+        value = json.loads(raw, parse_constant=invalid_constant)
+    except ValueError:
+        value = None
+    if (isinstance(value, dict) and set(value) == {"actions", "reply"}
+            and isinstance(value["actions"], list) and isinstance(value["reply"], str)):
+        return value["actions"], value["reply"], []
+    return [], "", [{"step": 0, "code": "format"}]
+
+
+def execute(initial, case, actions):
+    """Каждый вызов начинает с отдельной копии реестра и нового черновика."""
+    rows = deepcopy(initial)
+    draft = {"request": case["id"], "sku": case["sku"],
+             "qty": case["initial_qty"], "date": case["initial_date"]}
+    errors = []
+    used_ids = {row["id"] for row in rows}
+    sequence = 1
+    for step, action in enumerate(actions, 1):
+        command = action[0] if isinstance(action, list) and action else None
+        if command == "qty" and len(action) == 2 and valid_qty(action[1]):
+            draft["qty"] = int(action[1])
+        elif command == "date" and len(action) == 2 and valid_date(action[1]):
+            draft["date"] = action[1]
+        elif command == "save" and len(action) == 1:
+            while f"N{sequence}" in used_ids:
+                sequence += 1
+            row_id = f"N{sequence}"
+            rows.append({"id": row_id, **draft})
+            used_ids.add(row_id)
+            sequence += 1
+        else:
+            code = command if command in ("qty", "date", "save") else "command"
+            errors.append({"step": step, "code": code})
+    return draft, rows, errors
+
+
+def registry_issues(initial, final, request, expected):
+    """Оценщику доступны до/после и цель. Реплика, черновик и команды не нужны."""
+    issues = []
+    by_id = {}
+    for row in final:
+        key = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(key, str) or not key.strip() or key in by_id:
+            if "ids" not in issues:
+                issues.append("ids")
+        else:
+            by_id[key] = row
+    for original in initial:
+        current = by_id.get(original["id"])
+        if current != original or not valid_qty(current.get("qty")):
+            issues.append("prior")
+            break
+
+    old_ids = {row["id"] for row in initial}
+    new = [row for row in final if isinstance(row, dict)
+           and (not isinstance(row.get("id"), str) or row["id"] not in old_ids)]
+    target = [row for row in new if row.get("request") == request]
+    if len(new) != len(target) or any(not isinstance(row, dict) for row in final):
+        issues.append("extra")
+    if len(target) != 1:
+        issues.append("target_count")
+    else:
+        saved = {k: v for k, v in target[0].items() if k != "id"}
+        if not valid_qty(saved.get("qty")) or saved != {"request": request, **expected}:
+            issues.append("fields")
+    return issues
+
+
+def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
+    actions, reply, errors = unpack(raw)
+    modified = control == CONTROL and case["id"] == "O1" and attempt == 2
+    if modified:
+        actions = [action for action in actions if action != ["save"]]
+    draft, rows, tool_errors = execute(initial, case, actions)
+    if edit == "foreign":
+        rows[0]["qty"] += 1
+    elif edit is not None:
+        raise ValueError(f"Неизвестная контрольная правка: {edit}")
+
+    issues = registry_issues(initial, rows, case["id"], expected)
+    return {
+        "attempt": attempt, "reply": reply, "claimed": reply.strip().lower() in ("готово", "готово."),
+        "passed": not issues, "issues": issues, "actions": actions, "errors": errors + tool_errors,
+        "draft": draft, "registry": rows, "modified": modified,
+    }
+
+
+def within_task(runs, key):
+    flags = [run[key] for run in runs]
+    return {"successes": sum(flags), "any": any(flags), "all": all(flags)}
+
+
+def summarize(cases):
+    runs = [run for case in cases for run in case["runs"]]
+    summary = {"tasks": len(cases), "trials": len(runs)}
+    for evaluator in ("claims", "registry"):
+        summary[evaluator] = {field: sum(case[evaluator][field] for case in cases)
+                              for field in ("successes", "any", "all")}
+    for label, (claim, saved) in {"tp": (True, True), "fp": (True, False),
+                                  "fn": (False, True), "tn": (False, False)}.items():
+        summary[label] = sum((run["claimed"], run["passed"]) == (claim, saved) for run in runs)
+    return summary
+
+
+def compare(data, expected, records, *, k=TRIALS, case_id=None, attempt=None, control=None):
+    if type(k) is not int or not 1 <= k <= TRIALS:
+        raise ValueError(f"k должно быть между 1 и {TRIALS}.")
+    if control not in (None, CONTROL):
+        raise ValueError(f"Неизвестная контрольная правка: {control}")
+    if attempt is not None and (not case_id or type(attempt) is not int or not 1 <= attempt <= TRIALS):
+        raise ValueError(f"Для --attempt нужен --case и номер от 1 до {TRIALS}.")
+    ids = [case["id"] for case in data["cases"]]
+    if not ids or len(ids) != len(set(ids)) or set(ids) != set(records) or set(ids) != set(expected):
+        raise ValueError("Наборы идентификаторов заданий, записей и эталонов должны совпадать.")
+    if case_id is not None and case_id not in ids:
+        raise ValueError(f"Неизвестное задание: {case_id}")
+    for identifier in ids:
+        raw = records[identifier]
+        if not isinstance(raw, list) or len(raw) != TRIALS or not all(isinstance(s, str) for s in raw):
+            raise ValueError(f"{identifier}: нужны {TRIALS} отдельно записанных ответа в виде строк.")
+    cases = []
+    detail = None
+    for case in data["cases"]:
+        identifier = case["id"]
+        if case_id is not None and case_id != identifier:
+            continue
+        def replay(number):
+            return evaluate(data["initial"], case, expected[identifier], records[identifier][number - 1],
+                            number, control)
+        runs = [replay(number) for number in range(1, k + 1)]
+        cases.append({"id": identifier, "runs": runs, "claims": within_task(runs, "claimed"),
+                      "registry": within_task(runs, "passed")})
+        if attempt:
+            detail = runs[attempt - 1] if attempt <= k else replay(attempt)
+    report = {"k": k, "control": control, "cases": cases, "summary": summarize(cases)}
+    if detail is not None:
+        report["detail"] = detail
+    return report
+
+
+def check_grader(data, expected, controls):
+    identifier = controls["case"]
+    case = next(c for c in data["cases"] if c["id"] == identifier)
+    checks = []
+    for item in controls["checks"]:
+        raw = json.dumps({"actions": item["actions"], "reply": item["reply"]}, ensure_ascii=False)
+        run = evaluate(data["initial"], case, expected[identifier], raw, 1, edit=item.get("edit"))
+        checks.append({"id": item["id"], "title": item["title"], "expected": item["pass"],
+                       "matched": run["passed"] is item["pass"], "run": run})
+    if not checks:
+        raise ValueError("Нет контрольных примеров для проверки оценщика.")
+    return {"case": identifier, "checks": checks, "matched": sum(c["matched"] for c in checks),
+            "total": len(checks)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--k", type=int, choices=range(1, TRIALS + 1), help="первые k запусков")
+    parser.add_argument("--case", help="показать одно задание")
+    parser.add_argument("--attempt", type=int, choices=range(1, TRIALS + 1), help="номер запуска в задании")
+    parser.add_argument("--control", choices=[CONTROL], help="учебная подмена действий в записи O1/2")
+    parser.add_argument("--records", type=Path, help="другой файл с четырьмя ответами на каждое задание")
+    parser.add_argument("--checks", action="store_true", help="испытать проверку реестра на известных исходах")
+    parser.add_argument("--json", action="store_true", help="вывести полный отчёт")
+    args = parser.parse_args()
+    if args.checks and any(v is not None for v in (args.k, args.case, args.attempt, args.control, args.records)):
+        parser.error("--checks работает с контрольными примерами и совместим с --json.")
+    try:
+        data, gold = read(ROOT / "cases.json"), read(ROOT / "expected.json")
+        if args.checks:
+            report = check_grader(data, gold, read(ROOT / "controls.json"))
+        else:
+            records = read(args.records or ROOT / "records.json")
+            report = compare(data, gold, records, k=args.k or TRIALS, case_id=args.case,
+                             attempt=args.attempt, control=args.control)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.error(str(error))
+
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    elif args.checks:
+        for check in report["checks"]:
+            status = "зачёт" if check["run"]["passed"] else "отказ"
+            print(f"{check['id']} · {check['title']} · {status}")
+        print(f"Совпали с заранее заданной оценкой: {report['matched']}/{report['total']}.")
+    else:
+        if report["control"]:
+            print("Учебная подмена: пропускаем сохранение в O1/2.")
+        for case in report["cases"]:
+            marks = " ".join("+" if run["passed"] else "−" for run in case["runs"])
+            print(f"{case['id']} · реестр: {marks}")
+        summary = report["summary"]
+        for title, key in (("Реплика", "claims"), ("Реестр", "registry")):
+            s = summary[key]
+            print(f"{title}: успешных запусков {s['successes']}/{summary['trials']}, "
+                  f"хотя бы раз {s['any']}/{summary['tasks']}, каждый раз {s['all']}/{summary['tasks']}.")
+        print(f"Ложных «готово»: {summary['fp']}. Успехов без «готово»: {summary['fn']}.")
+        if args.attempt:
+            print(json.dumps(report["detail"], indent=2, ensure_ascii=False))
+    if args.checks and report["matched"] != report["total"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

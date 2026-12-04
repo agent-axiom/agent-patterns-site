@@ -1,0 +1,243 @@
+const byId = id => document.getElementById(id);
+const same = (left, right) => {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  return Array.isArray(left) === Array.isArray(right) && Object.keys(left).length === Object.keys(right).length &&
+    Object.keys(left).every(key => Object.hasOwn(right,key) && same(left[key],right[key]));
+};
+const issuesText = {
+  ids:'В реестре номера строк должны быть непустыми и уникальными.',
+  prior:'Ранее существовавшая строка изменилась или исчезла.',
+  extra:'Появилась лишняя строка по другой заявке.',
+  target_count:'По этой заявке должна появиться ровно одна строка.',
+  fields:'Параметры новой строки расходятся с условиями заказа.',
+};
+const errorText = {
+  format:'Формат пакета команд нарушен.', command:'Неизвестная команда.',
+  qty:'Недопустимое количество.', date:'Недопустимая дата.', save:'У сохранения лишние параметры.',
+};
+
+function execute(initial, ticket, raw, attempt, control, edit = null) {
+  const draft = {request:ticket.id,sku:ticket.sku,qty:ticket.initial_qty,date:ticket.initial_date};
+  const registry = initial.map(row => ({...row}));
+  const errors = [];
+  let envelope;
+  try { envelope = JSON.parse(raw); } catch { envelope = null; }
+  const valid = envelope && typeof envelope === 'object' && !Array.isArray(envelope) &&
+    Object.keys(envelope).length === 2 && Array.isArray(envelope.actions) && typeof envelope.reply === 'string';
+  let actions = valid ? envelope.actions : [];
+  const reply = valid ? envelope.reply : '';
+  if (!valid) errors.push({step:0,code:'format'});
+  const modified = control === 'missed-save' && ticket.id === 'O1' && attempt === 2;
+  if (modified) actions = actions.filter(command => !same(command,['save']));
+  let sequence = 1;
+  for (const [i, command] of actions.entries()) {
+    const name = Array.isArray(command) ? command[0] : null;
+    const value = Array.isArray(command) ? command[1] : null;
+    let error = null;
+    if (name === 'qty') {
+      if (command.length === 2 && Number.isSafeInteger(value) && value > 0) draft.qty = value;
+      else error = 'qty';
+    } else if (name === 'date') {
+      const ms = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !value.startsWith('0000-')
+        ? Date.parse(value + 'T00:00:00Z') : NaN;
+      if (command.length === 2 && Number.isFinite(ms) && new Date(ms).toISOString().slice(0,10) === value) draft.date = value;
+      else error = 'date';
+    } else if (name === 'save') {
+      if (command.length === 1) {
+        while (registry.some(row => row.id === 'N' + sequence)) sequence++;
+        registry.push({id:'N' + sequence++,...draft});
+      } else error = 'save';
+    } else error = 'command';
+    if (error) errors.push({step:i + 1,code:error});
+  }
+  if (edit === 'foreign') registry[0].qty++;
+  return {attempt,reply,claimed:['готово','готово.'].includes(reply.trim().toLowerCase()),actions,errors,draft,registry,modified};
+}
+
+function grade(initial, registry, id, goal) {
+  const issues = [], original = new Set(initial.map(row => row.id)), byId = new Map();
+  for (const row of registry) {
+    if (typeof row.id !== 'string' || !row.id.trim() || byId.has(row.id)) {
+      if (!issues.includes('ids')) issues.push('ids');
+    } else byId.set(row.id,row);
+  }
+  if (!initial.every(old => same(old,byId.get(old.id)))) issues.push('prior');
+  const added = registry.filter(row => !original.has(row.id));
+  if (added.some(row => row.request !== id)) issues.push('extra');
+  const target = added.filter(row => row.request === id);
+  if (target.length !== 1) issues.push('target_count');
+  else if (!same(target[0],{id:target[0].id,request:id,...goal})) issues.push('fields');
+  return issues;
+}
+
+function runOne(data, ticket, goal, raw, attempt, control = null, edit = null) {
+  const run = execute(data.initial,ticket,raw,attempt,control,edit);
+  run.issues = grade(data.initial,run.registry,ticket.id,goal);
+  run.passed = !run.issues.length;
+  return run;
+}
+
+function series(data, goals, records, k, control) {
+  const cases = data.cases.map(ticket => {
+    const runs = records[ticket.id].slice(0,k).map((raw,i) => runOne(data,ticket,goals[ticket.id],raw,i+1,control));
+    const stats = key => {
+      const successes = runs.filter(r=>r[key]).length;
+      return {successes,any:successes>0,all:successes===k};
+    };
+    return {id:ticket.id,runs,claims:stats('claimed'),registry:stats('passed')};
+  });
+  const trials = cases.flatMap(c=>c.runs);
+  const stats = key => ({
+    successes:cases.reduce((sum,c)=>sum+c[key].successes,0),
+    any:cases.filter(c=>c[key].any).length,
+    all:cases.filter(c=>c[key].all).length,
+  });
+  const count = (claim,pass) => trials.filter(run=>run.claimed===claim && run.passed===pass).length;
+  return {cases, summary:{tasks:cases.length,trials:trials.length,claims:stats('claims'),registry:stats('registry'),
+    tp:count(true,true),fp:count(true,false),fn:count(false,true),tn:count(false,false)}};
+}
+
+function controlChecks(data, goals, controls) {
+  const ticket = data.cases.find(t=>t.id===controls.case);
+  return controls.checks.map(check => {
+    const raw = JSON.stringify({actions:check.actions,reply:check.reply});
+    const run = runOne(data,ticket,goals[ticket.id],raw,1,null,check.edit);
+    return {id:check.id,title:check.title,expected:check.pass,matched:run.passed===check.pass,run};
+  });
+}
+
+function node(tag, value, cls) {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+}
+function rowList(rows) {
+  return rows.length ? rows.map(row=>JSON.stringify(row)).join('\n') : 'Реестр пуст.';
+}
+
+function summaryPanel(title, stats, summary) {
+  const panel = node('section',undefined,'panel'), facts = node('dl',undefined,'facts');
+  for (const [name,n,total] of [
+    ['Успешных попыток',stats.successes,summary.trials],
+    ['Заказов с успехом хотя бы раз',stats.any,summary.tasks],
+    ['Заказов с успехом каждый раз',stats.all,summary.tasks],
+  ]) {
+    const line = node('div'); line.append(node('dt',name),node('dd',n+' из '+total)); facts.append(line);
+  }
+  panel.append(node('h3',title),facts);
+  return panel;
+}
+function attemptsTable(cases) {
+  const table = node('table',undefined,'results'), head = table.createTHead().insertRow(), body = table.createTBody();
+  for (const name of ['Заказ','По реплике','По реестру']) {
+    const th = node('th',name); th.scope = 'col'; head.append(th);
+  }
+  for (const item of cases) {
+    const tr = body.insertRow(), th = node('th',item.id); th.scope = 'row'; tr.append(th);
+    for (const key of ['claimed','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'да' : 'нет').join(' · ');
+  }
+  return table;
+}
+function trialPanels(run, goal) {
+  const claims = node('section',undefined,'panel');
+  claims.append(node('h3','Проверка реплики'),node('p',run.claimed ? 'Зачёт' : 'Без зачёта','verdict ' + (run.claimed?'good':'bad')),
+    node('p',run.reply ? 'Ответ помощника «' + run.reply + '».' : 'Реплика отсутствует.'));
+  const reg = node('section',undefined,'panel');
+  reg.append(node('h3','Проверка реестра'),node('p',run.passed?'Зачёт':'Без зачёта','verdict '+(run.passed?'good':'bad')),
+    node('p',run.passed?'Новый заказ совпал с эталоном. Остальные строки сохранены.':run.issues.map(i=>issuesText[i]).join(' ')),
+    node('p','Эталон новой строки','field'),node('pre',JSON.stringify(goal)));
+  return [claims,reg];
+}
+function commandList(run) {
+  const list = run.actions.map((cmd,i) => {
+    const err = run.errors.find(e=>e.step===i+1);
+    const label = Array.isArray(cmd) && !err ? {
+      qty:'Количество в черновике → ' + cmd[1], date:'Дата в черновике → ' + cmd[1], save:'Сохранить текущий черновик в реестр',
+    }[cmd[0]] : JSON.stringify(cmd);
+    return node('li',label+(err?' · '+errorText[err.code]:''),err?'bad':'');
+  });
+  return list.length ? list : [node('li',run.errors.length?errorText.format:'Пакет не выполнил ни одной команды.')];
+}
+function showCheck(check) {
+  const el = byId('checkResult');
+  el.replaceChildren(node('p','Ожидали ' + (check.expected?'зачёт':'отказ') +
+    '. Проверка реестра дала ' + (check.run.passed?'зачёт':'отказ') + '.',
+    check.matched?'note':'note bad'));
+  el.append(node('p','Реплика помощника «'+check.run.reply+'». По реплике — '+(check.run.claimed?'зачёт.':'без зачёта.')));
+  if (check.run.issues.length) el.append(node('p',check.run.issues.map(i=>issuesText[i]).join(' ')));
+  el.append(node('p','Команды','field'),node('pre',check.run.actions.map(a=>JSON.stringify(a)).join(' → ')||'Нет команд'),
+    node('p','Фактические записи','field'),node('pre',rowList(check.run.registry)));
+}
+
+async function loadJSON(file) {
+  const r = await fetch(file);
+  if (!r.ok) throw Error(file+' (HTTP '+r.status+')');
+  return r.json();
+}
+
+async function init() {
+  const [data,goals,records,controls] = await Promise.all(['cases.json','expected.json','records.json','controls.json'].map(loadJSON));
+  if (!data.cases.length || data.cases.some(t=>!Array.isArray(records[t.id]) || records[t.id].length!==4 || records[t.id].some(r=>typeof r!=='string'))) throw Error('Для каждого заказа нужны четыре записи');
+  const url = new URL(location.href), params = url.searchParams;
+  const selK = byId('k'), selTicket = byId('caseId'), selAttempt = byId('attempt'), selControl = byId('control');
+  const selCheck = byId('checkId');
+  for (let k=1;k<=4;k++) selK.add(new Option(String(k),String(k)));
+  selK.value = ['1','2','3','4'].includes(params.get('k')) ? params.get('k') : '4';
+  for (const ticket of data.cases) selTicket.add(new Option(ticket.id+' · '+ticket.sku,ticket.id));
+  selTicket.value = data.cases.some(t=>t.id===params.get('case')) ? params.get('case') : data.cases[0].id;
+  selControl.value = params.get('control') === 'missed-save' ? 'missed-save' : '';
+  function refreshAttempts(current) {
+    const k=Number(selK.value); selAttempt.replaceChildren();
+    for(let i=1;i<=k;i++) selAttempt.add(new Option(String(i),String(i)));
+    const number=Number(current);
+    selAttempt.value=String(Number.isInteger(number) ? Math.min(k,Math.max(1,number)) : 1);
+  }
+  refreshAttempts(params.get('attempt'));
+  const checks=controlChecks(data,goals,controls);
+  if(!checks.length) throw Error('Нет контрольных примеров');
+  for (const check of checks) selCheck.add(new Option(check.id+' · '+check.title,check.id));
+  if (checks.some(c=>c.id===params.get('check'))) selCheck.value=params.get('check');
+  byId('checksCount').textContent='Совпадений с ожидаемым исходом — '+checks.filter(c=>c.matched).length+' из '+checks.length+'.';
+  function render(sync=true) {
+    const k=Number(selK.value), control=selControl.value || null;
+    const ticket=data.cases.find(item=>item.id===selTicket.value), attempt=Number(selAttempt.value);
+    const report=series(data,goals,records,k,control);
+    const s=report.summary, run=report.cases.find(item=>item.id===ticket.id).runs[attempt-1];
+    const check=checks.find(c=>c.id===selCheck.value);
+    byId('coverage').textContent='Заказов в серии — '+s.tasks+'. Учтено попыток по каждому — '+k+'.'+
+      (control && k===1?' Попытка O1 № 2 вне выбранной серии.':'');
+    byId('summary').replaceChildren(summaryPanel('По ответу «Готово»',s.claims,s),summaryPanel('По записи в реестре',s.registry,s));
+    byId('differences').textContent='«Готово» при ошибке в реестре — '+s.fp+'. Выполнено без реплики «Готово» — '+s.fn+'.';
+    byId('matrix').replaceChildren(attemptsTable(report.cases));
+    byId('details').replaceChildren(...trialPanels(run,goals[ticket.id]));
+    byId('mutation').hidden=!run.modified;
+    byId('request').textContent=ticket.text;
+    byId('commands').replaceChildren(...commandList(run));
+    byId('draft').textContent=JSON.stringify(run.draft);
+    byId('registry').textContent=rowList(run.registry);
+    byId('before').textContent=rowList(data.initial);
+    byId('raw').textContent=records[ticket.id][attempt-1];
+    showCheck(check);
+    if(sync) {
+      params.set('case',ticket.id); params.set('attempt',String(attempt)); params.set('k',String(k));
+      if(control) params.set('control',control); else params.delete('control');
+      if(selCheck.selectedIndex>0) params.set('check',check.id); else params.delete('check');
+      history.replaceState(null,'',url);
+    }
+  }
+  selK.onchange=()=>{refreshAttempts(selAttempt.value);render();};
+  selTicket.onchange=selAttempt.onchange=selCheck.onchange=()=>render();
+  selControl.onchange=()=>{
+    if(selControl.value && Number(selK.value)>=2) {selTicket.value='O1';selAttempt.value='2';}
+    render();
+  };
+  render(false);
+  byId('experiment').hidden=false; byId('loading').hidden=true;
+  if(url.hash==='#checks') byId('checks').scrollIntoView();
+}
+init().catch(error=>{
+  const fallback=node('a','Скачать опыт для Python'); fallback.href='experiment.zip';
+  byId('loading').replaceChildren('Не удалось загрузить пример ('+error.message+'). ',fallback);
+});
