@@ -1,0 +1,28 @@
+{
+  "compact": {
+    "D1": "{\"order\":\"Z-1101\",\"action\":\"add\",\"qty\":3}",
+    "D2": "{\"order\":\"Z-1102\",\"action\":\"set\",\"qty\":16}",
+    "D3": "{\"order\":\"Z-1103\",\"action\":\"check\",\"qty\":null}",
+    "D4": "{\"order\":\"Z-1104\",\"action\":\"set\",\"qty\":11}",
+    "D5": "{\"order\":\"Z-1105\",\"action\":\"set\",\"qty\":11}",
+    "T1": "{\"order\":\"Z-2401\",\"action\":\"add\",\"qty\":3}",
+    "T2": "{\"order\":\"Z-2402\",\"action\":\"set\",\"qty\":4}",
+    "T3": "{\"order\":\"Z-2403\",\"action\":\"remove\",\"qty\":12}",
+    "T4": "{\"order\":\"Z-2404\",\"action\":\"check\",\"qty\":null}",
+    "T5": "{\"order\":\"Z-2405\",\"action\":\"set\",\"qty\":16}",
+    "T6": "{\"order\":\"Z-2406\",\"action\":\"remove\",\"qty\":5}"
+  },
+  "large": {
+    "D1": "{\"order\":\"Z-1101\",\"action\":\"add\",\"qty\":3}",
+    "D2": "{\"order\":\"Z-1102\",\"action\":\"remove\",\"qty\":2}",
+    "D3": "{\"order\":\"Z-1103\",\"action\":\"check\",\"qty\":null}",
+    "D4": "{\"order\":\"Z-1104\",\"action\":\"set\",\"qty\":11}",
+    "D5": "{\"order\":\"Z-1105\",\"action\":\"set\",\"qty\":11}",
+    "T1": "{\"order\":\"Z-2401\",\"action\":\"add\",\"qty\":3}",
+    "T2": "{\"order\":\"Z-2402\",\"action\":\"set\",\"qty\":4}",
+    "T3": "{\"order\":\"Z-2403\",\"action\":\"remove\",\"qty\":12}",
+    "T4": "{\"order\":\"Z-2404\",\"action\":\"check\",\"qty\":null}",
+    "T5": "{\"order\":\"Z-2405\",\"action\":\"set\",\"qty\":16}",
+    "T6": "{\"order\":\"Z-2406\",\"action\":\"remove\",\"qty\":5}"
+  }
+}

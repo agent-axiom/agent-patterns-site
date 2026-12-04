@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сколько стоит верно разобранное обращение? — глава 16</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#215d65; text-underline-offset:.18em; }
+    h1,h2,.price { color:#1c3539; font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:26ch; }
+    h2 { font-size:1.65rem; margin:1.25rem 0 .6rem; }
+    h3 { font-size:1.06rem; margin:0 0 .55rem; }
+    p { margin:.4rem 0; }
+    header p { max-width:78ch; }
+    .controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem 1rem; margin:1.2rem 0; padding:1rem; background:#e9efea; border-inline-start:4px solid #537869; }
+    label { display:block; font-weight:650; }
+    select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
+    .toggle { display:flex; align-items:baseline; gap:.45rem; grid-column:1/-1; font-weight:500; }
+    .toggle select { max-width:32rem; }
+    :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
+    .panel { min-width:0; padding:1.05rem; background:white; border:1px solid #bac8c5; border-top:4px solid #838f96; overflow-wrap:anywhere; }
+    .panel[data-mode=large] { border-top-color:#977039; }
+    .panel[data-mode=cascade] { border-top-color:#487765; }
+    .price { margin:.6rem 0 .2rem; font-size:clamp(1.45rem,3vw,2.1rem); }
+    .formula, .hint { color:#425d60; font-size:.92rem; }
+    .facts { margin:.65rem 0 .15rem; }
+    .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
+    dd { margin:0; font-variant-numeric:tabular-nums; }
+    .ticket { max-width:52rem; }
+    blockquote { margin:.8rem 0; padding:.5rem 1rem; border-inline-start:3px solid #9aaca3; background:#fff; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .trace { padding-left:1.2rem; margin:.5rem 0; }
+    .trace li { margin:.6rem 0; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.87rem/1.45 ui-monospace,monospace; background:#f2f4f1; padding:.45rem .55rem; margin:.25rem 0; }
+    .result { font-weight:700; }
+    .negative { color:#8a3525; }
+    footer { margin-top:1.4rem; }
+    [hidden] { display:none !important; }
+    @media(max-width:48rem) { .controls,.grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+<header>
+  <a id="back" href="./">← Глава 16. Каскад моделей и бюджет задачи</a>
+  <h1>Сколько стоит верно разобранное обращение?</h1>
+  <p>Сравните три способа обработать один набор обращений. Измените бюджет или проверку полей и проследите, кому достался второй вызов.</p>
+</header>
+<noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
+<p id="loading" role="status">Загружаем обращения и сохранённые ответы…</p>
+<div id="experiment" hidden>
+  <div class="controls">
+    <div><label for="split">Набор обращений</label><select id="split"><option value="dev">Настройка правила</option><option value="test">Отложенная проверка</option></select></div>
+    <div><label for="gate">Когда принять компактный ответ</label><select id="gate"><option value="schema">Поля прошли проверку формата</option><option value="grounded">Формат верен, значения есть в тексте</option></select></div>
+    <div><label for="budget">Лимит на одно обращение, ед.</label><select id="budget"></select></div>
+    <div class="toggle"><div><label for="control">Компактный ответ для T2</label>
+      <select id="control"><option value="">Сохранённый ответ</option><option value="stale-qty">Контрольная подмена — прежнее количество</option><option value="qty-type">Контрольная подмена — количество строкой</option></select></div></div>
+  </div>
+  <p id="pricing" class="hint"></p>
+  <section aria-labelledby="outcomes">
+    <h2 id="outcomes">Итог по набору</h2>
+    <p>Все списания делятся на число обращений, где совпали все три поля. В сумму входят вызовы с ошибками и вызовы по незавершённым обращениям.</p>
+    <div class="grid" id="summary"></div>
+  </section>
+  <section aria-labelledby="drilldown">
+    <h2 id="drilldown">Разбор одного обращения</h2>
+    <div class="ticket">
+      <label for="caseId">Обращение из выбранного набора</label><select id="caseId"></select>
+      <blockquote id="request"></blockquote>
+      <p class="hint">Эталон для итоговой оценки</p><pre id="gold"></pre>
+    </div>
+    <div class="grid" id="details"></div>
+  </section>
+  <footer><a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+</div>
+</main>
+<script type="module" src="playground.js"></script>
+</body></html>
