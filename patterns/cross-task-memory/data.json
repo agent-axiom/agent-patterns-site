@@ -1,0 +1,202 @@
+{
+  "clients": [
+    {
+      "id": "north",
+      "name": "Север"
+    },
+    {
+      "id": "south",
+      "name": "Юг"
+    },
+    {
+      "id": "east",
+      "name": "Восток"
+    }
+  ],
+  "orders": [
+    {
+      "id": "N-101",
+      "client": "north",
+      "date": "2026-03-12"
+    },
+    {
+      "id": "N-103",
+      "client": "north",
+      "date": "2026-03-28"
+    },
+    {
+      "id": "N-111",
+      "client": "north",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "N-119",
+      "client": "north",
+      "date": "2026-05-06"
+    },
+    {
+      "id": "N-120",
+      "client": "north",
+      "date": "2026-05-06"
+    },
+    {
+      "id": "N-123",
+      "client": "north",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "S-218",
+      "client": "south",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "E-031",
+      "client": "east",
+      "date": "2026-05-13"
+    }
+  ],
+  "events": [
+    {
+      "id": "S1",
+      "client": "north",
+      "recorded_at": "2026-03-02",
+      "valid_from": "2026-03-02",
+      "scope": "default",
+      "order": null,
+      "format": "PDF",
+      "text": "Для наших заказов присылайте комплектовочный лист в PDF. Кладовщик распечатывает его перед сборкой."
+    },
+    {
+      "id": "S2",
+      "client": "north",
+      "recorded_at": "2026-03-26",
+      "valid_from": "2026-04-01",
+      "scope": "default",
+      "order": null,
+      "format": "XLSX",
+      "text": "С 1 апреля для всех наших заказов нужен комплектовочный лист в XLSX. Теперь склад отмечает собранные позиции прямо в таблице."
+    },
+    {
+      "id": "S3",
+      "client": "south",
+      "recorded_at": "2026-04-07",
+      "valid_from": "2026-04-07",
+      "scope": "default",
+      "order": null,
+      "format": "CSV",
+      "text": "Мы загружаем позиции в свою программу. Для всех наших заказов готовьте комплектовочный лист в CSV."
+    },
+    {
+      "id": "S4",
+      "client": "north",
+      "recorded_at": "2026-05-04",
+      "valid_from": "2026-05-06",
+      "scope": "order",
+      "order": "N-119",
+      "format": "PDF",
+      "text": "Только для заказа N-119 нужен комплектовочный лист в PDF. Его забирает выездная бригада, у неё на площадке только принтер."
+    }
+  ],
+  "probes": [
+    {
+      "id": "P1",
+      "title": "Мартовский заказ до изменения",
+      "order": "N-101",
+      "as_of": "2026-03-12",
+      "expected": {
+        "format": "PDF",
+        "source": "S1"
+      }
+    },
+    {
+      "id": "P2",
+      "title": "Изменение объявлено, но ещё не действует",
+      "order": "N-103",
+      "as_of": "2026-03-27",
+      "expected": {
+        "format": "PDF",
+        "source": "S1"
+      }
+    },
+    {
+      "id": "P3",
+      "title": "Первый заказ после перехода",
+      "order": "N-111",
+      "as_of": "2026-04-10",
+      "expected": {
+        "format": "XLSX",
+        "source": "S2"
+      }
+    },
+    {
+      "id": "P4",
+      "title": "Заказ выездной бригады",
+      "order": "N-119",
+      "as_of": "2026-05-06",
+      "expected": {
+        "format": "PDF",
+        "source": "S4"
+      }
+    },
+    {
+      "id": "P5",
+      "title": "Следующий заказ после исключения",
+      "order": "N-123",
+      "as_of": "2026-05-12",
+      "expected": {
+        "format": "XLSX",
+        "source": "S2"
+      }
+    },
+    {
+      "id": "P6",
+      "title": "Другой заказ в день выезда",
+      "order": "N-120",
+      "as_of": "2026-05-06",
+      "expected": {
+        "format": "XLSX",
+        "source": "S2"
+      }
+    },
+    {
+      "id": "P7",
+      "title": "Апрельский заказ глазами майского оператора",
+      "order": "N-111",
+      "as_of": "2026-05-12",
+      "expected": {
+        "format": "XLSX",
+        "source": "S2"
+      }
+    },
+    {
+      "id": "P8",
+      "title": "Заказ клиента «Юг»",
+      "order": "S-218",
+      "as_of": "2026-05-12",
+      "expected": {
+        "format": "CSV",
+        "source": "S3"
+      }
+    },
+    {
+      "id": "P9",
+      "title": "Клиент ещё не выбирал формат",
+      "order": "E-031",
+      "as_of": "2026-05-12",
+      "expected": {
+        "format": null,
+        "source": null
+      }
+    },
+    {
+      "id": "P10",
+      "title": "Прогноз до объявления нового формата",
+      "order": "N-111",
+      "as_of": "2026-03-20",
+      "expected": {
+        "format": "PDF",
+        "source": "S1"
+      }
+    }
+  ]
+}
