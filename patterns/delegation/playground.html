@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Три журнала выпусков · Делегирование и параллельная работа</title>
+  <style>
+    :root { font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 76rem; margin: auto; padding: 1.6rem clamp(1rem, 5vw, 3.2rem) 4rem; }
+    a { color: #215849; text-underline-offset: .17em; }
+    h1, h2, .number { font-family: Georgia, serif; color: #213d33; font-weight: 500; }
+    h1 { font-size: clamp(2.15rem, 5.2vw, 3.55rem); line-height: 1.08; margin: 1.15rem 0 .65rem; }
+    h2 { font-size: 1.65rem; line-height: 1.2; margin: 1.5rem 0 .55rem; }
+    h3 { font-size: 1.06rem; margin: 0 0 .25rem; }
+    p { margin: .4rem 0; }
+    .lede { max-width: 67ch; }
+    .form { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: .85rem; align-items: end; margin: 1.3rem 0 .65rem; }
+    label { display: block; font-size: .94rem; font-weight: 650; }
+    select, button { font: inherit; border: 1px solid #718477; border-radius: .3rem; padding: .55rem .65rem; }
+    select { display: block; width: 100%; margin-top: .2rem; background: #fff; color: #21382b; }
+    button { background: #29543f; color: #fff; cursor: pointer; }
+    button:hover { background: #1d4533; }
+    :focus-visible { outline: 3px solid #1e6ea6; outline-offset: 3px; }
+    .note, .sub { color: #46594d; font-size: .9rem; }
+    .modes, .sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: .75rem 0; border: 0; }
+    .modes legend { padding: 0; font-size: .95rem; }
+    .mode, .source, .row { background: #fff; border: 1px solid #bfcbc2; border-radius: .25rem; min-width: 0; overflow-wrap: anywhere; }
+    .mode { display: block; padding: .65rem .8rem; cursor: pointer; font-weight: 400; }
+    .mode:has(:checked) { border-color: #376348; box-shadow: inset 0 3px 0 #376348; background: #f2f7f1; }
+    .mode-title { font-weight: 700; }
+    .mode input { accent-color: #376348; margin-inline: 0 .4rem; }
+    .number { display: block; font-size: 1.35rem; margin: .2rem 0; }
+    .metrics { display: block; font-variant-numeric: tabular-nums; }
+    .source { padding: .65rem .8rem; }
+    .track { height: .42rem; background: #e6e9e4; border-radius: .2rem; margin: .45rem 0; }
+    .bar { height: 100%; border-radius: inherit; background: #688471; }
+    ul { list-style: none; padding: 0; margin: .55rem 0 0; }
+    .record { padding: .5rem 0; border-top: 1px solid #e0e6df; }
+    .record small { display: block; color: #3e5549; }
+    .record.omitted small, .deviation { color: #82451c; }
+    .row { padding: .7rem .85rem; margin: .45rem 0; }
+    .row.error { border-inline-start: .23rem solid #a66431; }
+    code { font-size: .9em; }
+    #status { min-height: 1.5em; margin: .7rem 0 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 48rem) {
+      .form, .modes, .sources { grid-template-columns: minmax(0, 1fr); }
+      .form { gap: .55rem; }
+      .form button { justify-self: start; }
+      .mode { padding: .5rem .7rem; }
+      .number { display: inline-block; font-size: 1.12rem; margin: 0 0 0 .45rem; }
+      .metrics { font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a id="back" href="./">← Глава 7. Делегирование и параллельная работа</a>
+  <h1>Три журнала, одна сводка</h1>
+  <p class="lede">Соберите изменения выпуска тремя способами. У каждого режима по одному чтению каждого журнала. Найдите, какая поправка дошла до итогового текста.</p>
+  <noscript><p>Для сравнения в браузере включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</p></noscript>
+  <form id="form" class="form" hidden>
+    <label>Сценарий<select id="caseId" name="case"></select></label>
+    <label>Что передаёт каждый из трёх исполнителей
+      <select id="handoff" name="handoff">
+        <option value="local">Свои изменения и поправки к ним</option>
+        <option value="linked">Также поправки к другим журналам</option>
+      </select>
+    </label>
+    <button id="run" type="submit">Запустить сравнение</button>
+  </form>
+  <p id="status" role="status">Загружаются журналы…</p>
+  <section id="results" hidden>
+    <h2>Результаты сравнения</h2>
+    <p class="note">Задержки источников заданы в данных. Расчётное ожидание учитывает их наложение, замер в этом браузере включает работу таймеров и сборку сводки. Все исполнители работают по правилам, без вызовов языковой модели.</p>
+    <fieldset id="modes" class="modes"><legend>Выберите режим, чтобы проследить записи</legend></fieldset>
+    <h2>Путь записей</h2>
+    <p id="traceTitle"></p>
+    <div id="sources" class="sources"></div>
+    <h2>Итоговая сводка</h2>
+    <p class="note">Верная строка совпадает с эталоном по тексту и списку записей, которые его подтверждают.</p>
+    <ul id="report"></ul>
+  </section>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const modes = [
+  {id: 'sequential', name: 'Один агент, последовательно'},
+  {id: 'parallel', name: 'Один агент, параллельно'},
+  {id: 'delegated', name: 'Три исполнителя'}
+];
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+async function readJournal(source, entries, trace) {
+  await new Promise(resolve => setTimeout(resolve, source.delay_ms));
+  trace.set(source.id, entries);
+  return entries;
+}
+
+async function worker(readOwnJournal, policy) {
+  const entries = await readOwnJournal();
+  if (policy === 'linked') return entries;
+  const ownChanges = new Set(entries.filter(entry => entry.kind === 'change').map(entry => entry.id));
+  return entries.filter(entry => entry.kind === 'change' || ownChanges.has(entry.target));
+}
+
+function merge(records) {
+  const report = new Map();
+  for (const entry of records) {
+    if (entry.kind === 'change') report.set(entry.id, {text: entry.text, evidence: [entry.id]});
+  }
+  for (const entry of records) {
+    if (entry.kind !== 'amend') continue;
+    const row = report.get(entry.target);
+    if (!row) throw new Error('Для поправки ' + entry.id + ' отсутствует запись ' + entry.target);
+    if (row.evidence.length !== 1) throw new Error('У записи ' + entry.target + ' больше одной поправки');
+    row.text = entry.text;
+    row.evidence.push(entry.id);
+  }
+  return report;
+}
+
+async function execute(mode, policy, sources, logs) {
+  const trace = new Map(), messages = new Map();
+  const started = performance.now();
+  const readers = sources.map(source => () => readJournal(source, logs[source.id], trace));
+  let batches = [];
+  if (mode === 'sequential') {
+    for (const read of readers) batches.push(await read());
+  } else if (mode === 'parallel') {
+    batches = await Promise.all(readers.map(read => read()));
+  } else {
+    batches = await Promise.all(readers.map(read => worker(read, policy)));
+    sources.forEach((source, i) => messages.set(source.id, batches[i]));
+  }
+  const report = merge(batches.flat());
+  const elapsed = Math.round(performance.now() - started);
+  const delays = sources.map(source => source.delay_ms);
+  const wait = mode === 'sequential' ? delays.reduce((a, b) => a + b, 0) : Math.max(...delays);
+  return {trace, messages, report, elapsed, wait};
+}
+
+function matches(actual, expected) {
+  return actual && expected && actual.text === expected.text &&
+    actual.evidence.length === expected.evidence.length &&
+    actual.evidence.every((ref, i) => ref === expected.evidence[i]);
+}
+
+function resultCard(mode, run, expected, selected) {
+  const ids = new Set([...Object.keys(expected), ...run.report.keys()]);
+  const correct = [...ids].filter(id => matches(run.report.get(id), expected[id])).length;
+  const label = node('label', undefined, 'mode');
+  label.dataset.mode = mode.id;
+  const radio = node('input');
+  radio.type = 'radio'; radio.name = 'mode'; radio.value = mode.id; radio.checked = mode.id === selected;
+  label.append(radio, node('span', mode.name, 'mode-title'),
+    node('span', correct + ' из ' + ids.size + ' верно', 'number'),
+    node('span', 'Чтений ' + run.trace.size + ' · сообщений ' + run.messages.size, 'metrics'),
+    node('span', 'Ожидание ' + run.wait + ' мс · замер ' + run.elapsed + ' мс', 'metrics sub'));
+  return label;
+}
+
+function sourceTrace(mode, source, run, offset) {
+  const box = node('section', undefined, 'source');
+  box.dataset.source = source.id;
+  const finish = offset + source.delay_ms;
+  const track = node('div', undefined, 'track');
+  track.setAttribute('aria-hidden', 'true');
+  const bar = node('div', undefined, 'bar');
+  bar.style.marginLeft = (offset / run.wait * 100) + '%';
+  bar.style.width = (source.delay_ms / run.wait * 100) + '%';
+  track.append(bar);
+  box.append(node('h3', source.name), node('p', 'По расписанию ' + offset + '–' + finish + ' мс', 'sub'), track);
+  const outgoing = run.messages.get(source.id);
+  const records = node('ul');
+  for (const entry of run.trace.get(source.id)) {
+    const sent = mode === 'delegated' && outgoing.some(record => record.id === entry.id);
+    const omitted = mode === 'delegated' && !sent;
+    const li = node('li', undefined, omitted ? 'record omitted' : 'record');
+    li.dataset.record = entry.id;
+    const title = entry.kind === 'amend' ? entry.id + ' → ' + entry.target : entry.id;
+    li.append(node('code', title), node('div', entry.text));
+    const status = mode !== 'delegated' ? 'Прочитано агентом' : sent ? 'Передано в выдержке' : 'Осталось в журнале · поправка к чужой записи';
+    li.append(node('small', status));
+    records.append(li);
+  }
+  const count = run.trace.get(source.id).length;
+  box.append(node('p', outgoing ? 'Прочитано ' + count + ' · передано ' + outgoing.length : 'Прочитано ' + count, 'sub'), records);
+  return box;
+}
+
+function renderDetails(mode, run, sources, expected) {
+  const label = modes.find(item => item.id === mode).name;
+  get('traceTitle').textContent = label;
+  let offset = 0;
+  const traces = sources.map(source => {
+    const box = sourceTrace(mode, source, run, offset);
+    if (mode === 'sequential') offset += source.delay_ms;
+    return box;
+  });
+  get('sources').replaceChildren(...traces);
+  const ids = new Set([...run.report.keys(), ...Object.keys(expected)]);
+  const rows = [...ids].map(id => {
+    const actual = run.report.get(id), reference = expected[id];
+    const valid = matches(actual, reference);
+    const row = node('li', undefined, valid ? 'row' : 'row error');
+    row.dataset.record = id;
+    row.append(node('strong', id), node('div', actual ? actual.text : 'Строка отсутствует', 'report-text'));
+    if (actual) row.append(node('small', 'Основание: ' + actual.evidence.join(' → '), 'evidence'));
+    if (!valid) row.append(node('p', reference ? 'Ожидалось: ' + reference.text + ' (' + reference.evidence.join(' → ') + ')' : 'Лишняя строка', 'deviation'));
+    return row;
+  });
+  get('report').replaceChildren(...rows);
+}
+
+async function start() {
+  const response = await fetch('data.json');
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const data = await response.json();
+  get('caseId').replaceChildren(...data.cases.map(item => new Option(item.id + ' · ' + item.title, item.id)));
+  get('caseId').value = 'R2';
+  let generation = 0, selected = 'delegated';
+  let current;
+  async function compare() {
+    const mine = ++generation, policy = get('handoff').value;
+    const scenario = data.cases.find(item => item.id === get('caseId').value);
+    current = null;
+    get('results').hidden = true;
+    get('status').textContent = 'Читаем журналы…';
+    try {
+      const runs = new Map();
+      for (const mode of modes) {
+        runs.set(mode.id, await execute(mode.id, policy, data.sources, scenario.logs));
+        if (generation !== mine) return;
+      }
+      current = {runs, scenario};
+      const field = get('modes');
+      field.querySelectorAll('label').forEach(label => label.remove());
+      for (const mode of modes) field.append(resultCard(mode, runs.get(mode.id), scenario.expected, selected));
+      renderDetails(selected, runs.get(selected), data.sources, scenario.expected);
+      get('status').textContent = 'Сравнение завершено. Сценарий ' + scenario.id + '.';
+      get('results').hidden = false;
+    } catch (error) {
+      if (mine === generation) get('status').textContent = 'Ошибка выполнения: ' + error.message;
+    }
+  }
+  get('modes').addEventListener('change', event => {
+    if (!current) return;
+    selected = event.target.value;
+    renderDetails(selected, current.runs.get(selected), data.sources, current.scenario.expected);
+  });
+  get('form').addEventListener('submit', event => { event.preventDefault(); compare(); });
+  get('form').addEventListener('change', compare);
+  get('form').hidden = false;
+  await compare();
+}
+start().catch(error => {
+  get('status').replaceChildren(document.createTextNode('Не удалось загрузить журналы (' + error.message + '). '));
+  const download = node('a', 'Скачать пример для Python');
+  download.href = 'experiment.zip';
+  get('status').append(download);
+});
+</script>
+</body>
+</html>
