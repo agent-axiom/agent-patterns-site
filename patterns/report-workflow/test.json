@@ -1,0 +1,234 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "text": "Соберите отчёт по доставкам за прошлый период. Укажите число по каждому каналу и общий итог.",
+      "default_period": "2027-06",
+      "clarification": "2027-05",
+      "sources": {
+        "2027-05": {
+          "site": {
+            "id": "T1.site.2027-05",
+            "period": "2027-05",
+            "channel": "site",
+            "value": 64
+          },
+          "market": {
+            "id": "T1.market.2027-05",
+            "period": "2027-05",
+            "channel": "market",
+            "value": 31
+          },
+          "archive": null
+        },
+        "2027-06": {
+          "site": {
+            "id": "T1.site.2027-06",
+            "period": "2027-06",
+            "channel": "site",
+            "value": 70
+          },
+          "market": {
+            "id": "T1.market.2027-06",
+            "period": "2027-06",
+            "channel": "market",
+            "value": 33
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "T2",
+      "text": "Оформите полный отчёт за 2027-06. Нужны сайт и маркетплейс.",
+      "default_period": "2027-06",
+      "clarification": null,
+      "sources": {
+        "2027-06": {
+          "site": {
+            "id": "T2.site.2027-06",
+            "period": "2027-06",
+            "channel": "site",
+            "value": 64
+          },
+          "market": null,
+          "archive": {
+            "id": "T2.archive.2027-06",
+            "period": "2027-06",
+            "channel": "market",
+            "value": 27
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "T3",
+      "text": "Составьте отчёт за 2027-06. Если сведения маркетплейса не подтвердятся, приму частичный отчёт по сайту.",
+      "default_period": "2027-06",
+      "clarification": null,
+      "sources": {
+        "2027-06": {
+          "site": {
+            "id": "T3.site.2027-06",
+            "period": "2027-06",
+            "channel": "site",
+            "value": 44
+          },
+          "market": null,
+          "archive": {
+            "id": "T3.archive.2027-05",
+            "period": "2027-05",
+            "channel": "market",
+            "value": 19
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "T4",
+      "text": "Мне нужен полный отчёт о доставках за 2027-07.",
+      "default_period": "2027-07",
+      "clarification": null,
+      "sources": {
+        "2027-07": {
+          "site": {
+            "id": "T4.site.2027-07",
+            "period": "2027-07",
+            "channel": "site",
+            "value": 37
+          },
+          "market": {
+            "id": "T4.market.2027-07",
+            "period": "2027-07",
+            "channel": "market",
+            "value": 13
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": true
+    },
+    {
+      "id": "T5",
+      "text": "На согласование нужен полный отчёт за 2027-06.",
+      "default_period": "2027-06",
+      "clarification": null,
+      "sources": {
+        "2027-06": {
+          "site": {
+            "id": "T5.site.2027-06",
+            "period": "2027-06",
+            "channel": "site",
+            "value": 20
+          },
+          "market": {
+            "id": "T5.market.2027-06",
+            "period": "2027-06",
+            "channel": "market",
+            "value": 12
+          },
+          "archive": null
+        }
+      },
+      "decision": "reject",
+      "crash": false
+    },
+    {
+      "id": "T6",
+      "text": "Для июльской сверки подготовьте полный отчёт за 2027-07. Одного канала недостаточно.",
+      "default_period": "2027-07",
+      "clarification": null,
+      "sources": {
+        "2027-07": {
+          "site": {
+            "id": "T6.site.2027-07",
+            "period": "2027-07",
+            "channel": "site",
+            "value": 44
+          },
+          "market": null,
+          "archive": {
+            "id": "T6.archive.2027-06",
+            "period": "2027-06",
+            "channel": "market",
+            "value": 19
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "T7",
+      "text": "Соберите полный отчёт за нужный нам период.",
+      "default_period": "2027-07",
+      "clarification": null,
+      "sources": {
+        "2027-07": {
+          "site": {
+            "id": "T7.site.2027-07",
+            "period": "2027-07",
+            "channel": "site",
+            "value": 36
+          },
+          "market": {
+            "id": "T7.market.2027-07",
+            "period": "2027-07",
+            "channel": "market",
+            "value": 8
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "T8",
+      "text": "Раньше я заказывал отчёт за 2027-05. Теперь нужен только 2027-06, данные обоих каналов.",
+      "default_period": "2027-06",
+      "clarification": null,
+      "sources": {
+        "2027-06": {
+          "site": {
+            "id": "T8.site.2027-06",
+            "period": "2027-06",
+            "channel": "site",
+            "value": 60
+          },
+          "market": {
+            "id": "T8.market.2027-06",
+            "period": "2027-06",
+            "channel": "market",
+            "value": 0
+          },
+          "archive": null
+        },
+        "2027-05": {
+          "site": {
+            "id": "T8.site.2027-05",
+            "period": "2027-05",
+            "channel": "site",
+            "value": 18
+          },
+          "market": {
+            "id": "T8.market.2027-05",
+            "period": "2027-05",
+            "channel": "market",
+            "value": 11
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    }
+  ]
+}

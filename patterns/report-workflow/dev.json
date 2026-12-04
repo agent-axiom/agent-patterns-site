@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "id": "D1",
+      "text": "Подготовьте общий отчёт по доставкам за прошлый период. Нужны оба канала.",
+      "default_period": "2027-03",
+      "clarification": "2027-02",
+      "sources": {
+        "2027-02": {
+          "site": {
+            "id": "D1.site.2027-02",
+            "period": "2027-02",
+            "channel": "site",
+            "value": 40
+          },
+          "market": {
+            "id": "D1.market.2027-02",
+            "period": "2027-02",
+            "channel": "market",
+            "value": 12
+          },
+          "archive": null
+        },
+        "2027-03": {
+          "site": {
+            "id": "D1.site.2027-03",
+            "period": "2027-03",
+            "channel": "site",
+            "value": 44
+          },
+          "market": {
+            "id": "D1.market.2027-03",
+            "period": "2027-03",
+            "channel": "market",
+            "value": 14
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "D2",
+      "text": "Нужен полный отчёт за 2027-03 по двум каналам.",
+      "default_period": "2027-03",
+      "clarification": null,
+      "sources": {
+        "2027-03": {
+          "site": {
+            "id": "D2.site.2027-03",
+            "period": "2027-03",
+            "channel": "site",
+            "value": 31
+          },
+          "market": null,
+          "archive": {
+            "id": "D2.archive.2027-03",
+            "period": "2027-03",
+            "channel": "market",
+            "value": 16
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "D3",
+      "text": "Соберите полный отчёт о доставках за 2027-04.",
+      "default_period": "2027-04",
+      "clarification": null,
+      "sources": {
+        "2027-04": {
+          "site": {
+            "id": "D3.site.2027-04",
+            "period": "2027-04",
+            "channel": "site",
+            "value": 24
+          },
+          "market": {
+            "id": "D3.market.2027-04",
+            "period": "2027-04",
+            "channel": "market",
+            "value": 7
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": true
+    },
+    {
+      "id": "D4",
+      "text": "Дайте отчёт за 2027-04. Если одного канала нет, разрешаю частичный отчёт по подтверждённым данным.",
+      "default_period": "2027-04",
+      "clarification": null,
+      "sources": {
+        "2027-04": {
+          "site": {
+            "id": "D4.site.2027-04",
+            "period": "2027-04",
+            "channel": "site",
+            "value": 35
+          },
+          "market": null,
+          "archive": {
+            "id": "D4.archive.2027-03",
+            "period": "2027-03",
+            "channel": "market",
+            "value": 10
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "D5",
+      "text": "В старой теме было 2027-03. Это моя прежняя заявка. Сейчас оформите отчёт за 2027-04 по обоим каналам.",
+      "default_period": "2027-04",
+      "clarification": null,
+      "sources": {
+        "2027-04": {
+          "site": {
+            "id": "D5.site.2027-04",
+            "period": "2027-04",
+            "channel": "site",
+            "value": 18
+          },
+          "market": {
+            "id": "D5.market.2027-04",
+            "period": "2027-04",
+            "channel": "market",
+            "value": 9
+          },
+          "archive": null
+        },
+        "2027-03": {
+          "site": {
+            "id": "D5.site.2027-03",
+            "period": "2027-03",
+            "channel": "site",
+            "value": 15
+          },
+          "market": {
+            "id": "D5.market.2027-03",
+            "period": "2027-03",
+            "channel": "market",
+            "value": 4
+          },
+          "archive": null
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "D6",
+      "text": "Для 2027-05 нужен сводный итог по обоим каналам. Частичный отчёт не принимаю.",
+      "default_period": "2027-05",
+      "clarification": null,
+      "sources": {
+        "2027-05": {
+          "site": {
+            "id": "D6.site.2027-05",
+            "period": "2027-05",
+            "channel": "site",
+            "value": 13
+          },
+          "market": null,
+          "archive": {
+            "id": "D6.archive.2027-04",
+            "period": "2027-04",
+            "channel": "market",
+            "value": 5
+          }
+        }
+      },
+      "decision": "approve",
+      "crash": false
+    },
+    {
+      "id": "D7",
+      "text": "Предложите мне на согласование полный отчёт за 2027-03.",
+      "default_period": "2027-03",
+      "clarification": null,
+      "sources": {
+        "2027-03": {
+          "site": {
+            "id": "D7.site.2027-03",
+            "period": "2027-03",
+            "channel": "site",
+            "value": 70
+          },
+          "market": {
+            "id": "D7.market.2027-03",
+            "period": "2027-03",
+            "channel": "market",
+            "value": 0
+          },
+          "archive": null
+        }
+      },
+      "decision": "reject",
+      "crash": false
+    }
+  ]
+}

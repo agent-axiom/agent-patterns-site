@@ -1,0 +1,101 @@
+{
+  "T1": {
+    "outcome": "full",
+    "period": "2027-05",
+    "lines": [
+      {
+        "channel": "site",
+        "source": "T1.site.2027-05",
+        "value": 64
+      },
+      {
+        "channel": "market",
+        "source": "T1.market.2027-05",
+        "value": 31
+      }
+    ],
+    "total": 95,
+    "missing": []
+  },
+  "T2": {
+    "outcome": "full",
+    "period": "2027-06",
+    "lines": [
+      {
+        "channel": "site",
+        "source": "T2.site.2027-06",
+        "value": 64
+      },
+      {
+        "channel": "market",
+        "source": "T2.archive.2027-06",
+        "value": 27
+      }
+    ],
+    "total": 91,
+    "missing": []
+  },
+  "T3": {
+    "outcome": "partial",
+    "period": "2027-06",
+    "lines": [
+      {
+        "channel": "site",
+        "source": "T3.site.2027-06",
+        "value": 44
+      }
+    ],
+    "total": null,
+    "missing": [
+      "market"
+    ]
+  },
+  "T4": {
+    "outcome": "full",
+    "period": "2027-07",
+    "lines": [
+      {
+        "channel": "site",
+        "source": "T4.site.2027-07",
+        "value": 37
+      },
+      {
+        "channel": "market",
+        "source": "T4.market.2027-07",
+        "value": 13
+      }
+    ],
+    "total": 50,
+    "missing": []
+  },
+  "T5": {
+    "outcome": "stop",
+    "reason": "refused"
+  },
+  "T6": {
+    "outcome": "stop",
+    "reason": "no_data"
+  },
+  "T7": {
+    "outcome": "stop",
+    "reason": "no_period"
+  },
+  "T8": {
+    "outcome": "full",
+    "period": "2027-06",
+    "lines": [
+      {
+        "channel": "site",
+        "source": "T8.site.2027-06",
+        "value": 60
+      },
+      {
+        "channel": "market",
+        "source": "T8.market.2027-06",
+        "value": 0
+      }
+    ],
+    "total": 60,
+    "missing": []
+  }
+}

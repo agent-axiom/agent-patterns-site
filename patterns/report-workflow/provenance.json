@@ -1,0 +1,40 @@
+{
+  "collected_on": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "client": "codex-cli 0.173.0-alpha.4.1",
+  "models": {
+    "compact": "gpt-6-luna",
+    "large": "gpt-6.2-astra"
+  },
+  "model_reasoning_effort": "low",
+  "sessions_per_model_per_case": 1,
+  "prompt": "prompt.txt + \"\\n\" + case.text",
+  "capture": "Для каждого запроса обе модели получили одну и ту же инструкцию и текст обращения в отдельных новых сессиях Codex CLI. В рабочих папках не было данных о периоде, источниках и решении ответственного. В принятых запусках не было вызовов инструментов. Сохранены дословные последние сообщения в порядке набора.",
+  "accounting": "Для сравнения собраны ответы обеих моделей на каждое обращение. В расход конкретной стратегии входит только ответ модели, до которого дошёл её маршрут. Тарифы фиксированы в условных единицах.",
+  "sequence": "Сначала записали ответы на наборе dev. Перед вызовами на наборе test зафиксировали конфигурацию, код оценивания и эталоны. Хеши в before сняты перед отправкой запросов соответствующего набора.",
+  "series": {
+    "dev": {
+      "cases": 7,
+      "calls": 14,
+      "before": {
+        "dev.json": "69170ad8f711c0031770b6ba2af6e414b449e9d6b5a8d415d1a57f139f2363ee",
+        "dev-goals.json": "9b7c34ed514ede2cd7dd272f213e8a4947e3cebac93fc5ed3d965d7a6069ea7e",
+        "prompt.txt": "b92013624b8970f7a1784c65feb4b0ac11fbe7678bc1b3b202c523f224181f13"
+      },
+      "records_sha256": "8fa4526c6d7477cdc9e3d9ffae27d9239a957af364d7d75a79a383bf32bdaffd"
+    },
+    "test": {
+      "cases": 8,
+      "calls": 16,
+      "before": {
+        "test.json": "47faef4fed7979cee3b1a5706648dd37761f50e9bf7105ea8e9ff845a12cade7",
+        "test-goals.json": "1fb5976d5e97f48cf792148f3a95a6b0d2993c74314289e548db1eb4e8e9e6d1",
+        "prompt.txt": "b92013624b8970f7a1784c65feb4b0ac11fbe7678bc1b3b202c523f224181f13",
+        "policy.json": "fd86217012dd075973bd686f0a42754bc6c118e7a9d37b5449eff9465f54138a",
+        "experiment.py": "ce0f9603123805f2c72e3323e3a670c490517264731afc80c93b2df065ea1e80",
+        "records-dev.json": "8fa4526c6d7477cdc9e3d9ffae27d9239a957af364d7d75a79a383bf32bdaffd"
+      },
+      "records_sha256": "32c43f949ddec2fee67ddd6631315c88edd1c964d7638305d5c7fbcff16af241"
+    }
+  }
+}
