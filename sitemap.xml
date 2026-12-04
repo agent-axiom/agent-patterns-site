@@ -2,42 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/concept/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/contents/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://agent-axiom.github.io/agent-patterns-site/foreword/</loc>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/baseline/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/chain/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/clarification/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/composite-tool/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/planning/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/routing/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/verification/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
 </urlset>
