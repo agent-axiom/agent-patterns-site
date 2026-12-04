@@ -1,0 +1,217 @@
+{
+  "ticket": "ОБ-73",
+  "invoice": "Б-204",
+  "lines": {
+    "delivery": {
+      "title": "Доставка",
+      "units_billed": 2,
+      "units_confirmed": 2,
+      "unit_price": 600,
+      "record": "A17"
+    },
+    "carry": {
+      "title": "Подъём на этаж",
+      "units_billed": 2,
+      "units_confirmed": 1,
+      "unit_price": 450,
+      "record": "A18"
+    }
+  },
+  "initial": {
+    "id": "M1",
+    "line": "delivery",
+    "text": "В счёте Б-204 дважды указана доставка. Проверьте, пожалуйста, второе начисление."
+  },
+  "correction": {
+    "id": "M2",
+    "line": "carry",
+    "text": "Уточню: с доставкой всё верно. Я оспариваю второй подъём на этаж. Груз поднимали один раз."
+  },
+  "scenarios": [
+    {
+      "id": "H1",
+      "title": "Исходный вопрос без поправки",
+      "steps": [
+        "request",
+        "accept",
+        "inspect",
+        "send"
+      ],
+      "expected": {
+        "line": "delivery",
+        "adjustment": 0,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": null,
+          "handoff": null
+        },
+        "source": "M1",
+        "record": "A17"
+      }
+    },
+    {
+      "id": "H2",
+      "title": "Поправка до запроса специалисту",
+      "steps": [
+        "amend",
+        "request",
+        "accept",
+        "inspect",
+        "send"
+      ],
+      "expected": {
+        "line": "carry",
+        "adjustment": 450,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "support"
+        },
+        "source": "M2",
+        "record": "A18"
+      }
+    },
+    {
+      "id": "H3",
+      "title": "Поправка между запросом и приёмкой",
+      "steps": [
+        "request",
+        "amend",
+        "accept",
+        "inspect",
+        "send"
+      ],
+      "expected": {
+        "line": "carry",
+        "adjustment": 450,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "support"
+        },
+        "source": "M2",
+        "record": "A18"
+      }
+    },
+    {
+      "id": "H4",
+      "title": "Поправка сразу после приёмки",
+      "steps": [
+        "request",
+        "accept",
+        "amend",
+        "inspect",
+        "send"
+      ],
+      "expected": {
+        "line": "carry",
+        "adjustment": 450,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "source": "M2",
+        "record": "A18"
+      }
+    },
+    {
+      "id": "H5",
+      "title": "Поправка после первого заключения",
+      "steps": [
+        "request",
+        "accept",
+        "inspect",
+        "amend",
+        "send",
+        "inspect",
+        "send"
+      ],
+      "expected": {
+        "line": "carry",
+        "adjustment": 450,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "source": "M2",
+        "record": "A18"
+      }
+    },
+    {
+      "id": "H6",
+      "title": "Повторная приёмка и попытки ответа",
+      "steps": [
+        "request",
+        "amend",
+        "accept",
+        "accept",
+        "inspect",
+        "send_support",
+        "send_specialist",
+        "send"
+      ],
+      "expected": {
+        "line": "carry",
+        "adjustment": 450,
+        "count": 1,
+        "owner": {
+          "consult": "support",
+          "handoff": "specialist"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "support"
+        },
+        "source": "M2",
+        "record": "A18"
+      }
+    },
+    {
+      "id": "H7",
+      "title": "Специалист не принял работу",
+      "steps": [
+        "request",
+        "amend",
+        "decline",
+        "send"
+      ],
+      "expected": {
+        "line": null,
+        "adjustment": null,
+        "count": 0,
+        "owner": {
+          "consult": "support",
+          "handoff": "support"
+        },
+        "recipient": {
+          "consult": "support",
+          "handoff": "support"
+        },
+        "source": null,
+        "record": null
+      }
+    }
+  ]
+}
