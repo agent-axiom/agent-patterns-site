@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сбой после записи в каталог — опыт к главе 15</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#215d65; text-underline-offset:.18em; }
+    h1,h2,.verdict { color:#1c3539; font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:26ch; }
+    h2 { font-size:1.65rem; margin:0 0 .4rem; }
+    h3 { font-size:1rem; margin:1.1rem 0 .25rem; }
+    p { margin:.4rem 0; }
+    header p { max-width:76ch; }
+    .controls { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:.95rem 1.25rem; margin:1.2rem 0 .8rem; padding:1rem; background:#e9efea; border-inline-start:4px solid #537869; }
+    label[for="caseId"],output { display:block; font-weight:650; }
+    select,button { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .63rem; background:white; color:inherit; }
+    select { width:100%; min-width:0; margin:.25rem 0; }
+    button,select,input[type="checkbox"] { cursor:pointer; }
+    button:disabled { opacity:.48; cursor:default; }
+    :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
+    .buttons { display:flex; flex-wrap:wrap; gap:.3rem; margin:.25rem 0; }
+    .toggle { display:flex; align-items:baseline; gap:.45rem; grid-column:1/-1; }
+    .toggle input { width:1rem; height:1rem; flex:none; }
+    .hint { color:#425d60; font-size:.91rem; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.15rem 0; align-items:start; }
+    .panel { min-width:0; padding:1.1rem clamp(.8rem,2vw,1.4rem); background:#fff; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
+    #reconcile { border-top-color:#487765; }
+    .verdict { font-size:1.45rem; margin:.95rem 0 .25rem; }
+    .reason { padding:.55rem .7rem; border-inline-start:3px solid #b8c5bd; background:#f1f5f0; }
+    .metrics { display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; margin:.7rem 0; padding:.35rem 0; border-block:1px solid #dae1de; }
+    .metrics div { display:flex; align-items:baseline; flex-direction:column-reverse; }
+    .metrics dt { font-size:.84rem; color:#425d60; }
+    .metrics dd { margin:0; font-size:1.3rem; font-variant-numeric:tabular-nums; }
+    .warn { color:#8a3525; }
+    ul,ol { padding-left:1.45rem; margin:.35rem 0; }
+    details { border-top:1px solid #d5dfdc; margin:.85rem 0 0; padding:.55rem 0 0; }
+    summary { font-weight:650; cursor:pointer; }
+    [hidden] { display:none !important; }
+    @media(max-width:47rem) { .controls,.grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+<header>
+  <a id="back" href="./">← Глава 15. Контрольная точка и возобновление работы</a>
+  <h1>Сколько записей останется после перезапуска?</h1>
+  <p>Пройдите одни и те же события с двумя исполнителями. Первый повторяет незавершённый шаг. Второй перед повтором читает внешний журнал.</p>
+</header>
+<noscript>Включите JavaScript или <a href="experiment.zip">скачайте опыт для Python</a>.</noscript>
+<p id="loading" role="status">Загружаем сценарии…</p>
+<div id="experiment" hidden>
+  <div class="controls">
+    <div><label for="caseId">Сценарий</label><select id="caseId"></select></div>
+    <div>
+      <output id="position" aria-live="polite"></output>
+      <div class="buttons">
+        <button id="begin" type="button">С начала</button><button id="prev" type="button">Назад</button>
+        <button id="next" type="button">Вперёд</button><button id="end" type="button">Все шаги</button>
+      </div>
+    </div>
+    <label class="toggle"><input id="trustEmpty" type="checkbox"><span>Проверить ошибку сверки — завершать шаг при отсутствии квитанции</span></label>
+  </div>
+  <p id="intent"></p>
+  <div class="grid">
+    <section class="panel" id="repeat"><h2>Повтор шага</h2><div class="result"></div></section>
+    <section class="panel" id="reconcile"><h2>Сверка с журналом</h2><div class="result"></div></section>
+  </div>
+  <p class="hint">«Не хватает» показывает, сколько записей ещё нужно до одной. Пропуск становится скрытым, если исполнитель уже закрыл шаг, а нужной записи в каталоге по-прежнему нет.</p>
+  <a href="experiment.zip" download>Скачать пример для Python (.zip)</a>
+</div>
+</main>
+<script type="module" src="playground.js"></script>
+</body></html>

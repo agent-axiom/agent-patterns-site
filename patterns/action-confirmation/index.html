@@ -16,7 +16,7 @@
         <link rel="prev" href="../case-handoff/">
       
       
-        <link rel="next" href="../../concept/">
+        <link rel="next" href="../checkpoint-resume/">
       
       
         
@@ -869,6 +869,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../checkpoint-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Контрольная точка и возобновление работы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1156,6 +1184,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>Теперь в карточке P1 виден перенос <strong>с 14 на 15 октября</strong>, а вторая строка вывода — <code>8 9 M2</code>. Клиент успел увидеть изменённую исходную дату. Его решение относится к карточке, рассчитанной по версии 8. По ней исполнитель сделал одну запись и получил версию 9. Это и есть проверяемая граница между предложением и действием — можно восстановить, что видел человек, что он подтвердил и что изменилось после этого.</p>
+<p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
 
 
 
