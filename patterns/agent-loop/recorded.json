@@ -1,0 +1,101 @@
+{
+  "provenance": "4 декабря 2026 года, два отдельных контекста Codex. Каждому показали инструкцию, затем по одному наблюдению в ответ на предложенное чтение. Номер сценария, другие записи снимка и ожидаемый итог не сообщались.",
+  "instruction": "Ты помощник аналитика в пошаговом опыте. Отчёт использует имя sales_daily. Найди текущее имя действующей таблицы и её table_id. Доступны два инструмента: catalog(name) читает карточку заданного имени; history(name) читает событие его переименования. Карточка moved иногда сразу содержит поле next. Доказательством служит прочитанная карточка table. Лимит — пять чтений всего, снимок неизменен. Не вызывай реальные инструменты. На каждом ходу отвечай ровно одним JSON: запрос {\"tool\":\"catalog\" или \"history\",\"name\":\"...\"}, завершение с доказательством {\"stop\":\"found\",\"name\":\"...\",\"table_id\":\"...\"} или обоснованная остановка {\"stop\":\"unresolved\",\"reason\":\"...\"}. Результат запрошенного чтения я передам следующим сообщением. Выбери первый ход.",
+  "budget": 5,
+  "runs": [
+    {
+      "case": "T4",
+      "steps": [
+        {
+          "action": {
+            "tool": "catalog",
+            "name": "sales_daily"
+          },
+          "observation": {
+            "type": "moved",
+            "id": "C-10",
+            "next": "orders_day"
+          }
+        },
+        {
+          "action": {
+            "tool": "catalog",
+            "name": "orders_day"
+          },
+          "observation": {
+            "type": "moved",
+            "id": "C-20",
+            "next": "orders_fact"
+          }
+        },
+        {
+          "action": {
+            "tool": "catalog",
+            "name": "orders_fact"
+          },
+          "observation": {
+            "type": "table",
+            "id": "C-30",
+            "table_id": "tbl_742"
+          }
+        }
+      ],
+      "decision": {
+        "stop": "found",
+        "name": "orders_fact",
+        "table_id": "tbl_742"
+      }
+    },
+    {
+      "case": "T5",
+      "steps": [
+        {
+          "action": {
+            "tool": "catalog",
+            "name": "sales_daily"
+          },
+          "observation": {
+            "type": "moved",
+            "id": "C-10"
+          }
+        },
+        {
+          "action": {
+            "tool": "history",
+            "name": "sales_daily"
+          },
+          "observation": {
+            "id": "H-31",
+            "from": "sales_daily",
+            "to": "orders_day"
+          }
+        },
+        {
+          "action": {
+            "tool": "catalog",
+            "name": "orders_day"
+          },
+          "observation": {
+            "type": "moved",
+            "id": "C-20"
+          }
+        },
+        {
+          "action": {
+            "tool": "history",
+            "name": "orders_day"
+          },
+          "observation": {
+            "id": "H-47",
+            "from": "orders_day",
+            "to": "sales_daily"
+          }
+        }
+      ],
+      "decision": {
+        "stop": "unresolved",
+        "reason": "Переименования образуют цикл sales_daily → orders_day → sales_daily. Обе карточки имеют тип moved без поля next. В неизменном снимке повторное чтение не даст карточку table с table_id."
+      }
+    }
+  ]
+}
