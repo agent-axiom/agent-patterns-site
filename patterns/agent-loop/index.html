@@ -1246,6 +1246,12 @@
 </tbody>
 </table>
 <p>В T6 в каталоге даже есть действующая <code>orders_fact</code>. Между ней и именем из отчёта нет доступной связи. Поиск по похожему названию мог бы предложить кандидата для ручной проверки. Выдать его за подтверждённый источник нашего отчёта было бы ошибкой. <a href="data.json">Снимки каталога и истории</a></p>
+<figure class="book-diagram" id="sketch-rename-loop">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/sketch-rename-loop.svg"><img alt="В снимке T5 запись H-31 ведёт от sales_daily к orders_day, а H-47 возвращает к sales_daily. Агент уже читал карточку этого имени. После четырёх чтений он останавливается, не подтвердив действующую таблицу." src="../../assets/figures/sketch-rename-loop.svg" /></a></p>
+</div>
+<figcaption>В T5 остаётся одно чтение. В неизменном снимке повторный запрос к карточке sales_daily вернул бы уже прочитанную запись C-10. <span class="diagram-files"><a href="../../assets/figures/sketch-rename-loop.svg">Увеличить рисунок</a> · <a download="sketch-rename-loop.excalidraw" href="../../assets/figures/sketch-rename-loop.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_5">Запускаемый пример и два решения модели</h2>
 <p>Распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в его папке и работают без сети и ключей API. Достаточно Python 3.12. Без параметров программа сравнивает шесть снимков. Параметр <code>--case</code> показывает отдельные чтения, а <code>--json</code> сохраняет в выводе записи, подтверждённую цель, причину остановки и заблокированный запрос, если он был.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
