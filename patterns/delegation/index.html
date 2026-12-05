@@ -47,6 +47,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/diagrams.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1231,6 +1233,12 @@
 </table>
 <p>В R3 исполнитель эксплуатации по обоим правилам передаёт OPS-23: она сокращает срок <strong>с 30 до 14 дней</strong> у его собственной записи OPS-21. А поправка API-52 ограничивает доступ к кнопке, описанной в чужом журнале WEB-24. Именно эта связь теряется при первом правиле. Сопоставьте в сводке строки OPS-21 и WEB-24. Идентификаторы подскажут, какая поправка дошла до редактора.</p>
 <p>Выигрыш в ожидании целиком доступен уже второму режиму. Вариант с тремя исполнителями добавляет три сообщения. При передаче всех поправок в этих коротких журналах выдержки содержат вообще все записи. Такая схема восстанавливает полноту, но пока ничего не экономит на объёме чтения редактором. В сравнение заложен равный бюджет обращений к журналам. Расход токенов, время генерации модели и задержка настоящей переписки в расписание не входят.</p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/delegation.svg"><img alt="Три режима читают те же три журнала. По очереди один агент ждёт 240 мс, одновременно один агент или три исполнителя ждут 120 мс. Когда исполнители передают только свои поправки, OPS-19 не доходит до редактора и в R2 верны две строки из трёх." src="../../assets/figures/delegation.svg" /></a></p>
+</div>
+<figcaption>В R2 параллельное чтение сокращает расчётное ожидание вдвое. Передача OPS-19 вместе со ссылкой на API-41 возвращает третью верную строку при тех же трёх сообщениях. <span class="diagram-files"><a href="../../assets/figures/delegation.svg">Увеличить схему</a> · <a download="delegation.excalidraw" href="../../assets/figures/delegation.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_4">Запуск из архива и один прогон с моделью</h2>
 <p>Распакуйте <a href="experiment.zip">пример для Python</a> и выполните команды в его папке. Нужен Python 3.12. Сеть и ключи API для этих команд не требуются.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py

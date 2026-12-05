@@ -1,0 +1,54 @@
+.md-typeset .book-diagram {
+  margin: 1.5em 0;
+}
+
+.md-typeset .book-diagram .diagram-scroll {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .25rem;
+}
+
+.md-typeset .book-diagram .diagram-scroll p {
+  margin: 0;
+}
+
+.md-typeset .book-diagram img {
+  display: block;
+  width: 100%;
+  min-width: 550px;
+  max-width: none;
+  height: auto;
+}
+
+.md-typeset .book-diagram figcaption {
+  margin: .6em auto 0;
+  max-width: 42rem;
+  text-align: left;
+}
+
+@media screen and (max-width: 580px) {
+  .md-typeset .book-diagram::before {
+    content: "Прокрутите схему вбок";
+    display: block;
+    margin-bottom: .3em;
+    text-align: left;
+    font-size: .75rem;
+    color: var(--md-default-fg-color--light);
+  }
+}
+
+@media print {
+  .md-typeset .book-diagram {
+    break-inside: avoid;
+  }
+  .md-typeset .book-diagram img {
+    min-width: 0;
+  }
+  .md-typeset .book-diagram .diagram-scroll {
+    overflow: visible;
+  }
+  .md-typeset .book-diagram .diagram-files {
+    display: none;
+  }
+}

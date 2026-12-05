@@ -47,6 +47,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/diagrams.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1163,6 +1165,12 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">lookup</span><span class="p">(</span><span class="n">journal</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"intent"</span><span class="p">],</span> <span class="s2">"A2"</span><span class="p">))</span>  <span class="c1"># ('applied', 'K1')</span>
 </code></pre></div>
 <p>Именно попытка A2 записана в контрольной точке, поэтому у второго исполнителя уже есть основание закрыть шаг с квитанцией K1. <a href="playground.html?case=R6&amp;step=6">Открыть R6 перед второй сверкой</a></p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/checkpoint-resume.svg"><img alt="После сбоя исполнитель находит в контрольной точке CAT-417 и попытку A1. Подходящая квитанция позволяет закрыть шаг с номером строки. Окончательный отказ до записи позволяет зарегистрировать следующую попытку. В отсутствие подходящего ответа шаг остаётся открытым для повторной сверки A1." src="../../assets/figures/checkpoint-resume.svg" /></a></p>
+</div>
+<figcaption>Номер попытки берут из контрольной точки. Основание для нового вызова даёт окончательный отказ каталога по этой попытке. <span class="diagram-files"><a href="../../assets/figures/checkpoint-resume.svg">Увеличить схему</a> · <a download="checkpoint-resume.excalidraw" href="../../assets/figures/checkpoint-resume.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_3">Пересчитаем записи</h2>
 <p>У обоих исполнителей одинаковые начальные условия и один порядок внешних событий. В каждой ячейке таблицы сначала указано число строк <strong>по поручению CAT-417</strong> в конце сценария, затем состояние локального шага. Лишняя строка даёт один дубль. Ноль строк означает, что поручение пока не выполнено. Если при этом исполнитель поставил «готово», перед нами скрытый пропуск.</p>
 <table>

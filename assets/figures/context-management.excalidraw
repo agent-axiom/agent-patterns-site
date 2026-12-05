@@ -1,0 +1,883 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://github.com/excalidraw/excalidraw",
+  "elements": [
+    {
+      "id": "edge-1",
+      "type": "arrow",
+      "x": 156,
+      "y": 70,
+      "width": 48,
+      "height": 119,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 193052756,
+      "version": 1,
+      "versionNonce": 453489468,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -48,
+          -0.5
+        ],
+        [
+          -48,
+          118.5
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "history",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "full",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-2",
+      "type": "arrow",
+      "x": 348,
+      "y": 128.5,
+      "width": 0.5,
+      "height": 60,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 209830375,
+      "version": 1,
+      "versionNonce": 1140796556,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          60
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "history",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "summary",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-3",
+      "type": "arrow",
+      "x": 541,
+      "y": 70,
+      "width": 47,
+      "height": 119,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": null,
+      "seed": 226607994,
+      "version": 1,
+      "versionNonce": 1300605761,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          47,
+          -0.5
+        ],
+        [
+          47,
+          118.5
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "history",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "select",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-4",
+      "type": "arrow",
+      "x": 108,
+      "y": 307.5,
+      "width": 0,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": null,
+      "seed": 243385613,
+      "version": 1,
+      "versionNonce": 374746994,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "full",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "kept",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-5",
+      "type": "arrow",
+      "x": 348,
+      "y": 307.5,
+      "width": 0,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a4",
+      "roundness": null,
+      "seed": 260163232,
+      "version": 1,
+      "versionNonce": 610540608,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "summary",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "lost",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-6",
+      "type": "arrow",
+      "x": 588,
+      "y": 307.5,
+      "width": 0,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a5",
+      "roundness": null,
+      "seed": 276940851,
+      "version": 1,
+      "versionNonce": 1300099536,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "select",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "saved",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "history",
+      "type": "rectangle",
+      "x": 161,
+      "y": 16,
+      "width": 375,
+      "height": 107,
+      "angle": 0,
+      "strokeColor": "#365e86",
+      "backgroundColor": "#e7f2fc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a6",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1957693040,
+      "version": 1,
+      "versionNonce": 887994080,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "history-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-1"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-2"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-3"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "full",
+      "type": "rectangle",
+      "x": 0,
+      "y": 194,
+      "width": 216,
+      "height": 108,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a7",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1350706861,
+      "version": 1,
+      "versionNonce": 2079527109,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "full-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-1"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-4"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "summary",
+      "type": "rectangle",
+      "x": 240,
+      "y": 194,
+      "width": 216,
+      "height": 108,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a8",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1496913793,
+      "version": 1,
+      "versionNonce": 558655965,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "summary-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-2"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-5"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "select",
+      "type": "rectangle",
+      "x": 480,
+      "y": 194,
+      "width": 216,
+      "height": 108,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a9",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1102938080,
+      "version": 1,
+      "versionNonce": 883578234,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "select-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-3"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-6"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "kept",
+      "type": "rectangle",
+      "x": 0,
+      "y": 377,
+      "width": 216,
+      "height": 83,
+      "angle": 0,
+      "strokeColor": "#376b56",
+      "backgroundColor": "#e5f4ed",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aA",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1632259784,
+      "version": 1,
+      "versionNonce": 2033859247,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "kept-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-4"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "lost",
+      "type": "rectangle",
+      "x": 240,
+      "y": 377,
+      "width": 216,
+      "height": 83,
+      "angle": 0,
+      "strokeColor": "#865d2c",
+      "backgroundColor": "#fff0d6",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aB",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 812834911,
+      "version": 1,
+      "versionNonce": 259344308,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "lost-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-5"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "saved",
+      "type": "rectangle",
+      "x": 480,
+      "y": 377,
+      "width": 216,
+      "height": 83,
+      "angle": 0,
+      "strokeColor": "#376b56",
+      "backgroundColor": "#e5f4ed",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aC",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1449873139,
+      "version": 1,
+      "versionNonce": 1091427518,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "saved-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-6"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "history-label",
+      "type": "text",
+      "x": 222.39453125,
+      "y": 38.45,
+      "width": 252.2109375,
+      "height": 62.099999999999994,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aD",
+      "roundness": null,
+      "seed": 1103343327,
+      "version": 1,
+      "versionNonce": 457440421,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "В переписке 31 сообщение\nM02 — заменить все позиции\nE07 — оставить кабель К-42",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "history",
+      "originalText": "В переписке 31 сообщение\nM02 — заменить все позиции\nE07 — оставить кабель К-42",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "full-label",
+      "type": "text",
+      "x": 23.0625,
+      "y": 206.6,
+      "width": 169.875,
+      "height": 82.8,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aE",
+      "roundness": null,
+      "seed": 1803867070,
+      "version": 1,
+      "versionNonce": 1708820933,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Полная история\nСохранены и общее\nрешение M02,\nи оговорка E07",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "full",
+      "originalText": "Полная история\nСохранены и общее\nрешение M02,\nи оговорка E07",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "summary-label",
+      "type": "text",
+      "x": 251.49609375,
+      "y": 206.6,
+      "width": 193.0078125,
+      "height": 82.8,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aF",
+      "roundness": null,
+      "seed": 700164784,
+      "version": 1,
+      "versionNonce": 776128241,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Сводка по давности\nПосле M02 остаётся\nместо для свежего\nрешения M22 о стойке",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "summary",
+      "originalText": "Сводка по давности\nПосле M02 остаётся\nместо для свежего\nрешения M22 о стойке",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "select-label",
+      "type": "text",
+      "x": 493.88232421875,
+      "y": 206.6,
+      "width": 188.2353515625,
+      "height": 82.8,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aG",
+      "roundness": null,
+      "seed": 1846835855,
+      "version": 1,
+      "versionNonce": 349424115,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Отбор по словам\nК M02 добавляют E07\nза три совпадения\nсо словами вопроса",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "select",
+      "originalText": "Отбор по словам\nК M02 добавляют E07\nза три совпадения\nсо словами вопроса",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "kept-label",
+      "type": "text",
+      "x": 31.27587890625,
+      "y": 397.8,
+      "width": 153.4482421875,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aH",
+      "roundness": null,
+      "seed": 1364138663,
+      "version": 1,
+      "versionNonce": 1129063095,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "К-42 оставить\nОснование — E07",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "kept",
+      "originalText": "К-42 оставить\nОснование — E07",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "lost-label",
+      "type": "text",
+      "x": 269.78173828125,
+      "y": 397.8,
+      "width": 156.4365234375,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aI",
+      "roundness": null,
+      "seed": 1977095458,
+      "version": 1,
+      "versionNonce": 1154185018,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "К-42 заменить\nОснование — M02",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "lost",
+      "originalText": "К-42 заменить\nОснование — M02",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "saved-label",
+      "type": "text",
+      "x": 511.27587890625,
+      "y": 397.8,
+      "width": 153.4482421875,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aJ",
+      "roundness": null,
+      "seed": 969463808,
+      "version": 1,
+      "versionNonce": 330244237,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "К-42 оставить\nОснование — E07",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "saved",
+      "originalText": "К-42 оставить\nОснование — E07",
+      "autoResize": true,
+      "lineHeight": 1.15
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

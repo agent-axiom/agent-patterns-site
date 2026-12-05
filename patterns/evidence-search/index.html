@@ -47,6 +47,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/diagrams.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1190,6 +1192,12 @@
 <span class="k">assert</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">"facts"</span><span class="p">][</span><span class="s2">"pilot_ref"</span><span class="p">]])</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"app-v2"</span><span class="p">]</span>
 </code></pre></div>
 <p>Попробуйте на E2 лимиты <strong>один</strong>, <strong>два</strong> и <strong>три</strong>. При одном чтении обе стратегии узнают только порядок отсчёта. При двух дополнительный запрос меняет ответ. При трёх однократный поиск сам доходит до действующего приложения, а повторный заканчивает после двух чтений. Какой вариант дешевле в вашем сервисе, зависит от стоимости обращения к индексу и открытия документа. Время и денежные затраты этот опыт не измеряет.</p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/evidence-search.svg"><img alt="Пилотный магазин обратился на восьмой день. В обоих вариантах первым прочли § 4 редакции 2. Второй фрагмент из исходной выдачи относится к редакции 1. Поиск по ссылке из § 4 приводит к действующему приложению, где указан срок до десятого дня включительно." src="../../assets/figures/evidence-search.svg" /></a></p>
+</div>
+<figcaption>В E2 обе стратегии открыли по два документа. Ответ магазину изменился из-за того, как выбрали второй. <span class="diagram-files"><a href="../../assets/figures/evidence-search.svg">Увеличить схему</a> · <a download="evidence-search.excalidraw" href="../../assets/figures/evidence-search.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_3">Пять заявок при одном лимите</h2>
 <p>В каждой ячейке указан результат и фактическое число чтений при разрешённых двух. «Частично» означает, что подтверждён порядок отсчёта, а решение о сроке осталось открытым.</p>
 <table>

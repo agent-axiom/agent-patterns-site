@@ -47,6 +47,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/diagrams.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1184,6 +1186,12 @@
 </tbody>
 </table>
 <p>Размер — число символов в текстах переданных сообщений с одним переводом строки между ними. Имена ролей, идентификаторы, общий вопрос и инструкция в эту величину не входят. Счётчик помогает сравнить объём одной и той же истории при разных способах упаковки. Для оценки цены реального вызова понадобится токенизировать весь запрос и учесть затраты на подготовку контекста.</p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/context-management.svg"><img alt="В C2 среди 31 сообщения есть общее согласие M02 и исключение для кабеля E07. Полная история сохраняет E07. В сводке последнее свободное место занимает более свежая команда M22 о стойке, поэтому кабель заменяют по M02. Отбор по словам вопроса возвращает E07, и кабель сохраняют." src="../../assets/figures/context-management.svg" /></a></p>
+</div>
+<figcaption>В C2 у сводки и подборки по одному месту сверх общей команды. Выбор между M22 и E07 меняет то, какой кабель положат в машину. <span class="diagram-files"><a href="../../assets/figures/context-management.svg">Увеличить схему</a> · <a download="context-management.excalidraw" href="../../assets/figures/context-management.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_3">Что меняют место оговорки и поздняя поправка</h2>
 <p>В <strong>C1</strong>, <strong>C2</strong> и <strong>C3</strong> содержание переписки одинаково вплоть до слов. Меняется только положение E07 — третье, шестнадцатое или двадцать девятое сообщение. В <strong>C4</strong> к средней версии добавлена ещё одна реплика клиента. В <strong>C5</strong> оговорки вообще нет. В таблице показано, что произойдёт <strong>с кабелем</strong> при одном месте и без перепроверки.</p>
 <table>

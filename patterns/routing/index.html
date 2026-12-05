@@ -47,6 +47,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/stylesheets/diagrams.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1281,6 +1283,12 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<sp
 маршрутизация не экономит чтение файла или память. Проверка словаря и оценка
 статьи — разные операции. Складывать их в условную «стоимость» без измерений
 было бы произвольно. На поисковом индексе соотношение затрат может измениться.</p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/routing.svg"><img alt="В вопросе о настройке webhook человек исключает смену пароля. Первое правило находит слово «пароль», сужает поиск до трёх статей о доступе и выдаёт статью о смене пароля. При проверке всех словарей находятся два раздела. Поиск по всем девяти статьям находит инструкцию о webhook." src="../../assets/figures/routing.svg" /></a></p>
+</div>
+<figcaption>Первое совпадение исключило нужную статью ещё до поиска. Возврат ко всей базе сохранил её среди кандидатов, и та же поисковая функция нашла инструкцию о webhook. <span class="diagram-files"><a href="../../assets/figures/routing.svg">Увеличить схему</a> · <a download="routing.excalidraw" href="../../assets/figures/routing.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
 <h2 id="_5">Почему четыре исправления не стали победой</h2>
 <p>На вопросе «Пароль менять не надо. Как настроить webhook?» первое правило
 выбирает доступ и теряет статью об интеграции. Новое замечает два раздела,
