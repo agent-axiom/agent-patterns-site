@@ -614,6 +614,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Запуск и проверка одной гипотезы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#third-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Предскажите третье чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1085,6 +1102,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Запуск и проверка одной гипотезы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#third-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Предскажите третье чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1257,7 +1291,10 @@
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
 </code></pre></div>
-<p>Попробуйте отделить <strong>смысл сообщения об ошибке</strong> от <strong>фактической доступности источника</strong>. В P5 замените только первый ответ маркетплейса с <code>maintenance</code> на <code>timeout</code>. Второй ответ, содержимое архива и лимит оставьте прежними. Сохраните фрагмент рядом с <code>scenarios.json</code> под именем <code>change_signal.py</code>.</p>
+<h3 id="third-read">Предскажите третье чтение</h3>
+<p>Изменим одно наблюдение в P5. Сайт подтвердил 64 доставки. Следующий запрос, к журналу маркетплейса, завершился тайм-аутом (<code>timeout</code>). В исходном P5 на этом шаге приходило сообщение о техработах (<code>maintenance</code>). У каждой стратегии осталось одно из трёх чтений. Ответ на повторный запрос и содержимое архива в сценарии прежние.</p>
+<p>Какой источник каждый исполнитель прочитает третьим — журнал маркетплейса или архив? Запишите два прогноза, по одному для фиксированного плана и для плана с пересмотром. Для второго укажите, какое наблюдение определяет порядок очереди.</p>
+<p>Чтобы проверить прогноз, сохраните фрагмент рядом с <code>scenarios.json</code> под именем <code>change_signal.py</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -1271,7 +1308,11 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
-<p>Предскажите третье чтение перед запуском. Теперь обе стратегии должны повторить прямой запрос и подтвердить 100 доставок. Если пересмотренный план всё равно открыл архив, проверьте, по какому наблюдению он выбрал действие.</p>
+<p>В выводе найдите строку третьего чтения у каждой стратегии и сравните с тем, что записали.</p>
+<details>
+<summary>Сверить прогноз с разбором P5</summary>
+<p>В выводе обеих стратегий третье чтение помечено <code>3. маркетплейс</code>. Фиксированный план сохранил исходный порядок. Для плана с пересмотром решающим был тайм-аут на втором чтении. При таком сигнале планировщик оставляет повтор перед архивом. Повторный запрос возвращает 36 июньских доставок, и обе стратегии подтверждают общий итог <strong>64 + 36 = 100</strong>. Архив остался непрочитанным.</p>
+</details>
 <h2 id="_6">Когда пересматривать план</h2>
 <p>Я бы начал с фиксированной очереди, если сбои похожи и один повтор обычно укладывается в срок. Её легко объяснить по журналу. Добавлять пересмотр стоит там, где конкретный сигнал действительно помогает выбрать между действиями. Для нашего отчёта я бы проверил по журналам, как часто после тайм-аута помогал повтор и как часто во время техработ в архиве уже лежал закрытый отчёт за нужный месяц. Пять учебных сценариев подсказывают, какие случаи различать. Частоту каждого случая можно оценить по рабочим журналам.</p>
 <p>Полезная граница полномочий планировщика видна в P4. Он вправе поменять источник и порядок действий. Подменить месяц, увеличить себе бюджет или объявить общий итог по одному каналу он не может. Даже если следующий шаг выбирает языковая модель, эти три решения остаются у исполнителя и сборщика отчёта.</p>
