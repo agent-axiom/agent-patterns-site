@@ -42,45 +42,56 @@ def latest(history, item_ids):
     return commands
 
 
-def compact(history, item_ids, slots):
+def pack_context(history, general, candidates, slots, char_limit):
+    """Сохранить общую команду, затем добавить целые записи в порядке приоритета."""
+    chosen = [general] if general is not None else []
+    if char_limit is None:
+        chosen.extend(candidates[:slots])
+    else:
+        used = chars(chosen)
+        if used > char_limit:
+            return []
+        for message in candidates:
+            size = len(message["text"]) + (1 if chosen else 0)
+            if used + size <= char_limit:
+                chosen.append(message)
+                used += size
+    by_id = {message["id"]: message for message in chosen}
+    return [by_id[message["id"]] for message in history if message["id"] in by_id]
+
+
+def compact(history, item_ids, slots, char_limit=None):
     commands = latest(history, item_ids)
     by_source = {source: (sku, action) for sku, (action, source) in commands.items()}
-    individuals = [
-        msg["id"]
-        for msg in history
-        if msg["id"] in by_source and by_source[msg["id"]][0] != "*"
-    ]
-    chosen = set(individuals[-slots:])
-    if "*" in commands:
-        chosen.add(commands["*"][1])
-    summary = []
+    general = None
+    individuals = []
     for msg in history:
-        if msg["id"] in chosen:
+        if msg["id"] in by_source:
             sku, action = by_source[msg["id"]]
-            text = GENERAL if sku == "*" else f"{sku} — {ACTION[action]}."
-            summary.append({**msg, "text": text})
-    return summary
+            if sku == "*":
+                general = {**msg, "text": GENERAL}
+            else:
+                individuals.append({**msg, "text": f"{sku} — {ACTION[action]}."})
+    return pack_context(history, general, individuals[::-1], slots, char_limit)
 
 
-def select_fragments(history, terms, slots):
+def select_fragments(history, terms, slots, char_limit=None):
     """Вернуть исходные фрагменты, используя только видимые слова и роль."""
     terms = set(terms)
-    base = None
+    general = None
     ranked = []
     for position, msg in enumerate(history):
         if msg["role"] != "клиент":
             continue
         if GENERAL in msg["text"]:
-            base = msg["id"]
+            general = msg
             continue
         words = re.findall(r"[а-яёa-z0-9]+", msg["text"].lower())
         overlap = len(terms.intersection(words))
         if overlap:
-            ranked.append((overlap, position, msg["id"]))
-    chosen = {source for _, _, source in sorted(ranked, reverse=True)[:slots]}
-    if base is not None:
-        chosen.add(base)
-    return [msg for msg in history if msg["id"] in chosen]
+            ranked.append((overlap, position))
+    candidates = [history[position] for _, position in sorted(ranked, reverse=True)]
+    return pack_context(history, general, candidates, slots, char_limit)
 
 
 def recheck(history, context, sku):
@@ -137,10 +148,16 @@ def history_for(data, scenario):
     return [originals[source] for source in scenario["order"]]
 
 
-def compare(data, case_id=None, slots=1, check=None):
+def compare(data, case_id=None, slots=None, check=None, *, char_limit=None):
     item_ids = [item["id"] for item in data["items"]]
-    if not 1 <= slots <= 3:
-        raise ValueError("Размер компактного контекста должен быть от 1 до 3 записей.")
+    if char_limit is None:
+        slots = 1 if slots is None else slots
+        if not 1 <= slots <= 3:
+            raise ValueError("Размер компактного контекста должен быть от 1 до 3 записей.")
+    elif type(char_limit) is not int or char_limit < 0:
+        raise ValueError("Лимит символов должен быть неотрицательным целым числом.")
+    elif slots is not None or check is not None:
+        raise ValueError("Сравнение по символам выполняется без --slots и --check.")
     if check is not None and check not in item_ids:
         raise ValueError(f"В заказе нет артикула {check}.")
     results = []
@@ -150,8 +167,8 @@ def compare(data, case_id=None, slots=1, check=None):
         history = history_for(data, scenario)
         contexts = {
             "full": history,
-            "summary": compact(history, item_ids, slots),
-            "select": select_fragments(history, data["terms"], slots),
+            "summary": compact(history, item_ids, slots, char_limit),
+            "select": select_fragments(history, data["terms"], slots, char_limit),
         }
         case = {"id": scenario["id"]}
         for mode, initial in contexts.items():
@@ -171,7 +188,10 @@ def compare(data, case_id=None, slots=1, check=None):
         results.append(case)
     if case_id is not None and not results:
         raise ValueError(f"В корпусе нет сценария {case_id}.")
-    return {"slots": slots, "check": check, "results": results}
+    report = {"slots": slots, "check": check, "results": results}
+    if char_limit is not None:
+        report["char_limit"] = char_limit
+    return report
 
 
 def render_messages(messages):
@@ -190,6 +210,9 @@ def prompt(data, context):
 
 
 def print_report(report, detailed):
+    if "char_limit" in report:
+        print(f"Лимит для сводки и фрагментов — {report['char_limit']} символов. "
+              "Полная история показана для сравнения без ограничения.")
     for case in report["results"]:
         print(f"\n{case['id']}")
         for mode, title in MODES.items():
@@ -240,12 +263,16 @@ def main():
     parser.add_argument(
         "--mode", choices=MODES, default="full", help="представление для --prompt"
     )
-    parser.add_argument(
+    budget = parser.add_mutually_exclusive_group()
+    budget.add_argument(
         "--slots",
         type=int,
         choices=range(1, 4),
-        default=1,
         help="места для записей помимо общего решения (по умолчанию 1)",
+    )
+    budget.add_argument(
+        "--chars", type=int, metavar="N",
+        help="общий лимит символов для сводки и фрагментов (без перепроверки)",
     )
     parser.add_argument(
         "--check", metavar="SKU", help="перечитать реплики клиента об этом артикуле"
@@ -253,6 +280,8 @@ def main():
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--json", action="store_true", help="машинно-читаемый вывод")
     args = parser.parse_args()
+    if args.chars is not None and args.history:
+        parser.error("--history показывает исходную переписку целиком. Для сравнения используйте --case.")
     try:
         data = json.loads(args.data.read_text(encoding="utf-8"))
         if args.history:
@@ -266,7 +295,9 @@ def main():
                 print(render_messages(result))
                 return
         else:
-            result = compare(data, args.prompt or args.case, args.slots, args.check)
+            result = compare(
+                data, args.prompt or args.case, args.slots, args.check, char_limit=args.chars
+            )
             if args.prompt:
                 result = prompt(data, result["results"][0][args.mode]["context"])
                 if not args.json:

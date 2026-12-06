@@ -16,8 +16,8 @@
     p { margin:.45rem 0; }
     header > p { max-width:72ch; }
     label { display:grid; gap:.3rem; font-weight:650; }
-    .controls { display:grid; grid-template-columns:1.5fr .8fr 1fr; gap:.65rem 1rem; margin:1.25rem 0 .8rem; }
-    select { font:inherit; width:100%; min-width:0; padding:.45rem .35rem; background:white; color:#203440; border:1px solid #87999c; border-radius:.3rem; }
+    .controls { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:.65rem 1rem; margin:1.25rem 0 .8rem; }
+    select, input { font:inherit; width:100%; min-width:0; padding:.45rem .35rem; background:white; color:#203440; border:1px solid #87999c; border-radius:.3rem; }
     .question { font-size:clamp(1.15rem,2vw,1.42rem); margin:1.25rem 0 .6rem; }
     .scope, .meta { color:#45565c; font-size:.92rem; }
     .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; align-items:start; margin:1.1rem 0; }
@@ -59,13 +59,15 @@
   <div id="experiment" hidden>
     <div class="controls">
       <label>Сценарий<select id="caseId"></select></label>
-      <label>Мест помимо общего решения<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
-      <label>Перепроверить позицию<select id="checkSku"><option value="">Без перепроверки</option></select></label>
+      <label>Чем ограничить контекст<select id="budgetMode"><option value="slots">Числом записей</option><option value="chars">Числом символов</option></select></label>
+      <label id="slotsControl">Мест помимо общего решения<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
+      <label id="charsControl" hidden>Лимит символов<input id="maxChars" type="number" min="0" step="1" value="256" required></label>
+      <label id="checkControl">Перепроверить позицию<select id="checkSku"><option value="">Без перепроверки</option></select></label>
     </div>
-    <p class="scope">Лимит мест действует для сводки и отбора. Перепроверка открывает все исходные реплики клиента с выбранным кодом, в том числе уже видимые.</p>
+    <p id="scope" class="scope"></p>
     <p class="question" id="question"></p>
     <p id="update" class="sr" role="status"></p>
-    <div class="grid">
+    <div id="results" class="grid">
       <section id="full" class="card" aria-labelledby="fullTitle"><h2 id="fullTitle">Полная история</h2><div class="result"></div></section>
       <section id="summary" class="card" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Краткая сводка</h2><div class="result"></div></section>
       <section id="select" class="card" aria-labelledby="selectTitle"><h2 id="selectTitle">Отбор фрагментов</h2><div class="result"></div></section>
@@ -108,7 +110,21 @@ function chronological(history, messages) {
   const byID = new Map(messages.map(message => [message.id,message]));
   return history.filter(message => byID.has(message.id)).map(message => byID.get(message.id));
 }
-function initialContext(mode, history, items, terms, slots) {
+function fitContext(history, base, ranked, slots, charLimit) {
+  const chosen = base ? [base] : [];
+  if (charLimit === null) return chronological(history,chosen.concat(ranked.slice(0,slots)));
+  let used = chars(chosen);
+  if (used > charLimit) return [];
+  for (const message of ranked) {
+    const cost = chars([message]) + (chosen.length ? 1 : 0);
+    if (used + cost <= charLimit) {
+      chosen.push(message);
+      used += cost;
+    }
+  }
+  return chronological(history,chosen);
+}
+function initialContext(mode, history, items, terms, slots, charLimit) {
   if (mode === 'full') return history.map(message => asMessage(message));
   let base;
   const last = new Map();
@@ -119,9 +135,8 @@ function initialContext(mode, history, items, terms, slots) {
     else if (mode === 'summary') last.set(entry.item,asMessage(message,phrase(entry.item,entry.action)));
   }
   if (mode === 'summary') {
-    const latest = chronological(history,[...last.values()]).slice(-slots);
-    if (base) latest.push(asMessage(base,generalText));
-    return chronological(history,latest);
+    const ranked = chronological(history,[...last.values()]).reverse();
+    return fitContext(history,base && asMessage(base,generalText),ranked,slots,charLimit);
   }
   const scores = [];
   for (const [index,message] of history.entries()) {
@@ -131,9 +146,7 @@ function initialContext(mode, history, items, terms, slots) {
     if (score) scores.push({message,score,index});
   }
   scores.sort((a,b) => b.score-a.score || b.index-a.index);
-  const fragments = scores.slice(0,slots).map(result => result.message);
-  if (base) fragments.push(base);
-  return chronological(history,fragments);
+  return fitContext(history,base,scores.map(result => result.message),slots,charLimit);
 }
 function decide(messages,items) {
   const last = new Map();
@@ -152,8 +165,8 @@ function decide(messages,items) {
 function chars(messages) {
   return [...messages.map(message => message.text).join('\n')].length;
 }
-function run(mode, history, data, slots, check) {
-  const initial = initialContext(mode,history,data.items,data.terms,slots);
+function run(mode, history, data, slots, check, charLimit) {
+  const initial = initialContext(mode,history,data.items,data.terms,slots,charLimit);
   const checked = check ? history.filter(message => message.role === 'клиент' && mention(message.text,check)) : [];
   const context = chronological(history,[...initial,...checked]);
   return {initial,context,checked:checked.map(message => message.id),initial_chars:chars(initial),chars:chars(context),...decide(context,data.items)};
@@ -276,31 +289,66 @@ async function start() {
   const corpus = new Map(data.messages.map(message => [message.id,message]));
   for (const option of data.scenarios) get('caseId').add(new Option(option.id+' · '+option.title,option.id));
   for (const item of data.items) get('checkSku').add(new Option(item.id+' · '+item.name,item.id));
-  get('caseId').value = 'C2';
+  const params = new URLSearchParams(location.search);
+  const requestedCase = params.get('case');
+  get('caseId').value = data.scenarios.some(s => s.id === requestedCase) ? requestedCase : 'C2';
+  const budgetMode = get('budgetMode'), charInput = get('maxChars');
+  const requestedChars = params.get('chars');
+  if (requestedChars !== null && /^\d+$/.test(requestedChars) && Number.isFinite(Number(requestedChars))) {
+    budgetMode.value = 'chars';
+    charInput.value = requestedChars;
+  }
+  if (['1','2','3'].includes(params.get('slots'))) get('slots').value = params.get('slots');
+  if (data.items.some(item => item.id === params.get('check'))) get('checkSku').value = params.get('check');
   get('question').textContent = data.question;
   let previousCase;
-  function refresh() {
+  function refresh(syncUrl = false) {
     const caseID = get('caseId').value;
     const scenario = data.scenarios.find(s => s.id === caseID);
     const history = scenario.order.map(id => corpus.get(id));
-    const slots = Number(get('slots').value), check = get('checkSku').value || null;
+    const limited = budgetMode.value === 'chars';
+    const charLimit = limited ? charInput.valueAsNumber : null;
+    const slots = Number(get('slots').value), check = limited ? null : get('checkSku').value || null;
+    get('slotsControl').hidden = get('checkControl').hidden = limited;
+    get('charsControl').hidden = !limited;
+    const invalid = limited && (!charInput.validity.valid || !Number.isInteger(charLimit));
+    get('results').hidden = invalid;
+    get('scope').textContent = limited
+      ? 'Лимит одинаков для сводки и отбора. Считаем текст сообщений и один перевод строки между ними. Полная история показана для сравнения вне лимита. Перепроверка выключена.'
+      : 'Лимит мест действует для сводки и отбора. Перепроверка открывает все исходные реплики клиента с выбранным кодом, в том числе уже видимые.';
     if (caseID !== previousCase) {
       originalsFor(caseID,history);
       previousCase = caseID;
     }
+    if (invalid) {
+      get('scope').textContent = get('update').textContent = 'Введите целое число символов от нуля.';
+      return;
+    }
+    if (syncUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('case',caseID);
+      for (const key of ['chars','slots','check']) url.searchParams.delete(key);
+      if (limited) url.searchParams.set('chars',String(charLimit));
+      else {
+        if (slots !== 1) url.searchParams.set('slots',String(slots));
+        if (check) url.searchParams.set('check',check);
+      }
+      window.history.replaceState(null,'',url);
+    }
     const results=[];
     for (const mode of modes) {
-      const ran = run(mode,history,data,slots,check);
+      const ran = run(mode,history,data,slots,check,charLimit);
       const score=evaluate(ran,scenario.expected,data.items);
       render(get(mode),ran,score,scenario,data.items,check);
       results.push(get(mode).querySelector('h2').textContent+' — '+score.correct+' из '+score.total);
     }
     get('update').textContent = results.join('. ')+'.';
   }
-  for (const field of ['caseId','slots','checkSku']) get(field).addEventListener('change',() => {
+  for (const field of ['caseId','slots','checkSku','budgetMode']) get(field).addEventListener('change',() => {
     if(field === 'caseId' && location.hash) history.replaceState(null,'',location.pathname+location.search);
-    refresh();
+    refresh(true);
   });
+  charInput.addEventListener('input',() => refresh(true));
   function focusSource() {
     if (!location.hash) return;
     let key;
