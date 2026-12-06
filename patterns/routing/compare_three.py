@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from compare import choose_collection, search, tokens
+from compare import choose_collection, rank_articles, search, tokens
 
 MODES = {
     "full": "Вся база",
@@ -113,6 +113,23 @@ def compare_three(base: dict, dataset: dict) -> dict:
     }
 
 
+def browser_cases(base: dict, report: dict) -> dict:
+    """Trace the decisions in the report against the same dictionaries and articles."""
+    articles = [a for collection in base["collections"] for a in collection["articles"]]
+    dictionaries = [tokens(" ".join(rule["keywords"])) for rule in base["routes"]]
+    cases = []
+    for case in report["cases"]:
+        query = tokens(case["query"])
+        cases.append(
+            {
+                **case,
+                "rule_matches": [sorted(query & words) for words in dictionaries],
+                "ranking": rank_articles(query, articles),
+            }
+        )
+    return {"collections": base["collections"], "routes": base["routes"], "cases": cases}
+
+
 def print_report(report: dict) -> None:
     print(report["description"])
     print(report["labeling_rule"])
@@ -152,15 +169,17 @@ def print_report(report: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--json", action="store_true", help="вывести полный отчёт в JSON"
-    )
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="вывести полный отчёт в JSON")
+    output.add_argument("--browser-json", action="store_true", help="вывести данные для опыта в браузере")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     base = json.loads((root / "cases.json").read_text(encoding="utf-8"))
     dataset = json.loads((root / "extra_cases.json").read_text(encoding="utf-8"))
     report = compare_three(base, dataset)
-    if args.json:
+    if args.browser_json:
+        print(json.dumps(browser_cases(base, report), ensure_ascii=False, separators=(",", ":")))
+    elif args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         print_report(report)

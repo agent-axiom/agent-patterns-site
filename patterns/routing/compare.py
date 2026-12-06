@@ -12,20 +12,25 @@ def tokens(text: str) -> set[str]:
     return set(re.findall(r"[\w]+", text.casefold().replace("ё", "е")))
 
 
+def rank_articles(query: set[str], articles: list[dict]) -> list[dict]:
+    """Rank by unique shared words, breaking ties by article ID."""
+    ranking = [
+        {
+            "id": article["id"],
+            "words": sorted(query & tokens(article["title"] + " " + article["body"])),
+        }
+        for article in articles
+    ]
+    return sorted(ranking, key=lambda match: (-len(match["words"]), match["id"]))
+
+
 def search(query: set[str], articles: list[dict]) -> dict:
     """Use the same overlap score and ID tie-break in both search modes."""
-    ranked = sorted(
-        (
-            (
-                -len(query & tokens(article["title"] + " " + article["body"])),
-                article["id"],
-            )
-            for article in articles
-        )
-    )
-    score, article_id = (-ranked[0][0], ranked[0][1]) if ranked else (0, None)
+    ranked = rank_articles(query, articles)
+    score = len(ranked[0]["words"]) if ranked else 0
+    article_id = ranked[0]["id"] if score else None
     return {
-        "article_id": article_id if score else None,
+        "article_id": article_id,
         "overlap": score,
         "articles_scored": len(articles),
     }
