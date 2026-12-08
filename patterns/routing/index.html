@@ -756,6 +756,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#routing-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Which route covers both tasks?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Which route covers both tasks?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-routing-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the route you chose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1494,6 +1522,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#routing-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Which route covers both tasks?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Which route covers both tasks?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-routing-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the route you chose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1516,7 +1572,7 @@
 <p>That is the cost of a decision made before retrieval. A router narrows the source set or chooses the handler for a request. In an agent system it may direct work to a collection, a specialized tool, or another agent. A good choice saves work downstream. A bad one gives a capable worker the wrong job.</p>
 <p>The router here sits before search. Retrieved material would then enter the context of a model that writes an answer. Our experiment ends at article selection. It measures retrieval rather than the accuracy or completeness of a later model response.</p>
 <p>We will compare full search, search in the first matching section, and search with a fallback to the full collection when routing is ambiguous. We will count both the work saved and the answers lost.</p>
-<p>In the browser, try “I don't need to change my password. How do I set up a webhook?” Switch the search mode and look for the step where the webhook article disappears. <a href="playground.html?case=negation-2&amp;mode=first_rule">Compare three routes</a></p>
+<p>In the browser, try “I don't need to change my password. How do I set up a webhook?” Switch the search mode and look for the step where the webhook article disappears. <a href="playground.html?case=negation-2&amp;mode=first_rule">Compare three routes</a> · <a href="#routing-exercise">Final exercise</a></p>
 <h2 id="_1">What the User Should Receive</h2>
 <p>The fictional service has nine help articles. Access covers sign-in, changing a password, and inviting a colleague. Billing handles payment, refunds, and billing documents. Integrations covers webhooks, API keys, and exports. Each collection has three articles.</p>
 <p>The assistant returns <strong>one article for the user's next step</strong>. It neither writes a response from several sources nor takes an action. This narrow contract lets us compare the selection with one article ID labeled in advance.</p>
@@ -1971,6 +2027,109 @@ does not satisfy the card constraint, so it appears in <code>irrelevant</code>.
 Editing only <code>query</code> would leave the metrics unchanged. The evaluator
 counts from explicit labels and does not infer which articles the user
 would accept.</p>
+</details>
+<h2 id="routing-exercise">Final exercise. Which route covers both tasks?</h2>
+<p>A new request, F1, contains two tasks.</p>
+<blockquote>
+<p>How do I download last week's weekly sales report as a CSV and give an auditor read-only access?</p>
+</blockquote>
+<p>The results need to tell the user how to download the report for the requested week in the requested format and which role to give the auditor. Write down the two criteria separately. A guide to exporting PDF is relevant to reports, but the selected instructions must satisfy the CSV requirement. The access instructions need to allow viewing and rule out editing.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reports</td>
+<td>CSV export, week selection in the calendar, and a printable copy</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Member roles and invitations by link</td>
+</tr>
+<tr>
+<td>Guides</td>
+<td>Weekly reconciliation with an auditor and receipt retention</td>
+</tr>
+</tbody>
+</table>
+<p><a href="routing_exercise_case.json">The article texts</a> show everything available to search. Read them, choose a route, and predict which tasks it will cover and how many articles it will score. Then decide which route to try if the Guides section is unavailable.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>How it searches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reports</code></td>
+<td>Send the whole request to Reports.</td>
+</tr>
+<tr>
+<td><code>whole</code></td>
+<td>Search Reports and Access with the whole request.</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>Send one subquery to each of those two sections. Keep at most one article from each.</td>
+</tr>
+<tr>
+<td><code>guide</code></td>
+<td>Send the whole request to Guides.</td>
+</tr>
+</tbody>
+</table>
+<p>All routes can return at most two articles. The <code>whole</code> and <code>split</code> routes also score the same six articles. The first scores each article against the complete request. The second scores it against the subquery for its section. They use the word overlap score and tie-break from earlier in the chapter. We supply the subqueries in advance, so the exercise measures the consequences of the route choice.</p>
+<h3 id="run-routing-exercise">Check the route you chose</h3>
+<p><a href="experiment.zip">Download the chapter archive</a>, unpack it in a separate directory, and run the command with Python 3.10 or later. Substitute the route you chose for <code>ROUTE</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>routing_exercise.py<span class="w"> </span>--route<span class="w"> </span>ROUTE<span class="w"> </span>--json
+</code></pre></div>
+<p>Compare <code>returned</code> with <code>hits</code>. The first lists the returned articles. The second identifies which articles count for each task. If a task is uncovered, <code>excluded_by_route</code> identifies tasks whose acceptable articles were all outside the chosen sections. <code>within_scope_but_missing</code> means an acceptable article was a candidate but did not make the results. <code>passes</code> shows the query, ranking order, and matched words for each pass. The runnable data uses the original Russian wording in both editions.</p>
+<details>
+<summary>Answer. Why two links can cover one task</summary>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th style="text-align: right;">Articles scored</th>
+<th>Returned</th>
+<th style="text-align: right;">Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reports</code></td>
+<td style="text-align: right;">3</td>
+<td><code>report-csv</code>, <code>report-window</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td><code>whole</code></td>
+<td style="text-align: right;">6</td>
+<td><code>report-csv</code>, <code>report-window</code></td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td style="text-align: right;">6</td>
+<td><code>report-csv</code>, <code>auditor-view</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td><code>guide</code></td>
+<td style="text-align: right;">2</td>
+<td><code>guide-audit</code></td>
+<td style="text-align: right;">2/2</td>
+</tr>
+</tbody>
+</table>
+<p>Each article returned by the first two routes gives a valid way to get last week's CSV. The <a href="routing_exercise_reference.json">reference labels</a> accept either for <code>export</code>. In <code>reports</code>, the access instructions are outside the candidate set. In <code>whole</code>, they are candidates, but <code>auditor-view</code> matches six words while each of the two CSV articles matches eleven. Both result slots go to the same task.</p>
+<p><strong>If Guides is available</strong>, <code>guide-audit</code> meets both criteria. It covers last week's CSV and the Viewer role. On these fixtures the route needs only two article scores. <strong>If Guides is unavailable</strong>, <code>split</code> sets aside one slot for each task at the same scoring cost as <code>whole</code>. Try both routes and compare what happens to <code>auditor-view</code>.</p>
+<p>The example runs offline. It applies the reference labels after retrieval to check whether the instructions cover both tasks. In a live application, keeping both the results and the per-task coverage makes it possible to tell whether to search another section or change which candidates make the final set.</p>
 </details>
 
 

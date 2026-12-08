@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "id": "export",
+      "accepts": ["report-csv", "report-window", "guide-audit"]
+    },
+    {
+      "id": "audit",
+      "accepts": ["auditor-view", "guide-audit"]
+    }
+  ]
+}
