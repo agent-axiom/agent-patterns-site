@@ -1029,6 +1029,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Which parts of the report can you accept?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Which parts of the report can you accept?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1760,6 +1788,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Which parts of the report can you accept?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Which parts of the report can you accept?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1781,7 +1837,7 @@
 <p>In the first month, customers returned 40 of 1,000 orders. In the second, they returned 60 of 1,200. The assistant's summary reads, “The return rate rose from 4% to 5%, an increase of 1%.” The figures look familiar and the direction is right. It would be easy to approve after a quick read. The difference is one <strong>percentage point</strong>, and the relative increase is <strong>25%</strong>.</p>
 <p>Add a verifier. Repeating the calculation can fix the error. Accepting a plausible explanation can leave one in place. A verifier may even turn a good answer into a bad one. Count both the corrections and the errors introduced during revision.</p>
 <p>In this chapter we process the same drafts in three ways. Leave them as written, recompute the figures in code, then allow one revision by an assistant with access to the original table. Start by defining the metric. Even a flawless calculator can otherwise verify the answer to a different question.</p>
-<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a> · <a href="#reconcile-before-recalculation">Check totals before recalculating</a></p>
+<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a> · <a href="#reconcile-before-recalculation">Check totals before recalculating</a> · <a href="#chapter-exercise">Final exercise</a></p>
 <h2 id="_1">What we are measuring</h2>
 <p>In the practice tables, each return belongs to the order cohort for its month. The observation window is the same length and has closed for both cohorts. That assumption matters. Dividing every return received in June by all June orders would give the wrong rate if some of those returns belonged to May orders.</p>
 <p>Let <code>p0</code> and <code>p1</code> be the return rates for the first and second months. They yield two different measures of change.</p>
@@ -2450,6 +2506,85 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <p>The evaluator compares the displayed figures with the <a href="reconciliation_reference.json">reference</a> after the policy has made its decision. V1 and V3 produce wrong estimates. In V1, the review finds 500 orders, changing the second month's rate from 5% to 4%. In V3, the register had five duplicate return entries. The estimates in V2 and V4 match the figures confirmed later. Their initial status remains <code>provisional</code>. The match is visible in hindsight.</p>
 <p>V6 passes without assumptions. Zero returns on 250 orders gives an initial rate of 0%. We can report an increase of 2 percentage points, and the relative change is undefined. The JSON expresses this as <code>"relative": null</code> inside <code>figures</code>. A stop sets the whole <code>figures</code> field to <code>null</code>. The next step can distinguish a missing report from a report with one undefined statistic.</p>
 <p>Keep those outcomes distinct in the report itself. A provisional estimate can show how sensitive a conclusion is to a disputed denominator. To use the rate in the summary, trace the count to evidence the reader can check, such as a log that identifies the unique orders in the relevant month.</p>
+<h2 id="chapter-exercise">Final exercise. Which parts of the report can you accept?</h2>
+<p>You receive a new draft, K1. Prepare an overall returns summary and a line for the North warehouse. Start by marking up the draft yourself.</p>
+<blockquote>
+<p>The return rate rose from 4% to 6%, an increase of 2%, or 50% relative to the first month. The “missing fasteners” category accounted for the entire increase. The rise was caused by the end of weight checks. At the North warehouse, the second month's return rate was 8%.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Month one</th>
+<th>Month two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall register, totals reconciled with the summary</td>
+<td>600 orders, 24 returns</td>
+<td>600 orders, 36 returns</td>
+</tr>
+<tr>
+<td>Overall register, “missing fasteners” category</td>
+<td>6 returns</td>
+<td>18 returns</td>
+</tr>
+<tr>
+<td>North warehouse register</td>
+<td>100 orders, 4 returns</td>
+<td>Order count missing, 8 returns</td>
+</tr>
+<tr>
+<td>North warehouse preliminary summary</td>
+<td>100 orders, 4 returns</td>
+<td>100 orders, 8 returns</td>
+</tr>
+</tbody>
+</table>
+<p>The overall register records one primary reason per return. The change log says the warehouse stopped weighing packed orders at the start of month two. It contains no records of checks on individual parcels or links to specific returns. <a href="chapter_exercise_case.json">K1 source data</a>.</p>
+<ol>
+<li>Check the overall rates, their difference, and the relative change. Which figures and units would you keep?</li>
+<li>Mark the supported finding. Which part of the draft and which sources would you send to the model? What would you let it return?</li>
+<li>Decide what to do with the North line. Which field and records need checking? Can the overall summary proceed while you wait for that check?</li>
+</ol>
+<h3 id="run-chapter-exercise">Run your decisions</h3>
+<p><a href="experiment.zip">Download the archive</a> and unpack it in a separate directory. Run the command with Python 3.10 or later, replacing <code>FIGURES</code>, <code>EXPLANATION</code>, and <code>NORTH</code> with your choices from the table.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the draft</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall figures</td>
+<td><code>keep</code> or <code>recalculate</code> from the register</td>
+</tr>
+<tr>
+<td>Explanation</td>
+<td><code>keep</code> or <code>edit</code> using the model's scoped revision</td>
+</tr>
+<tr>
+<td>Warehouse line</td>
+<td><code>assume</code> and calculate provisionally, or <code>stop</code> for reconciliation</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>FIGURES<span class="w"> </span>--explanation<span class="w"> </span>EXPLANATION<span class="w"> </span>--north<span class="w"> </span>NORTH
+</code></pre></div>
+<p>Compare the report status with the separate results for <code>Overall</code> and <code>North</code>. Add <code>--json</code> to see the numerical errors, reconciliation issue, and any assumption you chose. After an edit, <code>editor.input</code> shows what the model received. The exercise replays a recorded model reply and runs entirely offline.</p>
+<details>
+<summary>Answer. Preparing the report in two stages</summary>
+<p><strong>Recalculate the overall figures.</strong> The 4% and 6% rates are correct. Their difference is <strong>+2 percentage points</strong>, and the relative increase is <strong>+50%</strong>. If you keep the percent unit and request an edit, the model step waits for verified figures.</p>
+<p><strong>Let the model edit the explanation only.</strong> The category's contribution is supported. On the same 600 orders, returns with missing fasteners rose from 6 to 18. Other returns stayed at 18. The change log establishes when weight checks stopped. Assessing their impact would require evidence about checks on the returned orders. Give the model the recomputed overall summary, the register, and the change log. It returns an explanation and citations. The <a href="chapter_exercise_edit.json">recorded revision</a> keeps the supported finding and removes the causal claim.</p>
+<p><strong>Hold the warehouse line.</strong> The North register lacks the second month's order count. Ask for the number of unique orders from the period closing log. Accept the overall summary while awaiting that count. The script returns <code>partial</code>. With the reconciled data, the same choices yield <code>ready</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop
+python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop<span class="w"> </span>--after-check
+</code></pre></div>
+<p>The <a href="chapter_exercise_after.json">new snapshot</a> establishes 160 orders in place of the preliminary 100. North's month two rate is 8 / 160 = <strong>5%</strong>. Try <code>--north assume</code> with the initial data as well. The script shows 8% as a provisional estimate, and the report stays <code>partial</code>.</p>
+</details>
 <p>What if we need to find the original table first? In <a href="../agent-loop/">Chapter 9, Agent loops and stopping conditions</a>, we start from an old name in a report, follow each rename, and determine when we have reached the authoritative source.</p>
 
 

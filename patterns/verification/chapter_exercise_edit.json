@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-08T22:41:18.484744+00:00",
+  "model": "gpt-6.2-sol",
+  "client": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "max_answer_chars": 640,
+  "record": {
+    "id": "K1",
+    "mode": "scoped",
+    "prompt_sha256": "5ec7d7d15d095e25f8b0b79062a0b9c4dbc5288d14300ca717caa14c98070cdf",
+    "status": "completed",
+    "raw": "{\"explanation\":\"Весь рост доли возвратов пришёлся на категорию «не хватало крепежа». Число заказов и число возвратов по остальным причинам остались прежними.\",\"source_ids\":[\"registry-K1\"]}",
+    "usage": {
+      "input_tokens": 24860,
+      "cached_input_tokens": 4224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 57,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "review": {
+    "sha256": "cf1b837b1c7678236dd86d57b709e959c624e92644e65f9a1a645ebf77113adb",
+    "errors": [],
+    "reason": "Ссылка на registry-K1 подтверждает вклад категории: 6 → 18 при 600 заказах, прочие причины 18 → 18. Правка удаляет неподтверждённую связь с отменой контрольного взвешивания."
+  }
+}
