@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как считать долю возвратов? · Составной инструмент</title>
+  <title>How should we calculate the return rate? · A composite tool</title>
   <style>
     :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
     * { box-sizing: border-box; }
@@ -51,27 +51,27 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 5. Составной инструмент</a>
-  <h1>Как считать долю возвратов?</h1>
-  <p id="intro">Браузер повторяет сохранённые действия агента и рассчитывает тот же показатель через одну составную функцию. Выберите запрос и раскройте вызовы, чтобы посмотреть аргументы и прочитанные данные.</p>
-  <noscript>Для сравнения в браузере включите JavaScript. Python-версию можно скачать из главы.</noscript>
-  <p id="status" role="status">Загрузка журнала и действий агента…</p>
+  <a id="back" href="./">← Chapter 5. A composite tool</a>
+  <h1>How should we calculate the return rate?</h1>
+  <p id="intro">The browser replays the agent's recorded actions and calculates the same metric using one composite function. Select a request, then expand the calls to see their arguments and source data.</p>
+  <noscript>Enable JavaScript for the browser comparison. The chapter also offers a Python download.</noscript>
+  <p id="status" role="status">Loading the log and agent actions…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <div><label for="caseId">Запрос</label><select id="caseId"></select></div>
-      <label class="toggle"><input id="wrongDenominator" type="checkbox"><span>Подменить знаменатель у агента на число оформленных заказов</span></label>
+      <div><label for="caseId">Request</label><select id="caseId"></select></div>
+      <label class="toggle"><input id="wrongDenominator" type="checkbox"><span>Replace the agent's denominator with orders placed</span></label>
     </div>
     <blockquote id="question"></blockquote>
     <div class="comparison">
       <section id="agent" class="branch" aria-labelledby="agentTitle">
-        <h2 id="agentTitle">Несколько вызовов агента</h2>
-        <p class="counts"><span>Внешних вызовов <b class="toolCalls"></b></span><span>Чтений источников <b class="sourceReads"></b></span></p>
-        <div class="result"></div><h3>Действия по порядку</h3><ol class="trace"></ol>
+        <h2 id="agentTitle">Separate agent calls</h2>
+        <p class="counts"><span>External calls  <b class="toolCalls"></b></span><span>Source reads  <b class="sourceReads"></b></span></p>
+        <div class="result"></div><h3>Trace of actions</h3><ol class="trace"></ol>
       </section>
       <section id="composite" class="branch" aria-labelledby="compositeTitle">
-        <h2 id="compositeTitle">Составной инструмент</h2>
-        <p class="counts"><span>Внешних вызовов <b class="toolCalls"></b></span><span>Чтений источников <b class="sourceReads"></b></span></p>
-        <div class="result"></div><h3>Вызов функции и её чтения</h3><ol class="trace"></ol>
+        <h2 id="compositeTitle">Composite tool</h2>
+        <p class="counts"><span>External calls  <b class="toolCalls"></b></span><span>Source reads  <b class="sourceReads"></b></span></p>
+        <div class="result"></div><h3>Function call and internal reads</h3><ol class="trace"></ol>
       </section>
     </div>
     <p id="announce" class="sr" role="status"></p>
@@ -79,14 +79,14 @@
 </main>
 <script type="module">
 const byId = id => document.getElementById(id);
-const fields = {placed: 'оформлено', delivered: 'доставлено', returned: 'с возвратом'};
-const titles = {get_definition: 'Определение показателя', get_counts: 'Данные за период', get_unit: 'Единица измерения', finish: 'Выбор полей для расчёта', get_return_rate: 'Доля возвратов'};
-const statuses = {no_data: 'В журнале нет строк за этот период.', unsupported_grain: 'Функция возвращает только общий показатель. Разбивка по каналам недоступна.'};
+const fields = {placed: 'placed', delivered: 'delivered', returned: 'returned'};
+const titles = {get_definition: 'Metric definition', get_counts: 'Counts for the period', get_unit: 'Unit of measure', finish: 'Fields selected for the calculation', get_return_rate: 'Return rate'};
+const statuses = {no_data: 'No log rows for this period.', unsupported_grain: 'This function only returns an overall metric. A channel breakdown is unavailable.'};
 
 function readTool(data, name, args) {
   if (name === 'get_definition') return data.definitions[args.metric];
   if (name === 'get_unit') return data.units[args.unit_id];
-  if (name !== 'get_counts') throw Error('Неизвестный инструмент');
+  if (name !== 'get_counts') throw Error('Unknown tool');
   const groups = new Map();
   for (const row of data.rows.filter(row => row.period === args.period)) {
     const group = args.group_by === 'total' ? 'Все каналы' : row.channel;
@@ -120,14 +120,14 @@ function run(data, item, steps, inject, compound) {
   const trace = [], observations = {};
   function read(name, args) {
     const result = readTool(data, name, args);
-    if (result === undefined) throw Error(`Нет данных справочника для ${name}`);
-    const step = {name, args, result, kind: compound ? 'Внутреннее чтение' : 'Внешний вызов'};
+    if (result === undefined) throw Error(`No catalog data for ${name}`);
+    const step = {name, args, result, kind: compound ? 'Internal read' : 'External call'};
     trace.push(step); observations[name] = step;
     return result;
   }
   let result;
   if (compound) {
-    const entry = {name: 'get_return_rate', args: {period: item.period, group_by: item.group_by}, kind: 'Внешний вызов'};
+    const entry = {name: 'get_return_rate', args: {period: item.period, group_by: item.group_by}, kind: 'External call'};
     trace.push(entry);
     if (item.group_by !== 'total') {
       result = {status: 'unsupported_grain', period: item.period, group_by: item.group_by, snapshot: null, version: null, numerator_key: null, denominator_key: null, unit: null, values: []};
@@ -144,10 +144,10 @@ function run(data, item, steps, inject, compound) {
       const args = {...step.args};
       if (inject) args.denominator = 'placed';
       result = calculate(observations, args, data);
-      trace.push({name: step.name, args, result, kind: 'Завершение расчёта без вызова инструмента'});
+      trace.push({name: step.name, args, result, kind: 'Finish the calculation without a tool call'});
       break;
     }
-    if (!result) throw Error('В записи отсутствует команда finish');
+    if (!result) throw Error('The recording has no finish action');
   }
   const reads = trace.filter(step => ['get_definition', 'get_counts', 'get_unit'].includes(step.name)).length;
   return {trace, result, reads, calls: compound ? 1 : reads, definition: observations.get_definition?.result, unit: observations.get_unit?.result};
@@ -163,17 +163,18 @@ function showResult(r, definition, unit) {
   if (r.status === 'unsupported_grain') { block.append(node('p', statuses[r.status], 'value')); return block; }
   if (r.status === 'no_data') block.append(node('p', statuses[r.status], 'value'));
   for (const row of r.values) {
-    const value = row.value === null ? 'Доля не определена' : `${row.value.toLocaleString('ru-RU',{maximumFractionDigits:unit.decimals})} ${r.unit}`;
-    const line = node('p', `${row.channel} · ${value}`, 'value');
+    const value = row.value === null ? 'Rate undefined' : `${row.value.toLocaleString('en-US',{maximumFractionDigits:unit.decimals})} ${r.unit}`;
+    const channelLabel = { 'Все каналы': 'All channels', 'Сайт': 'Website', 'Маркетплейс': 'Marketplace' }[row.channel] ?? row.channel;
+    const line = node('p', `${channelLabel} · ${value}`, 'value');
     line.dataset.group = row.channel;
     line.dataset.value = row.value === null ? '' : row.value;
     block.append(line);
-    block.append(node('p', `${fields[r.numerator_key]} ${row.numerator} / ${fields[r.denominator_key]} ${row.denominator}${row.denominator === 0 ? ' · деление на ноль' : ` × ${unit.multiplier}`}`, 'proof'));
+    block.append(node('p', `${fields[r.numerator_key]} ${row.numerator} / ${fields[r.denominator_key]} ${row.denominator}${row.denominator === 0 ? ' · division by zero' : ` × ${unit.multiplier}`}`, 'proof'));
   }
   if (r.denominator_key !== definition.denominator || r.numerator_key !== definition.numerator) {
-    block.append(node('p',`Выбор полей расходится с определением ${r.version}. В нём знаменатель — ${fields[definition.denominator]}.`, 'warning'));
+    block.append(node('p',`Field selection differs from definition ${r.version}. The defined denominator is ${fields[definition.denominator]}.`, 'warning'));
   }
-  block.append(node('p', `${r.period} · срез ${r.snapshot} · определение ${r.version} · единица ${r.unit}`, 'meta'));
+  block.append(node('p', `${r.period} · cutoff ${r.snapshot} · definition ${r.version} · unit ${r.unit}`, 'meta'));
   return block;
 }
 function traceItem(step) {
@@ -196,18 +197,18 @@ function render(id, run, reference) {
   outcome.dataset.status = run.result.status;
   const matches = matchesExpected(run.result, reference);
   outcome.dataset.matches = String(matches);
-  outcome.replaceChildren(showResult(run.result, run.definition, run.unit), node('p', matches ? 'Ответ совпал с эталоном.' : 'Ответ расходится с эталоном.', matches ? 'meta' : 'warning'));
+  outcome.replaceChildren(showResult(run.result, run.definition, run.unit), node('p', matches ? 'The result matches the reference.' : 'The result differs from the reference.', matches ? 'meta' : 'warning'));
   parent.querySelector('.trace').replaceChildren(...run.trace.map(traceItem));
 }
 async function load(file) {
   const response = await fetch(file);
-  if (!response.ok) throw Error(`Не удалось загрузить ${file}`);
+  if (!response.ok) throw Error(`Could not load ${file}`);
   return response.json();
 }
 try {
   const [data, decisions, expected] = await Promise.all([load('data.json'), load('decisions.json'), load('expected.json')]);
   const picker = byId('caseId'), toggle = byId('wrongDenominator');
-  picker.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${item.period} · ${item.group_by === 'total' ? 'все каналы' : 'по каналам'}`, item.id)));
+  picker.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${item.period} · ${item.group_by === 'total' ? 'all channels' : 'by channel'}`, item.id)));
   function update() {
     const item = data.cases.find(entry => entry.id === picker.value);
     byId('question').textContent = item.question;
@@ -216,12 +217,12 @@ try {
     const scope = agent.trace.filter(step => step.name === 'get_counts').at(-1).args;
     render('agent', agent, reference);
     render('composite', run(data, scope, [], false, true), reference);
-    byId('announce').textContent = `Результаты для ${item.id} обновлены. ${toggle.checked ? 'У агента изменён знаменатель.' : 'Использованы сохранённые действия агента.'}`;
+    byId('announce').textContent = `Results for ${item.id} updated. ${toggle.checked ? 'Agent denominator changed.' : 'Using the recorded agent actions.'}`;
   }
   picker.onchange = update; toggle.onchange = update; update();
   byId('experiment').hidden = false; byId('status').hidden = true;
 } catch (error) {
-  byId('status').textContent = `Не удалось выполнить пример. ${error.message}. Для запуска без сети скачайте Python-версию из главы.`;
+  byId('status').textContent = `Could not run the example. ${error.message}. Download the Python version from the chapter for an offline run.`;
 }
 </script>
 </body>

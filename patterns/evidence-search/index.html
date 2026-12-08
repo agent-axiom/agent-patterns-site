@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/evidence-search/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>10. Поиск доказательств и ответ со ссылками - Паттерны проектирования ИИ-агентов</title>
+        <title>10. Finding Evidence and Citing Sources - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#10" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              10. Поиск доказательств и ответ со ссылками
+              10. Finding Evidence and Citing Sources
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/evidence-search/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -565,7 +595,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -593,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -630,7 +660,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -648,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -660,7 +690,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -669,7 +699,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -677,7 +707,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что должно стоять за ответом «да»
+        What evidence do we need to answer “yes”?
       
     </span>
   </a>
@@ -688,7 +718,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        На что потратить второе чтение
+        What should we use the second read for?
       
     </span>
   </a>
@@ -699,19 +729,19 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Пять заявок при одном лимите
+        Five requests under the same limit
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Пять заявок при одном лимите">
+    <nav class="md-nav" aria-label="Five requests under the same limit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#e5-stop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E5. Что ответить, если приложение недоступно?
+        E5. What can we say if the appendix is unavailable?
       
     </span>
   </a>
@@ -727,7 +757,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Верное число с неверной ссылкой
+        The right number with the wrong citation
       
     </span>
   </a>
@@ -738,7 +768,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что ответила модель по тем же фрагментам
+        How the model answered from the same excerpts
       
     </span>
   </a>
@@ -749,7 +779,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример
+        Runnable example
       
     </span>
   </a>
@@ -779,7 +809,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -807,7 +837,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -835,7 +865,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -863,7 +893,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -891,7 +921,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -919,7 +949,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -947,7 +977,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -975,7 +1005,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1010,7 +1040,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1036,7 +1066,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1045,7 +1075,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1053,7 +1083,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что должно стоять за ответом «да»
+        What evidence do we need to answer “yes”?
       
     </span>
   </a>
@@ -1064,7 +1094,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        На что потратить второе чтение
+        What should we use the second read for?
       
     </span>
   </a>
@@ -1075,19 +1105,19 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Пять заявок при одном лимите
+        Five requests under the same limit
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Пять заявок при одном лимите">
+    <nav class="md-nav" aria-label="Five requests under the same limit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#e5-stop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E5. Что ответить, если приложение недоступно?
+        E5. What can we say if the appendix is unavailable?
       
     </span>
   </a>
@@ -1103,7 +1133,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Верное число с неверной ссылкой
+        The right number with the wrong citation
       
     </span>
   </a>
@@ -1114,7 +1144,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что ответила модель по тем же фрагментам
+        How the model answered from the same excerpts
       
     </span>
   </a>
@@ -1125,7 +1155,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример
+        Runnable example
       
     </span>
   </a>
@@ -1149,71 +1179,71 @@
 
 
 
-<h1 id="10">Глава 10. Поиск доказательств и ответ со ссылками</h1>
-<p>«Наш магазин в пилотной группе. Сегодня восьмой день после закрытия отчёта. Мы ещё можем запросить повторную выгрузку?» В регламенте мелькают три числа. В основном тексте стоит пять дней. В одном приложении — семь, в другом — десять. Какое число должен назвать помощник, если магазин подал заявку по второй редакции?</p>
-<p>Откройте сценарий <strong>E2</strong> с лимитом в два чтения. Сравните, какой документ каждая стратегия открыла вторым. Один помощник добрался до прежней редакции приложения, другой — до действующей. В обоих случаях перед глазами уже есть два настоящих пункта регламента. Ответить «да» с опорой на прочитанное может только второй. <a href="playground.html">Запустить сравнение в браузере</a></p>
-<h2 id="_1">Что должно стоять за ответом «да»</h2>
-<p>Для магазина достаточно одной фразы. Для разработчика в ней скрыты три утверждения, и проверять их удобно по отдельности.</p>
+<h1 id="10">Chapter 10. Finding evidence and answering with citations</h1>
+<p>“Our store is in the pilot group. Today is the eighth day since the report closed. Can we request another export?” Three numbers appear in the policy. The main text says five days. One appendix says seven, and another says ten. Which number should the assistant give if version 2 applies to the request?</p>
+<p>Open <strong>E2</strong> with a two-read limit. Compare the second document that each strategy opens. One assistant reaches an earlier version of the appendix. The other reaches the current version. Both have read two genuine sections of the policy. Only the second can answer “yes” from what it has read. <a href="playground.html">Run the comparison in your browser</a></p>
+<h2 id="_1">What evidence do we need to answer “yes”?</h2>
+<p>The store needs one sentence. For the developer, it contains three claims worth checking separately.</p>
 <table>
 <thead>
 <tr>
-<th>Что утверждает помощник</th>
-<th>Чем это можно подтвердить</th>
+<th>What the assistant claims</th>
+<th>What supports it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>День закрытия отчёта считается днём 0, дальше идут календарные дни.</td>
-<td>Так определён отсчёт в <a href="sources.html#base-v2">§ 4 второй редакции</a>.</td>
+<td>The report’s closing date is day 0, and the days that follow are calendar days.</td>
+<td><a href="sources.html#base-v2">§ 4 in version 2</a> defines the count this way.</td>
 </tr>
 <tr>
-<td>Пилотному магазину отведён срок по день 10 включительно.</td>
-<td>Граница указана в <a href="sources.html#app-v2">пункте 2 приложения А второй редакции</a>.</td>
+<td>A pilot store has until day 10 inclusive.</td>
+<td><a href="sources.html#app-v2">Section 2 of Appendix A in version 2</a> gives the boundary.</td>
 </tr>
 <tr>
-<td>Магазин обратился вовремя.</td>
-<td>День 8 и принадлежность к пилоту сообщил сам магазин. Чтобы применить правило к этим сведениям, нужны <a href="sources.html#base-v2">порядок отсчёта</a> и <a href="sources.html#app-v2">граница для пилота</a>.</td>
+<td>The store is within the deadline.</td>
+<td>The store supplied day 8 and its pilot status. Applying the policy requires the <a href="sources.html#base-v2">counting rule</a> and the <a href="sources.html#app-v2">pilot deadline</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>В основном тексте есть точный адрес исключения, но само число там не приведено. При одном прочитанном параграфе помощник уже может объяснить, с какого дня идёт отсчёт, и указать, какой документ ему нужен. Если на этом шаге взять общий срок в пять дней, магазин получит необоснованный отказ. Если взять семь дней из прежнего приложения, ссылка будет открываться, а вывод всё равно окажется ошибочным. <a href="sources.html#base-v2">Общее правило</a> · <a href="sources.html#app-v1">Прежнее приложение</a></p>
-<h2 id="_2">На что потратить второе чтение</h2>
-<p>Обе стратегии работают с одним учебным корпусом. Поисковый индекс принимает список терминов и возвращает адреса. Чем больше разных терминов совпало с метками фрагмента, тем выше его место. При равенстве сохраняется порядок фрагментов в корпусе. Текст и факты доступны после открытия документа. Даже попытка открыть недоступный пункт расходует одно чтение. Число запросов к индексу считаем отдельно.</p>
-<p>Чтобы сравнить именно выбор источников, вопрос уже разобран на группу, редакцию, день обращения и поисковые термины. У прочитанного пункта есть текст и вручную выделенные поля. Поэтому здесь можно сменить способ поиска и получить воспроизводимую разницу, не зависящую от того, как модель распознала слово «пилот».</p>
-<p>У E2 исходные термины — <code>повтор</code>, <code>выгрузка</code>, <code>срок</code>, <code>пилот</code>. По три совпадения набирают основной параграф второй редакции и старое приложение. Действующее приложение, у которого в индексе стоят метки <code>пилот</code> и <code>прил-а2-v2</code>, попадает на третье место. Оба помощника начинают с одного и того же § 4. Следующее открытие они выбирают по-разному. <a href="data.json">Корпус, метки и вопросы</a></p>
+<p>The main text gives the exact address of the exception and leaves the number to the appendix. After reading one section, the assistant can explain where the count starts and name the document it needs. Using the general five-day deadline at this point would wrongly reject the request. Taking the seven-day limit from the earlier appendix would give the reader a working citation and still produce a wrong answer. <a href="sources.html#base-v2">General rule</a> · <a href="sources.html#app-v1">Earlier appendix</a></p>
+<h2 id="_2">What should we use the second read for?</h2>
+<p>Both strategies work with the same teaching corpus. The search index takes a list of terms and returns document IDs. An excerpt ranks higher when more distinct terms match its tags. Ties follow the order of the excerpts in the corpus. The text and facts are available once the executor opens the document. An attempt to open an unavailable section still costs one read. We count index queries separately.</p>
+<p>To compare the choice of evidence, we have already parsed the store’s question into group, policy version, day of request, and search terms. Each excerpt has text and manually extracted fields. This lets us change the retrieval strategy and reproduce the difference independently of how a model interprets the word “pilot.”</p>
+<p>The initial terms in E2 are <code>повтор</code>, <code>выгрузка</code>, <code>срок</code>, and <code>пилот</code> (repeat, export, deadline, and pilot). The main section of version 2 and the old appendix each match three terms. The current appendix, tagged <code>пилот</code> and <code>прил-а2-v2</code>, ranks third. Both assistants start with the same § 4. They choose the next document differently. <a href="data.json">Corpus, tags, and questions</a></p>
 <table>
 <thead>
 <tr>
-<th>После чтения § 4</th>
-<th>Однократный поиск</th>
-<th>Повторный поиск</th>
+<th>After reading § 4</th>
+<th>Single search</th>
+<th>Follow-up search</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Как выбираем следующий фрагмент?</td>
-<td>Берём следующий адрес из исходной выдачи.</td>
-<td>В § 4 встретился адрес <code>прил-а2-v2</code>. Ищем этот термин и поднимаем найденный пункт в начало очереди.</td>
+<td>How do we choose the next excerpt?</td>
+<td>Take the next ID in the initial results.</td>
+<td>§ 4 cites <code>прил-а2-v2</code>. Search for that term and move the matching section to the front of the queue.</td>
 </tr>
 <tr>
-<td>Что открылось?</td>
-<td>Приложение с числом 7. В самом пункте указана редакция 1.</td>
-<td>Приложение с числом 10 для пилотной группы редакции 2.</td>
+<td>What did we open?</td>
+<td>The appendix that says seven days. The section identifies itself as version 1.</td>
+<td>The version 2 appendix, which says ten days for the pilot group.</td>
 </tr>
 <tr>
-<td>Что отвечаем магазину?</td>
-<td>Известно начало отсчёта. Чтобы определить, успел ли магазин, нужен п. 2 приложения к редакции 2.</td>
-<td>Магазин успел. День 8 попадает в интервал по день 10 включительно.</td>
+<td>What do we tell the store?</td>
+<td>The start of the count is known. We need section 2 of the version 2 appendix to decide whether the request is in time.</td>
+<td>The store is in time. Day 8 falls within the period through day 10 inclusive.</td>
 </tr>
 <tr>
-<td>Сколько работы потребовалось?</td>
-<td>Один запрос к индексу, два чтения.</td>
-<td>Два запроса к индексу, два чтения.</td>
+<td>How much work did it take?</td>
+<td>One query to the index and two reads.</td>
+<td>Two queries to the index and two reads.</td>
 </tr>
 </tbody>
 </table>
-<p>Здесь пересмотр поиска имеет наблюдаемую причину. Помощник знает группу магазина, прочёл применимый § 4 и обнаружил, что в нём отсутствует одно нужное значение. В тексте есть адрес, по которому за этим значением стоит пойти. Поиск с уточнением делает ещё один запрос, только если осталось чтение и этого адреса не было в исходном запросе. Уже открытые пункты из очереди исключаются. Когда собраны основания и для отсчёта, и для срока, обе стратегии останавливаются.</p>
-<p>Если открыть Python в каталоге распакованного примера, момент смены запроса можно увидеть отдельно. Первый вызов к индексу возвращает адреса. Только после чтения § 4 в программе появляется термин для второго запроса.</p>
+<p>The reason to revise the search is visible in the trace. The assistant knows the store’s group, has read the applicable § 4, and sees that one required value is missing. The excerpt gives the address to look up that value. The follow-up strategy makes a second query only if a read remains and that address was absent from the initial query. It removes already opened sections from the queue. Both strategies stop once they have evidence for the counting rule and deadline.</p>
+<p>In Python, from the extracted example directory, you can isolate the moment the query changes. The first call to the index gives document IDs. The term for the second query becomes available only after reading § 4.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Library</span>
@@ -1225,84 +1255,84 @@
 <span class="n">paragraph</span> <span class="o">=</span> <span class="n">library</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">hits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="k">assert</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">"facts"</span><span class="p">][</span><span class="s2">"pilot_ref"</span><span class="p">]])</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"app-v2"</span><span class="p">]</span>
 </code></pre></div>
-<p>Попробуйте на E2 лимиты <strong>один</strong>, <strong>два</strong> и <strong>три</strong>. При одном чтении обе стратегии узнают только порядок отсчёта. При двух дополнительный запрос меняет ответ. При трёх однократный поиск сам доходит до действующего приложения, а повторный заканчивает после двух чтений. Какой вариант дешевле в вашем сервисе, зависит от стоимости обращения к индексу и открытия документа. Время и денежные затраты этот опыт не измеряет.</p>
+<p>Try read budgets of <strong>one</strong>, <strong>two</strong>, and <strong>three</strong> for E2. With one read, both strategies learn the counting rule. With two reads, the follow-up query changes the answer. With three reads, the single search reaches the current appendix, while the follow-up strategy finishes after two. The cheaper choice in your service depends on the costs of querying the index and opening a document. The experiment counts operations. It does not measure time or money.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/evidence-search.svg"><img alt="Пилотный магазин обратился на восьмой день. В обоих вариантах первым прочли § 4 редакции 2. Второй фрагмент из исходной выдачи относится к редакции 1. Поиск по ссылке из § 4 приводит к действующему приложению, где указан срок до десятого дня включительно." src="../../assets/figures/evidence-search.svg" /></a></p>
+<p><a href="../../assets/figures/evidence-search.svg"><img alt="The pilot store requests an export on day eight. Both strategies begin with § 4 of version 2. The second excerpt from the initial results belongs to version 1. Searching for the reference from § 4 leads to the current appendix, which sets the deadline through day ten inclusive." src="../../assets/figures/evidence-search.svg" /></a></p>
 </div>
-<figcaption>В E2 обе стратегии открыли по два документа. Ответ магазину изменился из-за того, как выбрали второй. <span class="diagram-files"><a href="../../assets/figures/evidence-search.svg">Увеличить схему</a> · <a download="evidence-search.excalidraw" href="../../assets/figures/evidence-search.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>In E2, both strategies open two documents. The answer changes with the choice of the second document. <span class="diagram-files"><a href="../../assets/figures/evidence-search.svg">Enlarge diagram</a> · <a download="evidence-search.excalidraw" href="../../assets/figures/evidence-search.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_3">Пять заявок при одном лимите</h2>
-<p>В каждой ячейке указан результат и фактическое число чтений при разрешённых двух. «Частично» означает, что подтверждён порядок отсчёта, а решение о сроке осталось открытым.</p>
+<h2 id="_3">Five requests under the same limit</h2>
+<p>Each cell shows the result and the reads actually used out of the two allowed. “Partial” means the counting rule is confirmed and the deadline decision remains open.</p>
 <table>
 <thead>
 <tr>
-<th>Заявка</th>
-<th>Однократный поиск</th>
-<th>Повторный поиск</th>
+<th>Request</th>
+<th>Single search</th>
+<th>Follow-up search</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>E1. Общие условия, день 8</td>
-<td>Опоздал, 1</td>
-<td>Опоздал, 1</td>
+<td>E1. General terms, day 8</td>
+<td>Late, 1</td>
+<td>Late, 1</td>
 </tr>
 <tr>
-<td>E2. Пилот, день 8</td>
-<td>Частично, 2</td>
-<td>Успел, 2</td>
+<td>E2. Pilot, day 8</td>
+<td>Partial, 2</td>
+<td>In time, 2</td>
 </tr>
 <tr>
-<td>E3. Пилот, день 10, в запросе указаны параграф и приложение</td>
-<td>Успел, 2</td>
-<td>Успел, 2</td>
+<td>E3. Pilot, day 10, both the section and appendix named in the query</td>
+<td>In time, 2</td>
+<td>In time, 2</td>
 </tr>
 <tr>
-<td>E4. Старая заявка, редакция 1, пилот, день 8</td>
-<td>Опоздал, 2</td>
-<td>Опоздал, 2</td>
+<td>E4. Earlier request, version 1, pilot, day 8</td>
+<td>Late, 2</td>
+<td>Late, 2</td>
 </tr>
 <tr>
-<td>E5. Как E2, но действующее приложение недоступно</td>
-<td>Частично, 2</td>
-<td>Частично, 2</td>
+<td>E5. Same as E2, with the current appendix unavailable</td>
+<td>Partial, 2</td>
+<td>Partial, 2</td>
 </tr>
 </tbody>
 </table>
-<p>В <strong>E3</strong> обе стратегии делают по одному запросу к индексу. Магазин уже указал нужный адрес, а слово «включительно» в приложении решает вопрос о десятом дне. В <strong>E4</strong> прежнее приложение впервые становится правильным основанием. Для разбора исторической заявки действует именно редакция с семидневным сроком. <a href="sources.html#app-v1">Приложение редакции 1</a></p>
-<h3 id="e5-stop">E5. Что ответить, если приложение недоступно?</h3>
-<p>Магазин из пилотной группы обратился на восьмой день. При лимите в два чтения обе стратегии открыли § 4 второй редакции. Однократный поиск затем прочёл старое приложение, где указан срок семь дней. Повторный поиск нашёл пункт действующей редакции, но открыть его не удалось. Какой из двух ответов вы отправили бы магазину?</p>
+<p>In <strong>E3</strong> each strategy makes one index query. The right reference is already in the store’s request, and “inclusive” settles the question about day 10. In <strong>E4</strong> the earlier appendix is the right source. The historical request falls under the version with the seven-day deadline. <a href="sources.html#app-v1">Version 1 appendix</a></p>
+<h3 id="e5-stop">E5. What can we say if the appendix is unavailable?</h3>
+<p>A pilot store asked on day eight. With a two-read limit, both strategies opened § 4 of version 2. The single search then read the earlier appendix, which says seven days. The follow-up search found the current section but could not open it. Which answer would you send the store?</p>
 <ol>
-<li>«По § 4 день закрытия отчёта считается днём 0. Чтобы проверить, успели ли вы на восьмой день, пришлите, пожалуйста, пункт 2 приложения А ко второй редакции».</li>
-<li>«Для пилотных магазинов срок семь дней. Вы обратились на восьмой день и уже опоздали».</li>
+<li>“Under § 4, the day the report closed counts as day 0. Please send section 2 of Appendix A to version 2 so we can determine whether day eight was within the deadline.”</li>
+<li>“Pilot stores have seven days. Your request on day eight was late.”</li>
 </ol>
-<p>Первый ответ сообщает то, что удалось проверить, и называет недостающий пункт. Во втором семь дней взяты из первой редакции. Для исторической заявки E4 этот срок годился. Применив его к E5, помощник отказал бы магазину по сроку из устаревшей редакции. <a href="sources.html#base-v2">§ 4 второй редакции</a> · <a href="sources.html#app-v1">Приложение первой редакции</a></p>
-<p>Проверьте E5 в распакованном <a href="experiment.zip">примере</a>.</p>
+<p>The first answer tells the store what we have verified and names the missing section. The seven days in the second answer come from version 1. That deadline was valid for the historical request E4. Applying it to E5 would reject the store’s request under an outdated version. <a href="sources.html#base-v2">§ 4 of version 2</a> · <a href="sources.html#app-v1">Version 1 appendix</a></p>
+<p>Run E5 from the extracted <a href="experiment.zip">example</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
-<p>При обоих лимитах каждая стратегия прочитала <strong>1 из 2</strong> обязательных источников. Подтверждено <strong>1 из 1</strong> высказанных утверждений — о начале отсчёта. Поэтому в выводе одновременно стоят «Подтверждённые утверждения: 1/1» и «Полный ответ верен: нет». Даже четыре чтения не открывают нужный пункт. Оставить вопрос о сроке открытым здесь обоснованно. В журнале программа указывает причину завершения поиска — исчерпан лимит чтений. Обоснованность ответа магазину мы оцениваем отдельно, по тому, что помощник успел прочитать.</p>
-<h2 id="_4">Верное число с неверной ссылкой</h2>
-<p>Вернитесь к <strong>E2</strong>, оставьте два чтения и включите подмену ссылки. У повторного поиска текст про десять дней сохранится. Откройте ссылку рядом с этим утверждением. Она приведёт к § 4, где написано пять дней для магазинов на общих условиях и дан адрес приложения для пилота. Читатель не сможет проверить по этой ссылке число десять. <a href="sources.html#base-v2">Проверить § 4</a></p>
-<p>Поиск по-прежнему добыл <strong>2 из 2</strong> нужных источников. Все три значения в ответе верны. Но ссылки подтверждают только <strong>2 из 3</strong> утверждений. У однократного поиска без подмены картина обратная — подтверждено <strong>1 из 1</strong> высказанного утверждения, а решения для магазина нет. Если смотреть только на долю подкреплённых фраз, частичный ответ покажется безупречным. Поэтому рядом выводим полноту собранных источников, правильность полного ответа и поддержку каждого высказанного утверждения.</p>
-<p>Авторы ALCE отдельно оценивали правильность ответа и качество цитирования. В нашем опыте можно обойтись ручной разметкой трёх утверждений. Для каждого заранее заданы значение и достаточный набор адресов. Проверяющая функция сверяет их после прогона и удостоверяется, что исполнитель действительно прочёл указанные пункты. Для начала отсчёта сравнивается поле <code>clock</code> со значением <code>close</code>. Календарные дни и день 0 зафиксированы в тексте обеих редакций и отдельно в этом опыте не варьируются. Такая строгая проверка подходит для малого корпуса с известными основаниями. Если тот же факт подтверждают несколько взаимозаменяемых документов, в разметке придётся учесть и их. <a href="https://aclanthology.org/2023.emnlp-main.398/">Статья об ALCE</a> · <a href="experiment.py">Код проверки</a></p>
-<h2 id="_5">Что ответила модель по тем же фрагментам</h2>
-<p>Двум независимым собеседникам в Codex дали один вопрос E2. Каждый получил ровно два текста, которые открыла его стратегия, и просьбу сослаться на основания. Первый ответил, что для решения нужен п. 2 приложения к редакции 2. Число семь он упомянул только с оговоркой, что оно относится к прежней редакции. Второй ответил «Да, вы укладываетесь в срок», а в следующих двух предложениях сослался на десятый день и порядок отсчёта.</p>
-<p>Если в интерфейсе магазин увидит только первую фразу второго ответа, обе ссылки потеряются. При выводе короткого решения можно поставить рядом с ним обе опоры, а подробное объяснение оставить ниже. Два сохранённых ответа позволяют разобрать эту деталь оформления. Числа в таблице получены отдельным воспроизводимым опытом, в котором выбор документа и сборку ответа выполняет код. <a href="readers.json">Инструкция и дословные ответы модели</a></p>
-<h2 id="_6">Запускаемый пример</h2>
-<p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Запустите команды из каталога с файлами. Достаточно Python 3.12 и стандартной библиотеки. Программа работает без сети и ключей API, а команда <code>--source</code> показывает тот же фрагмент, который открывается по ссылке на сайте.</p>
+<p>With either limit, each strategy reads <strong>1 of 2</strong> required sources. It supports <strong>1 of 1</strong> claims made, the one about when counting starts. So the output reports both “Supported claims: 1/1” and “Complete answer correct: no.” Even four reads fail to open the needed section. The incomplete answer is justified here. The program logs the reason the search ended, which is that the read limit was exhausted. We assess whether the answer is justified separately, based on the documents the assistant was able to read.</p>
+<h2 id="_4">The right number with the wrong citation</h2>
+<p>Return to <strong>E2</strong>, leave the budget at two reads, and enable the citation override. The follow-up search still says ten days. Open the link next to that claim. It leads to § 4, which gives five days for stores under the general terms and names the appendix for the pilot. That link does not let the reader verify the ten-day limit. <a href="sources.html#base-v2">Read § 4</a></p>
+<p>The search still found <strong>2 of 2</strong> required sources. All three values in the answer are correct, but the citations support only <strong>2 of 3</strong> claims. The single search without the override has the opposite profile. It supports <strong>1 of 1</strong> claims made and gives the store no decision. Judged solely by the share of supported statements, the partial answer would look perfect. We therefore report the completeness of the evidence, whether the complete answer is correct, and whether each claim has support.</p>
+<p>The authors of ALCE evaluated answer correctness and citation quality separately. In this experiment we can annotate three claims by hand. For each one we give its value and a sufficient set of source IDs in advance. The grader checks them after the run and verifies that the executor actually read the cited sections. The start of the count is represented by <code>clock</code> with the value <code>close</code>. The two versions agree on calendar days and day 0, and those details are fixed in this experiment. This exact check fits a small corpus with known evidence. If interchangeable documents support the same fact, the annotations need to account for them too. <a href="https://aclanthology.org/2023.emnlp-main.398/">ALCE paper</a> · <a href="experiment.py">Evaluation code</a></p>
+<h2 id="_5">How the model answered from the same excerpts</h2>
+<p>Two independent assistants in Codex received the same E2 question. Each received the exact two excerpts opened by its strategy and a request to cite its evidence. The first said a decision required section 2 of the version 2 appendix. It mentioned seven days only to identify the earlier version. The second answered “Yes, you are within the deadline,” and used the next two sentences to cite the tenth day and the counting rule.</p>
+<p>If the interface shows the store only the opening sentence, both citations disappear. Put both references with the short decision and keep the fuller explanation below it. The two recorded answers illustrate this presentation issue. The numerical results in the table come from the separate reproducible experiment, where code chooses the documents and assembles the answer. <a href="readers.json">Instructions and verbatim model answers</a></p>
+<h2 id="_6">Runnable example</h2>
+<p>Download and extract the <a href="experiment.zip">Python example</a>, then run these commands from its directory. Python 3.12 and the standard library are enough. The program runs without network access or API keys. The <code>--source</code> command displays the same excerpt as the corresponding link on the site.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>base-v2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>app-v2
 </code></pre></div>
-<p>Для собственного опыта оставьте заявку E2, день обращения и бюджет прежними. Измените только поисковые термины — предположим, что оператор уже выписал адреса параграфа и приложения. В файле <code>data.json</code> замените массив <code>query</code> у E2 на <code>["регламент-v2", "прил-а2-v2"]</code> и сохраните копию как <code>exact-query.json</code>.</p>
+<p>For your own comparison, leave the E2 request, its date, and its budget unchanged. Change only the search terms. Suppose the operator already noted the IDs for the main section and the appendix. In <code>data.json</code>, replace E2’s <code>query</code> array with <code>["регламент-v2", "прил-а2-v2"]</code> and save a copy as <code>exact-query.json</code>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
-<p>Теперь обе стратегии за один запрос откроют одни и те же два пункта и придут к одному выводу. Так можно решить, какое изменение нужно своему помощнику. Если номер документа обычно приходит в заявке, стоит передать его уже в первый запрос. Если адрес появляется только в прочитанном тексте, оставьте одно чтение для поиска по этой ссылке. В журнале сохраняйте и выдачу, и факт открытия, и адрес рядом с каждым выводом. Тогда по жалобе магазина можно будет установить, где именно потерялось исключение.</p>
-<p>В регламенте было важно найти нужный пункт. А если оговорка уже прозвучала и потерялась при передаче переписки следующему помощнику? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
+<p>Now both strategies open the same two sections in one index query and reach the same conclusion. This tells you where to change your own assistant. When a document ID usually arrives with the request, pass it in the first query. When the address appears only in the first document, reserve a read for following it. Log the search results, which sources actually opened, and the address cited for each claim. Then a store’s complaint can be traced to the step where the exception disappeared.</p>
+<p>The policy example depended on finding the right section. In the next case, the customer has already stated the exception, and it gets lost when we pass the conversation to another assistant. <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 
 
@@ -1326,7 +1356,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<spa
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1358,7 +1388,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<spa
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

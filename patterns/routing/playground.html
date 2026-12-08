@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как маршрутизатор теряет статью · Глава 3</title>
+  <title>How routing loses an article · Chapter 3</title>
   <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
   <style>
     .routing-controls { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
@@ -35,34 +35,34 @@
 </head>
 <body>
 <main class="wrap">
-  <nav class="topnav" aria-label="Навигация по книге"><a href="./">← Глава 3. Маршрутизация запросов</a></nav>
+  <nav class="topnav" aria-label="Book navigation"><a href="./">← Chapter 3. Request Routing</a></nav>
   <header class="lab-header">
-    <h1>Как маршрутизатор теряет статью</h1>
-    <p>Один запрос, девять статей, три способа выбрать раздел. Поменяйте маршрут и посмотрите, на каком шаге меняется ответ.</p>
+    <h1>How routing loses an article</h1>
+    <p>One query, nine articles, three ways to route it. Switch routes and see where selection changes. The example uses the original Russian test queries and matched words.</p>
   </header>
-  <p id="loading" class="status" role="status" hidden>Загружаем результаты опыта…</p>
+  <p id="loading" class="status" role="status" hidden>Loading the results…</p>
   <div id="load-error" class="panel error" role="alert" hidden>
-    <p>Не удалось загрузить данные опыта.</p>
-    <button id="retry" type="button">Загрузить ещё раз</button>
-    <a href="experiment.zip" download>Скачать опыт для Python</a>
+    <p>Could not load the experiment data.</p>
+    <button id="retry" type="button">Retry</button>
+    <a href="experiment.zip" download>Download the Python experiment</a>
   </div>
-  <noscript><p>Чтобы переключать маршруты, включите JavaScript. <a href="experiment.zip" download>Скачать опыт для Python</a></p></noscript>
+  <noscript><p>Enable JavaScript to switch routes. <a href="experiment.zip" download>Download the Python experiment</a></p></noscript>
   <div id="experiment" hidden>
-    <section class="panel controls routing-controls" aria-label="Условия опыта">
-      <label for="case-select">Пример</label>
+    <section class="panel controls routing-controls" aria-label="Experiment settings">
+      <label for="case-select">Case</label>
       <select id="case-select"></select>
       <p class="question" id="query"></p>
       <fieldset>
-        <legend>Способ поиска</legend>
+        <legend>Search mode</legend>
         <div class="choices">
-          <label><input type="radio" name="mode" value="full"> Вся база</label>
-          <label><input type="radio" name="mode" value="first_rule" checked> Первое совпадение</label>
-          <label><input type="radio" name="mode" value="ambiguity_fallback"> Проверить все словари</label>
+          <label><input type="radio" name="mode" value="full"> Full help center</label>
+          <label><input type="radio" name="mode" value="first_rule" checked> First match</label>
+          <label><input type="radio" name="mode" value="ambiguity_fallback"> Check every dictionary</label>
         </div>
       </fieldset>
     </section>
     <section class="panel" aria-labelledby="route-heading">
-      <h2 id="route-heading">Как получился ответ</h2>
+      <h2 id="route-heading">Trace the result</h2>
       <ol class="route-facts">
         <li id="rules-trace"></li>
         <li id="scope-trace"></li>
@@ -70,23 +70,23 @@
       </ol>
       <p class="result" id="outcome" aria-live="polite" aria-atomic="true"></p>
       <details class="ranking" id="ranking">
-        <summary>Посмотреть, какие статьи оценил поиск</summary>
+        <summary>Show the articles scored</summary>
         <table>
-          <thead><tr><th scope="col">Место</th><th scope="col">Статья</th><th scope="col">Общие слова</th></tr></thead>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Article</th><th scope="col">Shared words</th></tr></thead>
           <tbody id="candidate-rows"></tbody>
         </table>
-        <p class="muted">Выше стоит статья с бо́льшим числом общих слов. При равном счёте порядок задаёт идентификатор. При нуле совпадений поиск возвращает пустой ответ.</p>
+        <p class="muted">Articles are ranked by the number of shared words. Ties are broken by article ID. A score of zero returns no result.</p>
       </details>
     </section>
     <section class="panel" aria-labelledby="comparison-heading">
-      <h2 id="comparison-heading">Тот же запрос на трёх маршрутах</h2>
+      <h2 id="comparison-heading">The same query through all three routes</h2>
       <table id="mode-comparison">
-        <thead><tr><th scope="col">Способ поиска</th><th scope="col">Ответ</th><th scope="col">Оценок статей</th><th scope="col">Проверок словаря</th></tr></thead>
+        <thead><tr><th scope="col">Search mode</th><th scope="col">Result</th><th scope="col">Article scores</th><th scope="col">Dictionary checks</th></tr></thead>
         <tbody id="comparison-rows"></tbody>
       </table>
-      <p class="muted">Оценка статьи и проверка словаря — разные операции, поэтому считаем их отдельно.</p>
+      <p class="muted">Article scoring and dictionary checks are counted separately.</p>
     </section>
-    <footer class="actions"><a href="experiment.zip" download>Скачать код и данные</a> · <a href="./">Вернуться к тексту главы</a></footer>
+    <footer class="actions"><a href="experiment.zip" download>Download code and data</a> · <a href="./">Back to the chapter</a></footer>
   </div>
 </main>
 <script src="playground.js" defer></script>

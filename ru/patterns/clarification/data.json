@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-03-16",
+  "request": "Подготовь отчёт за прошлый период.",
+  "daily_orders": {
+    "2026-01-31": 11,
+    "2026-02-01": 2,
+    "2026-02-14": 3,
+    "2026-02-28": 4,
+    "2026-03-01": 7,
+    "2026-03-08": 1,
+    "2026-03-09": 4,
+    "2026-03-15": 2,
+    "2026-03-16": 8
+  },
+  "cases": [
+    {"id": "R1", "cadence": "month", "intent": "month", "available": true},
+    {"id": "R2", "cadence": "week", "intent": "week", "available": true},
+    {"id": "R3", "cadence": null, "intent": "week", "available": true},
+    {"id": "R4", "cadence": null, "intent": "month", "available": true},
+    {"id": "R5", "cadence": null, "intent": "week", "available": false}
+  ]
+}

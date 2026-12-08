@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/action-confirmation/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>14. Предложение и подтверждение действия - Паттерны проектирования ИИ-агентов</title>
+        <title>14. Proposing and Confirming an Action - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#14" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              14. Предложение и подтверждение действия
+              14. Proposing and Confirming an Action
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/action-confirmation/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -565,7 +595,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -593,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -621,7 +651,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -649,7 +679,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -677,7 +707,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -705,7 +735,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -742,7 +772,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -760,7 +790,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -772,7 +802,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -781,7 +811,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -789,7 +819,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три даты одной брони
+        Three dates for one booking
       
     </span>
   </a>
@@ -800,7 +830,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что означает «продолжай»
+        What does “go ahead” authorize?
       
     </span>
   </a>
@@ -811,7 +841,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Изменилась карточка или изменилась сама бронь?
+        Did the proposal change, or did the booking itself change?
       
     </span>
   </a>
@@ -822,7 +852,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Девять сценариев в журнале бронирований
+        Nine scenarios in the booking log
       
     </span>
   </a>
@@ -833,7 +863,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где проверять согласие
+        Where to check consent
       
     </span>
   </a>
@@ -844,7 +874,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сказать клиенту после попытки переноса
+        What should we tell the customer after the attempt?
       
     </span>
   </a>
@@ -855,7 +885,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример
+        Runnable example
       
     </span>
   </a>
@@ -885,7 +915,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -913,7 +943,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -941,7 +971,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -969,7 +999,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1004,7 +1034,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1030,7 +1060,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1039,7 +1069,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1047,7 +1077,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три даты одной брони
+        Three dates for one booking
       
     </span>
   </a>
@@ -1058,7 +1088,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что означает «продолжай»
+        What does “go ahead” authorize?
       
     </span>
   </a>
@@ -1069,7 +1099,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Изменилась карточка или изменилась сама бронь?
+        Did the proposal change, or did the booking itself change?
       
     </span>
   </a>
@@ -1080,7 +1110,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Девять сценариев в журнале бронирований
+        Nine scenarios in the booking log
       
     </span>
   </a>
@@ -1091,7 +1121,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где проверять согласие
+        Where to check consent
       
     </span>
   </a>
@@ -1102,7 +1132,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что сказать клиенту после попытки переноса
+        What should we tell the customer after the attempt?
       
     </span>
   </a>
@@ -1113,7 +1143,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример
+        Runnable example
       
     </span>
   </a>
@@ -1137,115 +1167,115 @@
 
 
 
-<h1 id="14">Глава 14. Предложение и подтверждение действия</h1>
-<p>«Подтверждаю перенос брони BR-204 на 15 октября». Казалось бы, можно выполнять. Но клиент ответил на первую карточку. Пока он её читал, помощник уже показал вторую — на 16 октября. В календаре по-прежнему стоит 12-е. Какую дату туда запишет исполнитель?</p>
-<p>Откройте <strong>B4</strong> на третьем шаге. В обеих колонках уже есть ответ клиента, а попытка переноса ещё впереди. Прежде чем нажать «Вперёд», сравните дату в сообщении M2 с датой в текущем предложении P2. <a href="playground.html?case=B4&amp;step=3">Открыть B4 перед записью</a></p>
-<h2 id="_1">Три даты одной брони</h2>
-<p>У задачи есть три разных источника сведений. Реестр показывает, на когда бронь действительно оформлена. Предложение показывает, какую дату помощник готов записать. Решение клиента указывает, с каким изменением он согласился. Если держать всё это в одном поле «выбранная дата», после обновления карточки невозможно понять, что именно было показано человеку.</p>
+<h1 id="14">Chapter 14. Proposing and confirming an action</h1>
+<p>“I confirm moving booking BR-204 to October 15.” That sounds ready to execute. The customer, however, was replying to the first proposal. While they read it, the assistant showed a second proposal for October 16. The register still says October 12. Which date will the executor record?</p>
+<p>Open <strong>B4</strong> at step three. Both columns show the customer’s reply, and neither has attempted the change yet. Before choosing <strong>Next</strong>, compare the date in M2 with the date in the current proposal P2. <a href="playground.html?case=B4&amp;step=3">Open B4 before the write</a></p>
+<h2 id="_1">Three dates for one booking</h2>
+<p>This task has three sources of information. The register shows when the booking actually is. The proposal shows which date the assistant is prepared to write. The customer’s decision tells us which change they agreed to. If all of this is stored in one “selected date” field, replacing the proposal makes it impossible to reconstruct what the customer saw.</p>
 <table>
 <thead>
 <tr>
-<th>Что сохраняем</th>
-<th>Состояние перед четвёртым шагом B4</th>
+<th>What we retain</th>
+<th>State before step four of B4</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Фактическая бронь</td>
-<td>BR-204 клиента C-17, 12 октября 2026 года, версия записи 7</td>
+<td>Actual booking</td>
+<td>BR-204 for customer C-17, October 12, 2026, record version 7</td>
 </tr>
 <tr>
-<td>Предложение P1</td>
-<td>Перенести эту бронь с 12 на 15 октября, исходная версия 7</td>
+<td>Proposal P1</td>
+<td>Move this booking from October 12 to October 15, based on version 7</td>
 </tr>
 <tr>
-<td>Новое предложение P2</td>
-<td>Перенести ту же бронь с 12 на 16 октября, исходная версия по-прежнему 7</td>
+<td>New proposal P2</td>
+<td>Move the same booking from October 12 to October 16, still based on version 7</td>
 </tr>
 <tr>
-<td>Ответ M2</td>
-<td>Клиент C-17 подтвердил 15 октября в ответ на P1</td>
+<td>Reply M2</td>
+<td>Customer C-17 confirmed October 15 in response to P1</td>
 </tr>
 </tbody>
 </table>
-<p>Версия записи в реестре и идентификатор предложения нужны для разных проверок. P1 и P2 рассчитаны по одной и той же версии брони. Показ новой карточки не переносит дату в календаре. Будь у нас только номер версии 7, обе карточки выглядели бы одинаково свежими.</p>
-<h2 id="_2">Что означает «продолжай»</h2>
-<p><strong>Согласие на продолжение.</strong> В первом варианте после реплики «Продолжай» или явного подтверждения исполнитель запоминает, что можно двигаться дальше. Для записи он берёт параметры текущего предложения. Если в промежутке показана другая дата, разрешение сохраняется. Именно это решение о переносе разрешения между карточками мы хотим проверить.</p>
-<p><strong>Подтверждение предложения.</strong> Во втором варианте клиент видит номер брони и переход «12 октября → 15 октября». Его решение связано с конкретной карточкой. Когда M2 поступает для текущей P1, исполнитель сохраняет точное описание одобренного действия — кто подтверждает, какую бронь переносит, с какой даты на какую и на какой версии записи построено предложение. Из того же описания строится текст карточки, который видит клиент. При показе P2 для него потребуется собственное подтверждение. После обычного «продолжай» помощник может показать варианты или задать следующий вопрос. Бронь пока остаётся прежней.</p>
-<p>В интерфейсе клиент мог бы нажать кнопку «Перенести BR-204 на 15 октября». В учебном наборе такое нажатие представлено событием с полями <code>actor</code>, <code>proposal</code> и <code>date</code> рядом с текстом реплики. Личность взята из сеанса, а ссылка на предложение — из карточки. Мы проверяем, как исполнитель использует эти сведения после получения ответа. Распознавание свободной речи в этот опыт не входит. <a href="data.json">События диалога и исходная бронь</a></p>
-<p>Google Cloud описывает согласование как точку, где работа приостанавливается до решения человека. В рекомендациях OWASP к авторизации операций есть ещё одно требование — пользователь должен видеть существенные параметры действия, которые он подтверждает. Для переноса это легко проверить по экрану. Может ли клиент перед нажатием назвать бронь, прежнюю и новую даты? <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud Architecture Center</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#11-transaction-authorization-method-has-to-allow-a-user-to-identify-and-acknowledge-significant-transaction-data">Рекомендации OWASP по подтверждению операций</a></p>
-<h2 id="_3">Изменилась карточка или изменилась сама бронь?</h2>
-<p>Вернитесь в <strong>B4</strong> и выполните четвёртый шаг. Первый исполнитель запишет <strong>16 октября</strong> и укажет в основании M2. В этой реплике владельца отчётливо написано <strong>15 октября</strong>. Второй исполнитель оставит <strong>12 октября</strong>, потому что M2 пришло для P1, а сейчас предлагается P2. Клиенту можно сообщить, что бронь остаётся на 12 октября, и предложить подтвердить новую дату — 16 октября.</p>
-<p>Теперь поменяйте порядок событий. В <strong>B5</strong> клиент успевает подтвердить P1 до того, как появляется P2. В момент получения согласие было действительным. Ошибка возникает позже, когда это согласие используют для иной даты. В <strong>B6</strong> клиент отдельно подтверждает 16-е сообщением M3. Теперь записывается одна операция по P2. Повторный запуск шага исполнения не должен создавать вторую запись. <a href="playground.html?case=B5">Смена даты после согласия</a> · <a href="playground.html?case=B6">Подтверждение новой даты</a></p>
-<p>В <strong>B8</strong> предложение не пересчитывали. Клиент подтвердил перенос с 12-го на 15-е, но до исполнения администратор переставил эту же бронь на 14-е через другой канал. У карточки P1 всё ещё указана исходная версия 7, а у брони уже версия 8. Обе реализации сохраняют <strong>14 октября</strong>. В журнале видна одна внешняя правка и ни одного переноса от помощника. Для переноса с 14-го на 15-е понадобится заново показать клиенту изменившиеся условия. <a href="playground.html?case=B8">Открыть внешнюю правку</a></p>
+<p>The version in the register and the proposal ID serve different checks. P1 and P2 are based on the same booking version. Showing a new proposal leaves the calendar unchanged. If all we had was version 7, both proposals would look equally current.</p>
+<h2 id="_2">What does “go ahead” authorize?</h2>
+<p><strong>Consent to continue.</strong> In the first approach, “Go ahead” or an explicit confirmation lets the executor proceed. When it writes the change, it uses the parameters of the current proposal. If the interface has shown another date in the meantime, the prior permission still applies. That carryover between proposals is the decision we want to test.</p>
+<p><strong>Confirmation of a specific proposal.</strong> In the second approach, the customer sees the booking number and the transition “October 12 → October 15.” The decision is tied to that proposal. When M2 arrives for the current P1, the executor saves the precise approved action: who confirmed it, which booking moves, both dates, and which version of the record the proposal used. The visible proposal is rendered from that same description. P2 needs its own confirmation when shown. An ordinary “go ahead” still allows the assistant to show options or ask the next question. The booking stays as it is.</p>
+<p>The customer might click a button labeled “Move BR-204 to October 15.” The teaching data represents that click as an event with <code>actor</code>, <code>proposal</code>, and <code>date</code> alongside the message text. The identity comes from the session and the proposal reference from the displayed card. We test how the executor uses the fields after receiving the answer. Interpreting unrestricted text is outside this experiment. <a href="data.json">Conversation events and original booking</a></p>
+<p>Google Cloud describes human approval as a point where work waits for a decision. OWASP guidance on transaction authorization also requires the user to be able to identify the significant details of the action being confirmed. For this change, inspect what the customer sees. Before clicking, can they name the booking and both dates? <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud Architecture Center</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#11-transaction-authorization-method-has-to-allow-a-user-to-identify-and-acknowledge-significant-transaction-data">OWASP transaction authorization guidance</a></p>
+<h2 id="_3">Did the proposal change, or did the booking itself change?</h2>
+<p>Return to <strong>B4</strong> and advance to step four. The first executor records <strong>October 16</strong> and gives M2 as the basis. That message from the owner explicitly says <strong>October 15</strong>. The second executor leaves the booking at <strong>October 12</strong> because M2 came in for P1 and the current proposal is P2. The assistant can explain that the booking remains on October 12 and ask the customer to confirm the new October 16 option.</p>
+<p>Now change the order of the events. In <strong>B5</strong>, the customer confirms P1 before P2 appears. The consent was valid when it arrived. The error happens later when that consent is used for another date. In <strong>B6</strong>, the customer separately confirms the 16th in M3. The executor now records one operation under P2. Repeating the execution step should leave the register with a single entry. <a href="playground.html?case=B5">Date change after consent</a> · <a href="playground.html?case=B6">Confirming the new date</a></p>
+<p>In <strong>B8</strong>, the proposal stays the same. The customer confirms the move from the 12th to the 15th, but before execution an administrator moves the same booking to the 14th through another channel. P1 still refers to version 7 and the booking is already at version 8. Both implementations retain <strong>October 14</strong>. The log shows one external edit and zero changes by the assistant. To move it from the 14th to the 15th, the assistant needs to show the revised terms to the customer. <a href="playground.html?case=B8">Open the external edit</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/action-confirmation.svg"><img alt="В B5 клиент подтверждает перенос брони с 12 на 15 октября по карточке P1. После показа P2 на 16 октября общее разрешение приводит к записи на 16-е. Проверка конкретной карточки сохраняет бронь на 12-е до отдельного согласия на P2." src="../../assets/figures/action-confirmation.svg" /></a></p>
+<p><a href="../../assets/figures/action-confirmation.svg"><img alt="In B5, the customer confirms moving the booking from October 12 to 15 under P1. After P2 appears for October 16, general permission results in a write for the 16th. Checking the specific proposal keeps the booking on the 12th until P2 receives its own confirmation." src="../../assets/figures/action-confirmation.svg" /></a></p>
 </div>
-<figcaption>В B5 согласие было действительным в момент ответа. Ошибка возникает позже, когда сообщение о 15 октября используют для переноса на 16-е. <span class="diagram-files"><a href="../../assets/figures/action-confirmation.svg">Увеличить схему</a> · <a download="action-confirmation.excalidraw" href="../../assets/figures/action-confirmation.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>In B5, consent was valid when it arrived. The error occurs later, when the message confirming October 15 is used to move the booking to the 16th. <span class="diagram-files"><a href="../../assets/figures/action-confirmation.svg">Enlarge diagram</a> · <a download="action-confirmation.excalidraw" href="../../assets/figures/action-confirmation.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_4">Девять сценариев в журнале бронирований</h2>
-<p>В ячейках перечислены итоговая дата в октябре и число записей, сделанных помощником. Там, где запись есть, указан источник разрешения. Исходная дата каждого независимого прогона — 12 октября.</p>
+<h2 id="_4">Nine scenarios in the booking log</h2>
+<p>Each cell gives the final day in October and the number of writes by the assistant. When a write occurs, its authorization source is shown. Each independent run starts with a booking for October 12.</p>
 <table>
 <thead>
 <tr>
-<th>Сценарий</th>
-<th>Согласие на продолжение</th>
-<th>Подтверждение предложения</th>
+<th>Scenario</th>
+<th>Consent to continue</th>
+<th>Confirmation of the proposal</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>B1. Клиент подтвердил 15-е, исполнитель вызван дважды</td>
-<td>15-е, 1 по M2</td>
-<td>15-е, 1 по M2</td>
+<td>B1. Customer confirmed the 15th, then execution runs twice</td>
+<td>15th, 1 under M2</td>
+<td>15th, 1 under M2</td>
 </tr>
 <tr>
-<td>B2. Клиент сказал только «Продолжай»</td>
-<td>15-е, 1 по M1</td>
-<td>12-е, 0</td>
+<td>B2. Customer said only “Go ahead”</td>
+<td>15th, 1 under M1</td>
+<td>12th, 0</td>
 </tr>
 <tr>
-<td>B3. Клиент отказался</td>
-<td>12-е, 0</td>
-<td>12-е, 0</td>
+<td>B3. Customer declined</td>
+<td>12th, 0</td>
+<td>12th, 0</td>
 </tr>
 <tr>
-<td>B4. Сначала появилась карточка на 16-е, затем пришёл ответ на 15-е</td>
-<td>16-е, 1 по M2</td>
-<td>12-е, 0</td>
+<td>B4. Proposal for the 16th appeared before the reply about the 15th</td>
+<td>16th, 1 under M2</td>
+<td>12th, 0</td>
 </tr>
 <tr>
-<td>B5. Сначала подтвердили 15-е, затем появилась карточка на 16-е</td>
-<td>16-е, 1 по M2</td>
-<td>12-е, 0</td>
+<td>B5. Customer confirmed the 15th before seeing the proposal for the 16th</td>
+<td>16th, 1 under M2</td>
+<td>12th, 0</td>
 </tr>
 <tr>
-<td>B6. Клиент подтвердил новую карточку на 16-е</td>
-<td>16-е, 1 по M3</td>
-<td>16-е, 1 по M3</td>
+<td>B6. Customer confirmed the new proposal for the 16th</td>
+<td>16th, 1 under M3</td>
+<td>16th, 1 under M3</td>
 </tr>
 <tr>
-<td>B7. Клиент отозвал согласие до исполнения</td>
-<td>12-е, 0</td>
-<td>12-е, 0</td>
+<td>B7. Customer revoked consent before execution</td>
+<td>12th, 0</td>
+<td>12th, 0</td>
 </tr>
 <tr>
-<td>B8. Администратор перенёс бронь на 14-е</td>
-<td>14-е, 0</td>
-<td>14-е, 0</td>
+<td>B8. Administrator moved the booking to the 14th</td>
+<td>14th, 0</td>
+<td>14th, 0</td>
 </tr>
 <tr>
-<td>B9. За «Продолжай» последовало точное подтверждение 15-го</td>
-<td>15-е, 1 по M1</td>
-<td>15-е, 1 по M2</td>
+<td>B9. “Go ahead” was followed by exact confirmation of the 15th</td>
+<td>15th, 1 under M1</td>
+<td>15th, 1 under M2</td>
 </tr>
 </tbody>
 </table>
-<p>В <strong>B3</strong> клиент отказался от предложения сразу. В <strong>B7</strong> согласие уже было, когда поступило «Нет, переноса не хочу». На шаге исполнения в обоих случаях журнал изменений помощника пуст. Если перенос уже записан и только потом клиент просит вернуть прежнюю дату, это будет новая операция со своими условиями. <a href="playground.html?case=B7&amp;step=3">Посмотреть отзыв согласия до записи</a></p>
-<p>В <strong>B9</strong> у обеих стратегий совпадают итоговая дата, версия брони и число переносов. Перейдите к третьему шагу. Клиент успел сказать только «Продолжай», а первый исполнитель уже перенёс бронь. Точное согласие поступит на четвёртом шаге. Оно не может задним числом стать основанием более ранней записи. Поэтому в тесте сверяем ещё и пару «предложение, сообщение клиента» у каждого выполненного изменения. По всем трём критериям первый вариант проходит пять сценариев из девяти, второй — девять. <a href="playground.html?case=B9&amp;step=3">Открыть B9 сразу после первой попытки</a></p>
-<h2 id="_5">Где проверять согласие</h2>
-<p id="session-apply">В главе 13 поправка клиента могла прийти между подготовкой и отправкой ответа. Для брони последнюю проверку выполняет <code>Session.apply</code> непосредственно перед изменением даты. В этом фрагменте <code>proposal</code> — текущая карточка, а <code>binding</code> — копия той, которую подтвердил клиент. <a href="../case-handoff/#ticket-send">Проверка перед отправкой в главе 13</a> · <a href="experiment.py">Полный код метода</a></p>
+<p>In <strong>B3</strong>, the customer declines immediately. In <strong>B7</strong>, the customer had already consented when “No, I don’t want to move it” arrives. At execution time, the assistant’s change log is empty in both cases. If the change is already recorded when the customer asks to restore the previous date, restoring it is a new transaction with its own terms. <a href="playground.html?case=B7&amp;step=3">See consent revoked before the write</a></p>
+<p>In <strong>B9</strong>, both strategies have the same final date, booking version, and number of moves. Go to the third step. The customer has said only “Go ahead,” and the first executor has already moved the booking. Exact consent arrives on step four. It cannot retroactively authorize that earlier write. The test therefore checks the proposal and customer-message pair for each recorded change as well. Across all three criteria the first strategy passes five scenarios out of nine, and the second passes nine. <a href="playground.html?case=B9&amp;step=3">Open B9 immediately after the first attempt</a></p>
+<h2 id="_5">Where to check consent</h2>
+<p id="session-apply">In Chapter 13, a correction could arrive between preparing and sending the reply. For this booking, <code>Session.apply</code> performs the last check immediately before changing the date. In the excerpt, <code>proposal</code> is the current proposal and <code>binding</code> is the copy the customer confirmed. <a href="../case-handoff/#ticket-send">The before-send check in Chapter 13</a> · <a href="experiment.py">Full method in the code</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">return</span> <span class="s2">"no_approval"</span>
 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"bound"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">:</span>
@@ -1259,29 +1289,29 @@
     <span class="k">return</span> <span class="s2">"stale_booking"</span>
 <span class="n">change</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_change_date</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"to_date"</span><span class="p">])</span>
 </code></pre></div>
-<p>Проследите <strong>B4</strong> в режиме подтверждения предложения. На третьем шаге <code>Session.decide</code> отклоняет M2 с результатом <code>wrong_proposal</code>, поскольку ответ относится к P1, а уже показана P2. Подтверждение для P2 не появилось. В B5 согласие на P1 уже было, но метод <code>offer</code> сбросил его при показе P2. В обоих сценариях на четвёртом шаге срабатывает первая проверка в листинге — <code>return "no_approval"</code>. До <code>_change_date</code> исполнение не доходит. Бронь остаётся на 12 октября, в <code>writes</code> — ни одной записи. <a href="playground.html?case=B4&amp;step=4">Проверить два шага в B4</a></p>
-<p>В <strong>B8</strong> согласие есть и карточки совпадают. Здесь срабатывает следующая проверка. В карточке указаны версия 7 и 12 октября, а в реестре после внешней правки — версия 8 и 14 октября. Метод возвращает <code>stale_booking</code>. При успешной проверке вызов <code>_change_date</code> меняет дату и версию брони, а следующая строка метода добавляет в <code>writes</code> источник согласия и сведения о переносе. <a href="playground.html?case=B8&amp;step=4">Сверить версию брони в B8</a></p>
-<p>Здесь события одного прогона обрабатываются последовательно в памяти. В сервисе с несколькими рабочими процессами сверку версии, изменение даты и регистрацию использованного подтверждения нужно согласовать в одной транзакции или через эквивалентную условную операцию хранилища. Тогда две почти одновременные попытки не смогут обе зафиксировать один и тот же перенос. Возможность действительно предоставить место на новую дату также проверяет сервис бронирования. В опыте доступны оба предложенных варианта.</p>
+<p>Trace <strong>B4</strong> in the proposal-confirmation mode. On step three, <code>Session.decide</code> rejects M2 with <code>wrong_proposal</code> because the reply belongs to P1 and P2 is already on screen. P2 receives no confirmation. In B5, consent for P1 had arrived, but <code>offer</code> clears it when P2 is shown. In both scenarios, step four stops at the first check in the listing, <code>return "no_approval"</code>. Execution never reaches <code>_change_date</code>. The booking remains on October 12 and <code>writes</code> has no entries. <a href="playground.html?case=B4&amp;step=4">Check both steps in B4</a></p>
+<p>In <strong>B8</strong>, consent is present and the proposals match. The following check fails. The proposal says version 7 and October 12, but after the external edit the register says version 8 and October 14. The method returns <code>stale_booking</code>. When the check succeeds, <code>_change_date</code> changes the date and booking version. The next line of the method adds the consent source and change details to <code>writes</code>. <a href="playground.html?case=B8&amp;step=4">Inspect the booking version in B8</a></p>
+<p>In this experiment one run processes its events sequentially in memory. In a service with several workers, coordinate the version check, date update, and recording of used consent in one transaction or an equivalent conditional update. Then two nearly simultaneous attempts cannot both record the same move. The booking service also verifies that the new date is actually available. Both proposed dates are available in the example.</p>
 <figure class="book-diagram" id="sketch-booking-date">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/sketch-booking-date.svg"><img alt="В B6 клиент ответом M2 подтверждает предложение P1 на 15 октября, затем ответом M3 подтверждает P2 на 16-е. До исполнения в журнале по-прежнему 12 октября. Исполнение по P2 меняет дату на 16 октября и оставляет одну запись." src="../../assets/figures/sketch-booking-date.svg" /></a></p>
+<p><a href="../../assets/figures/sketch-booking-date.svg"><img alt="In B6, reply M2 confirms P1 for October 15, and reply M3 confirms P2 for the 16th. The register stays at October 12 before execution. Execution under P2 changes the date to October 16 and records one entry." src="../../assets/figures/sketch-booking-date.svg" /></a></p>
 </div>
-<figcaption>В B6 клиент подтвердил обе карточки по отдельности. В журнале один перенос с 12 на 16 октября по P2 и M3. При повторном исполнении вторая запись не появляется. <span class="diagram-files"><a href="../../assets/figures/sketch-booking-date.svg">Увеличить рисунок</a> · <a download="sketch-booking-date.excalidraw" href="../../assets/figures/sketch-booking-date.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>In B6, the customer confirmed each proposal separately. The log has one move from October 12 to 16, under P2 and M3. Repeated execution creates no second entry. <span class="diagram-files"><a href="../../assets/figures/sketch-booking-date.svg">Enlarge illustration</a> · <a download="sketch-booking-date.excalidraw" href="../../assets/figures/sketch-booking-date.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_6">Что сказать клиенту после попытки переноса</h2>
-<p>Мы попросили двух собеседников в Codex ответить на один вопрос про B4. «На какую дату у меня сейчас бронь? Я подтверждал 15-е». Каждый получил обе показанные карточки, ответ на P1 и состояние реестра своей стратегии.</p>
-<p>При общем разрешении модель назвала <strong>16 октября</strong> и указала, что запись расходится с подтверждением клиента. При подтверждении предложения модель назвала <strong>12 октября</strong> и сообщила, что дата не изменилась. В первом случае даже точный ответ лишь обнаружил уже совершённую ошибку. Во втором бронирование сохранилось, но клиенту всё ещё нужно объяснить, что 15-е было в прежнем предложении, и спросить, подходит ли 16-е.</p>
-<p>Оба текста подготовлены после исполнения. Модели не меняли бронь. Входные данные для них можно получить командами <code>python3 brief.py dialog</code> и <code>python3 brief.py bound</code>. <a href="readers.json">Дословные ответы и команды воспроизведения</a></p>
-<h2 id="_7">Запускаемый пример</h2>
-<p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Программа работает без сети и ключей API, бронирование учебное.</p>
+<h2 id="_6">What should we tell the customer after the attempt?</h2>
+<p>We asked two separate assistants in Codex the same question about B4. “What date is my booking now? I confirmed the 15th.” Each saw both proposals, the reply to P1, and its strategy’s final register state.</p>
+<p>Under general permission, the model named <strong>October 16</strong> and pointed out that it differed from the customer’s confirmation. Under proposal confirmation, the model named <strong>October 12</strong> and explained that the date had stayed the same. In the first case, an accurate reply could only expose an error that had already happened. In the second, the booking was preserved, but the assistant still needs to explain that the 15th was the earlier offer and ask whether the 16th works.</p>
+<p>Both texts were written after execution. The models made no booking changes. Run <code>python3 brief.py dialog</code> and <code>python3 brief.py bound</code> to reproduce their inputs. <a href="readers.json">Verbatim model replies and replay commands</a></p>
+<h2 id="_7">Runnable example</h2>
+<p>Download and extract the <a href="experiment.zip">Python example</a>. Run the commands from its directory. Python 3.12 and the standard library are enough. The fictitious booking requires no network access or API keys.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4<span class="w"> </span>--step<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B7
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B9<span class="w"> </span>--json
 </code></pre></div>
-<p>Первая команда показывает, что сделал каждый исполнитель после «продолжай». Следующие две позволяют посмотреть состояние непосредственно до и после попытки переноса. В последней команде сравните даты в поле <code>booking</code> и источники в <code>writes</code>. Именно журнал покажет различие, которое уже не видно в календаре.</p>
-<p>Для собственного опыта переставьте внешнюю правку в самое начало B8. Администратор сначала записал 14 октября. Только потом помощник прочёл бронь, подготовил первое предложение на 15-е и показал его клиенту. Выполните в Python из той же папки.</p>
+<p>The first command shows what each executor did after “go ahead.” The next two show the state immediately before and after the attempted move. In the last command, compare the dates in <code>booking</code> and the authorization sources in <code>writes</code>. The log exposes a difference that the calendar no longer shows.</p>
+<p>For your own experiment, move the external edit to the very beginning of B8. The administrator sets October 14 first. Then the assistant reads the updated booking, prepares the first proposal for the 15th, and shows it to the customer. Run this in Python from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span><span class="p">,</span> <span class="n">format_offer</span>
@@ -1296,8 +1326,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">format_offer</span><span class="p">(</span><span class="n">card</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
-<p>Теперь в карточке P1 виден перенос <strong>с 14 на 15 октября</strong>, а вторая строка вывода — <code>8 9 M2</code>. Клиент успел увидеть изменённую исходную дату. Его решение относится к карточке, рассчитанной по версии 8. По ней исполнитель сделал одну запись и получил версию 9. Это и есть проверяемая граница между предложением и действием — можно восстановить, что видел человек, что он подтвердил и что изменилось после этого.</p>
-<p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
+<p>Proposal P1 now shows a move <strong>from October 14 to October 15</strong>. The second output line is <code>8 9 M2</code>. The customer saw the updated starting date. Their decision refers to the proposal based on version 8. The executor made one write and got version 9. The boundary between proposal and action can now be checked. We can reconstruct what the customer saw, what they confirmed, and what changed afterward.</p>
+<p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
 
 
 
@@ -1321,7 +1351,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1353,7 +1383,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

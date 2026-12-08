@@ -1,0 +1,1981 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://github.com/excalidraw/excalidraw",
+  "elements": [
+    {
+      "id": "title-underline",
+      "type": "rectangle",
+      "x": 33,
+      "y": 58,
+      "width": 669,
+      "height": 11,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#abd3e4",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "title"
+      ],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 300171531,
+      "version": 2,
+      "versionNonce": 1416986052,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 30,
+      "y": 8,
+      "width": 666.0398559570312,
+      "height": 50,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "title"
+      ],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 1285924454,
+      "version": 2,
+      "versionNonce": 270207564,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "На какую дату согласился клиент?",
+      "fontSize": 40,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "На какую дату согласился клиент?",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "context",
+      "type": "text",
+      "x": 34,
+      "y": 88,
+      "width": 398.5748291015625,
+      "height": 31.25,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "title"
+      ],
+      "frameId": null,
+      "index": "a2",
+      "roundness": null,
+      "seed": 1993994723,
+      "version": 2,
+      "versionNonce": 1016769615,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Бронь BR-204  ·  Октябрь 2026",
+      "fontSize": 25,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Бронь BR-204  ·  Октябрь 2026",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-paper",
+      "type": "line",
+      "x": 55,
+      "y": 155,
+      "width": 458,
+      "height": 127,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "#fcfbf7",
+      "fillStyle": "solid",
+      "strokeWidth": 2.1,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a3",
+      "roundness": null,
+      "seed": 1857300762,
+      "version": 2,
+      "versionNonce": 412921504,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          441,
+          0
+        ],
+        [
+          449,
+          9
+        ],
+        [
+          449,
+          47
+        ],
+        [
+          441,
+          54
+        ],
+        [
+          441,
+          69
+        ],
+        [
+          449,
+          77
+        ],
+        [
+          449,
+          119
+        ],
+        [
+          441,
+          127
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -9,
+          119
+        ],
+        [
+          -9,
+          76
+        ],
+        [
+          -1,
+          69
+        ],
+        [
+          -1,
+          55
+        ],
+        [
+          -9,
+          47
+        ],
+        [
+          -9,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "old-stripe",
+      "type": "rectangle",
+      "x": 61,
+      "y": 164,
+      "width": 8,
+      "height": 109,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#b9d1da",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a4",
+      "roundness": null,
+      "seed": 334238258,
+      "version": 2,
+      "versionNonce": 477589076,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "old-offer",
+      "type": "text",
+      "x": 88,
+      "y": 167,
+      "width": 168.4979248046875,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a5",
+      "roundness": null,
+      "seed": 1698138079,
+      "version": 2,
+      "versionNonce": 1614306421,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Предложение P1",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Предложение P1",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-old-date",
+      "type": "text",
+      "x": 87,
+      "y": 202,
+      "width": 51.84199523925781,
+      "height": 57.5,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a6",
+      "roundness": null,
+      "seed": 1688077156,
+      "version": 2,
+      "versionNonce": 484061557,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "12",
+      "fontSize": 46,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "12",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-direction",
+      "type": "arrow",
+      "x": 163.5,
+      "y": 237.5,
+      "width": 74,
+      "height": 0.5,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 1.7,
+      "strokeStyle": "solid",
+      "roughness": 0.7,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a7",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1142776633,
+      "version": 2,
+      "versionNonce": 1367448190,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          46.5,
+          0.5
+        ],
+        [
+          74,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "old-new-date",
+      "type": "text",
+      "x": 258,
+      "y": 199,
+      "width": 53.29498291015625,
+      "height": 63.75,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a8",
+      "roundness": null,
+      "seed": 1412580141,
+      "version": 2,
+      "versionNonce": 424766408,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "15",
+      "fontSize": 51,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "15",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-month",
+      "type": "text",
+      "x": 342,
+      "y": 223,
+      "width": 95.89994812011719,
+      "height": 31.25,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-card"
+      ],
+      "frameId": null,
+      "index": "a9",
+      "roundness": null,
+      "seed": 493837414,
+      "version": 2,
+      "versionNonce": 1653473677,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "октября",
+      "fontSize": 25,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-coupon",
+      "type": "line",
+      "x": 556,
+      "y": 155,
+      "width": 243,
+      "height": 127,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "#fbf7ef",
+      "fillStyle": "solid",
+      "strokeWidth": 1.9,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "old-stub"
+      ],
+      "frameId": null,
+      "index": "aA",
+      "roundness": null,
+      "seed": 377721683,
+      "version": 2,
+      "versionNonce": 2108198975,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          226,
+          0
+        ],
+        [
+          235,
+          9
+        ],
+        [
+          235,
+          46
+        ],
+        [
+          226,
+          54
+        ],
+        [
+          226,
+          68
+        ],
+        [
+          235,
+          77
+        ],
+        [
+          235,
+          118
+        ],
+        [
+          226,
+          127
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -8,
+          119
+        ],
+        [
+          -8,
+          77
+        ],
+        [
+          0,
+          69
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          -8,
+          46
+        ],
+        [
+          -8,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "old-msg",
+      "type": "text",
+      "x": 566,
+      "y": 168,
+      "width": 111.71994018554688,
+      "height": 26.25,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-stub"
+      ],
+      "frameId": null,
+      "index": "aB",
+      "roundness": null,
+      "seed": 1166395865,
+      "version": 2,
+      "versionNonce": 210536094,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "M2  ·  к P1",
+      "fontSize": 21,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "M2  ·  к P1",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-check",
+      "type": "line",
+      "x": 569,
+      "y": 231,
+      "width": 22,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#34705a",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 3.2,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "old-stub"
+      ],
+      "frameId": null,
+      "index": "aC",
+      "roundness": null,
+      "seed": 1782265553,
+      "version": 2,
+      "versionNonce": 1709434066,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          22,
+          -14
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "old-consent",
+      "type": "text",
+      "x": 601,
+      "y": 202,
+      "width": 138.92996215820312,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-stub"
+      ],
+      "frameId": null,
+      "index": "aD",
+      "roundness": null,
+      "seed": 2056345939,
+      "version": 2,
+      "versionNonce": 1094141228,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Подтверждаю",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Подтверждаю",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "old-confirmed-date",
+      "type": "text",
+      "x": 601,
+      "y": 233,
+      "width": 126.74391174316406,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "old-stub"
+      ],
+      "frameId": null,
+      "index": "aE",
+      "roundness": null,
+      "seed": 1848354856,
+      "version": 2,
+      "versionNonce": 1557682980,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "15 октября",
+      "fontSize": 24,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "15 октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-paper",
+      "type": "line",
+      "x": 55,
+      "y": 352,
+      "width": 458,
+      "height": 127,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "#f3f8fa",
+      "fillStyle": "solid",
+      "strokeWidth": 2.1,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aF",
+      "roundness": null,
+      "seed": 1008375645,
+      "version": 2,
+      "versionNonce": 1653060285,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          441,
+          0
+        ],
+        [
+          449,
+          9
+        ],
+        [
+          449,
+          47
+        ],
+        [
+          441,
+          54
+        ],
+        [
+          441,
+          69
+        ],
+        [
+          449,
+          77
+        ],
+        [
+          449,
+          119
+        ],
+        [
+          441,
+          127
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -9,
+          119
+        ],
+        [
+          -9,
+          76
+        ],
+        [
+          -1,
+          69
+        ],
+        [
+          -1,
+          55
+        ],
+        [
+          -9,
+          47
+        ],
+        [
+          -9,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "new-stripe",
+      "type": "rectangle",
+      "x": 61,
+      "y": 361,
+      "width": 8,
+      "height": 109,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#b9d1da",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aG",
+      "roundness": null,
+      "seed": 1958881441,
+      "version": 2,
+      "versionNonce": 1770192840,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "new-offer",
+      "type": "text",
+      "x": 88,
+      "y": 364,
+      "width": 174.50392150878906,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aH",
+      "roundness": null,
+      "seed": 1332781290,
+      "version": 2,
+      "versionNonce": 1848656065,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Предложение P2",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Предложение P2",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-old-date",
+      "type": "text",
+      "x": 87,
+      "y": 399,
+      "width": 51.84199523925781,
+      "height": 57.5,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aI",
+      "roundness": null,
+      "seed": 1183687385,
+      "version": 2,
+      "versionNonce": 953443875,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "12",
+      "fontSize": 46,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "12",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-direction",
+      "type": "arrow",
+      "x": 163.5,
+      "y": 434.5,
+      "width": 74,
+      "height": 0.5,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 1.7,
+      "strokeStyle": "solid",
+      "roughness": 0.7,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aJ",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 907522687,
+      "version": 2,
+      "versionNonce": 435100192,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          46.5,
+          0.5
+        ],
+        [
+          74,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "new-new-date",
+      "type": "text",
+      "x": 258,
+      "y": 396,
+      "width": 54.4169921875,
+      "height": 63.75,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aK",
+      "roundness": null,
+      "seed": 2117671212,
+      "version": 2,
+      "versionNonce": 1545681892,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "16",
+      "fontSize": 51,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "16",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-month",
+      "type": "text",
+      "x": 342,
+      "y": 420,
+      "width": 95.89994812011719,
+      "height": 31.25,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-card"
+      ],
+      "frameId": null,
+      "index": "aL",
+      "roundness": null,
+      "seed": 1048030162,
+      "version": 2,
+      "versionNonce": 1171657306,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "октября",
+      "fontSize": 25,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-coupon",
+      "type": "line",
+      "x": 526,
+      "y": 352,
+      "width": 243,
+      "height": 127,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "#edf5f5",
+      "fillStyle": "solid",
+      "strokeWidth": 1.9,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aM",
+      "roundness": null,
+      "seed": 1634331007,
+      "version": 2,
+      "versionNonce": 94163494,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          226,
+          0
+        ],
+        [
+          235,
+          9
+        ],
+        [
+          235,
+          46
+        ],
+        [
+          226,
+          54
+        ],
+        [
+          226,
+          68
+        ],
+        [
+          235,
+          77
+        ],
+        [
+          235,
+          118
+        ],
+        [
+          226,
+          127
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -8,
+          119
+        ],
+        [
+          -8,
+          77
+        ],
+        [
+          0,
+          69
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          -8,
+          46
+        ],
+        [
+          -8,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "new-msg",
+      "type": "text",
+      "x": 536,
+      "y": 365,
+      "width": 115.52093505859375,
+      "height": 26.25,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aN",
+      "roundness": null,
+      "seed": 1006911759,
+      "version": 2,
+      "versionNonce": 1655004441,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "M3  ·  к P2",
+      "fontSize": 21,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "M3  ·  к P2",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-check",
+      "type": "line",
+      "x": 539,
+      "y": 428,
+      "width": 22,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#34705a",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 3.2,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aO",
+      "roundness": null,
+      "seed": 1260692011,
+      "version": 2,
+      "versionNonce": 347560303,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          22,
+          -14
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "new-consent",
+      "type": "text",
+      "x": 571,
+      "y": 399,
+      "width": 138.92996215820312,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aP",
+      "roundness": null,
+      "seed": 580826209,
+      "version": 2,
+      "versionNonce": 484111366,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Подтверждаю",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Подтверждаю",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-confirmed-date",
+      "type": "text",
+      "x": 571,
+      "y": 430,
+      "width": 127.27191162109375,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aQ",
+      "roundness": null,
+      "seed": 1752020970,
+      "version": 2,
+      "versionNonce": 1659005591,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "16 октября",
+      "fontSize": 24,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "16 октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "new-stitched",
+      "type": "line",
+      "x": 511,
+      "y": 358,
+      "width": 0,
+      "height": 116,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 1.15,
+      "strokeStyle": "dashed",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "new-stub"
+      ],
+      "frameId": null,
+      "index": "aR",
+      "roundness": null,
+      "seed": 247809002,
+      "version": 2,
+      "versionNonce": 208336855,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          116
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "replacement",
+      "type": "arrow",
+      "x": 120.5,
+      "y": 289.5,
+      "width": 21,
+      "height": 47,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0.7,
+      "opacity": 100,
+      "groupIds": [
+        "transition"
+      ],
+      "frameId": null,
+      "index": "aS",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 455156252,
+      "version": 2,
+      "versionNonce": 1036431118,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.5,
+          25.5
+        ],
+        [
+          21,
+          47
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "replacement-note",
+      "type": "text",
+      "x": 171,
+      "y": 299,
+      "width": 399.45574951171875,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "transition"
+      ],
+      "frameId": null,
+      "index": "aT",
+      "roundness": null,
+      "seed": 667860227,
+      "version": 2,
+      "versionNonce": 1399374729,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Новая карточка — новое согласие",
+      "fontSize": 24,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Новая карточка — новое согласие",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "journal-back",
+      "type": "line",
+      "x": 40,
+      "y": 521,
+      "width": 747,
+      "height": 172,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "#dce8eb",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aU",
+      "roundness": null,
+      "seed": 1044744253,
+      "version": 2,
+      "versionNonce": 60593796,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          738,
+          -2
+        ],
+        [
+          744,
+          3
+        ],
+        [
+          747,
+          164
+        ],
+        [
+          8,
+          170
+        ],
+        [
+          0,
+          162
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "journal-sheet",
+      "type": "line",
+      "x": 35,
+      "y": 514,
+      "width": 745,
+      "height": 171,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2.1,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aV",
+      "roundness": null,
+      "seed": 740826890,
+      "version": 2,
+      "versionNonce": 1624733345,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          740,
+          -2
+        ],
+        [
+          745,
+          165
+        ],
+        [
+          4,
+          169
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "journal-spine",
+      "type": "line",
+      "x": 52,
+      "y": 518,
+      "width": 3,
+      "height": 162,
+      "angle": 0,
+      "strokeColor": "#bdcbd0",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 1.2,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aW",
+      "roundness": null,
+      "seed": 2111593282,
+      "version": 2,
+      "versionNonce": 98851905,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          162
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "journal-title",
+      "type": "text",
+      "x": 66,
+      "y": 527,
+      "width": 275.41790771484375,
+      "height": 32.5,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aX",
+      "roundness": null,
+      "seed": 1257940089,
+      "version": 2,
+      "versionNonce": 404192302,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Журнал бронирований",
+      "fontSize": 26,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Журнал бронирований",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "journal-top-rule",
+      "type": "line",
+      "x": 64,
+      "y": 575,
+      "width": 708,
+      "height": 4,
+      "angle": 0,
+      "strokeColor": "#bdcbd0",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 1.15,
+      "strokeStyle": "solid",
+      "roughness": 0.85,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aY",
+      "roundness": null,
+      "seed": 1155152466,
+      "version": 2,
+      "versionNonce": 1105527814,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          708,
+          -4
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "before-caption",
+      "type": "text",
+      "x": 71,
+      "y": 585,
+      "width": 161.8599090576172,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aZ",
+      "roundness": null,
+      "seed": 2113760989,
+      "version": 2,
+      "versionNonce": 1982487500,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "После ответа M3",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "После ответа M3",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "before-date",
+      "type": "text",
+      "x": 72,
+      "y": 618,
+      "width": 155.5269317626953,
+      "height": 36.25,
+      "angle": 0,
+      "strokeColor": "#202b30",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "aa",
+      "roundness": null,
+      "seed": 164929910,
+      "version": 2,
+      "versionNonce": 1739836561,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "12 октября",
+      "fontSize": 29,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "12 октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "write",
+      "type": "arrow",
+      "x": 277.5,
+      "y": 643.5,
+      "width": 176,
+      "height": 3,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0.7,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "ab",
+      "roundness": {
+        "type": 2
+      },
+      "seed": 298108767,
+      "version": 2,
+      "versionNonce": 96929200,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          79.5,
+          -1.5
+        ],
+        [
+          176,
+          -3
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "write-name",
+      "type": "text",
+      "x": 290,
+      "y": 589,
+      "width": 97.83993530273438,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "ac",
+      "roundness": null,
+      "seed": 1027984853,
+      "version": 2,
+      "versionNonce": 1463119908,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Исполнить",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Исполнить",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "after-caption",
+      "type": "text",
+      "x": 483,
+      "y": 583,
+      "width": 240.99986267089844,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#526b77",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "ad",
+      "roundness": null,
+      "seed": 653584390,
+      "version": 2,
+      "versionNonce": 1115613941,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Одна запись по P2 / M3",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Одна запись по P2 / M3",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "after-date",
+      "type": "text",
+      "x": 484,
+      "y": 615,
+      "width": 164.3929443359375,
+      "height": 38.75,
+      "angle": 0,
+      "strokeColor": "#17618c",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "journal"
+      ],
+      "frameId": null,
+      "index": "ae",
+      "roundness": null,
+      "seed": 2021081977,
+      "version": 2,
+      "versionNonce": 926633059,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "16 октября",
+      "fontSize": 31,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "16 октября",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

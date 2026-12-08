@@ -6,15 +6,15 @@ const same = (left, right) => {
     Object.keys(left).every(key => Object.hasOwn(right,key) && same(left[key],right[key]));
 };
 const issuesText = {
-  ids:'В реестре номера строк должны быть непустыми и уникальными.',
-  prior:'Ранее существовавшая строка изменилась или исчезла.',
-  extra:'Появилась лишняя строка по другой заявке.',
-  target_count:'По этой заявке должна появиться ровно одна строка.',
-  fields:'Параметры новой строки расходятся с условиями заказа.',
+  ids:'Register row IDs must be nonempty and unique.',
+  prior:'An existing row changed or disappeared.',
+  extra:'An extra row appeared for another request.',
+  target_count:'Exactly one row should be added for this request.',
+  fields:'The new row’s fields do not match the order.',
 };
 const errorText = {
-  format:'Формат пакета команд нарушен.', command:'Неизвестная команда.',
-  qty:'Недопустимое количество.', date:'Недопустимая дата.', save:'У сохранения лишние параметры.',
+  format:'Invalid command batch format.', command:'Unknown command.',
+  qty:'Invalid quantity.', date:'Invalid date.', save:'Save has unexpected arguments.',
 };
 
 function execute(initial, ticket, raw, attempt, control, edit = null) {
@@ -114,61 +114,61 @@ function node(tag, value, cls) {
   return el;
 }
 function rowList(rows) {
-  return rows.length ? rows.map(row=>JSON.stringify(row)).join('\n') : 'Реестр пуст.';
+  return rows.length ? rows.map(row=>JSON.stringify(row)).join('\n') : 'The register is empty.';
 }
 
 function summaryPanel(title, stats, summary) {
   const panel = node('section',undefined,'panel'), facts = node('dl',undefined,'facts');
   for (const [name,n,total] of [
-    ['Успешных попыток',stats.successes,summary.trials],
-    ['Заказов с успехом хотя бы раз',stats.any,summary.tasks],
-    ['Заказов с успехом каждый раз',stats.all,summary.tasks],
+    ['Successful attempts',stats.successes,summary.trials],
+    ['Orders successful at least once',stats.any,summary.tasks],
+    ['Orders successful every time',stats.all,summary.tasks],
   ]) {
-    const line = node('div'); line.append(node('dt',name),node('dd',n+' из '+total)); facts.append(line);
+    const line = node('div'); line.append(node('dt',name),node('dd',n+' of '+total)); facts.append(line);
   }
   panel.append(node('h3',title),facts);
   return panel;
 }
 function attemptsTable(cases) {
   const table = node('table',undefined,'results'), head = table.createTHead().insertRow(), body = table.createTBody();
-  for (const name of ['Заказ','По реплике','По реестру']) {
+  for (const name of ['Order','Reply check','Register check']) {
     const th = node('th',name); th.scope = 'col'; head.append(th);
   }
   for (const item of cases) {
     const tr = body.insertRow(), th = node('th',item.id); th.scope = 'row'; tr.append(th);
-    for (const key of ['claimed','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'да' : 'нет').join(' · ');
+    for (const key of ['claimed','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'yes' : 'no').join(' · ');
   }
   return table;
 }
 function trialPanels(run, goal) {
   const claims = node('section',undefined,'panel');
-  claims.append(node('h3','Проверка реплики'),node('p',run.claimed ? 'Зачёт' : 'Без зачёта','verdict ' + (run.claimed?'good':'bad')),
-    node('p',run.reply ? 'Ответ помощника «' + run.reply + '».' : 'Реплика отсутствует.'));
+  claims.append(node('h3','Check the reply'),node('p',run.claimed ? 'Pass' : 'Fail','verdict ' + (run.claimed?'good':'bad')),
+    node('p',run.reply ? 'Assistant replied “' + run.reply + '».' : 'No reply.'));
   const reg = node('section',undefined,'panel');
-  reg.append(node('h3','Проверка реестра'),node('p',run.passed?'Зачёт':'Без зачёта','verdict '+(run.passed?'good':'bad')),
-    node('p',run.passed?'Новый заказ совпал с эталоном. Остальные строки сохранены.':run.issues.map(i=>issuesText[i]).join(' ')),
-    node('p','Эталон новой строки','field'),node('pre',JSON.stringify(goal)));
+  reg.append(node('h3','Check the register'),node('p',run.passed?'Pass':'Fail','verdict '+(run.passed?'good':'bad')),
+    node('p',run.passed?'The new order matches the reference. Earlier rows are intact.':run.issues.map(i=>issuesText[i]).join(' ')),
+    node('p','Expected new row','field'),node('pre',JSON.stringify(goal)));
   return [claims,reg];
 }
 function commandList(run) {
   const list = run.actions.map((cmd,i) => {
     const err = run.errors.find(e=>e.step===i+1);
     const label = Array.isArray(cmd) && !err ? {
-      qty:'Количество в черновике → ' + cmd[1], date:'Дата в черновике → ' + cmd[1], save:'Сохранить текущий черновик в реестр',
+      qty:'Draft quantity → ' + cmd[1], date:'Draft date → ' + cmd[1], save:'Save the current draft to the register',
     }[cmd[0]] : JSON.stringify(cmd);
     return node('li',label+(err?' · '+errorText[err.code]:''),err?'bad':'');
   });
-  return list.length ? list : [node('li',run.errors.length?errorText.format:'Пакет не выполнил ни одной команды.')];
+  return list.length ? list : [node('li',run.errors.length?errorText.format:'No commands ran.')];
 }
 function showCheck(check) {
   const el = byId('checkResult');
-  el.replaceChildren(node('p','Ожидали ' + (check.expected?'зачёт':'отказ') +
-    '. Проверка реестра дала ' + (check.run.passed?'зачёт':'отказ') + '.',
+  el.replaceChildren(node('p','Expected ' + (check.expected?'pass':'fail') +
+    '. Register check reported ' + (check.run.passed?'pass':'fail') + '.',
     check.matched?'note':'note bad'));
-  el.append(node('p','Реплика помощника «'+check.run.reply+'». По реплике — '+(check.run.claimed?'зачёт.':'без зачёта.')));
+  el.append(node('p','Assistant replied “'+check.run.reply+'”. Reply check: '+(check.run.claimed?'pass.':'fail.')));
   if (check.run.issues.length) el.append(node('p',check.run.issues.map(i=>issuesText[i]).join(' ')));
-  el.append(node('p','Команды','field'),node('pre',check.run.actions.map(a=>JSON.stringify(a)).join(' → ')||'Нет команд'),
-    node('p','Фактические записи','field'),node('pre',rowList(check.run.registry)));
+  el.append(node('p','Commands','field'),node('pre',check.run.actions.map(a=>JSON.stringify(a)).join(' → ')||'No commands'),
+    node('p','Actual rows','field'),node('pre',rowList(check.run.registry)));
 }
 
 async function loadJSON(file) {
@@ -179,7 +179,7 @@ async function loadJSON(file) {
 
 async function init() {
   const [data,goals,records,controls] = await Promise.all(['cases.json','expected.json','records.json','controls.json'].map(loadJSON));
-  if (!data.cases.length || data.cases.some(t=>!Array.isArray(records[t.id]) || records[t.id].length!==4 || records[t.id].some(r=>typeof r!=='string'))) throw Error('Для каждого заказа нужны четыре записи');
+  if (!data.cases.length || data.cases.some(t=>!Array.isArray(records[t.id]) || records[t.id].length!==4 || records[t.id].some(r=>typeof r!=='string'))) throw Error('Four recorded replies are required for every order');
   const url = new URL(location.href), params = url.searchParams;
   const selK = byId('k'), selTicket = byId('caseId'), selAttempt = byId('attempt'), selControl = byId('control');
   const selCheck = byId('checkId');
@@ -196,20 +196,20 @@ async function init() {
   }
   refreshAttempts(params.get('attempt'));
   const checks=controlChecks(data,goals,controls);
-  if(!checks.length) throw Error('Нет контрольных примеров');
+  if(!checks.length) throw Error('No control cases');
   for (const check of checks) selCheck.add(new Option(check.id+' · '+check.title,check.id));
   if (checks.some(c=>c.id===params.get('check'))) selCheck.value=params.get('check');
-  byId('checksCount').textContent='Совпадений с ожидаемым исходом — '+checks.filter(c=>c.matched).length+' из '+checks.length+'.';
+  byId('checksCount').textContent='Controls matching the expected outcome: '+checks.filter(c=>c.matched).length+' of '+checks.length+'.';
   function render(sync=true) {
     const k=Number(selK.value), control=selControl.value || null;
     const ticket=data.cases.find(item=>item.id===selTicket.value), attempt=Number(selAttempt.value);
     const report=series(data,goals,records,k,control);
     const s=report.summary, run=report.cases.find(item=>item.id===ticket.id).runs[attempt-1];
     const check=checks.find(c=>c.id===selCheck.value);
-    byId('coverage').textContent='Заказов в серии — '+s.tasks+'. Учтено попыток по каждому — '+k+'.'+
-      (control && k===1?' Попытка O1 № 2 вне выбранной серии.':'');
-    byId('summary').replaceChildren(summaryPanel('По ответу «Готово»',s.claims,s),summaryPanel('По записи в реестре',s.registry,s));
-    byId('differences').textContent='«Готово» при ошибке в реестре — '+s.fp+'. Выполнено без реплики «Готово» — '+s.fn+'.';
+    byId('coverage').textContent='Orders in this series: '+s.tasks+'. Attempts counted per order: '+k+'.'+
+      (control && k===1?' Attempt 2 on O1 is outside the selected series.':'');
+    byId('summary').replaceChildren(summaryPanel('By the “Done” reply',s.claims,s),summaryPanel('By the saved register row',s.registry,s));
+    byId('differences').textContent='“Done” with an incorrect register: '+s.fp+'. Successful without “Done”: '+s.fn+'.';
     byId('matrix').replaceChildren(attemptsTable(report.cases));
     byId('details').replaceChildren(...trialPanels(run,goals[ticket.id]));
     byId('mutation').hidden=!run.modified;
@@ -238,6 +238,6 @@ async function init() {
   if(url.hash==='#checks') byId('checks').scrollIntoView();
 }
 init().catch(error=>{
-  const fallback=node('a','Скачать опыт для Python'); fallback.href='experiment.zip';
-  byId('loading').replaceChildren('Не удалось загрузить пример ('+error.message+'). ',fallback);
+  const fallback=node('a','Download Python experiment'); fallback.href='experiment.zip';
+  byId('loading').replaceChildren('Unable to load the example ('+error.message+'). ',fallback);
 });

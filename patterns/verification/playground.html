@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Проверка сводки о возвратах · Глава 8</title>
+  <title>Checking a returns summary · Chapter 8</title>
   <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
   <style>
     .review-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 1.25rem; }
@@ -29,49 +29,49 @@
 </head>
 <body>
 <main class="wrap">
-  <nav class="topnav" aria-label="Навигация по книге"><a href="./">← Глава 8. Проверка и доработка ответа</a></nav>
+  <nav class="topnav" aria-label="Book navigation"><a href="./">← Chapter 8. Checking and Revising an Answer</a></nav>
   <header class="lab-header">
-    <h1>Проверка сводки о возвратах</h1>
-    <p>Перед вами таблица за два месяца и черновик помощника. Какие фразы вы отправите на доработку?</p>
+    <h1>Check the returns summary</h1>
+    <p>Here are two months of data and the assistant’s draft. Which statements would you send back for revision?</p>
   </header>
-  <noscript><p>Для опыта включите JavaScript или <a href="experiment.zip">скачайте версию для Python</a>.</p></noscript>
-  <p id="load-status" class="status" role="status" hidden>Загружаем таблицы и черновики…</p>
+  <noscript><p>Enable JavaScript or <a href="experiment.zip">download the Python version</a>.</p></noscript>
+  <p id="load-status" class="status" role="status" hidden>Loading tables and drafts…</p>
   <div id="workbench" hidden>
     <div class="controls">
-      <label for="case">Набор данных</label>
+      <label for="case">Dataset</label>
       <select id="case"></select>
     </div>
     <div class="review-grid">
       <section class="panel" aria-labelledby="source-title">
-        <h2 id="source-title">Исходная таблица</h2>
+        <h2 id="source-title">Source table</h2>
         <table aria-labelledby="source-title">
-          <thead><tr><th scope="col">Месяц</th><th scope="col">Заказы</th><th scope="col">Возвраты</th></tr></thead>
+          <thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Returns</th></tr></thead>
           <tbody id="source-rows"></tbody>
         </table>
-        <p class="muted">Возвраты относятся к заказам своего месяца. Период наблюдения одинаков для обеих строк.</p>
+        <p class="muted">Each return belongs to its order’s month. Both cohorts have the same observation period.</p>
       </section>
       <section class="panel" aria-labelledby="draft-title">
-        <h2 id="draft-title">Черновик помощника</h2>
+        <h2 id="draft-title">Assistant’s draft</h2>
         <form id="review-form">
           <fieldset aria-labelledby="draft-title" aria-describedby="instructions">
-            <p id="instructions">Отметьте все фразы, которые требуют правки. Если сводка верна, оставьте поля пустыми.</p>
+            <p id="instructions">Mark every statement that needs revision. Leave all boxes clear if the summary is correct.</p>
             <div class="claim-list" id="claim-list"></div>
           </fieldset>
-          <div class="actions"><button class="primary" type="submit">Проверить выбор</button></div>
+          <div class="actions"><button class="primary" type="submit">Check your choices</button></div>
         </form>
       </section>
     </div>
     <section class="panel review-result" id="result" aria-labelledby="score" hidden>
       <h2 id="score" tabindex="-1"></h2>
-      <h3>Сверка с таблицей</h3>
+      <h3>Compare with the table</h3>
       <ul class="review-proof" id="calculation"></ul>
       <p id="evidence"></p>
-      <h3>Редакция помощника</h3>
+      <h3>Assistant’s revision</h3>
       <blockquote id="revision"></blockquote>
       <p id="revision-note" class="muted"></p>
-      <div class="actions"><button id="retry" type="button">Попробовать ещё раз</button></div>
+      <div class="actions"><button id="retry" type="button">Try again</button></div>
     </section>
-    <footer class="actions"><a href="experiment.zip" download>Скачать код и данные</a> · <a href="./">Вернуться к тексту главы</a></footer>
+    <footer class="actions"><a href="experiment.zip" download>Download code and data</a> · <a href="./">Back to the chapter</a></footer>
   </div>
 </main>
 </body>

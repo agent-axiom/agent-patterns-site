@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ru/contents/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>Оглавление - Паттерны проектирования ИИ-агентов</title>
+        <title>Contents - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#_1" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href=".." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Оглавление
+              Contents
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ru/contents/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href=".." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -302,7 +332,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -320,7 +350,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -332,7 +362,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -341,7 +371,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -349,7 +379,7 @@
   <a href="#i" class="md-nav__link">
     <span class="md-ellipsis">
       
-        I. От вопроса к рабочему процессу
+        I. From a Question to a Workflow
       
     </span>
   </a>
@@ -360,7 +390,7 @@
   <a href="#ii" class="md-nav__link">
     <span class="md-ellipsis">
       
-        II. Как распределить работу между кодом и исполнителями
+        II. Dividing Work Between Code and Workers
       
     </span>
   </a>
@@ -371,7 +401,7 @@
   <a href="#iii" class="md-nav__link">
     <span class="md-ellipsis">
       
-        III. Как агент ищет сведения и решает, что запомнить
+        III. Finding Information and Deciding What to Remember
       
     </span>
   </a>
@@ -382,7 +412,7 @@
   <a href="#iv" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IV. Кто отвечает за действие и как продолжить после сбоя
+        IV. Ownership, Approval, and Recovery
       
     </span>
   </a>
@@ -393,7 +423,7 @@
   <a href="#v" class="md-nav__link">
     <span class="md-ellipsis">
       
-        V. Как выбрать конструкцию, которая окупается
+        V. Choosing a Design That Pays Off
       
     </span>
   </a>
@@ -404,7 +434,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Две главы для пробы
+        Sample Chapters
       
     </span>
   </a>
@@ -444,7 +474,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -460,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -480,7 +510,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -508,7 +538,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -536,7 +566,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -564,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -592,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -620,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -648,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -676,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -704,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -732,7 +762,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -760,7 +790,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -788,7 +818,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -816,7 +846,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -844,7 +874,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -872,7 +902,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -900,7 +930,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -928,7 +958,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -956,7 +986,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -991,7 +1021,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1017,7 +1047,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1026,7 +1056,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1034,7 +1064,7 @@
   <a href="#i" class="md-nav__link">
     <span class="md-ellipsis">
       
-        I. От вопроса к рабочему процессу
+        I. From a Question to a Workflow
       
     </span>
   </a>
@@ -1045,7 +1075,7 @@
   <a href="#ii" class="md-nav__link">
     <span class="md-ellipsis">
       
-        II. Как распределить работу между кодом и исполнителями
+        II. Dividing Work Between Code and Workers
       
     </span>
   </a>
@@ -1056,7 +1086,7 @@
   <a href="#iii" class="md-nav__link">
     <span class="md-ellipsis">
       
-        III. Как агент ищет сведения и решает, что запомнить
+        III. Finding Information and Deciding What to Remember
       
     </span>
   </a>
@@ -1067,7 +1097,7 @@
   <a href="#iv" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IV. Кто отвечает за действие и как продолжить после сбоя
+        IV. Ownership, Approval, and Recovery
       
     </span>
   </a>
@@ -1078,7 +1108,7 @@
   <a href="#v" class="md-nav__link">
     <span class="md-ellipsis">
       
-        V. Как выбрать конструкцию, которая окупается
+        V. Choosing a Design That Pays Off
       
     </span>
   </a>
@@ -1089,7 +1119,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Две главы для пробы
+        Sample Chapters
       
     </span>
   </a>
@@ -1113,47 +1143,47 @@
 
 
 
-<h1 id="_1">Предварительное оглавление</h1>
-<p><strong>Паттерны проектирования ИИ-агентов</strong></p>
-<p><a href="../foreword/">Предисловие. От архитектуры к выбору следующего шага</a>. Полномочия агента определены. Как решить, на что ему потратить последнюю попытку?</p>
-<p><a href="../">Введение. Откуда взялся этот ответ?</a> Помощник знает срок хранения резервных копий. Что ещё потребуется, чтобы обещать восстановление конкретного файла? На этом примере разберём, как заранее сформулировать условие успеха.</p>
-<h2 id="i">I. От вопроса к рабочему процессу</h2>
+<h1 id="_1">Preliminary Table of Contents</h1>
+<p><strong>AI Agent Design Patterns</strong></p>
+<p><a href="../foreword/">Foreword. From Architecture to the Next Decision</a>. The agent's permissions are known. Where should it spend its final attempt?</p>
+<p><a href="../">Introduction. Where Did That Answer Come From?</a> The assistant knows the backup retention policy. What else does it need before promising to restore a particular file? We use that question to define success in advance.</p>
+<h2 id="i">I. From a Question to a Workflow</h2>
 <ol>
-<li><strong><a href="../patterns/baseline/">Один вызов как точка отсчёта</a>.</strong> Дадим модели памятку и пять вопросов о резервных копиях. Заранее отметим, где ответ следует из текста и где сведений недостаточно. Получим точку отсчёта для решения, стоит ли добавлять поиск или ещё один вызов.</li>
-<li><strong><a href="../patterns/chain/">Цепочка шагов</a>.</strong> Клиент исправил тираж в заявке типографии. Сравним готовое письмо модели с цепочкой, в которой модель извлекает поля, а код проверяет их и составляет письмо. Обе версии вернули верный тираж за один вызов модели. Затем намеренно подставим прежний тираж и проследим, почему проверка пропустила ошибку.</li>
-<li><strong><a href="../patterns/routing/">Маршрутизация запросов</a>.</strong> Запрос об оплате содержит слово «вход». Сравним поиск по всей справке, выбор одного раздела и возврат к общему поиску при неоднозначности. Посчитаем просмотренные статьи и проследим, в какой момент исчезла нужная инструкция. Для двух равноправных задач сравним <a href="../patterns/routing/#two-equal-tasks">поиск в одном разделе, до двух разделов и по всей справке</a>. Затем <a href="../patterns/routing/#whole-or-split-query">разделим запрос при равном бюджете</a> и проверим, куда делось общее условие.</li>
-<li><strong><a href="../patterns/clarification/">Уточняющий вопрос</a>.</strong> Что значит отчёт «за прошлый период»? Сравним вопрос о датах с расчётом по явно названному допущению. Учтём дополнительные реплики, повторные расчёты и исход диалога, в котором пользователь больше не ответил.</li>
+<li><strong><a href="../patterns/baseline/">One Call as a Baseline</a>.</strong> Give a model a reference note and five backup questions. Mark which answers follow from the text and where information is missing. This provides a baseline for deciding whether to add search or another call.</li>
+<li><strong><a href="../patterns/chain/">Chaining Steps</a>.</strong> A customer corrects the print run in a printing request. Compare a model's finished email with a chain that extracts fields with the model, then validates them and writes the email in code. Both get the print run right in one call. Substitute the old quantity and trace why the check misses it.</li>
+<li><strong><a href="../patterns/routing/">Request Routing</a>.</strong> A payment request contains the word “login.” Compare searching the entire help center, choosing one section, and falling back to full search when routing is ambiguous. Count the articles scored and trace where the instruction disappears. Compare <a href="../patterns/routing/#two-equal-tasks">one section, up to two, and the full help center</a> for two equally important tasks, then <a href="../patterns/routing/#whole-or-split-query">split the query within the same budget</a> and trace what happens to a shared constraint. Finally, <a href="../patterns/routing/#task-coverage">grade coverage by task</a>, including interchangeable articles.</li>
+<li><strong><a href="../patterns/clarification/">Asking a Clarifying Question</a>.</strong> What does “the previous period” mean? Compare asking for dates with calculating under an explicit assumption. Count additional turns and recalculations, including what happens if the user never replies.</li>
 </ol>
-<h2 id="ii">II. Как распределить работу между кодом и исполнителями</h2>
+<h2 id="ii">II. Dividing Work Between Code and Workers</h2>
 <ol start="5">
-<li><strong><a href="../patterns/composite-tool/">Составной инструмент</a>.</strong> Долю возвратов можно посчитать серией вызовов или одной функцией, которая объединяет определение, данные и единицы измерения. В февральском примере обе версии получают 10%. Проверим, хватит ли результата, когда руководитель попросит разбивку по каналам.</li>
-<li><strong><a href="../patterns/planning/">Планирование и исполнение</a>.</strong> Маркетплейс недоступен. Осталось одно чтение — повторить запрос или открыть архив? Сравним фиксированный план с пересмотром очереди и разберём два случая. В одном июньский отчёт спасает архив, в другом — своевременный повтор.</li>
-<li><strong><a href="../patterns/delegation/">Делегирование и параллельная работа</a>.</strong> Соберём сводку из трёх журналов выпусков. Один исполнитель прочитает их сначала последовательно, затем параллельно. В третьем варианте каждый журнал получит свой исполнитель. При одинаковом общем бюджете сравним время и полноту сводки, включая поправку из одного журнала к записи другого.</li>
-<li><strong><a href="../patterns/verification/">Проверка и доработка ответа</a>.</strong> В сводке перепутаны проценты и процентные пункты. Сравним исходный текст, пересчёт кодом и одну редакцию модели. На отдельных контрольных правках проверим, заметит ли оценщик новое неподтверждённое объяснение в тексте с верными числами. Затем <a href="../patterns/verification/#evidence-for-explanation">проверим один вывод по трём вариантам источника</a>. На выводе о поставщике <a href="../patterns/verification/#compound-explanation">сравним свободную редакцию с правкой только объяснения</a>.</li>
+<li><strong><a href="../patterns/composite-tool/">Composite Tools</a>.</strong> Calculate the return rate using separate calls or one function that brings together the definition, data, and units. Both yield 10% for February. Check whether the result serves a manager asking for a breakdown by channel.</li>
+<li><strong><a href="../patterns/planning/">Planning and Execution</a>.</strong> The marketplace is unavailable. With one read left, retry or open the archive? Compare a fixed plan with queue revision. An archive saves one June report, while a well-timed retry saves another.</li>
+<li><strong><a href="../patterns/delegation/">Delegation and Parallel Work</a>.</strong> Summarize three release logs. One worker reads them sequentially or in parallel. A third option assigns one worker to each log. At the same total budget, compare time and completeness, including a correction one log makes to another.</li>
+<li><strong><a href="../patterns/verification/">Checking and Revising an Answer</a>.</strong> A summary confuses percentages with percentage points. Compare the draft, a deterministic recalculation, and one model revision. Use deliberately flawed revisions to check whether the grader catches a new unsupported explanation even when the numbers are correct. Then <a href="../patterns/verification/#evidence-for-explanation">test one conclusion under three evidence conditions</a> and <a href="../patterns/verification/#compound-explanation">compare full revisions with explanation-only edits</a> on a claim about a supplier.</li>
 </ol>
-<h2 id="iii">III. Как агент ищет сведения и решает, что запомнить</h2>
+<h2 id="iii">III. Finding Information and Deciding What to Remember</h2>
 <ol start="9">
-<li><strong><a href="../patterns/agent-loop/">Агентный цикл и условие остановки</a>.</strong> Отчёт ссылается на таблицу, которую несколько раз переименовали. Сравним заранее заданную последовательность чтений с агентом, который по последнему наблюдению выбирает запрос к каталогу, чтение истории или завершение. Добавим кольцевую ссылку. Проверим найденный первоисточник, число повторных чтений и причину остановки.</li>
-<li><strong><a href="../patterns/evidence-search/">Поиск доказательств и ответ со ссылками</a>.</strong> В основном тексте регламента есть правило, в приложении — исключение, в архиве — прежняя редакция. Сравним однократный поиск с дополнительным запросом за недостающим основанием при одном лимите чтений. Отдельно проверим, нашёлся ли нужный фрагмент и подтверждает ли он конкретное утверждение.</li>
-<li><strong><a href="../patterns/context-management/">Рабочий контекст и сжатие истории</a>.</strong> Клиент согласился на замену комплекта с одной оговоркой. Сравним полную переписку, краткую сводку и отбор фрагментов. Переместим оговорку из начала в середину и конец, а затем проверим случай с отменой. Измерим объём контекста и число чтений для перепроверки.</li>
-<li><strong><a href="../patterns/cross-task-memory/">Память между задачами</a>.</strong> С апреля клиент сменил формат комплектовочного листа, а в мае попросил прежний формат для одного заказа. Сравним последнее упоминание с записями, у которых есть владелец, источник и область действия. Проверим прошлый заказ, следующий и заказ другого клиента.</li>
+<li><strong><a href="../patterns/agent-loop/">The Agent Loop and Stop Conditions</a>.</strong> A report cites a table that has been renamed several times. Compare fixed reads with an agent that uses the latest observation to choose a catalog lookup, a history read, or a stop. Add a cycle and check the source, repeated reads, and reason for stopping.</li>
+<li><strong><a href="../patterns/evidence-search/">Finding Evidence and Citing Sources</a>.</strong> A policy has a rule in the main text, an exception in the appendix, and an older version in the archive. Give one-shot and follow-up search the same read limit. Check whether the right passage was found and whether it supports the specific claim.</li>
+<li><strong><a href="../patterns/context-management/">Working Context and History Compression</a>.</strong> A customer accepts a replacement with one condition. Compare the complete conversation, a summary, and selected excerpts. Move the condition through the conversation and test a later cancellation. Measure context size and the reads required to recheck it.</li>
+<li><strong><a href="../patterns/cross-task-memory/">Memory Across Tasks</a>.</strong> In April a customer changes the packing-slip format. In May they ask for the old format for one order. Compare using the latest mention with storing owner, source, and scope. Check a previous order, a later order, and another customer's order.</li>
 </ol>
-<h2 id="iv">IV. Кто отвечает за действие и как продолжить после сбоя</h2>
+<h2 id="iv">IV. Ownership, Approval, and Recovery</h2>
 <ol start="13">
-<li><strong><a href="../patterns/case-handoff/">Консультация и передача задачи</a>.</strong> В поддержку пришёл спорный счёт. В одном варианте помощник запрашивает заключение специалиста и сам отвечает клиенту. В другом специалист принимает обращение целиком. Отправим поправку клиента в момент передачи. Проверим, кто её получил, кто отвечает за решение и сколько ответов ушло клиенту.</li>
-<li><strong><a href="../patterns/action-confirmation/">Предложение и подтверждение действия</a>.</strong> Помощник подготовил перенос бронирования, но до подтверждения изменилась дата. Сравним согласие на продолжение диалога с подтверждением конкретной версии предложения. По журналу бронирований проверим три исхода — согласие, отказ и изменение условий. Черновик можно пересчитать, перенос требует действующего согласия.</li>
-<li><strong><a href="../patterns/checkpoint-resume/">Контрольная точка и возобновление работы</a>.</strong> При обновлении каталога новая запись уже сохранилась, а отметка о завершении шага — ещё нет. Прервём исполнителя в этот момент. Сравним повтор по локальной отметке со сверкой по идентификатору операции во внешнем журнале. Добавим случай, когда журнал ещё не обновился. Проверим, когда стоит подождать подтверждения, и пересчитаем дубли и пропуски после восстановления.</li>
+<li><strong><a href="../patterns/case-handoff/">Consultation and Handoff</a>.</strong> A disputed invoice arrives in support. In one version the assistant consults a specialist and replies. In the other the specialist takes ownership. Send a correction during the transfer and check who receives it, who decides, and how many replies reach the customer.</li>
+<li><strong><a href="../patterns/action-confirmation/">Proposing and Confirming an Action</a>.</strong> An assistant prepares to reschedule a booking, but the date changes before confirmation. Compare permission to continue the conversation with confirmation of a particular version. Use the registry to check agreement, refusal, and changed terms. A draft can be recalculated, while a reschedule requires valid consent.</li>
+<li><strong><a href="../patterns/checkpoint-resume/">Checkpoints and Recovery</a>.</strong> A catalog write succeeds before the local completion marker is saved. Interrupt the worker there. Compare retrying from the local checkpoint with checking the operation ID in an external journal. Include a lagging journal and count duplicates and omissions after recovery.</li>
 </ol>
-<h2 id="v">V. Как выбрать конструкцию, которая окупается</h2>
+<h2 id="v">V. Choosing a Design That Pays Off</h2>
 <ol start="16">
-<li><strong><a href="../patterns/model-cascade/">Каскад моделей и бюджет задачи</a>.</strong> Для разбора обращений сравним три варианта — компактную модель, более дорогую модель и переход ко второй, когда проверка полей обнаружила проблему. Настроим правило на одних заявках и испытаем на других. Увидим, какую содержательную ошибку пропускает даже формально верный ответ и сколько стоит один правильно разобранный запрос.</li>
-<li><strong><a href="../patterns/outcome-verification/">Проверка результата и повторяемость</a>.</strong> Помощник ответил «Готово». Есть ли в реестре заказ с нужным количеством и датой? Проверим 12 попыток одной модели двумя способами — по реплике и по записи в реестре. Затем в одной попытке уберём команду сохранения и проверим, какие поручения удались хотя бы раз, а какие — каждый раз.</li>
-<li><strong><a href="../patterns/report-workflow/">Сочетание паттернов. От запроса до принятого отчёта</a>.</strong> Соберём помощника, который уточняет период, находит данные, готовит сводку и после решения ответственного сохраняет принятую версию в учебном реестре. На задачах разработки отключим по одному шагу и выберем конфигурацию. Зафиксируем её и сравним с простым вариантом на новых задачах при равном бюджете. Сверим числа и основания, допустимый частичный итог и число записей в реестре после перезапуска.</li>
+<li><strong><a href="../patterns/model-cascade/">Model Cascades and Task Budgets</a>.</strong> Compare a compact model, a more expensive model, and a cascade that escalates after a field check. Tune the rule on one set and test it on another. Identify a substantive error in a formally valid answer and calculate cost per correctly parsed request.</li>
+<li><strong><a href="../patterns/outcome-verification/">Outcome Verification and Repeatability</a>.</strong> The assistant says “Done.” Does the registry contain an order with the right quantity and date? Grade 12 attempts by the reply and by the stored entry. Remove one save command and distinguish tasks that succeed at least once from those that succeed every time.</li>
+<li><strong><a href="../patterns/report-workflow/">Combining Patterns: From a Request to an Accepted Report</a>.</strong> Build an assistant that clarifies the period, collects data, prepares a report, and saves the accepted version after a reviewer decides. Remove steps one at a time on development tasks, freeze the selected configuration, and compare it with a baseline on new tasks at the same budget. Verify numbers, evidence, acceptable partial results, and registry entries after a restart.</li>
 </ol>
-<h2 id="_2">Две главы для пробы</h2>
-<p><strong><a href="../patterns/routing/">Глава 3. Маршрутизация запросов</a></strong> показывает формат книги на одном потерянном результате. Читатель может увидеть, сколько сравнений сэкономил маршрутизатор и почему нужная статья исчезла из выдачи.</p>
-<p><strong><a href="../patterns/verification/">Глава 8. Проверка и доработка ответа</a></strong> показывает техническую глубину. Число можно пересчитать, а для объяснения причины нужно установить, какие выводы вообще допускает исходная таблица.</p>
-<p>В рукописи доступны все восемнадцать черновых глав с кодом, данными и воспроизводимыми экспериментами.</p>
+<h2 id="_2">Sample Chapters</h2>
+<p><strong><a href="../patterns/routing/">Chapter 3. Request Routing</a></strong> demonstrates the format through a missing search result. Trace what work the router saves and why the required article disappears.</p>
+<p><strong><a href="../patterns/verification/">Chapter 8. Checking and Revising an Answer</a></strong> shows the depth of the treatment. Recalculate a number, then determine which explanations the source table supports.</p>
+<p>All 18 draft chapters are available with code, datasets, and reproducible experiments.</p>
 
 
 
@@ -1177,7 +1207,7 @@
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1209,7 +1239,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

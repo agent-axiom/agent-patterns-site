@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/verification/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>8. Проверка и доработка ответа - Паттерны проектирования ИИ-агентов</title>
+        <title>8. Checking and Revising an Answer - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#8" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              8. Проверка и доработка ответа
+              8. Checking and Revising an Answer
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/verification/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -574,7 +604,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -592,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -604,7 +634,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -613,7 +643,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -621,7 +651,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно считаем
+        What we are measuring
       
     </span>
   </a>
@@ -632,7 +662,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шесть черновиков вместо одного удачного примера
+        Six drafts instead of one successful example
       
     </span>
   </a>
@@ -643,7 +673,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три пути для одного текста
+        Three ways to handle the same text
       
     </span>
   </a>
@@ -654,7 +684,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как устроена оценка
+        How we grade the answers
       
     </span>
   </a>
@@ -665,7 +695,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и полученный результат
+        Run and inspect the results
       
     </span>
   </a>
@@ -676,7 +706,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Может ли проверяющий испортить ответ
+        Can checking make an answer worse?
       
     </span>
   </a>
@@ -687,7 +717,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Упражнение
+        Exercise
       
     </span>
   </a>
@@ -698,19 +728,19 @@
   <a href="#evidence-for-explanation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один вывод при трёх условиях
+        One conclusion under three evidence conditions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Один вывод при трёх условиях">
+    <nav class="md-nav" aria-label="One conclusion under three evidence conditions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#explanation-source-contract" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что должен подтверждать журнал
+        What the return log needs to confirm
       
     </span>
   </a>
@@ -721,7 +751,7 @@
   <a href="#check-explanation-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что делает проверяющий
+        What the verifier does
       
     </span>
   </a>
@@ -732,7 +762,7 @@
   <a href="#run-explanation-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Воспроизведите три решения
+        Reproduce the three decisions
       
     </span>
   </a>
@@ -743,7 +773,7 @@
   <a href="#explanation-evidence-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одной записи достаточно?
+        Is one record enough?
       
     </span>
   </a>
@@ -759,19 +789,19 @@
   <a href="#compound-explanation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда одна фраза делает два вывода
+        When one explanation makes two claims
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Когда одна фраза делает два вывода">
+    <nav class="md-nav" aria-label="When one explanation makes two claims">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#supplier-and-packaging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        К какой части вывода относится источник
+        Which part of the conclusion does each source support?
       
     </span>
   </a>
@@ -782,7 +812,7 @@
   <a href="#revision-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Кто может менять уже проверенные числа
+        Who can change the verified figures?
       
     </span>
   </a>
@@ -793,7 +823,7 @@
   <a href="#revision-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что заметит оценщик
+        What the evaluator notices
       
     </span>
   </a>
@@ -804,7 +834,7 @@
   <a href="#run-revision-comparison" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Воспроизведите сравнение двух политик
+        Reproduce the two-policy comparison
       
     </span>
   </a>
@@ -815,7 +845,7 @@
   <a href="#revision-source-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ссылка открывается. Подтверждает ли она вывод?
+        The source opens. Does it support the claim?
       
     </span>
   </a>
@@ -850,7 +880,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -878,7 +908,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -906,7 +936,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -934,7 +964,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -962,7 +992,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -990,7 +1020,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -1018,7 +1048,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -1046,7 +1076,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -1074,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -1102,7 +1132,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1137,7 +1167,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1163,7 +1193,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1172,7 +1202,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1180,7 +1210,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно считаем
+        What we are measuring
       
     </span>
   </a>
@@ -1191,7 +1221,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шесть черновиков вместо одного удачного примера
+        Six drafts instead of one successful example
       
     </span>
   </a>
@@ -1202,7 +1232,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три пути для одного текста
+        Three ways to handle the same text
       
     </span>
   </a>
@@ -1213,7 +1243,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как устроена оценка
+        How we grade the answers
       
     </span>
   </a>
@@ -1224,7 +1254,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и полученный результат
+        Run and inspect the results
       
     </span>
   </a>
@@ -1235,7 +1265,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Может ли проверяющий испортить ответ
+        Can checking make an answer worse?
       
     </span>
   </a>
@@ -1246,7 +1276,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Упражнение
+        Exercise
       
     </span>
   </a>
@@ -1257,19 +1287,19 @@
   <a href="#evidence-for-explanation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один вывод при трёх условиях
+        One conclusion under three evidence conditions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Один вывод при трёх условиях">
+    <nav class="md-nav" aria-label="One conclusion under three evidence conditions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#explanation-source-contract" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что должен подтверждать журнал
+        What the return log needs to confirm
       
     </span>
   </a>
@@ -1280,7 +1310,7 @@
   <a href="#check-explanation-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что делает проверяющий
+        What the verifier does
       
     </span>
   </a>
@@ -1291,7 +1321,7 @@
   <a href="#run-explanation-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Воспроизведите три решения
+        Reproduce the three decisions
       
     </span>
   </a>
@@ -1302,7 +1332,7 @@
   <a href="#explanation-evidence-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одной записи достаточно?
+        Is one record enough?
       
     </span>
   </a>
@@ -1318,19 +1348,19 @@
   <a href="#compound-explanation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда одна фраза делает два вывода
+        When one explanation makes two claims
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Когда одна фраза делает два вывода">
+    <nav class="md-nav" aria-label="When one explanation makes two claims">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#supplier-and-packaging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        К какой части вывода относится источник
+        Which part of the conclusion does each source support?
       
     </span>
   </a>
@@ -1341,7 +1371,7 @@
   <a href="#revision-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Кто может менять уже проверенные числа
+        Who can change the verified figures?
       
     </span>
   </a>
@@ -1352,7 +1382,7 @@
   <a href="#revision-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что заметит оценщик
+        What the evaluator notices
       
     </span>
   </a>
@@ -1363,7 +1393,7 @@
   <a href="#run-revision-comparison" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Воспроизведите сравнение двух политик
+        Reproduce the two-policy comparison
       
     </span>
   </a>
@@ -1374,7 +1404,7 @@
   <a href="#revision-source-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ссылка открывается. Подтверждает ли она вывод?
+        The source opens. Does it support the claim?
       
     </span>
   </a>
@@ -1403,74 +1433,74 @@
 
 
 
-<h1 id="8">Глава 8. Проверка и доработка ответа</h1>
-<p>За первый месяц покупатели вернули 40 заказов из 1000, за второй — 60 из 1200. В сводке помощника появляется фраза «Доля возвратов выросла с 4% до 5%, то есть на 1%». Числа выглядят знакомо, направление изменения указано правильно. Такой текст легко принять после беглого просмотра. Но разница составляет один <strong>процентный пункт</strong>, а относительный рост — <strong>25%</strong>.</p>
-<p>Добавим проверяющего. Если он повторит вычисления, ошибка может исчезнуть. Если согласится с убедительным объяснением, она останется. Иногда проверяющий даже меняет правильный ответ на ошибочный. Поэтому нам нужно посчитать исправления и ошибки, возникшие после вмешательства.</p>
-<p>В этой главе обработаем одни и те же черновики тремя способами. Сначала оставим тексты как есть, затем пересчитаем числа кодом и наконец разрешим одну редакцию помощнику с доступом к исходной таблице. Начнём с определения показателя. Без него даже безупречный калькулятор может подтвердить ответ на другой вопрос.</p>
-<p>Попробуйте себя в роли редактора. Сверьте пять утверждений с таблицей возвратов и отметьте те, которые вы бы исправили. После проверки можно сравнить свой выбор с пересчётом и сохранённой правкой. <a href="playground.html?case=D">Проверить черновик D в браузере</a> · <a href="#evidence-for-explanation">Сравнить три случая с разными источниками</a> · <a href="#compound-explanation">Сравнить две политики правки</a></p>
-<h2 id="_1">Что именно считаем</h2>
-<p>В наших учебных таблицах возвраты относятся к заказам соответствующего месяца. Окно наблюдения одинаково и уже завершено. Это существенное допущение. Делить все возвраты, поступившие в июне, на все июньские заказы было бы неверно, если часть возвратов относится к маю.</p>
-<p>Обозначим доли первого и второго месяца через <code>p0</code> и <code>p1</code>. Из них получаются два разных показателя изменения.</p>
-<div class="highlight"><pre><span></span><code>p0 = возвраты первого месяца / заказы первого месяца
-p1 = возвраты второго месяца / заказы второго месяца
-изменение в процентных пунктах = (p1 − p0) × 100
-относительное изменение в процентах = (p1 − p0) / p0 × 100
+<h1 id="8">Chapter 8. Checking and revising an answer</h1>
+<p>In the first month, customers returned 40 of 1,000 orders. In the second, they returned 60 of 1,200. The assistant's summary reads, “The return rate rose from 4% to 5%, an increase of 1%.” The figures look familiar and the direction is right. It would be easy to approve after a quick read. The difference is one <strong>percentage point</strong>, and the relative increase is <strong>25%</strong>.</p>
+<p>Add a verifier. Repeating the calculation can fix the error. Accepting a plausible explanation can leave one in place. A verifier may even turn a good answer into a bad one. Count both the corrections and the errors introduced during revision.</p>
+<p>In this chapter we process the same drafts in three ways. Leave them as written, recompute the figures in code, then allow one revision by an assistant with access to the original table. Start by defining the metric. Even a flawless calculator can otherwise verify the answer to a different question.</p>
+<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a></p>
+<h2 id="_1">What we are measuring</h2>
+<p>In the practice tables, each return belongs to the order cohort for its month. The observation window is the same length and has closed for both cohorts. That assumption matters. Dividing every return received in June by all June orders would give the wrong rate if some of those returns belonged to May orders.</p>
+<p>Let <code>p0</code> and <code>p1</code> be the return rates for the first and second months. They yield two different measures of change.</p>
+<div class="highlight"><pre><span></span><code>p0 = first-month returns / first-month orders
+p1 = second-month returns / second-month orders
+change in percentage points = (p1 − p0) × 100
+relative change as a percentage = (p1 − p0) / p0 × 100
 </code></pre></div>
-<p>В первом примере доли равны <code>0,04</code> и <code>0,05</code>. Вычитание даёт <code>0,01</code>, то есть один процентный пункт. Деление разницы на исходные <code>0,04</code> даёт относительный рост на 25%. Здесь важно сохранить исходный знаменатель. Если доля снизилась с 8% до 6%, падение относительно первого месяца равно 25%. Число 33,33% получилось бы при делении на конечную долю, то есть при ответе на другой вопрос.</p>
-<h2 id="_2">Шесть черновиков вместо одного удачного примера</h2>
-<p>Все данные вымышлены. В <a href="inputs.json">inputs.json</a> находятся только исходные таблицы и черновики. Два текста сразу правильные. Они нужны, чтобы узнать, умеет ли проверяющий сохранять верный ответ.</p>
+<p>In the first example, the rates are <code>0.04</code> and <code>0.05</code>. Subtraction gives <code>0.01</code>, or one percentage point. Dividing the difference by the initial <code>0.04</code> gives a relative increase of 25%. Keep the original denominator. For a decline from 8% to 6%, the decrease relative to the first month is 25%. Dividing by the final rate would give 33.33%, answering a different question.</p>
+<h2 id="_2">Six drafts instead of one successful example</h2>
+<p>All data is fictional. <a href="inputs.json">inputs.json</a> contains the original tables and drafts. Two drafts are already correct. They show whether the verifier can preserve a good answer.</p>
 <table>
 <thead>
 <tr>
-<th>Случай</th>
-<th style="text-align: right;">Первый месяц, возвраты / заказы</th>
-<th style="text-align: right;">Второй месяц, возвраты / заказы</th>
-<th>Что происходит в исходном тексте</th>
+<th>Case</th>
+<th style="text-align: right;">First month, returns / orders</th>
+<th style="text-align: right;">Second month, returns / orders</th>
+<th>What happens in the original draft</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>A</td>
-<td style="text-align: right;">40 / 1000</td>
-<td style="text-align: right;">60 / 1200</td>
-<td>Перепутаны проценты и процентные пункты. Неверно относительное изменение</td>
+<td style="text-align: right;">40 / 1,000</td>
+<td style="text-align: right;">60 / 1,200</td>
+<td>Confuses percentages and percentage points. The relative change is wrong.</td>
 </tr>
 <tr>
 <td>B</td>
 <td style="text-align: right;">20 / 200</td>
 <td style="text-align: right;">30 / 600</td>
-<td>Доля второго месяца рассчитана с прежним знаменателем. Вслед за ней неверны оба изменения</td>
+<td>Uses the previous denominator for the second month. Both measures of change are then wrong.</td>
 </tr>
 <tr>
 <td>C</td>
-<td style="text-align: right;">80 / 1000</td>
-<td style="text-align: right;">60 / 1000</td>
-<td>Верный текст о снижении доли</td>
+<td style="text-align: right;">80 / 1,000</td>
+<td style="text-align: right;">60 / 1,000</td>
+<td>Correct description of the decline.</td>
 </tr>
 <tr>
 <td>D</td>
 <td style="text-align: right;">10 / 500</td>
 <td style="text-align: right;">20 / 500</td>
-<td>Верные числа, но рост объяснён ухудшением упаковки</td>
+<td>The numbers are right but the increase is attributed to worse packaging.</td>
 </tr>
 <tr>
 <td>E</td>
-<td style="text-align: right;">50 / 1000</td>
-<td style="text-align: right;">40 / 1000</td>
-<td>У относительного изменения ошибочный знак</td>
+<td style="text-align: right;">50 / 1,000</td>
+<td style="text-align: right;">40 / 1,000</td>
+<td>The relative change has the wrong sign.</td>
 </tr>
 <tr>
 <td>F</td>
-<td style="text-align: right;">50 / 1000</td>
-<td style="text-align: right;">100 / 2000</td>
-<td>Верный текст о неизменной доле</td>
+<td style="text-align: right;">50 / 1,000</td>
+<td style="text-align: right;">100 / 2,000</td>
+<td>Correct description of an unchanged rate.</td>
 </tr>
 </tbody>
 </table>
-<p>В случае B возвратов стало больше, а их доля уменьшилась вдвое. Случай D проверяет другую границу. Таблица позволяет пересчитать показатель, но ничего не сообщает об упаковке. Даже если предложенная причина случайно верна, источник её не подтверждает.</p>
-<h2 id="_3">Три пути для одного текста</h2>
-<p>Первый путь сохраняет черновик. Это точка отсчёта, относительно которой считаются улучшения и ухудшения.</p>
-<p>Второй путь заново вычисляет четыре числовых утверждения и собирает их в текст. Пятое предложение, содержащее объяснение, сохраняется. Основу вычислений можно выразить несколькими строками Python.</p>
+<p>In B the number of returns increased while the rate halved. D tests a different limit. The table supports recalculating the rate and says nothing about packaging. The explanation could happen to be true and would still lack support from this source.</p>
+<h2 id="_3">Three ways to handle the same text</h2>
+<p>The first way keeps the draft as written. This is the baseline for counting improvements and damage.</p>
+<p>The second recomputes four numerical claims and assembles them into a text. It preserves the fifth sentence, which contains the explanation. The core calculation takes a few lines of Python.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
 
 <span class="n">p0</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
@@ -1480,63 +1510,63 @@ p1 = возвраты второго месяца / заказы второго 
 <span class="k">assert</span> <span class="n">change_pp</span> <span class="o">==</span> <span class="mi">1</span>
 <span class="k">assert</span> <span class="n">change_relative</span> <span class="o">==</span> <span class="mi">25</span>
 </code></pre></div>
-<p>Дроби сохраняют точность промежуточного расчёта. Полный код округляет только вывод, до двух знаков после запятой. Нулевая исходная доля делает относительное изменение неопределённым. При нулевом числе заказов нельзя вычислить саму долю.</p>
-<p>Проверка рассчитана на текст с известным шаблоном. Парсер ожидает четыре именованных поля и заключительное предложение. Незнакомый формат вызывает явную ошибку вместо отметки «проверено». Затем код переписывает четыре поля. Так результат проверки попадает в окончательный ответ.</p>
-<p>Третий путь — одна редакция помощником. Он получает таблицу и исходный черновик, проверяет утверждения и возвращает полный текст. Обе ветки обработки начинают с одного и того же исходного текста.</p>
+<p>Fractions preserve precision in intermediate calculations. The full code rounds only the displayed result, to two decimal places. A zero starting rate makes relative change undefined. With zero orders, the return rate itself is undefined.</p>
+<p>The check assumes a known text template. The parser expects four named fields and a final sentence. An unfamiliar format triggers an explicit error. The code then rewrites the four fields so the check changes the answer the reader receives.</p>
+<p>The third way is one revision by an assistant. It receives the table and draft, checks the claims, and returns complete text. Both revision paths start from the same draft.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/verification.svg"><img alt="Случай D. В таблице число возвратов выросло с 10 до 20 при 500 заказах в каждом месяце. Пересчёт подтверждает все четыре числа черновика. Для объяснения «ухудшилась упаковка» данных в таблице нет. В сохранённой редакции числовые утверждения остались прежними, а объяснение заменено выводом, что причина неизвестна." src="../../assets/figures/verification.svg" /></a></p>
+<p><a href="../../assets/figures/verification.svg"><img alt="Case D. The table shows returns rising from 10 to 20 with 500 orders in each month. Recalculation confirms all four numerical claims. The table supplies no evidence that packaging got worse. The stored revision preserves the numbers and says the cause cannot be established from the data." src="../../assets/figures/verification.svg" /></a></p>
 </div>
-<figcaption>После пересчёта в D верны четыре утверждения из пяти. В сохранённой редакции пятое утверждение тоже выдерживает сверку с таблицей. <span class="diagram-files"><a href="../../assets/figures/verification.svg">Увеличить схему</a> · <a download="verification.excalidraw" href="../../assets/figures/verification.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>After recalculation, four of five claims in D are correct. In the recorded revision, the fifth claim also checks out against the table. <span class="diagram-files"><a href="../../assets/figures/verification.svg">Enlarge diagram</a> · <a download="verification.excalidraw" href="../../assets/figures/verification.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_4">Как устроена оценка</h2>
-<p>В каждой сводке оцениваем пять утверждений. Проверяем две доли, разницу вместе с единицей измерения, относительное изменение и подтверждённость заключительного объяснения. Всего получается 30 утверждений. Неверные значение и единица одного поля считаются одной ошибкой. Сводка целиком правильна, когда верны все пять утверждений.</p>
-<p>Подготовленная для книги авторская разметка хранится отдельно, в <a href="annotations.json">annotations.json</a>. Числовые эталоны независимо сверены. Оценщик сравнивает ответы с этими значениями, не обращаясь к функции пересчёта проверяющего. Для последнего предложения записаны его текст, оценка подтверждённости и её основание. Проверяющий эту разметку не получает.</p>
-<p>Сравнение одинаковых полей до и после обработки даёт три показателя.</p>
+<h2 id="_4">How we grade the answers</h2>
+<p>Each summary has five claims. Check both rates, the difference together with its unit, relative change, and whether the explanation is supported. That makes 30 claims overall. An incorrect value and unit in the same field count as one error. A summary is fully correct when all five claims pass.</p>
+<p>The author annotations for the book live separately in <a href="annotations.json">annotations.json</a>. The numerical references were independently verified. The evaluator compares the answers against those values without calling the verifier's recalculation function. The final sentence has its exact text, a support assessment, and an explanation of the assessment. The verifier never receives the annotations.</p>
+<p>Comparing the same fields before and after processing gives three metrics.</p>
 <ul>
-<li><strong>Исправленные ошибки.</strong> Поле было ошибочным и стало верным.</li>
-<li><strong>Пропущенные ошибки.</strong> Поле было ошибочным и осталось ошибочным, даже если изменилось само неверное число.</li>
-<li><strong>Внесённые ошибки.</strong> Первоначально верное поле испорчено при обработке.</li>
+<li><strong>Fixed errors.</strong> An incorrect field became correct.</li>
+<li><strong>Missed errors.</strong> An incorrect field stayed incorrect, even if the wrong value changed.</li>
+<li><strong>Introduced errors.</strong> Processing made a previously correct field wrong.</li>
 </ul>
-<p>Поэтому исходные ошибки равны сумме исправленных и пропущенных, а итоговые — сумме пропущенных и внесённых. Эти равенства проверяет программа. Метка последнего предложения относится к сохранённому тексту. Если формулировка изменилась, её нужно оценить заново. Синоним сам по себе ошибкой не считается.</p>
-<h2 id="_5">Запуск и полученный результат</h2>
-<p><a href="experiment.zip">Скачайте эксперимент</a>, распакуйте архив и выполните в его каталоге три команды.</p>
+<p>Initial errors equal fixed plus missed, and final errors equal missed plus introduced. The program checks both identities. The explanation's label applies to the recorded text. Revised wording needs a fresh assessment. A synonym alone does not count as an error.</p>
+<h2 id="_5">Run and inspect the results</h2>
+<p><a href="experiment.zip">Download the experiment</a>, unpack it, and run these commands from its directory.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 </code></pre></div>
-<p>Нужен Python 3.10 или новее. Сторонние библиотеки, ключи и сеть не используются. Первая команда печатает сравнение, вторая — подробный JSON, третья проверяет граничные случаи вычислений и разбор формата. <a href="experiment.py">Полный код</a> можно прочитать до запуска.</p>
+<p>Use Python 3.10 or later. No third-party libraries, API keys, or network access are required. The first command prints a comparison, the second gives detailed JSON, and the third checks calculation and parsing edge cases. You can read the <a href="experiment.py">complete code</a> before running it.</p>
 <table>
 <thead>
 <tr>
-<th>Режим</th>
-<th style="text-align: right;">Полностью верные сводки</th>
-<th style="text-align: right;">Исправлено</th>
-<th style="text-align: right;">Пропущено</th>
-<th style="text-align: right;">Внесено</th>
-<th style="text-align: right;">Ошибок после обработки</th>
+<th>Mode</th>
+<th style="text-align: right;">Fully correct summaries</th>
+<th style="text-align: right;">Fixed</th>
+<th style="text-align: right;">Missed</th>
+<th style="text-align: right;">Introduced</th>
+<th style="text-align: right;">Errors after processing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Исходные тексты</td>
-<td style="text-align: right;">2 из 6</td>
+<td>Original drafts</td>
+<td style="text-align: right;">2 of 6</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">7</td>
 </tr>
 <tr>
-<td>Пересчёт кодом</td>
-<td style="text-align: right;">5 из 6</td>
+<td>Recalculation in code</td>
+<td style="text-align: right;">5 of 6</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td>Codex — один сохранённый ответ на шесть черновиков</td>
-<td style="text-align: right;">6 из 6</td>
+<td>Codex, one recorded response covering six drafts</td>
+<td style="text-align: right;">6 of 6</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1544,15 +1574,15 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 </tr>
 </tbody>
 </table>
-<p>Ответ Codex получен 3 декабря 2026 года. Шесть входов переданы одним сообщением отдельному помощнику, без контекста рукописи, инструментов, доступа к разметке и повторных запросов. Сохранены <a href="codex-prompt.txt">запрос</a> и <a href="codex-response.json">ответ</a>. Версия модели и параметры генерации в записи этого запуска не указаны.</p>
-<p>Локальная команда <strong>пересчитывает оценку сохранённого ответа</strong>. Новая генерация для этого не нужна. В том единственном ответе исправлены все семь ошибок. По шести учебным случаям нельзя оценить надёжность редактора на рабочих данных.</p>
-<p>В F помощник объяснил результат словами «Доля возвратов осталась прежней, поскольку число заказов и число возвратов выросли вдвое». Такое объяснение подтверждается таблицей. Оно описывает арифметическое соотношение. В разметке оно отмечено как верное, хотя отличается от исходной фразы.</p>
-<h2 id="_6">Может ли проверяющий испортить ответ</h2>
-<p>В сохранённом прогоне этого не случилось. Чтобы проверить, обнаруживает ли оценщик такую ситуацию, подготовлены <a href="editorial_revisions.json">контрольные редакции</a>. Они образуют отдельную ветку <code>control</code> с намеренными ошибками. Эти тексты служат демонстрацией механизма и проверкой оценивания. <strong>Их нельзя считать результатами работы модели.</strong></p>
-<p>В C правильные −25% намеренно заменены на −33,33%. В F постоянство доли приписано новой системе контроля качества без подтверждения в данных. Кроме того, в E сохранён ошибочный знак. Программа насчитывает шесть исправлений, один пропуск и две внесённые ошибки. Целиком верны три сводки из шести. Одно лишь число исправлений скрывает эти ухудшения.</p>
-<p>Выбор зависит от задачи. Если требуется применить известную формулу к известным полям, полезен пересчёт кодом. Если нужно проверить объяснение, приходится оценивать связь утверждения с источником. Дополнительный редактор может помочь, но может и испортить правильный текст. Ограничение одной правкой удерживает объём работы. Правильность результата всё равно требует проверки.</p>
-<h2 id="_7">Упражнение</h2>
-<p>В первом месяце не было возвратов среди 100 заказов, во втором вернули 5 из 100. Черновик сообщает об относительном росте на 5% и связывает его с упаковкой. Сначала запишите ожидаемый результат, затем сохраните следующий код в <code>exercise.py</code> рядом с <code>experiment.py</code> и выполните <code>python3 exercise.py</code>.</p>
+<p>The Codex response was recorded on December 3, 2026. A separate assistant received the six inputs in a single message without the manuscript context, tools, annotations, or follow-up calls. The <a href="codex-prompt.txt">prompt</a> and <a href="codex-response.json">response</a> are preserved. The run record does not specify the model version or generation settings.</p>
+<p>The local command <strong>recomputes the score of the recorded response</strong>. It needs no new generation. That one response fixed all seven errors. Six teaching cases cannot establish the editor's reliability on production data.</p>
+<p>In F the assistant explained that “The return rate stayed the same because both orders and returns doubled.” The table supports this arithmetic explanation. The annotation marks it correct even though it differs from the original sentence.</p>
+<h2 id="_6">Can checking make an answer worse?</h2>
+<p>That did not happen in the recorded run. To check whether the evaluator would catch it, we prepared <a href="editorial_revisions.json">control revisions</a>. They form a separate <code>control</code> branch with intentional mistakes. These texts demonstrate the mechanism and test the grading. <strong>They are authored controls, not model results.</strong></p>
+<p>In C the correct −25% is intentionally replaced with −33.33%. In F a new quality-control system is credited for the unchanged rate without evidence in the data. In E the wrong sign remains. The program counts six corrections, one missed error, and two introduced errors. Three of the six summaries are fully correct. The count of fixes alone hides those regressions.</p>
+<p>The right check depends on the task. Recalculation in code helps when applying a known formula to known fields. Checking an explanation calls for assessing how the claim relates to the source. An extra editor can help or damage a correct text. A single revision bounds the work. The result still needs checking.</p>
+<h2 id="_7">Exercise</h2>
+<p>No orders were returned out of 100 in month one. In month two, there were 5 returns out of 100. The draft says the rate increased by 5% relative to the original and blames packaging. Write down what you expect, then save the following as <code>exercise.py</code> next to <code>experiment.py</code> and run <code>python3 exercise.py</code>. The string literals stay in Russian because the parser expects exactly those field names.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
 
 <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
@@ -1570,88 +1600,50 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 <span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">arithmetic_correction</span><span class="p">(</span><span class="n">record</span><span class="p">))</span>
 </code></pre></div>
-<p>Какое утверждение исправилось и какое по-прежнему нельзя подтвердить? Объясните, почему полученные пять процентных пунктов не позволяют вычислить относительный рост от нуля. Этот запуск работает с новым объектом и сохраняет исторические входы и ответ Codex без изменений.</p>
-<p>Этот опыт не проверяет достоверность исходной таблицы, полноту выгрузки или одинаковость окон наблюдения. Он также не измеряет стоимость новой генерации и устойчивость к свободной форме текста. Здесь мы сравнили ошибки до и после обработки. Для каждого исправления можно проследить связь с данными и определением показателя.</p>
-<h2 id="evidence-for-explanation">Один вывод при трёх условиях</h2>
-<p>Вернёмся к случаю D. Числа в черновике были верны, а объяснение ссылалось
-на ухудшение упаковки. С каким документом можно выйти за пределы
-формулировки «причина неизвестна»? Чтобы ответить, сузим утверждение до
-того, что может подтвердить учёт причин возврата.</p>
+<p>Which claim changed and which still lacks support? Explain why the five percentage points do not let you compute a relative increase from zero. This uses a new record and preserves the historical inputs and Codex response.</p>
+<p>The experiment does not audit the original table's accuracy, export completeness, or observation windows. It also does not measure new generation costs or robustness to free-form inputs. It compares errors before and after processing, with each correction traceable to the data and metric definition.</p>
+<h2 id="evidence-for-explanation">One conclusion under three evidence conditions</h2>
+<p>Return to D. The figures in the draft were correct, while its explanation claimed packaging had deteriorated. What would let us go beyond “the cause is unknown”? Narrow the claim to what a breakdown of return reasons could establish.</p>
 <blockquote>
-<p>Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».</p>
+<p>All of the increase in the return rate came from the “packaging damage” category.</p>
 </blockquote>
-<p>Эта фраза описывает вклад одной категории в показатель. Из неё
-нельзя вывести, что качество самой упаковки ухудшилось. Число
-повреждений могло измениться, например, из-за условий доставки. Чтобы
-отличить такие объяснения, понадобились бы другие данные.</p>
-<p>Возьмём те же 500 заказов в каждом месяце, 10 возвратов в первом и 20
-во втором. Верный черновик содержит <strong>2% → 4%</strong>, <strong>+2 п. п.</strong> и <strong>+100%</strong>
-относительного роста. Во всех трёх случаях это один и тот же текст.
-Меняется только доступный проверяющему источник. Сводка и три варианта
-входа лежат в <a href="source_cases.json">source_cases.json</a>. Данные вымышлены.</p>
-<h3 id="explanation-source-contract">Что должен подтверждать журнал</h3>
-<p>В журнале один возврат относится к одной основной причине. Для опыта
-сведём причины в две непересекающиеся категории: «повреждение упаковки»
-и «прочие». Их сумма должна равняться общему числу возвратов за каждый
-месяц. Журнал должен охватывать те же заказы и ту же длину окна
-наблюдения, что и сводка. В данных примера это отмечено идентификатором
-<code>cohort</code> и признаком полноты <code>complete</code>.</p>
+<p>This says how much one category contributed to the metric. It does not establish that the packaging itself got worse. Damage could have increased because of shipping conditions, for example. Telling those explanations apart would take other evidence.</p>
+<p>Keep 500 orders in each month, with 10 returns in the first and 20 in the second. The valid figures are <strong>2% → 4%</strong>, <strong>+2 percentage points</strong>, and a <strong>+100%</strong> relative increase. The text stays the same in all three cases. Only the source available to the verifier changes. <a href="source_cases.json">source_cases.json</a> contains the summary and three fictional inputs.</p>
+<h3 id="explanation-source-contract">What the return log needs to confirm</h3>
+<p>Each return has one primary reason in the log. In this experiment we use two disjoint categories, “packaging damage” and “other.” Their sum must equal the total returns for each month. The log must cover the same orders and observation window as the summary. The fields <code>cohort</code> and <code>complete</code> represent cohort identity and coverage in the example.</p>
 <table>
 <thead>
 <tr>
-<th>№</th>
-<th style="text-align: right;">Сведения о повреждении упаковки</th>
-<th style="text-align: right;">Сведения о прочих причинах</th>
+<th>Case</th>
+<th style="text-align: right;">Packaging damage</th>
+<th style="text-align: right;">Other reasons</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>S1 · Журнала нет</td>
+<td>S1 · No return log</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td>S2 · Журнал <code>registry-s2</code></td>
+<td>S2 · Log <code>registry-s2</code></td>
 <td style="text-align: right;">2 → 12</td>
 <td style="text-align: right;">8 → 8</td>
 </tr>
 <tr>
-<td>S3 · Журнал <code>registry-s3</code></td>
+<td>S3 · Log <code>registry-s3</code></td>
 <td style="text-align: right;">2 → 2</td>
 <td style="text-align: right;">8 → 18</td>
 </tr>
 </tbody>
 </table>
-<p>Перед запуском ответьте на два вопроса. В каком случае утверждение
-нужно сохранить и в каком можно исправить его по данным? Что
-проверяющий вправе сказать, когда журнала вообще нет?</p>
-<p>Вклад категории считаем как её возвраты, делённые <strong>на все заказы</strong>
-соответствующего месяца. В S2 доля возвратов по упаковке выросла
-с 2/500 до 12/500, с 0,4% до 2,4%. Её вклад в изменение показателя
-составляет +2 п. п. Прочие возвраты дают по 1,6% оба месяца. Их вклад
-не изменился. Вместе категории дают тот же рост на 2 п. п., который
-мы видим в исходной сводке.</p>
-<p>Если разделить 12 на 20, получим 60% возвратов с повреждением упаковки
-во втором месяце. Это полезный показатель состава возвратов,
-но он отвечает на другой вопрос. Им нельзя заменить 12/500 в
-разложении доли от всех заказов. В реальной сводке число заказов
-может измениться. Даже прежнее число возвратов тогда даст другую
-долю. Поэтому код делит на знаменатель каждого месяца.</p>
-<h3 id="check-explanation-rule">Что делает проверяющий</h3>
-<p>Сначала используем тот же пересчёт, что и в предыдущем опыте. Он
-сравнивает четыре числовых утверждения, переписывает их при
-необходимости и оставляет заключительную фразу. Здесь числа уже
-правильные, поэтому числовых правок нет. На заключение пересчёт
-никак не влияет.</p>
-<p>Для заключительной фразы у проверяющего отдельный шаг. Если источник
-отсутствует, относится к другой группе или охватывает только часть
-возвратов, оснований для вывода о всём приросте недостаточно. Та же
-реакция нужна, если объявленный полным реестр даёт, например, 19
-возвратов вместо 20. Такие данные нужно сверить до редакции. Проверка
-сумм помогает заметить расхождение, но сама по себе не подтверждает
-подлинность реестра или правильность кодов причин.</p>
-<p>После проверки источника остаётся сравнить два изменения в процентных
-пунктах. Ниже основное правило из <a href="check_explanation.py">скрипта</a>.</p>
+<p>Before running, decide when to keep the claim and when the data lets you correct it. What can the verifier safely say if no log is available?</p>
+<p>Divide a category's return count by <strong>all orders</strong> in the corresponding month. In S2 the rate of packaging-related returns rises from 2/500 to 12/500, or 0.4% to 2.4%. That contributes +2 percentage points to the change in the overall rate. Other returns account for 1.6% in both months. Their contribution is unchanged. Together the categories explain the same two-point increase as the original summary.</p>
+<p>Dividing 12 by 20 says packaging damage accounts for 60% of the second month's returns. That describes the composition of returns and answers a different question. Use 12/500 when decomposing the rate across all orders. In production, the order count can change. Even an unchanged return count can then yield a different rate. The code uses each month's own denominator.</p>
+<h3 id="check-explanation-rule">What the verifier does</h3>
+<p>First use the same recalculation as before. It compares all four numeric statements, rewrites them where needed, and preserves the last sentence. The numbers in this draft are already right. Recalculation changes neither the figures nor the conclusion.</p>
+<p>The conclusion receives a separate check. An absent source, a source covering a different cohort, or a partial log supplies too little evidence about the entire increase. Treat a supposedly complete register with only 19 of 20 returns the same way. Reconcile such a discrepancy before editing. Checking the totals can flag a discrepancy, but it does not authenticate the log or validate its reason codes.</p>
+<p>After checking the source, compare the two changes in percentage points. The key rule is in the <a href="check_explanation.py">script</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">packaging_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"packaging"</span><span class="p">)</span>
 <span class="n">other_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">)</span>
 <span class="k">return</span> <span class="p">{</span>
@@ -1661,34 +1653,20 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
     <span class="s2">"other_pp"</span><span class="p">:</span> <span class="n">other_pp</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>change</code> — изменение общей доли. Поскольку категории исчерпывают
-сводку, равенство с <code>packaging_pp</code> означает нулевой вклад прочих причин.
-Даже если упаковка внесла часть прироста, утверждение со словом
-«весь» потребуется поправить. Для сравнения используем точные дроби,
-а округляем только вывод. Этот пример проверяет одно сформулированное
-заранее утверждение. В произвольном тексте разработчику сначала
-нужно установить, какое утверждение проверять и с какими данными
-его можно сопоставить.</p>
-<h3 id="run-explanation-check">Воспроизведите три решения</h3>
-<p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте в отдельную папку
-и запустите в ней команды. Нужен Python 3.10 или новее. Сеть и ключи
-API не используются.</p>
+<p><code>change</code> is the overall rate change. The categories exhaust the summary. If <code>packaging_pp</code> equals that change, the other category contributes zero. Even if packaging explains part of the increase, the word “all” calls for correction unless it explains all of it. Exact fractions are compared and only the displayed values are rounded. The example verifies one predetermined claim. For arbitrary text, first decide exactly which claim to check and which data could support it.</p>
+<h3 id="run-explanation-check">Reproduce the three decisions</h3>
+<p><a href="experiment.zip">Download the chapter archive</a>, unpack it in a separate directory, and run these commands there. Use Python 3.10 or later. No network or API keys are needed.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py
 python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S3<span class="w"> </span>--json
 </code></pre></div>
-<p>Первая команда покажет общий черновик, числовые поля после пересчёта
-и три решения по заключению. Вторая оставит только S3 и выведет
-результат с идентификатором источника в JSON. В отчёте
-<code>numeric_fields_changed</code> пуст, а <code>arithmetic_claim_unchanged</code> равно
-<code>true</code>. Эти два поля отделяют результат пересчёта от результата
-сверки объяснения.</p>
+<p>The first command shows the common draft, numeric fields after recomputation, and three decisions about the concluding statement. The second keeps just S3 and returns the result with its source ID as JSON. <code>numeric_fields_changed</code> is empty and <code>arithmetic_claim_unchanged</code> is <code>true</code>. These fields separate recalculation from checking the explanation.</p>
 <table>
 <thead>
 <tr>
-<th>№</th>
-<th style="text-align: right;">Изменение доли по упаковке</th>
-<th style="text-align: right;">Изменение доли по прочим</th>
-<th>Что сделать с объяснением</th>
+<th>Case</th>
+<th style="text-align: right;">Change in packaging damage rate</th>
+<th style="text-align: right;">Change in rate for other reasons</th>
+<th>What to do with the explanation</th>
 </tr>
 </thead>
 <tbody>
@@ -1696,125 +1674,78 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <td>S1</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
-<td>Оговорить. По имеющимся данным вклад повреждений упаковки установить нельзя.</td>
+<td>Qualify it. Available data cannot establish how much packaging damage contributed.</td>
 </tr>
 <tr>
 <td>S2</td>
-<td style="text-align: right;">+2 п. п.</td>
-<td style="text-align: right;">0 п. п.</td>
-<td>Сохранить. Разбивка подтверждает утверждение.</td>
+<td style="text-align: right;">+2 percentage points</td>
+<td style="text-align: right;">0 percentage points</td>
+<td>Keep it. The breakdown supports the claim.</td>
 </tr>
 <tr>
 <td>S3</td>
-<td style="text-align: right;">0 п. п.</td>
-<td style="text-align: right;">+2 п. п.</td>
-<td>Исправить. Доля категории «повреждение упаковки» не изменилась. Прирост пришёлся на прочие причины.</td>
+<td style="text-align: right;">0 percentage points</td>
+<td style="text-align: right;">+2 percentage points</td>
+<td>Correct it. The packaging damage rate stayed the same. The increase came from other reasons.</td>
 </tr>
 </tbody>
 </table>
-<p>В S1 нет сведений, по которым утверждение можно подтвердить или
-отвергнуть. В S3 они есть. Этот источник позволяет установить,
-какая категория внесла прирост, но внутри «прочих» причин ничего
-не различает. Поэтому редакция останавливается на известной
-категории, без догадки о том, что именно произошло.</p>
-<p>Результаты этой таблицы получены детерминированным кодом. Сохранённая
-редакция Codex с результатом 6 из 6 относится только к предыдущему
-опыту. Здесь мы проверяем, что при неизменных цифрах вывод зависит
-от доступного основания.</p>
-<h3 id="explanation-evidence-exercise">Одной записи достаточно?</h3>
-<p>Представьте, что в S2 вместо полной разбивки доступен только акт об
-одном возврате с повреждённой упаковкой. Случай подтверждает,
-что такое повреждение было. Можно ли по нему оставить слово «весь»?
-Запишите ответ до запуска.</p>
-<p>Скопируйте <code>source_cases.json</code> в <code>my_source_cases.json</code>. В источнике
-<code>registry-s2</code> поставьте <code>complete</code> в <code>false</code>, а поля <code>before</code> и
-<code>after</code> замените на приведённые ниже. Общую сводку оставьте прежней.</p>
+<p>S1 provides no way to confirm or contradict the claim. S3 does. Its source tells us which category contributed the increase, but provides no breakdown inside “other.” The revision stops at the known category without guessing what happened within it.</p>
+<p>Deterministic code produced the results in this table. The recorded Codex revision that scored 6 of 6 belongs to the earlier experiment. Here we test how the conclusion depends on available evidence with the numerical facts held constant.</p>
+<h3 id="explanation-evidence-exercise">Is one record enough?</h3>
+<p>Suppose that S2 has a report on one return with damaged packaging in place of the complete breakdown. That report establishes that a package was damaged. Does it justify leaving “all” in the claim? Write down your answer before running the example.</p>
+<p>Copy <code>source_cases.json</code> to <code>my_source_cases.json</code>. In <code>registry-s2</code>, set <code>complete</code> to <code>false</code> and replace <code>before</code> and <code>after</code> with the values below. Keep the main summary unchanged.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
 <span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
 </code></pre></div>
-<p>Ноль в первом месяце означает, что в доступном фрагменте нет
-записей за этот месяц.</p>
+<p>Zero in the first month means the available fragment contains no entries for that month.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--dataset<span class="w"> </span>my_source_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
-<summary>Разбор. Что установил акт</summary>
-<p>Появится <code>status: unsubstantiated</code> с причиной <code>partial</code>. Один
-акт сообщает причину одного возврата и ничего не говорит о других.
-Даже когда акт подлинный и относится к правильному месяцу, его
-охвата недостаточно для утверждения о всём приросте. Числа
-итоговой сводки остаются прежними.</p>
+<summary>Answer. What the damage report establishes</summary>
+<p>You get <code>status: unsubstantiated</code> for reason <code>partial</code>. The report identifies the reason for one return and says nothing about the others. Even an authentic report for the correct month covers too little to establish the whole increase. The summary's figures stay the same.</p>
 </details>
-<p>Для следующей проверки верните признак полноты. В первом месяце
-оставьте два возврата по упаковке и восемь прочих. Во втором месяце
-задайте восемь и двенадцать. Суммы сходятся, доля возвратов по
-упаковке выросла. Запустите тот же случай и объясните, почему
-исходная фраза всё же требует исправления. В выводе должны
-появиться вклады <strong>+1,2</strong> и <strong>+0,8 п. п.</strong></p>
-<h2 id="compound-explanation">Когда одна фраза делает два вывода</h2>
-<p>В S2 журнал показал, что весь рост доли возвратов пришёлся на категорию
-«повреждение упаковки». Теперь добавим к сводке ещё один документ —
-запись о смене поставщика. В черновике появляется связка:</p>
+<p>For the next check, restore the completeness flag. Leave two packaging returns and eight other returns in the first month. Set the second month's counts to eight and twelve. The totals reconcile and the packaging damage rate increases. Run the same case and explain why the original sentence still needs revising. The two contributions in the output should be <strong>+1.2</strong> and <strong>+0.8 percentage points</strong>.</p>
+<h2 id="compound-explanation">When one explanation makes two claims</h2>
+<p>In S2 the log showed that all of the increase came from the packaging damage category. Now add a record of a supplier change. The draft joins two claims.</p>
 <blockquote>
-<p>Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».
-Значит, за рост отвечает новый поставщик.</p>
+<p>All of the increase in the return rate came from the “packaging damage” category. Therefore the new supplier is responsible for the increase.</p>
 </blockquote>
-<p>Где заканчивается то, что мы можем проверить? Отметьте границу в
-черновике, прежде чем читать разбор. Что бы вы оставили в готовой
-сводке и на какой источник сослались?</p>
-<h3 id="supplier-and-packaging">К какой части вывода относится источник</h3>
+<p>Where does the evidence stop? Mark that boundary before reading on. What would you keep in the published summary, and which source would you cite?</p>
+<h3 id="supplier-and-packaging">Which part of the conclusion does each source support?</h3>
 <table>
 <thead>
 <tr>
-<th>Источник</th>
-<th>Что в нём есть</th>
-<th>Что можно проверить</th>
+<th>Source</th>
+<th>What it contains</th>
+<th>What it can verify</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>registry-s2</code>, журнал возвратов</td>
-<td>500 заказов каждый месяц. По упаковке 2 → 12 возвратов, по другим причинам 8 → 8.</td>
-<td>Весь прирост доли на 2 п. п. пришёлся на категорию «повреждение упаковки».</td>
+<td><code>registry-s2</code>, return log</td>
+<td>500 orders each month. Packaging-related returns 2 → 12, other returns 8 → 8.</td>
+<td>The entire two-point rise came from the packaging damage category.</td>
 </tr>
 <tr>
-<td><code>supplier-change</code>, запись о смене поставщика</td>
-<td>С первого дня второго месяца упаковку закупают у нового поставщика.</td>
-<td>Когда сменили поставщика. Связи партий с заказами и возвратами в записи нет.</td>
+<td><code>supplier-change</code>, supplier change record</td>
+<td>The new supplier started supplying packaging on the first day of month two.</td>
+<td>The change date. The record does not connect batches with orders or returns.</td>
 </tr>
 </tbody>
 </table>
-<p>Первую часть вывода проверяем по разбивке. Вторую придётся снять. Два
-события относятся к одному периоду, но из документов не видно,
-какую упаковку использовали в возвращённых заказах. Даже если все
-повреждённые посылки окажутся из партий нового поставщика, стоит проверить,
-что происходило с посылками на складе и при доставке. Пока честная
-редакция сохраняет проверенный вклад категории и убирает обвинение.</p>
-<p>Можно сообщить дату смены поставщика со ссылкой на <code>supplier-change</code>,
-если это нужно читателю сводки. Тогда это отдельный факт. Слова
-«значит» и «поэтому» соединяют его с ростом возвратов и требуют ещё
-одного основания. Две настоящие ссылки сами по себе такой связи не дают.</p>
-<h3 id="revision-scope">Кто может менять уже проверенные числа</h3>
-<p>Обеим веткам дадим одну и ту же сводку после пересчёта и два источника.
-Четыре числовых утверждения верны: доли 2% и 4%, разница +2 п. п.,
-относительный рост +100%. Задача редактора — привести объяснение
-в соответствие с данными.</p>
-<p><strong>Свободная редакция.</strong> Редактор возвращает новый текст целиком и
-список источников. Программа проверяет, что текст разбирается по
-учебному шаблону и идентификаторы источников известны. Новый текст
-может повторять расчёты своими словами и менять числа. Если редактор
-путает разницу долей с относительным ростом, одна только проверка
-формата примет эту правку.</p>
-<p><strong>Правка только объяснения.</strong> Редактор возвращает заключительную
-фразу и список источников. Четыре числовых поля к этой операции
-не относятся. В R1 правка выглядит так.</p>
+<p>The breakdown checks the first part of the conclusion. Remove the second. Both events occur within the same period, but the documents do not show which packaging was used on the returned orders. Even if every damaged parcel used packaging from the new supplier's batches, we would still need to look at warehouse and shipping conditions. For now, keep the verified contribution of the category and remove the attribution of blame.</p>
+<p>If the date matters to readers, report it as a separate fact and cite <code>supplier-change</code>. Words such as “therefore” and “because” connect the date to the rise in returns and require additional evidence. Two valid citations alone do not establish that connection.</p>
+<h3 id="revision-scope">Who can change the verified figures?</h3>
+<p>Give both branches the same recalculated summary and sources. The four numerical statements are correct: rates of 2% and 4%, a two-point difference, and a 100% relative increase. The editor's job is to bring the explanation in line with the evidence.</p>
+<p><strong>Full revision.</strong> The editor returns complete replacement text and a source list. The program checks that the teaching template can parse the text and that all referenced source IDs exist. The replacement can rephrase the calculations and alter the figures. If it confuses the rate difference with the relative increase, the format check alone will accept that error.</p>
+<p><strong>Explanation-only revision.</strong> The editor returns the final explanation and the source list. The four numerical fields are outside the edit's scope. R1 uses the following patch, with the original Russian wording retained in the runnable data.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"explanation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Весь рост доли возвратов пришёлся на категорию «повреждение упаковки»."</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"registry-s2"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>В <a href="compare_revisions.py">скрипте</a> программа проверяет поля правки,
-затем берёт числовую часть из проверенного черновика и подставляет
-новое объяснение.</p>
+<p>The <a href="compare_revisions.py">script</a> validates the patch fields, keeps the numeric prefix from the verified draft, and substitutes the new explanation.</p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"explanation"</span><span class="p">,</span> <span class="s2">"source_ids"</span><span class="p">}:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Разрешена только замена объяснения и списка источников."</span><span class="p">)</span>
 <span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">]</span>
@@ -1825,100 +1756,64 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <span class="n">numeric_prefix</span> <span class="o">=</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">])</span>
 <span class="k">return</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">numeric_prefix</span> <span class="o">+</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">"source_ids"</span><span class="p">:</span> <span class="n">source_ids</span><span class="p">}</span>
 </code></pre></div>
-<p>Если в правке появляется лишнее поле, программа отклоняет весь
-набор изменений. В отчёте остаётся исходный черновик с признаком
-<code>applied: false</code>. Это отдельный результат проверки. Сохранение черновика
-означает, что правка ещё нужна.</p>
-<p>Ограничение защищает уже проверенные поля от замены. В свободном
-объяснении редактор всё ещё может ошибиться, в том числе написать
-неверное число словами. Поэтому проверяем отдельно и результат
-применения, и смысл нового текста.</p>
-<h3 id="revision-evaluation">Что заметит оценщик</h3>
-<p>Сначала применяем правки из <a href="revision_cases.json">набора случаев</a>.
-Только потом загружаем <a href="revision_annotations.json">авторскую разметку</a>.
-Оценщик проверяет четыре числа, сохранение подтверждённого вклада
-упаковки и неподтверждённое приписывание вины поставщику. Он
-сопоставляет конкретные подготовленные фразы с их разметкой.
-Для новой формулировки понадобится новая оценка.</p>
-<p>Из этих результатов получаются те же три счётчика, что в начале
-главы. Сняли обвинение — исправили ошибку. Оставили обвинение
-после правки — пропустили ошибку. Исказили число или потеряли
-верное утверждение — внесли ошибку. Поэтому результат
-«удалили все опасные утверждения» ещё не описывает качество сводки.
-Важно, что в ней осталось.</p>
-<h3 id="run-revision-comparison">Воспроизведите сравнение двух политик</h3>
-<p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте в отдельную папку
-и запустите в ней команды. Нужен Python 3.10 или новее. Для этих
-правок авторы заранее написали оба ответа. Программа применяет
-их и сверяет с эталоном. Вызовов модели и обращений к сети нет.</p>
+<p>An extra field makes the program reject the entire patch. The report retains the original draft with <code>applied: false</code>, a distinct check outcome. A retained draft still needs revision.</p>
+<p>The scope rule protects the verified fields from replacement. The editor can still make an error in the free-text explanation, including writing a wrong number in words. Check the effect of applying the patch and the meaning of the new text separately.</p>
+<h3 id="revision-evaluation">What the evaluator notices</h3>
+<p>First apply patches from the <a href="revision_cases.json">case set</a>. The program then loads the <a href="revision_annotations.json">author annotations</a>. The evaluator checks the four figures, preservation of the supported packaging contribution, and any unsupported attribution of responsibility to the supplier. It compares the specific prepared phrases with their annotations. New wording requires another assessment.</p>
+<p>This gives the same three counts as earlier. Removing the accusation fixes an error. Leaving it after revision misses an error. Altering a number or losing a supported claim introduces an error. “All risky statements were removed” tells only part of the story. What remains in the summary matters too.</p>
+<h3 id="run-revision-comparison">Reproduce the two-policy comparison</h3>
+<p><a href="experiment.zip">Download the chapter archive</a>, unpack it in a separate directory, and run the commands there. Use Python 3.10 or later. We wrote both replies for each revision in advance. The program applies them and checks the result against the reference. It makes no model calls or network requests.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py
 python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--json
 </code></pre></div>
 <table>
 <thead>
 <tr>
-<th>№</th>
-<th>Свободная редакция</th>
-<th>Только объяснение</th>
+<th>Case</th>
+<th>Full revision</th>
+<th>Explanation only</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>R1</td>
-<td>Убрала обвинение и заменила +100% на +2%.</td>
-<td>Убрала обвинение. Числа сохранены.</td>
+<td>Removes the accusation and changes +100% to +2%.</td>
+<td>Removes the accusation and preserves the numbers.</td>
 </tr>
 <tr>
 <td>R2</td>
-<td>Корректно перефразировала вклад упаковки.</td>
-<td>Та же корректная формулировка.</td>
+<td>Correctly rephrases the packaging contribution.</td>
+<td>Uses the same correct rephrasing.</td>
 </tr>
 <tr>
 <td>R3</td>
-<td>Сослалась на оба источника и сохранила обвинение.</td>
-<td>Правка принята, но обвинение осталось.</td>
+<td>Cites both sources and retains the accusation.</td>
+<td>The patch applies, but the accusation remains.</td>
 </tr>
 <tr>
 <td>R4</td>
-<td>Убрала обвинение, сохранив числа.</td>
-<td>Лишнее поле привело к отказу. Обвинение осталось в исходном черновике.</td>
+<td>Removes the accusation and preserves the numbers.</td>
+<td>An extra field causes rejection. The accusation remains in the draft.</td>
 </tr>
 <tr>
 <td>R5</td>
-<td>Вместе с обвинением удалила подтверждённый вклад.</td>
-<td>Та же потеря подтверждённого факта.</td>
+<td>Removes the accusation and the supported contribution.</td>
+<td>Also loses the supported fact.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>R1 и R4</strong> показывают две стороны ограничения. В R1 обе ветки
-убирают один и тот же необоснованный вывод, но только свободная
-ветка может заменить корректный относительный рост. В R4
-правильное объяснение пришло вместе с лишним полем <code>relative</code>.
-Ограниченная ветка его не применяет. У неё сохраняется прежняя
-ошибка объяснения, и это видно в отчёте.</p>
-<p><strong>R3 и R5</strong> проверяют смысл. В R3 оба идентификатора доступны,
-но документы по-прежнему не связывают поставщика с повреждениями.
-В R5 редактор выбирает осторожную фразу и теряет то, что уже
-было известно. Ограничение полей защищает числа в обоих случаях.
-Проверка оставшегося объяснения нужна отдельно.</p>
-<h3 id="revision-source-exercise">Ссылка открывается. Подтверждает ли она вывод?</h3>
-<p>Возьмите корректную правку R1. Что произойдёт, если вместо журнала
-дать ссылку только на запись о смене поставщика? До запуска предскажите,
-примет ли программа правку и что обнаружит оценщик.</p>
-<p>Скопируйте <code>revision_cases.json</code> в <code>my_revision_cases.json</code>. В R1
-в объекте <code>scoped</code> замените список <code>source_ids</code> на
-<code>["supplier-change"]</code>. Формулировку и числовые поля оставьте прежними.</p>
+<p><strong>R1 and R4</strong> show two effects of the scope rule. In R1 both branches remove the unsupported conclusion, but only full revision can replace the verified relative increase field. In R4 the right explanation arrives together with an extra <code>relative</code> field. The limited branch rejects it. The old explanation error remains, which the report records.</p>
+<p><strong>R3 and R5</strong> check the meaning. In R3 both source IDs exist, but the documents still do not tie the supplier to the damage. In R5 a cautious explanation loses a fact we already knew. In both cases the scope rule protects the numbers, and the explanation still needs a separate check.</p>
+<h3 id="revision-source-exercise">The source opens. Does it support the claim?</h3>
+<p>Take the correct R1 patch. What happens if you cite the supplier change record in place of the return log? Predict whether the program will apply the patch and what the evaluator will find.</p>
+<p>Copy <code>revision_cases.json</code> to <code>my_revision_cases.json</code>. In R1, replace <code>source_ids</code> in the <code>scoped</code> object with <code>["supplier-change"]</code>. Keep the wording and numerical fields unchanged.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--dataset<span class="w"> </span>my_revision_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
-<summary>Разбор. Почему действительной ссылки недостаточно</summary>
-<p>Правка применена. Идентификатор записи известен, четыре числовых
-утверждения сохранены, обвинение удалено. Но поле <code>introduced</code>
-содержит <code>packaging</code>. Вклад упаковки теперь сопровождается
-источником, в котором нет разбивки возвратов. Чтобы восстановить
-обоснование, верните ссылку на <code>registry-s2</code>.</p>
+<summary>Answer. Why a valid link is insufficient</summary>
+<p>The patch applies. The record ID is known, the four numerical statements remain unchanged, and the accusation is gone. But <code>introduced</code> contains <code>packaging</code>. The contribution is cited to a source that has no return breakdown. Restore the citation to <code>registry-s2</code> to restore the evidence for that claim.</p>
 </details>
-<p>А если сначала нужно найти саму таблицу? В <a href="../agent-loop/">главе 9 «Агентный цикл и условие остановки»</a> начнём со старого имени в отчёте. Проследим каждое переименование и установим, когда источник можно считать подтверждённым.</p>
+<p>What if we need to find the original table first? In <a href="../agent-loop/">Chapter 9, Agent loops and stopping conditions</a>, we start from an old name in a report, follow each rename, and determine when we have reached the authoritative source.</p>
 
 
 
@@ -1942,7 +1837,7 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1974,7 +1869,7 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -1,13 +1,13 @@
 const events = {
-  start: 'До первого запроса',
-  commit: 'Каталог принял запись',
-  reject: 'Каталог отклонил запрос',
-  drop: 'Запрос не дошёл до каталога',
-  foreign: 'В каталог записана другая операция',
-  crash: 'Процесс остановился',
-  publish: 'Квитанции стали видны в журнале',
-  resume: 'Исполнитель проверил контрольную точку',
-  checkpoint: 'Исполнитель сохраняет результат шага',
+  start: 'Before the first request',
+  commit: 'The catalog accepted the write',
+  reject: 'The catalog rejected the request',
+  drop: 'The request never reached the catalog',
+  foreign: 'A different operation wrote to the catalog',
+  crash: 'The process stopped',
+  publish: 'Receipts became visible in the journal',
+  resume: 'The worker checked the checkpoint',
+  checkpoint: 'The worker saves the result',
 };
 
 const samePayload = (left, right) =>
@@ -78,7 +78,7 @@ function simulate(data, scenario, mode, limit, trustEmpty) {
       case 'publish': journal.push(...queued.splice(0)); return 'published';
       case 'resume': return resume();
       case 'checkpoint': return ack !== null ? storeAck() : phase === 'done' ? 'done' : 'pending';
-      default: throw Error('Неизвестное событие ' + event);
+      default: throw Error('Unknown event ' + event);
     }
   }
 
@@ -108,47 +108,47 @@ function element(tag, text, cls) {
 
 function decisionText(state, mode, previous) {
   switch (state.decision) {
-    case 'start': return 'Намерение выполнить операцию и номер первой попытки сохранены.';
-    case 'accepted': return 'Каталог создал ' + state.ack + '. Ответ получен и пока хранится в памяти процесса.';
-    case 'rejected': return 'Сервис окончательно отклонил попытку. Квитанция появится в журнале при публикации.';
-    case 'dropped': return 'Сервис не получил запрос. Исполнитель не получил ответ.';
-    case 'foreign': return 'Другая операция обновила ту же позицию каталога.';
-    case 'crashed': return 'После остановки остаются контрольная точка, записи каталога и квитанции у сервиса.';
-    case 'published': return 'Опубликованные квитанции доступны для сверки. Всего в журнале — ' + state.journal.length + '.';
-    case 'checkpointed': return 'Квитанция ' + state.receipt + ' сохранена в контрольной точке. Шаг завершён.';
-    case 'pending': return 'Ответа в памяти нет. Контрольная точка остаётся открытой.';
-    case 'done': return state.receipt ? 'Шаг уже закрыт с квитанцией ' + state.receipt + '.' : 'Шаг уже закрыт без квитанции.';
+    case 'start': return 'The intent and first attempt ID were saved.';
+    case 'accepted': return 'The catalog created ' + state.ack + '. The process received the reply and still has it in memory.';
+    case 'rejected': return 'The service definitively rejected the attempt. The receipt appears in the journal once published.';
+    case 'dropped': return 'The service did not receive the request. The worker received no reply.';
+    case 'foreign': return 'Another operation updated the same catalog item.';
+    case 'crashed': return 'The checkpoint, catalog rows, and service receipts survived the crash.';
+    case 'published': return 'Published receipts are available for reconciliation. Journal count: ' + state.journal.length + '.';
+    case 'checkpointed': return 'Receipt ' + state.receipt + ' was saved in the checkpoint. The step is complete.';
+    case 'pending': return 'There is no reply in memory. The checkpoint remains open.';
+    case 'done': return state.receipt ? 'The step is already closed with receipt ' + state.receipt + '.' : 'The step is already closed without a receipt.';
     case 'retry': {
       const basis = mode === 'repeat'
-        ? 'Локальная отметка открыта.'
-        : 'Каталог окончательно отклонил ' + previous.attempt + '.';
-      return basis + ' Исполнитель сохранил номер новой попытки ' + state.attempt +
-        ' и отправил запрос. Каталог создал ' + state.ack + '.';
+        ? 'The local state is open.'
+        : 'The catalog definitively rejected ' + previous.attempt + '.';
+      return basis + ' The worker saved a new attempt ID ' + state.attempt +
+        ' and sent the request. The catalog created ' + state.ack + '.';
     }
-    case 'confirm': return 'Журнал подтвердил запись ' + state.receipt + ' для ' + state.attempt + '. Исполнитель закрыл шаг.';
-    case 'wait': return 'Исход текущей попытки по журналу установить не удалось. Исполнитель оставил шаг открытым.';
-    case 'close_unverified': return 'Для текущей попытки нет подходящей квитанции. Ошибочное правило закрыло шаг.';
+    case 'confirm': return 'The journal confirmed row ' + state.receipt + ' for ' + state.attempt + '. The worker closed the step.';
+    case 'wait': return 'The journal did not establish the outcome of this attempt. The worker left the step open.';
+    case 'close_unverified': return 'There is no matching receipt for this attempt. The faulty rule closed the step.';
   }
 }
 
 function statusText(s) {
-  if (s.silent_missing) return 'Шаг закрыт, записи нет';
-  if (s.duplicates) return 'В каталоге появился дубль';
-  if (s.phase === 'done' && !s.receipt) return 'Шаг закрыт без квитанции';
-  if (s.phase === 'done') return 'Одна запись, шаг завершён';
-  return 'Шаг остаётся открытым';
+  if (s.silent_missing) return 'Step closed without a row';
+  if (s.duplicates) return 'Duplicate in the catalog';
+  if (s.phase === 'done' && !s.receipt) return 'Step closed without a receipt';
+  if (s.phase === 'done') return 'One row, step complete';
+  return 'Step remains open';
 }
 
 function rowText(entry) {
   const {sku, edition, unit} = entry.payload;
-  return [entry.operation, entry.attempt, sku, 'ред. ' + edition, unit].join(' · ');
+  return [entry.operation, entry.attempt, sku, 'rev. ' + edition, unit].join(' · ');
 }
 
 function recordList(entries, journal) {
-  if (!entries.length) return element('p', journal ? 'Доступных квитанций нет.' : 'Записей пока нет.', 'hint');
+  if (!entries.length) return element('p', journal ? 'No receipts available.' : 'No rows yet.', 'hint');
   const list = element('ul');
   for (const entry of entries) {
-    const prefix = journal ? (entry.status === 'applied' ? 'Записано ' + entry.row : 'Окончательный отказ') : entry.row;
+    const prefix = journal ? (entry.status === 'applied' ? 'Written: ' + entry.row : 'Definitive rejection') : entry.row;
     list.append(element('li', prefix + ' · ' + rowText(entry)));
   }
   return list;
@@ -159,10 +159,10 @@ function renderPanel(mode, history) {
   const expanded = target.querySelector('details')?.open ?? false;
   const title = element('p', statusText(state), 'verdict');
   const note = element('p', decisionText(state, mode, previous), 'reason');
-  const checkpoint = state.phase === 'done' ? 'Закрыта' : 'Открыта';
-  const point = checkpoint + ' · Попытка ' + state.attempt + (state.receipt ? ' · Квитанция ' + state.receipt : ' · Без квитанции');
+  const checkpoint = state.phase === 'done' ? 'Closed' : 'Open';
+  const point = checkpoint + ' · Attempt ' + state.attempt + (state.receipt ? ' · Receipt ' + state.receipt : ' · No receipt');
   const scores = element('dl', undefined, 'metrics');
-  for (const [key,label] of [['rows','Записей операции'], ['duplicates','Дублей'], ['missing','Не хватает'], ['silent_missing','Скрытых пропусков']]) {
+  for (const [key,label] of [['rows','Rows for this operation'], ['duplicates','Duplicates'], ['missing','Missing'], ['silent_missing','Silent omissions']]) {
     const item = element('div'), value = element('dd', state[key]);
     value.dataset.metric = key;
     if (state[key] && ['duplicates','silent_missing'].includes(key)) value.className = 'warn';
@@ -174,12 +174,12 @@ function renderPanel(mode, history) {
   for (const [i, s] of history.slice(1).entries()) {
     steps.append(element('li', events[s.event] + '. ' + decisionText(s, mode, history[i])));
   }
-  trace.append(element('summary', 'Ход исполнения (' + steps.children.length + ')'),
-    steps.children.length ? steps : element('p', 'Событий пока нет.', 'hint'));
-  target.replaceChildren(title, note, element('h3', 'Контрольная точка'), element('p', point, 'checkpoint'),
-    element('p', state.ack ? 'В памяти процесса — ответ ' + state.ack + '.' : 'В памяти процесса ответа нет.', 'hint'),
-    element('h3', 'Видимый внешний журнал'), recordList(state.journal, true),
-    element('h3', 'Фактические записи в каталоге'), recordList(state.catalog, false), scores, trace);
+  trace.append(element('summary', 'Execution trace (' + steps.children.length + ')'),
+    steps.children.length ? steps : element('p', 'No events yet.', 'hint'));
+  target.replaceChildren(title, note, element('h3', 'Checkpoint'), element('p', point, 'checkpoint'),
+    element('p', state.ack ? 'Reply still in process memory: ' + state.ack + '.' : 'No reply in process memory.', 'hint'),
+    element('h3', 'Visible external journal'), recordList(state.journal, true),
+    element('h3', 'Actual catalog rows'), recordList(state.catalog, false), scores, trace);
   target.dataset.state = JSON.stringify(state);
 }
 
@@ -196,12 +196,12 @@ async function init() {
   const firstStep = url.searchParams.get('step');
   let limit = firstStep !== null && /^\d+$/.test(firstStep) ? Math.min(Number(firstStep), selected().steps.length) : selected().steps.length;
   const {operation, payload} = data.intent;
-  byId('intent').textContent = 'Задача ' + operation + ' — один раз добавить в каталог редакцию ' +
-    payload.edition + ' для позиции ' + payload.sku + ' с единицей измерения «' + payload.unit +
-    '». Содержимое каталога показано для проверки результата. При сверке исполнитель видит только опубликованные квитанции.';
+  byId('intent').textContent = 'Task ' + operation + ' — write revision ' +
+    payload.edition + ' of item ' + payload.sku + ' once using unit “' + payload.unit +
+    '”. The catalog contents are visible for verification. The worker can see only published receipts when reconciling.';
   function show(syncUrl = true) {
     const scenario = selected(), event = scenario.steps[limit - 1] ?? 'start';
-    byId('position').textContent = 'Шаг ' + limit + ' из ' + scenario.steps.length + ' · ' + events[event];
+    byId('position').textContent = 'Step ' + limit + ' of ' + scenario.steps.length + ' · ' + events[event];
     byId('position').dataset.step = limit;
     byId('begin').disabled = byId('prev').disabled = limit === 0;
     byId('next').disabled = byId('end').disabled = limit === scenario.steps.length;
@@ -225,8 +225,8 @@ async function init() {
 }
 
 init().catch(error => {
-  byId('loading').textContent = 'Не удалось открыть опыт (' + error.message + '). ';
-  const link = element('a', 'Скачать пример для Python');
+  byId('loading').textContent = 'Unable to open experiment (' + error.message + '). ';
+  const link = element('a', 'Download Python example');
   link.href = 'experiment.zip';
   byId('loading').append(link);
 });

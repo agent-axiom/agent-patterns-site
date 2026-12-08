@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Какой период взять для отчёта? · Уточняющий вопрос</title>
+  <title>Which period should the report cover? · Asking a clarifying question</title>
   <style>
     :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
     * { box-sizing: border-box; }
@@ -49,51 +49,51 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 4. Уточняющий вопрос</a>
-  <h1>Какой период взять для отчёта?</h1>
-  <p>Один помощник задаёт вопрос, другой сразу называет даты и считает заказы. Переключайте сценарии и сравнивайте переписку. Обе стратегии выполняются в браузере без обращения к модели.</p>
-  <noscript>Для запуска этого примера включите JavaScript или скачайте архив Python из главы.</noscript>
-  <p id="status" role="status">Загрузка набора заявок…</p>
+  <a id="back" href="./">← Chapter 4. Asking a clarifying question</a>
+  <h1>Which period should the report cover?</h1>
+  <p>One assistant asks a question. The other states its dates and starts counting orders. Change scenarios to compare the conversations. Both strategies run in the browser without a model call.</p>
+  <noscript>Enable JavaScript to run this example, or download the Python archive from the chapter.</noscript>
+  <p id="status" role="status">Loading requests…</p>
   <div id="offline" hidden>
-    <label for="localData">Открыть файл данных из примера</label>
+    <label for="localData">Open the example data file</label>
     <input id="localData" type="file" accept=".json,application/json">
   </div>
   <div id="experiment" hidden>
     <div class="controls">
-      <label for="caseId">Сценарий<select id="caseId"></select></label>
-      <label for="fallback">Допущение при отсутствии регламента<select id="fallback">
-        <option value="month">Прошлый календарный месяц</option>
-        <option value="week">Прошлая календарная неделя</option>
+      <label for="caseId">Scenario<select id="caseId"></select></label>
+      <label for="fallback">Fallback when no cadence is specified<select id="fallback">
+        <option value="month">Previous calendar month</option>
+        <option value="week">Previous calendar week</option>
       </select></label>
     </div>
     <div class="request">
       <blockquote id="request"></blockquote>
       <p id="context"></p>
-      <details id="scenarioDetails"><summary>Что знает автор сценария</summary><p id="reference"></p></details>
+      <details id="scenarioDetails"><summary>What the scenario author knows</summary><p id="reference"></p></details>
     </div>
     <div class="traces">
-      <section id="ask" class="trace"><h2>Сначала спросить</h2><ol></ol><p class="outcome"></p></section>
-      <section id="assume" class="trace"><h2>Назвать допущение</h2><ol></ol><p class="outcome"></p></section>
+      <section id="ask" class="trace"><h2>Ask first</h2><ol></ol><p class="outcome"></p></section>
+      <section id="assume" class="trace"><h2>State the assumption</h2><ol></ol><p class="outcome"></p></section>
     </div>
     <section aria-labelledby="overall">
-      <h2 id="overall">Результаты по всем сценариям</h2>
-      <table class="summary" aria-labelledby="overall"><thead><tr><th scope="col">Показатель</th><th scope="col">Уточнение</th><th scope="col">Допущение</th></tr></thead><tbody id="metrics"></tbody></table>
-      <p class="note">Вопрос считается лишним, когда период уже задан регламентом. Переделкой считается выполненный пересчёт после поправки пользователя.</p>
+      <h2 id="overall">Results across all scenarios</h2>
+      <table class="summary" aria-labelledby="overall"><thead><tr><th scope="col">Metric</th><th scope="col">Ask</th><th scope="col">Assume</th></tr></thead><tbody id="metrics"></tbody></table>
+      <p class="note">A question is unnecessary if the reporting rule already defines the period. Rework is a calculation that actually runs again after a correction.</p>
     </section>
     <div id="announcement" role="status" class="sr"></div>
   </div>
 </main>
 <script type="module">
 const byId = id => document.getElementById(id);
-const periodName = {month: 'месяц', week: 'неделя'};
+const periodName = {month: 'month', week: 'week'};
 const metrics = {
-  questions: 'Задано вопросов', redundant_questions: 'Из них лишних',
-  first_correct: 'Верных первых отчётов', wrong_initial: 'Ошибочных первых отчётов',
-  revisions: 'Переделано отчётов', waiting: 'Ожидают ответа без отчёта',
-  final_correct: 'Верных отчётов в конце', final_wrong: 'Ошибочных отчётов в конце',
+  questions: 'Questions asked', redundant_questions: 'Unnecessary questions',
+  first_correct: 'Correct first reports', wrong_initial: 'Incorrect first reports',
+  revisions: 'Reports recalculated', waiting: 'Pending, with no report',
+  final_correct: 'Correct final reports', final_wrong: 'Incorrect final reports',
 };
-const plural = new Intl.PluralRules('ru');
-const orderWord = {one: 'заказ', few: 'заказа', many: 'заказов', other: 'заказа'};
+const plural = new Intl.PluralRules('en');
+const orderWord = {one: 'order', other: 'orders'};
 
 // UTC is used only for calendar arithmetic on the supplied Moscow business date.
 function windows(asOf) {
@@ -104,7 +104,7 @@ function windows(asOf) {
   return {month: [date(month - 1, 1), date(month, 0)],
           week: [date(month, day - sinceMonday - 7), date(month, day - sinceMonday - 1)]};
 }
-function displayDate(iso) { return iso.split('-').reverse().join('.'); }
+function displayDate(iso) { return iso; }
 function rangeText(range) { return range.map(displayDate).join(' — '); }
 function prepareReport(period, ranges, orders) {
   const [start, end] = ranges[period];
@@ -127,22 +127,22 @@ function simulate(strategy, scenario, fallback, ranges, orders) {
   function calculate(period) {
     const report = prepareReport(period, ranges, orders);
     reports.push(report);
-    tell('Отчёт', reportText(report));
+    tell('Report', reportText(report));
   }
   if (action.ask) {
-    tell('Помощник', `За какой период собрать отчёт — за неделю (${rangeText(ranges.week)}) или за месяц (${rangeText(ranges.month)})?`);
+    tell('Assistant', `Should I report on the week (${rangeText(ranges.week)}) or the month (${rangeText(ranges.month)})?`);
     if (scenario.available) {
-      tell('Пользователь', `Мне нужен отчёт за ${scenario.intent === 'week' ? 'неделю' : 'месяц'}.`);
+      tell('User', `I need the ${periodName[scenario.intent]}.`);
       calculate(scenario.intent);
     } else {
-      tell('Ожидание', 'Ответ пользователя не поступил.');
+      tell('Waiting', 'No reply from the user.');
     }
   } else {
-    const title = scenario.cadence ? 'По регламенту беру' : 'Предположу, что нужен период';
-    tell('Помощник', `${title} ${rangeText(ranges[action.period])}.`);
+    const title = scenario.cadence ? 'The reporting rule gives me' : 'Assuming the period is';
+    tell('Assistant', `${title} ${rangeText(ranges[action.period])}.`);
     calculate(action.period);
     if (scenario.available && scenario.intent !== action.period) {
-      tell('Пользователь', `Нужен другой период — ${rangeText(ranges[scenario.intent])}.`);
+      tell('User', `Please use a different period: ${rangeText(ranges[scenario.intent])}.`);
       calculate(scenario.intent);
     }
   }
@@ -156,10 +156,10 @@ function simulate(strategy, scenario, fallback, ranges, orders) {
   return {trace, reports, scores};
 }
 function outcome({scores: s}) {
-  if (s.waiting) return 'К концу сценария отчёт не построен.';
-  if (s.revisions) return 'Период исправлен после пересчёта.';
-  if (s.final_wrong) return 'Период отчёта расходится с запросом пользователя. Поправка не поступила.';
-  return s.redundant_questions ? 'Отчёт верен. Период был известен до вопроса.' : 'Первый отчёт за нужный период.';
+  if (s.waiting) return 'No report by the end of the scenario.';
+  if (s.revisions) return 'Recalculation corrected the period.';
+  if (s.final_wrong) return 'The report used the wrong period. No correction arrived.';
+  return s.redundant_questions ? 'The report is correct. The period was already known.' : 'The first report used the correct period.';
 }
 function renderTrace(target, simulation) {
   const items = simulation.trace.map(({who, text}) => {
@@ -179,12 +179,12 @@ function start(data) {
   const selector = byId('caseId'), fallback = byId('fallback');
   selector.replaceChildren(...data.cases.map(item => new Option(item.id, item.id)));
   selector.value = data.cases.some(item => item.id === 'R3') ? 'R3' : data.cases[0].id;
-  byId('request').textContent = `«${data.request}»`;
+  byId('request').textContent = data.request === "Подготовь отчёт за прошлый период." ? "Prepare a report for the previous period." : data.request;
   function update() {
     const scenario = data.cases.find(item => item.id === selector.value);
-    const context = scenario.cadence ? `По действующему регламенту период отчётности — ${periodName[scenario.cadence]}.` : 'Период отчётности в регламенте не задан.';
-    byId('context').textContent = `На ${displayDate(data.as_of)} по Москве. ${context}`;
-    byId('reference').textContent = `Пользователю нужен период ${rangeText(ranges[scenario.intent])}. ${scenario.available ? 'Пользователь на связи и ответит на вопрос или исправит неверные даты.' : 'Пользователь не ответит до конца сценария.'} Помощник узнаёт намерение только из регламента или ответа пользователя.`;
+    const context = scenario.cadence ? `The reporting rule specifies a ${periodName[scenario.cadence]}.` : 'No reporting cadence is specified.';
+    byId('context').textContent = `As of ${displayDate(data.as_of)}, Moscow time. ${context}`;
+    byId('reference').textContent = `The user needs ${rangeText(ranges[scenario.intent])}. ${scenario.available ? 'The user is available and will answer a question or correct the dates.' : 'The user will not reply during this scenario.'} The assistant learns the intended period only from the reporting rule or the user's reply.`;
     const totals = {ask: {}, assume: {}};
     for (const entry of data.cases) {
       for (const strategy of ['ask', 'assume']) {
@@ -208,7 +208,7 @@ function start(data) {
       return row;
     });
     byId('metrics').replaceChildren(...rows);
-    byId('announcement').textContent = `Сценарий ${scenario.id}. Допущение — ${periodName[fallback.value]}. Переписка и результаты обновлены.`;
+    byId('announcement').textContent = `Scenario ${scenario.id}. Fallback: ${periodName[fallback.value]}. Conversation and results updated.`;
   }
   selector.onchange = update; fallback.onchange = update;
   update();
@@ -216,12 +216,12 @@ function start(data) {
   byId('status').hidden = true; byId('offline').hidden = true;
 }
 function showOffline() {
-  byId('status').textContent = 'Для запуска выберите data.json из комплекта примера.';
+  byId('status').textContent = 'To start, select data.json from the example archive.';
   byId('offline').hidden = false;
 }
 byId('localData').onchange = async event => {
   try { start(JSON.parse(await event.target.files[0].text())); }
-  catch { byId('status').textContent = 'Не удалось прочитать набор. Выберите data.json из главы.'; }
+  catch { byId('status').textContent = 'Could not read the data. Select data.json from the chapter.'; }
 };
 if (location.protocol === 'file:') showOffline();
 else {

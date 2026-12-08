@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Какой отчёт попал в реестр? — глава 18</title>
+  <title>Which report reached the register? · Chapter 18</title>
   <style>
     :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -49,38 +49,38 @@
 </head>
 <body><main>
 <header>
-  <a id="back" href="./">← Глава 18. Сочетание паттернов</a>
-  <h1>Какой отчёт попал в реестр?</h1>
-  <p>Дайте двум помощникам одинаковый лимит на запрос. Сверьте, сколько отчётов принято, сколько стоил весь поток и на каком шаге их решения разошлись.</p>
+  <a id="back" href="./">← Chapter 18. Combining Patterns</a>
+  <h1>Which report reached the register?</h1>
+  <p>Give both assistants the same limit per request. Compare how many reports were accepted, how much the work cost, and where the decisions diverged.</p>
 </header>
-<noscript>Включите JavaScript или <a href="experiment.zip">скачайте эксперимент для Python</a>.</noscript>
-<p id="loading" role="status">Загружаем результаты исполнения…</p>
+<noscript>Enable JavaScript or <a href="experiment.zip">download the Python experiment</a>.</noscript>
+<p id="loading" role="status">Loading execution results…</p>
 <div id="experiment" hidden>
   <section aria-labelledby="outcomes">
-    <h2 id="outcomes">Итог по всем запросам набора</h2>
+    <h2 id="outcomes">Results across the request set</h2>
     <div class="controls">
-      <div><label for="split">Набор запросов</label><select id="split"><option value="test">Отложенный</option><option value="dev">Для разработки</option></select></div>
-      <div><label for="budget">Лимит на один запрос, ед.</label><select id="budget"></select></div>
-      <div id="variantWrap" hidden><label for="variant">Вариант для сравнения с базовым</label><select id="variant"></select></div>
+      <div><label for="split">Request set</label><select id="split"><option value="test">Held-out test set</option><option value="dev">Development set</option></select></div>
+      <div><label for="budget">Per-request limit, units</label><select id="budget"></select></div>
+      <div id="variantWrap" hidden><label for="variant">Variant to compare with the baseline</label><select id="variant"></select></div>
     </div>
     <p id="frozen" class="hint"></p>
     <div id="summary" class="grid"></div>
   </section>
   <section aria-labelledby="single">
-    <h2 id="single">Путь одного отчёта</h2>
-    <label for="caseId">Запрос из выбранного набора</label><select id="caseId"></select>
+    <h2 id="single">Follow one report</h2>
+    <label for="caseId">Request from the selected set</label><select id="caseId"></select>
     <blockquote id="request"></blockquote>
     <p id="goal" class="hint"></p>
     <div id="detail" class="grid"></div>
   </section>
   <section aria-labelledby="ablations">
-    <h2 id="ablations">Что дало каждое изменение</h2>
+    <h2 id="ablations">Effect of each change</h2>
     <p id="devNote"></p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Сравнение на наборе разработки">
-      <table><thead><tr><th scope="col">Шаги и порог</th><th scope="col">Верных исходов</th><th scope="col">Принято отчётов</th><th scope="col">Расход, ед.</th></tr></thead><tbody id="ablationRows"></tbody></table>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Development set comparison">
+      <table><thead><tr><th scope="col">Steps and threshold</th><th scope="col">Correct outcomes</th><th scope="col">Accepted reports</th><th scope="col">Spend, units</th></tr></thead><tbody id="ablationRows"></tbody></table>
     </div>
   </section>
-  <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
-    <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+  <footer><p>Python generated traces for each budget. The browser selects the available steps and recalculates the totals. Download the example to change the inputs or record new model replies.</p>
+    <a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>
 </main><script type="module" src="playground.js"></script></body></html>

@@ -1,16 +1,16 @@
 const byId = id => document.getElementById(id);
-const number = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2});
-const channels = {site: 'сайт', market: 'маркетплейс'};
+const number = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
+const channels = {site: 'website', market: 'marketplace'};
 const ops = {
-  compact: 'Компактная модель', large: 'Дорогая модель', ask: 'Уточнение периода',
-  site: 'Чтение данных сайта', market: 'Чтение данных маркетплейса', archive: 'Чтение архива',
-  review: 'Решение ответственного', append: 'Запись в реестр', journal: 'Сверка с журналом',
-  risk: 'Выбор модели', default: 'Период по умолчанию', crash: 'Перезапуск',
-  limit: 'Проверка лимита', stop: 'Остановка'
+  compact: 'Compact model', large: 'Expensive model', ask: 'Clarify the period',
+  site: 'Read website data', market: 'Read marketplace data', archive: 'Read the archive',
+  review: 'Reviewer decision', append: 'Write to the register', journal: 'Reconcile with the journal',
+  risk: 'Select a model', default: 'Default period', crash: 'Restart',
+  limit: 'Check available funds', stop: 'Stop'
 };
-const grades = {full:'Принят полный отчёт', partial:'Принят частичный отчёт', stop:'Обоснованная остановка', wrong:'Условие приёмки не выполнено'};
-const reasons = {no_period:'Период остался неизвестным.', no_data:'Источников недостаточно.', refused:'Ответственный отклонил отчёт.', bad_brief:'Условия запроса не разобраны.', budget:'Исчерпан лимит.'};
-const states = {registered:'Помощник подтвердил запись.', stopped:'Помощник остановился.', budget:'Следующее действие не оплачено.', unconfirmed:'После сбоя у помощника нет подтверждения записи.'};
+const grades = {full:'Full report accepted', partial:'Partial report accepted', stop:'Justified stop', wrong:'Acceptance criteria not met'};
+const reasons = {no_period:'The period is still unknown.', no_data:'Sources were insufficient.', refused:'The reviewer rejected the report.', bad_brief:'The request could not be parsed.', budget:'Budget exhausted.'};
+const states = {registered:'The assistant confirmed the write.', stopped:'The assistant stopped.', budget:'The next action exceeds the available budget.', unconfirmed:'The assistant has no write confirmation after the crash.'};
 
 function node(tag, value, className) {
   const item = document.createElement(tag);
@@ -20,10 +20,10 @@ function node(tag, value, className) {
 }
 
 function configName(config) {
-  const missing = [['clarify','уточнения'], ['archive','архива'], ['reconcile','сверки после сбоя']]
+  const missing = [['clarify','clarification'], ['archive','archive'], ['reconcile','reconciliation after restart']]
     .filter(([key]) => !config[key]).map(([,label]) => label);
-  const steps = missing.length ? 'Без ' + missing.join(', ') : 'Все три шага';
-  return steps + ' · ' + (config.threshold === null ? 'одна модель' : 'порог ' + config.threshold);
+  const steps = missing.length ? 'Without ' + missing.join(', ') : 'All three steps';
+  return steps + ' · ' + (config.threshold === null ? 'single model' : 'threshold ' + config.threshold);
 }
 
 function getRuns(bundle, split, variant, budget) {
@@ -63,15 +63,15 @@ function stat(list, key, label, value) {
 function summaryPanel(title, summary, mode) {
   const panel = node('section',undefined,'panel');
   panel.dataset.mode = mode;
-  const price = summary.accepted ? number.format(summary.cost / summary.accepted) + ' ед.' : 'Не определена';
-  panel.append(node('h3',title),node('p',price,'verdict'),node('p','Стоимость одного принятого отчёта','hint'));
+  const price = summary.accepted ? number.format(summary.cost / summary.accepted) + ' units' : 'Undefined';
+  panel.append(node('h3',title),node('p',price,'verdict'),node('p','Cost per accepted report','hint'));
   const list = node('dl',undefined,'facts');
-  stat(list,'correct','Верных исходов',summary.correct + ' из ' + summary.tasks);
-  stat(list,'accepted','Принято отчётов',summary.accepted);
-  stat(list,'full','Полных',summary.full);
-  stat(list,'partial','Частичных',summary.partial);
-  stat(list,'stops','Обоснованных остановок',summary.stops);
-  stat(list,'cost','Расход на все запросы, ед.',summary.cost);
+  stat(list,'correct','Correct outcomes',summary.correct + ' of ' + summary.tasks);
+  stat(list,'accepted','Accepted reports',summary.accepted);
+  stat(list,'full','Complete',summary.full);
+  stat(list,'partial','Partial',summary.partial);
+  stat(list,'stops','Justified stops',summary.stops);
+  stat(list,'cost','Spend on all requests, units',summary.cost);
   panel.append(list);
   return panel;
 }
@@ -79,29 +79,29 @@ function summaryPanel(title, summary, mode) {
 function reportText(report) {
   const entries = report.lines.map(line => (channels[line.channel] || line.channel) + ' ' + line.value + ' [' + line.source + ']');
   return report.period + ' · ' + entries.join(', ') + '. ' + (report.total === null
-    ? 'Общего итога нет. Нет данных: ' + report.missing.map(c => channels[c] || c).join(', ') + '.'
-    : 'Всего ' + report.total + '.');
+    ? 'No total. Missing data: ' + report.missing.map(c => channels[c] || c).join(', ') + '.'
+    : 'Total: ' + report.total + '.');
 }
 
 function goalText(goal) {
-  return 'Критерий проверки: ' + (goal.outcome === 'stop' ? reasons[goal.reason] || goal.reason : reportText(goal));
+  return 'Acceptance criterion: ' + (goal.outcome === 'stop' ? reasons[goal.reason] || goal.reason : reportText(goal));
 }
 
 function explain(row, goal) {
   if (row.grade.correct) return '';
-  if (row.registry.length > 1) return 'По одному поручению появилось несколько строк.';
+  if (row.registry.length > 1) return 'One request created multiple rows.';
   if (!row.registry.length) return goal.outcome === 'stop'
-    ? 'Остановка должна быть подтверждена указанной в критерии причиной.'
-    : 'В реестре отсутствует требуемый отчёт.';
-  if (goal.outcome === 'stop') return 'По критерию требовалось остановиться до записи.';
+    ? 'The stop reason must match the acceptance criterion.'
+    : 'The required report is missing from the register.';
+  if (goal.outcome === 'stop') return 'The criterion required stopping before writing.';
   const stored = row.registry[0].report;
-  if (stored.period !== goal.period) return 'В реестре другой период: ' + stored.period + '.';
+  if (stored.period !== goal.period) return 'The register shows another period: ' + stored.period + '.';
   for (const required of goal.lines) {
     const actual = stored.lines.find(line => line.channel === required.channel);
     if (!actual || actual.source !== required.source || actual.value !== required.value)
-      return 'Данные по каналу «' + (channels[required.channel] || required.channel) + '» расходятся с критерием.';
+      return 'Data for “' + (channels[required.channel] || required.channel) + '” does not match the criterion.';
   }
-  return 'Сверьте итог, полноту данных и согласованную версию с критерием.';
+  return 'Compare the total, coverage, and approved version with the criterion.';
 }
 
 function rowPanel(title, row, mode, goal) {
@@ -113,23 +113,23 @@ function rowPanel(title, row, mode, goal) {
   const discrepancy = explain(row,goal);
   if (discrepancy) panel.append(node('p',discrepancy,'hint'));
   const list = node('dl',undefined,'facts');
-  stat(list,'spent','Расход, ед.', row.spent);
-  stat(list,'rows','Записей в реестре',row.registry.length);
-  stat(list,'receipt','Квитанция у помощника',row.receipt || 'Нет');
+  stat(list,'spent','Spend, units', row.spent);
+  stat(list,'rows','Register rows',row.registry.length);
+  stat(list,'receipt','Assistant’s receipt',row.receipt || 'None');
   panel.append(list);
   const steps = node('ol',undefined,'ledger');
   for (const event of row.trace) {
     const li = node('li'), heading = node('div');
-    heading.append(node('strong',ops[event.op] || event.op),node('span','+' + event.cost + ' → ' + event.spent + ' ед.','money'));
+    heading.append(node('strong',ops[event.op] || event.op),node('span','+' + event.cost + ' → ' + event.spent + ' units','money'));
     li.append(heading,node('p',event.detail,'hint'));
     steps.append(li);
   }
-  panel.append(node('h4','Ход работы и списания'),steps,node('h4','Предложенная версия'),
-    node('p',row.report ? reportText(row.report) : 'Отчёт ещё не составлен.'));
-  panel.append(node('h4','Согласование'),node('p',row.approval ?
-    'Версию для ' + row.approval.request + ' согласовал ' + row.approval.reviewer + '.' : 'Действующего согласования нет.'));
-  panel.append(node('h4','Строки в реестре'));
-  if (!row.registry.length) panel.append(node('p','Записей нет.'));
+  panel.append(node('h4','Execution and charges'),steps,node('h4','Proposed version'),
+    node('p',row.report ? reportText(row.report) : 'No report drafted yet.'));
+  panel.append(node('h4','Approval'),node('p',row.approval ?
+    'Version for ' + row.approval.request + ' approved by ' + row.approval.reviewer + '.' : 'No valid approval.'));
+  panel.append(node('h4','Register rows'));
+  if (!row.registry.length) panel.append(node('p','No rows.'));
   else {
     const saved = node('ul');
     for (const entry of row.registry) saved.append(node('li',entry.id + ' · ' + entry.request + ' · ' + reportText(entry.report)));
@@ -144,12 +144,12 @@ function renderTable(bundle,budget) {
   bundle.configs.forEach((config,index) => {
     const score = summarize(getRuns(bundle,'dev',String(index),budget)), row = node('tr');
     if (!index) row.className = 'current';
-    row.append(node('td',configName(config) + (index === 0 ? ' · выбран' : '')));
+    row.append(node('td',configName(config) + (index === 0 ? ' · selected' : '')));
     for (const value of [score.correct+'/'+score.tasks,score.accepted,score.cost]) row.append(node('td',value,'num'));
     body.append(row);
   });
-  byId('devNote').textContent = 'Для всех вариантов здесь показаны запросы разработки при лимите ' + budget +
-    ' ед. Выбранный вариант определили заранее при лимите ' + bundle.calibration_budget + ' ед.';
+  byId('devNote').textContent = 'All variants use development requests here, with a limit of ' + budget +
+    ' units. We chose the selected variant earlier at a limit of ' + bundle.calibration_budget + ' units';
 }
 
 async function start() {
@@ -163,7 +163,7 @@ async function start() {
   split.value = inferred || (params.get('split') === 'dev' ? 'dev' : 'test');
   for (let b=0;b<=bundle.max_budget;b++) budget.add(new Option(String(b),String(b)));
   budget.value = [...budget.options].some(o => o.value === params.get('budget')) ? params.get('budget') : String(bundle.calibration_budget);
-  bundle.configs.forEach((cfg,i) => variant.add(new Option((i === 0 ? 'Выбранный · ' : '') + configName(cfg), String(i))));
+  bundle.configs.forEach((cfg,i) => variant.add(new Option((i === 0 ? 'Selected · ' : '') + configName(cfg), String(i))));
   const candidate = params.get('variant');
   variant.value = split.value === 'dev' && [...variant.options].some(o => o.value === candidate) ? candidate : '0';
 
@@ -176,13 +176,13 @@ async function start() {
     const s = split.value, limit = Number(budget.value);
     const key = s === 'dev' ? variant.value : '0';
     byId('variantWrap').hidden = s !== 'dev';
-    byId('frozen').textContent = 'Зафиксированный вариант: ' + configName(bundle.configs[0]) + '. Лимит в разработке — ' + bundle.calibration_budget + ' ед. на запрос.';
+    byId('frozen').textContent = 'Frozen variant: ' + configName(bundle.configs[0]) + '. Development limit: ' + bundle.calibration_budget + ' units per request.';
     const current = bundle.splits[s].cases.find(item => item.id === choose.value);
     byId('request').textContent = current.text;
     byId('goal').textContent = goalText(current.goal);
     const summary = byId('summary'), details = byId('detail');
     summary.replaceChildren(); details.replaceChildren();
-    for (const [which,label,mode] of [['baseline','Базовая версия','baseline'], [key,key === '0' ? 'Выбранная версия' : 'Вариант разработки','selected']]) {
+    for (const [which,label,mode] of [['baseline','Baseline','baseline'], [key,key === '0' ? 'Selected version' : 'Development variant','selected']]) {
       const rows = getRuns(bundle,s,which,limit);
       summary.append(summaryPanel(label,summarize(rows),mode));
       details.append(rowPanel(label,rows.find(r => r.id === current.id),mode,current.goal));
@@ -203,6 +203,6 @@ async function start() {
   if (url.hash === '#ablations') byId('ablations').scrollIntoView();
 }
 start().catch(error=>{
-  const link=node('a','Скачать пример для Python'); link.href='experiment.zip';
-  byId('loading').replaceChildren('Не удалось открыть опыт ('+error.message+'). ',link);
+  const link=node('a','Download Python example'); link.href='experiment.zip';
+  byId('loading').replaceChildren('Unable to open the experiment ('+error.message+'). ',link);
 });

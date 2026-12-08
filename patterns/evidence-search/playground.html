@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Поиск в регламенте · Ответ со ссылками</title>
+  <title>Searching a policy · Answering with citations</title>
   <style>
     :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#273a32; background:#f7f6f1; }
     *, *::before, *::after { box-sizing:border-box; }
@@ -47,27 +47,30 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 10. Поиск доказательств и ответ со ссылками</a>
-  <h1>Успел ли магазин запросить выгрузку?</h1>
-  <p>Оба способа ищут в одном регламенте. Поиск возвращает адреса. Открытие пункта расходует одно чтение, даже если доступ к нему закрыт.</p>
-  <noscript>Для сравнения в браузере включите JavaScript. В главе есть пример для Python.</noscript>
-  <p id="loading" role="status">Загружаем регламент…</p>
+  <a id="back" href="./">← Chapter 10. Finding evidence and answering with citations</a>
+  <h1>Did the store request the export in time?</h1>
+  <p>Both strategies search the same policy. Search returns IDs. Opening a section uses one read, even when it is unavailable.</p>
+  <noscript>Enable JavaScript for the browser comparison, or use the Python example in the chapter.</noscript>
+  <p id="loading" role="status">Loading the policy…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <label>Сценарий<select id="caseId"></select></label>
-      <label>Лимит чтений для каждого<select id="budget"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-      <label class="toggle"><input id="wrongCite" type="checkbox">Подменить ссылку у срока для пилота</label>
+      <label>Scenario<select id="caseId"></select></label>
+      <label>Read limit per strategy<select id="budget"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label class="toggle"><input id="wrongCite" type="checkbox">Replace the pilot deadline citation</label>
     </div>
     <p class="question" id="question"></p>
     <p id="update" class="sr-status" role="status"></p>
     <div class="grid">
-      <section id="once" class="panel" aria-labelledby="onceTitle"><h2 id="onceTitle">Однократный поиск</h2><div class="result"></div></section>
-      <section id="repeat" class="panel" aria-labelledby="repeatTitle"><h2 id="repeatTitle">Повторный поиск</h2><div class="result"></div></section>
+      <section id="once" class="panel" aria-labelledby="onceTitle"><h2 id="onceTitle">Single search</h2><div class="result"></div></section>
+      <section id="repeat" class="panel" aria-labelledby="repeatTitle"><h2 id="repeatTitle">Follow-up search</h2><div class="result"></div></section>
     </div>
-    <p><a href="sources.html">Прочитать учебный регламент и его редакции</a></p>
+    <p><a href="sources.html">Read the example policy and its versions</a></p>
   </div>
 </main>
 <script type="module">
+const scenarioTitles = {"E1": "Store under the general terms", "E2": "Pilot store on day eight", "E3": "Exact reference supplied", "E4": "Request under an earlier version", "E5": "Appendix unavailable"};
+const sourceTitles = {"base-v2": "Version 2 · § 4. Repeat export", "app-v1": "Version 1 · Appendix A, section 2. Pilot deadline", "app-v2": "Version 2 · Appendix A, section 2. Pilot deadline", "base-v1": "Version 1 · § 4. Repeat export", "note-v2": "Version 2 · Application instructions"};
+const questionLabels = {"E1": "Our store uses the general terms. Today is day 8 after the report closed. Can we request another export under version 2?", "E2": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?", "E3": "We are in the pilot. Under version 2 (§ 4 and Appendix A, section 2), can we request an export on day 10?", "E4": "We are checking an earlier request under version 1. The pilot store applied on day 8. Was it in time under § 4 and Appendix A, section 2?", "E5": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?"};
 const get = id => document.getElementById(id);
 const unique = items => [...new Set(items)];
 function node(tag, text, cls) {
@@ -143,11 +146,11 @@ function grade(run, expected) {
   return {found:sources.filter(id => opened.has(id)).length,total:sources.length,supported,correct:correct.size === 3};
 }
 
-const stopText = {complete:'Найдены основания для решения.', budget:'Исчерпан лимит чтений.', exhausted:'Закончилась выдача поиска.'};
+const stopText = {complete:'Found evidence for the decision.', budget:'Read limit reached.', exhausted:'No search results remain.'};
 function claimText(claim,day) {
-  if (claim.key === 'clock') return claim.value === 'close' ? 'День закрытия отчёта считается нулевым.' : 'Начало отсчёта — ' + claim.value + '.';
-  if (claim.key === 'limit') return 'Последний допустимый день — ' + claim.value + ' включительно.';
-  return 'На ' + day + '-й день ' + (claim.value ? 'магазин укладывается в срок.' : 'срок подачи уже истёк.');
+  if (claim.key === 'clock') return claim.value === 'close' ? 'The report’s closing date is day 0.' : 'The count starts at ' + claim.value + '.';
+  if (claim.key === 'limit') return 'The last allowable day is day ' + claim.value + ' inclusive.';
+  return 'On day ' + day + ' ' + (claim.value ? 'the store is in time.' : 'the deadline has passed.');
 }
 function cite(id, title) {
   const a = node('a','[' + id + ']','ref');
@@ -160,52 +163,52 @@ function render(panel, run, score, scenario, budget) {
   const openedTrace = box.querySelector('details')?.open ?? true;
   box.replaceChildren();
   const grounded = score.correct && score.supported.size === 3;
-  const verdict = grounded ? 'Ответ подтверждён' : score.correct ? 'Ответ верен, одна из ссылок его не подтверждает' : 'Недостаточно оснований для решения';
+  const verdict = grounded ? 'Answer supported' : score.correct ? 'Answer correct, with one unsupported citation' : 'Insufficient evidence for a decision';
   const heading = node('p',verdict,'verdict' + (grounded ? '' : ' partial'));
   heading.dataset.correct = String(score.correct);
   heading.dataset.grounded = String(grounded);
-  box.append(node('p','Запросов к индексу — ' + run.queries + '. Чтений — ' + run.reads + ' из ' + budget + '.','usage'),heading);
-  const titles = new Map(run.trace.filter(step => step.doc).map(step => [step.id,step.doc.title]));
+  box.append(node('p','Index queries: ' + run.queries + '. Reads: ' + run.reads + ' of ' + budget + '.','usage'),heading);
+  const titles = new Map(run.trace.filter(step => step.doc).map(step => [step.id,sourceTitles[step.id] ?? step.doc.title]));
   const claims = node('ul',undefined,'claims');
   for (const claim of run.claims) {
     const li = node('li',claimText(claim,scenario.day));
     li.dataset.key = claim.key;
     li.dataset.value = JSON.stringify(claim.value);
     for (const id of claim.refs) li.append(cite(id,titles.get(id)));
-    if (!score.supported.has(claim.key)) li.append(node('span','Источник по ссылке не подтверждает это утверждение.','unsupported'));
+    if (!score.supported.has(claim.key)) li.append(node('span','The cited source does not support this claim.','unsupported'));
     claims.append(li);
   }
   box.append(claims);
   if (scenario.group === 'pilot' && run.stop !== 'complete') {
     const base = run.trace.find(step => step.doc?.kind === 'base' && step.doc.edition === scenario.edition)?.doc;
     if (base) {
-      const missing = node('p','Чтобы решить вопрос о сроке, нужен пункт приложения с адресом ');
+      const missing = node('p','To check the deadline, we need the appendix section at ');
       missing.append(node('code',base.facts.pilot_ref),'.');
       box.append(missing);
     }
   }
   const metrics = node('div',undefined,'metrics');
-  metrics.append(node('span','Обязательные источники — ' + score.found + '/' + score.total,'coverage'),
-    node('span','Подтверждено утверждений — ' + score.supported.size + '/' + run.claims.length,'support'));
+  metrics.append(node('span','Required sources: ' + score.found + '/' + score.total,'coverage'),
+    node('span','Supported claims: ' + score.supported.size + '/' + run.claims.length,'support'));
   box.append(metrics);
   const details = node('details');
   details.open = openedTrace;
-  details.append(node('summary','Ход поиска'));
+  details.append(node('summary','Search trace'));
   const list = node('ol',undefined,'trace');
   for (const step of run.trace) {
     const li = node('li');
     if (step.type === 'search') {
       li.className = 'query';
-      li.append('Запрос ',node('code',step.terms.join(' · '),'terms'),
-        node('p',step.hits.length ? step.hits.join(' → ') : 'Нет совпадений','hits'));
+      li.append('Query ',node('code',step.terms.join(' · '),'terms'),
+        node('p',step.hits.length ? step.hits.join(' → ') : 'No matches','hits'));
     } else {
       li.className = 'read';
-      li.append('Чтение ',node('code',step.id,'source-id'));
+      li.append('Read ',node('code',step.id,'source-id'));
       li.dataset.available = String(Boolean(step.doc));
-      if (!step.doc) li.append(node('p','Пункт недоступен.','read-note'));
+      if (!step.doc) li.append(node('p','Section unavailable.','read-note'));
       else {
-        const note = step.doc.edition !== scenario.edition ? ' Другая редакция (' + step.doc.edition + ').' : '';
-        li.append(node('p',step.doc.title + '.' + note,'read-note'));
+        const note = step.doc.edition !== scenario.edition ? ' Different version (' + step.doc.edition + ').' : '';
+        li.append(node('p',(sourceTitles[step.id] ?? step.doc.title) + '.' + note,'read-note'));
       }
     }
     list.append(li);
@@ -220,12 +223,12 @@ async function start() {
   const response = await fetch('data.json');
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const data = await response.json();
-  for (const item of data.cases) get('caseId').add(new Option(item.id + ' · ' + item.title,item.id));
+  for (const item of data.cases) get('caseId').add(new Option(item.id+' · '+(scenarioTitles[item.id] ?? item.title),item.id));
   get('caseId').value = 'E2';
   function refresh() {
     const scenario = data.cases.find(item => item.id === get('caseId').value);
     const budget = Number(get('budget').value);
-    get('question').textContent = scenario.question;
+    get('question').textContent = questionLabels[scenario.id] ?? scenario.question;
     const catalog = library(data.docs,scenario.unavailable);
     for (const mode of ['once','repeat']) {
       const run = execute(catalog,scenario,mode,budget,get('wrongCite').checked);
@@ -240,7 +243,7 @@ async function start() {
   get('loading').hidden = true;
   get('experiment').hidden = false;
 }
-start().catch(error => { get('loading').textContent = 'Не удалось загрузить регламент (' + error.message + '). Обновите страницу или запустите Python-пример из главы.'; });
+start().catch(error => { get('loading').textContent = 'Could not load the policy (' + error.message + '). Reload or run the Python example in the chapter.'; });
 </script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/delegation/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>7. Делегирование и параллельная работа - Паттерны проектирования ИИ-агентов</title>
+        <title>7. Delegation and Parallel Work - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#7" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7. Делегирование и параллельная работа
+              7. Delegation and Parallel Work
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/delegation/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -546,7 +576,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -564,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -576,7 +606,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -585,7 +615,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -593,7 +623,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три способа подготовить одну сводку
+        Three ways to prepare the same digest
       
     </span>
   </a>
@@ -604,7 +634,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где потерялась поправка
+        Where the correction went missing
       
     </span>
   </a>
@@ -615,7 +645,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что выиграло время и что определило качество
+        What saves time and what determines quality
       
     </span>
   </a>
@@ -626,7 +656,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск из архива и один прогон с моделью
+        Run from the archive and replay one model run
       
     </span>
   </a>
@@ -637,7 +667,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Измените одно условие
+        Change one condition
       
     </span>
   </a>
@@ -648,7 +678,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда я бы делегировал
+        When I'd delegate
       
     </span>
   </a>
@@ -678,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -706,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -734,7 +764,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -762,7 +792,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -790,7 +820,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -818,7 +848,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -846,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -874,7 +904,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -902,7 +932,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -930,7 +960,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -958,7 +988,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -993,7 +1023,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1019,7 +1049,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1028,7 +1058,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1036,7 +1066,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три способа подготовить одну сводку
+        Three ways to prepare the same digest
       
     </span>
   </a>
@@ -1047,7 +1077,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где потерялась поправка
+        Where the correction went missing
       
     </span>
   </a>
@@ -1058,7 +1088,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что выиграло время и что определило качество
+        What saves time and what determines quality
       
     </span>
   </a>
@@ -1069,7 +1099,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск из архива и один прогон с моделью
+        Run from the archive and replay one model run
       
     </span>
   </a>
@@ -1080,7 +1110,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Измените одно условие
+        Change one condition
       
     </span>
   </a>
@@ -1091,7 +1121,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда я бы делегировал
+        When I'd delegate
       
     </span>
   </a>
@@ -1115,45 +1145,45 @@
 
 
 
-<h1 id="7">Глава 7. Делегирование и параллельная работа</h1>
-<p>«Экспорт заказов доступен всем магазинам». Можно отправлять эту строку в дайджест выпуска? Команда API действительно так написала. Но в журнале эксплуатации есть поправка: в этом выпуске экспорт включили только пилотной группе. Если три исполнителя одновременно прочитали по одному журналу, кто из них должен заметить, что первая строка устарела?</p>
-<p>Здесь у редактора два решения. Первое — ждать ли ответа от одного источника, прежде чем открыть другой. Второе — читать ли исходные записи самому или поручить коллегам отбор для сводки. Их легко смешать. Если заменить одного последовательного читателя сразу тремя исполнителями и получить ответ быстрее, какой именно шаг помог? Чтобы это выяснить, добавим промежуточный вариант — один агент открывает все три журнала одновременно.</p>
+<h1 id="7">Chapter 7. Delegation and parallel work</h1>
+<p>“Order exports are available to all stores.” Can this line go into the release digest? The API team did write it. But the operations log adds a correction: for this release, exports were enabled only for the pilot group. If three workers each read one log at the same time, who is supposed to notice that the first entry is out of date?</p>
+<p>The editor has two decisions. Should they wait for one source before opening the next? Should they read the original entries themselves or delegate selection to coworkers? It's easy to conflate the two. If three workers replace one sequential reader and produce a faster answer, which change made the difference? To find out, add an intermediate option: one agent opens all three logs concurrently.</p>
 <figure class="book-diagram" id="sketch-missing-correction">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/sketch-missing-correction.svg"><img alt="В R2 исполнитель эксплуатации прочитал OPS-18 и OPS-19, но передал редактору только OPS-18 о сроке хранения выгрузки. В дайджест попало обещание экспорта для всех магазинов. Поправка OPS-19 к записи API-41 ограничивает экспорт пилотной группой." src="../../assets/figures/sketch-missing-correction.svg" /></a></p>
+<p><a href="../../assets/figures/sketch-missing-correction.svg"><img alt="In R2, the operations worker read OPS-18 and OPS-19 but passed only OPS-18, which describes export retention, to the editor. The digest offers exports to all stores. OPS-19 corrects API-41 and limits exports to the pilot group." src="../../assets/figures/sketch-missing-correction.svg" /></a></p>
 </div>
-<figcaption>В R2 редактор получает три сообщения при обоих правилах отбора. Если в выдержке эксплуатации есть OPS-19 со ссылкой на API-41, в дайджест попадает оговорка о пилотной группе. <span class="diagram-files"><a href="../../assets/figures/sketch-missing-correction.svg">Увеличить рисунок</a> · <a download="sketch-missing-correction.excalidraw" href="../../assets/figures/sketch-missing-correction.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>In R2 the editor receives three messages under either selection rule. When the operations extract includes OPS-19 with its link to API-41, the digest includes the pilot restriction. <span class="diagram-files"><a href="../../assets/figures/sketch-missing-correction.svg">Enlarge illustration</a> · <a download="sketch-missing-correction.excalidraw" href="../../assets/figures/sketch-missing-correction.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_1">Три способа подготовить одну сводку</h2>
-<p>У дайджеста три источника — журналы API, веб-интерфейса и эксплуатации. Их адреса известны до начала работы. Каждый режим может прочитать каждый журнал один раз. В итоговой сводке нужна одна строка на изменение с действующей формулировкой и идентификаторами её оснований. Список верных строк хранится отдельно от записей журналов и используется только для оценки. <a href="data.json">Исходные журналы и эталоны</a></p>
+<h2 id="_1">Three ways to prepare the same digest</h2>
+<p>The digest has three sources: the API, web interface, and operations logs. Their locations are known before work starts. Every mode can read each log once. The digest needs one line per change with the current wording and identifiers for its evidence. The expected lines are stored separately from log entries and used only for evaluation. <a href="data.json">Source logs and references</a></p>
 <table>
 <thead>
 <tr>
-<th>Как организована работа</th>
-<th>Кто читает</th>
-<th>Что получает сборщик сводки</th>
+<th>How work is organized</th>
+<th>Who reads</th>
+<th>What the digest assembler receives</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Последовательно</td>
-<td>Один агент открывает следующий журнал после ответа предыдущего</td>
-<td>Все исходные записи</td>
+<td>Sequential</td>
+<td>One agent opens the next log after the previous one responds</td>
+<td>All original entries</td>
 </tr>
 <tr>
-<td>Параллельно, один агент</td>
-<td>Тот же агент одновременно запрашивает три журнала</td>
-<td>Те же записи целиком</td>
+<td>Concurrent, one agent</td>
+<td>The same agent requests all three logs concurrently</td>
+<td>The same complete entries</td>
 </tr>
 <tr>
-<td>Параллельно, три исполнителя</td>
-<td>Каждый читает только свой журнал и отправляет одну выдержку</td>
-<td>Три сообщения с отобранными записями</td>
+<td>Concurrent, three workers</td>
+<td>Each worker reads only their own log and sends one extract</td>
+<td>Three messages with selected entries</td>
 </tr>
 </tbody>
 </table>
-<p>Сборщик во всех режимах одинаков. Сначала он заводит строку для каждого изменения. Затем применяет поправки, у которых поле <code>target</code> указывает на исходную запись. В наших данных у каждого изменения не больше одной поправки. Если поправка первой пришла из быстрого журнала, её всё равно можно связать с записью из медленного.</p>
-<p id="collect-r2">В Python один агент может передать в <code>asyncio.gather</code> три чтения, а при делегировании — три вызова <code>worker</code>. В обеих ветках функция <code>collect</code> передаёт полученные записи одному сборщику <code>assemble</code>. <a href="experiment.py">Код чтения журналов и сборки сводки</a></p>
+<p>All three modes use the same assembler. It first creates a line for each change. Then it applies corrections whose <code>target</code> field identifies the original entry. In our data, each change has at most one correction. A correction that arrives first from a fast log can still be linked to an entry from a slow one.</p>
+<p id="collect-r2">With Python's <code>asyncio.gather</code>, one agent can dispatch three reads. With delegation, it dispatches three calls to <code>worker</code>. In both branches, <code>collect</code> sends the resulting entries to the same <code>assemble</code> function. <a href="experiment.py">Code for reading logs and assembling the digest</a></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">assemble</span><span class="p">,</span> <span class="n">worker</span>
 
@@ -1164,79 +1194,79 @@
         <span class="n">batches</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">worker</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">handoff</span><span class="p">)</span> <span class="k">for</span> <span class="n">log</span> <span class="ow">in</span> <span class="n">journals</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">assemble</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span>
 </code></pre></div>
-<p>Распакуйте архив главы и выполните в его папке одну команду. Скрипт берёт из <code>data.json</code> три журнала сценария R2 и запускает <code>asyncio.run(collect(journals, handoff="linked"))</code>. По этому правилу каждый исполнитель передаёт и поправки к чужим записям. <a href="experiment.zip">Скачать пример</a> · <a href="collect_r2.py">Открыть collect_r2.py</a></p>
+<p>Extract the chapter archive and run this one command in its directory. The script loads the three R2 logs from <code>data.json</code> and runs <code>asyncio.run(collect(journals, handoff="linked"))</code>. This rule tells every worker to include corrections to other logs' entries. <a href="experiment.zip">Download the example</a> · <a href="collect_r2.py">Open collect_r2.py</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>collect_r2.py
 </code></pre></div>
-<p>Команда печатает одну строку сводки для API-41.</p>
+<p>The command prints the digest line for API-41. The fixture retains the original Russian text, which says that order exports are available only to the pilot group.</p>
 <div class="highlight"><pre><span></span><code>[API-41, OPS-19] Экспорт заказов доступен только пилотной группе магазинов.
 </code></pre></div>
-<p>Первый идентификатор ведёт к объявлению команды API, второй — к поправке эксплуатации. Если поменять в вызове <code>"linked"</code> на <code>"local"</code> и запустить скрипт ещё раз, останется только <code>[API-41]</code> и обещание экспорта всем магазинам.</p>
-<p>Первая ветка уже позволяет перекрыть ожидание. В работе LLMCompiler планировщик выделяет зависимости, чтобы независимые вызовы функций могли выполняться параллельно. В нашем опыте независимость задана самой задачей. Читать три журнала можно в любом порядке, а для выпуска сводки придётся дождаться всех трёх. <a href="https://arxiv.org/abs/2312.04511">An LLM Compiler for Parallel Function Calling</a></p>
-<h2 id="_2">Где потерялась поправка</h2>
-<p>Откройте сценарий <strong>R2</strong>. Выберите режим с тремя исполнителями и правило «Свои изменения и поправки к ним». Проследите запись <code>OPS-19</code> от журнала эксплуатации до итогового текста. <a href="playground.html">Запустить сравнение в браузере</a></p>
+<p>The first ID points to the API team's announcement and the second to the operations correction. If you replace <code>"linked"</code> with <code>"local"</code> and run the script again, only <code>[API-41]</code> remains, with exports promised to all stores.</p>
+<p>The first branch already overlaps the waits. In the LLMCompiler paper, the planner identifies dependencies so independent function calls can run concurrently. Here the task itself tells us which actions are independent. We can read the logs in any order, but producing the digest requires all three. <a href="https://arxiv.org/abs/2312.04511">An LLM Compiler for Parallel Function Calling</a></p>
+<h2 id="_2">Where the correction went missing</h2>
+<p>Open <strong>R2</strong>. Select three workers and the rule labeled “Свои изменения и поправки к ним” (“Own changes and corrections to them”). Follow <code>OPS-19</code> from the operations log to the final result. <a href="playground.html">Run the comparison in the browser</a></p>
 <table>
 <thead>
 <tr>
-<th>Запись R2</th>
-<th>Что в ней сказано</th>
-<th>Куда она попала при этом правиле</th>
+<th>R2 entry</th>
+<th>What it says</th>
+<th>Where this rule sends it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>API-41</td>
-<td>Экспорт доступен всем магазинам</td>
-<td>В выдержку API и в сводку</td>
+<td>Exports are available to all stores</td>
+<td>Included in the API extract and digest</td>
 </tr>
 <tr>
 <td>WEB-12</td>
-<td>На странице выгрузок появилась дата формирования</td>
-<td>В выдержку веб-интерфейса и в сводку</td>
+<td>The exports page shows when an export was generated</td>
+<td>Included in the web interface extract and digest</td>
 </tr>
 <tr>
 <td>OPS-18</td>
-<td>Готовая выгрузка хранится семь суток</td>
-<td>В выдержку эксплуатации и в сводку</td>
+<td>A completed export is retained for seven days</td>
+<td>Included in the operations extract and digest</td>
 </tr>
 <tr>
 <td>OPS-19 → API-41</td>
-<td>Экспорт доступен только пилотной группе</td>
-<td>Прочитана исполнителем эксплуатации и пропущена при отборе</td>
+<td>Exports are available only to the pilot group</td>
+<td>Read by the operations worker and omitted from the extract</td>
 </tr>
 </tbody>
 </table>
-<p>У первого правила есть понятный смысл, если редактор попросил каждую команду написать, что изменилось <strong>у неё</strong>. Исполнитель эксплуатации видит ссылку на API-41. В его журнале такого исходного изменения нет, поэтому выдержка содержит только OPS-18. Координатор получает три строки о трёх изменениях. Ничего в их количестве не выдаёт ошибки. Одна строка всё ещё обещает экспорт всем магазинам.</p>
-<p>Теперь выберите «Также поправки к другим журналам». Исполнитель передаст и OPS-19, сохранив ссылку на API-41. В сводке появится оговорка о пилотной группе и оба основания — <code>API-41</code> и <code>OPS-19</code>. Для этого хватило прежних трёх чтений и трёх сообщений. Изменился объём одного сообщения. В R2 редактору передали четыре записи вместо трёх. Этот пример родственен наблюдению из MAST: специалист может владеть условием задачи, которое так и не узнал координатор. Частоту таких потерь придётся измерять на собственных задачах. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a></p>
-<h2 id="_3">Что выиграло время и что определило качество</h2>
-<p>В учебном источнике чтение API занимает 120 мс, веб-интерфейса — 80 мс, эксплуатации — 40 мс. Программа действительно запускает асинхронные операции, а ожидание ответа от источника имитирует таймером. При последовательном чтении расчётное ожидание равно сумме, <strong>240 мс</strong>. Если запустить три чтения сразу, оно определяется самым медленным источником, <strong>120 мс</strong>. Страница и Python показывают рядом время фактического прогона. Оно зависит в том числе от планировщика и нагрузки на устройство.</p>
-<p>Во всех трёх сценариях правильность строки требует совпадения и текста, и идентификаторов оснований. Вот сколько строк проходят проверку при каждом способе работы.</p>
+<p>The first rule makes sense if the editor asks each team to explain what changed <strong>in its area</strong>. The operations worker sees the reference to API-41. That change originated in another log, so their extract contains only OPS-18. The coordinator receives three lines for three changes. The count doesn't expose the error. One line still offers exports to all stores.</p>
+<p>Now select “Также поправки к другим журналам” (“Also corrections to other logs”). The worker passes along OPS-19 and its reference to API-41. The digest now states the pilot restriction and carries both references, <code>API-41</code> and <code>OPS-19</code>. The same three reads and three messages were enough. One message grew, so the editor receives four entries instead of three in R2. This resembles an observation from MAST: a specialist can have a task constraint that never reaches the coordinator. Use your own tasks to measure how often this happens. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a></p>
+<h2 id="_3">What saves time and what determines quality</h2>
+<p>In the example, an API read takes 120 ms, a web interface read 80 ms, and an operations read 40 ms. The program runs actual asynchronous operations and simulates source latency with a timer. Sequential reads have an expected wait of <strong>240 ms</strong>, the sum of all three. Start the reads together and the expected wait becomes <strong>120 ms</strong>, determined by the slowest source. The browser and Python examples also display the observed runtime, which depends in part on scheduling and the device's load.</p>
+<p>In each of the three scenarios, both the digest line and its evidence IDs must match for the line to pass. Here are the passing line counts for each mode.</p>
 <table>
 <thead>
 <tr>
-<th>Сценарий</th>
-<th style="text-align: right;">Последовательно</th>
-<th style="text-align: right;">Параллельно одним агентом</th>
-<th style="text-align: right;">Три исполнителя, свои поправки</th>
-<th style="text-align: right;">Те же исполнители, все поправки</th>
+<th>Scenario</th>
+<th style="text-align: right;">Sequential</th>
+<th style="text-align: right;">Concurrent, one agent</th>
+<th style="text-align: right;">Three workers, own corrections</th>
+<th style="text-align: right;">Same workers, all corrections</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>R1. Три независимых изменения</td>
+<td>R1. Three independent changes</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">3/3</td>
 </tr>
 <tr>
-<td>R2. Эксплуатация ограничила запуск API</td>
+<td>R2. Operations restricted the API rollout</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">2/3</td>
 <td style="text-align: right;">3/3</td>
 </tr>
 <tr>
-<td>R3. Есть и внутренняя, и внешняя поправка</td>
+<td>R3. Internal and external corrections</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">3/3</td>
 <td style="text-align: right;">2/3</td>
@@ -1244,27 +1274,27 @@
 </tr>
 </tbody>
 </table>
-<p>В R3 исполнитель эксплуатации по обоим правилам передаёт OPS-23: она сокращает срок <strong>с 30 до 14 дней</strong> у его собственной записи OPS-21. А поправка API-52 ограничивает доступ к кнопке, описанной в чужом журнале WEB-24. Именно эта связь теряется при первом правиле. Сопоставьте в сводке строки OPS-21 и WEB-24. Идентификаторы подскажут, какая поправка дошла до редактора.</p>
-<p>Выигрыш в ожидании целиком доступен уже второму режиму. Вариант с тремя исполнителями добавляет три сообщения. При передаче всех поправок в этих коротких журналах выдержки содержат вообще все записи. Такая схема восстанавливает полноту, но пока ничего не экономит на объёме чтения редактором. В сравнение заложен равный бюджет обращений к журналам. Расход токенов, время генерации модели и задержка настоящей переписки в расписание не входят.</p>
+<p>In R3, the operations worker passes OPS-23 under either rule. It changes the retention from <strong>30 to 14 days</strong> in its own entry OPS-21. But API-52 restricts access to a button described in another log, WEB-24. The first rule loses that link. Compare the OPS-21 and WEB-24 digest lines. Their IDs show which correction reached the editor.</p>
+<p>The second mode already provides all the savings in waiting time. The three-worker mode adds three messages. With all corrections forwarded, the extracts of these short logs include every entry. This recovers completeness but saves the editor no reading. The log-read budget is the same in all modes. The timing excludes token usage, model generation, and real messaging delays.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/delegation.svg"><img alt="Три режима читают те же три журнала. По очереди один агент ждёт 240 мс, одновременно один агент или три исполнителя ждут 120 мс. Когда исполнители передают только свои поправки, OPS-19 не доходит до редактора и в R2 верны две строки из трёх." src="../../assets/figures/delegation.svg" /></a></p>
+<p><a href="../../assets/figures/delegation.svg"><img alt="Three modes read the same logs. Sequentially, one agent waits 240 ms. Concurrently, one agent or three workers wait 120 ms. When workers forward only their own corrections, OPS-19 never reaches the editor and R2 gets two lines out of three right." src="../../assets/figures/delegation.svg" /></a></p>
 </div>
-<figcaption>В R2 параллельное чтение сокращает расчётное ожидание вдвое. Передача OPS-19 вместе со ссылкой на API-41 возвращает третью верную строку при тех же трёх сообщениях. <span class="diagram-files"><a href="../../assets/figures/delegation.svg">Увеличить схему</a> · <a download="delegation.excalidraw" href="../../assets/figures/delegation.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>In R2, concurrent reading halves the estimated wait. Forwarding OPS-19 with its reference to API-41 restores the third correct line with the same three messages. <span class="diagram-files"><a href="../../assets/figures/delegation.svg">Enlarge diagram</a> · <a download="delegation.excalidraw" href="../../assets/figures/delegation.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_4">Запуск из архива и один прогон с моделью</h2>
-<p>Распакуйте <a href="experiment.zip">пример для Python</a> и выполните команды в его папке. Нужен Python 3.12. Сеть и ключи API для этих команд не требуются.</p>
+<h2 id="_4">Run from the archive and replay one model run</h2>
+<p>Extract the <a href="experiment.zip">Python example</a> and run the commands in that directory. You'll need Python 3.12. These commands require no network access or API keys.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span><span class="nb">local</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked<span class="w"> </span>--json
 </code></pre></div>
-<p>В подробном выводе видны записи, которые исполнитель прочитал, идентификаторы в переданном сообщении и основания строк готовой сводки. В браузере и в этих командах отбор выполняют два заданных правила. Потеря OPS-19 воспроизводится при каждом запуске первого правила.</p>
-<p>А как поведёт себя исполнитель, если просто попросить его отобрать материал для общего дайджеста? Для R2 мы открыли три отдельных контекста Codex. Каждый получил одну инструкцию и текст одного журнала, включая идентификаторы записей. Соседние журналы, чужие ответы и эталон ему не показывали. Исполнители выбирали идентификаторы. По ним программа передаёт сборщику исходные записи целиком, так что перефразирование здесь не влияет на результат. <a href="recorded.json">Инструкция, входы и сохранённые ответы</a></p>
+<p>The detailed output shows the entries each worker read, the IDs in their message, and the evidence for the final digest lines. The browser and these commands use two predefined selection rules. The first rule loses OPS-19 on every run.</p>
+<p>What if we simply ask a worker to select material for the overall digest? For R2 we opened three separate Codex contexts. Each got an instruction and the text of one log, including entry IDs. It saw no other logs, answers, or reference. Workers selected identifiers. The program uses the selections to pass the complete original entries to the assembler, so paraphrasing couldn't change the result. <a href="recorded.json">Instruction, inputs, and recorded responses</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>replay.py
 </code></pre></div>
-<p>В этом прогоне исполнитель эксплуатации выбрал <strong>обе</strong> записи — OPS-18 и OPS-19. Сборщик восстановил ограничение пилотной группой, и проверку прошли три строки из трёх. Команда повторяет сборку по сохранённым ответам. Один такой прогон показывает, что исполнитель способен передать поправку по общей инструкции. Насколько часто он будет это делать на новых выпусках, мы здесь не измеряли. <a href="replay.py">Код воспроизведения</a></p>
-<h2 id="_5">Измените одно условие</h2>
-<p>Допустим, веб-журнал стал отвечать за 200 мс. Какие из четырёх чисел в строке R2 должны измениться? И сколько теперь займёт ожидание в каждом из трёх режимов? Сохраните этот фрагмент рядом с данными как <code>slower_web.py</code>. Он создаст отдельный файл для опыта.</p>
+<p>In this run, the operations worker selected <strong>both</strong> OPS-18 and OPS-19. The assembler restored the pilot restriction, and all three digest lines passed. The command repeats assembly using the recorded responses. One such run shows a worker can forward a correction under a general instruction. It doesn't measure how often that will happen on new releases. <a href="replay.py">Replay code</a></p>
+<h2 id="_5">Change one condition</h2>
+<p>Suppose the web log now takes 200 ms to respond. Which of the four counts in the R2 row should change? How long is the wait in each of the three modes? Save this snippet as <code>slower_web.py</code> next to the data. It writes a separate experiment file.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -1279,10 +1309,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked
 </code></pre></div>
-<p>Расчётное ожидание станет <strong>360 / 200 / 200 мс</strong>. Все четыре оценки качества останутся прежними. Если для вашей системы такая замена меняет сводку, проверьте, дождался ли сборщик последнего источника и по какому признаку он связывает поправку с изменением.</p>
-<h2 id="_6">Когда я бы делегировал</h2>
-<p>Для трёх коротких журналов я бы оставил одного редактора с параллельным чтением. Он видит ограничения запуска, никому не пересылает материал и ждёт столько же, сколько три исполнителя. Делегирование становится интереснее, если в каждом журнале сотни строк и для отбора требуется знание своего компонента. Тогда я бы отдельно измерил, сколько пришлось прочитать редактору после отбора и сколько межкомандных поправок дошло до дайджеста. Проверку начал бы с пары вроде API-41 и OPS-19: у потерянной связи здесь есть имя.</p>
-<p>В этой главе мы заранее знали, какую строку признать верной. Что делать с готовой сводкой, когда нужно проверить и число, и объяснение его изменения, разберём на примере возвратов. <a href="../verification/">Глава 8. Проверка и доработка ответа</a></p>
+<p>The calculated waits become <strong>360 / 200 / 200 ms</strong>. All four quality scores remain the same. If that timing change alters the digest in your system, check whether the assembler waited for the last source and how it matches corrections to changes.</p>
+<h2 id="_6">When I'd delegate</h2>
+<p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
+<p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
 
 
 
@@ -1306,7 +1336,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1338,7 +1368,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

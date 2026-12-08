@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какую замену согласовал клиент? · Рабочий контекст</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#272f35; background:#f6f6f2; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:84rem; margin:auto; padding:1.75rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#1e5877; text-underline-offset:.18em; }
+    h1,h2,.question { color:#203945; font-family:Georgia,serif; font-weight:500; line-height:1.2; }
+    h1 { margin:1.2rem 0 .45rem; font-size:clamp(2rem,4vw,3.55rem); }
+    h2 { margin:0 0 .5rem; font-size:clamp(1.45rem,2.4vw,1.8rem); }
+    p { margin:.45rem 0; }
+    header > p { max-width:72ch; }
+    label { display:grid; gap:.3rem; font-weight:650; }
+    .controls { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:.65rem 1rem; margin:1.25rem 0 .8rem; }
+    select, input { font:inherit; width:100%; min-width:0; padding:.45rem .35rem; background:white; color:#203440; border:1px solid #87999c; border-radius:.3rem; }
+    .question { font-size:clamp(1.15rem,2vw,1.42rem); margin:1.25rem 0 .6rem; }
+    .scope, .meta { color:#45565c; font-size:.92rem; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; align-items:start; margin:1.1rem 0; }
+    .card { min-width:0; padding:.9rem clamp(.8rem,1.7vw,1.25rem) 1rem; background:white; border:1px solid #becccb; border-top:3px solid #52717c; border-radius:.2rem; overflow-wrap:anywhere; }
+    #summary { border-top-color:#90703f; }
+    #select { border-top-color:#58754e; }
+    .actions { padding:0; margin:.6rem 0; list-style:none; }
+    .action { padding:.28rem 0; }
+    .problem { color:#943e20; }
+    .note { display:block; font-size:.89rem; }
+    details { border-top:1px solid #d5dddd; margin-top:.8rem; padding-top:.55rem; }
+    summary { cursor:pointer; font-weight:640; }
+    :focus-visible { outline:3px solid #2271a9; outline-offset:3px; }
+    .entries { list-style:none; padding:0; margin:.6rem 0 .15rem; }
+    .entries li { padding:.36rem 0 .4rem; border-top:1px solid #e6e9e9; }
+    .source,.sku { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; }
+    .source { margin-left:.3em; white-space:nowrap; }
+    .entries .source { margin:0 .4rem 0 0; }
+    .entry-text { display:block; margin-top:.12rem; white-space:pre-wrap; }
+    .history { background:white; border:1px solid #becccb; padding:.85rem 1rem; }
+    .history > summary { font-size:1.15rem; }
+    .history article { max-width:74ch; scroll-margin-top:1.2rem; padding:.65rem .5rem; border-top:1px solid #dce4e4; }
+    .history article:target { background:#fff0c8; outline:2px solid #ad7c33; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    [hidden] { display:none !important; }
+    @media (max-width:62rem) { .grid { grid-template-columns:1fr; } }
+    @media (max-width:43rem) { .controls { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a id="back" href="./">← Глава 11. Рабочий контекст и сжатие истории</a>
+    <h1>Какую замену согласовал клиент?</h1>
+    <p>Три способа готовят один и тот же заказ. Сравните решение по каждой позиции и откройте сообщения, из которых оно получилось.</p>
+  </header>
+  <noscript>Для сравнения в браузере включите JavaScript. В главе есть пример для Python.</noscript>
+  <p id="loading" role="status">Загружаем переписку…</p>
+  <div id="experiment" hidden>
+    <div class="controls">
+      <label>Сценарий<select id="caseId"></select></label>
+      <label>Чем ограничить контекст<select id="budgetMode"><option value="slots">Числом записей</option><option value="chars">Числом символов</option></select></label>
+      <label id="slotsControl">Мест помимо общего решения<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
+      <label id="charsControl" hidden>Лимит символов<input id="maxChars" type="number" min="0" step="1" value="256" required></label>
+      <label id="checkControl">Перепроверить позицию<select id="checkSku"><option value="">Без перепроверки</option></select></label>
+    </div>
+    <p id="scope" class="scope"></p>
+    <p class="question" id="question"></p>
+    <p id="update" class="sr" role="status"></p>
+    <div id="results" class="grid">
+      <section id="full" class="card" aria-labelledby="fullTitle"><h2 id="fullTitle">Полная история</h2><div class="result"></div></section>
+      <section id="summary" class="card" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Краткая сводка</h2><div class="result"></div></section>
+      <section id="select" class="card" aria-labelledby="selectTitle"><h2 id="selectTitle">Отбор фрагментов</h2><div class="result"></div></section>
+    </div>
+    <details id="history" class="history"><summary>Исходная переписка <span id="historyCount"></span></summary><div id="messages"></div></details>
+  </div>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const modes = ['full','summary','select'];
+const generalText = 'Общее решение — заменить все позиции.';
+const actions = {keep:'оставить', replace:'заменить', unknown:'решение неизвестно'};
+const unique = values => [...new Set(values)];
+function node(tag, text, cls) {
+  const result = document.createElement(tag);
+  if (text !== undefined) result.textContent = text;
+  if (cls) result.className = cls;
+  return result;
+}
+function asMessage(source,text=source.text) {
+  return {id:source.id,role:source.role,text};
+}
+function phrase(item, action) {
+  return item + ' — ' + (action === 'keep' ? 'оставить без замены.' : 'заменить.');
+}
+function fact(message, items) {
+  if (message.role !== 'клиент') return null;
+  if (message.text.includes(generalText)) return {item:null,action:'replace'};
+  const match=/(?<![\p{L}\p{N}_-])([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)+) — (оставить без замены|заменить)\./u.exec(message.text);
+  if (match && items.some(item => item.id === match[1])) {
+    return {item:match[1],action:match[2] === 'заменить' ? 'replace' : 'keep'};
+  }
+  return null;
+}
+function mention(text, sku) {
+  const escaped = sku.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?<![\\p{L}\\p{N}_-])'+escaped+'(?![\\p{L}\\p{N}_-])','iu').test(text);
+}
+function chronological(history, messages) {
+  const byID = new Map(messages.map(message => [message.id,message]));
+  return history.filter(message => byID.has(message.id)).map(message => byID.get(message.id));
+}
+function fitContext(history, base, ranked, slots, charLimit) {
+  const chosen = base ? [base] : [];
+  if (charLimit === null) return chronological(history,chosen.concat(ranked.slice(0,slots)));
+  let used = chars(chosen);
+  if (used > charLimit) return [];
+  for (const message of ranked) {
+    const cost = chars([message]) + (chosen.length ? 1 : 0);
+    if (used + cost <= charLimit) {
+      chosen.push(message);
+      used += cost;
+    }
+  }
+  return chronological(history,chosen);
+}
+function initialContext(mode, history, items, terms, slots, charLimit) {
+  if (mode === 'full') return history.map(message => asMessage(message));
+  let base;
+  const last = new Map();
+  for (const message of history) {
+    const entry = fact(message,items);
+    if (!entry) continue;
+    if (entry.item === null) base = message;
+    else if (mode === 'summary') last.set(entry.item,asMessage(message,phrase(entry.item,entry.action)));
+  }
+  if (mode === 'summary') {
+    const ranked = chronological(history,[...last.values()]).reverse();
+    return fitContext(history,base && asMessage(base,generalText),ranked,slots,charLimit);
+  }
+  const scores = [];
+  for (const [index,message] of history.entries()) {
+    if (message.role !== 'клиент' || message.text.includes(generalText)) continue;
+    const words = new Set(message.text.toLowerCase().match(/[а-яёa-z0-9]+/g) || []);
+    const score = unique(terms).filter(term => words.has(term)).length;
+    if (score) scores.push({message,score,index});
+  }
+  scores.sort((a,b) => b.score-a.score || b.index-a.index);
+  return fitContext(history,base,scores.map(result => result.message),slots,charLimit);
+}
+function decide(messages,items) {
+  const last = new Map();
+  for (const message of messages) {
+    const entry = fact(message,items);
+    if (entry) last.set(entry.item,{action:entry.action,source:message.id});
+  }
+  const decisions = {}, basis = {};
+  for (const {id} of items) {
+    const result = last.get(id) || last.get(null);
+    decisions[id] = result?.action ?? 'unknown';
+    basis[id] = result?.source ?? null;
+  }
+  return {decisions,basis};
+}
+function chars(messages) {
+  return [...messages.map(message => message.text).join('\n')].length;
+}
+function run(mode, history, data, slots, check, charLimit) {
+  const initial = initialContext(mode,history,data.items,data.terms,slots,charLimit);
+  const checked = check ? history.filter(message => message.role === 'клиент' && mention(message.text,check)) : [];
+  const context = chronological(history,[...initial,...checked]);
+  return {initial,context,checked:checked.map(message => message.id),initial_chars:chars(initial),chars:chars(context),...decide(context,data.items)};
+}
+function exceptionCount(messages, expected, items) {
+  const present = new Map(messages.map(message => [message.id,fact(message,items)]));
+  return Object.keys(expected.decisions).filter(id => {
+    const entry = present.get(expected.basis[id]);
+    return expected.decisions[id] === 'keep' && entry?.item === id && entry.action === 'keep';
+  }).length;
+}
+function evaluate(run,expected,items) {
+  let correct = 0, basisCorrect = 0, kept = 0, grounded = 0, exceptions = 0;
+  for (const [id,action] of Object.entries(expected.decisions)) {
+    const right = run.decisions[id] === action;
+    const supported = right && expected.basis[id] === run.basis[id];
+    correct += Number(right);
+    basisCorrect += Number(supported);
+    if (action === 'keep') {
+      exceptions++;
+      kept += Number(right);
+      grounded += Number(supported);
+    }
+  }
+  return {correct,total:items.length,exceptions_present:exceptionCount(run.context,expected,items),exceptions_kept:kept,exceptions_grounded:grounded,exceptions_total:exceptions,basis_correct:basisCorrect};
+}
+function ref(caseID,id) {
+  const a = node('a','['+id+']','source');
+  a.href = '#' + encodeURIComponent(caseID+'-'+id);
+  a.dataset.source = id;
+  a.setAttribute('aria-label','Открыть исходное сообщение '+id);
+  return a;
+}
+function entries(caseID,messages,kind) {
+  const ul = node('ul',undefined,'entries '+kind);
+  for (const message of messages) {
+    const li = node('li');
+    li.dataset.id = message.id;
+    li.append(ref(caseID,message.id),node('span',message.role,'meta role'),node('span',message.text,'entry-text'));
+    ul.append(li);
+  }
+  return ul;
+}
+function detail(label, open, section) {
+  const box = node('details');
+  box.open = open;
+  box.dataset.section = section;
+  box.append(node('summary',label));
+  return box;
+}
+function originalsFor(caseID, history) {
+  const list = get('messages');
+  list.replaceChildren();
+  history.forEach((message,index) => {
+    const row = node('article');
+    row.id = caseID+'-'+message.id;
+    row.tabIndex = -1;
+    row.append(node('strong',(index+1)+'. '+message.role+' · '+message.id),node('p',message.text,'entry-text'));
+    list.append(row);
+  });
+  get('historyCount').textContent = '('+history.length+' сообщений)';
+}
+function render(panel, run, score, scenario, items, check) {
+  const container = panel.querySelector('.result');
+  const currentOpen = new Map([...container.querySelectorAll('details')].map(box => [box.dataset.section,box.open]));
+  container.replaceChildren();
+  const expected = scenario.expected;
+  const list = node('ul',undefined,'actions');
+  for (const {id,name} of items) {
+    const row = node('li',undefined,'action');
+    row.dataset.sku=id;
+    row.dataset.action=run.decisions[id];
+    row.append(node('strong',id,'sku'), ' · '+name.toLowerCase()+' — '+actions[run.decisions[id]]);
+    if (run.basis[id]) row.append(ref(scenario.id,run.basis[id]));
+    if (run.decisions[id] !== expected.decisions[id]) {
+      const note = node('span','По исходной переписке — '+actions[expected.decisions[id]]+'.','note problem');
+      note.append(ref(scenario.id,expected.basis[id]));
+      row.append(note);
+    }
+    list.append(row);
+  }
+  const metric = node('p','Верных действий — '+score.correct+'/'+score.total+'. Совпала последняя реплика-основание — '+score.basis_correct+'/'+score.total+'.','meta score');
+  for (const [key,val] of Object.entries(score)) metric.dataset[key]=val;
+  container.append(list,metric);
+  const active = Object.keys(expected.decisions).filter(id => expected.decisions[id] === 'keep');
+  const before = exceptionCount(run.initial,expected,items), after = score.exceptions_present;
+  const exc = node('p',undefined,'exception');
+  exc.dataset.before=before; exc.dataset.after=after;
+  if (active.length) {
+    exc.append(node('strong','Действующее исключение. '));
+    exc.append('В первичном контексте — '+before+'/'+active.length+'. ');
+    if (check) exc.append('После перепроверки — '+after+'/'+active.length+'. ');
+    exc.append('Учтено в решении — '+score.exceptions_kept+'/'+active.length+', с исходным основанием — '+score.exceptions_grounded+'/'+active.length+'.');
+  } else {
+    exc.textContent = 'Действующих исключений нет.';
+  }
+  container.append(exc);
+  const sizes = node('p','Символов в контексте — '+run.initial_chars+(check?' → '+run.chars:'')+'. Дополнительных чтений — '+run.checked.length+'.','meta sizes');
+  sizes.dataset.initial=run.initial_chars; sizes.dataset.final=run.chars;
+  container.append(sizes);
+  const initial = detail('Первичный контекст ('+run.initial.length+')',currentOpen.get('initial') ?? panel.id !== 'full','initial');
+  initial.append(entries(scenario.id,run.initial,'initial'));
+  container.append(initial);
+  if (check) {
+    const additions=detail('Перепроверка позиции '+check,currentOpen.get('checked') ?? true,'checked');
+    const line=node('p','Прочитано из переписки ('+run.checked.length+')');
+    line.className='checked';
+    run.checked.forEach(id => line.append(ref(scenario.id,id)));
+    additions.append(line);
+    container.append(additions);
+    const final=detail('Контекст после перепроверки ('+run.context.length+')',currentOpen.get('final') ?? false,'final');
+    final.append(entries(scenario.id,run.context,'final'));
+    container.append(final);
+  }
+}
+async function start() {
+  const response = await fetch('data.json');
+  if (!response.ok) throw Error('HTTP '+response.status);
+  const data = await response.json();
+  const corpus = new Map(data.messages.map(message => [message.id,message]));
+  for (const option of data.scenarios) get('caseId').add(new Option(option.id+' · '+option.title,option.id));
+  for (const item of data.items) get('checkSku').add(new Option(item.id+' · '+item.name,item.id));
+  const params = new URLSearchParams(location.search);
+  const requestedCase = params.get('case');
+  get('caseId').value = data.scenarios.some(s => s.id === requestedCase) ? requestedCase : 'C2';
+  const budgetMode = get('budgetMode'), charInput = get('maxChars');
+  const requestedChars = params.get('chars');
+  if (requestedChars !== null && /^\d+$/.test(requestedChars) && Number.isFinite(Number(requestedChars))) {
+    budgetMode.value = 'chars';
+    charInput.value = requestedChars;
+  }
+  if (['1','2','3'].includes(params.get('slots'))) get('slots').value = params.get('slots');
+  if (data.items.some(item => item.id === params.get('check'))) get('checkSku').value = params.get('check');
+  get('question').textContent = data.question;
+  let previousCase;
+  function refresh(syncUrl = false) {
+    const caseID = get('caseId').value;
+    const scenario = data.scenarios.find(s => s.id === caseID);
+    const history = scenario.order.map(id => corpus.get(id));
+    const limited = budgetMode.value === 'chars';
+    const charLimit = limited ? charInput.valueAsNumber : null;
+    const slots = Number(get('slots').value), check = limited ? null : get('checkSku').value || null;
+    get('slotsControl').hidden = get('checkControl').hidden = limited;
+    get('charsControl').hidden = !limited;
+    const invalid = limited && (!charInput.validity.valid || !Number.isInteger(charLimit));
+    get('results').hidden = invalid;
+    get('scope').textContent = limited
+      ? 'Лимит одинаков для сводки и отбора. Считаем текст сообщений и один перевод строки между ними. Полная история показана для сравнения вне лимита. Перепроверка выключена.'
+      : 'Лимит мест действует для сводки и отбора. Перепроверка открывает все исходные реплики клиента с выбранным кодом, в том числе уже видимые.';
+    if (caseID !== previousCase) {
+      originalsFor(caseID,history);
+      previousCase = caseID;
+    }
+    if (invalid) {
+      get('scope').textContent = get('update').textContent = 'Введите целое число символов от нуля.';
+      return;
+    }
+    if (syncUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('case',caseID);
+      for (const key of ['chars','slots','check']) url.searchParams.delete(key);
+      if (limited) url.searchParams.set('chars',String(charLimit));
+      else {
+        if (slots !== 1) url.searchParams.set('slots',String(slots));
+        if (check) url.searchParams.set('check',check);
+      }
+      window.history.replaceState(null,'',url);
+    }
+    const results=[];
+    for (const mode of modes) {
+      const ran = run(mode,history,data,slots,check,charLimit);
+      const score=evaluate(ran,scenario.expected,data.items);
+      render(get(mode),ran,score,scenario,data.items,check);
+      results.push(get(mode).querySelector('h2').textContent+' — '+score.correct+' из '+score.total);
+    }
+    get('update').textContent = results.join('. ')+'.';
+  }
+  for (const field of ['caseId','slots','checkSku','budgetMode']) get(field).addEventListener('change',() => {
+    if(field === 'caseId' && location.hash) history.replaceState(null,'',location.pathname+location.search);
+    refresh(true);
+  });
+  charInput.addEventListener('input',() => refresh(true));
+  function focusSource() {
+    if (!location.hash) return;
+    let key;
+    try { key=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const scenario=data.scenarios.find(s => s.order.some(id => s.id+'-'+id === key));
+    if (!scenario) return;
+    if (scenario.id !== get('caseId').value) { get('caseId').value=scenario.id; refresh(); }
+    get('history').open=true;
+    const row=get(key);
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('click',event => {
+    if (event.target.closest('a.source')) get('history').open=true;
+  });
+  window.addEventListener('hashchange',focusSource);
+  refresh();
+  get('loading').hidden=true;
+  get('experiment').hidden=false;
+  focusSource();
+}
+start().catch(error => {get('loading').textContent='Не удалось загрузить переписку ('+error.message+'). Обновите страницу или запустите Python-пример из главы.';});
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "query": "How do I pay my invoice and get an API key?",
+  "articles": {
+    "setup-guide": "Open Billing, select the invoice and pay by card. Create the key under Integrations > API keys.",
+    "pay-card": "In Billing, select the invoice and click Pay by card.",
+    "pay-transfer": "In Billing, open the invoice and use its bank details and payment reference to make a transfer.",
+    "api-key": "Open Integrations > API keys and create a key.",
+    "reset-password": "From the sign-in page, follow the password reset link."
+  },
+  "tasks": [
+    {"id": "pay", "description": "Find a way to pay the invoice.", "accepts": ["setup-guide", "pay-card", "pay-transfer"]},
+    {"id": "key", "description": "Find where to create the API key.", "accepts": ["setup-guide", "api-key"]}
+  ],
+  "cases": [
+    {"id": "C1", "returned": ["setup-guide"]},
+    {"id": "C2", "returned": ["pay-card", "pay-transfer"]},
+    {"id": "C3", "returned": ["pay-card", "api-key"]},
+    {"id": "C4", "returned": ["pay-transfer", "api-key"]}
+  ]
+}

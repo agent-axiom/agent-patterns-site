@@ -1,0 +1,7 @@
+{
+  "Q1": "{\"status\":\"known\",\"value\":\"30\",\"evidence\":[\"2\"]}",
+  "Q2": "{\"status\":\"known\",\"value\":\"23\",\"evidence\":[\"1\",\"2\"]}",
+  "Q3": "{\"status\":\"known\",\"value\":\"2\",\"evidence\":[\"3\"]}",
+  "Q4": "{\"status\":\"insufficient\",\"value\":null,\"evidence\":[]}",
+  "Q5": "{\"status\":\"insufficient\",\"value\":null,\"evidence\":[]}"
+}

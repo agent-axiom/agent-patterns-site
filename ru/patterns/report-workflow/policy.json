@@ -1,0 +1,239 @@
+{
+  "budget": 9,
+  "selected": {
+    "clarify": true,
+    "archive": true,
+    "reconcile": true,
+    "threshold": null
+  },
+  "candidates": [
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": true,
+        "threshold": null
+      },
+      "tasks": 7,
+      "correct": 7,
+      "accepted": 5,
+      "full": 4,
+      "partial": 1,
+      "stops": 2,
+      "cost": 37,
+      "per_accepted": {
+        "cost": 37,
+        "accepted": 5
+      }
+    },
+    {
+      "config": {
+        "clarify": false,
+        "archive": true,
+        "reconcile": true,
+        "threshold": null
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 36,
+      "per_accepted": {
+        "cost": 36,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": false,
+        "reconcile": true,
+        "threshold": null
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 32,
+      "per_accepted": {
+        "cost": 32,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": false,
+        "threshold": null
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 37,
+      "per_accepted": {
+        "cost": 37,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": true,
+        "threshold": 1
+      },
+      "tasks": 7,
+      "correct": 7,
+      "accepted": 5,
+      "full": 4,
+      "partial": 1,
+      "stops": 2,
+      "cost": 40,
+      "per_accepted": {
+        "cost": 40,
+        "accepted": 5
+      }
+    },
+    {
+      "config": {
+        "clarify": false,
+        "archive": true,
+        "reconcile": true,
+        "threshold": 1
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 39,
+      "per_accepted": {
+        "cost": 39,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": false,
+        "reconcile": true,
+        "threshold": 1
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 35,
+      "per_accepted": {
+        "cost": 35,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": false,
+        "threshold": 1
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 40,
+      "per_accepted": {
+        "cost": 40,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": true,
+        "threshold": 2
+      },
+      "tasks": 7,
+      "correct": 7,
+      "accepted": 5,
+      "full": 4,
+      "partial": 1,
+      "stops": 2,
+      "cost": 37,
+      "per_accepted": {
+        "cost": 37,
+        "accepted": 5
+      }
+    },
+    {
+      "config": {
+        "clarify": false,
+        "archive": true,
+        "reconcile": true,
+        "threshold": 2
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 36,
+      "per_accepted": {
+        "cost": 36,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": false,
+        "reconcile": true,
+        "threshold": 2
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 32,
+      "per_accepted": {
+        "cost": 32,
+        "accepted": 4
+      }
+    },
+    {
+      "config": {
+        "clarify": true,
+        "archive": true,
+        "reconcile": false,
+        "threshold": 2
+      },
+      "tasks": 7,
+      "correct": 6,
+      "accepted": 4,
+      "full": 3,
+      "partial": 1,
+      "stops": 2,
+      "cost": 37,
+      "per_accepted": {
+        "cost": 37,
+        "accepted": 4
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 const byId = (id) => document.getElementById(id);
 const fields = ['before', 'after', 'pp', 'relative', 'explanation'];
-const numberFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 let inputs, reports, labels, current;
 
 function element(tag, text) {
@@ -16,7 +16,7 @@ function splitDraft(text, explanation) {
   const numeric = text.slice(0, text.length - explanation.length).trimEnd();
   const claims = numeric.split(/ (?=Доля возвратов во втором месяце:|Изменение доли:|Относительное изменение:)/u);
   if (!text.endsWith(explanation) || claims.length !== fields.length - 1) {
-    throw new Error('Не удалось выделить утверждения черновика');
+    throw new Error('Unable to extract the draft claims');
   }
   return [...claims, explanation];
 }
@@ -31,7 +31,7 @@ function showCase() {
   const { id, table, draft } = current;
   const lines = splitDraft(draft, labels[id].explanations.original.text);
   byId('source-rows').replaceChildren();
-  for (const [period, title] of [['before', 'Первый'], ['after', 'Второй']]) {
+  for (const [period, title] of [['before', 'First'], ['after', 'Second']]) {
     const row = document.createElement('tr');
     const month = element('th', title);
     month.scope = 'row';
@@ -62,10 +62,10 @@ function showCalculation() {
   const signed = (v) => (Number(v) > 0 ? '+' : '') + rate(v);
   const pct = (v) => rate(v) + '%';
   const math = [
-    ['Первый месяц', `${rate(before.returns)} / ${rate(before.orders)} × 100 = ${pct(expected.before)}`],
-    ['Второй месяц', `${rate(after.returns)} / ${rate(after.orders)} × 100 = ${pct(expected.after)}`],
-    ['Разница долей', `${pct(expected.after)} − ${pct(expected.before)} = ${signed(expected.pp)} п. п.`],
-    ['Относительное изменение', expected.relative === null ? 'При исходной доле 0% не определено' :
+    ['First month', `${rate(before.returns)} / ${rate(before.orders)} × 100 = ${pct(expected.before)}`],
+    ['Second month', `${rate(after.returns)} / ${rate(after.orders)} × 100 = ${pct(expected.after)}`],
+    ['Rate difference', `${pct(expected.after)} − ${pct(expected.before)} = ${signed(expected.pp)} pp`],
+    ['Relative change', expected.relative === null ? 'Undefined with a starting rate of 0%' :
       `(${rate(expected.after)} − ${rate(expected.before)}) / ${rate(expected.before)} × 100 = ${signed(expected.relative)}%`],
   ];
   byId('calculation').replaceChildren(...math.map(([name, expression]) => {
@@ -85,25 +85,25 @@ function grade(event) {
     const match = check.checked === needsEdit;
     if (match) matches++;
     const mark = check.closest('label').querySelector('small');
-    if (needsEdit) mark.textContent = check.checked ? 'Верно отмечено для правки' : 'Пропущена ошибка';
-    else mark.textContent = check.checked ? 'Лишняя правка' : 'Можно оставить';
+    if (needsEdit) mark.textContent = check.checked ? 'Correctly marked for revision' : 'Missed error';
+    else mark.textContent = check.checked ? 'Unnecessary edit' : 'Can stay as written';
     mark.dataset.match = String(match);
     mark.hidden = false;
   }
-  byId('score').textContent = `Верных решений — ${matches} из ${fields.length}`;
+  byId('score').textContent = `Correct choices: ${matches} of ${fields.length}`;
   showCalculation();
   byId('evidence').textContent = labels[current.id].explanations.original.reason;
   byId('revision').textContent = editorial.text;
   byId('revision-note').textContent = editorial.errors.length === 0
-    ? 'Это сохранённый ответ Codex из опыта главы. Все пять утверждений в этой версии прошли проверку.'
-    : `Это сохранённый ответ Codex из опыта главы. Утверждений с ошибкой — ${editorial.errors.length}.`;
+    ? 'This is the recorded Codex response for the chapter experiment. All five claims in this version passed.'
+    : `This is the recorded Codex response for the chapter experiment. Claims with errors: ${editorial.errors.length}.`;
   byId('result').hidden = false;
   byId('score').focus();
 }
 
 async function json(name) {
   const response = await fetch(name);
-  if (!response.ok) throw new Error(`Не удалось загрузить ${name}`);
+  if (!response.ok) throw new Error(`Unable to load ${name}`);
   return response.json();
 }
 
@@ -116,7 +116,7 @@ async function start() {
   reports = analysis.cases;
   labels = references.cases;
   const selector = byId('case');
-  for (const record of inputs) selector.add(new Option(`Таблица ${record.id}`, record.id));
+  for (const record of inputs) selector.add(new Option(`Table ${record.id}`, record.id));
   const url = new URL(location.href);
   const chosen = url.searchParams.get('case');
   selector.value = inputs.some((item) => item.id === chosen) ? chosen : 'D';
@@ -142,8 +142,8 @@ start().catch(() => {
   const status = byId('load-status');
   status.hidden = false;
   status.className = 'error';
-  status.textContent = 'Не удалось открыть данные опыта. Обновите страницу или ';
-  const link = element('a', 'скачайте архив для Python');
+  status.textContent = 'Unable to open the experiment data. Refresh the page or ';
+  const link = element('a', 'download the Python archive');
   link.href = 'experiment.zip';
   status.append(link, '.');
 });

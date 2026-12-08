@@ -1,0 +1,891 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://github.com/excalidraw/excalidraw",
+  "elements": [
+    {
+      "id": "edge-1",
+      "type": "arrow",
+      "x": 330,
+      "y": 67.5,
+      "width": 0,
+      "height": 27,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 308383053,
+      "version": 1,
+      "versionNonce": 917104649,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "mail",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "compact",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-2",
+      "type": "arrow",
+      "x": 330,
+      "y": 173.5,
+      "width": 0,
+      "height": 26,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 358715910,
+      "version": 1,
+      "versionNonce": 95606769,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "compact",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "gate",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-3",
+      "type": "arrow",
+      "x": 330,
+      "y": 280.5,
+      "width": 180,
+      "height": 49,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": null,
+      "seed": 341938291,
+      "version": 1,
+      "versionNonce": 1839697234,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22.5
+        ],
+        [
+          -180,
+          22.5
+        ],
+        [
+          -180,
+          49
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "gate",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "low",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-4",
+      "type": "arrow",
+      "x": 330,
+      "y": 280.5,
+      "width": 180,
+      "height": 49,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": null,
+      "seed": 258050196,
+      "version": 1,
+      "versionNonce": 1747397987,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22.5
+        ],
+        [
+          180,
+          22.5
+        ],
+        [
+          180,
+          49
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "gate",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "high",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-5",
+      "type": "arrow",
+      "x": 150,
+      "y": 406.5,
+      "width": 0,
+      "height": 27,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a4",
+      "roundness": null,
+      "seed": 241272577,
+      "version": 1,
+      "versionNonce": 357743652,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "low",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "none",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "edge-6",
+      "type": "arrow",
+      "x": 510,
+      "y": 406.5,
+      "width": 0,
+      "height": 27,
+      "angle": 0,
+      "strokeColor": "#43546b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.75,
+      "strokeStyle": "solid",
+      "roughness": 0.25,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a5",
+      "roundness": null,
+      "seed": 291605434,
+      "version": 1,
+      "versionNonce": 1904763566,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "high",
+        "focus": 0,
+        "gap": 5
+      },
+      "endBinding": {
+        "elementId": "answer",
+        "focus": 0,
+        "gap": 5
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "mail",
+      "type": "rectangle",
+      "x": 148,
+      "y": 0,
+      "width": 364,
+      "height": 62,
+      "angle": 0,
+      "strokeColor": "#365e86",
+      "backgroundColor": "#e7f2fc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a6",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1049107432,
+      "version": 1,
+      "versionNonce": 1468344897,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "mail-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-1"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "compact",
+      "type": "rectangle",
+      "x": 148,
+      "y": 100,
+      "width": 364,
+      "height": 68,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a7",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 862599304,
+      "version": 1,
+      "versionNonce": 1804054360,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "compact-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-1"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-2"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "gate",
+      "type": "rectangle",
+      "x": 148,
+      "y": 205,
+      "width": 364,
+      "height": 70,
+      "angle": 0,
+      "strokeColor": "#376b56",
+      "backgroundColor": "#e5f4ed",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a8",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 78706169,
+      "version": 1,
+      "versionNonce": 731847188,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "gate-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-2"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-3"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-4"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "low",
+      "type": "rectangle",
+      "x": 0,
+      "y": 335,
+      "width": 300,
+      "height": 66,
+      "angle": 0,
+      "strokeColor": "#376b56",
+      "backgroundColor": "#e5f4ed",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a9",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1601239487,
+      "version": 1,
+      "versionNonce": 85977167,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "low-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-3"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-5"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "high",
+      "type": "rectangle",
+      "x": 360,
+      "y": 335,
+      "width": 300,
+      "height": 66,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aA",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 128141140,
+      "version": 1,
+      "versionNonce": 49092556,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "high-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-4"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-6"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "none",
+      "type": "rectangle",
+      "x": 0,
+      "y": 439,
+      "width": 300,
+      "height": 66,
+      "angle": 0,
+      "strokeColor": "#865d2c",
+      "backgroundColor": "#fff0d6",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aB",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2043344898,
+      "version": 1,
+      "versionNonce": 619002026,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "none-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-5"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "answer",
+      "type": "rectangle",
+      "x": 360,
+      "y": 439,
+      "width": 300,
+      "height": 66,
+      "angle": 0,
+      "strokeColor": "#655287",
+      "backgroundColor": "#f2edfc",
+      "fillStyle": "solid",
+      "strokeWidth": 1.6,
+      "strokeStyle": "solid",
+      "roughness": 0.5,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aC",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1989503498,
+      "version": 1,
+      "versionNonce": 382338750,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "answer-label"
+        },
+        {
+          "type": "arrow",
+          "id": "edge-6"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "mail-label",
+      "type": "text",
+      "x": 236.1240234375,
+      "y": 10.3,
+      "width": 187.751953125,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aD",
+      "roundness": null,
+      "seed": 1305632967,
+      "version": 1,
+      "versionNonce": 1072912479,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "T3 · Снять два короба\nпо 6 упаковок",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "mail",
+      "originalText": "T3 · Снять два короба\nпо 6 упаковок",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "compact-label",
+      "type": "text",
+      "x": 216.93310546875,
+      "y": 113.3,
+      "width": 226.1337890625,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aE",
+      "roundness": null,
+      "seed": 248451048,
+      "version": 1,
+      "versionNonce": 707873671,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Компактная модель · 1 ед.\nСнять 12 упаковок",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "compact",
+      "originalText": "Компактная модель · 1 ед.\nСнять 12 упаковок",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "gate-label",
+      "type": "text",
+      "x": 224.49609375,
+      "y": 219.3,
+      "width": 211.0078125,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aF",
+      "roundness": null,
+      "seed": 1447401944,
+      "version": 1,
+      "versionNonce": 543561572,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Буквальная проверка\nЧисла «12» в письме нет",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "gate",
+      "originalText": "Буквальная проверка\nЧисла «12» в письме нет",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "low-label",
+      "type": "text",
+      "x": 57.099609375,
+      "y": 347.3,
+      "width": 185.80078125,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aG",
+      "roundness": null,
+      "seed": 7273596,
+      "version": 1,
+      "versionNonce": 2086675716,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Лимит 5 · осталось 4\nВторой вызов стоит 5",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "low",
+      "originalText": "Лимит 5 · осталось 4\nВторой вызов стоит 5",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "high-label",
+      "type": "text",
+      "x": 403.01953125,
+      "y": 347.3,
+      "width": 213.9609375,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aH",
+      "roundness": null,
+      "seed": 1408182624,
+      "version": 1,
+      "versionNonce": 162808224,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Лимит 6 · осталось 5\nДорогая модель вызвана",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "high",
+      "originalText": "Лимит 6 · осталось 5\nДорогая модель вызвана",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "none-label",
+      "type": "text",
+      "x": 34.59521484375,
+      "y": 451.3,
+      "width": 230.8095703125,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aI",
+      "roundness": null,
+      "seed": 2071258402,
+      "version": 1,
+      "versionNonce": 896785947,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Склад не получил команду\nРасход на письмо — 1 ед.",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "none",
+      "originalText": "Склад не получил команду\nРасход на письмо — 1 ед.",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "answer-label",
+      "type": "text",
+      "x": 396.955078125,
+      "y": 451.3,
+      "width": 226.08984375,
+      "height": 41.4,
+      "angle": 0,
+      "strokeColor": "#202e40",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "aJ",
+      "roundness": null,
+      "seed": 130961690,
+      "version": 1,
+      "versionNonce": 1702502623,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "Склад получил «снять 12»\nРасход на письмо — 6 ед.",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "answer",
+      "originalText": "Склад получил «снять 12»\nРасход на письмо — 6 ед.",
+      "autoResize": true,
+      "lineHeight": 1.15
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

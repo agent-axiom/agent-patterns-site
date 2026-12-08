@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спорный счёт — консультация и передача задачи</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#192e35; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    h1,h2,.verdict { color:#172f39; font-family:Georgia,serif; font-weight:500; line-height:1.13; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:24ch; }
+    h2 { font-size:1.65rem; margin:0 0 .35rem; }
+    h3 { font-size:1rem; margin:1.1rem 0 .25rem; }
+    p { margin:.45rem 0; }
+    a { color:#20596b; text-underline-offset:.18em; }
+    label { cursor:pointer; }
+    select,button,input { font:inherit; }
+    select,button { color:inherit; border:1px solid #879997; border-radius:.3rem; background:#fff; }
+    select { padding:.45rem; width:100%; min-width:0; }
+    button { padding:.4rem .8rem; cursor:pointer; }
+    button:disabled { cursor:default; opacity:.5; }
+    :focus-visible { outline:3px solid #146ba3; outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:.7rem 2rem; align-items:center; padding:1.1rem 0 .4rem; }
+    .chooser { display:grid; gap:.2rem; flex:1 1 22rem; font-weight:600; }
+    .toggle { flex:1 1 18rem; display:flex; align-items:start; gap:.5rem; }
+    .toggle input { margin-top:.4em; }
+    .stepper { margin:1rem 0; padding:.75rem 1rem; border-inline-start:.25rem solid #42616a; background:#e9efed; }
+    .buttons { display:flex; flex-wrap:wrap; gap:.35rem; margin:.6rem 0 .2rem; }
+    .stepper output { display:block; font-weight:650; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; align-items:start; }
+    .panel { min-width:0; padding:1rem clamp(.8rem,2vw,1.35rem); background:white; border:1px solid #bac8c5; border-top:4px solid #527482; overflow-wrap:anywhere; }
+    #handoff { border-top-color:#956931; }
+    .verdict { font-size:1.45rem; margin:.6rem 0 .8rem; }
+    .meta,.hint { font-size:.91rem; color:#4c6168; }
+    dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.25rem .7rem; margin:.6rem 0; }
+    dt { color:#465b62; }
+    dd { margin:0; }
+    .outgoing,.finding { padding:.55rem .7rem; border-inline-start:3px solid #638381; background:#f3f6f4; }
+    details { border-top:1px solid #d5dfdc; margin:.8rem 0 .15rem; padding:.5rem 0 0; }
+    summary { font-weight:650; cursor:pointer; }
+    .trace { padding-left:1.5rem; margin:.35rem 0; }
+    .trace li { margin:.28rem 0; }
+    .trace li[data-status="stale"],.trace li[data-status="wrong_owner"],.trace li[data-status="no_finding"] { color:#804415; }
+    blockquote { margin:.35rem 0 .55rem; padding-left:.75rem; border-left:2px solid #bbccc7; }
+    .sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    [hidden] { display:none !important; }
+    @media(max-width:46rem) { .grid { grid-template-columns:1fr; } }
+    @media(max-width:23rem) { dl { grid-template-columns:1fr; } dd { margin-bottom:.2rem; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <a id="back" href="./">← Глава 13. Консультация и передача задачи</a>
+    <h1>Кто ответит на поправку к счёту?</h1>
+    <p>Одна служба поддержки, один специалист по начислениям и одна очередь сообщений клиента. Сравните, кто ведёт обращение до и после приёмки.</p>
+  </header>
+  <noscript>Для сравнения в браузере включите JavaScript или скачайте пример для Python в главе.</noscript>
+  <p id="loading" role="status">Загружаем обращение…</p>
+  <div id="experiment" hidden>
+    <div class="controls">
+      <label class="chooser">Сценарий<select id="caseId"></select></label>
+      <label class="toggle"><input id="snapshot" type="checkbox">Проверять счёт только по первоначальному пакету</label>
+    </div>
+    <div class="stepper">
+      <output id="position" aria-live="polite"></output>
+      <p class="hint">По умолчанию показан весь прогон. Начните с первого сообщения, чтобы проследить передачу по шагам.</p>
+      <div class="buttons">
+        <button id="begin" type="button">С начала</button><button id="prev" type="button">Назад</button>
+        <button id="next" type="button">Вперёд</button><button id="end" type="button">Все шаги</button>
+      </div>
+    </div>
+    <section aria-label="Переписка"><h3 id="ticket"></h3><div id="inputs"></div></section>
+    <div class="grid">
+      <section id="consult" class="panel"><h2>Консультация</h2><p class="meta">Специалист передаёт заключение в поддержку.</p><div class="result"></div></section>
+      <section id="handoff" class="panel"><h2>Передача обращения</h2><p class="meta">После приёмки клиенту отвечает специалист.</p><div class="result"></div></section>
+    </div>
+  </div>
+</main><script type="module">
+const el = (id) => document.getElementById(id);
+const actors = {support:'поддержка',specialist:'специалист'};
+const phases = {open:'не запрашивали',pending:'ожидается',accepted:'принято',declined:'отклонено'};
+const actionLabels = {
+  request:'Подготовить пакет',accept:'Принять запрос',decline:'Отклонить запрос',
+  amend:'Получить поправку',inspect:'Сверить строку счёта с актом',send:'Ответить клиенту',
+  send_support:'Попытка ответа поддержки',send_specialist:'Попытка ответа специалиста'
+};
+const blockLabels = {duplicate:'повтор пропущен',wrong_owner:'отправка запрещена — отвечает другой участник',no_finding:'отправка остановлена — заключения ещё нет',stale:'отправка остановлена — заключение устарело',ignored:'переход пропущен в текущем состоянии'};
+function node(tag,text,cls) {
+  const x = document.createElement(tag);
+  if (text !== undefined) x.textContent = text;
+  if (cls) x.className = cls;
+  return x;
+}
+function messageRef(input,rev) { return {rev,line:input.line,source:input.id}; }
+function receive(seen, role, source) {
+  if (!seen[role].includes(source)) seen[role].push(source);
+}
+function run(data,scenario,mode,limit,snapshotOnly) {
+  const history = [messageRef(data.initial,1)];
+  const seen = {support:[data.initial.id],specialist:[]};
+  const trace=[], outbox=[];
+  let owner='support', phase='open', recipient=null, packet=null, finding=null;
+  for (const [i,action] of scenario.steps.slice(0,limit).entries()) {
+    let actor=owner, status='ignored';
+    if (action === 'request') {
+      actor='support';
+      if (phase === 'open') { packet={...history.at(-1)}; phase='pending'; status='requested'; }
+    } else if (action === 'accept' || action === 'decline') {
+      actor='specialist';
+      if (phase === 'pending') {
+        if (action === 'accept') {
+          phase='accepted'; status='accepted';
+          if (mode === 'handoff') owner='specialist';
+          for (const update of history) receive(seen,actor,update.source);
+        } else { phase='declined'; status='declined'; }
+      }
+    } else if (action === 'amend') {
+      const item=data.correction;
+      if (history.some(entry=>entry.source === item.id)) status='duplicate';
+      else {
+        recipient=owner;
+        history.push(messageRef(item,history.length+1));
+        receive(seen,owner,item.id);
+        if (phase === 'accepted' && mode === 'consult') receive(seen,'specialist',item.id);
+        status='routed';
+      }
+    } else if (action === 'inspect') {
+      actor='specialist';
+      if (phase === 'accepted') {
+        const input = snapshotOnly ? packet : history.findLast(item => seen.specialist.includes(item.source));
+        const line = data.lines[input.line];
+        finding = {...input,record:line.record,adjustment:Math.max(0,line.units_billed-line.units_confirmed)*line.unit_price};
+        status = mode === 'consult' ? 'advised' : 'reviewed';
+      }
+    } else if (['send','send_support','send_specialist'].includes(action)) {
+      if (action !== 'send') actor=action.slice(5);
+      if (actor !== owner) status='wrong_owner';
+      else if (outbox.length) status='duplicate';
+      else if (!finding) status='no_finding';
+      else if (finding.rev !== history.at(-1).rev) status='stale';
+      else { outbox.push({actor,...finding}); status='sent'; }
+    }
+    trace.push({step:i+1,action,actor,status,owner,rev:history.at(-1).rev});
+  }
+  const s = {owner,rev:history.at(-1).rev,phase,recipient,seen,packet,finding,outbox,trace,score:null};
+  if (limit === scenario.steps.length) {
+    const expected=scenario.expected;
+    const countOk=outbox.length === expected.count;
+    const matches=test => countOk && outbox.every(test);
+    s.score={
+      count_ok:countOk,
+      line_ok:matches(reply => reply.line === expected.line),
+      adjustment_ok:matches(reply => reply.adjustment === expected.adjustment),
+      owner_ok:owner === expected.owner[mode],
+      recipient_ok:recipient === expected.recipient[mode],
+      sender_ok:matches(reply => reply.actor === expected.owner[mode]),
+      evidence_ok:matches(reply => reply.source === expected.source && reply.record === expected.record)
+    };
+  }
+  return s;
+}
+function fact(list,label,value,key,raw) {
+  const dt=node('dt',label), dd=node('dd',value);
+  dd.dataset.key=key; dd.dataset.value=JSON.stringify(raw);
+  list.append(dt,dd);
+}
+function describe(data, f) {
+  const line=data.lines[f.line];
+  const amount=f.adjustment ? 'Уменьшить начисление на '+f.adjustment+' ₽.' : 'Оснований уменьшать начисление нет.';
+  return 'По строке «'+line.title+'» в счёте '+line.units_billed+' ед. по '+line.unit_price+' ₽, по акту '+line.record+' подтверждено '+line.units_confirmed+' ед. '+amount+' Проверено по сообщению '+f.source+' (версия '+f.rev+').';
+}
+function eventText(row,mode,packet,snapshotOnly) {
+  if (blockLabels[row.status]) return blockLabels[row.status];
+  switch(row.status) {
+    case 'requested': return 'запрос открыт, версия пакета '+row.rev;
+    case 'accepted': return 'прочитал переписку по версию '+row.rev+'. Ответственный — '+actors[row.owner];
+    case 'declined': return 'отклонил запрос. За обращение отвечает поддержка';
+    case 'routed': return 'принята поправка. Версия обращения — '+row.rev;
+    case 'advised': return 'заключение по версии '+(snapshotOnly ? packet.rev : row.rev)+' передано поддержке';
+    case 'reviewed': return 'готово заключение по версии '+(snapshotOnly ? packet.rev : row.rev);
+    case 'sent': return 'ответ записан в исходящие';
+    default: return row.status;
+  }
+}
+function renderPanel(data,mode,s,snapshotOnly) {
+  const target=el(mode).querySelector('.result');
+  const wasOpen=target.querySelector('.journal')?.open ?? true;
+  const verdict=node('p','Отправлено клиенту — '+s.outbox.length,'verdict');
+  verdict.dataset.count=s.outbox.length;
+  const facts=node('dl');
+  fact(facts,'Кто отвечает',actors[s.owner],'owner',s.owner);
+  fact(facts,'Приёмка',phases[s.phase],'phase',s.phase);
+  fact(facts,'Получатель поправки',s.recipient ? actors[s.recipient] : 'ещё не поступала','recipient',s.recipient);
+  fact(facts,'Видела поддержка',s.seen.support.join(', ') || '—','support',s.seen.support);
+  fact(facts,'Видел специалист',s.seen.specialist.join(', ') || '—','specialist',s.seen.specialist);
+  fact(facts,'Версия обращения',String(s.rev),'rev',s.rev);
+  fact(facts,'Первоначальный пакет',s.packet ? 'версия '+s.packet.rev+' · '+s.packet.source+' · '+data.lines[s.packet.line].title : 'ещё не собран','packet',s.packet);
+  const review=node('p',s.finding ? describe(data,s.finding) : 'Специалист ещё не закончил сверку.','finding');
+  review.dataset.value=JSON.stringify(s.finding);
+  const outgoing=node('div',undefined,'outgoing');
+  for(const item of s.outbox) {
+    const p=node('p',actors[item.actor]+': '+describe(data,item));
+    p.dataset.value=JSON.stringify(item); outgoing.append(p);
+  }
+  if (!s.outbox.length) outgoing.textContent='Клиент ещё не получил ответ.';
+  const journal=node('details',undefined,'journal');
+  journal.open=wasOpen;
+  journal.append(node('summary','Журнал шагов ('+s.trace.length+')'));
+  const ol=node('ol',undefined,'trace');
+  for(const event of s.trace) {
+    const li=node('li',actionLabels[event.action]+'. '+actors[event.actor]+' — '+eventText(event,mode,s.packet,snapshotOnly)+'.');
+    Object.assign(li.dataset,event);
+    ol.append(li);
+  }
+  journal.append(ol);
+  const grading=node('p',undefined,'meta grading');
+  if (s.score) {
+    const ok=Object.values(s.score).every(Boolean);
+    grading.textContent=ok?'Итог совпал с ожидаемым.':'Итог расходится с ожидаемым.';
+    Object.assign(grading.dataset,s.score);
+  }
+  target.replaceChildren(verdict,facts,node('h3','Последнее заключение'),review,node('h3','Исходящие сообщения'),outgoing,journal,grading);
+}
+async function start() {
+  const response=await fetch('data.json');
+  if (!response.ok) throw Error('HTTP '+response.status);
+  const data=await response.json();
+  const chooser=el('caseId'), toggle=el('snapshot');
+  for(const scenario of data.scenarios) chooser.add(new Option(scenario.id+' · '+scenario.title,scenario.id));
+  const params=new URLSearchParams(location.search);
+  chooser.value=data.scenarios.some(s=>s.id===params.get('case')) ? params.get('case') : 'H3';
+  const selected=()=>data.scenarios.find(s=>s.id===chooser.value);
+  const initialStep=params.get('step');
+  let limit=initialStep!==null && /^\d+$/.test(initialStep) ? Math.min(Number(initialStep),selected().steps.length) : selected().steps.length;
+  toggle.checked=params.get('snapshot')==='1';
+  function refresh(updateUrl=true) {
+    const scenario=selected();
+    const consult=run(data,scenario,'consult',limit,toggle.checked);
+    const handoff=run(data,scenario,'handoff',limit,toggle.checked);
+    el('ticket').textContent='Обращение '+data.ticket+' · счёт '+data.invoice;
+    el('position').textContent=limit===0 ? 'До начала передачи · 0 из '+scenario.steps.length
+      : 'Шаг '+limit+' из '+scenario.steps.length+' · '+actionLabels[scenario.steps[limit-1]];
+    el('position').dataset.step=limit;
+    el('begin').disabled=el('prev').disabled=limit===0;
+    el('next').disabled=el('end').disabled=limit===scenario.steps.length;
+    const arrived=consult.recipient!==null ? [data.initial,data.correction] : [data.initial];
+    el('inputs').replaceChildren(...arrived.map(m=>node('blockquote',m.id+' · «'+m.text+'»')));
+    renderPanel(data,'consult',consult,toggle.checked); renderPanel(data,'handoff',handoff,toggle.checked);
+    if(updateUrl) {
+      const url=new URL(location.href);
+      url.searchParams.set('case',scenario.id);
+      if (limit<scenario.steps.length) url.searchParams.set('step',String(limit)); else url.searchParams.delete('step');
+      if (toggle.checked) url.searchParams.set('snapshot','1'); else url.searchParams.delete('snapshot');
+      history.replaceState(null,'',url);
+    }
+  }
+  chooser.addEventListener('change',()=>{limit=selected().steps.length;refresh();});
+  toggle.addEventListener('change',()=>refresh());
+  el('begin').onclick=()=>{limit=0;refresh();};
+  el('prev').onclick=()=>{limit=Math.max(0,limit-1);refresh();};
+  el('next').onclick=()=>{limit=Math.min(selected().steps.length,limit+1);refresh();};
+  el('end').onclick=()=>{limit=selected().steps.length;refresh();};
+  refresh(false); el('experiment').hidden=false; el('loading').hidden=true;
+}
+start().catch(e=>{el('loading').textContent='Не удалось открыть опыт ('+e.message+'). Обновите страницу или запустите пример Python из главы.';});
+</script></body></html>

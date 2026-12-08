@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "title": "Имя в отчёте ещё действует",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "table", "id": "C-10", "table_id": "tbl_742"}
+      },
+      "history": {}
+    },
+    {
+      "id": "T2",
+      "title": "Одно переименование по журналу",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "moved", "id": "C-10"},
+        "orders_day": {"type": "table", "id": "C-20", "table_id": "tbl_742"}
+      },
+      "history": {
+        "sales_daily": {"id": "H-31", "from": "sales_daily", "to": "orders_day"}
+      }
+    },
+    {
+      "id": "T3",
+      "title": "Два переименования по журналу",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "moved", "id": "C-10"},
+        "orders_day": {"type": "moved", "id": "C-20"},
+        "orders_fact": {"type": "table", "id": "C-30", "table_id": "tbl_742"}
+      },
+      "history": {
+        "sales_daily": {"id": "H-31", "from": "sales_daily", "to": "orders_day"},
+        "orders_day": {"id": "H-47", "from": "orders_day", "to": "orders_fact"}
+      }
+    },
+    {
+      "id": "T4",
+      "title": "Новые имена указаны в самих карточках",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "moved", "id": "C-10", "next": "orders_day"},
+        "orders_day": {"type": "moved", "id": "C-20", "next": "orders_fact"},
+        "orders_fact": {"type": "table", "id": "C-30", "table_id": "tbl_742"}
+      },
+      "history": {
+        "sales_daily": {"id": "H-31", "from": "sales_daily", "to": "orders_day"},
+        "orders_day": {"id": "H-47", "from": "orders_day", "to": "orders_fact"}
+      }
+    },
+    {
+      "id": "T5",
+      "title": "Журнал возвращает к прежнему имени",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "moved", "id": "C-10"},
+        "orders_day": {"type": "moved", "id": "C-20"}
+      },
+      "history": {
+        "sales_daily": {"id": "H-31", "from": "sales_daily", "to": "orders_day"},
+        "orders_day": {"id": "H-47", "from": "orders_day", "to": "sales_daily"}
+      }
+    },
+    {
+      "id": "T6",
+      "title": "Переименование отмечено, запись в журнале отсутствует",
+      "start": "sales_daily",
+      "catalog": {
+        "sales_daily": {"type": "moved", "id": "C-10"},
+        "orders_fact": {"type": "table", "id": "C-30", "table_id": "tbl_742"}
+      },
+      "history": {}
+    }
+  ]
+}

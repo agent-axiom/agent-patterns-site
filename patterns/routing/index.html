@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/routing/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>3. Маршрутизация запросов - Паттерны проектирования ИИ-агентов</title>
+        <title>3. Request Routing - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#3" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Маршрутизация запросов
+              3. Request Routing
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/routing/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -434,7 +464,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -452,7 +482,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -464,7 +494,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -473,7 +503,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -481,7 +511,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно должен получить пользователь
+        What the User Should Receive
       
     </span>
   </a>
@@ -492,7 +522,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одна поисковая функция, три маршрута
+        One Ranking Function, Three Routes
       
     </span>
   </a>
@@ -503,7 +533,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запросы, на которых правило должно объяснить себя
+        Queries That Expose the Rule's Behavior
       
     </span>
   </a>
@@ -514,7 +544,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаем и читаем числа
+        Run the Experiment and Read the Results
       
     </span>
   </a>
@@ -525,7 +555,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Почему четыре исправления не стали победой
+        Why Four Recovered Results Are a Modest Gain
       
     </span>
   </a>
@@ -536,7 +566,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда выбирать маршрут
+        When Routing Helps
       
     </span>
   </a>
@@ -547,7 +577,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Попробуйте изменить решение
+        Try Changing One Decision
       
     </span>
   </a>
@@ -558,19 +588,19 @@
   <a href="#two-equal-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда в запросе две равноправные задачи
+        When Both Tasks Are Equally Important
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Когда в запросе две равноправные задачи">
+    <nav class="md-nav" aria-label="When Both Tasks Are Equally Important">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#two-task-search-scopes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один запрос, три области поиска
+        One Query, Three Search Scopes
       
     </span>
   </a>
@@ -581,7 +611,7 @@
   <a href="#two-task-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шесть запросов и два места потери
+        Six Queries and Two Ways to Lose an Article
       
     </span>
   </a>
@@ -592,7 +622,7 @@
   <a href="#two-task-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как прочитать итог
+        Reading the Totals
       
     </span>
   </a>
@@ -603,7 +633,7 @@
   <a href="#two-task-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Проверьте одну правку на своих данных
+        Try One Change on Your Own Data
       
     </span>
   </a>
@@ -619,19 +649,19 @@
   <a href="#whole-or-split-query" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Цельный запрос или два подзапроса
+        A Whole Query or Two Subqueries?
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Цельный запрос или два подзапроса">
+    <nav class="md-nav" aria-label="A Whole Query or Two Subqueries?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#split-query-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что входит в общий бюджет
+        What Counts Toward the Budget
       
     </span>
   </a>
@@ -642,7 +672,7 @@
   <a href="#run-split-query" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и проверка двух случаев
+        Run and Inspect Both Cases
       
     </span>
   </a>
@@ -653,7 +683,7 @@
   <a href="#carry-query-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как сохранить общее условие
+        Carrying a Shared Constraint
       
     </span>
   </a>
@@ -664,7 +694,57 @@
   <a href="#split-query-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Проверьте условие, которое относится к одной задаче
+        Test a Constraint That Applies to Only One Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Many Tasks Did the Results Cover?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Many Tasks Did the Results Cover?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Label the Tasks Individually
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-task-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the Four Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-coverage-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Alternatives Stop Being Interchangeable
       
     </span>
   </a>
@@ -699,7 +779,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -727,7 +807,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -755,7 +835,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -783,7 +863,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -811,7 +891,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -839,7 +919,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -867,7 +947,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -895,7 +975,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -923,7 +1003,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -951,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -979,7 +1059,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -1007,7 +1087,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -1035,7 +1115,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -1063,7 +1143,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -1091,7 +1171,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1126,7 +1206,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1152,7 +1232,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1161,7 +1241,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1169,7 +1249,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно должен получить пользователь
+        What the User Should Receive
       
     </span>
   </a>
@@ -1180,7 +1260,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одна поисковая функция, три маршрута
+        One Ranking Function, Three Routes
       
     </span>
   </a>
@@ -1191,7 +1271,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запросы, на которых правило должно объяснить себя
+        Queries That Expose the Rule's Behavior
       
     </span>
   </a>
@@ -1202,7 +1282,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаем и читаем числа
+        Run the Experiment and Read the Results
       
     </span>
   </a>
@@ -1213,7 +1293,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Почему четыре исправления не стали победой
+        Why Four Recovered Results Are a Modest Gain
       
     </span>
   </a>
@@ -1224,7 +1304,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда выбирать маршрут
+        When Routing Helps
       
     </span>
   </a>
@@ -1235,7 +1315,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Попробуйте изменить решение
+        Try Changing One Decision
       
     </span>
   </a>
@@ -1246,19 +1326,19 @@
   <a href="#two-equal-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда в запросе две равноправные задачи
+        When Both Tasks Are Equally Important
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Когда в запросе две равноправные задачи">
+    <nav class="md-nav" aria-label="When Both Tasks Are Equally Important">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#two-task-search-scopes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один запрос, три области поиска
+        One Query, Three Search Scopes
       
     </span>
   </a>
@@ -1269,7 +1349,7 @@
   <a href="#two-task-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Шесть запросов и два места потери
+        Six Queries and Two Ways to Lose an Article
       
     </span>
   </a>
@@ -1280,7 +1360,7 @@
   <a href="#two-task-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как прочитать итог
+        Reading the Totals
       
     </span>
   </a>
@@ -1291,7 +1371,7 @@
   <a href="#two-task-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Проверьте одну правку на своих данных
+        Try One Change on Your Own Data
       
     </span>
   </a>
@@ -1307,19 +1387,19 @@
   <a href="#whole-or-split-query" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Цельный запрос или два подзапроса
+        A Whole Query or Two Subqueries?
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Цельный запрос или два подзапроса">
+    <nav class="md-nav" aria-label="A Whole Query or Two Subqueries?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#split-query-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что входит в общий бюджет
+        What Counts Toward the Budget
       
     </span>
   </a>
@@ -1330,7 +1410,7 @@
   <a href="#run-split-query" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и проверка двух случаев
+        Run and Inspect Both Cases
       
     </span>
   </a>
@@ -1341,7 +1421,7 @@
   <a href="#carry-query-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как сохранить общее условие
+        Carrying a Shared Constraint
       
     </span>
   </a>
@@ -1352,7 +1432,57 @@
   <a href="#split-query-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Проверьте условие, которое относится к одной задаче
+        Test a Constraint That Applies to Only One Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Many Tasks Did the Results Cover?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Many Tasks Did the Results Cover?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Label the Tasks Individually
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-task-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the Four Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-coverage-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Alternatives Stop Being Interchangeable
       
     </span>
   </a>
@@ -1381,58 +1511,22 @@
 
 
 
-<h1 id="3">Глава 3. Маршрутизация запросов</h1>
-<p>«Вход работает, нужно оплатить счёт», — пишет пользователь справочному помощнику.
-Вопрос кажется простым. Но помощник замечает слово «вход», выбирает раздел
-«Доступ» и предлагает инструкцию по авторизации. Статья об оплате есть в базе.
-Поиск даже не получил возможности её рассмотреть.</p>
-<p>Так проявляется цена решения, принятого до поиска. Маршрутизатор сужает набор
-источников или выбирает обработчик запроса. В агентной системе это может быть
-коллекция документов, специализированный инструмент или другой агент. Когда
-выбор верен, следующему шагу достаётся меньше лишней работы. Когда неверен,
-хороший исполнитель оказывается перед неподходящей задачей.</p>
-<p>В справочном помощнике маршрутизатор стоит перед поиском. Найденные материалы
-затем попадают в контекст модели, которая готовит ответ. Наш опыт заканчивается
-на выборе статьи. Он проверяет отбор источника, но не достоверность и полноту
-будущего ответа модели.</p>
-<p>В этой главе мы сравним поиск во всей базе, поиск в первом
-подходящем разделе и поиск в выбранном разделе с возвратом ко всей базе при
-неоднозначности. Посмотрим и на сэкономленные вычисления, и на потерянные ответы.</p>
-<p>В браузерном опыте возьмите вопрос «Пароль менять не надо. Как настроить webhook?». Переключите способ поиска и проследите, на каком шаге статья о webhook исчезает из списка кандидатов. <a href="playground.html?case=negation-2&amp;mode=first_rule">Сравнить три маршрута</a></p>
-<h2 id="_1">Что именно должен получить пользователь</h2>
-<p>Возьмём вымышленный сервис с девятью справочными статьями. В разделе «Доступ»
-объясняются вход, смена пароля и приглашение сотрудника. В «Оплате» — оплата
-счёта, возврат платежа и получение документов. В «Интеграциях» — webhook, ключ
-API и экспорт данных. В каждой коллекции по три статьи.</p>
-<p>Помощник возвращает <strong>одну статью для следующего шага пользователя</strong>. Он не
-составляет ответ по нескольким источникам и не выполняет действие. Этот узкий
-контракт позволяет сопоставить результат с заранее указанным идентификатором
-статьи.</p>
-<p>Если человек просит и оплатить счёт, и настроить интеграцию, одной статьи
-недостаточно для всей задачи. Поэтому в наших запросах с двумя темами явно написано
-«сначала» и «потом». Правильной считаем статью для первого шага. Без такого
-приоритета пришлось бы допустить несколько ответов или задать уточняющий
-вопрос, изменив разметку и интерфейс.</p>
-<h2 id="_2">Одна поисковая функция, три маршрута</h2>
-<p>Во всех режимах поиск работает одинаково. Он приводит текст к нижнему регистру,
-считает «ё» и «е» одной буквой и выделяет слова. Балл статьи — число различных
-слов, общих для запроса и её заголовка с текстом. Побеждает наибольший балл.
-При равенстве выбирается меньший идентификатор в лексикографическом порядке. Если общих
-слов нет, результат пустой. Повторение слова не повышает балл.</p>
-<p>Поиск не понимает отрицаний и не сопоставляет синонимы. Такая простота позволяет
-вручную объяснить каждый результат. Менять поисковую функцию вместе с
-маршрутизатором сейчас нельзя. Иначе мы не узнаем, какое изменение помогло.</p>
-<p>Первый режим, <strong>общий поиск</strong>, оценивает все девять статей на каждом запросе.
-Это точка отсчёта для остальных двух.</p>
-<p>Второй режим, <strong>первое правило</strong>, перебирает разделы в фиксированном порядке
-«Доступ» → «Оплата» → «Интеграции». Словарь доступа содержит «вход», «пароль»,
-«доступ». Для оплаты заданы «счет», «оплатить», «оплата», для интеграций —
-«webhook» и «api».
-Первое совпадение отправляет поиск в соответствующую коллекцию. Если совпадений
-нет, остаётся вся база.</p>
-<p>Третий режим, <strong>возврат при неоднозначности</strong>, проверяет все словари. Ровно одна
-подходящая коллекция ограничивает поиск. При нуле или нескольких совпадениях
-используется вся база. Ядро нового правила занимает несколько строк.</p>
+<h1 id="3">Chapter 3. Request Routing</h1>
+<p>“Login works. I need to pay my invoice,” a user tells the help assistant. The assistant notices “login,” picks Access, and offers instructions on signing in. The payment article is in the help center. Search never gets to consider it.</p>
+<p>That is the cost of a decision made before retrieval. A router narrows the source set or chooses the handler for a request. In an agent system it may direct work to a collection, a specialized tool, or another agent. A good choice saves work downstream. A bad one gives a capable worker the wrong job.</p>
+<p>The router here sits before search. Retrieved material would then enter the context of a model that writes an answer. Our experiment ends at article selection. It measures retrieval rather than the accuracy or completeness of a later model response.</p>
+<p>We will compare full search, search in the first matching section, and search with a fallback to the full collection when routing is ambiguous. We will count both the work saved and the answers lost.</p>
+<p>In the browser, try “I don't need to change my password. How do I set up a webhook?” Switch the search mode and look for the step where the webhook article disappears. <a href="playground.html?case=negation-2&amp;mode=first_rule">Compare three routes</a></p>
+<h2 id="_1">What the User Should Receive</h2>
+<p>The fictional service has nine help articles. Access covers sign-in, changing a password, and inviting a colleague. Billing handles payment, refunds, and billing documents. Integrations covers webhooks, API keys, and exports. Each collection has three articles.</p>
+<p>The assistant returns <strong>one article for the user's next step</strong>. It neither writes a response from several sources nor takes an action. This narrow contract lets us compare the selection with one article ID labeled in advance.</p>
+<p>If the user asks to pay an invoice and configure an integration, one article cannot address the whole request in this dataset. Our original two-topic examples therefore say which task comes first. The expected article answers that first task. With two equally important tasks, we would need either a different output contract or a clarification.</p>
+<h2 id="_2">One Ranking Function, Three Routes</h2>
+<p>Each mode ranks articles the same way. It lowercases the text, normalizes Russian ё to е, and extracts words. An article scores one point per distinct word it shares with the query across its title and body. The highest score wins. Ties are broken by article ID in lexicographic order. A zero score yields no result. Repetition adds no points.</p>
+<p>The ranker handles neither negation nor synonyms. That simplicity makes every result explainable by hand. Keep it fixed while we change routing so we can identify what caused each difference.</p>
+<p><strong>Full search</strong> scores all nine articles on each request. It is the baseline.</p>
+<p><strong>First rule</strong> tries Access, Billing, and Integrations in that fixed order. Access matches <code>вход</code> (login), <code>пароль</code> (password), and <code>доступ</code> (access). Billing matches <code>счет</code> (invoice), <code>оплатить</code> (pay), and <code>оплата</code> (payment). Integrations matches <code>webhook</code> and <code>api</code>. The first hit selects a collection. If no rule hits, search uses the whole help center.</p>
+<p><strong>Fallback on ambiguity</strong> checks every dictionary. Exactly one match limits the search to that collection. With zero or multiple matches, search uses the whole help center.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">choose_unambiguous</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">routes</span><span class="p">):</span>
     <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">rule</span><span class="p">[</span><span class="s2">"collection_id"</span><span class="p">]</span>
@@ -1444,332 +1538,198 @@ API и экспорт данных. В каждой коллекции по тр
     <span class="n">reason</span> <span class="o">=</span> <span class="s2">"unknown"</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span> <span class="k">else</span> <span class="s2">"ambiguous"</span>
     <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
 </code></pre></div>
-<p>Функция возвращает выбранную коллекцию, причину выбора и число проверенных
-правил. Значение <code>None</code> означает общий поиск. Здесь неоднозначность возникает
-при совпадении словарей нескольких коллекций. Смысл вопроса при этом остаётся
-за пределами проверки.</p>
-<h2 id="_3">Запросы, на которых правило должно объяснить себя</h2>
-<p>В исходном опыте было пять запросов. Общий поиск выполнил 45 оценок статей и
-дал пять правильных результатов. Первое правило сократило число оценок до 21,
-добавило 10 проверок словарей и ошиблось один раз. Этот пример сохранён в
-<a href="compare.py">compare.py</a> и <a href="cases.json">cases.json</a>.</p>
-<p>Перед реализацией третьего режима в <a href="extra_cases.json">extra_cases.json</a>
-зафиксированы ещё двенадцать запросов. Четыре из них содержат отрицание, четыре выражают задачу другими словами, ещё четыре совмещают две темы. Это специально составленный автором
-учебный набор. Он помогает различить механизмы отказа. Частоту таких запросов
-у реальных пользователей мы не знаем. Первые пять примеров в новые итоги не
-включаются.</p>
-<p>Каждая запись содержит вопрос, группу, ожидаемую статью и объяснение разметки.
-Вопрос «Пароль менять не надо. Как настроить webhook?» относится к интеграции,
-поскольку пользователь явно исключил смену пароля. Поиск и маршрутизаторы получают только
-текст вопроса, статьи и словари. Ожидаемый идентификатор используется после
-выбора, при подсчёте результата.</p>
-<h2 id="_4">Запускаем и читаем числа</h2>
-<p><a href="experiment.zip">Скачайте эксперимент одним архивом</a> и распакуйте его.
-Можно также положить рядом четыре файла — <a href="compare_three.py">compare_three.py</a>,
-<a href="extra_cases.json">extra_cases.json</a>, <a href="compare.py">compare.py</a> и
-<a href="cases.json">cases.json</a>. Новый скрипт использует поисковую функцию из старого.
-Нужен Python 3.12. Эксперимент использует стандартную библиотеку и локальные данные.</p>
-<p>Выполните эти команды из распакованной папки.</p>
+<p>The function returns the selected collection, a reason, and the number of rules checked. <code>None</code> means full search. In this example “ambiguous” means the words matched several collections. This check does not resolve what the user meant.</p>
+<h2 id="_3">Queries That Expose the Rule's Behavior</h2>
+<p>In the first experiment there were five requests. Full search scored 45 articles and returned five correct results. First rule reduced that to 21 scores, added 10 dictionary checks, and missed once. The original experiment is in <a href="compare.py">compare.py</a> and <a href="cases.json">cases.json</a>.</p>
+<p>Before adding the third mode, we wrote twelve separate requests in <a href="extra_cases.json">extra_cases.json</a>. Four use negation, four rephrase an intent, and four mention two topics. This hand-written dataset exposes different failure mechanisms. It says nothing about how often they occur in traffic. The original five requests are outside these totals.</p>
+<p>Each row contains a question, a group, an expected article, and the reason it was labeled that way. “I don't need to change my password. How do I set up a webhook?” belongs to Integrations because the user explicitly rules out changing a password. The router and ranker see only the query, articles, and dictionaries. The evaluator uses the expected ID after the selection.</p>
+<h2 id="_4">Run the Experiment and Read the Results</h2>
+<p><a href="experiment.zip">Download the archive</a> and extract it, or put <a href="compare_three.py">compare_three.py</a>, <a href="extra_cases.json">extra_cases.json</a>, <a href="compare.py">compare.py</a>, and <a href="cases.json">cases.json</a> in the same folder. The new script reuses the original search function. It runs locally on Python 3.12 with the standard library. The historical fixtures and matching CLI text remain in Russian so the exact word matches can be reproduced.</p>
+<p>Run these commands in the extracted folder.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
 python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
 </code></pre></div>
-<p>Файлы данных находятся относительно скрипта. В JSON сохраняются выбранные
-статьи, маршруты, причины возврата и все счётчики. Старый опыт по-прежнему
-запускается командой <code>python3 compare.py</code>, в том числе с параметром <code>--json</code>.</p>
-<p>Чтобы проследить один запрос, найдите в выводе <code>negation-2</code>. Видно, как первое
-правило отправило его в <code>access</code>, а новое вернуло всю базу с причиной
-<code>ambiguous</code>. В JSON запись <code>results.ambiguity_fallback</code> показывает дальнейший
-путь. Оценено девять статей, выбрана <code>integration-webhook</code>, совпадение с
-разметкой подтверждено. По этому следу можно пройти от вопроса через выбор
-маршрута и поиск до проверки результата.</p>
-<p>На этих двенадцати запросах общий поиск чаще всего находил нужную статью. Число оценок статей менялось от 54 до 108.</p>
+<p>The script locates data relative to its own file. The JSON report records articles, routes, fallback reasons, and counters. The first experiment still runs with <code>python3 compare.py</code>, with or without <code>--json</code>.</p>
+<p>Find <code>negation-2</code> to trace one request. First rule sends it to <code>access</code>. Fallback on ambiguity restores the full set with reason <code>ambiguous</code>. Under <code>results.ambiguity_fallback</code>, nine articles are scored and <code>integration-webhook</code> matches the label. The trace connects the question, route, ranking, and evaluation.</p>
+<p>On these twelve requests, full search finds the correct article most often. Article scores range from 54 to 108.</p>
 <table>
 <thead>
 <tr>
-<th>Режим</th>
-<th style="text-align: right;">Правильных результатов</th>
-<th style="text-align: right;">Оценок статей</th>
-<th style="text-align: right;">Проверок правил</th>
-<th style="text-align: right;">Возвратов к общему поиску</th>
+<th>Mode</th>
+<th style="text-align: right;">Correct results</th>
+<th style="text-align: right;">Article scores</th>
+<th style="text-align: right;">Rule checks</th>
+<th style="text-align: right;">Full-search fallbacks</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Общий поиск</td>
-<td style="text-align: right;">10/12 — 83,3%</td>
+<td>Full search</td>
+<td style="text-align: right;">10/12 — 83.3%</td>
 <td style="text-align: right;">108</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td>Первое правило</td>
-<td style="text-align: right;">5/12 — 41,7%</td>
+<td>First rule</td>
+<td style="text-align: right;">5/12 — 41.7%</td>
 <td style="text-align: right;">54</td>
 <td style="text-align: right;">21</td>
 <td style="text-align: right;">3/12</td>
 </tr>
 <tr>
-<td>Возврат при неоднозначности</td>
-<td style="text-align: right;">9/12 — 75,0%</td>
+<td>Fallback on ambiguity</td>
+<td style="text-align: right;">9/12 — 75.0%</td>
 <td style="text-align: right;">96</td>
 <td style="text-align: right;">36</td>
 <td style="text-align: right;">10/12</td>
 </tr>
 </tbody>
 </table>
-<p>Правильность здесь означает совпадение с заранее размеченной статьёй. Пустой
-результат тоже считается промахом. Проценты описывают только эти двенадцать
-примеров.</p>
-<p>Первое правило убирает половину оценок статей, но теряет пять правильных
-результатов относительно общего поиска. Третье правило возвращает четыре из
-них. За это оно платит почти полным поиском. Остаётся 96 оценок вместо 108.
-Из десяти возвратов семь вызваны неоднозначностью, три — отсутствием совпадений.</p>
-<p>В отчёте подсчитаны операции. Скрипт заранее загружает весь JSON, поэтому
-маршрутизация не экономит чтение файла или память. Проверка словаря и оценка
-статьи — разные операции. Складывать их в условную «стоимость» без измерений
-было бы произвольно. На поисковом индексе соотношение затрат может измениться.</p>
+<p>Correct means the selected article matches the label. An empty result counts as a miss. These percentages describe this dataset of twelve.</p>
+<p>First rule halves the article scores and loses five correct results relative to full search. Fallback recovers four of them at close to the cost of full search: 96 article scores instead of 108. Seven fallbacks come from overlapping rules, three from no match.</p>
+<p>The script counts operations. It loads the full JSON up front, so routing does not save file reads or memory. Scoring an article and checking a dictionary have different costs. Combining them into one cost would require measuring them. The trade-off can also change when search uses an index.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/routing.svg"><img alt="В вопросе о настройке webhook человек исключает смену пароля. Первое правило находит слово «пароль», сужает поиск до трёх статей о доступе и выдаёт статью о смене пароля. При проверке всех словарей находятся два раздела. Поиск по всем девяти статьям находит инструкцию о webhook." src="../../assets/figures/routing.svg" /></a></p>
+<p><a href="../../assets/figures/routing.svg"><img alt="The user asks about a webhook and rules out changing a password. First rule detects the password word, searches three Access articles and returns the password article. Checking all dictionaries finds two sections. Searching all nine articles returns the webhook instructions." src="../../assets/figures/routing.svg" /></a></p>
 </div>
-<figcaption>Первое совпадение исключило нужную статью ещё до поиска. Возврат ко всей базе сохранил её среди кандидатов, и та же поисковая функция нашла инструкцию о webhook. <span class="diagram-files"><a href="../../assets/figures/routing.svg">Увеличить схему</a> · <a download="routing.excalidraw" href="../../assets/figures/routing.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>The first hit excluded the required article before ranking. The fallback restored it, and the unchanged ranker found the webhook instructions. <span class="diagram-files"><a href="../../assets/figures/routing.svg">Enlarge diagram</a> · <a download="routing.excalidraw" href="../../assets/figures/routing.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_5">Почему четыре исправления не стали победой</h2>
-<p>На вопросе «Пароль менять не надо. Как настроить webhook?» первое правило
-выбирает доступ и теряет статью об интеграции. Новое замечает два раздела,
-сохраняет весь набор кандидатов и получает правильную статью. Оно исправило
-путь поиска, хотя само отрицание так и не поняло.</p>
-<p>Теперь возьмём «Доступ восстанавливать не нужно, хочу скачать закрывающие
-документы». Слово «доступ» есть в словаре, а «закрывающих документов» в словаре
-оплаты нет. Обе маршрутизации уверенно выбирают единственный раздел и обе
-ошибаются. Отсутствие конфликта между правилами оказалось следствием бедного
-словаря. Судить по нему о ясности вопроса нельзя.</p>
-<p>В запросе «Не нужен вход в кабинет, нужно оплатить счет» новое правило
-возвращает всю базу, но результат снова неверен. У статьи о входе три общих
-слова — «вход», «в», «кабинет». У статьи об оплате два. Здесь ограничение
-маршрута уже снято. Ошибка принадлежит поиску, который одинаково учитывает
-утверждённую и отвергнутую тему.</p>
-<p>Похожая граница видна на вопросе «Как авторизоваться?». Правил нет, запускается
-общий поиск, но в статье написано «авторизации». Все три
-режима возвращают пустой результат. Добавлением резервного пути нельзя
-научить поисковую функцию сопоставлять разные формы слов.</p>
-<p>Две настоящие темы создают ещё одну проблему. «Сначала настроить webhook и
-указать адрес получателя, затем оплатить счет» попадает в оплату только потому,
-что её словарь проверяется раньше. Порядок правил подменяет приоритет
-пользователя. Общий поиск в этом примере находит первую задачу благодаря
-большему числу общих слов. Приоритет, заданный словом «сначала», поисковая
-функция не распознаёт.</p>
-<h2 id="_6">Когда выбирать маршрут</h2>
-<p>Маршрутизация полезна, когда коллекции действительно различаются, запрос часто
-можно надёжно отнести к одной из них, а исключение остальных заметно сокращает
-дорогую работу. На вопросе «Как сбросить пароль?» оба маршрутизатора сохраняют
-правильный ответ и оценивают три статьи вместо девяти.</p>
-<p>Если возврат нужен почти всегда, стоит проверить, окупается ли отдельный шаг.
-Если ошибки возникают внутри уже правильной коллекции, улучшать нужно поиск.
-Если пользователь регулярно приносит несколько равноправных задач, нужен
-способ обработать несколько результатов или уточнить приоритет.</p>
-<p>Общий поиск при этом означает поиск по <strong>доступным пользователю</strong> источникам.
-Выбор темы не заменяет проверку доступа. Резервный путь должен сохранять те же
-ограничения, что и обычный.</p>
-<h2 id="_7">Попробуйте изменить решение</h2>
+<h2 id="_5">Why Four Recovered Results Are a Modest Gain</h2>
+<p>On the password and webhook question, first rule chooses Access and loses the integration article. Fallback notices two matching sections, keeps all candidates, and gets the right article. The router improved retrieval without understanding the negation.</p>
+<p>Consider “I don't need to restore access. I want to download the billing documents.” The Access dictionary matches the access word. The Billing dictionary lacks the phrase about documents. Both routing policies confidently select Access and miss. No conflict between rules can simply mean the vocabulary is incomplete.</p>
+<p>For “I don't need to log into my account. I need to pay the invoice,” fallback restores all candidates, but ranking still fails. The Russian login article shares three words (the equivalents of “login,” “into,” and “account”) and the payment article shares two. Search ranks the stated and rejected topics by the same rule.</p>
+<p>“Как авторизоваться?” (“How do I sign in?”) shows another limit. No rule matches, and the article uses the inflected form <code>авторизации</code>. All three modes return nothing. A fallback does not teach a word matcher to equate inflections.</p>
+<p>Two genuine topics can also cause trouble. “First set up the webhook and enter the receiver address, then pay the invoice” goes to Billing because its rule is checked first. Rule order overrides the user's order. Full search happens to return the first task because it shares more words. The ranker does not understand “first.”</p>
+<h2 id="_6">When Routing Helps</h2>
+<p>Routing helps when collections differ, most requests can be routed reliably, and dropping unrelated sections saves expensive work. For a password reset, both routers return the expected article after scoring three articles instead of nine.</p>
+<p>If nearly every request falls back, measure whether the router pays for itself. If mistakes persist within the correct collection, improve ranking. If users regularly pose several equally important tasks, consider returning several results or asking about priority.</p>
+<p>Full search here means search over <strong>sources the user is allowed to access</strong>. Topic selection does not authorize access. The fallback must enforce the same limits as the normal route.</p>
+<h2 id="_7">Try Changing One Decision</h2>
 <ol>
-<li>Распакуйте <a href="experiment.zip">архив с примером</a> и сделайте копию всей папки. В копии откройте
-   <code>extra_cases.json</code>. Скрипт читает файл с этим именем рядом с <code>compare_three.py</code>.</li>
-<li>В массиве <code>cases</code> оставьте по две записи каждой группы и перепишите их для своих
-   вопросов. Сохраните значения <code>group</code> — <code>negation</code> для отрицания, <code>synonym</code>
-   для непривычной формулировки и <code>two_topics</code> для двух тем. Обновите также
-   <code>description</code> в начале файла, чтобы в выводе было название вашего набора.</li>
-<li>До запуска дайте каждому вопросу уникальный <code>id</code>, запишите сам вопрос в
-   <code>query</code> и выберите <code>expected_article_id</code> из списка статей в <a href="cases.json">cases.json</a>.
-   В <code>reason</code> объясните выбор. Например, для вопроса «Возврат мне не нужен.
-   Где получить закрывающие документы?» ожидаемая статья — <code>billing-documents</code>.
-   В вопросах с двумя темами укажите, какую задачу пользователь хочет решить первой.</li>
+<li>Extract the <a href="experiment.zip">example archive</a> and copy the folder. In the copy, open <code>extra_cases.json</code>. The script reads this file beside <code>compare_three.py</code>.</li>
+<li>Keep two rows of each group and write six questions. Preserve <code>negation</code>, <code>synonym</code>, and <code>two_topics</code> in the <code>group</code> fields and update <code>description</code>. Match the language of the article corpus when using this word-overlap ranker.</li>
+<li>Before running, give each row a unique <code>id</code>, put the question in <code>query</code>, choose <code>expected_article_id</code> from <a href="cases.json">cases.json</a>, and explain the choice in <code>reason</code>. For “I don't need a refund. Where do I get the billing documents?” the expected ID is <code>billing-documents</code>. In two-topic rows, indicate which task the user wants first.</li>
 </ol>
-<p>Откройте терминал в папке с вашей копией и запустите сравнение.</p>
+<p>Open the terminal in your copy and run:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
 </code></pre></div>
-<p>В разделе «Итого» у всех трёх стратегий в знаменателе должно быть <strong>6</strong>.
-Числитель зависит от ваших вопросов. Если видите 12, проверьте, какую копию
-скрипта вы запустили и какой <code>extra_cases.json</code> лежит рядом с ней.</p>
-<p>Сохраните эти результаты. Затем измените только одно решение. Например,
-ищите в объединении совпавших коллекций вместо всей базы и повторите запуск
-на тех же шести вопросах.</p>
-<p>Сравните правильность, число оценок и запросы, где нужная статья была исключена
-до поиска — это поле уже есть в отчёте. Объясните один выигрыш и один оставшийся
-промах. Сформулируйте правило выбора с понятными границами. Оно должно объяснять,
-на каких запросах можно сужать поиск, когда нужны дополнительные коллекции и
-какие вопросы текущий поиск пока не умеет решать.</p>
-<h2 id="two-equal-tasks">Когда в запросе две равноправные задачи</h2>
-<p>«Как оплатить счёт? Как настроить webhook?» По первой части нужна статья
-из раздела «Оплата», по второй — из «Интеграций». Пользователь ждёт обе
-инструкции. Статья об оплате сама по себе помогает, но оставляет вторую
-задачу незакрытой.</p>
-<p>В предыдущем опыте у запроса был один ожидаемый результат. Даже в группе
-«Две темы» мы проверяли первую задачу: пользователь сам указал её приоритет.
-Теперь изменим условие успеха. Для каждого запроса заранее выпишем две задачи
-и сопоставим каждой свою статью. Запрос выполнен полностью, когда в выдаче
-есть обе размеченные статьи. Порядок ссылок роли не играет.</p>
-<p>Перед запуском предположите, что вернут три режима для этого запроса и что
-изменится, если перед ним дописать «Вход работает». Какие слова добавят
-маршрут? Изменится ли список статей, которые нужны пользователю?</p>
-<h3 id="two-task-search-scopes">Один запрос, три области поиска</h3>
-<p>Оставим девять статей из прежнего опыта. Каждый режим получает запрос целиком.
-Поиск начисляет те же баллы за общие слова и так же разрешает ничьи по
-идентификатору статьи. Для всех режимов лимит — <strong>две статьи на весь запрос</strong>.
-Статью с нулевым баллом не показываем, поэтому в выдаче может быть одна
-ссылка или ни одной.</p>
+<p>Under “Итого” (Totals), all three denominators should be <strong>6</strong>. The numerator depends on your questions. If you see 12, check the script's location and the <code>extra_cases.json</code> beside it.</p>
+<p>Save the results. Change one decision, such as searching the union of matching collections instead of the full help center. Run the same queries and compare correct results, article scores, and cases where the right article was excluded before ranking. Explain one improvement and one remaining miss. Decide when to narrow the search and when your ranker needs something besides a broader route.</p>
+<h2 id="two-equal-tasks">When Both Tasks Are Equally Important</h2>
+<p>“How do I pay the invoice? How do I set up a webhook?” The first question needs Billing, the second Integrations. Returning the payment article helps with one task and leaves the other open.</p>
+<p>The earlier comparison had one expected result. The user had specified the order even when the query mentioned two topics. Here we write down two equal tasks and one reference article for each before running. The response is complete when both IDs appear, regardless of order.</p>
+<p>First predict what each mode will return. Then add “Login works” before both questions. Which rule does that trigger? Does the user's required article set change?</p>
+<h3 id="two-task-search-scopes">One Query, Three Search Scopes</h3>
+<p>Keep the nine articles and the full query. Every mode uses the same word-overlap score and ID tie-break, with <strong>at most two articles per request</strong>. Zero-score articles are omitted, so a response can be shorter.</p>
 <table>
 <thead>
 <tr>
-<th>Режим</th>
-<th>Какие статьи получит поиск</th>
+<th>Mode</th>
+<th>Articles given to search</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Один раздел</td>
-<td>Из первого совпавшего раздела в порядке правил «Доступ», «Оплата», «Интеграции».</td>
+<td>One section</td>
+<td>The first matching section in Access, Billing, Integrations order.</td>
 </tr>
 <tr>
-<td>До двух разделов</td>
-<td>Из объединения первых двух совпавших разделов. Если совпал только один, работаем с ним.</td>
+<td>Up to two</td>
+<td>The union of the first two matching sections. If only one matches, use it.</td>
 </tr>
 <tr>
-<td>Вся справка</td>
-<td>Из всех доступных разделов.</td>
+<td>Full help center</td>
+<td>All available sections.</td>
 </tr>
 </tbody>
 </table>
-<p>Если ни один словарь не сработал, оба ограниченных режима переходят к поиску
-по всей справке. «До двух» означает, что маршрутизатор может выбрать второй
-раздел на основании словаря. Добавлять случайный раздел при одном совпадении
-он не будет. Слова в первой фразе тоже не получают приоритета. Порядок
-совпадений задан в правилах маршрутизатора.</p>
-<p>Ранжируем объединение кандидатов одним списком. Две статьи из каждого
-раздела дали бы ограниченному режиму до четырёх мест. Тогда выигрыш мог бы
-объясняться большей выдачей. Вот строки из <a href="compare_two_tasks.py">нового скрипта</a>,
-которые задают сравнение.</p>
+<p>When no dictionary matches, both narrowed modes fall back to the full help center. “Up to two” means a second section must match a rule. The order of words in the question does not change the order of the rules.</p>
+<p>The selected candidates are ranked as one list. Returning two articles from each section would give the union up to four slots. The <a href="compare_two_tasks.py">script</a> keeps the output budget equal.</p>
 <div class="highlight"><pre><span></span><code><span class="n">scopes</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"one"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
     <span class="s2">"two"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
     <span class="s2">"all"</span><span class="p">:</span> <span class="n">all_sections</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>За ними для каждого набора кандидатов выполняются ровно две операции.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ranking</span> <span class="o">=</span> <span class="n">rank_articles</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">candidates</span><span class="p">)</span>
 <span class="n">returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">ranking</span> <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">"words"</span><span class="p">]][:</span><span class="n">LIMIT</span><span class="p">]</span>
 </code></pre></div>
-<p>Эталон из <a href="two_tasks.json">набора запросов</a> нужен для разбора результата.
-Например, для оплаты и webhook он содержит <code>billing-pay</code> и
-<code>integration-webhook</code>. Выбор разделов и ранжирование этих меток не используют.
-Проверка смотрит, какие статьи вернулись, какие выпали при выборе раздела и
-какие были среди кандидатов, но не попали в выдачу. Это разные места для
-исправления. Если статьи не было среди кандидатов, изменение её балла ничего
-не даст. Если она была, добавление её раздела ничего не изменит.</p>
-<h3 id="two-task-results">Шесть запросов и два места потери</h3>
-<p>Распакуйте <a href="experiment.zip">архив главы</a> в отдельную папку, откройте в ней
-терминал и запустите команды. Python использует только файлы из архива.
-Интернет и ключ модели не нужны.</p>
+<p>The <a href="two_tasks.json">query set</a> supplies the labels. Paying an invoice and configuring a webhook need <code>billing-pay</code> and <code>integration-webhook</code>. Retrieval never uses the labels. Evaluation separates articles excluded by routing from candidates that failed to make the output. A scoring change cannot recover an article outside the candidate set. Adding its section again cannot help when the article was already scored.</p>
+<h3 id="two-task-results">Six Queries and Two Ways to Lose an Article</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a>, open a terminal in it, and run offline.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P1
 python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
-<p>Первые строки вывода показывают, какие правила сработали. Затем для каждого
-режима напечатаны выбранные разделы, идентификаторы статей в выдаче и число
-оценок. Строка «Отсечены маршрутом» означает, что статьи не было в наборе
-кандидатов. «Не прошли отбор» означает, что статья в наборе была, но получила
-нулевой балл или осталась за пределом первых двух мест. Полный отчёт можно
-сохранить командой <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
+<p>The report shows matched rules, searched sections, returned IDs, and article scores. “Отсечены маршрутом” means excluded before ranking. “Не прошли отбор” means present with zero score or below the first two positions. Save a detailed trace with <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Код</th>
-<th>Что меняется</th>
-<th>Задач покрыто: один / до двух / вся</th>
-<th>Оценок статей: один / до двух / вся</th>
+<th>ID</th>
+<th>Change</th>
+<th>Tasks covered: one / two / all</th>
+<th>Article scores: one / two / all</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>P1</td>
-<td>Словари распознали обе темы</td>
+<td>Both topics match rules</td>
 <td>1 / 2 / 2</td>
 <td>3 / 6 / 9</td>
 </tr>
 <tr>
 <td>P2</td>
-<td>Знакомое слово из третьего раздела создаёт лишний маршрут</td>
+<td>A word from a third section adds an unneeded route</td>
 <td>0 / 1 / 2</td>
 <td>3 / 6 / 9</td>
 </tr>
 <tr>
 <td>P3</td>
-<td>Обе темы распознаны, но статья о ключе API проигрывает ничью</td>
+<td>Both topics match, but the API key article loses a tie</td>
 <td>1 / 1 / 1</td>
 <td>3 / 6 / 9</td>
 </tr>
 <tr>
 <td>P4</td>
-<td>Словарь не распознал формулировку про выгрузку</td>
+<td>The dictionary misses the wording for exports</td>
 <td>1 / 1 / 2</td>
 <td>3 / 3 / 9</td>
 </tr>
 <tr>
 <td>P5</td>
-<td>Ни один словарь не совпал, оба режима вернулись ко всей справке</td>
+<td>No rule hits, so both modes fall back</td>
 <td>2 / 2 / 2</td>
 <td>9 / 9 / 9</td>
 </tr>
 <tr>
 <td>P6</td>
-<td>Контекст про авторизацию поднимает лишнюю статью в общем поиске</td>
+<td>Sign-in context boosts an irrelevant article in full search</td>
 <td>1 / 2 / 1</td>
 <td>3 / 6 / 9</td>
 </tr>
 </tbody>
 </table>
-<p><strong>P1 и P2.</strong> В первом запросе выбор двух разделов даёт обе статьи за шесть
-оценок. Общий поиск находит те же статьи за девять. Во втором запросе фраза
-«Вход работает» заранее сообщает, что с авторизацией всё в порядке. Словарь
-видит «вход» и ставит «Доступ» первым. Два выбранных раздела теперь «Доступ»
-и «Оплата». Статья о webhook исключена ещё до подсчёта баллов. Общий поиск
-может её вернуть, потому что продолжает оценивать «Интеграции».</p>
-<p><strong>P3.</strong> Для «Не помню пароль. И где взять API-токен?» совпали «Доступ»
-и «Интеграции». Статья о пароле имеет одно общее слово — «пароль», статья
-о ключе API — «api». У статьи о входе тоже один балл за союз «и» в тексте.
-При равенстве правило сортировки ставит <code>access-login</code> и
-<code>access-password</code> перед <code>integration-api</code>. Увеличение числа разделов
-не освобождает место для ключа API. Чтобы исправить этот случай,
-нужно проверить подсчёт баллов или обработать в запросе две задачи раздельно.</p>
-<p><strong>P4 и P5.</strong> Фраза «в каком формате доступна выгрузка данных» даёт поиску
-достаточно слов для статьи об экспорте. В словаре «Интеграций» есть только
-«webhook» и «api». В P4 один словарь совпал, поэтому оба ограниченных режима
-оставляют только раздел о паролях. В P5 ни один словарь не совпал, и оба
-режима переходят к общему поиску. Так проявляется ограничение резервного
-правила. Один уверенный маршрут может скрыть вторую тему, хотя при нуле
-совпадений та же статья осталась бы доступна.</p>
-<p><strong>P6.</strong> Фраза «Электронную почту на странице авторизации уже указали»
-сохраняет обе задачи P1. Она не включает словарь «Доступа», зато текст
-статьи о входе хорошо с ней совпадает. В общем поиске эта статья вытесняет
-оплату из первых двух мест. У режима с двумя разделами статья о входе
-отсечена, поэтому обе нужные инструкции остаются. Больший набор кандидатов
-даёт больше возможностей найти нужную статью, но при том же лимите даёт
-больше возможностей и отвлечь выдачу.</p>
-<h3 id="two-task-metrics">Как прочитать итог</h3>
+<p><strong>P1 and P2.</strong> Searching two sections returns both articles after six scores, versus nine across the whole help center. In P2 “Login works” adds a keyword for Access, although the user already solved that task. Access consumes a slot ahead of Integrations. Full search can still return the webhook instructions because they remain candidates.</p>
+<p><strong>P3.</strong> “I forgot my password. And where do I get an API token?” matches Access and Integrations. The password article scores one point for <code>пароль</code>, the key article one for <code>api</code>, and the login article one for <code>и</code> (“and”). The ID tie-break puts <code>access-login</code> and <code>access-password</code> before <code>integration-api</code>. Including more sections cannot fix this tie. Change the scoring rule or handle the two tasks separately.</p>
+<p><strong>P4 and P5.</strong> The export wording overlaps the article text, but neither trigger in the Integrations dictionary matches it. In P4 Access is the only hit, so both narrowed modes lose the export article. In P5 neither rule hits, and both modes fall back. One confident route can hide a topic that an unknown route would have left available.</p>
+<p><strong>P6.</strong> The user adds that an email address is already entered on the sign-in page. These words never activate Access, but the login article matches them. In full search it displaces the payment article. The two-section search excludes that distracting article and returns both expected results. At a fixed output limit, a bigger candidate set creates opportunities to find the required article and opportunities to displace it.</p>
+<h3 id="two-task-metrics">Reading the Totals</h3>
 <table>
 <thead>
 <tr>
-<th>Режим</th>
-<th style="text-align: right;">Полных запросов</th>
-<th style="text-align: right;">Покрыто задач</th>
-<th style="text-align: right;">Оценок статей</th>
-<th style="text-align: right;">Отсечено маршрутом</th>
-<th style="text-align: right;">Было в наборе, не выдано</th>
-<th style="text-align: right;">Лишних статей</th>
+<th>Mode</th>
+<th style="text-align: right;">Complete requests</th>
+<th style="text-align: right;">Tasks covered</th>
+<th style="text-align: right;">Article scores</th>
+<th style="text-align: right;">Excluded by routing</th>
+<th style="text-align: right;">Scored, not returned</th>
+<th style="text-align: right;">Irrelevant results</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Один раздел</td>
+<td>One section</td>
 <td style="text-align: right;">1/6</td>
 <td style="text-align: right;">6/12</td>
 <td style="text-align: right;">24</td>
@@ -1778,7 +1738,7 @@ python3<span class="w"> </span>compare_two_tasks.py
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>До двух разделов</td>
+<td>Up to two sections</td>
 <td style="text-align: right;">3/6</td>
 <td style="text-align: right;">9/12</td>
 <td style="text-align: right;">36</td>
@@ -1787,7 +1747,7 @@ python3<span class="w"> </span>compare_two_tasks.py
 <td style="text-align: right;">3</td>
 </tr>
 <tr>
-<td>Вся справка</td>
+<td>Full help center</td>
 <td style="text-align: right;">4/6</td>
 <td style="text-align: right;">10/12</td>
 <td style="text-align: right;">54</td>
@@ -1797,201 +1757,221 @@ python3<span class="w"> </span>compare_two_tasks.py
 </tr>
 </tbody>
 </table>
-<p>Два знаменателя отвечают на разные вопросы. «Задачи» показывает, сколько
-инструкций из двенадцати нашли. «Запросы» показывает, сколько пользователей
-из шести получили всё, о чём просили. Этот опыт сравнивает работу отбора на
-ручных учебных данных. Число оценок статей не измеряет время запроса,
-стоимость индекса или качество ответа модели. Например, в реальном поиске
-оценка девяти кандидатов одним батчем и оценка шести кандидатов после
-дополнительного сетевого вызова могут занимать разное время.</p>
-<p>Выбирая маршрут в своей справке, сначала определите, что делать с фразой,
-у которой две цели. Если нужно закрыть обе, проверяйте полноту по каждой.
-Если контекст отвлекает ранжировщик, <a href="#whole-or-split-query">сравните цельный запрос и два подзапроса</a>. Если нужный раздел
-теряется до поиска, сравните более широкий маршрут с прежним. Для каждого
-варианта отдельно посчитайте дорогую работу. Поиск по всей справке в
-реальном приложении охватывает только те коллекции, к которым у пользователя
-есть доступ.</p>
-<h3 id="two-task-exercise">Проверьте одну правку на своих данных</h3>
-<p>Проверьте, может ли одно слово исправить результат без изменения
-маршрутов. Скопируйте <code>two_tasks.json</code> в <code>my_two_tasks.json</code>. Для P3
-замените «И где взять API-токен?» на «Где взять API-токен?».
-Перед запуском предскажите, изменятся ли совпавшие словари, число оценок
-и причина пропуска статьи о ключе API.</p>
+<p>The denominators answer separate questions. Tasks count instructions found out of twelve. Complete requests count users who got everything they asked for out of six. Article scores measure one operation in this teaching dataset. They do not measure latency, index cost, or model quality. Nine scores in a single batch can be faster than six behind an extra network call.</p>
+<p>In your help center, decide what a two-goal request should receive, then check coverage per goal. If context distracts the ranker, <a href="#whole-or-split-query">compare a whole query with two subqueries</a>. If routing discards the correct section, compare a broader route with the original. Count expensive operations separately. In a deployed system, every strategy still searches only collections the user may access.</p>
+<h3 id="two-task-exercise">Try One Change on Your Own Data</h3>
+<p>Can removing one word correct the result without changing routing? Copy <code>two_tasks.json</code> to <code>my_two_tasks.json</code>. For P3 replace the Russian <code>И где взять API-токен?</code> with <code>Где взять API-токен?</code> to remove “and.” Predict any changes to routing, the score count, and the reason the API article is missed.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--dataset<span class="w"> </span>my_two_tasks.json
 </code></pre></div>
 <details>
-<summary>Разбор правки P3</summary>
-<p>Совпавшие разделы те же — «Доступ» и «Интеграции». Число оценок остаётся
-3, 6 и 9. У статьи о входе больше нет общего слова «и», поэтому в режиме
-с двумя разделами и в общем поиске освободилось место для статьи о ключе.
-Поиск по одному разделу по-прежнему не видит её. Одна правка входа показала
-оба места, где может исчезнуть статья.</p>
+<summary>Solution. Removing “and” in P3</summary>
+<p>Access and Integrations still match. The counts stay at 3, 6, and 9. The login article loses its shared word, so the API key article makes it into the two-section and full searches. One-section search still cannot see it. One input change exposes both ways to lose an article.</p>
 </details>
-<p>Затем замените одну пару задач своими двумя равноправными вопросами по
-этой же справке. В <code>tasks</code> запишите две разные ожидаемые статьи из
-<a href="cases.json">cases.json</a> и коротко объясните выбор. Сначала посчитайте
-результат по обеим задачам, затем посмотрите выдачу. Выберите проблему для
-одной следующей правки: отсутствующий раздел, балл статьи или лишняя статья
-на втором месте. Если дело в выборе раздела, поменяйте только словарь,
-сохранив тексты статей и лимит выдачи. Повторите запуск на тех же входах и
-укажите, что поменялось и где прежнее решение всё ещё полезно.</p>
-<h2 id="whole-or-split-query">Цельный запрос или два подзапроса</h2>
-<p>В примере P3 статья о ключе API была среди кандидатов, но не попала
-в первые два результата. Расширение области поиска не помогло.
-Попробуем распределить места иначе: по одной статье на каждую задачу.
-А затем посмотрим, что происходит с условием, которое относится к
-обеим задачам.</p>
-<p>«Для тестового проекта: как настроить webhook и как получить ключ API?»
-Выделите две задачи, запишите их отдельно и сравните с исходной фразой.
-Если во второй строке осталось только «Как получить ключ API?», из неё уже
-не ясно, для какой среды нужен ключ. Статьи о рабочем и тестовом ключе
-отвечают на разные вопросы. В нашей учебной справке рабочий ключ не
-действует в песочнице.</p>
-<h3 id="split-query-budget">Что входит в общий бюджет</h3>
-<p>Возьмём два раздела одной справки, по четыре статьи в каждом. В одном —
-инструкции про webhook, в другом — про ключи API. У двух режимов одна
-функция ранжирования и одна справка. Балл по-прежнему равен числу
-различных общих слов, ничью решает идентификатор статьи. Кандидат с нулевым
-баллом не выдаётся. Получить можно <strong>не более двух статей на весь запрос</strong>.</p>
+<p>Now replace one pair with your own two equally important questions about this help center. Under <code>tasks</code>, choose two expected articles from <a href="cases.json">cases.json</a> and explain why. Predict coverage before running. Pick one issue: a missing section, scoring, or an irrelevant second article. For a routing issue, change only the dictionary and rerun. Identify what improved and where the original rule still helps.</p>
+<h2 id="whole-or-split-query">A Whole Query or Two Subqueries?</h2>
+<p>In P3 the API key article was available but failed to make the top two. Widening search did not help. Try giving each task one result slot, then see what happens to a constraint that applies to both tasks.</p>
+<p>“For a test project, how do I set up a webhook and get an API key?” Write down the two tasks separately. If the second line only asks “How do I get an API key?”, it no longer specifies the environment. The production key in this example does not work in the sandbox.</p>
+<h3 id="split-query-budget">What Counts Toward the Budget</h3>
+<p>Use two sections of four articles each, one for webhooks and one for API keys. Both modes use the same center, word overlap, tie-break, and <strong>limit of two articles</strong>. Zero-score candidates are omitted.</p>
 <table>
 <thead>
 <tr>
-<th>Режим</th>
-<th>Какие пары оцениваются</th>
-<th>Как выбираются статьи</th>
+<th>Mode</th>
+<th>Pairs scored</th>
+<th>Selection</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Цельный запрос</td>
-<td>Цельный текст сравниваем со всеми восемью статьями.</td>
-<td>Первые две из одного списка.</td>
+<td>Whole query</td>
+<td>The full text against all eight articles.</td>
+<td>The top two in one ranking.</td>
 </tr>
 <tr>
-<td>Два подзапроса</td>
-<td>Каждый текст сравниваем с четырьмя статьями своего раздела.</td>
-<td>По первой статье из каждого списка.</td>
+<td>Two subqueries</td>
+<td>Each text against the four articles in its assigned section.</td>
+<td>The top article from each ranking.</td>
 </tr>
 </tbody>
 </table>
-<p>Оценка — одна пара «текст запроса × статья». Оба режима расходуют ровно
-<strong>8 оценок</strong>: 8 сразу или 4 + 4. Один и тот же документ проверяется один
-раз в каждом режиме. Если в другом приложении оба подзапроса идут
-в один раздел, сравнение одной статьи с двумя текстами считается дважды.
-Поиск обоих подзапросов по всей этой справке стоил бы 16 оценок.</p>
-<p>Тексты подзапросов и назначения разделов заданы авторами в
-<a href="split_cases.json">split_cases.json</a>. Так мы проверяем последствия
-разбиения и не приписываем опыту качество автоматического
-распознавания задач. Эталонные статьи используются только при подсчёте
-покрытия. В рабочем приложении к этому сравнению придётся добавить
-расходы на разбиение, выбор разделов и обращения к поиску. Время от
-запроса до ответа из восьми оценок вывести нельзя.</p>
-<h3 id="run-split-query">Запуск и проверка двух случаев</h3>
-<p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте в отдельную папку
-и выполните команды в ней. Нужен Python 3.10 или новее. Доступ к сети
-и ключ модели не нужны.</p>
+<p>A score is a query-text/article pair. Both spend <strong>eight scores</strong>, either all at once or 4 + 4. Each mode scores each article once. If two subqueries search the same section, comparing the same article against two different texts costs twice. Running both over this entire corpus would cost 16.</p>
+<p><a href="split_cases.json">split_cases.json</a> gives the subqueries and section assignments in advance. The experiment measures what happens under those choices. It does not evaluate automatic intent recognition. The evaluator uses the reference IDs only to compute coverage. A live system would also pay for splitting, routing, and search calls, so the score count alone cannot establish latency.</p>
+<h3 id="run-split-query">Run and Inspect Both Cases</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run with Python 3.10 or later. No network or model key is required.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_split.py
 python3<span class="w"> </span>compare_split.py<span class="w"> </span>--case<span class="w"> </span>U2<span class="w"> </span>--json
 </code></pre></div>
-<p>Первая команда показывает, какие тексты действительно увидел поиск,
-сколько баллов получили статьи и что попало в выдачу. В JSON рядом
-с каждой статьёй перечислены и сами совпавшие слова. Полнота означает,
-что вернулись обе эталонные статьи.</p>
+<p>The first command shows the actual query texts, scores, and result IDs. JSON includes the words that matched each article. Completion requires both reference articles.</p>
 <table>
 <thead>
 <tr>
-<th>№</th>
-<th style="text-align: right;">Цельный запрос</th>
-<th style="text-align: right;">Два подзапроса</th>
-<th style="text-align: right;">С переносом общего условия</th>
+<th>ID</th>
+<th style="text-align: right;">Whole query</th>
+<th style="text-align: right;">Two subqueries</th>
+<th style="text-align: right;">Shared constraint copied</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U1 · Рабочий webhook и ключ</td>
+<td>U1 · Production webhook and key</td>
 <td style="text-align: right;">1/2</td>
 <td style="text-align: right;">2/2</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td>U2 · Webhook и ключ для тестового проекта</td>
+<td>U2 · Webhook and key for a test project</td>
 <td style="text-align: right;">2/2</td>
 <td style="text-align: right;">1/2</td>
 <td style="text-align: right;">2/2</td>
 </tr>
 </tbody>
 </table>
-<p>В каждом запуске в таблице ровно восемь оценок. В последнем столбце
-для U2 меняется только один подзапрос. Правила отбора прежние.</p>
-<p><strong>U1. Два места заняла одна задача.</strong> Пользователь подробно спрашивает
-про настройку рабочего webhook и коротко — про рабочий ключ API.
-В общем списке статья про webhook получает 12 баллов, отдельная статья
-про подпись — 7, статья про рабочий ключ — 6. Обе позиции достаются
-первой задаче. При разбиении у каждого раздела своё место, и ключ
-возвращается.</p>
-<p>Посмотрите на тот же общий список ещё раз. Статья про рабочий ключ уже
-в нём лучшая среди статей раздела API. Если оставить цельный текст, но
-взять по первой статье из каждого раздела, в U1 тоже вернутся обе.
-Этот случай показывает ценность места для второй задачи. Сам по себе
-он не доказывает, что нужно переписывать запрос.</p>
-<p><strong>U2. Нужная статья осталась среди кандидатов.</strong> Цельный запрос
-содержит слова «для тестового проекта». Вторая ветка видит только
-«Как получить ключ API?». В её разделе есть оба ключа. Рабочая статья
-набирает 3 балла, тестовая — 2. Поэтому ошибка происходит после выбора
-правильного раздела. В первой ветке условие на месте, и инструкция по
-webhook верна.</p>
-<p>В контрольном режиме повторяем условие только там, где его нет. Поиск
-в первой ветке получает прежний текст. Тестовая статья про ключ
-теперь набирает 5 баллов, рабочая — 4. Сравнение двух вариантов
-разбиения показывает эффект одного изменения: у второй ветки появился
-нужный контекст. Секции, лимиты и функция ранжирования те же.</p>
-<h3 id="carry-query-scope">Как сохранить общее условие</h3>
-<p>В <a href="compare_split.py">коде опыта</a> условие хранится отдельно от текстов
-подзапросов. Для демонстрации известную общую фразу можно дописать
-до знака вопроса.</p>
+<p>Each run spends eight scores. The last column changes only one subquery in U2. The selection rules stay fixed.</p>
+<p><strong>U1. One task takes both slots.</strong> A detailed webhook question dominates a short production-key request. The webhook article scores 12, the signature article 7, and the production key 6. Both top slots go to the webhook task. Splitting gives the key a place. Inspect the same global list again: the production key already ranks highest within its section. A whole query with one slot reserved for each section also works here. U1 demonstrates the value of the reserved slot.</p>
+<p><strong>U2. The required article is still in the candidates.</strong> The whole request says “for a test project.” The second branch just asks how to get an API key. Both keys are in the section, but the production article scores 3 and the test article 2. The first branch keeps its constraint and returns the correct webhook article.</p>
+<p>For the control, copy the constraint only where missing. The first search sees the same text. In the second search the test article now scores 5 and the production article 4. Scope, limit, and ranking have not changed. The new context accounts for the changed selection.</p>
+<h3 id="carry-query-scope">Carrying a Shared Constraint</h3>
+<p>In the <a href="compare_split.py">script</a> we store the constraint separately. For this demonstration, append a known phrase before the trailing punctuation.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">carry_scope</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">scope</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
         <span class="k">return</span> <span class="n">query</span>
     <span class="n">core</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">" .?!"</span><span class="p">)</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">core</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scope</span><span class="si">}{</span><span class="n">query</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">core</span><span class="p">):]</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div>
-<p>Здесь <code>shared_scope</code> вручную помечает условие, которое относится
-к обеим задачам. Функция лишь проверяет, встречается ли эта фраза
-в подзапросе. Область действия из свободного текста она не выводит.
-В прикладном коде среду лучше передать как отдельное поле каждого
-поискового задания. Тогда её можно проверить до получения результатов.
-Если среда задана только для одной задачи, у второй остаётся своё
-значение. Как выбрать действие, когда из запроса это неясно, разберём
-в <a href="../clarification/">главе 4 об уточнении</a>.</p>
-<h3 id="split-query-exercise">Проверьте условие, которое относится к одной задаче</h3>
-<p>Пользователь пишет: «Как настроить webhook для тестового проекта?
-Как получить ключ API в продакшене?» Прежде чем запускать пример,
-запишите две ожидаемые статьи. К какой задаче относится тестовый проект?
-Какой ключ нужен для второй задачи?</p>
-<p>Скопируйте <code>split_cases.json</code> в <code>my_split_cases.json</code>. В U2 измените
-цельный текст <code>query</code> на эти два вопроса. В задаче раздела <code>api</code>
-поставьте <code>query</code> равным «Как получить ключ API в продакшене?» и
-<code>expected_article_id</code> равным <code>api-production</code>. Первую задачу
-оставьте прежней. Для первого прогона сохраните <code>shared_scope</code>.
-Так мы намеренно предложим коду неверное общее условие.</p>
+<p><code>shared_scope</code> is an instructor-provided label. This function checks whether the phrase appears and does not infer its scope from free text. An application can carry an environment as an explicit field on each search request and validate it before retrieving results. If the constraint applies to just one task, the other keeps its own environment. When the request is unclear, see <a href="../clarification/">Chapter 4 on clarifying questions</a>.</p>
+<h3 id="split-query-exercise">Test a Constraint That Applies to Only One Task</h3>
+<p>The user asks: “How do I set up a webhook for a test project? How do I get an API key in production?” Write down the two expected articles. Which task is for testing? Which key belongs in the second answer?</p>
+<p>Copy <code>split_cases.json</code> to <code>my_split_cases.json</code>. For U2 change the whole query to <code>Как настроить webhook для тестового проекта? Как получить ключ API в продакшене?</code>. In the <code>api</code> task, set <code>query</code> to <code>Как получить ключ API в продакшене?</code> and <code>expected_article_id</code> to <code>api-production</code>. Keep the first task unchanged. Leave <code>shared_scope</code> in for the first run to deliberately apply the wrong constraint.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_split.py<span class="w"> </span>--case<span class="w"> </span>U2<span class="w"> </span>--dataset<span class="w"> </span>my_split_cases.json
 </code></pre></div>
-<p>Затем удалите поле <code>shared_scope</code> и повторите команду. Сравните
-тексты подзапросов и статьи, которые они вернули.</p>
+<p>Remove <code>shared_scope</code> and repeat. Compare the subquery texts and selected article IDs.</p>
 <details>
-<summary>Разбор. Почему условие нельзя копировать автоматически</summary>
-<p>Нужны <code>webhook-test</code> и <code>api-production</code>. Обычное разбиение даёт обе
-статьи за восемь оценок. Если считать условие общим, второй подзапрос
-просит ключ одновременно для продакшена и для тестового проекта.
-Учебное ранжирование по словам выбирает <code>api-test</code>, и одна задача
-остаётся незакрытой. После удаления <code>shared_scope</code> этот вариант
-контрольного запуска исчезает, а два явно сформулированных подзапроса
-сохраняют правильные среды.</p>
+<summary>Solution. Why a constraint cannot be copied automatically</summary>
+<p>The correct articles are <code>webhook-test</code> and <code>api-production</code>. The two explicit subqueries find both after eight scores. Treating the test environment as shared asks for a production key and a test key in the same subquery. The ranker picks <code>api-test</code>, leaving one task unanswered. Removing the invalid shared scope removes this control mode while the two explicit subqueries retain their own environments.</p>
 </details>
-<p>Когда нужная статья проигрывает в общей выдаче, попробуйте выделить
-по месту на задачу. Когда она проигрывает внутри раздела, сверьте
-подзапрос с исходными условиями.</p>
+<p>When the right article loses a place in the combined output, try reserving a place per task. When it loses inside its own section, compare the actual subquery with the original constraint.</p>
+<h2 id="task-coverage">How Many Tasks Did the Results Cover?</h2>
+<p>The earlier examples assigned exactly one reference article to each task.
+That makes it easy to trace a particular instruction. A real user may
+accept several articles. One guide may also cover both things they asked for.</p>
+<p>“How do I pay my invoice and get an API key?” The expanded example includes
+separate guides to paying by card or by bank transfer, an API-key article,
+and a setup guide. The setup guide explains card payment and key creation.
+The user did not specify a payment method, so the two individual payment
+articles are <strong>interchangeable for this task</strong>.</p>
+<h3 id="coverage-labels">Label the Tasks Individually</h3>
+<p>Before running the example, label the articles that are sufficient for each
+task. Each marked article supplies a complete answer to that particular
+question.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Accepted articles</th>
+<th>What the articles give the reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pay</code>. Pay the invoice</td>
+<td><code>setup-guide</code>, <code>pay-card</code>, <code>pay-transfer</code></td>
+<td>Each explains a complete way to pay.</td>
+</tr>
+<tr>
+<td><code>key</code>. Get an API key</td>
+<td><code>setup-guide</code>, <code>api-key</code></td>
+<td>Both explain where to create a key.</td>
+</tr>
+</tbody>
+</table>
+<p>One article ID may appear in both rows. Two results in the same row still
+earn one task credit. We do not need a unique article for each task. We
+need at least one sufficient reference for every task.</p>
+<p>The <a href="coverage_cases.json">fixture</a> contains article excerpts, labels, and
+four prepared result lists. It also contains an unrelated password reset
+article called <code>reset-password</code>. We authored the result lists to exercise
+the evaluator. This experiment measures coverage given the output, rather
+than how a ranker produced it. The limit of two articles still applies.</p>
+<p>The <a href="task_coverage.py">code</a> intersects the returned IDs with the accepted IDs
+for each task. It retains the output order in the trace. Coverage is
+independent of that order.</p>
+<div class="highlight"><pre><span></span><code><span class="n">hits</span><span class="p">[</span><span class="n">task</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">article</span> <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">returned</span> <span class="k">if</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">acceptable</span><span class="p">]</span>
+</code></pre></div>
+<p>The report separately lists articles that cover no task. That distinction
+lets us tell an irrelevant result from another valid way to satisfy an
+already covered task.</p>
+<h3 id="run-task-coverage">Check the Four Results</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the commands in that
+folder. The script uses local JSON and the Python standard library.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>task_coverage.py
+python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Returned articles</th>
+<th style="text-align: right;">Tasks covered</th>
+<th>Complete request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>The setup guide</td>
+<td style="text-align: right;">2/2</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Both payment articles</td>
+<td style="text-align: right;">1/2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Card payment and the API key</td>
+<td style="text-align: right;">2/2</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Bank transfer and the API key</td>
+<td style="text-align: right;">2/2</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>C1</strong> both tasks can use <code>setup-guide</code>. It is one article with both
+instructions. In <strong>C2</strong> no result is irrelevant. Both articles help with
+payment, but the key task is listed under <code>uncovered</code>. Counting two
+relevant results would hide the incomplete answer.</p>
+<p>In <strong>C3 and C4</strong>, replacing the card article with bank transfer preserves
+coverage. Checking against a single fixed reference would penalize a valid
+substitution. Coverage here gives no preference to one payment method.
+If the user names a method, the labels need to reflect that constraint.</p>
+<p>This metric asks whether the result contains enough instructions for each
+task. If two articles are <strong>jointly</strong> necessary to answer one task, a list
+of interchangeable articles is insufficient. Label the required parts or
+the acceptable combinations instead. We check claims and their citations
+separately in <a href="../evidence-search/">Chapter 10</a>.</p>
+<h3 id="task-coverage-exercise">When Alternatives Stop Being Interchangeable</h3>
+<p>The user clarifies: “How do I pay my invoice <strong>by card</strong> and get an API key?”
+Before running the example, decide which of C1, C3, and C4 still answer both parts.</p>
+<p>Copy <code>coverage_cases.json</code> to <code>my_coverage.json</code>. Put the new question
+in <code>query</code>. Change <code>accepts</code> for <code>pay</code> to just <code>setup-guide</code> and
+<code>pay-card</code>. Keep the same returned lists and run the evaluation again.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--dataset<span class="w"> </span>my_coverage.json
+</code></pre></div>
+<details>
+<summary>Solution. How the constraint changes coverage</summary>
+<p>C1 and C3 still cover 2/2 tasks. C4 now covers only <code>key</code>. Bank transfer
+does not satisfy the card constraint, so it appears in <code>irrelevant</code>.
+Editing only <code>query</code> would leave the metrics unchanged. The evaluator
+counts from explicit labels and does not infer which articles the user
+would accept.</p>
+</details>
 
 
 
@@ -2015,7 +1995,7 @@ webhook верна.</p>
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -2047,7 +2027,7 @@ webhook верна.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

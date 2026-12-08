@@ -1,0 +1,16 @@
+{
+  "budget": 6,
+  "gate": "grounded",
+  "candidates": [
+    {
+      "gate": "schema",
+      "correct": 4,
+      "cost": 5
+    },
+    {
+      "gate": "grounded",
+      "correct": 5,
+      "cost": 15
+    }
+  ]
+}

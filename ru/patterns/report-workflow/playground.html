@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какой отчёт попал в реестр? — глава 18</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#215d65; text-underline-offset:.18em; }
+    h1,h2,.verdict { color:#1c3539; font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:23ch; }
+    h2 { font-size:1.65rem; margin:1.4rem 0 .6rem; }
+    h3 { font-size:1.08rem; margin:0 0 .45rem; }
+    h4 { margin:1rem 0 .3rem; }
+    p { margin:.4rem 0; max-width:84ch; }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap:.8rem 1rem; margin:1rem 0; padding:1rem; background:#e9efea; border-inline-start:4px solid #537869; }
+    label { display:block; font-weight:650; }
+    select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
+    :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
+    .panel { min-width:0; padding:1rem 1.15rem; background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
+    .panel:nth-child(2) { border-top-color:#487765; }
+    .hint { color:#425d60; font-size:.92rem; }
+    .facts { margin:.65rem 0 .15rem; }
+    .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
+    dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .verdict { font-size:1.55rem; margin:.65rem 0 .25rem; }
+    .bad { color:#8a3525; } .good { color:#24583e; }
+    blockquote { margin:.65rem 0; padding:.55rem .85rem; border-inline-start:3px solid #9aaca3; background:white; white-space:pre-wrap; overflow-wrap:anywhere; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.86rem/1.48 ui-monospace,monospace; }
+    details { margin:.8rem 0; } summary { cursor:pointer; color:#234f50; font-weight:650; }
+    .ledger { padding:0; list-style:none; } .ledger li { border-top:1px solid #dfe5df; padding:.35rem 0; }
+    .ledger li div { display:flex; justify-content:space-between; gap:.3rem 1rem; }
+    .money { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .panel ul { padding-inline-start:1.3rem; }
+    .table-wrap { max-width:100%; overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; font-size:.93rem; }
+    th,td { text-align:left; vertical-align:top; padding:.42rem .5rem; border-bottom:1px solid #c9d4cd; }
+    td.num { font-variant-numeric:tabular-nums; }
+    tr.current { background:#e9efea; }
+    iframe { max-width:100%; }
+    footer { margin-top:1.4rem; }
+    [hidden] { display:none !important; }
+    @media(max-width:46rem) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body><main>
+<header>
+  <a id="back" href="./">← Глава 18. Сочетание паттернов</a>
+  <h1>Какой отчёт попал в реестр?</h1>
+  <p>Дайте двум помощникам одинаковый лимит на запрос. Сверьте, сколько отчётов принято, сколько стоил весь поток и на каком шаге их решения разошлись.</p>
+</header>
+<noscript>Включите JavaScript или <a href="experiment.zip">скачайте эксперимент для Python</a>.</noscript>
+<p id="loading" role="status">Загружаем результаты исполнения…</p>
+<div id="experiment" hidden>
+  <section aria-labelledby="outcomes">
+    <h2 id="outcomes">Итог по всем запросам набора</h2>
+    <div class="controls">
+      <div><label for="split">Набор запросов</label><select id="split"><option value="test">Отложенный</option><option value="dev">Для разработки</option></select></div>
+      <div><label for="budget">Лимит на один запрос, ед.</label><select id="budget"></select></div>
+      <div id="variantWrap" hidden><label for="variant">Вариант для сравнения с базовым</label><select id="variant"></select></div>
+    </div>
+    <p id="frozen" class="hint"></p>
+    <div id="summary" class="grid"></div>
+  </section>
+  <section aria-labelledby="single">
+    <h2 id="single">Путь одного отчёта</h2>
+    <label for="caseId">Запрос из выбранного набора</label><select id="caseId"></select>
+    <blockquote id="request"></blockquote>
+    <p id="goal" class="hint"></p>
+    <div id="detail" class="grid"></div>
+  </section>
+  <section aria-labelledby="ablations">
+    <h2 id="ablations">Что дало каждое изменение</h2>
+    <p id="devNote"></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Сравнение на наборе разработки">
+      <table><thead><tr><th scope="col">Шаги и порог</th><th scope="col">Верных исходов</th><th scope="col">Принято отчётов</th><th scope="col">Расход, ед.</th></tr></thead><tbody id="ablationRows"></tbody></table>
+    </div>
+  </section>
+  <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
+    <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+</div>
+</main><script type="module" src="playground.js"></script></body></html>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как закончить отчёт при сбое источника? · Планирование и исполнение</title>
+  <title>How do you finish a report when a source fails? · Planning and execution</title>
   <style>
     :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
     *, *::before { box-sizing: border-box; }
@@ -47,38 +47,38 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 6. Планирование и исполнение</a>
-  <h1>Как закончить отчёт при сбое источника?</h1>
-  <noscript>Для сравнения в браузере включите JavaScript. Из главы можно скачать пример на Python.</noscript>
-  <p id="status" role="status">Загрузка условий опыта…</p>
+  <a id="back" href="./">← Chapter 6. Planning and execution</a>
+  <h1>How do you finish a report when a source fails?</h1>
+  <noscript>Enable JavaScript to compare the plans in the browser. The chapter also offers a Python example.</noscript>
+  <p id="status" role="status">Loading scenarios…</p>
   <div id="experiment" hidden>
     <blockquote id="request"></blockquote>
     <div class="controls">
-      <label for="caseId">Сценарий<select id="caseId"></select></label>
-      <label for="budget">Лимит чтений на каждый план<select id="budget">
-        <option value="2">2 чтения</option><option value="3" selected>3 чтения</option><option value="4">4 чтения</option>
+      <label for="caseId">Scenario<select id="caseId"></select></label>
+      <label for="budget">Read limit per plan<select id="budget">
+        <option value="2">2 reads</option><option value="3" selected>3 reads</option><option value="4">4 reads</option>
       </select></label>
     </div>
-    <p>Оба плана начинают с одной очереди. Повтор маркетплейса и чтение архива нужны только при неполном отчёте. Ошибка и отклонённая выгрузка тоже расходуют по одному чтению.</p>
+    <p>The plans begin with the same queue. Retrying the marketplace and reading the archive are only needed if the report is incomplete. An error and a rejected extract both cost one read.</p>
     <div class="playback">
-      <button type="button" id="restart">С начала</button>
-      <button type="button" id="next">Следующее чтение</button>
-      <button type="button" id="showAll">До конца</button>
+      <button type="button" id="restart">Restart</button>
+      <button type="button" id="next">Next read</button>
+      <button type="button" id="showAll">Run to the end</button>
       <span role="status" id="progress"></span>
     </div>
     <div class="comparison">
-      <section id="fixed" class="branch" aria-labelledby="fixed-title"><h2 id="fixed-title">Фиксированный план</h2><p class="initial"></p><div class="result"></div><h3>Журнал чтений</h3><ol class="trace"></ol><p class="nextAction"></p></section>
-      <section id="replanned" class="branch" aria-labelledby="replanned-title"><h2 id="replanned-title">План с пересмотром</h2><p class="initial"></p><div class="result"></div><h3>Журнал чтений</h3><ol class="trace"></ol><p class="nextAction"></p></section>
+      <section id="fixed" class="branch" aria-labelledby="fixed-title"><h2 id="fixed-title">Fixed plan</h2><p class="initial"></p><div class="result"></div><h3>Read log</h3><ol class="trace"></ol><p class="nextAction"></p></section>
+      <section id="replanned" class="branch" aria-labelledby="replanned-title"><h2 id="replanned-title">Revisable plan</h2><p class="initial"></p><div class="result"></div><h3>Read log</h3><ol class="trace"></ol><p class="nextAction"></p></section>
     </div>
   </div>
 </main>
 <script type="module">
 const get = id => document.getElementById(id);
 const channels = ['shop','market'];
-const names = {shop:'сайт',market:'маркетплейс',archive:'архив маркетплейса'};
+const names = {shop:'website',market:'marketplace',archive:'marketplace archive'};
 const channelOf = source => source === 'archive' ? 'market' : source;
 const queueText = queue => queue.map(source => names[source]).join(' → ');
-const stopped = {complete:'Оба канала подтверждены.',budget:'Лимит чтений исчерпан.',plan_exhausted:'Разрешённых шагов больше нет.'};
+const stopped = {complete:'Both channels confirmed.',budget:'Read budget exhausted.',plan_exhausted:'No authorized steps remain.'};
 
 function reader(data, scenario) {
   const positions = {shop:0,market:0,archive:0};
@@ -128,15 +128,15 @@ function node(tag,text,className) {
 function explain(step, period) {
   const r = step.response;
   switch (step.reason) {
-    case 'accepted': return `Доставлено ${r.delivered}. Период ${r.period} закрыт, канал подтверждён.`;
-    case 'timeout': return 'Тайм-аут. Источник не прислал данные.';
-    case 'maintenance': return 'Источник сообщил о технических работах. Число доставок неизвестно.';
-    case 'unavailable': return 'Данных от источника получить не удалось.';
-    case 'wrong_period': return `Выгрузка за ${r.period}, нужен ${period}. Число ${r.delivered} отклонено.`;
-    case 'wrong_channel': return `Выгрузка другого канала (${r.channel}). Данные отклонены.`;
-    case 'not_closed': return `Период ${r.period} ещё не закрыт. Данные отклонены.`;
-    case 'invalid_count': return 'Выгрузка содержит некорректное число доставок. Данные отклонены.';
-    default: return 'Ответ источника не удалось разобрать.';
+    case 'accepted': return `Delivered: ${r.delivered}. Period ${r.period} is closed and the channel is confirmed.`;
+    case 'timeout': return 'Timeout. The source returned no data.';
+    case 'maintenance': return 'The source reports maintenance. Delivery count unknown.';
+    case 'unavailable': return 'Could not get data from the source.';
+    case 'wrong_period': return `The extract is for ${r.period}, but we need ${period}. Count ${r.delivered} rejected.`;
+    case 'wrong_channel': return `The extract is for a different channel (${r.channel}). Data rejected.`;
+    case 'not_closed': return `Period ${r.period} is still open. Data rejected.`;
+    case 'invalid_count': return 'The extract has an invalid delivery count. Data rejected.';
+    default: return 'Could not parse the source response.';
   }
 }
 function traceItem(step,period) {
@@ -145,16 +145,16 @@ function traceItem(step,period) {
   entry.dataset.queue = JSON.stringify(step.queue); entry.dataset.revision = step.revision?.reason ?? '';
   entry.dataset.remaining = step.remaining;
   entry.append(node('strong', names[step.source]), node('p',explain(step,period)));
-  if (step.revision) entry.append(node('p',`Архив перенесён перед повтором маркетплейса. Было «${queueText(step.revision.before)}», стало «${queueText(step.queue)}».`,'revision'));
-  const queueInfo = step.queue.length ? `В очереди ${queueText(step.queue)}.` : 'Очередь пуста.';
-  entry.append(node('p',`Остаток бюджета ${step.remaining}. ${queueInfo}`,'queue'));
+  if (step.revision) entry.append(node('p',`Moved the archive before the marketplace retry. Queue changed from “${queueText(step.revision.before)}” to “${queueText(step.queue)}”.`,'revision'));
+  const queueInfo = step.queue.length ? `Queue: ${queueText(step.queue)}.` : 'Queue empty.';
+  entry.append(node('p',`Remaining reads: ${step.remaining}. ${queueInfo}`,'queue'));
   return entry;
 }
 function renderBranch(id, run, n, limit, period) {
   const root = get(id), count = Math.min(n,run.trace.length), trace = run.trace.slice(0,count);
   const finished = count === run.trace.length;
   const list = root.querySelector('.trace'), result = root.querySelector('.result');
-  root.querySelector('.initial').textContent = `Начальный план: ${queueText(run.initial)}.`;
+  root.querySelector('.initial').textContent = `Initial plan: ${queueText(run.initial)}.`;
   list.replaceChildren(...trace.map(step => traceItem(step,period)));
   const known = {};
   for (const step of trace) if (step.reason === 'accepted') known[channelOf(step.source)] = {source:step.source,delivered:step.response.delivered};
@@ -162,37 +162,46 @@ function renderBranch(id, run, n, limit, period) {
   const amount = Object.keys(known).length ? Object.values(known).reduce((sum,item) => sum + item.delivered,0) : null;
   const status = !finished ? 'running' : amount === null ? 'unavailable' : missing.length ? 'partial' : 'full';
   const full = status === 'full';
-  const heading = !finished ? 'Сбор данных' : full ? `Итого по двум каналам — ${amount}` : status === 'partial' ? 'Частичный отчёт' : 'Нет подтверждённых данных';
+  const heading = !finished ? 'Collecting data' : full ? `Combined total: ${amount}` : status === 'partial' ? 'Partial report' : 'No confirmed data';
   result.dataset.status = status; result.dataset.total = full ? amount : ''; result.dataset.subtotal = amount ?? ''; result.dataset.stop = finished ? run.stop : '';
   const ledger = node('ul',null,'ledger');
   for (const channel of channels) {
     const item = node('li'); item.dataset.channel = channel;
     const evidence = known[channel];
-    item.append(node('strong',names[channel][0].toUpperCase()+names[channel].slice(1)),document.createTextNode(evidence ? ` — ${evidence.delivered} (источник: ${names[evidence.source]})` : ' — нет подтверждения'));
+    item.append(node('strong',names[channel][0].toUpperCase()+names[channel].slice(1)),document.createTextNode(evidence ? ` — ${evidence.delivered} (source: ${names[evidence.source]})` : ' — unconfirmed'));
     item.dataset.source = evidence?.source ?? ''; item.dataset.delivered = evidence?.delivered ?? ''; ledger.append(item);
   }
   result.replaceChildren(node('strong',heading,'figure'),ledger);
   if (finished && !full) {
-    if (amount !== null) result.append(node('p',`Подытог по подтверждённым каналам — ${amount}.`));
-    result.append(node('p',`Общее число не установлено. Нет данных: ${missing.map(key=>names[key]).join(', ')}.`));
+    if (amount !== null) result.append(node('p',`Subtotal for confirmed channels: ${amount}.`));
+    result.append(node('p',`Combined total unknown. Missing data: ${missing.map(key=>names[key]).join(', ')}.`));
   }
-  result.append(node('p',`Потрачено чтений: ${count} из ${limit}.${finished ? ` ${stopped[run.stop]}` : ''}`,'budgetLine'));
+  result.append(node('p',`Reads used: ${count} of ${limit}.${finished ? ` ${stopped[run.stop]}` : ''}`,'budgetLine'));
   const queue = trace.at(-1)?.queue ?? run.initial;
-  root.querySelector('.nextAction').textContent = finished ? '' : `Следующее чтение: ${names[queue[0]]}.`;
+  root.querySelector('.nextAction').textContent = finished ? '' : `Next read: ${names[queue[0]]}.`;
 }
+const titleInEnglish = {
+  'Оба источника доступны': 'Both sources are available',
+  'После тайм-аута приходит ответ': 'A retry gets a response after a timeout',
+  'Техработы, июньский архив готов': 'Maintenance, June archive available',
+  'Техработы, в архиве только май': 'Maintenance, archive still holds May',
+  'Источник вернулся раньше, чем ожидали': 'The source recovered earlier than expected',
+};
+
 async function start() {
   const response = await fetch('scenarios.json');
   if (!response.ok) throw Error(`HTTP ${response.status}`);
   const data = await response.json();
   const selector = get('caseId'), budget = get('budget');
-  selector.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${item.title}`,item.id)));
-  selector.value = 'P3'; get('request').textContent = data.request;
+  selector.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${titleInEnglish[item.title] ?? item.title}`,item.id)));
+  selector.value = 'P3'; get('request').textContent = data.request === 'Сколько заказов доставили в июне по сайту и маркетплейсу вместе? Покажи вклад каждого канала.'
+    ? 'How many June deliveries did the website and marketplace handle in total? Show each channel’s contribution.' : data.request;
   let current = 0, last = 0, runs;
   function draw() {
     for (const [id,run] of Object.entries(runs)) renderBranch(id,run,current,Number(budget.value),data.period);
     get('restart').disabled = current === 0;
     get('next').disabled = get('showAll').disabled = current === last;
-    get('progress').textContent = `Шаг ${current} из ${last}${current === last ? ' · Опыт завершён.' : ''}`;
+    get('progress').textContent = `Step ${current} of ${last}${current === last ? ' · Experiment complete.' : ''}`;
   }
   function reset() {
     const scenario = data.cases.find(item => item.id === selector.value), limit = Number(budget.value);
@@ -205,7 +214,7 @@ async function start() {
   get('showAll').addEventListener('click',()=>{current=last;draw()});
   reset(); get('status').hidden = true; get('experiment').hidden = false;
 }
-start().catch(error => {get('status').textContent = `Не удалось загрузить опыт (${error.message}). Архив для запуска без сети доступен в главе.`;});
+start().catch(error => {get('status').textContent = `Could not load the experiment (${error.message}). An offline archive is available in the chapter.`;});
 </script>
 </body>
 </html>

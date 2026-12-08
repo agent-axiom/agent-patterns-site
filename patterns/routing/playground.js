@@ -3,21 +3,21 @@
 
   const byId = id => document.getElementById(id);
   const modes = new Map([
-    ['full', 'Вся база'],
-    ['first_rule', 'Первое совпадение'],
-    ['ambiguity_fallback', 'Все словари'],
+    ['full', 'Full help center'],
+    ['first_rule', 'First match'],
+    ['ambiguity_fallback', 'All dictionaries'],
   ]);
   const groups = new Map([
-    ['negation', 'Отрицания'],
-    ['synonym', 'Синонимы и переформулировки'],
-    ['two_topics', 'Две задачи в одном сообщении'],
+    ['negation', 'Negation'],
+    ['synonym', 'Synonyms and rephrasing'],
+    ['two_topics', 'Two tasks in one request'],
   ]);
   const routeReasons = {
-    first_match: 'Сработал первый подходящий словарь.',
-    single: 'Совпал один словарь.',
-    unknown: 'Совпадений со словарями нет, поэтому поиск вернулся ко всей базе.',
-    ambiguous: 'Подошли несколько разделов, поэтому поиск вернулся ко всей базе.',
-    full: 'Вся база передана в поиск.',
+    first_match: 'The first matching dictionary selected the section.',
+    single: 'One dictionary matched.',
+    unknown: 'No dictionary matched, so search fell back to the full help center.',
+    ambiguous: 'Several sections matched, so search fell back to the full help center.',
+    full: 'Search received the whole help center.',
   };
   const select = byId('case-select');
   const radioButtons = [...document.querySelectorAll('input[name="mode"]')];
@@ -26,7 +26,7 @@
   let dataset;
 
   function articleTitle(id) {
-    return id ? articles.get(id).title : 'Ничего не найдено';
+    return id ? articles.get(id).title : 'No result';
   }
 
   function showTrace(id, label, content) {
@@ -36,22 +36,22 @@
   }
 
   function rulesTrace(item, result) {
-    if (!result.rules_checked) return 'Словари разделов пропущены.';
+    if (!result.rules_checked) return 'Section dictionaries were skipped.';
     const checks = dataset.routes.slice(0, result.rules_checked).map((rule, index) => {
       const name = collections.get(rule.collection_id).title;
       const matches = item.rule_matches[index];
       return matches.length
         ? `«${name}» — ${matches.map(word => `«${word}»`).join(', ')}`
-        : `«${name}» — нет совпадений`;
+        : `«${name}» — no match`;
     });
-    const stopped = result.rules_checked < dataset.routes.length ? ' Остальные словари не проверялись.' : '';
+    const stopped = result.rules_checked < dataset.routes.length ? ' The remaining dictionaries were skipped.' : '';
     return checks.join(' • ') + '.' + stopped;
   }
 
   function scopeTrace(result) {
-    if (!result.route) return `${routeReasons[result.route_reason]} Статей для сравнения — ${result.articles_scored}.`;
+    if (!result.route) return `${routeReasons[result.route_reason]} Articles scored: ${result.articles_scored}.`;
     const name = collections.get(result.route).title;
-    return `${routeReasons[result.route_reason]} Поиск ограничен разделом «${name}». Статей для сравнения — ${result.articles_scored} из ${articles.size}.`;
+    return `${routeReasons[result.route_reason]} Search is limited to “${name}.” Articles scored: ${result.articles_scored} of ${articles.size}.`;
   }
 
   function appendRow(tbody, values, rowHeader) {
@@ -72,21 +72,21 @@
     const expected = articles.get(item.expected_article_id);
     const ranked = item.ranking.filter(entry => !result.route || articles.get(entry.id).collection === result.route);
     byId('query').textContent = `«${item.query}»`;
-    showTrace('rules-trace', 'Проверка словарей.', rulesTrace(item, result));
-    showTrace('scope-trace', 'Набор статей.', scopeTrace(result));
+    showTrace('rules-trace', 'Dictionary checks.', rulesTrace(item, result));
+    showTrace('scope-trace', 'Candidate articles.', scopeTrace(result));
     const winner = ranked.find(entry => entry.id === result.article_id);
     const choice = winner
-      ? `Выбрана статья «${articleTitle(result.article_id)}». Совпавшие слова — ${winner.words.map(word => `«${word}»`).join(', ')}.`
-      : 'Ни у одной из оценённых статей нет общих слов с запросом. Поиск вернул пустой ответ.';
-    showTrace('search-trace', 'Поиск по тексту.', choice);
+      ? `Selected “${articleTitle(result.article_id)}.” Shared words: ${winner.words.map(word => `«${word}»`).join(', ')}.`
+      : 'None of the scored articles shared a word with the query. No article was returned.';
+    showTrace('search-trace', 'Text search.', choice);
     const outcome = byId('outcome');
     if (result.matches_expected) {
-      outcome.textContent = `Совпало с разметкой. Для следующего шага нужна статья «${expected.title}».`;
+      outcome.textContent = `Matches the label. The next step calls for “${expected.title}.”`;
     } else if (!result.expected_in_candidates) {
       const section = collections.get(expected.collection).title;
-      outcome.textContent = `Статья «${expected.title}» потерялась при выборе раздела. Она осталась в разделе «${section}», и поиск не сравнивал её с запросом.`;
+      outcome.textContent = `Routing excluded “${expected.title}.” Search did not score the article because it belongs to “${section}.”`;
     } else {
-      outcome.textContent = `Нужная статья «${expected.title}» попала в набор. Ошибка возникла при сравнении текстов.`;
+      outcome.textContent = `“${expected.title}” was among the candidates. The miss occurred during ranking.`;
     }
     outcome.dataset.outcome = result.matches_expected ? 'correct' : 'miss';
 
@@ -94,7 +94,7 @@
     candidates.replaceChildren();
     ranked.forEach((entry, index) => {
       const title = articleTitle(entry.id);
-      const name = entry.id === item.expected_article_id ? `${title} (по разметке)` : title;
+      const name = entry.id === item.expected_article_id ? `${title} (expected)` : title;
       const score = entry.words.length ? `${entry.words.length} · ${entry.words.join(', ')}` : '0';
       const row = appendRow(candidates, [index + 1, name, score], 1);
       if (entry.id === result.article_id) row.dataset.winner = '';

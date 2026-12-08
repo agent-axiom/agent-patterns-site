@@ -1,0 +1,25 @@
+{
+  "snapshot": "2026-05-15",
+  "definitions": {
+    "return_rate": {
+      "version": "v1",
+      "description": "Доля доставленных в выбранном месяце заказов, по которым к дате среза зарегистрирован возврат. Каждый заказ учитывается один раз.",
+      "numerator": "returned",
+      "denominator": "delivered",
+      "unit_id": "percent"
+    }
+  },
+  "units": {"percent": {"symbol": "%", "multiplier": 100, "decimals": 1}},
+  "rows": [
+    {"period": "2026-02", "channel": "Сайт", "placed": 100, "delivered": 80, "returned": 4},
+    {"period": "2026-02", "channel": "Маркетплейс", "placed": 25, "delivered": 20, "returned": 6},
+    {"period": "2026-03", "channel": "Сайт", "placed": 12, "delivered": 0, "returned": 0},
+    {"period": "2026-03", "channel": "Маркетплейс", "placed": 3, "delivered": 0, "returned": 0}
+  ],
+  "cases": [
+    {"id":"M1", "question":"Какова доля возвратов за февраль 2026 года по всем каналам вместе?", "period":"2026-02", "group_by":"total"},
+    {"id":"M2", "question":"Какова доля возвратов отдельно по сайту и маркетплейсу за февраль 2026 года?", "period":"2026-02", "group_by":"channel"},
+    {"id":"M3", "question":"Какова общая доля возвратов за март 2026 года?", "period":"2026-03", "group_by":"total"},
+    {"id":"M4", "question":"Какова общая доля возвратов за апрель 2026 года?", "period":"2026-04", "group_by":"total"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "record": {
+    "cohort": "returns-two-months",
+    "table": {
+      "before": {"orders": 500, "returns": 10},
+      "after": {"orders": 500, "returns": 20}
+    },
+    "draft": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки»."
+  },
+  "cases": [
+    {"id": "S1", "source": null},
+    {
+      "id": "S2",
+      "source": {
+        "id": "registry-s2",
+        "cohort": "returns-two-months",
+        "complete": true,
+        "before": {"packaging": 2, "other": 8},
+        "after": {"packaging": 12, "other": 8}
+      }
+    },
+    {
+      "id": "S3",
+      "source": {
+        "id": "registry-s3",
+        "cohort": "returns-two-months",
+        "complete": true,
+        "before": {"packaging": 2, "other": 8},
+        "after": {"packaging": 2, "other": 18}
+      }
+    }
+  ]
+}

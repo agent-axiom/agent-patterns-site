@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/planning/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>6. Планирование и исполнение - Паттерны проектирования ИИ-агентов</title>
+        <title>6. Planning and Execution - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#6" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              6. Планирование и исполнение
+              6. Planning and Execution
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/planning/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -518,7 +548,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -536,7 +566,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -548,7 +578,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -557,7 +587,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -565,7 +595,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один план на старте
+        One plan at the start
       
     </span>
   </a>
@@ -576,7 +606,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как одно наблюдение меняет отчёт
+        How one observation changes the report
       
     </span>
   </a>
@@ -587,7 +617,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда можно показать частичный результат
+        When to show a partial result
       
     </span>
   </a>
@@ -598,7 +628,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сравнение на пяти сценариях
+        Compare the strategies on five scenarios
       
     </span>
   </a>
@@ -609,19 +639,19 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и проверка одной гипотезы
+        Run the experiment and test one hypothesis
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Запуск и проверка одной гипотезы">
+    <nav class="md-nav" aria-label="Run the experiment and test one hypothesis">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#third-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Предскажите третье чтение
+        Predict the third read
       
     </span>
   </a>
@@ -637,7 +667,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда пересматривать план
+        When to revise a plan
       
     </span>
   </a>
@@ -667,7 +697,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -695,7 +725,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -723,7 +753,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -751,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -779,7 +809,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -807,7 +837,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -835,7 +865,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -863,7 +893,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -891,7 +921,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -919,7 +949,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -947,7 +977,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -975,7 +1005,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1010,7 +1040,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1036,7 +1066,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1045,7 +1075,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1053,7 +1083,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Один план на старте
+        One plan at the start
       
     </span>
   </a>
@@ -1064,7 +1094,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как одно наблюдение меняет отчёт
+        How one observation changes the report
       
     </span>
   </a>
@@ -1075,7 +1105,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда можно показать частичный результат
+        When to show a partial result
       
     </span>
   </a>
@@ -1086,7 +1116,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сравнение на пяти сценариях
+        Compare the strategies on five scenarios
       
     </span>
   </a>
@@ -1097,19 +1127,19 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск и проверка одной гипотезы
+        Run the experiment and test one hypothesis
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Запуск и проверка одной гипотезы">
+    <nav class="md-nav" aria-label="Run the experiment and test one hypothesis">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#third-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Предскажите третье чтение
+        Predict the third read
       
     </span>
   </a>
@@ -1125,7 +1155,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда пересматривать план
+        When to revise a plan
       
     </span>
   </a>
@@ -1149,46 +1179,46 @@
 
 
 
-<h1 id="6">Глава 6. Планирование и исполнение</h1>
-<p>«Сколько заказов доставили в июне по сайту и маркетплейсу вместе? Покажи вклад каждого канала». Журнал сайта вернул 64. Вместо ответа от маркетплейса пришло сообщение о технических работах. У помощника осталось одно чтение. Потратить его на вторую попытку или открыть архив?</p>
-<p>Допустим, в архиве лежит закрытый июньский отчёт по маркетплейсу с 36 доставками. Тогда обращение к архиву даст полный ответ — 64 заказа через сайт, 36 через маркетплейс, всего 100. Но помощник узнает месяц и число только после чтения файла. Если там ещё май, последнее чтение потрачено, а июньский итог по-прежнему неизвестен. На этом выборе и сравним два способа исполнения плана.</p>
-<h2 id="_1">Один план на старте</h2>
-<p>В <a href="../composite-tool/">главе 5</a> мы объединяли несколько операций в один инструмент для расчёта показателя. Здесь запрос и показатель уже согласованы, а выбор дальнейших действий зависит от того, что удастся прочитать. Разделим три обязанности. <strong>Планировщик</strong> задаёт очередь действий. <strong>Исполнитель</strong> обращается к следующему источнику и записывает его ответ. <strong>Сборщик отчёта</strong> решает по принятым данным, можно ли вывести общий итог. Смена порядка чтений не меняет правил расчёта.</p>
-<p>Обе стратегии начинают с одной очереди:</p>
+<h1 id="6">Chapter 6. Planning and execution</h1>
+<p>“How many orders did we deliver in June across the website and marketplace combined? Show each channel's contribution.” The website log returns 64. The marketplace replies with a maintenance notice. The assistant has one read left. Should it spend it on a second attempt or open the archive?</p>
+<p>Suppose the archive holds a closed June report for the marketplace with 36 deliveries. That would give a complete answer: 64 orders through the website, 36 through the marketplace, 100 in all. But the assistant won't know the month or count until it reads the file. If the archive still holds May, the last read is spent and the June total is still unknown. We'll compare two ways to execute a plan on exactly that decision.</p>
+<h2 id="_1">One plan at the start</h2>
+<p>In <a href="../composite-tool/">Chapter 5</a> we combined several operations in one tool that calculated a metric. Here the request and metric are already agreed, and further actions depend on what we can read. Separate three responsibilities. The <strong>planner</strong> puts actions in a queue. The <strong>executor</strong> calls the next source and records what it returns. The <strong>report assembler</strong> decides from accepted data whether it can publish a combined total. Changing the order of the reads leaves the calculation rules intact.</p>
+<p>Both strategies begin with the same queue.</p>
 <table>
 <thead>
 <tr>
-<th>По порядку</th>
-<th>Действие</th>
-<th>Зачем оно в плане</th>
+<th>Order</th>
+<th>Action</th>
+<th>Purpose in the plan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Прочитать журнал сайта</td>
-<td>Получить июньские доставки сайта</td>
+<td>Read the website log</td>
+<td>Get June website deliveries</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Прочитать журнал маркетплейса</td>
-<td>Получить июньские доставки второго канала</td>
+<td>Read the marketplace log</td>
+<td>Get June deliveries for the other channel</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Повторить запрос к маркетплейсу</td>
-<td>Дать источнику ещё одну попытку после сбоя</td>
+<td>Retry the marketplace request</td>
+<td>Give the source a second attempt after a failure</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Открыть архив маркетплейса</td>
-<td>Попробовать получить тот же показатель из закрытой выгрузки</td>
+<td>Open the marketplace archive</td>
+<td>Try to get the same metric from a closed extract</td>
 </tr>
 </tbody>
 </table>
-<p>Третий и четвёртый шаги — запасные. Как только подтверждены оба канала, исполнитель останавливается. По умолчанию на выполнение каждого плана отведено <strong>три обращения</strong>. Тайм-аут, сообщение о техработах и чтение файла за чужой месяц расходуют по одному обращению, как и успешный запрос. Четвёртый пункт может остаться на бумаге.</p>
-<p><strong>Фиксированный план</strong> сохраняет порядок. После первой неудачи у маркетплейса он сначала пробует тот же источник ещё раз. <strong>План с пересмотром</strong> учитывает вид ответа. Если истёк срок ожидания (<code>timeout</code>), он оставляет повтор на первом месте. Если источник сообщил о техработах (<code>maintenance</code>), планировщик ставит архив перед повтором. Если прямой источник недоступен или прислал непригодную запись, действует то же правило перехода к архиву. Уже полученные 64 доставки сайта сохраняются. Меняется только ещё не выполненная часть работы.</p>
-<p>Эту границу можно увидеть прямо в коде. Функция <code>revise</code> получает имя прочитанного источника, результат проверки и оставшуюся очередь. У неё нет доступа к содержимому архива или к тому, чем закончится повтор. В распакованном примере попробуйте вызвать её отдельно:</p>
+<p>Steps three and four are fallbacks. As soon as both channels are confirmed, the executor stops. By default, each plan gets <strong>three reads</strong>. A timeout, maintenance notice, and file from the wrong month each cost one read, just like a successful request. The fourth action may remain on paper.</p>
+<p>A <strong>fixed plan</strong> keeps its order. After the first marketplace failure, it tries the same source again. A <strong>revisable plan</strong> considers the kind of response. A timeout (<code>timeout</code>) keeps the retry next. A maintenance notice (<code>maintenance</code>) moves the archive ahead of the retry. The same rule moves to the archive if the direct source is unavailable or returns an unusable record. The 64 deliveries already obtained from the website are retained. The change only affects work that has yet to run.</p>
+<p>This boundary is visible in the code. <code>revise</code> receives the name of the source just read, the validation result, and the remaining queue. It doesn't see the archive's contents or the retry outcome. Try calling it in the extracted example.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">revise</span>
 
 <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">]</span>
@@ -1199,102 +1229,102 @@
 <span class="k">assert</span> <span class="n">after_maintenance</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"archive"</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">]</span>
 <span class="k">assert</span> <span class="n">change</span><span class="p">[</span><span class="s2">"before"</span><span class="p">]</span> <span class="o">==</span> <span class="n">pending</span>
 </code></pre></div>
-<p>Перестановка оставляет повтор доступным. Состоится ли он, зависит от остатка бюджета и от того, даст ли чтение архива пригодную запись.</p>
-<h2 id="_2">Как одно наблюдение меняет отчёт</h2>
-<p>Откройте сценарий P3 с лимитом три и проследите за третьим чтением. <a href="playground.html">Запустить сравнение в браузере</a></p>
+<p>The reordered queue still contains the retry. Whether it happens depends on the remaining budget and whether the archive yields a usable record.</p>
+<h2 id="_2">How one observation changes the report</h2>
+<p>Open P3 with a budget of three and follow the third read. The interactive labels and trace use the original Russian fixture. <a href="playground.html">Run the comparison in the browser</a></p>
 <table>
 <thead>
 <tr>
-<th>Момент</th>
-<th>Фиксированный план</th>
-<th>План с пересмотром</th>
+<th>Point in the run</th>
+<th>Fixed plan</th>
+<th>Revisable plan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>После первого чтения</td>
-<td>Сайт подтвердил 64. Осталось два чтения.</td>
-<td>Те же 64 и те же два чтения.</td>
+<td>After the first read</td>
+<td>The website confirmed 64. Two reads remain.</td>
+<td>The same 64 and two remaining reads.</td>
 </tr>
 <tr>
-<td>После второго чтения</td>
-<td>Маркетплейс сообщил о техработах. Следующий шаг — повторить запрос.</td>
-<td>То же сообщение. Планировщик переносит архив на следующее место.</td>
+<td>After the second read</td>
+<td>The marketplace reports maintenance. The next step is a retry.</td>
+<td>The same notice arrives. The planner moves the archive to the front of the queue.</td>
 </tr>
 <tr>
-<td>Третье чтение</td>
-<td>Снова техработы. Бюджет исчерпан.</td>
-<td>Архив вернул закрытый июньский отчёт по маркетплейсу — 36.</td>
+<td>Third read</td>
+<td>Maintenance again. The budget is exhausted.</td>
+<td>The archive returns a closed June marketplace report with 36 deliveries.</td>
 </tr>
 <tr>
-<td>Что увидит читатель отчёта</td>
-<td>«Сайт — 64. Данные маркетплейса отсутствуют. Общий итог неизвестен».</td>
-<td>«Сайт — 64, маркетплейс — 36 по архиву. Всего — 100».</td>
+<td>What the reader sees</td>
+<td>“Website: 64. Marketplace data missing. Combined total unknown.”</td>
+<td>“Website: 64. Marketplace: 36 from the archive. Total: 100.”</td>
 </tr>
 </tbody>
 </table>
-<p>Теперь выберите <strong>P5</strong>, сохранив лимит. До третьего чтения видимая история прежняя: сайт вернул 64, маркетплейс сообщил о техработах. Но при следующем прямом запросе источник уже отвечает, а в архиве лежит май. Фиксированный план получает 36 из журнала и завершает отчёт. Пересмотр приводит к чтению майского архива, который приходится отклонить. Планировщик принимал решение по одному и тому же сигналу в P3 и P5. Сигнал оказался полезной подсказкой в первом случае и неудачной во втором.</p>
-<p>Именно эту зависимость следующего действия от наблюдения иллюстрирует работа <em>ReAct</em> на шкале во введении. В пяти сценариях основные журналы отвечают данными, тайм-аутом или сообщением о техработах, а запасных действий всего два. Поэтому для воспроизводимости планировщик реализован обычным кодом. Каждый прогон исполняет правила заново, без модели и ключей API. <a href="https://arxiv.org/abs/2210.03629">Исследование ReAct</a> · <a href="experiment.py">Код эксперимента</a></p>
+<p>Now select <strong>P5</strong> and keep the budget. The observable history before the third read is the same. The website returned 64 and the marketplace reported maintenance. But the direct source recovers in time to respond to the retry, while the archive holds May. The fixed plan gets 36 from the log and finishes. Revising the plan leads to a May record that has to be rejected. The planner sees the same signal in P3 and P5. It turns out to be useful in the first case and misleading in the second.</p>
+<p>Choosing the next action based on an observation is what <em>ReAct</em> illustrates on the timeline in the introduction. In our five scenarios, primary logs respond with data, a timeout, or maintenance, and there are only two fallback actions. For reproducibility, the planner is implemented as ordinary code. Each run executes the rules again without a model or API keys. <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a> · <a href="experiment.py">Experiment code</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/planning.svg"><img alt="В P3 после ответа сайта и техработ у маркетплейса остаётся одно чтение. Фиксированный план повторяет запрос и сообщает только 64 доставки сайта. План с пересмотром открывает июньский архив и добавляет 36 доставок маркетплейса. Итог равен 100." src="../../assets/figures/planning.svg" /></a></p>
+<p><a href="../../assets/figures/planning.svg"><img alt="In P3, one read remains after the website response and marketplace maintenance message. The fixed plan retries and reports only the website's 64 deliveries. The revisable plan opens the June archive and adds 36 marketplace deliveries, for a total of 100." src="../../assets/figures/planning.svg" /></a></p>
 </div>
-<figcaption>В P3 всё решает третье чтение. В P5 прямой источник уже восстановился, а архив хранит данные за май. При том же сигнале полный отчёт даёт повтор запроса. <span class="diagram-files"><a href="../../assets/figures/planning.svg">Увеличить схему</a> · <a download="planning.excalidraw" href="../../assets/figures/planning.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>The third read decides P3. In P5 the direct source has recovered while the archive contains May's numbers. With the same signal, the retry is what produces a complete report. <span class="diagram-files"><a href="../../assets/figures/planning.svg">Enlarge diagram</a> · <a download="planning.excalidraw" href="../../assets/figures/planning.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_3">Когда можно показать частичный результат</h2>
-<p>Архив представляет тот же канал, что и основной журнал маркетплейса. Для принятия записи проверяем канал, отчётный месяц, отметку закрытия периода и число доставок. Число должно быть целым и неотрицательным. Подтверждённый ноль — полноценное значение. После сбоя вместо числа остаётся пропуск. На каждый канал сохраняем одно подтверждённое значение вместе с названием источника.</p>
-<p>В P4 архив отвечает без ошибки и возвращает 31. Это число за <strong>май</strong>. Если подставить его в июнь, получится правдоподобный итог <code>64 + 31 = 95</code>. Проверка периода отбрасывает запись. В результате остаётся строка сайта с 64 доставками и явная пометка об отсутствующем маркетплейсе. В машиночитаемом отчёте <code>subtotal</code> равен 64, а <code>total</code> равен <code>null</code>.</p>
-<p>Такой отчёт полезен оператору, который может сверить свой канал, пока коллеги ждут выгрузку. Для общей цифры в месячном обзоре требуется покрытие обоих каналов. Если не подтверждён ни один, сборщик оставляет пустыми и общий итог, и сумму по известным каналам. Решение о полноте можно проверить независимо от того, какой маршрут выбрал планировщик.</p>
-<h2 id="_4">Сравнение на пяти сценариях</h2>
-<p>Во всех пяти сценариях запрос одинаков. Для каждой стратегии имитатор начинает сценарий сначала. Два запуска получают одинаковый ответ на первое чтение одного источника и одинаковый ответ на его второе чтение, если до него дойдут. При выборе следующего действия планировщик видит только уже полученные ответы. <a href="scenarios.json">Данные и ответы источников</a></p>
+<h2 id="_3">When to show a partial result</h2>
+<p>The archive represents the same channel as the primary marketplace log. To accept an entry, check its channel, reporting month, period closure, and delivery count. The count must be a nonnegative integer. A confirmed zero is a valid value. A failure leaves the count missing. For each channel, keep one confirmed value and the name of its source.</p>
+<p>In P4 the archive responds successfully with 31, but this count is for <strong>May</strong>. Adding it to the June data would produce the plausible total <code>64 + 31 = 95</code>. The month check rejects the record. The resulting report shows the website's 64 and explicitly marks the marketplace count as missing. In the machine-readable report, <code>subtotal</code> is 64 and <code>total</code> is <code>null</code>.</p>
+<p>This report helps an operator check their own channel while colleagues wait for an export. The combined figure in the monthly summary requires both channels. If no channel is confirmed, the assembler leaves both the combined total and the known-channel subtotal empty. Completeness can be checked independently of the path the planner chose.</p>
+<h2 id="_4">Compare the strategies on five scenarios</h2>
+<p>The request is identical across all five scenarios. The simulator starts each scenario from the beginning for each strategy. The two runs get the same response on the first read from a source and the same response on its second read if they reach it. At each decision, the planner sees only the responses it has received. <a href="scenarios.json">Scenario data and source responses</a></p>
 <table>
 <thead>
 <tr>
-<th>Сценарий при лимите 3</th>
-<th>Фиксированный план</th>
-<th>План с пересмотром</th>
+<th>Scenario with budget 3</th>
+<th>Fixed plan</th>
+<th>Revisable plan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P1. Оба журнала доступны</td>
-<td>Полный, 2 чтения</td>
-<td>Полный, 2 чтения</td>
+<td>P1. Both logs are available</td>
+<td>Complete, 2 reads</td>
+<td>Complete, 2 reads</td>
 </tr>
 <tr>
-<td>P2. После тайм-аута повтор успешен</td>
-<td>Полный, 3</td>
-<td>Полный, 3</td>
+<td>P2. Retry succeeds after a timeout</td>
+<td>Complete, 3</td>
+<td>Complete, 3</td>
 </tr>
 <tr>
-<td>P3. Техработы продолжаются, в архиве июнь</td>
-<td>Частичный, 3</td>
-<td>Полный, 3</td>
+<td>P3. Maintenance continues, archive has June</td>
+<td>Partial, 3</td>
+<td>Complete, 3</td>
 </tr>
 <tr>
-<td>P4. Техработы продолжаются, в архиве май</td>
-<td>Частичный, 3</td>
-<td>Частичный, 3</td>
+<td>P4. Maintenance continues, archive has May</td>
+<td>Partial, 3</td>
+<td>Partial, 3</td>
 </tr>
 <tr>
-<td>P5. Основной источник восстановился, в архиве май</td>
-<td>Полный, 3</td>
-<td>Частичный, 3</td>
+<td>P5. Primary source recovers, archive has May</td>
+<td>Complete, 3</td>
+<td>Partial, 3</td>
 </tr>
 </tbody>
 </table>
-<p>В обеих колонках <strong>три полных отчёта из пяти и 14 чтений</strong>. За одинаковым счётом стоят разные исходы. Пересмотр помог в P3 и помешал в P5. В P4 даже два одинаковых частичных отчёта получены разными путями. Один исполнитель исчерпал бюджет на прямых запросах, другой успел выяснить, почему архив не подходит. Для следующей смены это полезная запись в журнале выполнения.</p>
-<p>Увеличьте лимит до четырёх. В P3 фиксированный план успеет открыть архив, а в P5 у пересмотренного плана останется повторный запрос. Обе стратегии теперь завершают четыре отчёта из пяти. В P4 четвёртая попытка не добавит июньских данных. Снижение лимита до двух даёт другую границу — обе стратегии успевают подготовить полный отчёт только в P1. В журнале стоит различать запланированный шаг и состоявшееся чтение, иначе легко приписать помощнику данные из архива, до которого он не дошёл.</p>
-<h2 id="_5">Запуск и проверка одной гипотезы</h2>
-<p>Распакуйте <a href="experiment.zip">пример для Python</a> и выполните команды в его папке. Достаточно Python 3.12 и стандартной библиотеки. Без параметров программа печатает сравнение, с <code>--case</code> можно прочитать журнал одного случая, а <code>--json</code> сохраняет результат каждого чтения и оставшуюся очередь в удобном для проверки виде.</p>
+<p>Both columns show <strong>three complete reports out of five and 14 reads</strong>. The aggregate hides different outcomes. Revision helps in P3 and hurts in P5. In P4, even two identical partial reports come from different paths. One executor spends the budget on direct requests. The other learns why the archive won't work. The execution log gives the next shift useful information.</p>
+<p>Raise the limit to four. In P3, the fixed plan has time to open the archive, and in P5, the revised plan has budget left for a retry. Both strategies now complete four reports out of five. A fourth attempt in P4 adds no June data. Lowering the limit to two shows a different boundary. Both strategies produce a complete report only in P1. The log should distinguish a planned action from a completed read so the assistant doesn't get credit for archive data it never reached.</p>
+<h2 id="_5">Run the experiment and test one hypothesis</h2>
+<p>Extract the <a href="experiment.zip">Python example</a> and run these commands in its directory. Python 3.12 and the standard library are enough. With no arguments the program prints the comparison. With <code>--case</code> it traces one case. <code>--json</code> records each read and remaining queue in a form you can inspect.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
 </code></pre></div>
-<h3 id="third-read">Предскажите третье чтение</h3>
-<p>Изменим одно наблюдение в P5. Сайт подтвердил 64 доставки. Следующий запрос, к журналу маркетплейса, завершился тайм-аутом (<code>timeout</code>). В исходном P5 на этом шаге приходило сообщение о техработах (<code>maintenance</code>). У каждой стратегии осталось одно из трёх чтений. Ответ на повторный запрос и содержимое архива в сценарии прежние.</p>
-<p>Какой источник каждый исполнитель прочитает третьим — журнал маркетплейса или архив? Запишите два прогноза, по одному для фиксированного плана и для плана с пересмотром. Для второго укажите, какое наблюдение определяет порядок очереди.</p>
-<p>Чтобы проверить прогноз, сохраните фрагмент рядом с <code>scenarios.json</code> под именем <code>change_signal.py</code>.</p>
+<h3 id="third-read">Predict the third read</h3>
+<p>Change one observation in P5. The website confirmed 64 deliveries. The next request, to the marketplace log, timed out (<code>timeout</code>). The original P5 returned a maintenance notice (<code>maintenance</code>) at this step. Both strategies have one of three reads left. The scenario's retry response and archive contents are unchanged.</p>
+<p>Which source will each executor read third: the marketplace log or the archive? Write two predictions, one for the fixed plan and one for the revisable plan. For the latter, say what observation determines queue order.</p>
+<p>To check the prediction, save this snippet alongside <code>scenarios.json</code> as <code>change_signal.py</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -1308,15 +1338,15 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
-<p>В выводе найдите строку третьего чтения у каждой стратегии и сравните с тем, что записали.</p>
+<p>Look for the third read for each strategy and compare it with your prediction.</p>
 <details>
-<summary>Сверить прогноз с разбором P5</summary>
-<p>В выводе обеих стратегий третье чтение помечено <code>3. маркетплейс</code>. Фиксированный план сохранил исходный порядок. Для плана с пересмотром решающим был тайм-аут на втором чтении. При таком сигнале планировщик оставляет повтор перед архивом. Повторный запрос возвращает 36 июньских доставок, и обе стратегии подтверждают общий итог <strong>64 + 36 = 100</strong>. Архив остался непрочитанным.</p>
+<summary>Check your P5 prediction</summary>
+<p>The third read is labeled <code>3. маркетплейс</code> (“marketplace”) in both traces. The fixed plan kept its original order. For the revisable plan, the timeout on the second read mattered. For that signal, the planner keeps the retry ahead of the archive. The retry returns 36 June deliveries and both strategies confirm the total <strong>64 + 36 = 100</strong>. The archive was never read.</p>
 </details>
-<h2 id="_6">Когда пересматривать план</h2>
-<p>Я бы начал с фиксированной очереди, если сбои похожи и один повтор обычно укладывается в срок. Её легко объяснить по журналу. Добавлять пересмотр стоит там, где конкретный сигнал действительно помогает выбрать между действиями. Для нашего отчёта я бы проверил по журналам, как часто после тайм-аута помогал повтор и как часто во время техработ в архиве уже лежал закрытый отчёт за нужный месяц. Пять учебных сценариев подсказывают, какие случаи различать. Частоту каждого случая можно оценить по рабочим журналам.</p>
-<p>Полезная граница полномочий планировщика видна в P4. Он вправе поменять источник и порядок действий. Подменить месяц, увеличить себе бюджет или объявить общий итог по одному каналу он не может. Даже если следующий шаг выбирает языковая модель, эти три решения остаются у исполнителя и сборщика отчёта.</p>
-<p>Если независимые источники доступны сразу, остаётся другой выбор. Можно поручить одному агенту прочитать их одновременно или раздать по журналу нескольким исполнителям. Что это меняет для читателя сводки? <a href="../delegation/">Глава 7. Делегирование и параллельная работа</a></p>
+<h2 id="_6">When to revise a plan</h2>
+<p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. The five teaching scenarios suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
+<p>P4 illustrates a useful boundary on the planner's authority. It can change the source or action order. It can't switch the month, raise its own budget, or report a combined total based on a single channel. Even when a language model chooses the next action, those three decisions stay with the executor and the report assembler.</p>
+<p>If independent sources are all available from the start, there is another choice. Have one agent read them concurrently or assign one log to each worker. What does that change for the person reading the digest? <a href="../delegation/">Chapter 7. Delegation and parallel work</a></p>
 
 
 
@@ -1340,7 +1370,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1372,7 +1402,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Три журнала выпусков · Делегирование и параллельная работа</title>
+  <title>Three release logs · Delegation and parallel work</title>
   <style>
     :root { font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
     *, *::before, *::after { box-sizing: border-box; }
@@ -57,39 +57,39 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 7. Делегирование и параллельная работа</a>
-  <h1>Три журнала, одна сводка</h1>
-  <p class="lede">Соберите изменения выпуска тремя способами. У каждого режима по одному чтению каждого журнала. Найдите, какая поправка дошла до итогового текста.</p>
-  <noscript><p>Для сравнения в браузере включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</p></noscript>
+  <a id="back" href="./">← Chapter 7. Delegation and parallel work</a>
+  <h1>Three logs, one digest</h1>
+  <p class="lede">Assemble release changes three ways. Each mode can read each log once. See which correction reaches the final digest. The log entries and digest retain the original Russian wording for comparison.</p>
+  <noscript><p>To compare the modes, enable JavaScript or <a href="experiment.zip">download the Python example</a>.</p></noscript>
   <form id="form" class="form" hidden>
-    <label>Сценарий<select id="caseId" name="case"></select></label>
-    <label>Что передаёт каждый из трёх исполнителей
+    <label>Scenario<select id="caseId" name="case"></select></label>
+    <label>What each of the three workers forwards
       <select id="handoff" name="handoff">
-        <option value="local">Свои изменения и поправки к ним</option>
-        <option value="linked">Также поправки к другим журналам</option>
+        <option value="local">Own changes and corrections to them</option>
+        <option value="linked">Also corrections to other logs</option>
       </select>
     </label>
-    <button id="run" type="submit">Запустить сравнение</button>
+    <button id="run" type="submit">Run comparison</button>
   </form>
-  <p id="status" role="status">Загружаются журналы…</p>
+  <p id="status" role="status">Loading logs…</p>
   <section id="results" hidden>
-    <h2>Результаты сравнения</h2>
-    <p class="note">Задержки источников заданы в данных. Расчётное ожидание учитывает их наложение, замер в этом браузере включает работу таймеров и сборку сводки. Все исполнители работают по правилам, без вызовов языковой модели.</p>
-    <fieldset id="modes" class="modes"><legend>Выберите режим, чтобы проследить записи</legend></fieldset>
-    <h2>Путь записей</h2>
+    <h2>Comparison results</h2>
+    <p class="note">Source delays are specified in the data. Estimated waiting time accounts for overlapping reads, while browser timing includes timers and digest assembly. All workers use explicit rules without model calls.</p>
+    <fieldset id="modes" class="modes"><legend>Choose a mode to follow the entries</legend></fieldset>
+    <h2>Trace the entries</h2>
     <p id="traceTitle"></p>
     <div id="sources" class="sources"></div>
-    <h2>Итоговая сводка</h2>
-    <p class="note">Верная строка совпадает с эталоном по тексту и списку записей, которые его подтверждают.</p>
+    <h2>Final digest</h2>
+    <p class="note">A line passes when its text and supporting record IDs match the reference.</p>
     <ul id="report"></ul>
   </section>
 </main>
 <script type="module">
 const get = id => document.getElementById(id);
 const modes = [
-  {id: 'sequential', name: 'Один агент, последовательно'},
-  {id: 'parallel', name: 'Один агент, параллельно'},
-  {id: 'delegated', name: 'Три исполнителя'}
+  {id: 'sequential', name: 'One agent, sequential'},
+  {id: 'parallel', name: 'One agent, concurrent'},
+  {id: 'delegated', name: 'Three workers'}
 ];
 
 function node(tag, text, className) {
@@ -120,8 +120,8 @@ function merge(records) {
   for (const entry of records) {
     if (entry.kind !== 'amend') continue;
     const row = report.get(entry.target);
-    if (!row) throw new Error('Для поправки ' + entry.id + ' отсутствует запись ' + entry.target);
-    if (row.evidence.length !== 1) throw new Error('У записи ' + entry.target + ' больше одной поправки');
+    if (!row) throw new Error('Correction ' + entry.id + ' has no matching record ' + entry.target);
+    if (row.evidence.length !== 1) throw new Error('Record ' + entry.target + ' has more than one correction');
     row.text = entry.text;
     row.evidence.push(entry.id);
   }
@@ -162,9 +162,9 @@ function resultCard(mode, run, expected, selected) {
   const radio = node('input');
   radio.type = 'radio'; radio.name = 'mode'; radio.value = mode.id; radio.checked = mode.id === selected;
   label.append(radio, node('span', mode.name, 'mode-title'),
-    node('span', correct + ' из ' + ids.size + ' верно', 'number'),
-    node('span', 'Чтений ' + run.trace.size + ' · сообщений ' + run.messages.size, 'metrics'),
-    node('span', 'Ожидание ' + run.wait + ' мс · замер ' + run.elapsed + ' мс', 'metrics sub'));
+    node('span', correct + ' of ' + ids.size + ' correct', 'number'),
+    node('span', 'Reads ' + run.trace.size + ' · messages ' + run.messages.size, 'metrics'),
+    node('span', 'Wait ' + run.wait + ' ms · measured ' + run.elapsed + ' ms', 'metrics sub'));
   return label;
 }
 
@@ -178,7 +178,7 @@ function sourceTrace(mode, source, run, offset) {
   bar.style.marginLeft = (offset / run.wait * 100) + '%';
   bar.style.width = (source.delay_ms / run.wait * 100) + '%';
   track.append(bar);
-  box.append(node('h3', source.name), node('p', 'По расписанию ' + offset + '–' + finish + ' мс', 'sub'), track);
+  box.append(node('h3', {api: 'API log', web: 'Web interface log', ops: 'Operations log'}[source.id] ?? source.name), node('p', 'Scheduled ' + offset + '–' + finish + ' ms', 'sub'), track);
   const outgoing = run.messages.get(source.id);
   const records = node('ul');
   for (const entry of run.trace.get(source.id)) {
@@ -188,12 +188,12 @@ function sourceTrace(mode, source, run, offset) {
     li.dataset.record = entry.id;
     const title = entry.kind === 'amend' ? entry.id + ' → ' + entry.target : entry.id;
     li.append(node('code', title), node('div', entry.text));
-    const status = mode !== 'delegated' ? 'Прочитано агентом' : sent ? 'Передано в выдержке' : 'Осталось в журнале · поправка к чужой записи';
+    const status = mode !== 'delegated' ? 'Read by the agent' : sent ? 'Passed on in the extract' : 'Left in the log · correction to a different source';
     li.append(node('small', status));
     records.append(li);
   }
   const count = run.trace.get(source.id).length;
-  box.append(node('p', outgoing ? 'Прочитано ' + count + ' · передано ' + outgoing.length : 'Прочитано ' + count, 'sub'), records);
+  box.append(node('p', outgoing ? 'Read ' + count + ' · forwarded ' + outgoing.length : 'Read ' + count, 'sub'), records);
   return box;
 }
 
@@ -213,19 +213,25 @@ function renderDetails(mode, run, sources, expected) {
     const valid = matches(actual, reference);
     const row = node('li', undefined, valid ? 'row' : 'row error');
     row.dataset.record = id;
-    row.append(node('strong', id), node('div', actual ? actual.text : 'Строка отсутствует', 'report-text'));
-    if (actual) row.append(node('small', 'Основание: ' + actual.evidence.join(' → '), 'evidence'));
-    if (!valid) row.append(node('p', reference ? 'Ожидалось: ' + reference.text + ' (' + reference.evidence.join(' → ') + ')' : 'Лишняя строка', 'deviation'));
+    row.append(node('strong', id), node('div', actual ? actual.text : 'Missing line', 'report-text'));
+    if (actual) row.append(node('small',  'Evidence: ' + actual.evidence.join(' → '), 'evidence'));
+    if (!valid) row.append(node('p', reference ? 'Expected: ' + reference.text + ' (' + reference.evidence.join(' → ') + ')' : 'Unexpected line', 'deviation'));
     return row;
   });
   get('report').replaceChildren(...rows);
 }
 
+const titleInEnglish = {
+  'Три независимых изменения': 'Three independent changes',
+  'Поправка из эксплуатации ограничивает запуск API': 'Operations restricts the API rollout',
+  'Поправки к своему и к чужому журналу': 'Corrections to the same log and another log',
+};
+
 async function start() {
   const response = await fetch('data.json');
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const data = await response.json();
-  get('caseId').replaceChildren(...data.cases.map(item => new Option(item.id + ' · ' + item.title, item.id)));
+  get('caseId').replaceChildren(...data.cases.map(item => new Option(item.id + ' · ' + (titleInEnglish[item.title] ?? item.title), item.id)));
   get('caseId').value = 'R2';
   let generation = 0, selected = 'delegated';
   let current;
@@ -234,7 +240,7 @@ async function start() {
     const scenario = data.cases.find(item => item.id === get('caseId').value);
     current = null;
     get('results').hidden = true;
-    get('status').textContent = 'Читаем журналы…';
+    get('status').textContent = 'Reading logs…';
     try {
       const runs = new Map();
       for (const mode of modes) {
@@ -246,10 +252,10 @@ async function start() {
       field.querySelectorAll('label').forEach(label => label.remove());
       for (const mode of modes) field.append(resultCard(mode, runs.get(mode.id), scenario.expected, selected));
       renderDetails(selected, runs.get(selected), data.sources, scenario.expected);
-      get('status').textContent = 'Сравнение завершено. Сценарий ' + scenario.id + '.';
+      get('status').textContent = 'Comparison complete. Scenario ' + scenario.id + '.';
       get('results').hidden = false;
     } catch (error) {
-      if (mine === generation) get('status').textContent = 'Ошибка выполнения: ' + error.message;
+      if (mine === generation) get('status').textContent = 'Execution error: ' + error.message;
     }
   }
   get('modes').addEventListener('change', event => {
@@ -263,8 +269,8 @@ async function start() {
   await compare();
 }
 start().catch(error => {
-  get('status').replaceChildren(document.createTextNode('Не удалось загрузить журналы (' + error.message + '). '));
-  const download = node('a', 'Скачать пример для Python');
+  get('status').replaceChildren(document.createTextNode('Could not load the logs (' + error.message + '). '));
+  const download = node('a', 'Download the Python example');
   download.href = 'experiment.zip';
   get('status').append(download);
 });

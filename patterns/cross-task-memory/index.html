@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/cross-task-memory/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>12. Память между задачами - Паттерны проектирования ИИ-агентов</title>
+        <title>12. Memory Across Tasks - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#12" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              12. Память между задачами
+              12. Memory Across Tasks
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/cross-task-memory/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -565,7 +595,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -593,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -621,7 +651,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -649,7 +679,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -686,7 +716,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -704,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -716,7 +746,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -725,7 +755,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -733,7 +763,7 @@
   <a href="#choose-order-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какой файл приложить к новому заказу?
+        Which file belongs with the new order?
       
     </span>
   </a>
@@ -744,7 +774,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что переживёт закрытие заказа
+        What survives when an order closes?
       
     </span>
   </a>
@@ -755,7 +785,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Два способа вспомнить
+        Two ways to retrieve a preference
       
     </span>
   </a>
@@ -766,7 +796,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Две даты и один апрельский заказ
+        Two dates and one April order
       
     </span>
   </a>
@@ -777,7 +807,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Десять вопросов к памяти
+        Ten questions for memory
       
     </span>
   </a>
@@ -788,7 +818,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Если ошибка случилась при записи
+        When the mistake happens on write
       
     </span>
   </a>
@@ -799,7 +829,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что может исправить модель после чтения памяти
+        What can a model correct after reading memory?
       
     </span>
   </a>
@@ -810,7 +840,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример с памятью на диске
+        Runnable example with on-disk memory
       
     </span>
   </a>
@@ -840,7 +870,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -868,7 +898,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -896,7 +926,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -924,7 +954,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -952,7 +982,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -980,7 +1010,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -1015,7 +1045,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1041,7 +1071,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1050,7 +1080,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1058,7 +1088,7 @@
   <a href="#choose-order-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какой файл приложить к новому заказу?
+        Which file belongs with the new order?
       
     </span>
   </a>
@@ -1069,7 +1099,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что переживёт закрытие заказа
+        What survives when an order closes?
       
     </span>
   </a>
@@ -1080,7 +1110,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Два способа вспомнить
+        Two ways to retrieve a preference
       
     </span>
   </a>
@@ -1091,7 +1121,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Две даты и один апрельский заказ
+        Two dates and one April order
       
     </span>
   </a>
@@ -1102,7 +1132,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Десять вопросов к памяти
+        Ten questions for memory
       
     </span>
   </a>
@@ -1113,7 +1143,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Если ошибка случилась при записи
+        When the mistake happens on write
       
     </span>
   </a>
@@ -1124,7 +1154,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что может исправить модель после чтения памяти
+        What can a model correct after reading memory?
       
     </span>
   </a>
@@ -1135,7 +1165,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запускаемый пример с памятью на диске
+        Runnable example with on-disk memory
       
     </span>
   </a>
@@ -1159,162 +1189,162 @@
 
 
 
-<h1 id="12">Глава 12. Память между задачами</h1>
-<h2 id="choose-order-format">Какой файл приложить к новому заказу?</h2>
-<p>12 мая вы готовите комплектовочный лист для нового заказа N-123 клиента «Север» на 13 мая. Предыдущий заказ N-119 был назначен на 6 мая. В переписке есть две просьбы.</p>
+<h1 id="12">Chapter 12. Memory across tasks</h1>
+<h2 id="choose-order-format">Which file belongs with the new order?</h2>
+<p>On May 12, you are preparing the picking sheet for Sever’s new order N-123, scheduled for May 13. Its previous order N-119 was scheduled for May 6. The correspondence contains two requests.</p>
 <blockquote>
-<p><strong>26 марта.</strong> «С 1 апреля для всех наших заказов нужен комплектовочный лист в XLSX. Теперь склад отмечает собранные позиции прямо в таблице».</p>
-<p><strong>4 мая.</strong> «Только для заказа N-119 нужен комплектовочный лист в PDF. Его забирает выездная бригада, у неё на площадке только принтер».</p>
+<p><strong>March 26.</strong> “Starting April 1, send the picking sheets for all our orders in XLSX. The warehouse now checks off each picked item in the spreadsheet.”</p>
+<p><strong>May 4.</strong> “For order N-119 only, send the picking sheet in PDF. A field crew is collecting it, and they only have a printer on site.”</p>
 </blockquote>
-<p>Какой файл вы приложите к N-123 — PDF или XLSX? Запишите свой выбор и приведите слова клиента, на которые вы опираетесь. Какой формат вы выбрали бы для N-119?</p>
+<p>Which file would you attach to N-123, PDF or XLSX? Write down your choice and quote the customer’s instruction that supports it. What would you choose for N-119?</p>
 <details>
-<summary>Сверить выбор для двух заказов</summary>
-<p>Для <strong>N-123 нужен XLSX</strong>. Просьба «с 1 апреля для всех наших заказов» действует и 13 мая. Для <strong>N-119 нужен PDF</strong>. Слова «только для заказа N-119» указывают, где заканчивается исключение. Если помощник просто возьмёт последнее сообщение, он предложит PDF в обоих случаях.</p>
-<p>Сравните решения в браузере. В P5 откройте ссылку S4 рядом с PDF и проверьте номер заказа в цитате. Затем выберите P4 и посмотрите, почему там обе стратегии сходятся на PDF. <a href="playground.html">Открыть сравнение для N-123</a></p>
+<summary>Check the formats for both orders</summary>
+<p><strong>N-123 requires XLSX</strong>. The instruction “starting April 1 … all our orders” is still in effect on May 13. <strong>N-119 requires PDF</strong>. “For order N-119 only” sets the scope of the exception. An assistant that simply uses the last message would choose PDF both times.</p>
+<p>Compare the decisions in the browser. In P5, open the S4 reference next to PDF and check the order number in the quotation. Then select P4 and see why both strategies agree on PDF there. <a href="playground.html">Compare the decisions for N-123</a></p>
 <figure class="book-diagram" id="sketch-order-exception">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/sketch-order-exception.svg"><img alt="Для заказов «Севера» с 1 апреля действует правило S2 о комплектовочном листе в XLSX. Записка S4 касается только заказа N-119 на 6 мая: бригаде нужен PDF. Для следующего заказа N-123 на 13 мая снова подходит XLSX по S2." src="../../assets/figures/sketch-order-exception.svg" /></a></p>
+<p><a href="../../assets/figures/sketch-order-exception.svg"><img alt="Rule S2 specifies XLSX picking sheets for Sever orders from April 1. Note S4 applies to order N-119 on May 6 only: the crew needs PDF. XLSX under S2 is again appropriate for the next order N-123 on May 13." src="../../assets/figures/sketch-order-exception.svg" /></a></p>
 </div>
-<figcaption>Просьба от 4 мая указывает номер N-119. Когда комплектуют N-123, основанием для выбора формата остаётся общее правило S2. <span class="diagram-files"><a href="../../assets/figures/sketch-order-exception.svg">Увеличить рисунок</a> · <a download="sketch-order-exception.excalidraw" href="../../assets/figures/sketch-order-exception.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>The May 4 request names N-119. For N-123, the general rule S2 remains the basis for choosing the format. <span class="diagram-files"><a href="../../assets/figures/sketch-order-exception.svg">Enlarge illustration</a> · <a download="sketch-order-exception.excalidraw" href="../../assets/figures/sketch-order-exception.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
 </details>
-<h2 id="_1">Что переживёт закрытие заказа</h2>
-<p>В предыдущей главе весь заказ помещался в одну переписку. Здесь следующая задача начинается с чистого диалога. Помощнику известны заказ, клиент и дата. Из прошлых задач он получает только то, что система сохранила как предпочтение. <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
-<p>Проследим один параметр заказа — формат комплектовочного листа. Договорённости «Севера» укладываются в три записи.</p>
+<h2 id="_1">What survives when an order closes?</h2>
+<p>In the previous chapter, the whole order fit inside one conversation. Here the next task starts with a new conversation. The assistant knows the order, customer, and date. It gets only the preferences the system saved from previous tasks. <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
+<p>Follow one order parameter, the format of its picking sheet. Three records capture the arrangements with Sever.</p>
 <table>
 <thead>
 <tr>
-<th>Источник</th>
-<th>Когда получили просьбу</th>
-<th>К каким заказам её применять</th>
-<th>Формат</th>
+<th>Source</th>
+<th>Request received</th>
+<th>Orders it applies to</th>
+<th>Format</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="playground.html#P5-S1">S1</a></td>
-<td>2 марта</td>
-<td>Ко всем заказам клиента с 2 марта, до вступления в силу нового общего правила</td>
+<td>March 2</td>
+<td>All the customer’s orders from March 2 until the new general rule takes effect</td>
 <td>PDF</td>
 </tr>
 <tr>
 <td><a href="playground.html#P5-S2">S2</a></td>
-<td>26 марта</td>
-<td>Ко всем заказам клиента с 1 апреля</td>
+<td>March 26</td>
+<td>All the customer’s orders from April 1</td>
 <td>XLSX</td>
 </tr>
 <tr>
 <td><a href="playground.html#P5-S4">S4</a></td>
-<td>4 мая</td>
-<td>К заказу N-119 на 6 мая</td>
+<td>May 4</td>
+<td>Order N-119 on May 6</td>
 <td>PDF</td>
 </tr>
 </tbody>
 </table>
-<p>Две просьбы о PDF одинаково выглядят в поле «формат», но допускают разные действия в будущем. S1 устанавливает обычный порядок. S4 разрешает отступить от действующего порядка для одной бригады. Если перезаписать в карточке клиента поле <code>format</code> значением <code>PDF</code>, восстановить это различие из самого поля уже нельзя.</p>
-<p>В опыте при подтверждении просьбы сохраняются исходный текст, клиент, формат, область действия, при необходимости номер заказа, дата получения и дата начала действия. Эти поля заполнены в учебных данных. Качество извлечения намерения из произвольной реплики можно проверять отдельно. Здесь нас интересует, что произойдёт <em>после записи</em> и что увидит следующий исполнитель. <a href="data.json">Подтверждения и заказы</a></p>
-<h2 id="_2">Два способа вспомнить</h2>
-<p><strong>Последнее упоминание.</strong> Берём подтверждения этого клиента, которые уже поступили к моменту вопроса, и возвращаем самое свежее вместе с цитатой. Для клиента, который каждый раз задаёт один формат для всех следующих заказов с немедленным вступлением в силу, этого правила достаточно.</p>
-<p><strong>Память с областью действия.</strong> Начинаем с тех же подтверждений. Откладываем изменения, которые ещё не вступили в силу на дату заказа. Среди оставшихся ищем просьбу именно для его номера. Если она есть, используем её. Иначе выбираем постоянное предпочтение с самой поздней датой вступления в силу. При совпадении дат берём более позднее подтверждение. В корпусе все четыре сообщения получены в разные дни. Если подходящей записи нет, оставляем формат неизвестным.</p>
-<p>В P5 последнее упоминание достаёт для N-123 запись S4. Память с областью действия тоже находит S4, видит другой номер заказа и пропускает её. Остаются две постоянные договорённости. Апрельская S2 заменила мартовскую S1. В результате комплектовщик получит <strong>XLSX по S2</strong>. При этом для самого N-119 обе стратегии вернут <strong>PDF по S4</strong>. В одном заказе разница между реализациями незаметна. Она проявляется при переходе к следующему.</p>
-<p>Особенно показателен <strong>P6</strong>. N-119 и N-120 назначены на один день, для одного клиента. Если пометить исключение как «PDF до конца 6 мая», оно распространится на второй заказ. Номер заказа задаёт здесь более точную границу, чем срок в календаре.</p>
+<p>The two PDF requests look identical in a format field, but have different implications for later orders. S1 sets the usual procedure. S4 makes an exception to that procedure for one crew. If we overwrite the customer’s <code>format</code> field with <code>PDF</code>, that field alone cannot tell us the difference.</p>
+<p>In this example, when a request is confirmed, we retain its original text, customer, format, scope, order number when needed, the date received, and the effective date. These fields are given in the teaching data. Interpreting a customer’s intent from arbitrary wording is a separate problem. Here we are testing what happens <em>after</em> we save a record and what the next executor sees. <a href="data.json">Confirmations and orders</a></p>
+<h2 id="_2">Two ways to retrieve a preference</h2>
+<p><strong>Latest mention.</strong> Take this customer’s confirmations that had arrived by the time of the question. Return the latest along with the quote. This rule is enough for a customer who always specifies one format for all future orders, effective immediately.</p>
+<p><strong>Scoped memory.</strong> Start with the same confirmations. Set aside changes that had not taken effect on the order date. Look for an applicable request for that order number. Use it if there is one. Otherwise, use the standing preference with the latest effective date. If effective dates match, use the later confirmation. In this corpus, all four messages arrived on different days. If no record applies, leave the format unknown.</p>
+<p>In P5, latest mention retrieves S4 for N-123. Scoped memory finds S4 too, sees a different order number, and skips it. Two standing arrangements remain. April’s S2 superseded March’s S1, so the picker gets <strong>XLSX under S2</strong>. For N-119 itself, both strategies return <strong>PDF under S4</strong>. You cannot see the difference between the strategies from that order alone. It appears when the next order arrives.</p>
+<p><strong>P6</strong> makes the difference particularly clear. N-119 and N-120 are scheduled for the same day and customer. If we store the exception as “PDF through May 6,” it also catches the second order. Here the order number is a more precise boundary than a date.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/cross-task-memory.svg"><img alt="Общее правило S2 задаёт XLSX с 1 апреля. Разовая просьба S4 меняет формат на PDF для N-119. Для N-120 в тот же день остаётся XLSX по S2." src="../../assets/figures/cross-task-memory.svg" /></a></p>
+<p><a href="../../assets/figures/cross-task-memory.svg"><img alt="General rule S2 sets XLSX from April 1. One-off request S4 changes N-119 to PDF. N-120 on the same day continues to use XLSX under S2." src="../../assets/figures/cross-task-memory.svg" /></a></p>
 </div>
-<figcaption>На один день у «Севера» два заказа. Номер заказа определяет, где действует просьба о PDF. <span class="diagram-files"><a href="../../assets/figures/cross-task-memory.svg">Увеличить схему</a> · <a download="cross-task-memory.excalidraw" href="../../assets/figures/cross-task-memory.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>Sever has two orders on the same day. The order number determines which one gets a PDF. <span class="diagram-files"><a href="../../assets/figures/cross-task-memory.svg">Enlarge diagram</a> · <a download="cross-task-memory.excalidraw" href="../../assets/figures/cross-task-memory.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_3">Две даты и один апрельский заказ</h2>
-<p>Оператор получил S2 26 марта. Клиент написал «с 1 апреля». Поэтому у записи две даты. Первая определяет, мог ли помощник уже знать о просьбе. Вторая — относится ли она к заказу, который он сейчас разбирает.</p>
-<p>Возьмём заказ <strong>N-111 на 10 апреля</strong>. В P10 мы спрашиваем о нём 20 марта, когда клиент ещё не объявил об изменении. По доступным на тот день сведениям ответ — PDF по S1. В P3 задаём тот же вопрос 10 апреля. Теперь известно новое постоянное предпочтение, и оно уже действует. Для N-111 получается XLSX по S2. В P7 оператор возвращается к этому же заказу в мае, когда ему видна и S4. Разовая просьба для майской бригады ничего не меняет в ответе про апрельский заказ. Это восстановление применимого правила по сообщениям клиента. Чтобы подтвердить, какой файл тогда действительно отправили, потребовалась бы запись об отправке.</p>
-<p>В LongMemEval вопросы на обновление знаний, рассуждение о времени и отказ от ответа при нехватке сведений проверяются отдельно. Эту идею мы использовали при составлении своих вопросов. Простой случай «что клиент просил последним» оставил бы непроверенными и переход на новую дату, и ответ для клиента, который ещё не выбирал формат. <a href="https://arxiv.org/abs/2410.10813">Статья LongMemEval</a></p>
-<h2 id="_4">Десять вопросов к памяти</h2>
-<p>В таблице у каждого значения указан источник. «Неизвестно» — ожидаемый ответ, если клиент пока не выбирал формат. Сравнение использует одну и ту же историю из четырёх подтверждений. Запросы к памяти не редактируют её, поэтому вопросы можно открывать в любом порядке.</p>
+<h2 id="_3">Two dates and one April order</h2>
+<p>The operator received S2 on March 26. The customer wrote “starting April 1.” The record therefore has two dates. One determines whether the assistant could already know about the request. The other determines whether the request applies to the order it is now handling.</p>
+<p>Consider <strong>N-111 on April 10</strong>. In P10, we ask about it on March 20, before the customer announced the change. The information available that day supports PDF under S1. In P3, we ask the same question on April 10. The new standing preference is known and in force. N-111 gets XLSX under S2. In P7 the operator revisits the same order in May and can see S4 too. The request for one crew in May does not change the answer about an April order. This reconstructs the applicable rule from the customer’s messages. To confirm which file actually went out, we would need a sending record.</p>
+<p>LongMemEval checks knowledge updates, temporal reasoning, and abstention when information is missing as separate abilities. We used this idea to write our own questions. A simple test of “What did the customer ask for last?” would miss both a change that takes effect later and the case where a customer has never chosen a format. <a href="https://arxiv.org/abs/2410.10813">LongMemEval paper</a></p>
+<h2 id="_4">Ten questions for memory</h2>
+<p>Each value has a source in the table. “Unknown” is the expected answer when the customer has not selected a format yet. Both methods use the same history of four confirmations. Reads do not edit the history, so you can open the questions in any order.</p>
 <table>
 <thead>
 <tr>
-<th>Вопрос</th>
-<th>Последнее упоминание</th>
-<th>Память с областью действия</th>
+<th>Question</th>
+<th>Latest mention</th>
+<th>Scoped memory</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P1. Мартовский заказ до объявления изменений</td>
+<td>P1. March order before the change was announced</td>
 <td>PDF · S1</td>
 <td>PDF · S1</td>
 </tr>
 <tr>
-<td>P2. Заказ на 28 марта, о переходе с апреля уже известно</td>
+<td>P2. March 28 order, April change already known</td>
 <td>XLSX · S2</td>
 <td><strong>PDF · S1</strong></td>
 </tr>
 <tr>
-<td>P3. Первый апрельский заказ</td>
+<td>P3. First April order</td>
 <td>XLSX · S2</td>
 <td>XLSX · S2</td>
 </tr>
 <tr>
-<td>P4. Заказ N-119 для выездной бригады</td>
+<td>P4. Order N-119 for the field crew</td>
 <td>PDF · S4</td>
 <td>PDF · S4</td>
 </tr>
 <tr>
-<td>P5. Следующий заказ N-123</td>
+<td>P5. Next order, N-123</td>
 <td>PDF · S4</td>
 <td><strong>XLSX · S2</strong></td>
 </tr>
 <tr>
-<td>P6. Другой заказ в тот же день, что и N-119</td>
+<td>P6. Another order on the same day as N-119</td>
 <td>PDF · S4</td>
 <td><strong>XLSX · S2</strong></td>
 </tr>
 <tr>
-<td>P7. Восстанавливаем апрельскую договорённость в мае</td>
+<td>P7. Reconstruct the April arrangement in May</td>
 <td>PDF · S4</td>
 <td><strong>XLSX · S2</strong></td>
 </tr>
 <tr>
-<td>P8. Лист для клиента «Юг»</td>
+<td>P8. Sheet for customer Yug</td>
 <td>CSV · S3</td>
 <td>CSV · S3</td>
 </tr>
 <tr>
-<td>P9. Клиент «Восток» ещё не выбирал формат</td>
-<td>Неизвестно</td>
-<td>Неизвестно</td>
+<td>P9. Customer Vostok has yet to select a format</td>
+<td>Unknown</td>
+<td>Unknown</td>
 </tr>
 <tr>
-<td>P10. Прогноз по апрельскому заказу до объявления изменений</td>
+<td>P10. Predict an April order before the change was announced</td>
 <td>PDF · S1</td>
 <td>PDF · S1</td>
 </tr>
 </tbody>
 </table>
-<p>Последнее упоминание правильно отвечает на <strong>6 из 10</strong> вопросов, учёт дат и области действия — на <strong>10 из 10</strong>. Это результаты программных правил на подобранных случаях. Для P8 обеим стратегиям доступно только подтверждение «Юга». Для P9 список пуст, и помощнику стоит спросить, в каком формате прислать лист. Если незаметно назначить PDF по умолчанию, будет потеряно различие между «клиент выбрал PDF» и «клиент пока не сказал».</p>
-<h2 id="_5">Если ошибка случилась при записи</h2>
-<p>Оставьте P5 и включите в примере ошибку записи S4. Исходная цитата клиента останется прежней. В памяти разовая просьба превращается в общее правило, а из поля заказа исчезает номер N-119. Теперь даже отбор по области действия вернёт для N-123 <strong>PDF по S4</strong>. Алгоритм чтения честно применил записанное правило. Откройте исходную реплику рядом с решением и сравните её с сохранённой областью.</p>
-<p>Проверьте P4 и P6 с той же ошибкой. Для выездной бригады P4 результат по-прежнему верен, а для соседнего заказа P6 — уже нет. Испорченная запись снижает результат второй стратегии до <strong>8 из 10</strong>. Поэтому тест на сохранение предпочтения стоит продолжать ещё на один заказ. Иначе неверно расширенная область легко пройдёт проверку.</p>
-<h2 id="_6">Что может исправить модель после чтения памяти</h2>
-<p>Для P5 двум отдельным собеседникам в Codex передали один и тот же вопрос про N-123. Каждый получил ровно одну запись памяти вместе с исходной цитатой. Собеседник, которому показали S4, заметил номер другого заказа и предложил уточнить формат у клиента. Он избежал ошибочного PDF, но у него не было мартовской договорённости, чтобы предложить XLSX. Второй собеседник получил S2, выбрал XLSX и сослался на дату перехода.</p>
-<p>Эти два ответа показывают, где оборвалась передача сведений. Если читателю передали точную цитату, он иногда может распознать неприменимую запись. Для содержательного ответа всё равно нужно извлечь подходящую. Счёт в таблице относится к программному выбору записи. Сохранённые ответы модели можно посмотреть отдельно и получить те же входные данные командами <code>--prompt P5 --mode latest</code> и <code>--prompt P5 --mode scoped</code>. <a href="readers.json">Ответы двух собеседников</a></p>
-<h2 id="_7">Запускаемый пример с памятью на диске</h2>
-<p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Программа работает без сети и ключей API.</p>
+<p>Latest mention answers <strong>6 of 10</strong> questions correctly. Using dates and scope answers <strong>10 of 10</strong>. These scores come from programmatic rules on selected examples. For P8, both strategies have access only to Yug’s confirmation. For P9 the list is empty, so the assistant should ask which format to use. Silently defaulting to PDF would erase the distinction between “the customer chose PDF” and “the customer has not told us.”</p>
+<h2 id="_5">When the mistake happens on write</h2>
+<p>Leave P5 selected and turn on the S4 write error. The customer’s original quote stays the same. In memory, the one-off request becomes a general rule and N-119 disappears from the order field. Even scoped retrieval now returns <strong>PDF under S4</strong> for N-123. The reader faithfully applied the stored rule. Open the source quote beside the decision and compare it with the scope we saved.</p>
+<p>Try P4 and P6 with the same error. For the field crew in P4, the result remains correct. The other order in P6 is now wrong. The corrupted record lowers the scoped strategy’s result to <strong>8 of 10</strong>. Test a saved preference on at least one subsequent order. A record with the wrong scope can give a correct result for the original order by coincidence.</p>
+<h2 id="_6">What can a model correct after reading memory?</h2>
+<p>For P5, two independent assistants in Codex received the same question about N-123. Each saw one memory record with its original quote. The assistant that saw S4 noticed a different order number and suggested asking the customer. It avoided choosing PDF, but it never saw the March arrangement that would have supported XLSX. The second assistant saw S2, selected XLSX, and cited the effective date.</p>
+<p>The two answers show where the information chain broke. Given an exact quote, the reader can sometimes recognize that the record does not apply. It still needs an applicable record to answer the question. The table scores the programmatic selection rules. The recorded model responses are separate. To reproduce their inputs, use <code>--prompt P5 --mode latest</code> and <code>--prompt P5 --mode scoped</code>. <a href="readers.json">The two recorded answers</a></p>
+<h2 id="_7">Runnable example with on-disk memory</h2>
+<p>Download and extract the <a href="experiment.zip">Python example</a>. Run all commands from its directory. Python 3.12 and the standard library are enough. No network access or API keys are needed.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--miswrite
 </code></pre></div>
-<p>Эти команды воспроизводят сравнение на корпусе. Чтобы проверить именно память <strong>между отдельными запусками</strong>, используйте имя нового файла SQLite. Сначала сохраните только те подтверждения, которые поступили до конца апреля, и спросите про выездную бригаду.</p>
+<p>These commands reproduce the comparison on the corpus. To test memory <strong>across distinct runs</strong>, choose a new SQLite filename. Save only confirmations that arrived by the end of April, then ask about the field crew.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite<span class="w"> </span>--through<span class="w"> </span><span class="m">2026</span>-04-30
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 </code></pre></div>
-<p>В базе ещё нет S4. Обе стратегии предложат XLSX по S2. Рядом программа напишет «Формат ошибочен», потому что сравнивает ответ из этой неполной базы с эталоном по полной истории. Теперь добавьте майское подтверждение отдельным запуском.</p>
+<p>The database does not contain S4 yet. Both strategies choose XLSX under S2. The program labels the format wrong because it grades the answer from this incomplete database against the full-history reference. Now import the May confirmation in a separate run.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P5
 </code></pre></div>
-<p>В P4 обе стратегии теперь выдают PDF по S4. В P5 только память с областью действия возвращается к XLSX. Перезапустите последнюю команду в другом терминале из того же каталога — результат сохранится. Повторный импорт тех же подтверждений не добавляет дубликатов. В файле памяти сохраняются и постоянное предпочтение, и исключение. Какую запись применить, помощник решает заново по номеру и дате конкретного заказа.</p>
-<p>Есть ещё один способ проверить оценщик. Представьте, что после переноса базы сохранилась только самая старая просьба S1. Для заказа выездной бригады она случайно даёт правильный формат. Проверьте это в Python из той же папки.</p>
+<p>In P4, both strategies now give PDF under S4. In P5, only scoped memory returns to XLSX. Run the last command in another terminal from the same directory and the answer persists. Importing the same confirmations again does not add duplicates. The memory file contains both the standing preference and the exception. To decide which one applies, the assistant checks each new order’s number and date.</p>
+<p>There is one more way to test the grader. Suppose that after moving the database, only the oldest request S1 survived. It happens to give the right format for the field crew. Check this in Python from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span>
@@ -1324,8 +1354,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
 <span class="n">run</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">case_id</span><span class="o">=</span><span class="s2">"P4"</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">old</span><span class="p">)[</span><span class="s2">"results"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"scoped"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"format"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"score"</span><span class="p">])</span>
 </code></pre></div>
-<p>Получится <code>PDF S1 {'format_ok': True, 'source_ok': False}</code>. Персонализация выглядит успешной до первого вопроса «Почему PDF?». Для N-119 основанием была майская просьба S4. Поэтому при проверке памяти мы сохраняем рядом с результатом ссылку на решение клиента. По ней можно восстановить и момент изменения привычки, и границу разового исключения.</p>
-<p>В следующей главе изменится не предпочтение клиента, а сама задача. Клиент поправит название спорной услуги, пока поддержка передаёт обращение специалисту. <a href="../case-handoff/">Глава 13. Консультация и передача задачи</a></p>
+<p>The result is <code>PDF S1 {'format_ok': True, 'source_ok': False}</code>. Personalization looks successful until someone asks why the file is a PDF. The May request S4 is the basis for N-119. When checking memory, keep a link to the customer’s decision next to the result. That lets you reconstruct both the effective date of a change and the boundary of a one-off exception.</p>
+<p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 
 
@@ -1349,7 +1379,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1381,7 +1411,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -1,0 +1,44 @@
+{
+  "description": "Учебная база вымышленного сервиса. Примеры и ожидаемые статьи составлены вручную для демонстрации выигрыша и ошибки маршрутизации.",
+  "collections": [
+    {
+      "id": "access",
+      "title": "Доступ",
+      "articles": [
+        {"id": "access-login", "title": "Вход в кабинет", "body": "Откройте страницу авторизации и укажите электронную почту."},
+        {"id": "access-password", "title": "Забыли пароль", "body": "Новый пароль задаётся по ссылке из письма."},
+        {"id": "access-invite", "title": "Приглашение сотрудника", "body": "Администратор приглашает коллегу через список участников."}
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Оплата",
+      "articles": [
+        {"id": "billing-pay", "title": "Оплатить счет", "body": "Оплатить счет можно банковской картой."},
+        {"id": "billing-refund", "title": "Возврат платежа", "body": "Заявку на возврат принимает финансовая служба."},
+        {"id": "billing-documents", "title": "Закрывающие документы", "body": "Скачать закрывающие документы можно за выбранный месяц."}
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Интеграции",
+      "articles": [
+        {"id": "integration-webhook", "title": "Настроить webhook", "body": "Укажите адрес получателя уведомлений и секрет проверки подписи."},
+        {"id": "integration-api", "title": "Ключ API", "body": "Создайте ключ для подключения внешнего приложения."},
+        {"id": "integration-export", "title": "Экспорт записей", "body": "Выгрузка данных доступна в формате CSV."}
+      ]
+    }
+  ],
+  "routes": [
+    {"collection_id": "access", "keywords": ["вход", "пароль", "доступ"]},
+    {"collection_id": "billing", "keywords": ["счет", "оплатить", "оплата"]},
+    {"collection_id": "integration", "keywords": ["webhook", "api"]}
+  ],
+  "cases": [
+    {"id": "payment", "query": "Как оплатить счет?", "expected_article_id": "billing-pay", "note": "Однозначный запрос об оплате."},
+    {"id": "password", "query": "Не помню пароль.", "expected_article_id": "access-password", "note": "Однозначный запрос о доступе."},
+    {"id": "webhook", "query": "Как настроить webhook?", "expected_article_id": "integration-webhook", "note": "Однозначный запрос об интеграции."},
+    {"id": "wrong-route", "query": "Вход работает, нужно оплатить счет.", "expected_article_id": "billing-pay", "note": "Слово «вход» запускает первое правило, хотя вопрос относится к оплате."},
+    {"id": "fallback", "query": "Где скачать закрывающие документы?", "expected_article_id": "billing-documents", "note": "Нет ключевых слов маршрутизатора: поиск возвращается ко всем коллекциям."}
+  ]
+}

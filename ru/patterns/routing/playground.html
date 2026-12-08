@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как маршрутизатор теряет статью · Глава 3</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <style>
+    .routing-controls { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+    .routing-controls .question, .routing-controls fieldset { grid-column: 1 / -1; }
+    .routing-controls select { width: min(100%, 34rem); }
+    .choices label { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .65rem; cursor: pointer; }
+    .choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .choices input { margin: 0; }
+    .choices { gap: .45rem; }
+    #outcome { padding: .6rem .8rem; margin-block: .85rem; background: var(--accent-soft); }
+    #outcome[data-outcome="miss"] { border-color: var(--bad); background: var(--warn-soft); }
+    #mode-comparison [data-active] { background: var(--accent-soft); }
+    .question { margin: .9rem 0; font-size: clamp(1.15rem, 3vw, 1.65rem); line-height: 1.4; }
+    .route-facts { margin: .6rem 0 0; padding-inline-start: 1.35rem; }
+    .route-facts li { margin: .4rem 0; }
+    .ranking summary { cursor: pointer; }
+    .ranking table { margin-block: .7rem; }
+    .ranking [data-winner] { font-weight: 650; }
+    .ranking th:first-child, .ranking td:first-child { width: 3rem; }
+    .ranking td, .ranking th { overflow-wrap: anywhere; }
+    .ranking td:nth-child(2) { min-width: 7rem; }
+    #mode-comparison th, #mode-comparison td { overflow-wrap: anywhere; }
+    @media (max-width: 36rem) {
+      .routing-controls { grid-template-columns: minmax(0, 1fr); }
+      #mode-comparison, .ranking table { font-size: .9rem; }
+      #mode-comparison th, #mode-comparison td, .ranking th, .ranking td { padding-inline: .35rem; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav" aria-label="Навигация по книге"><a href="./">← Глава 3. Маршрутизация запросов</a></nav>
+  <header class="lab-header">
+    <h1>Как маршрутизатор теряет статью</h1>
+    <p>Один запрос, девять статей, три способа выбрать раздел. Поменяйте маршрут и посмотрите, на каком шаге меняется ответ.</p>
+  </header>
+  <p id="loading" class="status" role="status" hidden>Загружаем результаты опыта…</p>
+  <div id="load-error" class="panel error" role="alert" hidden>
+    <p>Не удалось загрузить данные опыта.</p>
+    <button id="retry" type="button">Загрузить ещё раз</button>
+    <a href="experiment.zip" download>Скачать опыт для Python</a>
+  </div>
+  <noscript><p>Чтобы переключать маршруты, включите JavaScript. <a href="experiment.zip" download>Скачать опыт для Python</a></p></noscript>
+  <div id="experiment" hidden>
+    <section class="panel controls routing-controls" aria-label="Условия опыта">
+      <label for="case-select">Пример</label>
+      <select id="case-select"></select>
+      <p class="question" id="query"></p>
+      <fieldset>
+        <legend>Способ поиска</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="full"> Вся база</label>
+          <label><input type="radio" name="mode" value="first_rule" checked> Первое совпадение</label>
+          <label><input type="radio" name="mode" value="ambiguity_fallback"> Проверить все словари</label>
+        </div>
+      </fieldset>
+    </section>
+    <section class="panel" aria-labelledby="route-heading">
+      <h2 id="route-heading">Как получился ответ</h2>
+      <ol class="route-facts">
+        <li id="rules-trace"></li>
+        <li id="scope-trace"></li>
+        <li id="search-trace"></li>
+      </ol>
+      <p class="result" id="outcome" aria-live="polite" aria-atomic="true"></p>
+      <details class="ranking" id="ranking">
+        <summary>Посмотреть, какие статьи оценил поиск</summary>
+        <table>
+          <thead><tr><th scope="col">Место</th><th scope="col">Статья</th><th scope="col">Общие слова</th></tr></thead>
+          <tbody id="candidate-rows"></tbody>
+        </table>
+        <p class="muted">Выше стоит статья с бо́льшим числом общих слов. При равном счёте порядок задаёт идентификатор. При нуле совпадений поиск возвращает пустой ответ.</p>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Тот же запрос на трёх маршрутах</h2>
+      <table id="mode-comparison">
+        <thead><tr><th scope="col">Способ поиска</th><th scope="col">Ответ</th><th scope="col">Оценок статей</th><th scope="col">Проверок словаря</th></tr></thead>
+        <tbody id="comparison-rows"></tbody>
+      </table>
+      <p class="muted">Оценка статьи и проверка словаря — разные операции, поэтому считаем их отдельно.</p>
+    </section>
+    <footer class="actions"><a href="experiment.zip" download>Скачать код и данные</a> · <a href="./">Вернуться к тексту главы</a></footer>
+  </div>
+</main>
+<script src="playground.js" defer></script>
+</body>
+</html>

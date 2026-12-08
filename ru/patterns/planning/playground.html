@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как закончить отчёт при сбое источника? · Планирование и исполнение</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #23332d; background: #f7f6f1; }
+    *, *::before { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 75rem; margin-inline: auto; padding: 1.65rem clamp(1rem, 5vw, 3.25rem) 4rem; }
+    a { color: #215849; text-underline-offset: .2em; }
+    h1, h2, blockquote, .figure { font-family: Georgia, serif; color: #213d33; }
+    h1 { font-size: clamp(2.1rem,6vw,3.55rem); line-height: 1.08; font-weight: 500; margin: 1.05rem 0 .45rem; }
+    h2 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 .5rem; }
+    h3 { font-size: 1.02rem; margin: 1rem 0 .35rem; }
+    p { margin: .45rem 0; }
+    blockquote { margin: .9rem 0 1.2rem; padding: .2rem .85rem; border-inline-start: .22rem solid #587b69; max-width: 57ch; font-size: 1.2rem; }
+    .controls { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 1rem; align-items: end; max-width: 53rem; }
+    label { display: block; font-size: .92rem; font-weight: 660; }
+    select, button { font: inherit; color: #21382b; border: 1px solid #79897e; border-radius: .3rem; background: #fff; }
+    select { display: block; width: 100%; padding: .55rem; margin-top: .2rem; }
+    button { padding: .4rem .8rem; cursor: pointer; }
+    button:hover:enabled { background: #e5eee7; }
+    button:disabled { opacity: .53; cursor: default; }
+    #next:enabled { background: #2f5e49; color: white; }
+    :focus-visible { outline: 3px solid #1563ab; outline-offset: 3px; }
+    .playback { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .9rem 0 1.25rem; }
+    #progress { font-variant-numeric: tabular-nums; color: #43564c; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; align-items: start; }
+    .branch { min-width: 0; background: white; border: 1px solid #b9c9bf; border-top: 3px solid #557565; padding: 1rem; overflow-wrap: anywhere; }
+    #replanned { border-top-color: #916d36; }
+    .initial, .source, .queue, .budgetLine, .stop, .nextAction { font-size: .91rem; color: #495c51; }
+    .result { margin-top: .85rem; padding-block: .6rem; border-block: 1px solid #ccd7ce; }
+    .figure { display: block; font-size: 1.45rem; line-height: 1.3; }
+    .ledger { list-style: none; padding: 0; margin: .45rem 0; }
+    .ledger li + li { margin-top: .16rem; }
+    .ledger strong { font-variant-numeric: tabular-nums; }
+    .trace { padding-inline-start: 1.65rem; margin: .5rem 0 0; }
+    .trace li { padding: .55rem 0; border-top: 1px solid #e1e7df; }
+    .trace li::marker { font-weight: 600; color: #526656; }
+    .trace p { margin: .18rem 0; }
+    .revision { border-inline-start: .18rem solid #986f39; padding-inline-start: .5rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 44rem) { .comparison,.controls { grid-template-columns: 1fr; } .controls { gap: .6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <a id="back" href="./">← Глава 6. Планирование и исполнение</a>
+  <h1>Как закончить отчёт при сбое источника?</h1>
+  <noscript>Для сравнения в браузере включите JavaScript. Из главы можно скачать пример на Python.</noscript>
+  <p id="status" role="status">Загрузка условий опыта…</p>
+  <div id="experiment" hidden>
+    <blockquote id="request"></blockquote>
+    <div class="controls">
+      <label for="caseId">Сценарий<select id="caseId"></select></label>
+      <label for="budget">Лимит чтений на каждый план<select id="budget">
+        <option value="2">2 чтения</option><option value="3" selected>3 чтения</option><option value="4">4 чтения</option>
+      </select></label>
+    </div>
+    <p>Оба плана начинают с одной очереди. Повтор маркетплейса и чтение архива нужны только при неполном отчёте. Ошибка и отклонённая выгрузка тоже расходуют по одному чтению.</p>
+    <div class="playback">
+      <button type="button" id="restart">С начала</button>
+      <button type="button" id="next">Следующее чтение</button>
+      <button type="button" id="showAll">До конца</button>
+      <span role="status" id="progress"></span>
+    </div>
+    <div class="comparison">
+      <section id="fixed" class="branch" aria-labelledby="fixed-title"><h2 id="fixed-title">Фиксированный план</h2><p class="initial"></p><div class="result"></div><h3>Журнал чтений</h3><ol class="trace"></ol><p class="nextAction"></p></section>
+      <section id="replanned" class="branch" aria-labelledby="replanned-title"><h2 id="replanned-title">План с пересмотром</h2><p class="initial"></p><div class="result"></div><h3>Журнал чтений</h3><ol class="trace"></ol><p class="nextAction"></p></section>
+    </div>
+  </div>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const channels = ['shop','market'];
+const names = {shop:'сайт',market:'маркетплейс',archive:'архив маркетплейса'};
+const channelOf = source => source === 'archive' ? 'market' : source;
+const queueText = queue => queue.map(source => names[source]).join(' → ');
+const stopped = {complete:'Оба канала подтверждены.',budget:'Лимит чтений исчерпан.',plan_exhausted:'Разрешённых шагов больше нет.'};
+
+function reader(data, scenario) {
+  const positions = {shop:0,market:0,archive:0};
+  return source => {
+    const token = scenario[source][positions[source]++] ?? 'unavailable';
+    if (['timeout','maintenance','unavailable'].includes(token)) return {error:token};
+    return Object.hasOwn(data.payloads,token) ? data.payloads[token] : null;
+  };
+}
+function inspect(response, source, period) {
+  if (!response || typeof response !== 'object' || Array.isArray(response)) return 'invalid_payload';
+  if (Object.hasOwn(response,'error')) return ['timeout','maintenance','unavailable'].includes(response.error) ? response.error : 'invalid_payload';
+  if (response.channel !== channelOf(source)) return 'wrong_channel';
+  if (response.period !== period) return 'wrong_period';
+  if (response.closed !== true) return 'not_closed';
+  if (!Number.isInteger(response.delivered) || response.delivered < 0) return 'invalid_count';
+  return 'accepted';
+}
+function revise(source, reason, queue) {
+  const canReorder = source === 'market' && reason !== 'accepted' && reason !== 'timeout' &&
+    queue.length === 2 && queue[0] === 'market' && queue[1] === 'archive';
+  return canReorder ? {action:'archive', reason:'switch_to_archive', before:[...queue]} : null;
+}
+function execute(read, period, limit, revisable) {
+  const initial = ['shop','market','market','archive'];
+  let queue = [...initial];
+  const accepted = {}, trace = [];
+  while (queue.length && trace.length < limit) {
+    const source = queue.shift();
+    const response = read(source);
+    const reason = inspect(response,source,period);
+    if (reason === 'accepted') accepted[channelOf(source)] = {source,delivered:response.delivered};
+    const revision = revisable ? revise(source,reason,queue) : null;
+    if (revision) queue = ['archive','market'];
+    queue = queue.filter(action => !Object.hasOwn(accepted,channelOf(action)));
+    trace.push({source,response,reason,revision,queue:[...queue],remaining:limit - trace.length - 1});
+  }
+  const stop = channels.every(key => Object.hasOwn(accepted,key)) ? 'complete' : queue.length ? 'budget' : 'plan_exhausted';
+  return {initial,trace,stop};
+}
+function node(tag,text,className) {
+  const el = document.createElement(tag);
+  if (text !== null && text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+function explain(step, period) {
+  const r = step.response;
+  switch (step.reason) {
+    case 'accepted': return `Доставлено ${r.delivered}. Период ${r.period} закрыт, канал подтверждён.`;
+    case 'timeout': return 'Тайм-аут. Источник не прислал данные.';
+    case 'maintenance': return 'Источник сообщил о технических работах. Число доставок неизвестно.';
+    case 'unavailable': return 'Данных от источника получить не удалось.';
+    case 'wrong_period': return `Выгрузка за ${r.period}, нужен ${period}. Число ${r.delivered} отклонено.`;
+    case 'wrong_channel': return `Выгрузка другого канала (${r.channel}). Данные отклонены.`;
+    case 'not_closed': return `Период ${r.period} ещё не закрыт. Данные отклонены.`;
+    case 'invalid_count': return 'Выгрузка содержит некорректное число доставок. Данные отклонены.';
+    default: return 'Ответ источника не удалось разобрать.';
+  }
+}
+function traceItem(step,period) {
+  const entry = node('li');
+  entry.dataset.source = step.source; entry.dataset.reason = step.reason;
+  entry.dataset.queue = JSON.stringify(step.queue); entry.dataset.revision = step.revision?.reason ?? '';
+  entry.dataset.remaining = step.remaining;
+  entry.append(node('strong', names[step.source]), node('p',explain(step,period)));
+  if (step.revision) entry.append(node('p',`Архив перенесён перед повтором маркетплейса. Было «${queueText(step.revision.before)}», стало «${queueText(step.queue)}».`,'revision'));
+  const queueInfo = step.queue.length ? `В очереди ${queueText(step.queue)}.` : 'Очередь пуста.';
+  entry.append(node('p',`Остаток бюджета ${step.remaining}. ${queueInfo}`,'queue'));
+  return entry;
+}
+function renderBranch(id, run, n, limit, period) {
+  const root = get(id), count = Math.min(n,run.trace.length), trace = run.trace.slice(0,count);
+  const finished = count === run.trace.length;
+  const list = root.querySelector('.trace'), result = root.querySelector('.result');
+  root.querySelector('.initial').textContent = `Начальный план: ${queueText(run.initial)}.`;
+  list.replaceChildren(...trace.map(step => traceItem(step,period)));
+  const known = {};
+  for (const step of trace) if (step.reason === 'accepted') known[channelOf(step.source)] = {source:step.source,delivered:step.response.delivered};
+  const missing = channels.filter(channel => !Object.hasOwn(known,channel));
+  const amount = Object.keys(known).length ? Object.values(known).reduce((sum,item) => sum + item.delivered,0) : null;
+  const status = !finished ? 'running' : amount === null ? 'unavailable' : missing.length ? 'partial' : 'full';
+  const full = status === 'full';
+  const heading = !finished ? 'Сбор данных' : full ? `Итого по двум каналам — ${amount}` : status === 'partial' ? 'Частичный отчёт' : 'Нет подтверждённых данных';
+  result.dataset.status = status; result.dataset.total = full ? amount : ''; result.dataset.subtotal = amount ?? ''; result.dataset.stop = finished ? run.stop : '';
+  const ledger = node('ul',null,'ledger');
+  for (const channel of channels) {
+    const item = node('li'); item.dataset.channel = channel;
+    const evidence = known[channel];
+    item.append(node('strong',names[channel][0].toUpperCase()+names[channel].slice(1)),document.createTextNode(evidence ? ` — ${evidence.delivered} (источник: ${names[evidence.source]})` : ' — нет подтверждения'));
+    item.dataset.source = evidence?.source ?? ''; item.dataset.delivered = evidence?.delivered ?? ''; ledger.append(item);
+  }
+  result.replaceChildren(node('strong',heading,'figure'),ledger);
+  if (finished && !full) {
+    if (amount !== null) result.append(node('p',`Подытог по подтверждённым каналам — ${amount}.`));
+    result.append(node('p',`Общее число не установлено. Нет данных: ${missing.map(key=>names[key]).join(', ')}.`));
+  }
+  result.append(node('p',`Потрачено чтений: ${count} из ${limit}.${finished ? ` ${stopped[run.stop]}` : ''}`,'budgetLine'));
+  const queue = trace.at(-1)?.queue ?? run.initial;
+  root.querySelector('.nextAction').textContent = finished ? '' : `Следующее чтение: ${names[queue[0]]}.`;
+}
+async function start() {
+  const response = await fetch('scenarios.json');
+  if (!response.ok) throw Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  const selector = get('caseId'), budget = get('budget');
+  selector.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${item.title}`,item.id)));
+  selector.value = 'P3'; get('request').textContent = data.request;
+  let current = 0, last = 0, runs;
+  function draw() {
+    for (const [id,run] of Object.entries(runs)) renderBranch(id,run,current,Number(budget.value),data.period);
+    get('restart').disabled = current === 0;
+    get('next').disabled = get('showAll').disabled = current === last;
+    get('progress').textContent = `Шаг ${current} из ${last}${current === last ? ' · Опыт завершён.' : ''}`;
+  }
+  function reset() {
+    const scenario = data.cases.find(item => item.id === selector.value), limit = Number(budget.value);
+    runs = {fixed:execute(reader(data,scenario),data.period,limit,false),replanned:execute(reader(data,scenario),data.period,limit,true)};
+    last = Math.max(...Object.values(runs).map(run => run.trace.length)); current = last; draw();
+  }
+  selector.addEventListener('change',reset); budget.addEventListener('change',reset);
+  get('restart').addEventListener('click',()=>{current=0;draw()});
+  get('next').addEventListener('click',()=>{current++;draw()});
+  get('showAll').addEventListener('click',()=>{current=last;draw()});
+  reset(); get('status').hidden = true; get('experiment').hidden = false;
+}
+start().catch(error => {get('status').textContent = `Не удалось загрузить опыт (${error.message}). Архив для запуска без сети доступен в главе.`;});
+</script>
+</body>
+</html>

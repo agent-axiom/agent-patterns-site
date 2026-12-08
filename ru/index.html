@@ -1,0 +1,1213 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Книга о выборе паттернов ИИ-агентов с запускаемыми примерами.">
+      
+      
+      
+        <link rel="canonical" href="https://agent-axiom.github.io/agent-patterns-site/ru/">
+      
+      
+        <link rel="prev" href="foreword/">
+      
+      
+        <link rel="next" href="contents/">
+      
+      
+        
+          <link rel="alternate" href="/agent-patterns-site/" hreflang="en">
+        
+          <link rel="alternate" href="/agent-patterns-site/ru/" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Введение - Паттерны проектирования ИИ-агентов</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/diagrams.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#-" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="./" title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Паттерны проектирования ИИ-агентов
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Введение
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Выберите язык">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/agent-patterns-site/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/agent-patterns-site/ru/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./" title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Паттерны проектирования ИИ-агентов
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="foreword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Предисловие
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Введение
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Введение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Введение. Откуда взялся этот ответ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пять исследований об ИИ-агентах
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        С какой главы начать
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оглавление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главы
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Главы
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/baseline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Один вызов как точка отсчёта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Цепочка шагов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Маршрутизация запросов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/clarification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Уточняющий вопрос
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/composite-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Составной инструмент
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Планирование и исполнение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Делегирование и параллельная работа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Проверка и доработка ответа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/agent-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Агентный цикл и условие остановки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/evidence-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Поиск доказательств и ответ со ссылками
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Рабочий контекст и сжатие истории
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/cross-task-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Память между задачами
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/case-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Консультация и передача задачи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/action-confirmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Предложение и подтверждение действия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/checkpoint-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Контрольная точка и возобновление работы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/model-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Каскад моделей и бюджет задачи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/outcome-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Проверка результата и повторяемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/report-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Сочетание паттернов. От запроса до принятого отчёта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Концепция книги
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Введение. Откуда взялся этот ответ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пять исследований об ИИ-агентах
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        С какой главы начать
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="-">Паттерны проектирования ИИ-агентов</h1>
+<h2 id="_1">Введение. Откуда взялся этот ответ?</h2>
+<p>«Вчера мы перешли на тариф Про. Можно восстановить файл, который удалили две недели назад?» В справке написано, что на Базовом тарифе копии хранятся семь дней, а на Про — тридцать. «Да, файл ещё можно восстановить», — отвечает помощник. Он нашёл нужные числа и всё равно пообещал лишнее. В справке нет ни слова о том, что происходит со старыми копиями при смене тарифа. Ещё меньше из неё известно о конкретном файле.</p>
+<p>Представьте, что вам принесли этот диалог и предложили добавить вторую модель для проверки ответов. Прежде чем писать код, я бы выяснил, какие сведения получил помощник и есть ли у проверяющего доступ к списку сохранившихся копий. Если у обоих есть только абзац из справки, вторая модель может заметить скачок в рассуждении. Узнать, существует ли копия, по этому абзацу она тоже не сможет. Для этого понадобятся сведения о конкретной копии и право их прочитать.</p>
+<p>Из этого различия получается маленький проверочный набор. На вопрос «Сколько дней хранятся копии на Про?» ждём ответа «Тридцать». На вопрос о файле после смены тарифа принимаем ответ, который отделяет правило хранения от сведений о данном файле и указывает, что именно нужно проверить. До запуска мы уже знаем, почему один и тот же уверенный ответ может оказаться уместным в первом случае и ошибочным во втором.</p>
+<p>Именно такие решения мы будем разбирать в книге. Что полезнее в конкретной точке работы агента — уточнить запрос, открыть другой источник, выполнить расчёт в коде или передать черновик на проверку? Паттерн даёт разработчику способ организовать этот шаг. Чтобы решить, стоит ли его применять, мы запустим оба варианта на одних данных и разберём хотя бы один случай, на котором они расходятся. Иногда три строки из отчёта о прогоне объясняют решение лучше, чем средний балл по всему набору.</p>
+<figure class="book-diagram" id="sketch-backup-journal">
+<div class="diagram-scroll">
+<p><a href="assets/figures/sketch-backup-journal.svg"><img alt="Файл удалили за две недели до вопроса, на тариф Про перешли вчера. В справке указаны сроки хранения с момента создания копии: 7 суток на Базовом и 30 на Про. Администратор может проверить в журнале, сохранилась ли копия этого файла." src="assets/figures/sketch-backup-journal.svg" /></a></p>
+</div>
+<figcaption>Чтобы ответить клиенту про этот файл, понадобится запись из журнала копий его рабочего пространства. <span class="diagram-files"><a href="assets/figures/sketch-backup-journal.svg">Увеличить рисунок</a> · <a download="sketch-backup-journal.excalidraw" href="assets/figures/sketch-backup-journal.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
+<h2 id="research-timeline">Пять исследований об ИИ-агентах</h2>
+<p>Вопрос о том, когда помощнику можно доверять, исследователи ставили по-разному. Одни меняли доступный модели контекст, другие наблюдали, как сведения теряются при передаче работы. Шкала связывает пять работ с опытами, которые можно поставить по материалам книги. Дата указывает на выход первого препринта.</p>
+<style>
+.md-typeset ol.research-timeline { margin: 1.4em 0; padding: 0; list-style: none; }
+.md-typeset .research-timeline li { position: relative; margin: 0 0 0 .4em; padding: 0 0 1.35em 1.5em; border-inline-start: 2px solid var(--md-default-fg-color--lighter); }
+.md-typeset .research-timeline li:last-child { padding-bottom: 0; border-inline-start-color: transparent; }
+.md-typeset .research-timeline li::before { content: ""; position: absolute; inset-inline-start: -.31em; top: .48em; width: .5em; height: .5em; border-radius: 50%; background: var(--md-typeset-a-color); }
+.md-typeset .research-timeline time { font-variant-numeric: tabular-nums; }
+.md-typeset .research-timeline p { margin: .2em 0 0; }
+.md-typeset .research-timeline strong { display: block; }
+</style>
+
+<ol class="research-timeline" role="list">
+  <li>
+    <time datetime="2022-10">Октябрь 2022</time> · <a href="https://arxiv.org/abs/2210.03629">ReAct</a> · <a href="patterns/planning/">Глава 6</a>
+    <p><strong>Когда стоит пересмотреть план?</strong> Сделайте один источник недоступным. Сравните, как соберут отчёт два помощника — с фиксированным и с изменяемым планом.</p>
+  </li>
+  <li>
+    <time datetime="2023-07">Июль 2023</time> · <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> · <a href="patterns/baseline/">Глава 1</a>
+    <p><strong>Имеет ли значение место подсказки в тексте?</strong> Переместите абзац памятки в начало, середину и конец. При том же вопросе проверьте ответ модели и ссылку на абзац.</p>
+  </li>
+  <li>
+    <time datetime="2023-12">Декабрь 2023</time> · <a href="https://arxiv.org/abs/2312.04511">LLMCompiler</a> · <a href="patterns/delegation/">Глава 7</a>
+    <p><strong>Какие шаги можно выполнить одновременно?</strong> Прочитайте три журнала выпусков по очереди и параллельно. Сравните время и список изменений, попавших в сводку.</p>
+  </li>
+  <li>
+    <time datetime="2025-03">Март 2025</time> · <a href="https://arxiv.org/abs/2503.13657">MAST</a> · <a href="patterns/delegation/">Глава 7</a>
+    <p><strong>Где при передаче работы теряются сведения?</strong> Отметьте одну запись в журнале. Проследите её путь через сообщение исполнителя до общей сводки трёх участников.</p>
+  </li>
+  <li>
+    <time datetime="2026-01">Январь 2026</time> · <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench</a> · <a href="patterns/verification/">Глава 8</a>
+    <p><strong>Чем подтвердить, что задача выполнена?</strong> Подмените число в готовой сводке по возвратам, сохранив пометку «проверено». Сверьте результат с исходной таблицей.</p>
+  </li>
+</ol>
+
+<p>Идею хронологии предложили Джуньцзе Ли и соавторы в обзоре <em>Agent Harness Engineering: A Survey</em>. Инженерные вопросы и опыты подобраны для этой книги. <a href="https://picrew.github.io/LLM-Harness/main.pdf#page=4">Рисунок 2 в авторской версии обзора</a> · <a href="assets/figures/patterns-research-timeline.pdf">Скачать шкалу для печати (PDF, A5)</a> · <a href="assets/figures/research-timeline.svg">Открыть шкалу со ссылками (SVG)</a> · <a download="research-timeline.excalidraw" href="assets/figures/research-timeline.excalidraw">Скачать исходник Excalidraw</a></p>
+<h2 id="_2">С какой главы начать</h2>
+<p>Начните с одного вызова модели. На пяти вопросах о резервных копиях вы проверите, какие ответы можно получить из одной страницы справки и где понадобится новый источник. <a href="patterns/baseline/">Глава 1. Один вызов как точка отсчёта</a></p>
+<ul>
+<li><strong>Если помощник разбирает заявки</strong>, сравните прямой ответ с извлечением и проверкой полей. Попробуйте поменять одно число и проследить, как оно попадёт в письмо. <a href="patterns/chain/">Глава 2. Цепочка шагов</a></li>
+<li><strong>Если помощник ищет не там</strong>, начните с <a href="patterns/routing/">главы 3 о маршрутизации</a>. Один и тот же запрос пойдёт по трём путям. Вы увидите, на каком шаге из поиска исчезает нужная статья и что стоит попытка её вернуть.</li>
+<li><strong>Если пользователь просит отчёт «за прошлый период»</strong>, сравните два ответа — один с явно выбранным диапазоном дат, другой с вопросом о периоде. Проследите, когда вопрос экономит переделку и когда добавляет лишний ход. <a href="patterns/clarification/">Глава 4. Уточняющий вопрос</a></li>
+<li><strong>Если помощник считает показатель</strong>, проследите, кто выбирает знаменатель и откуда берутся проценты. Сравните вызов готовой функции с разбором тех же заказов по каналам. <a href="patterns/composite-tool/">Глава 5. Составной инструмент</a></li>
+<li><strong>Если один источник отчёта перестал отвечать</strong>, проверьте, когда повторный запрос полезнее чтения архива. <a href="patterns/planning/">Глава 6. Планирование и исполнение</a></li>
+<li><strong>Если несколько журналов нужно свести в один дайджест</strong>, сравните параллельное чтение одним агентом с тремя исполнителями. Проследите поправку, которая ограничивает выпуск пилотной группой. <a href="patterns/delegation/">Глава 7. Делегирование и параллельная работа</a></li>
+<li><strong>Если помощник находит нужные данные, но ошибается в выводе</strong>, откройте <a href="patterns/verification/">главу 8 о проверке и доработке</a>. Вы разберёте сводку по возвратам и сможете посчитать, сколько ошибок исправил проверяющий и сколько появилось после его правок.</li>
+<li><strong>Если отчёт ссылается на старое имя таблицы</strong>, проследите переименования и узнайте, какое чтение действительно подтверждает источник. <a href="patterns/agent-loop/">Глава 9. Агентный цикл и условие остановки</a></li>
+<li><strong>Если в регламенте есть исключение</strong>, попробуйте за два чтения выяснить, успел ли магазин подать заявку. Проверьте, где в ответе нужна ссылка на приложение. <a href="patterns/evidence-search/">Глава 10. Поиск доказательств и ответ со ссылками</a></li>
+<li><strong>Если клиент сделал оговорку посреди длинной переписки</strong>, сравните три способа подготовить контекст для комплектовщика. Проверьте, попадёт ли кабель в список на замену. <a href="patterns/context-management/">Глава 11. Рабочий контекст и сжатие истории</a></li>
+<li><strong>Если клиент попросил сделать один заказ по старым правилам</strong>, проверьте, что агент запомнит к следующему заказу. <a href="patterns/cross-task-memory/">Глава 12. Память между задачами</a></li>
+<li><strong>Если спорный счёт проверяет специалист</strong>, проследите, кому достанется поправка клиента до и после принятия обращения. <a href="patterns/case-handoff/">Глава 13. Консультация и передача задачи</a></li>
+<li><strong>Если помощник может перенести бронь</strong>, сравните дату, которую подтвердил клиент, с датой, попавшей в журнал. <a href="patterns/action-confirmation/">Глава 14. Предложение и подтверждение действия</a></li>
+<li><strong>Если после сбоя неизвестно, сохранилась ли запись</strong>, попробуйте восстановить шаг двумя способами. Пересчитайте строки в каталоге и сверьте их с тем, что помощник готов сообщить пользователю. <a href="patterns/checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></li>
+<li><strong>Если вы платите за повторный разбор обращения</strong>, посчитайте, сколько стоит один верный результат. В эксперименте можно менять проверку полей и лимит на обращение. <a href="patterns/model-cascade/">Глава 16. Каскад моделей и бюджет задачи</a></li>
+<li><strong>Если помощник ответил «готово»</strong>, проверьте, какой заказ увидит склад. Сравните первую попытку со всей серией из четырёх запусков на том же поручении. <a href="patterns/outcome-verification/">Глава 17. Проверка результата и повторяемость</a></li>
+<li><strong>Если отчёт должен дойти до реестра</strong>, проследите за выбором периода, источников и версии, которую принял ответственный. При одинаковом лимите сравните расходы на один верный принятый отчёт. <a href="patterns/report-workflow/">Глава 18. Сочетание паттернов. От запроса до принятого отчёта</a></li>
+</ul>
+<p>Главы можно читать независимо. О том, как задачи книги связаны между собой, рассказывает <a href="foreword/">предисловие</a>. В каждой главе есть данные и код для локального запуска. Все 18 глав собраны в <a href="contents/">предварительном оглавлении</a>. Если выбираете между уточнением и подтверждением, пересмотром плана и свободным выбором следующего действия, начните с <a href="concept/#choice-map">сопоставления близких паттернов</a>.</p>
+<p>Для маршрутизации и доработки ответа в англоязычной литературе встречаются термины <em>routing</em> и <em>evaluator–optimizer</em>. Схемы обоих разобраны в <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

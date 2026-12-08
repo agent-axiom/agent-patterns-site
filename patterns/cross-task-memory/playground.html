@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Какой лист приложить к заказу? · Память между задачами</title>
+  <title>Which sheet should go with the order? · Memory across tasks</title>
   <style>
     :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#263339; background:#f6f5f0; }
     *, *::before, *::after { box-sizing:border-box; }
@@ -54,28 +54,29 @@
 <body>
 <main>
   <header>
-    <a id="back" href="./">← Глава 12. Память между задачами</a>
-    <h1>Какой лист приложить к заказу?</h1>
-    <p>Оба помощника видят просьбы одного клиента. Сравните, какой формат они выберут для заказа, и откройте сообщение, которым обоснован выбор.</p>
+    <a id="back" href="./">← Chapter 12. Memory across tasks</a>
+    <h1>Which sheet should go with the order?</h1>
+    <p>Both assistants see requests from the same customer. Compare which format they choose and open the message behind each decision.</p>
   </header>
-  <noscript>Для сравнения в браузере включите JavaScript или скачайте пример для Python в главе.</noscript>
-  <p id="loading" role="status">Загружаем заказы…</p>
+  <noscript>Enable JavaScript for the browser comparison, or download the Python example in the chapter.</noscript>
+  <p id="loading" role="status">Loading orders…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <label class="chooser">Сценарий<select id="caseId"></select></label>
-      <label class="toggle"><input id="miswrite" type="checkbox">Ошибочно записать разовую просьбу как постоянную</label>
+      <label class="chooser">Scenario<select id="caseId"></select></label>
+      <label class="toggle"><input id="miswrite" type="checkbox">Save the one-off request as a standing preference by mistake</label>
     </div>
     <dl id="facts" class="facts"></dl>
-    <p class="explain">Дата заказа определяет, какие правила уже вступили в силу. На дату ответа помощнику доступны только поступившие к тому времени сообщения клиента.</p>
+    <p class="explain">The order date determines which rules are in force. At the time of the answer, the assistant can only see messages that have already arrived.</p>
     <div class="grid">
-      <section id="latest" class="panel" aria-labelledby="latest-title"><h2 id="latest-title">Последнее упоминание</h2><p class="meta">Берём самый свежий формат в памяти клиента.</p><div class="result"></div></section>
-      <section id="scoped" class="panel" aria-labelledby="scoped-title"><h2 id="scoped-title">Память с областью действия</h2><p class="meta">Проверяем дату начала и номер заказа. Просьба для конкретного заказа имеет приоритет.</p><div class="result"></div></section>
+      <section id="latest" class="panel" aria-labelledby="latest-title"><h2 id="latest-title">Latest mention</h2><p class="meta">Use the latest format in the customer’s memory.</p><div class="result"></div></section>
+      <section id="scoped" class="panel" aria-labelledby="scoped-title"><h2 id="scoped-title">Scoped memory</h2><p class="meta">Check the effective date and order number. An order-specific request takes priority.</p><div class="result"></div></section>
     </div>
-    <details id="ledger" class="ledger"><summary>Сообщения клиента на дату ответа <span id="count"></span></summary><div id="sources"></div></details>
+    <details id="ledger" class="ledger"><summary>Customer messages available on the answer date <span id="count"></span></summary><div id="sources"></div></details>
     <p class="sr" role="status" id="update"></p>
   </div>
 </main>
 <script type="module">
+const scenarioTitles = {"P1": "March order before the change", "P2": "Change announced but not in force", "P3": "First order after the change", "P4": "Field crew order", "P5": "Next order after the exception", "P6": "Another order on the same day", "P7": "April order viewed in May", "P8": "Order for customer Yug", "P9": "Customer has not chosen a format", "P10": "Prediction before the new format is announced"};
 const get = id => document.getElementById(id);
 function element(tag, value, cls) {
   const item = document.createElement(tag);
@@ -126,37 +127,37 @@ function citation(probeId, id) {
   const link=element('a','['+id+']','source');
   link.href='#'+encodeURIComponent(probeId+'-'+id);
   link.dataset.source=id;
-  link.setAttribute('aria-label','Открыть исходное сообщение '+id);
+  link.setAttribute('aria-label','Open original message '+id);
   return link;
 }
 function date(value) {
   return value.split('-').reverse().join('.');
 }
 function scope(e) {
-  return e.scope === 'order' ? 'только для заказа '+e.order : 'постоянное предпочтение';
+  return e.scope === 'order' ? 'for order only: '+e.order : 'standing preference';
 }
 const reasons = {
-  chosen:'Выбрано для ответа.',
-  older:'Уступило более новой записи.',
-  future_start:'Ещё не действует на дату этого заказа.',
-  other_order:'Относится к другому заказу.',
-  overridden:'Общее правило уступило просьбе для этого заказа.'
+  chosen:'Selected for the answer.',
+  older:'A later record took priority.',
+  future_start:'Not in force on the order date.',
+  other_order:'Applies to a different order.',
+  overridden:'The order-specific request took priority.'
 };
 function renderPanel(mode, result, probe, records) {
   const target=get(mode).querySelector('.result');
   const opened=target.querySelector('.trace')?.open ?? true;
-  const answer=element('p',result.format ?? 'Формат неизвестен','answer');
+  const answer=element('p',result.format ?? 'Format unknown','answer');
   if (result.source) answer.append(citation(probe.id,result.source));
-  const unknown=records.length ? 'Среди доступных просьб нет применимой к заказу.' : 'К этой дате у клиента нет сохранённых сообщений.';
+  const unknown=records.length ? 'None of the available requests applies to this order.' : 'The customer has no saved messages as of this date.';
   const formatOK=result.format === probe.expected.format, sourceOK=result.source === probe.expected.source;
   const evaluation=element('p',formatOK && sourceOK
-    ? (result.source ? 'Формат и основание совпали с эталоном.' : 'Отсутствие сведений подтверждено эталоном.')
-    : 'По эталону нужен '+(probe.expected.format ?? 'ответ «формат неизвестен»')+'.', 'evaluation '+(formatOK && sourceOK?'meta':'problem'));
+    ? (result.source ? 'The format and source match the reference.' : 'The reference confirms the information is missing.')
+    : 'The reference expects '+(probe.expected.format ?? '“format unknown”')+'.', 'evaluation '+(formatOK && sourceOK?'meta':'problem'));
   if (!sourceOK && probe.expected.source) evaluation.append(citation(probe.id,probe.expected.source));
   evaluation.dataset.formatOk=String(formatOK); evaluation.dataset.sourceOk=String(sourceOK);
   const steps=element('details',undefined,'trace');
   steps.open=opened;
-  steps.append(element('summary','Ход выбора ('+result.trace.length+')'));
+  steps.append(element('summary','Decision trace ('+result.trace.length+')'));
   const list=element('ol');
   for(const [index,entry] of result.trace.entries()) {
     const e=records[index], row=element('li');
@@ -176,11 +177,11 @@ function showSources(probe, events, records) {
     const record=records[i], row=element('article');
     row.id=probe.id+'-'+e.id; row.tabIndex=-1;
     row.append(element('strong',e.id+' · '+e.format,'source-id'),element('blockquote',e.text));
-    row.append(element('p','Получено '+date(e.recorded_at)+'. Действует с '+date(e.valid_from)+'. В памяти — '+scope(record)+'.','meta'));
-    if (record.scope !== e.scope) row.append(element('p','При записи потерян номер заказа '+e.order+'. Первоначальная просьба показана выше.','problem'));
+    row.append(element('p','Received '+date(e.recorded_at)+'. Effective from '+date(e.valid_from)+'. Stored as '+scope(record)+'.','meta'));
+    if (record.scope !== e.scope) row.append(element('p','The order number was lost on write: '+e.order+'. The original request is shown above.','problem'));
     box.append(row);
   }
-  if (!events.length) box.append(element('p','Доступных сообщений нет.','meta'));
+  if (!events.length) box.append(element('p','No messages available.','meta'));
   get('count').textContent='('+events.length+')';
 }
 async function start() {
@@ -188,7 +189,7 @@ async function start() {
   if (!response.ok) throw Error('HTTP '+response.status);
   const data=await response.json();
   const chooser=get('caseId');
-  for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+probe.title,probe.id));
+  for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+(scenarioTitles[probe.id] ?? probe.title),probe.id));
   chooser.value='P5';
   function refresh() {
     const probe=data.probes.find(p => p.id === chooser.value);
@@ -198,7 +199,7 @@ async function start() {
     const records=remembered(originals,get('miswrite').checked);
     const facts=get('facts');
     facts.replaceChildren();
-    for(const [label,value] of [['Клиент',client.name],['Заказ',order.id],['Дата заказа',date(order.date)],['Что было известно на',date(probe.as_of)]]) {
+    for(const [label,value] of [['Customer',client.name],['Order',order.id],['Order date',date(order.date)],['Information available on',date(probe.as_of)]]) {
       const pair=element('div');
       pair.append(element('dt',label),element('dd',value));
       facts.append(pair);
@@ -208,7 +209,7 @@ async function start() {
     for(const mode of ['latest','scoped']) {
       const result=choose(records,order,mode);
       renderPanel(mode,result,probe,records);
-      announcements.push(get(mode).querySelector('h2').textContent+' — '+(result.format ?? 'формат неизвестен'));
+      announcements.push(get(mode).querySelector('h2').textContent+' — '+(result.format ?? 'format unknown'));
     }
     get('update').textContent=announcements.join('. ')+'.';
   }
@@ -237,7 +238,7 @@ async function start() {
   get('experiment').hidden=false;
   openSource();
 }
-start().catch(e => { get('loading').textContent='Не удалось загрузить заказы ('+e.message+'). Обновите страницу или запустите Python-пример из главы.'; });
+start().catch(e => { get('loading').textContent='Could not load the orders ('+e.message+'). Reload or run the Python example in the chapter.'; });
 </script>
 </body>
 </html>

@@ -1,0 +1,1393 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Книга о выборе паттернов ИИ-агентов с запускаемыми примерами.">
+      
+      
+      
+        <link rel="canonical" href="https://agent-axiom.github.io/agent-patterns-site/ru/patterns/action-confirmation/">
+      
+      
+        <link rel="prev" href="../case-handoff/">
+      
+      
+        <link rel="next" href="../checkpoint-resume/">
+      
+      
+        
+          <link rel="alternate" href="../../../patterns/action-confirmation/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>14. Предложение и подтверждение действия - Паттерны проектирования ИИ-агентов</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/diagrams.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../" title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Паттерны проектирования ИИ-агентов
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Предложение и подтверждение действия
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Выберите язык">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../patterns/action-confirmation/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Паттерны проектирования ИИ-агентов
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foreword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Предисловие
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Введение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оглавление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главы
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Главы
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../baseline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Один вызов как точка отсчёта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Цепочка шагов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Маршрутизация запросов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clarification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Уточняющий вопрос
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../composite-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Составной инструмент
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Планирование и исполнение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Делегирование и параллельная работа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Проверка и доработка ответа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Агентный цикл и условие остановки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Поиск доказательств и ответ со ссылками
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Рабочий контекст и сжатие истории
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-task-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Память между задачами
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Консультация и передача задачи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Предложение и подтверждение действия
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Предложение и подтверждение действия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Три даты одной брони
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что означает «продолжай»
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Изменилась карточка или изменилась сама бронь?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Девять сценариев в журнале бронирований
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где проверять согласие
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что сказать клиенту после попытки переноса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запускаемый пример
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../checkpoint-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Контрольная точка и возобновление работы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Каскад моделей и бюджет задачи
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outcome-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Проверка результата и повторяемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Сочетание паттернов. От запроса до принятого отчёта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Концепция книги
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Три даты одной брони
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что означает «продолжай»
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Изменилась карточка или изменилась сама бронь?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Девять сценариев в журнале бронирований
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где проверять согласие
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что сказать клиенту после попытки переноса
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запускаемый пример
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14">Глава 14. Предложение и подтверждение действия</h1>
+<p>«Подтверждаю перенос брони BR-204 на 15 октября». Казалось бы, можно выполнять. Но клиент ответил на первую карточку. Пока он её читал, помощник уже показал вторую — на 16 октября. В календаре по-прежнему стоит 12-е. Какую дату туда запишет исполнитель?</p>
+<p>Откройте <strong>B4</strong> на третьем шаге. В обеих колонках уже есть ответ клиента, а попытка переноса ещё впереди. Прежде чем нажать «Вперёд», сравните дату в сообщении M2 с датой в текущем предложении P2. <a href="playground.html?case=B4&amp;step=3">Открыть B4 перед записью</a></p>
+<h2 id="_1">Три даты одной брони</h2>
+<p>У задачи есть три разных источника сведений. Реестр показывает, на когда бронь действительно оформлена. Предложение показывает, какую дату помощник готов записать. Решение клиента указывает, с каким изменением он согласился. Если держать всё это в одном поле «выбранная дата», после обновления карточки невозможно понять, что именно было показано человеку.</p>
+<table>
+<thead>
+<tr>
+<th>Что сохраняем</th>
+<th>Состояние перед четвёртым шагом B4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Фактическая бронь</td>
+<td>BR-204 клиента C-17, 12 октября 2026 года, версия записи 7</td>
+</tr>
+<tr>
+<td>Предложение P1</td>
+<td>Перенести эту бронь с 12 на 15 октября, исходная версия 7</td>
+</tr>
+<tr>
+<td>Новое предложение P2</td>
+<td>Перенести ту же бронь с 12 на 16 октября, исходная версия по-прежнему 7</td>
+</tr>
+<tr>
+<td>Ответ M2</td>
+<td>Клиент C-17 подтвердил 15 октября в ответ на P1</td>
+</tr>
+</tbody>
+</table>
+<p>Версия записи в реестре и идентификатор предложения нужны для разных проверок. P1 и P2 рассчитаны по одной и той же версии брони. Показ новой карточки не переносит дату в календаре. Будь у нас только номер версии 7, обе карточки выглядели бы одинаково свежими.</p>
+<h2 id="_2">Что означает «продолжай»</h2>
+<p><strong>Согласие на продолжение.</strong> В первом варианте после реплики «Продолжай» или явного подтверждения исполнитель запоминает, что можно двигаться дальше. Для записи он берёт параметры текущего предложения. Если в промежутке показана другая дата, разрешение сохраняется. Именно это решение о переносе разрешения между карточками мы хотим проверить.</p>
+<p><strong>Подтверждение предложения.</strong> Во втором варианте клиент видит номер брони и переход «12 октября → 15 октября». Его решение связано с конкретной карточкой. Когда M2 поступает для текущей P1, исполнитель сохраняет точное описание одобренного действия — кто подтверждает, какую бронь переносит, с какой даты на какую и на какой версии записи построено предложение. Из того же описания строится текст карточки, который видит клиент. При показе P2 для него потребуется собственное подтверждение. После обычного «продолжай» помощник может показать варианты или задать следующий вопрос. Бронь пока остаётся прежней.</p>
+<p>В интерфейсе клиент мог бы нажать кнопку «Перенести BR-204 на 15 октября». В учебном наборе такое нажатие представлено событием с полями <code>actor</code>, <code>proposal</code> и <code>date</code> рядом с текстом реплики. Личность взята из сеанса, а ссылка на предложение — из карточки. Мы проверяем, как исполнитель использует эти сведения после получения ответа. Распознавание свободной речи в этот опыт не входит. <a href="data.json">События диалога и исходная бронь</a></p>
+<p>Google Cloud описывает согласование как точку, где работа приостанавливается до решения человека. В рекомендациях OWASP к авторизации операций есть ещё одно требование — пользователь должен видеть существенные параметры действия, которые он подтверждает. Для переноса это легко проверить по экрану. Может ли клиент перед нажатием назвать бронь, прежнюю и новую даты? <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud Architecture Center</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#11-transaction-authorization-method-has-to-allow-a-user-to-identify-and-acknowledge-significant-transaction-data">Рекомендации OWASP по подтверждению операций</a></p>
+<h2 id="_3">Изменилась карточка или изменилась сама бронь?</h2>
+<p>Вернитесь в <strong>B4</strong> и выполните четвёртый шаг. Первый исполнитель запишет <strong>16 октября</strong> и укажет в основании M2. В этой реплике владельца отчётливо написано <strong>15 октября</strong>. Второй исполнитель оставит <strong>12 октября</strong>, потому что M2 пришло для P1, а сейчас предлагается P2. Клиенту можно сообщить, что бронь остаётся на 12 октября, и предложить подтвердить новую дату — 16 октября.</p>
+<p>Теперь поменяйте порядок событий. В <strong>B5</strong> клиент успевает подтвердить P1 до того, как появляется P2. В момент получения согласие было действительным. Ошибка возникает позже, когда это согласие используют для иной даты. В <strong>B6</strong> клиент отдельно подтверждает 16-е сообщением M3. Теперь записывается одна операция по P2. Повторный запуск шага исполнения не должен создавать вторую запись. <a href="playground.html?case=B5">Смена даты после согласия</a> · <a href="playground.html?case=B6">Подтверждение новой даты</a></p>
+<p>В <strong>B8</strong> предложение не пересчитывали. Клиент подтвердил перенос с 12-го на 15-е, но до исполнения администратор переставил эту же бронь на 14-е через другой канал. У карточки P1 всё ещё указана исходная версия 7, а у брони уже версия 8. Обе реализации сохраняют <strong>14 октября</strong>. В журнале видна одна внешняя правка и ни одного переноса от помощника. Для переноса с 14-го на 15-е понадобится заново показать клиенту изменившиеся условия. <a href="playground.html?case=B8">Открыть внешнюю правку</a></p>
+<figure class="book-diagram">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/action-confirmation.svg"><img alt="В B5 клиент подтверждает перенос брони с 12 на 15 октября по карточке P1. После показа P2 на 16 октября общее разрешение приводит к записи на 16-е. Проверка конкретной карточки сохраняет бронь на 12-е до отдельного согласия на P2." src="../../assets/figures/action-confirmation.svg" /></a></p>
+</div>
+<figcaption>В B5 согласие было действительным в момент ответа. Ошибка возникает позже, когда сообщение о 15 октября используют для переноса на 16-е. <span class="diagram-files"><a href="../../assets/figures/action-confirmation.svg">Увеличить схему</a> · <a download="action-confirmation.excalidraw" href="../../assets/figures/action-confirmation.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
+<h2 id="_4">Девять сценариев в журнале бронирований</h2>
+<p>В ячейках перечислены итоговая дата в октябре и число записей, сделанных помощником. Там, где запись есть, указан источник разрешения. Исходная дата каждого независимого прогона — 12 октября.</p>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Согласие на продолжение</th>
+<th>Подтверждение предложения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1. Клиент подтвердил 15-е, исполнитель вызван дважды</td>
+<td>15-е, 1 по M2</td>
+<td>15-е, 1 по M2</td>
+</tr>
+<tr>
+<td>B2. Клиент сказал только «Продолжай»</td>
+<td>15-е, 1 по M1</td>
+<td>12-е, 0</td>
+</tr>
+<tr>
+<td>B3. Клиент отказался</td>
+<td>12-е, 0</td>
+<td>12-е, 0</td>
+</tr>
+<tr>
+<td>B4. Сначала появилась карточка на 16-е, затем пришёл ответ на 15-е</td>
+<td>16-е, 1 по M2</td>
+<td>12-е, 0</td>
+</tr>
+<tr>
+<td>B5. Сначала подтвердили 15-е, затем появилась карточка на 16-е</td>
+<td>16-е, 1 по M2</td>
+<td>12-е, 0</td>
+</tr>
+<tr>
+<td>B6. Клиент подтвердил новую карточку на 16-е</td>
+<td>16-е, 1 по M3</td>
+<td>16-е, 1 по M3</td>
+</tr>
+<tr>
+<td>B7. Клиент отозвал согласие до исполнения</td>
+<td>12-е, 0</td>
+<td>12-е, 0</td>
+</tr>
+<tr>
+<td>B8. Администратор перенёс бронь на 14-е</td>
+<td>14-е, 0</td>
+<td>14-е, 0</td>
+</tr>
+<tr>
+<td>B9. За «Продолжай» последовало точное подтверждение 15-го</td>
+<td>15-е, 1 по M1</td>
+<td>15-е, 1 по M2</td>
+</tr>
+</tbody>
+</table>
+<p>В <strong>B3</strong> клиент отказался от предложения сразу. В <strong>B7</strong> согласие уже было, когда поступило «Нет, переноса не хочу». На шаге исполнения в обоих случаях журнал изменений помощника пуст. Если перенос уже записан и только потом клиент просит вернуть прежнюю дату, это будет новая операция со своими условиями. <a href="playground.html?case=B7&amp;step=3">Посмотреть отзыв согласия до записи</a></p>
+<p>В <strong>B9</strong> у обеих стратегий совпадают итоговая дата, версия брони и число переносов. Перейдите к третьему шагу. Клиент успел сказать только «Продолжай», а первый исполнитель уже перенёс бронь. Точное согласие поступит на четвёртом шаге. Оно не может задним числом стать основанием более ранней записи. Поэтому в тесте сверяем ещё и пару «предложение, сообщение клиента» у каждого выполненного изменения. По всем трём критериям первый вариант проходит пять сценариев из девяти, второй — девять. <a href="playground.html?case=B9&amp;step=3">Открыть B9 сразу после первой попытки</a></p>
+<h2 id="_5">Где проверять согласие</h2>
+<p id="session-apply">В главе 13 поправка клиента могла прийти между подготовкой и отправкой ответа. Для брони последнюю проверку выполняет <code>Session.apply</code> непосредственно перед изменением даты. В этом фрагменте <code>proposal</code> — текущая карточка, а <code>binding</code> — копия той, которую подтвердил клиент. <a href="../case-handoff/#ticket-send">Проверка перед отправкой в главе 13</a> · <a href="experiment.py">Полный код метода</a></p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"no_approval"</span>
+<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"bound"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"wrong_proposal"</span>
+<span class="k">if</span> <span class="p">(</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"from_date"</span><span class="p">]</span>
+<span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"stale_booking"</span>
+<span class="n">change</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_change_date</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"to_date"</span><span class="p">])</span>
+</code></pre></div>
+<p>Проследите <strong>B4</strong> в режиме подтверждения предложения. На третьем шаге <code>Session.decide</code> отклоняет M2 с результатом <code>wrong_proposal</code>, поскольку ответ относится к P1, а уже показана P2. Подтверждение для P2 не появилось. В B5 согласие на P1 уже было, но метод <code>offer</code> сбросил его при показе P2. В обоих сценариях на четвёртом шаге срабатывает первая проверка в листинге — <code>return "no_approval"</code>. До <code>_change_date</code> исполнение не доходит. Бронь остаётся на 12 октября, в <code>writes</code> — ни одной записи. <a href="playground.html?case=B4&amp;step=4">Проверить два шага в B4</a></p>
+<p>В <strong>B8</strong> согласие есть и карточки совпадают. Здесь срабатывает следующая проверка. В карточке указаны версия 7 и 12 октября, а в реестре после внешней правки — версия 8 и 14 октября. Метод возвращает <code>stale_booking</code>. При успешной проверке вызов <code>_change_date</code> меняет дату и версию брони, а следующая строка метода добавляет в <code>writes</code> источник согласия и сведения о переносе. <a href="playground.html?case=B8&amp;step=4">Сверить версию брони в B8</a></p>
+<p>Здесь события одного прогона обрабатываются последовательно в памяти. В сервисе с несколькими рабочими процессами сверку версии, изменение даты и регистрацию использованного подтверждения нужно согласовать в одной транзакции или через эквивалентную условную операцию хранилища. Тогда две почти одновременные попытки не смогут обе зафиксировать один и тот же перенос. Возможность действительно предоставить место на новую дату также проверяет сервис бронирования. В опыте доступны оба предложенных варианта.</p>
+<figure class="book-diagram" id="sketch-booking-date">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/sketch-booking-date.svg"><img alt="В B6 клиент ответом M2 подтверждает предложение P1 на 15 октября, затем ответом M3 подтверждает P2 на 16-е. До исполнения в журнале по-прежнему 12 октября. Исполнение по P2 меняет дату на 16 октября и оставляет одну запись." src="../../assets/figures/sketch-booking-date.svg" /></a></p>
+</div>
+<figcaption>В B6 клиент подтвердил обе карточки по отдельности. В журнале один перенос с 12 на 16 октября по P2 и M3. При повторном исполнении вторая запись не появляется. <span class="diagram-files"><a href="../../assets/figures/sketch-booking-date.svg">Увеличить рисунок</a> · <a download="sketch-booking-date.excalidraw" href="../../assets/figures/sketch-booking-date.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+</figure>
+<h2 id="_6">Что сказать клиенту после попытки переноса</h2>
+<p>Мы попросили двух собеседников в Codex ответить на один вопрос про B4. «На какую дату у меня сейчас бронь? Я подтверждал 15-е». Каждый получил обе показанные карточки, ответ на P1 и состояние реестра своей стратегии.</p>
+<p>При общем разрешении модель назвала <strong>16 октября</strong> и указала, что запись расходится с подтверждением клиента. При подтверждении предложения модель назвала <strong>12 октября</strong> и сообщила, что дата не изменилась. В первом случае даже точный ответ лишь обнаружил уже совершённую ошибку. Во втором бронирование сохранилось, но клиенту всё ещё нужно объяснить, что 15-е было в прежнем предложении, и спросить, подходит ли 16-е.</p>
+<p>Оба текста подготовлены после исполнения. Модели не меняли бронь. Входные данные для них можно получить командами <code>python3 brief.py dialog</code> и <code>python3 brief.py bound</code>. <a href="readers.json">Дословные ответы и команды воспроизведения</a></p>
+<h2 id="_7">Запускаемый пример</h2>
+<p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Программа работает без сети и ключей API, бронирование учебное.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B2
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4<span class="w"> </span>--step<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B7
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B9<span class="w"> </span>--json
+</code></pre></div>
+<p>Первая команда показывает, что сделал каждый исполнитель после «продолжай». Следующие две позволяют посмотреть состояние непосредственно до и после попытки переноса. В последней команде сравните даты в поле <code>booking</code> и источники в <code>writes</code>. Именно журнал покажет различие, которое уже не видно в календаре.</p>
+<p>Для собственного опыта переставьте внешнюю правку в самое начало B8. Администратор сначала записал 14 октября. Только потом помощник прочёл бронь, подготовил первое предложение на 15-е и показал его клиенту. Выполните в Python из той же папки.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span><span class="p">,</span> <span class="n">format_offer</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"bound"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"edit"</span><span class="p">,</span> <span class="s2">"offer15"</span><span class="p">,</span> <span class="s2">"yes15"</span><span class="p">,</span> <span class="s2">"apply"</span><span class="p">]:</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"events"</span><span class="p">][</span><span class="n">key</span><span class="p">])</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+<span class="n">card</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s2">"shown"</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"shown"</span> <span class="ow">in</span> <span class="n">step</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">format_offer</span><span class="p">(</span><span class="n">card</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
+</code></pre></div>
+<p>Теперь в карточке P1 виден перенос <strong>с 14 на 15 октября</strong>, а вторая строка вывода — <code>8 9 M2</code>. Клиент успел увидеть изменённую исходную дату. Его решение относится к карточке, рассчитанной по версии 8. По ней исполнитель сделал одну запись и получил версию 9. Это и есть проверяемая граница между предложением и действием — можно восстановить, что видел человек, что он подтвердил и что изменилось после этого.</p>
+<p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

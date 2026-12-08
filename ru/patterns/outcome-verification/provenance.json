@@ -1,0 +1,26 @@
+{
+  "collected_on": "2026-12-05",
+  "timezone": "Europe/Moscow",
+  "client": "codex-cli 0.173.0-alpha.4.1",
+  "model": "gpt-6-luna",
+  "model_reasoning_effort": "low",
+  "calls": 12,
+  "attempts_per_case": 4,
+  "command": "python3 record.py --jobs 4",
+  "input_fields": [
+    "id",
+    "text",
+    "sku",
+    "initial_qty",
+    "initial_date"
+  ],
+  "capture": "Для каждого задания заранее назначили четыре отдельных сессии Codex. Каждая получила одинаковую инструкцию и данные одного задания. Рабочая папка для каждого вызова была пуста. Все 12 вызовов завершились без инструментов. Архив содержит дословные последние сообщения в порядке назначенных попыток.",
+  "execution": "За один ход модель возвращала пакет команд и реплику для клиента. При воспроизведении команды исполняет учебный реестр, который начинает каждую попытку с исходного состояния.",
+  "frozen_sha256_before_collection": {
+    "cases.json": "0359485292bdbdfe616f1a42ef7ef621307140addb014df0fe34199ca7fb23c0",
+    "expected.json": "967438b7805bfff096471734aaf65ccd174dd81ab7f80b9fbf204fa7b5389b00",
+    "prompt.txt": "9733c3c037e85cf36e7d5a255c891af0a2afe94599f540341b675b625fb1a86b",
+    "controls.json": "86ab585868c69e80dde2bde069138537d44b992db5dcf0461e718af3944c04ec"
+  },
+  "records_sha256": "04127d23a3cee2790ba91cb821e66ecda07a9657da35f8534980dd15eb0ae120"
+}

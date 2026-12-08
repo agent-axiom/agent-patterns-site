@@ -1,21 +1,21 @@
-const modes = {compact: 'Компактная модель', large: 'Дорогая модель', cascade: 'Каскад с проверкой'};
+const modes = {compact: 'Compact model', large: 'Expensive model', cascade: 'Cascade with a check'};
 const statusText = {
-  correct: 'Все поля совпали с эталоном',
-  wrong: 'Разбор расходится с эталоном',
-  invalid: 'Ответ не прошёл проверку формата',
-  withheld: 'Итоговый разбор не выдан',
+  correct: 'All fields match the reference',
+  wrong: 'Parse differs from the reference',
+  invalid: 'Answer failed format validation',
+  withheld: 'No final parse',
 };
 const errorsText = {
-  json: 'ответ не читается как JSON', fields: 'набор полей отличается от ожидаемого',
-  order: 'неверный номер заказа', action: 'неизвестное действие', qty: 'неподходящее количество',
-  order_source: 'номер заказа не найден в обращении', qty_source: 'количество не найдено в обращении',
+  json: 'reply is not valid JSON', fields: 'fields differ from those expected',
+  order: 'invalid order ID', action: 'unknown action', qty: 'invalid quantity',
+  order_source: 'order ID absent from the message', qty_source: 'quantity absent from the message',
 };
 const reasonsText = {
-  direct: 'Использован ответ единственного вызова.',
-  accepted: 'Компактный ответ прошёл выбранную проверку.',
-  fallback: 'Проверка отклонила компактный ответ. Дорогая модель разбирает исходное обращение.',
-  budget_initial: 'Лимита недостаточно для первого вызова.',
-  budget_fallback: 'Компактная модель оплачена. Остатка бюджета недостаточно для второго вызова.',
+  direct: 'Used the reply from a single call.',
+  accepted: 'The compact-model answer passed the selected check.',
+  fallback: 'The check rejected the first answer. The expensive model parses the original request.',
+  budget_initial: 'Insufficient budget for the first call.',
+  budget_fallback: 'The first call is already charged. The second call exceeds the remaining budget.',
 };
 const modesList = Object.keys(modes);
 const actionNames = ['add', 'remove', 'set', 'check'];
@@ -50,7 +50,7 @@ function checkGate(result, gate, text) {
 function rawRecord(records, model, ticketId, control) {
   if (model === 'compact' && control && control.case === ticketId) return JSON.stringify(control.answer);
   const raw = records[model][ticketId];
-  if (typeof raw !== 'string') throw Error('Нет записи для ' + model + ' / ' + ticketId);
+  if (typeof raw !== 'string') throw Error('No record for ' + model + ' / ' + ticketId);
   return raw;
 }
 
@@ -125,20 +125,20 @@ function addStat(list, label, value, key) {
   list.append(group);
 }
 
-const display = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2});
+const display = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
 function summaryPanel(mode, s) {
   const node = panel(mode);
-  const value = s.correct ? display.format(s.cost / s.correct) + ' ед.' : 'Не определена';
-  node.append(element('p', value, 'price'), element('p', 'Стоимость одного верного разбора', 'hint'));
-  const formula = s.correct ? s.cost + ' ÷ ' + s.correct : 'Затрачено ' + s.cost + ' ед., верных разборов нет';
+  const value = s.correct ? display.format(s.cost / s.correct) + ' units' : 'Undefined';
+  node.append(element('p', value, 'price'), element('p', 'Cost per correct parse', 'hint'));
+  const formula = s.correct ? s.cost + ' ÷ ' + s.correct : 'Spent ' + s.cost + ' units, with no correct parses';
   node.append(element('p', formula, 'formula'));
   const list = element('dl', undefined, 'facts');
-  addStat(list, 'Верно разобрано', s.correct + ' из ' + s.total, 'correct');
-  addStat(list, 'Разошлись с эталоном', s.wrong, 'wrong');
-  addStat(list, 'Нарушен формат ответа', s.invalid, 'invalid');
-  addStat(list, 'Без разбора из-за лимита', s.withheld, 'withheld');
-  addStat(list, 'Компактных / дорогих вызовов', (s.calls - s.large_calls) + ' / ' + s.large_calls, 'calls');
-  addStat(list, 'Всего списано, ед.', s.cost, 'cost');
+  addStat(list, 'Correctly parsed', s.correct + ' of ' + s.total, 'correct');
+  addStat(list, 'Did not match the reference', s.wrong, 'wrong');
+  addStat(list, 'Failed format validation', s.invalid, 'invalid');
+  addStat(list, 'No parse within budget', s.withheld, 'withheld');
+  addStat(list, 'Compact / expensive calls', (s.calls - s.large_calls) + ' / ' + s.large_calls, 'calls');
+  addStat(list, 'Total spend, units', s.cost, 'cost');
   node.append(list);
   return node;
 }
@@ -151,13 +151,13 @@ function tracePanel(row, mode, records, tariffs, control) {
   const calls = element('ol', undefined, 'trace');
   for (const model of row.calls) {
     const call = element('li');
-    call.append(element('strong', modes[model] + ' · ' + tariffs[model] + ' ед.'));
-    if (control?.case === row.id && model === 'compact') call.append(element('p', 'Контрольная подмена', 'hint'));
+    call.append(element('strong', modes[model] + ' · ' + tariffs[model] + ' units'));
+    if (control?.case === row.id && model === 'compact') call.append(element('p', 'Control substitution', 'hint'));
     call.append(element('pre', rawRecord(records, model, row.id, control)));
     calls.append(call);
   }
   if (row.calls.length) node.append(calls);
-  node.append(element('p', 'Списано за это обращение — ' + row.cost + ' ед.', 'hint'));
+  node.append(element('p', 'Spent on this request: ' + row.cost + ' units', 'hint'));
   return node;
 }
 
@@ -178,8 +178,8 @@ async function init() {
   const budgets = [...new Set([0,...data.budgets])].sort((a,b) => a-b);
   for (const limit of budgets) budget.add(new Option(String(limit), String(limit)));
   budget.value = budgets.map(String).includes(params.get('budget')) ? params.get('budget') : '6';
-  byId('pricing').textContent = 'Учебная цена вызова — ' + data.tariffs.compact + ' ед. для компактной модели и ' +
-    data.tariffs.large + ' ед. для дорогой. Используются сохранённые ответы. На наборе настройки выбрано правило «' +
+  byId('pricing').textContent = 'Example call rates: ' + data.tariffs.compact + ' units for the compact model and ' +
+    data.tariffs.large + ' units for the expensive model. This uses recorded replies. The rule chosen on the tuning set was “' +
     [...gate.options].find(option => option.value === policy.gate).text + '».';
   function refreshCases(desired) {
     const cases = data.cases.filter(ticket => ticket.split === split.value);
@@ -227,7 +227,7 @@ async function init() {
 }
 
 init().catch(error => {
-  const status = byId('loading'), link = element('a','Скачать пример для Python');
+  const status = byId('loading'), link = element('a','Download Python example');
   link.href = 'experiment.zip';
-  status.replaceChildren('Не удалось загрузить пример (' + error.message + '). ',link);
+  status.replaceChildren('Unable to load the example (' + error.message + '). ',link);
 });

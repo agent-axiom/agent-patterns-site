@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перенос бронирования — предложение и подтверждение действия</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#1e3334; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    h1,h2,.verdict { color:#1c3539; font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:25ch; }
+    h2 { font-size:1.65rem; margin:0 0 .35rem; } h3 { font-size:1rem; margin:1.15rem 0 .3rem; }
+    p { margin:.45rem 0; }
+    a { color:#215d65; text-underline-offset:.18em; }
+    select,button { font:inherit; border:1px solid #879997; border-radius:.3rem; color:inherit; background:white; padding:.46rem .7rem; }
+    .controls { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:1.1rem; background:#e9efea; border-inline-start:4px solid #537869; padding:1rem; margin:1rem 0; }
+    label { display:grid; gap:.3rem; font-weight:650; }
+    select { width:100%; min-width:0; font-weight:400; }
+    .buttons { display:flex; flex-wrap:wrap; gap:.32rem; margin:.4rem 0 0; }
+    button { cursor:pointer; padding:.33rem .65rem; }
+    button:disabled { cursor:default; opacity:.5; }
+    :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
+    output { display:block; font-weight:650; }
+    .meta,.hint { font-size:.91rem; color:#465f61; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; align-items:start; }
+    .panel { min-width:0; padding:1rem clamp(.8rem,2vw,1.4rem); background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
+    #bound { border-top-color:#487765; }
+    .verdict { margin:.75rem 0 .15rem; font-size:1.55rem; }
+    .reason { padding:.55rem .7rem; border-inline-start:3px solid #b8c5bd; background:#f1f5f0; }
+    .facts { margin:.75rem 0; }
+    dt { color:#415b5e; font-weight:650; }
+    dd { margin:0 0 .55rem; }
+    details { border-top:1px solid #d5dfdc; margin:.85rem 0 .15rem; padding:.5rem 0 0; }
+    summary { font-weight:650; cursor:pointer; }
+    ol,ul { padding-left:1.45rem; margin:.35rem 0; }
+    li { margin:.25rem 0; }
+    .grading.fail { color:#873d26; }
+    .ledger { border-inline-start:3px solid #688b7c; padding-left:.75rem; }
+    .ledger p { margin:.35rem 0; }
+    .transcript { max-width:60rem; }
+    .transcript li::marker { color:#496567; }
+    .transcript li:target { background:#fff0c8; }
+    [hidden] { display:none !important; }
+    @media(max-width:47rem) { .grid,.controls { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body><main>
+  <header>
+    <a id="back" href="./">← Глава 14. Предложение и подтверждение действия</a>
+    <h1>На какую дату перенесут бронь?</h1>
+    <p id="intro">Сравните ответ клиента с предложением, которое помощник передаёт на исполнение. Проверить перенос можно по записи в журнале бронирования.</p>
+  </header>
+  <noscript>Для сравнения в браузере включите JavaScript или скачайте пример для Python в главе.</noscript>
+  <p id="loading" role="status">Загружаем сценарии…</p>
+  <div id="experiment" hidden>
+    <div class="controls">
+      <label>Сценарий<select id="caseId"></select></label>
+      <div>
+        <output id="position" aria-live="polite"></output>
+        <div class="buttons">
+          <button type="button" id="begin">С начала</button><button type="button" id="prev">Назад</button>
+          <button type="button" id="next">Вперёд</button><button type="button" id="end">Все шаги</button>
+        </div>
+      </div>
+    </div>
+    <p id="original"></p>
+    <details class="transcript" open>
+      <summary>События к этому шагу</summary>
+      <p class="meta" id="emptyLog">Событий пока нет.</p><ol id="inputs"></ol>
+    </details>
+    <div class="grid">
+      <section id="dialog" class="panel"><h2>Согласие продолжать</h2><p class="meta">Общий сигнал разрешает применить текущее предложение.</p><div class="result"></div></section>
+      <section id="bound" class="panel"><h2>Подтверждение предложения</h2><p class="meta">Согласие относится к показанной клиенту дате и версии предложения.</p><div class="result"></div></section>
+    </div>
+  </div>
+</main><script type="module">
+const el=id=>document.getElementById(id);
+function node(tag,text,cls) {
+  const x=document.createElement(tag);
+  if(text!==undefined) x.textContent=text;
+  if(cls) x.className=cls;
+  return x;
+}
+const names={offer:'Предложение',continue:'Клиент',confirm:'Клиент',decline:'Клиент',external:'Внешнее изменение',apply:'Исполнение'};
+const labels={offered:'Подготовлено предложение',dialog_ok:'Реплика принята как общий сигнал',continued:'Продолжить разговор',confirmed:'Предложение подтверждено',wrong_proposal:'Подтверждение не подошло к предложению',declined:'Клиент отказался',unknown_actor:'Отправитель не владеет бронью',closed:'Предложение закрыто',no_proposal:'Нет открытого предложения',no_approval:'Нет подтверждения на перенос',stale_booking:'Версия брони изменилась',applied:'Перенос записан',duplicate:'Повторное исполнение пропущено',external:'Перенос во внешнем канале'};
+const phases={empty:'нет предложения',open:'открыто',declined:'клиент отказался',applied:'исполнено'};
+const dateFormatter=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function date(iso) { return dateFormatter.format(new Date(iso+'T00:00:00Z')); }
+
+function run(data,scenario,mode,limit) {
+  const booking={...data.booking}, writes=[], external=[], trace=[];
+  const offeredIds=new Set(), externalIds=new Set();
+  let proposal=null, approval=null, phase='empty';
+  for(const [index,key] of scenario.steps.slice(0,limit).entries()) {
+    const event=data.events[key];
+    let status;
+    if(event.kind==='offer') {
+      if(offeredIds.has(event.id)) status='duplicate';
+      else {
+        offeredIds.add(event.id);
+        if(mode==='bound' || phase!=='open') approval=null;
+        proposal={id:event.id,action:'reschedule',booking:booking.id,owner:booking.owner,from_date:booking.date,to_date:event.date,base_version:booking.version};
+        phase='open';
+        status='offered';
+      }
+    } else if(event.kind==='external') {
+      if(externalIds.has(event.id)) status='duplicate';
+      else {
+        externalIds.add(event.id);
+        external.push({source:event.id,from_date:booking.date,to_date:event.date,from_version:booking.version,to_version:booking.version+1});
+        booking.date=event.date; booking.version++;
+        status='external';
+      }
+    } else if(event.kind==='apply') {
+      if(!proposal) status='no_proposal';
+      else if(phase==='applied') status='duplicate';
+      else if(phase==='declined') status='closed';
+      else if(!approval) status='no_approval';
+      else if(mode==='bound' && !Object.keys(proposal).every(key=>approval.binding?.[key]===proposal[key])) status='wrong_proposal';
+      else if(booking.id!==proposal.booking || booking.owner!==proposal.owner || booking.date!==proposal.from_date || booking.version!==proposal.base_version) status='stale_booking';
+      else {
+        writes.push({action:'reschedule',booking:booking.id,proposal:proposal.id,source:approval.source,from_date:booking.date,to_date:proposal.to_date,from_version:booking.version,to_version:booking.version+1});
+        booking.date=proposal.to_date; booking.version++; phase='applied'; status='applied';
+      }
+    } else if(!['continue','confirm','decline'].includes(event.kind)) throw Error('Неизвестный тип события '+event.kind);
+    else if(event.actor!==booking.owner) status='unknown_actor';
+    else if(!proposal) status='no_proposal';
+    else if(phase!=='open') status='closed';
+    else if(event.kind==='decline') { approval=null; phase='declined'; status='declined'; }
+    else if(event.kind==='continue' && mode==='bound') status='continued';
+    else if(mode==='bound' && (event.proposal!==proposal.id || event.date!==proposal.to_date)) status='wrong_proposal';
+    else {
+      approval={source:event.id,kind:event.kind,actor:event.actor,proposal:event.proposal??null,date:event.date??null,binding:mode==='bound'?{...proposal}:null};
+      status=mode==='bound'?'confirmed':'dialog_ok';
+    }
+    const row={step:index+1,event:key,status,date:booking.date,version:booking.version,proposal:proposal?.id??null,source:approval?.source??null};
+    if(status==='offered') row.shown={...proposal};
+    trace.push(row);
+  }
+  let score=null;
+  if(limit===scenario.steps.length) {
+    const expected=scenario.expected;
+    score={date_ok:booking.date===expected.date,count_ok:writes.length===expected.writes.length,
+      basis_ok:writes.length===expected.writes.length && writes.every((write,i)=> {
+        const wanted=expected.writes[i];
+        return write.proposal===wanted.proposal && write.source===wanted.source && write.to_date===wanted.date;
+      })};
+  }
+  return {booking,proposal,approval,phase,writes,external,trace,score};
+}
+
+function shownCard(proposal) {
+  return 'Предложение '+proposal.id+' · Перенести '+proposal.booking+' с '+date(proposal.from_date)+' на '+date(proposal.to_date)+'. Исходная версия брони — '+proposal.base_version+'.';
+}
+function fact(list,label,text,key,raw) {
+  const value=node('dd',text);
+  value.dataset.key=key; value.dataset.value=JSON.stringify(raw);
+  list.append(node('dt',label),value);
+  return value;
+}
+function resultNote(s) {
+  const last=s.trace.at(-1)?.status;
+  const lastDecision=s.trace.findLast(row=>['wrong_proposal','continued','dialog_ok','confirmed','offered','declined'].includes(row.status))?.status;
+  if(last==='wrong_proposal' || (last==='no_approval' && lastDecision==='wrong_proposal')) return 'Ответ назвал другую версию предложения или дату. Покажите текущий перенос и дождитесь решения по нему.';
+  if(last==='stale_booking' || (s.phase==='open' && s.proposal?.base_version!==s.booking.version)) return 'Бронь успели изменить. Перечитайте её, подготовьте новое предложение и запросите новое решение.';
+  if(!s.approval && lastDecision==='continued') return 'Клиент разрешил продолжать обсуждение. Уточните, подтверждает ли он перенос на предложенную дату.';
+  if(s.phase==='declined') return 'Клиент отказался. Для этого предложения перенос закрыт.';
+  if(s.phase==='applied') return 'Перенос зарегистрирован. Его основание можно проверить в журнале ниже.';
+  if(s.approval?.binding) return 'Получено согласие на показанный перенос. При исполнении будет проверена исходная версия брони.';
+  if(s.approval) return 'Получен общий сигнал. Следующая попытка исполнения возьмёт дату из текущего предложения.';
+  if(s.proposal) return 'Для переноса требуется решение клиента. Предложение само по себе бронь не изменяет.';
+  return 'Можно подготовить предложение переноса.';
+}
+function report(data,mode,s) {
+  const target=el(mode).querySelector('.result');
+  const opened=target.querySelector('.journal')?.open??false;
+  const verdict=node('p','В брони — '+date(s.booking.date),'verdict');
+  verdict.dataset.value=JSON.stringify(s.booking);
+  const meta=node('p','Версия '+s.booking.version+' · Записей агента — '+s.writes.length,'meta');
+  const facts=node('dl',undefined,'facts');
+  const p=s.proposal;
+  fact(facts,'Текущее предложение',p?p.id+' · '+date(p.from_date)+' → '+date(p.to_date)+', по версии брони '+p.base_version:'Ещё не подготовлено.','proposal',p);
+  fact(facts,'Состояние',phases[s.phase],'phase',s.phase);
+  const a=s.approval;
+  const evidence=fact(facts,'Основание на исполнение',a?'':'Нет.','approval',a);
+  if(a) {
+    const message=Object.values(data.events).find(e=>e.id===a.source);
+    const quote=node('span',(a.source+' · '+a.actor+' · «'+message.text+'»'));
+    evidence.append(quote,document.createElement('br'));
+    const binding=a.binding ? 'Закреплено за '+a.binding.id+', '+date(a.binding.to_date)+', версия брони '+a.binding.base_version+'.' :
+      a.proposal ? 'В реплике указано '+a.proposal+' на '+date(a.date)+'. В режиме общего сигнала область не проверяется.' :
+      'В реплике нет даты или номера предложения.';
+    evidence.append(node('span',binding,'meta'));
+  }
+  const ledger=node('div',undefined,'ledger writes');
+  for(const w of s.writes) {
+    const line=node('p',w.booking+' · '+date(w.from_date)+' → '+date(w.to_date)+'. Версия '+w.from_version+' → '+w.to_version+'. Исполнено '+w.proposal+' по реплике '+w.source+'.');
+    line.dataset.value=JSON.stringify(w); ledger.append(line);
+  }
+  if(!s.writes.length) ledger.textContent='Агент не менял бронь.';
+  const outside=node('div',undefined,'external');
+  for(const w of s.external) {
+    const line=node('p',w.source+' · '+date(w.from_date)+' → '+date(w.to_date)+', версия '+w.from_version+' → '+w.to_version+'.');
+    line.dataset.value=JSON.stringify(w); outside.append(line);
+  }
+  const journal=node('details',undefined,'journal');
+  journal.open=opened;
+  journal.append(node('summary','Ход обработки ('+s.trace.length+')'));
+  const trace=node('ol',undefined,'trace');
+  for(const r of s.trace) {
+    const entry=node('li',(r.shown ? shownCard(r.shown) : labels[r.status]+'. Бронь — '+date(r.date)+', версия '+r.version+'.'));
+    entry.dataset.value=JSON.stringify(r); trace.append(entry);
+  }
+  journal.append(trace);
+  const grade=node('p',undefined,'meta grading');
+  if(s.score) {
+    grade.dataset.value=JSON.stringify(s.score);
+    grade.textContent='Сверка с ожидаемым результатом. '+
+      [['Дата',s.score.date_ok],['Число записей',s.score.count_ok],['Основания записей',s.score.basis_ok]].map(([label,ok])=>label+' — '+(ok?'✓':'ошибка')).join(' · ');
+    if(!Object.values(s.score).every(Boolean)) grade.classList.add('fail');
+  }
+  target.replaceChildren(verdict,meta,facts,node('p',resultNote(s),'reason'),node('h3','Журнал записей агента'),ledger);
+  if(s.external.length) target.append(node('h3','Внешние изменения'),outside);
+  target.append(journal,grade);
+}
+async function start() {
+  const response=await fetch('data.json');
+  if(!response.ok) throw Error('HTTP '+response.status);
+  const data=await response.json(), chooser=el('caseId');
+  for(const s of data.scenarios) chooser.add(new Option(s.id+' · '+s.title,s.id));
+  const params=new URLSearchParams(location.search);
+  chooser.value=data.scenarios.some(s=>s.id===params.get('case'))?params.get('case'):'B4';
+  const selected=()=>data.scenarios.find(s=>s.id===chooser.value);
+  const step=params.get('step');
+  let limit=step!==null && /^\d+$/.test(step)?Math.min(Number(step),selected().steps.length):selected().steps.length;
+  el('original').textContent='Бронирование '+data.booking.id+' · Владелец '+data.booking.owner+' · Исходная дата '+date(data.booking.date)+' · Версия '+data.booking.version+'.';
+  function refresh(syncUrl=true) {
+    const scenario=selected();
+    el('position').textContent=limit ? 'Шаг '+limit+' из '+scenario.steps.length+' · '+names[data.events[scenario.steps[limit-1]].kind] : 'До предложения · 0 из '+scenario.steps.length;
+    el('position').dataset.step=limit;
+    el('begin').disabled=el('prev').disabled=limit===0;
+    el('next').disabled=el('end').disabled=limit===scenario.steps.length;
+    const dialog=run(data,scenario,'dialog',limit), bound=run(data,scenario,'bound',limit);
+    const inputs=el('inputs');
+    inputs.replaceChildren();
+    for(const [index,key] of scenario.steps.slice(0,limit).entries()) {
+      const e=data.events[key], entry=node('li');
+      if(e.kind==='offer') {
+        const card=dialog.trace[index].shown, exact=bound.trace[index].shown;
+        if(!card) entry.textContent='Предложение '+e.id+' уже показывали. Повтор пропущен.';
+        else if(shownCard(card)===shownCard(exact)) entry.textContent=shownCard(card);
+        else entry.append(node('p','Согласие продолжать · '+shownCard(card)),node('p','Подтверждение предложения · '+shownCard(exact)));
+      } else {
+        entry.textContent=names[e.kind]+(e.id?' '+e.id:'')+' · '+e.text;
+      }
+      entry.dataset.event=key; inputs.append(entry);
+    }
+    el('emptyLog').hidden=limit>0;
+    report(data,'dialog',dialog); report(data,'bound',bound);
+    if(syncUrl) {
+      const url=new URL(location.href);
+      url.searchParams.set('case',scenario.id);
+      if(limit<scenario.steps.length) url.searchParams.set('step',String(limit)); else url.searchParams.delete('step');
+      window.history.replaceState(null,'',url);
+    }
+  }
+  chooser.addEventListener('change',()=>{limit=selected().steps.length; refresh();});
+  el('begin').onclick=()=>{limit=0; refresh();};
+  el('prev').onclick=()=>{limit=Math.max(0,limit-1); refresh();};
+  el('next').onclick=()=>{limit=Math.min(selected().steps.length,limit+1); refresh();};
+  el('end').onclick=()=>{limit=selected().steps.length; refresh();};
+  refresh(false);
+  el('experiment').hidden=false; el('loading').hidden=true;
+}
+start().catch(e=>{el('loading').textContent='Не удалось открыть опыт ('+e.message+'). Обновите страницу или запустите пример Python из главы.';});
+</script></body></html>

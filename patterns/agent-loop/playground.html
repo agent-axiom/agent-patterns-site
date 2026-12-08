@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>По следам переименований · Агентный цикл</title>
+  <title>Following table renames · Agent loop</title>
   <style>
     :root { color-scheme: light; font: 100%/1.5 system-ui,sans-serif; color:#263b32; background:#f7f6f1; }
     *, *::before, *::after { box-sizing:border-box; }
@@ -42,44 +42,45 @@
 </head>
 <body>
 <main>
-  <a id="back" href="./">← Глава 9. Агентный цикл и условие остановки</a>
-  <h1>К какой таблице ведёт старое имя?</h1>
-  <noscript>Для сравнения в браузере включите JavaScript. В главе есть пример для Python.</noscript>
-  <p id="loading" role="status">Загружаем учебный каталог…</p>
+  <a id="back" href="./">← Chapter 9. The agent loop and stopping conditions</a>
+  <h1>Which table does the old name lead to?</h1>
+  <noscript>Enable JavaScript for the browser comparison, or use the Python example in the chapter.</noscript>
+  <p id="loading" role="status">Loading the example catalog…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <label>Сценарий<select id="caseId"></select></label>
-      <label>Лимит чтений для каждого<select id="budget"></select></label>
-      <label>Переименований в фиксированном плане<select id="hops"></select></label>
+      <label>Scenario<select id="caseId"></select></label>
+      <label>Read limit per strategy<select id="budget"></select></label>
+      <label>Renames in the fixed plan<select id="hops"></select></label>
     </div>
-    <p>Имя в отчёте — <code id="startName"></code>. Оба исполнителя читают один снимок каталога и истории. Каждое обращение расходует одно чтение.</p>
+    <p>Name in the report: <code id="startName"></code>. Both strategies read the same catalog and history snapshot. Each call costs one read.</p>
     <div class="playback">
-      <button type="button" id="restart">С начала</button>
-      <button type="button" id="next">Следующее чтение</button>
-      <button type="button" id="showAll">До конца</button>
+      <button type="button" id="restart">Restart</button>
+      <button type="button" id="next">Next read</button>
+      <button type="button" id="showAll">Run to the end</button>
       <span class="progress" id="progress" role="status"></span>
     </div>
     <div class="comparison">
       <section id="fixed" class="branch" aria-labelledby="fixedTitle">
-        <h2 id="fixedTitle">Фиксированный план</h2>
+        <h2 id="fixedTitle">Fixed plan</h2>
         <p class="method"></p>
         <div class="summary"></div>
-        <h3>Журнал чтений</h3><ol class="trace"></ol>
+        <h3>Read log</h3><ol class="trace"></ol>
       </section>
       <section id="loop" class="branch" aria-labelledby="loopTitle">
-        <h2 id="loopTitle">Агентный цикл</h2>
-        <p class="method">После чтения программа выбирает следующее действие по полученной записи.</p>
+        <h2 id="loopTitle">Agent loop</h2>
+        <p class="method">After each read, the program uses the returned record to choose the next action.</p>
         <div class="summary"></div>
-        <h3>Журнал чтений</h3><ol class="trace"></ol>
+        <h3>Read log</h3><ol class="trace"></ol>
       </section>
     </div>
   </div>
 </main>
 <script type="module">
+const scenarioTitles = {"T1": "The report name is still active", "T2": "One rename in the log", "T3": "Two renames in the log", "T4": "New names are in the catalog entries", "T5": "The log leads back to the old name", "T6": "Rename marked, log entry missing"};
 const get = id => document.getElementById(id);
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const call = action => action.tool + '(' + JSON.stringify(action.name) + ')';
-const tools = {catalog:'каталог',history:'история'};
+const tools = {catalog:'catalog',history:'history'};
 
 function makeRun(mode, start, hops) {
   const plan = Array.from({length: hops}, () => ['catalog','history']).flat();
@@ -93,24 +94,24 @@ function read(snapshot, action) {
 }
 
 function observe({tool,name}, record) {
-  if (record === null) return {stop:'missing', text:'Запись по этому имени отсутствует.'};
+  if (record === null) return {stop:'missing', text:'There is no record for this name.'};
   const invalid = text => ({stop:'invalid', text});
   if (typeof record !== 'object' || Array.isArray(record) || !nonempty(record.id)) {
-    return invalid('Нельзя подтвердить запись по её идентификатору.');
+    return invalid('The record cannot be verified by its ID.');
   }
   if (tool === 'history') {
-    if (!nonempty(record.from) || !nonempty(record.to)) return invalid('В событии отсутствует исходное или новое имя.');
-    if (record.from !== name) return invalid('В событии указано другое исходное имя: ' + record.from + '.');
-    return {text:'Переименование ' + record.from + ' → ' + record.to + '.', destination:record.to};
+    if (!nonempty(record.from) || !nonempty(record.to)) return invalid('The event is missing the previous or new name.');
+    if (record.from !== name) return invalid('The event gives a different previous name: ' + record.from + '.');
+    return {text:'Rename ' + record.from + ' → ' + record.to + '.', destination:record.to};
   }
   if (record.type === 'table') {
-    if (!nonempty(record.table_id)) return invalid('В карточке отсутствует идентификатор действующей таблицы.');
-    return {stop:'found', target:{name,table_id:record.table_id}, text:'Действующая таблица ' + record.table_id + '.'};
+    if (!nonempty(record.table_id)) return invalid('The entry is missing the active table ID.');
+    return {stop:'found', target:{name,table_id:record.table_id}, text:'Active table ' + record.table_id + '.'};
   }
-  if (record.type !== 'moved') return invalid('Тип карточки не распознан.');
-  if (!Object.hasOwn(record,'next')) return {text:'Имя менялось. За новым именем нужно обратиться к истории.'};
-  if (!nonempty(record.next)) return invalid('В карточке пустая ссылка на следующее имя.');
-  return {text:'Имя менялось. В карточке указано следующее имя ' + record.next + '.', destination:record.next};
+  if (record.type !== 'moved') return invalid('Unknown entry type.');
+  if (!Object.hasOwn(record,'next')) return {text:'The name changed. Read the history to find the next name.'};
+  if (!nonempty(record.next)) return invalid('The entry has an empty reference to the next name.');
+  return {text:'The name changed. The entry points to ' + record.next + '.', destination:record.next};
 }
 
 function advance(run, snapshot, budget) {
@@ -152,29 +153,29 @@ function node(tag,text,className) {
   return element;
 }
 const outcomes = {
-  found:'Источник подтверждён', plan_end:'Шаблон закончился', cycle:'Обнаружен цикл',
-  budget:'Лимит чтений исчерпан', missing:'Нет записи', invalid:'Некорректная запись'
+  found:'Source confirmed', plan_end:'End of plan', cycle:'Cycle detected',
+  budget:'Read limit reached', missing:'No record', invalid:'Invalid record'
 };
 function explain(run) {
-  if (!run.reason) return 'Следующее чтение — ' + call(run.pending) + '.';
+  if (!run.reason) return 'Next read: ' + call(run.pending) + '.';
   if (run.reason === 'found') return run.target.name + ' · ' + run.target.table_id;
   if (run.reason === 'cycle') {
     const first = run.trace.findIndex(step => step.tool === run.pending.tool && step.name === run.pending.name);
-    return call(run.pending) + ' уже выполнено на шаге ' + (first+1) + '. Повторное чтение остановлено.';
+    return call(run.pending) + ' already ran on step ' + (first+1) + '. The repeated read was blocked.';
   }
-  if (run.reason === 'budget') return 'Выбрано ' + call(run.pending) + '. Для этого чтения не хватило бюджета.';
-  if (run.reason === 'plan_end') return 'В фиксированном плане закончились действия. Конечная таблица ещё не подтверждена.';
-  return run.trace.at(-1).text + ' Конечная таблица не подтверждена.';
+  if (run.reason === 'budget') return 'Selected ' + call(run.pending) + '. No reads remain for this call.';
+  if (run.reason === 'plan_end') return 'The fixed plan is out of steps. The active table has yet to be confirmed.';
+  return run.trace.at(-1).text + ' No active table confirmed.';
 }
 function drawRun(run, budget) {
   const branch = get(run.mode);
   const summary = branch.querySelector('.summary');
-  const verdict = run.reason ? outcomes[run.reason] : 'Поиск продолжается';
+  const verdict = run.reason ? outcomes[run.reason] : 'Search in progress';
   summary.dataset.reason = run.reason ?? 'running';
   summary.dataset.target = run.target?.name ?? '';
   summary.dataset.tableId = run.target?.table_id ?? '';
   summary.dataset.pending = run.pending ? call(run.pending) : '';
-  summary.replaceChildren(node('p',verdict,'verdict'),node('p',explain(run)),node('p','Чтений ' + run.trace.length + ' из ' + budget,'budget'));
+  summary.replaceChildren(node('p',verdict,'verdict'),node('p',explain(run)),node('p','Reads: ' + run.trace.length + ' of ' + budget,'budget'));
   const items = run.trace.map((step,index) => {
     const item = node('li');
     item.dataset.tool = step.tool;
@@ -183,7 +184,7 @@ function drawRun(run, budget) {
     item.append(node('code',call(step)), node('p',(step.record?.id ? step.record.id + ' · ' : '') + step.text));
     if (step.next) {
       const blocked = index === run.trace.length-1 && ['cycle','budget'].includes(run.reason);
-      const label = blocked ? 'Остановлено перед ' : 'Выбрано ';
+      const label = blocked ? 'Stopped before ' : 'Selected ';
       item.append(node('p',label + call(step.next),'decision'));
     }
     return item;
@@ -195,7 +196,7 @@ async function start() {
   const response = await fetch('data.json');
   if (!response.ok) throw Error('HTTP ' + response.status);
   const data = await response.json();
-  get('caseId').replaceChildren(...data.cases.map(item => new Option(item.id + ' · ' + item.title,item.id)));
+  get('caseId').replaceChildren(...data.cases.map(item => new Option(item.id+' · '+(scenarioTitles[item.id] ?? item.title),item.id)));
   for (const [id,max] of [['budget',9],['hops',4]]) {
     get(id).replaceChildren(...Array.from({length:max},(_,i) => new Option(String(i+1),String(i+1))));
   }
@@ -207,7 +208,7 @@ async function start() {
     const hops = Number(get('hops').value);
     runs = ['fixed','loop'].map(mode => makeRun(mode,snapshot.start,hops));
     get('startName').textContent = snapshot.start;
-    get('fixed').querySelector('.method').textContent = 'Порядок чтений: ' + runs[0].plan.map(tool => tools[tool]).join(' → ') + '.';
+    get('fixed').querySelector('.method').textContent = 'Read sequence: ' + runs[0].plan.map(tool => tools[tool]).join(' → ') + '.';
   }
   function draw() {
     for (const run of runs) drawRun(run,budget);
@@ -215,7 +216,7 @@ async function start() {
     const tick = Math.max(...runs.map(run => run.trace.length));
     get('next').disabled = get('showAll').disabled = complete;
     get('restart').disabled = tick === 0;
-    get('progress').textContent = 'Шаг ' + tick + (complete ? ' · Оба исполнителя остановились.' : '');
+    get('progress').textContent = 'Step ' + tick + (complete ? ' · Both strategies stopped.' : '');
   }
   function advanceBoth() {
     for (const run of runs) advance(run,snapshot,budget);
@@ -234,7 +235,7 @@ async function start() {
   get('loading').hidden = true; get('experiment').hidden = false;
 }
 start().catch(error => {
-  get('loading').textContent = 'Не удалось открыть опыт (' + error.message + '). Архив для запуска на Python доступен в главе.';
+  get('loading').textContent = 'Could not open the example (' + error.message + '). The Python archive is available in the chapter.';
 });
 </script>
 </body>

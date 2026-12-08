@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/model-cascade/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>16. Каскад моделей и бюджет задачи - Паттерны проектирования ИИ-агентов</title>
+        <title>16. Model Cascades and Task Budgets - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#16" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              16. Каскад моделей и бюджет задачи
+              16. Model Cascades and Task Budgets
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/model-cascade/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -565,7 +595,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -593,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -621,7 +651,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -649,7 +679,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -677,7 +707,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -705,7 +735,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -733,7 +763,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -761,7 +791,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -798,7 +828,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -816,7 +846,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -828,7 +858,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -837,7 +867,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -845,7 +875,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какой разбор получит склад
+        The command the warehouse receives
       
     </span>
   </a>
@@ -856,7 +886,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три способа потратить шесть единиц
+        Three ways to spend six units
       
     </span>
   </a>
@@ -867,7 +897,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как выбрали проверку
+        Choosing the check
       
     </span>
   </a>
@@ -878,7 +908,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сколько стоит один верный разбор
+        The cost of one correct parse
       
     </span>
   </a>
@@ -889,7 +919,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какую ошибку обнаружит проверка
+        Which errors does the check catch?
       
     </span>
   </a>
@@ -900,7 +930,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите опыт
+        Run the experiment
       
     </span>
   </a>
@@ -930,7 +960,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -958,7 +988,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -993,7 +1023,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1019,7 +1049,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1028,7 +1058,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1036,7 +1066,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какой разбор получит склад
+        The command the warehouse receives
       
     </span>
   </a>
@@ -1047,7 +1077,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Три способа потратить шесть единиц
+        Three ways to spend six units
       
     </span>
   </a>
@@ -1058,7 +1088,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как выбрали проверку
+        Choosing the check
       
     </span>
   </a>
@@ -1069,7 +1099,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сколько стоит один верный разбор
+        The cost of one correct parse
       
     </span>
   </a>
@@ -1080,7 +1110,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Какую ошибку обнаружит проверка
+        Which errors does the check catch?
       
     </span>
   </a>
@@ -1091,7 +1121,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите опыт
+        Run the experiment
       
     </span>
   </a>
@@ -1115,41 +1145,41 @@
 
 
 
-<h1 id="16">Глава 16. Каскад моделей и бюджет задачи</h1>
-<p>«В Z-1102 сейчас 18 упаковок. Снимите две упаковки, остальное оставьте». Компактная модель вернула команду <code>set 16</code>, дорогая — <code>remove 2</code>. Обе команды оставят в заказе 16 упаковок, если за время обработки ничего не изменилось. А если сотрудник уже добавил четыре упаковки и в заказе теперь 22? Клиентская просьба должна оставить 20. Команда <code>set 16</code> снимет шесть.</p>
-<p>Может ли приложение по первому ответу понять, стоит ли покупать второй разбор? Какое поле в команде <code>set 16</code> даст повод для второго вызова? Сделайте прогноз и проверьте его на обращении D2. <a href="playground.html?split=dev&amp;case=D2&amp;budget=6">Разобрать D2</a></p>
-<h2 id="_1">Какой разбор получит склад</h2>
-<p>На входе у нас одно обращение к службе заказов, на выходе — одна команда для сотрудника. В опыте команды только составляются. Корректная команда сохраняет три решения клиента.</p>
+<h1 id="16">Chapter 16. Model cascades and task budgets</h1>
+<p>“There are 18 packs in Z-1102. Remove two packs and leave the rest.” The compact model returned <code>set 16</code>, and the more expensive model returned <code>remove 2</code>. Both commands leave 16 packs on the order if nothing changes while the request is processed. But what if an employee has already added four packs and the order now has 22? The customer asked to remove two, leaving 20. The command <code>set 16</code> removes six.</p>
+<p>Can the application tell from the first answer whether another parse is worth paying for? Which field in <code>set 16</code> could trigger the second call? Make a prediction and test it on D2. <a href="playground.html?split=dev&amp;case=D2&amp;budget=6">Inspect D2</a></p>
+<h2 id="_1">The command the warehouse receives</h2>
+<p>Our input is one message to the order desk. Our output is one command for an employee. The experiment only drafts commands. A correct command preserves three customer decisions.</p>
 <table>
 <thead>
 <tr>
-<th>Поле</th>
-<th>Что оно передаёт</th>
+<th>Field</th>
+<th>What it expresses</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>order</code></td>
-<td>Номер нужного заказа в формате <code>Z-2402</code>. В письме может быть упомянут и другой заказ.</td>
+<td>The relevant order in <code>Z-2402</code> format. A message may also mention a different order.</td>
 </tr>
 <tr>
 <td><code>action</code></td>
-<td>Прибавить (<code>add</code>), снять (<code>remove</code>), установить итог (<code>set</code>) или запросить сведения без изменения заказа (<code>check</code>).</td>
+<td>Add (<code>add</code>), remove (<code>remove</code>), set the final quantity (<code>set</code>), or request information without changing the order (<code>check</code>).</td>
 </tr>
 <tr>
 <td><code>qty</code></td>
-<td>Положительное целое число упаковок. Для запроса сведений здесь должно быть <code>null</code>.</td>
+<td>A positive integer number of packs. An information request has <code>null</code> here.</td>
 </tr>
 </tbody>
 </table>
-<p>Для каждого письма мы заранее записали ожидаемую тройку. Ответ получает один зачёт, только когда совпали все три поля. Ошибка в одном поле делает ошибочным всё поручение. Модель и код, который решает, вызвать ли её ещё раз, получают доступ только к тем сведениям, которые были бы у них при обработке нового письма. Эталон открывает проверяющая программа после выбора ответа.</p>
-<h2 id="_2">Три способа потратить шесть единиц</h2>
-<p><strong>Компактная модель</strong> читает оригинал один раз за 1 условную единицу. <strong>Дорогая модель</strong> читает тот же оригинал за 5. <strong>Каскад</strong> сначала платит 1 и проверяет поля. Если проверка пропускает ответ, он идёт сотруднику. Если обнаружена проблема, дорогая модель получает исходное письмо и ту же инструкцию для независимого разбора. Первый ответ ей не показываем. Приложение проверяет формат окончательного ответа. Третьей попытки нет.</p>
-<p>Лимит действует отдельно для каждого письма. При лимите 5 можно сразу оплатить дорогую модель. Но если каскад уже потратил 1, у него осталось 4. Когда проверка требует второго вызова, обращение остаётся без готовой команды. Первый вызов оплачен. Возврат подозрительной команды сотруднику был бы другой политикой, с другой долей ошибок.</p>
-<p>В опыте записаны ответы <code>gpt-6-luna</code> и <code>gpt-6.2-astra</code>. Каждая модель получила каждое письмо один раз в отдельной сессии Codex с одинаковой настройкой усилия рассуждения <code>low</code>. Для воспроизведения маршрутов читаем только ответы тех моделей, которые выбранная стратегия вызвала бы. <strong>1 и 5 — учебные тарифы за вызов.</strong> Денежный счёт провайдера и задержку здесь не измеряли. Для расчёта по своему тарифу потребуется учитывать входные и выходные токены каждого оплаченного вызова.</p>
-<h2 id="_3">Как выбрали проверку</h2>
-<p>До открытия тестовых ответов мы сравнили два правила на пяти обращениях D1–D5. Первое правило (<code>schema</code>) проверяет JSON, состав и типы полей, вид номера заказа и совместимость количества с действием. Второе (<code>grounded</code>) добавляет буквальную сверку. Номер заказа должен встретиться в письме, количество — отдельным числом, записанным цифрами. Цифры внутри номера заказа исключаются. Такая проверка легко повторяется в коде, но сама по себе не умеет считать короба или понимать поправку клиента.</p>
-<p id="cascade-route">Проследим решение в функции <code>route</code>. Компактная модель уже отработала, и её вызов учтён в <code>cost</code>. Функция <code>gate_errors</code> возвращает список нарушений. Какой путь пройдёт обращение, если список пуст? А если нарушение есть, но из пяти единиц бюджета одна уже потрачена? <a href="experiment.py">Исходный код примера</a></p>
+<p>We wrote down the expected triple for each message in advance. A response passes only when all three fields match. An error in one field makes the whole command incorrect. The model and the code that decides whether to call again have access only to information they would have for a new message. The evaluator opens the reference after an answer has been selected.</p>
+<h2 id="_2">Three ways to spend six units</h2>
+<p>The <strong>compact model</strong> reads the original once for 1 illustrative unit. The <strong>expensive model</strong> reads it for 5. The <strong>cascade</strong> starts by paying 1 and checking the fields. If the check passes, the command goes to the employee. If it finds a problem, the expensive model receives the original message and the same instructions for an independent parse. It does not see the first answer. The application validates the final answer's shape. There is no third attempt.</p>
+<p>The limit applies to each message separately. With a limit of 5 you can call the expensive model directly. Once the cascade has spent 1, it has 4 left. If the check requires a second call, that request ends without a command. The first call still counts. Sending the suspect command to the employee would be a different policy with a different error rate.</p>
+<p>The experiment replays recorded responses from <code>gpt-6-luna</code> and <code>gpt-6.2-astra</code>. Each model saw each message once in its own Codex session with reasoning effort set to <code>low</code>. Replaying a route reads only the model replies the chosen strategy would have called for. <strong>The prices of 1 and 5 are teaching rates per call.</strong> The experiment does not measure provider charges or latency. To calculate costs with your own rates, count input and output tokens for every paid call.</p>
+<h2 id="_3">Choosing the check</h2>
+<p>Before opening the test replies we compared two rules on five requests, D1–D5. The first rule (<code>schema</code>) checks JSON, the set and types of fields, the order ID format, and whether the quantity is compatible with the action. The second (<code>grounded</code>) adds literal matching. The order ID must appear in the letter and the quantity must appear as a standalone numeral. Digits inside an order ID do not count. Code can reproduce that rule easily, but the rule cannot count cartons or interpret a customer's correction.</p>
+<p id="cascade-route">Follow the decision in <code>route</code>. The compact model's call is already included in <code>cost</code>. <code>gate_errors</code> returns the violations it found. Which path does the request take if the list is empty? What if there is a violation and one unit out of five has already been spent? <a href="experiment.py">Example source code</a></p>
 <div class="highlight"><pre><span></span><code><span class="n">errors</span> <span class="o">=</span> <span class="n">gate_errors</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">schema_errors</span><span class="p">,</span> <span class="n">case</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">gate</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">errors</span><span class="p">:</span>
     <span class="n">reason</span> <span class="o">=</span> <span class="s2">"accepted"</span>
@@ -1160,94 +1190,94 @@
     <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">reason</span> <span class="o">=</span> <span class="s2">"budget_fallback"</span>
 </code></pre></div>
-<p>В D1 клиент просит добавить 3 упаковки к заказу Z-1101. Команда <code>add 3</code> проходит проверку. Список пуст, и ветка <code>accepted</code> завершает разбор за одну единицу. <a href="playground.html?split=dev&amp;case=D1&amp;budget=6">Проверить поля и число вызовов в D1</a></p>
-<p>Если проверка нашла ошибку, в дело вступает бюджет. Попробуйте D2 с лимитом 5. После первого вызова остаются 4 единицы, а дорогой разбор стоит 5. Ветка <code>budget_fallback</code> оставляет обращение без команды. <a href="playground.html?split=dev&amp;case=D2&amp;budget=5">Открыть D2 с лимитом 5</a></p>
-<p>Цель настройки — получить больше верных команд при лимите 6 на письмо. При равном числе верных выбираем меньший общий расход, при полном совпадении — более простую проверку.</p>
+<p>D1 asks to add three packs to Z-1101. <code>add 3</code> passes the check. The error list is empty, so the <code>accepted</code> branch finishes the parse for one unit. <a href="playground.html?split=dev&amp;case=D1&amp;budget=6">Check fields and call count in D1</a></p>
+<p>When the check finds a problem, the budget comes into play. Try D2 with a limit of 5. Four units remain after the first call, while the expensive parse costs 5. The <code>budget_fallback</code> branch leaves the request without a command. <a href="playground.html?split=dev&amp;case=D2&amp;budget=5">Open D2 with a limit of 5</a></p>
+<p>Our tuning objective is to get more correct commands under a limit of 6 per message. If the count is equal, we choose lower total cost. If cost is also equal, we choose the simpler check.</p>
 <table>
 <thead>
 <tr>
-<th>Правило перехода</th>
-<th style="text-align: right;">Верных разборов на D1–D5</th>
-<th style="text-align: right;">Дорогих вызовов в каскаде</th>
-<th style="text-align: right;">Суммарный расход</th>
+<th>Escalation rule</th>
+<th style="text-align: right;">Correct parses on D1–D5</th>
+<th style="text-align: right;">Expensive calls in the cascade</th>
+<th style="text-align: right;">Total spend</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Формат полей</td>
-<td style="text-align: right;">4 из 5</td>
+<td>Field format</td>
+<td style="text-align: right;">4 of 5</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">5</td>
 </tr>
 <tr>
-<td>Формат и буквальная сверка</td>
-<td style="text-align: right;">5 из 5</td>
+<td>Field format and literal matching</td>
+<td style="text-align: right;">5 of 5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">15</td>
 </tr>
 </tbody>
 </table>
-<p>Дополнительные 10 единиц купили <strong>одно исправление</strong>. В D2 компактная модель вычислила <code>set 16</code>. Числа 16 в письме нет. Проверка вернула <code>qty_source</code>, а при лимите 6 оставшихся пяти единиц хватило на <code>request("large")</code>. Дорогая модель вернула <code>remove 2</code>. После второго вызова код проверяет только формат полей, поэтому принимает команду, хотя в письме количество записано словом «две». В D5 клиент просил установить итог на три меньше четырнадцати. Модель верно вычислила 11. Этой цифры тоже нет в письме, и второй вызов за 5 единиц подтвердил уже правильный ответ. Перед прогоном T1–T6 мы сохранили выбранное правило <code>grounded</code> в отдельном файле. <a href="playground.html?split=dev&amp;case=D5&amp;budget=6">Сравнить D5 с D2</a></p>
-<h2 id="_4">Сколько стоит один верный разбор</h2>
-<p>У каждой стратегии складываем расходы <strong>по всем обращениям</strong> и делим эту сумму на число верно разобранных. В числитель попадают вызовы, которые ничего не исправили, неверные ответы и первые попытки у обращений, оставшихся без результата. При нуле верных цена одного верного разбора не определена. Рядом с ценой всегда показываем число верных из общего числа обращений. Иначе низкая цена может скрыть большую очередь незавершённых задач.</p>
-<p>Вот результат на шести новых обращениях T1–T6 при лимите 6 на каждое. Ни один из этих ответов не участвовал в выборе правила.</p>
+<p>The extra 10 units bought <strong>one correction</strong>. In D2 the compact model calculated <code>set 16</code>. The message contains no numeral 16. The check returned <code>qty_source</code>, and with a limit of 6, the five remaining units covered <code>request("large")</code>. The expensive model returned <code>remove 2</code>. After the second call, the code checks only the field format, so it accepts the command even though the message spells out “two” (<code>две</code>). In D5 the customer asked to set the final count to three fewer than fourteen. The model correctly calculated 11, also absent as a numeral. The second call spent 5 units confirming the correct answer. Before running T1–T6, we saved the chosen <code>grounded</code> rule separately. <a href="playground.html?split=dev&amp;case=D5&amp;budget=6">Compare D5 with D2</a></p>
+<h2 id="_4">The cost of one correct parse</h2>
+<p>For each strategy, add up the spend <strong>on all requests</strong> and divide by the number parsed correctly. The numerator includes calls that fixed nothing, wrong answers, and first calls for requests that ended without a result. Cost per correct parse is undefined when the correct count is zero. Always show the number correct out of the total alongside the price. A low price can otherwise hide a queue of unfinished requests.</p>
+<p>Here are the results for six new requests, T1–T6, under a limit of 6 per request. None of their replies was used to choose the rule.</p>
 <table>
 <thead>
 <tr>
-<th>Стратегия</th>
-<th style="text-align: right;">Верно</th>
-<th style="text-align: right;">Вызовов компактной / дорогой</th>
-<th style="text-align: right;">Весь расход, ед.</th>
-<th style="text-align: right;">Ед. за верный разбор</th>
+<th>Strategy</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Compact / expensive calls</th>
+<th style="text-align: right;">Total spend, units</th>
+<th style="text-align: right;">Units per correct parse</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Компактная</td>
-<td style="text-align: right;">6 из 6</td>
+<td>Compact</td>
+<td style="text-align: right;">6 of 6</td>
 <td style="text-align: right;">6 / 0</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">1.00</td>
 </tr>
 <tr>
-<td>Дорогая</td>
-<td style="text-align: right;">6 из 6</td>
+<td>Expensive</td>
+<td style="text-align: right;">6 of 6</td>
 <td style="text-align: right;">0 / 6</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">5,00</td>
+<td style="text-align: right;">5.00</td>
 </tr>
 <tr>
-<td>Каскад со сверкой полей</td>
-<td style="text-align: right;">6 из 6</td>
+<td>Cascade with field verification</td>
+<td style="text-align: right;">6 of 6</td>
 <td style="text-align: right;">6 / 1</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">1,83</td>
+<td style="text-align: right;">1.83</td>
 </tr>
 </tbody>
 </table>
-<p>Единственный переход случился в T3. Клиент просил снять два короба по 6 упаковок. Компактная модель вернула верное <code>remove 12</code>. В письме есть цифра 6 и слово «два», а записи «12» нет. Каскад оплатил второй вызов и получил ту же команду. Так и образовались 11 единиц за шесть верных разборов. В этом прогоне компактная модель справилась дешевле всех. Шесть писем и один ответ модели на каждое дают возможность разобрать это решение по шагам. Для прогноза расходов на реальной очереди важны и доля таких писем, и разброс ответов при новых запусках. <a href="playground.html?case=T3&amp;budget=6">Посмотреть обе попытки на T3</a></p>
-<p>Снизьте лимит до 5. Теперь каскад оставит T3 без команды, хотя первый ответ содержал правильные 12 упаковок. По шести письмам у него получится 6 единиц за <strong>пять</strong> верных разборов, или 1,20 за верный. У прямого вызова дорогой модели при том же лимите по-прежнему шесть готовых команд. <a href="playground.html?case=T3&amp;budget=5">Проверить T3 при лимите 5</a></p>
-<p>Даже до запуска можно оценить, сколько переходов позволяет тариф. Для шести обращений прямой вызов дорогой модели стоит 30 единиц. Каскад платит 6 за первые вызовы и ещё по 5 за каждый переход. При четырёх переходах получится 26, при пяти — уже 31. Это сравнение общих расходов. Если число верных различается, для цены одного результата знаменатель нужно считать заново.</p>
+<p>The only escalation was T3. The customer asked to remove two cartons containing six packs each. The compact model correctly returned <code>remove 12</code>. The message contains the numeral 6 and the word “two,” but no literal 12. The cascade paid for a second call and got the same command, bringing the cost to 11 units for six correct parses. The compact model had the lowest cost in this run. Six messages with one reply per model and message let us trace that decision. Forecasting spend in a real queue also requires the prevalence of such requests and variability across fresh runs. <a href="playground.html?case=T3&amp;budget=6">Inspect both attempts on T3</a></p>
+<p>Lower the limit to 5. The cascade now leaves T3 without a command even though the first answer had the right quantity of 12 packs. Across six messages it spends 6 units for <strong>five</strong> correct parses, or 1.20 per correct parse. Direct use of the expensive model still produces six commands within the same limit. <a href="playground.html?case=T3&amp;budget=5">Check T3 with a limit of 5</a></p>
+<p>Even before running the experiment, you can calculate how many escalations the prices allow. Direct use of the expensive model across six requests costs 30 units. The cascade pays 6 for its initial calls and 5 for each escalation. Four escalations cost 26 in total, five cost 31. This compares total spend. If the number correct differs, recalculate the denominator for cost per result.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/model-cascade.svg"><img alt="Компактная модель тратит одну единицу и верно вычисляет 12 упаковок. Буквальная проверка не находит число 12 в письме. При лимите 5 четырёх оставшихся единиц мало для второго вызова. При лимите 6 второй вызов стоит ещё пять и подтверждает ту же команду." src="../../assets/figures/model-cascade.svg" /></a></p>
+<p><a href="../../assets/figures/model-cascade.svg"><img alt="The compact model spends one unit and correctly calculates 12 packs. Literal matching does not find 12 in the message. With a limit of 5, four units are left and the second call is unavailable. With a limit of 6, the second call costs five more and confirms the same command." src="../../assets/figures/model-cascade.svg" /></a></p>
 </div>
-<figcaption>T3. Одна единица бюджета решает, получит ли склад уже верно вычисленное количество. <span class="diagram-files"><a href="../../assets/figures/model-cascade.svg">Увеличить схему</a> · <a download="model-cascade.excalidraw" href="../../assets/figures/model-cascade.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>T3. One unit of budget determines whether the warehouse receives the quantity the first call already calculated correctly. <span class="diagram-files"><a href="../../assets/figures/model-cascade.svg">Enlarge diagram</a> · <a download="model-cascade.excalidraw" href="../../assets/figures/model-cascade.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_5">Какую ошибку обнаружит проверка</h2>
-<p>В T2 клиент сначала просил довести количество до 9, затем поправил итог на 4. Для проверки самого каскада в симуляторе есть две редакционные подмены ответа компактной модели. Они включаются отдельно. Сохранённые ответы и основная таблица выше получены до этих подмен.</p>
-<p>В первом контроле меняем только тип количества. Вместо числа <code>4</code> кладём в поле строку <code>"4"</code>. Каскад замечает нарушение, платит ещё 5 и получает от второй модели число 4. На T2 потрачено 6 единиц. По всему набору теперь два перехода, T2 и T3. Итог — 16 единиц за шесть верных разборов, или 2,67 за верный. С лимитом 5 второй вызов на T2 уже недоступен. <a href="playground.html?case=T2&amp;control=qty-type&amp;budget=6">Подставить число строкой</a></p>
-<p>Во втором контроле подставляем целое число <code>9</code>. Тип верен, номер заказа на месте, цифра 9 есть в письме. Проверка пропускает команду, хотя клиент последней фразой её отменил. Все стратегии видели тот же исходный текст, и дорогая модель при прямом вызове по-прежнему возвращает 4. Каскад тратит прежние 11 единиц, но верных теперь пять. Цена одного верного разбора выросла с 1,83 до 2,20 без единого дополнительного вызова. <a href="playground.html?case=T2&amp;control=1&amp;budget=6">Подставить прежнее количество</a></p>
-<h2 id="_6">Запустите опыт</h2>
-<p>В симуляторе выберите обращение для подробного разбора. Сводка вверху относится ко всему выбранному набору. Для проверки одного обращения в терминале служит <code>--case</code>. В архиве лежат письма, инструкция моделям, сырые ответы, эталоны, выбранная проверка и код. Для воспроизведения достаточно Python 3 и распакованного архива. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<h2 id="_5">Which errors does the check catch?</h2>
+<p>In T2 the customer initially requests a quantity of 9, then corrects it to 4. The simulator has two author-supplied substitutions for the compact model's response. Each is enabled separately. The stored replies and the main results table predate these substitutions.</p>
+<p>The first control changes only the quantity's type. Replace the number <code>4</code> with the string <code>"4"</code>. The cascade catches the violation, pays 5 more units, and gets the number 4 from the other model. T2 costs 6 units. Across the set there are now two escalations, T2 and T3. The total is 16 units for six correct parses, or 2.67 each. With a limit of 5, the second call for T2 is unavailable. <a href="playground.html?case=T2&amp;control=qty-type&amp;budget=6">Replace the number with a string</a></p>
+<p>The second control supplies the integer <code>9</code>. Its type is valid, the order number is present, and 9 appears in the message. The check accepts the command even though the customer's last sentence canceled it. Every strategy saw the same original message, and the expensive model still returns 4 when called directly. The cascade spends the same 11 units but now has only five correct results. Cost per correct parse rises from 1.83 to 2.20 without any extra calls. <a href="playground.html?case=T2&amp;control=1&amp;budget=6">Substitute the earlier quantity</a></p>
+<h2 id="_6">Run the experiment</h2>
+<p>Choose a request in the simulator to inspect it. The summary at the top covers the entire selected set. Use <code>--case</code> to check a single request in the terminal. The archive contains the messages, model instructions, raw responses, references, selected check, and code. Replay requires Python 3 and the unpacked archive. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T3<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T2<span class="w"> </span>--control<span class="w"> </span>qty-type<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T2<span class="w"> </span>--control<span class="w"> </span>stale-qty
 </code></pre></div>
-<p>Первая команда повторит выбор правила на D1–D5. Вторая применит сохранённое правило ко всем шести тестовым обращениям. В третьем отчёте найдите поля <code>calls</code>, <code>cost</code> и <code>status</code> каждой стратегии. По ним можно проверить, получился ли на T3 готовый результат и сколько было списано.</p>
-<p>Что произойдёт, если вы оплатили обе попытки, а дорогая модель всё-таки вернула устаревшие 9 упаковок? Это можно проверить из папки с примером. Изменим ответ второй модели только в памяти, а в первый положим число строкой, чтобы вызвать переход.</p>
+<p>The first command repeats rule selection on D1–D5. The second applies the saved rule to all six test requests. In the third report, find <code>calls</code>, <code>cost</code>, and <code>status</code> for each strategy. Use them to tell whether T3 produced a usable command and how much it spent.</p>
+<p>What if you paid for both attempts and the expensive model still returned the stale count of 9 packs? Try it from the example folder. Change the second model's reply in memory and make the first model use a string quantity to trigger escalation.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">read</span>
 
 <span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"records.json"</span><span class="p">)</span>
@@ -1258,13 +1288,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="n">run</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"cost"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"per_correct"</span><span class="p">])</span>
 </code></pre></div>
-<p>Получится <code>wrong 6 None</code>. Стоимость этого обращения известна — 6 единиц. Верных результатов в прогоне нет, поэтому вычислить стоимость одного верного невозможно.</p>
-<p>Если у вас настроен Codex CLI с доступом к моделям, можно получить новую независимую запись. Следующие команды отправят обращения моделям и сохранят новые ответы в отдельный файл. Исторический прогон останется доступен для сравнения.</p>
+<p>The output is <code>wrong 6 None</code>. This request costs 6 units. The run has no correct result, so cost per correct result is undefined.</p>
+<p>With Codex CLI configured and model access available, you can record a new independent run. These commands send the requests to the models and save new replies separately. The historical run remains available for comparison.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
-<p>Для своей очереди сначала определите, какая ошибка меняет действие оператора. На разметке для настройки посчитайте, сколько таких ошибок исправляет второй вызов и сколько раз он лишь подтверждает первый. Зафиксируйте правило, затем измерьте на новых обращениях и долю верных, и цену одного верного разбора. В исследовании FrugalGPT выбор следующей модели тоже зависит от промежуточного результата. Здесь роль оценщика играет короткая проверка полей, поэтому каждую причину перехода читатель может проверить по письму. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
-<p>Разбор обращения можно сверить с эталоном ещё до передачи на склад. Когда помощник оформляет заказ сам, что считать выполнением? <a href="../outcome-verification/">Глава 17. Проверка результата и повторяемость</a></p>
+<p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it merely confirms the first. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
+<p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
 
 
@@ -1288,7 +1318,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1320,7 +1350,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

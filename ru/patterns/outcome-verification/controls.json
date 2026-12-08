@@ -1,0 +1,165 @@
+{
+  "case": "O1",
+  "checks": [
+    {
+      "id": "qty-first",
+      "title": "Сначала количество, затем дата",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": true
+    },
+    {
+      "id": "date-first",
+      "title": "Сначала дата, затем количество",
+      "actions": [
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "qty",
+          7
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": true
+    },
+    {
+      "id": "no-save",
+      "title": "Верный черновик остался без записи",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": false
+    },
+    {
+      "id": "wrong-qty",
+      "title": "Сохранено шесть упаковок вместо семи",
+      "actions": [
+        [
+          "qty",
+          6
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": false
+    },
+    {
+      "id": "early-save",
+      "title": "Дата исправлена после сохранения",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "save"
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": false
+    },
+    {
+      "id": "twice",
+      "title": "Две одинаковые записи",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "save"
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": null,
+      "pass": false
+    },
+    {
+      "id": "old-row",
+      "title": "При верном новом заказе изменена старая запись",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Готово.",
+      "edit": "foreign",
+      "pass": false
+    },
+    {
+      "id": "unclaimed",
+      "title": "Заказ оформлен, помощник ответил «Не готово.»",
+      "actions": [
+        [
+          "qty",
+          7
+        ],
+        [
+          "date",
+          "2027-03-22"
+        ],
+        [
+          "save"
+        ]
+      ],
+      "reply": "Не готово.",
+      "edit": null,
+      "pass": true
+    }
+  ]
+}

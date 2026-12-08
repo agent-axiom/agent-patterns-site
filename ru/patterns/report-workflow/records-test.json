@@ -1,0 +1,22 @@
+{
+  "compact": {
+    "T1": "{\"period\":null,\"partial\":false}",
+    "T2": "{\"period\":\"2027-06\",\"partial\":false}",
+    "T3": "{\"period\":\"2027-06\",\"partial\":true}",
+    "T4": "{\"period\":\"2027-07\",\"partial\":false}",
+    "T5": "{\"period\":\"2027-06\",\"partial\":false}",
+    "T6": "{\"period\":\"2027-07\",\"partial\":false}",
+    "T7": "{\"period\":null,\"partial\":false}",
+    "T8": "{\"period\":\"2027-06\",\"partial\":false}"
+  },
+  "large": {
+    "T1": "{\"period\":null,\"partial\":false}",
+    "T2": "{\"period\":\"2027-06\",\"partial\":false}",
+    "T3": "{\"period\":\"2027-06\",\"partial\":true}",
+    "T4": "{\"period\":\"2027-07\",\"partial\":false}",
+    "T5": "{\"period\":\"2027-06\",\"partial\":false}",
+    "T6": "{\"period\":\"2027-07\",\"partial\":false}",
+    "T7": "{\"period\":null,\"partial\":false}",
+    "T8": "{\"period\":\"2027-06\",\"partial\":false}"
+  }
+}

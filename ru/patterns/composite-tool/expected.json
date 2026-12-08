@@ -1,0 +1,21 @@
+{
+  "contract": {"snapshot":"2026-05-15", "version":"v1", "numerator_key":"returned", "denominator_key":"delivered", "unit":"%"},
+  "cases": {
+    "M1": {
+      "status":"ok", "period":"2026-02", "group_by":"total",
+      "values":[{"channel":"Все каналы", "status":"ok", "numerator":10, "denominator":100, "value":10.0}]
+    },
+    "M2": {
+      "status":"ok", "period":"2026-02", "group_by":"channel",
+      "values":[
+        {"channel":"Сайт", "status":"ok", "numerator":4, "denominator":80, "value":5.0},
+        {"channel":"Маркетплейс", "status":"ok", "numerator":6, "denominator":20, "value":30.0}
+      ]
+    },
+    "M3": {
+      "status":"zero_denominator", "period":"2026-03", "group_by":"total",
+      "values":[{"channel":"Все каналы", "status":"zero_denominator", "numerator":0, "denominator":0, "value":null}]
+    },
+    "M4": {"status":"no_data", "period":"2026-04", "group_by":"total", "values":[]}
+  }
+}

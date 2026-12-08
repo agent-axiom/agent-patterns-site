@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/composite-tool/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>5. Составной инструмент - Паттерны проектирования ИИ-агентов</title>
+        <title>5. Composite Tools - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#5" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5. Составной инструмент
+              5. Composite Tools
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/composite-tool/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -490,7 +520,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -508,7 +538,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -520,7 +550,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -529,7 +559,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -537,7 +567,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сначала договоримся о знаменателе
+        Agree on a denominator first
       
     </span>
   </a>
@@ -548,7 +578,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда агент управляет вызовами
+        When the agent controls the calls
       
     </span>
   </a>
@@ -559,7 +589,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что берёт на себя одна функция
+        What one function takes on
       
     </span>
   </a>
@@ -570,7 +600,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите сравнение
+        Run the comparison
       
     </span>
   </a>
@@ -581,7 +611,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно исполняет пример
+        What the example actually runs
       
     </span>
   </a>
@@ -592,7 +622,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где провести границу инструмента
+        Where to draw the tool boundary
       
     </span>
   </a>
@@ -622,7 +652,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -650,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -678,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -706,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -734,7 +764,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -762,7 +792,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -790,7 +820,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -818,7 +848,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -846,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -874,7 +904,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -902,7 +932,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -930,7 +960,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -958,7 +988,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -993,7 +1023,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1019,7 +1049,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1028,7 +1058,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1036,7 +1066,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Сначала договоримся о знаменателе
+        Agree on a denominator first
       
     </span>
   </a>
@@ -1047,7 +1077,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Когда агент управляет вызовами
+        When the agent controls the calls
       
     </span>
   </a>
@@ -1058,7 +1088,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что берёт на себя одна функция
+        What one function takes on
       
     </span>
   </a>
@@ -1069,7 +1099,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите сравнение
+        Run the comparison
       
     </span>
   </a>
@@ -1080,7 +1110,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что именно исполняет пример
+        What the example actually runs
       
     </span>
   </a>
@@ -1091,7 +1121,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Где провести границу инструмента
+        Where to draw the tool boundary
       
     </span>
   </a>
@@ -1115,72 +1145,72 @@
 
 
 
-<h1 id="5">Глава 5. Составной инструмент</h1>
-<p>«Какова у нас доля возвратов за февраль?» Помощник отвечает «10%». Руководитель уточняет: «А отдельно на сайте и на маркетплейсе?» На сайте вернули 4 заказа из 80 доставленных, на маркетплейсе — 6 из 20. Общие 10% посчитаны верно. Но по ним уже не восстановить ни 5% на сайте, ни 30% на маркетплейсе.</p>
-<p>Какую работу поручить агенту? Можно дать ему доступ к справочнику показателей и сводным данным по заказам, чтобы он сам выбирал вызовы и детализацию. Можно дать ему одну функцию <code>get_return_rate</code>, которая знает, как компания считает долю возвратов. На первом вопросе обе конструкции должны дать одинаковое число. Второй вопрос поможет решить, какой интерфейс открыть читателю отчёта.</p>
-<h2 id="_1">Сначала договоримся о знаменателе</h2>
-<p>Месяц в нашей задаче уже известен. В <a href="../clarification/">предыдущей главе</a> мы разбирали, что делать, если его ещё предстоит выяснить. Теперь неоднозначность в самом показателе. В знаменатель можно поставить все оформленные заказы или только доставленные. Чтобы инженер мог проверить ответ, аналитик заранее задал определение <code>return_rate</code> версии <code>v1</code>.</p>
-<p id="return-rate-data">Берём заказы, <strong>доставленные в выбранном месяце</strong>. В знаменателе (<code>delivered</code>) — число таких заказов. В числителе (<code>returned</code>) — число заказов из этой группы, по которым к 15 мая 2026 года зарегистрировали хотя бы один возврат. Если заказ доставили в феврале, а вернули в марте, возврат учитываем в показателе за февраль. Если у одного заказа два возврата, в числителе он даёт единицу. Справочник единиц задаёт множитель 100, обозначение <code>%</code> и округление до одного десятичного знака.</p>
-<p>В массиве <code>rows</code> файла <code>data.json</code> одна строка приходится на месяц и канал. Заказы уже сгруппировали по месяцу доставки и каналу, а внутри каждой группы посчитали, сколько разных заказов вернули. Поле <code>placed</code> хранит отдельный счётчик оформленных заказов. Идентификаторов заказов и дат отдельных возвратов в файле нет. Функция <code>get_counts</code> выбирает строки за нужный месяц и складывает готовые количества. По таблице ниже можно проверить и эти суммы, и выбор знаменателя. <a href="data.json">Посмотреть строки выгрузки и определение показателя</a></p>
+<h1 id="5">Chapter 5. A composite tool</h1>
+<p>“What was our return rate in February?” The assistant answers “10%.” The manager asks, “And separately for the website and the marketplace?” On the website, 4 orders out of 80 delivered were returned. On the marketplace, 6 out of 20 were returned. The combined 10% is correct. It doesn't tell us that the separate rates were 5% and 30%.</p>
+<p>What should the agent be responsible for? With access to a metric catalog and aggregated order data, it can decide which tools to call and what level of detail to request. It could also call one function, <code>get_return_rate</code>, which knows how the company calculates this metric. Both designs should produce the same number for the first question. The second helps us decide what capabilities to give the report's reader.</p>
+<h2 id="_1">Agree on a denominator first</h2>
+<p>The month is already known. In the <a href="../clarification/">previous chapter</a> we examined what to do when we still needed to determine it. This time the metric is ambiguous. The denominator could count all orders placed or only those delivered. The analyst defines <code>return_rate</code> version <code>v1</code> in advance so an engineer can check the answer.</p>
+<p id="return-rate-data">Take the orders <strong>delivered in the selected month</strong>. The denominator (<code>delivered</code>) counts those orders. The numerator (<code>returned</code>) counts orders in that group with at least one return registered by May 15, 2026. A February delivery returned in March is included in February's metric. Two returns for one order contribute one to the numerator. The unit catalog specifies a multiplier of 100, the symbol <code>%</code>, and rounding to one decimal place.</p>
+<p>The <code>rows</code> array in <code>data.json</code> contains one row per month and channel. The orders have already been grouped by delivery month and channel, with distinct returned orders counted within each group. <code>placed</code> is a separate count of orders placed. The file contains neither order identifiers nor dates for individual returns. <code>get_counts</code> picks the rows for the month and adds the available counts. The table lets you check the totals and the choice of denominator. <a href="data.json">View the data extract and metric definition</a></p>
 <table>
 <thead>
 <tr>
-<th>Канал за февраль</th>
-<th style="text-align: right;">Оформлено</th>
-<th style="text-align: right;">Доставлено</th>
-<th style="text-align: right;">Из доставленных вернули</th>
+<th>February channel</th>
+<th style="text-align: right;">Placed</th>
+<th style="text-align: right;">Delivered</th>
+<th style="text-align: right;">Of the delivered orders, returned</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Сайт</td>
+<td>Website</td>
 <td style="text-align: right;">100</td>
 <td style="text-align: right;">80</td>
 <td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td>Маркетплейс</td>
+<td>Marketplace</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">6</td>
 </tr>
 <tr>
-<td>Всего</td>
+<td>Total</td>
 <td style="text-align: right;">125</td>
 <td style="text-align: right;">100</td>
 <td style="text-align: right;">10</td>
 </tr>
 </tbody>
 </table>
-<p>Для общего показателя сначала складываем количества. Получаем <code>(4 + 6) / (80 + 20) × 100 = 10%</code>. Если сначала вычислить доли по каналам и усреднить их поровну, получится 17,5%. Так маркетплейсу с двадцатью доставками достанется такой же вес, как сайту с восемьюдесятью.</p>
-<h2 id="_2">Когда агент управляет вызовами</h2>
-<p>Разрешим агенту читать три источника. По запросу M1 в записи опыта получилась такая последовательность.</p>
+<p>For the combined metric, add the counts first: <code>(4 + 6) / (80 + 20) × 100 = 10%</code>. Calculating the two rates first and giving them equal weight produces 17.5%. The marketplace's twenty deliveries then count as much as the website's eighty.</p>
+<h2 id="_2">When the agent controls the calls</h2>
+<p>Let the agent read three sources. The recorded experiment took the following steps for M1.</p>
 <table>
 <thead>
 <tr>
-<th>Действие агента</th>
-<th>Что вернул инструмент</th>
+<th>Agent action</th>
+<th>What the tool returned</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>get_definition(metric="return_rate")</code></td>
-<td>Имена полей <code>returned</code> и <code>delivered</code>, версия <code>v1</code>, ключ единицы <code>percent</code></td>
+<td>Field names <code>returned</code> and <code>delivered</code>, version <code>v1</code>, unit key <code>percent</code></td>
 </tr>
 <tr>
 <td><code>get_counts(period="2026-02", group_by="total")</code></td>
-<td>125 оформлено, 100 доставлено, у 10 доставленных заказов был возврат</td>
+<td>125 placed, 100 delivered, 10 delivered orders returned</td>
 </tr>
 <tr>
 <td><code>get_unit(unit_id="percent")</code></td>
-<td>Долю нужно умножить на 100 и показать в процентах</td>
+<td>Multiply the fraction by 100 and display it as a percentage</td>
 </tr>
 </tbody>
 </table>
-<p>После каждого вызова агент получает результат и может использовать его в следующем решении. Название единицы для третьего шага пришло из первого. Закончив чтение, агент передаёт программе два имени полей командой <code>finish</code>. Программа выполняет деление и округление. Внешних вызовов здесь три. <code>finish</code> заканчивает выбор действий и к источникам не обращается.</p>
-<p>Зачем оставлять агенту этот выбор? Для M2 достаточно поменять группировку в <code>get_counts</code> на <code>channel</code>. Инструмент вернёт две строки, и одна формула даст проверяемый ответ по каждому каналу. Но у такого интерфейса есть цена. При сборке формулы агент по-прежнему может выбрать поле <code>placed</code> вместо <code>delivered</code>. Оба присутствуют в ответе, оба содержат целые числа. Деление выполнится без ошибки.</p>
-<h2 id="_3">Что берёт на себя одна функция</h2>
-<p>У составного инструмента стабильная работа спрятана за одним вызовом. Функция сама читает определение, запрашивает количества за нужный месяц, по ключу находит единицу и подставляет в расчёт поля из определения. Её можно вызвать и из обычной программы. Распакуйте <a href="experiment.zip">пример для Python</a> и запустите этот фрагмент в интерпретаторе из той же папки.</p>
+<p>After each call the agent receives a result that can inform its next decision. The unit name used in the third step came from the first. When done reading, the agent sends two field names to the program with <code>finish</code>. The program divides and rounds. There are three external tool calls. <code>finish</code> ends action selection without contacting a source.</p>
+<p>Why give the agent this responsibility? For M2, it only needs to change the grouping in <code>get_counts</code> to <code>channel</code>. The tool returns two rows and the same formula gives a checkable answer for each channel. This interface also carries a risk. When building the formula, the agent can pick <code>placed</code> instead of <code>delivered</code>. Both fields are present and both contain integers. The division succeeds.</p>
+<h2 id="_3">What one function takes on</h2>
+<p>A composite tool places a stable operation behind one call. The function reads the definition, requests the counts for the selected month, looks up the unit by key, and uses the fields from the definition in the calculation. An ordinary program can call it too. Extract the <a href="experiment.zip">Python example</a> and run this snippet in an interpreter from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Tools</span><span class="p">,</span> <span class="n">load_json</span>
 
 <span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data.json"</span><span class="p">))</span>
@@ -1191,64 +1221,64 @@
 <span class="nb">print</span><span class="p">([</span><span class="n">step</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">trace</span><span class="p">])</span>
 <span class="c1"># ['get_definition', 'get_counts', 'get_unit']</span>
 </code></pre></div>
-<p>Функция возвращает больше, чем готовые <code>10%</code>. У вызывающей стороны остаются период, дата среза, версия определения, единица, выбранные поля и исходные количества. По этим данным можно пересчитать ответ или выяснить, почему в двух отчётах за один месяц появились разные числа. <a href="experiment.py">Реализация обоих путей</a></p>
-<p><strong>Один внешний вызов не устраняет три чтения.</strong> Во второй ветке программа вызывает <code>get_return_rate</code> один раз с периодом и группировкой агента. Внутри функция всё равно читает определение, журнал и справочник единиц. Здесь источники представлены структурами в памяти. По числу вызовов нельзя заключить, во сколько раз ускорился бы отчёт с настоящей базой данных. Изменилось то, кто отвечает за переход от одного источника к другому и выбор знаменателя.</p>
+<p>The function returns more than the finished <code>10%</code>. The caller gets the period, cutoff date, definition version, unit, selected fields, and source counts. Those details let them recalculate the answer or investigate why two reports for the same month contain different numbers. <a href="experiment.py">Implementation of both paths</a></p>
+<p><strong>One external call still involves three reads.</strong> In the second branch, the program calls <code>get_return_rate</code> once with the period and grouping chosen by the agent. Internally, the function still reads the definition, the log, and the unit catalog. Here the sources are in-memory data structures. Call counts don't tell us how much faster a report backed by a real database would be. The design changes who is responsible for moving between sources and selecting the denominator.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/composite-tool.svg"><img alt="В M1 агент трижды выбирает отдельный вызов для чтения определения, количеств и единицы. В другом варианте агент один раз вызывает get_return_rate. Внутри функция сама выполняет те же три чтения и берёт знаменатель из определения. Оба пути дают 10 процентов." src="../../assets/figures/composite-tool.svg" /></a></p>
+<p><a href="../../assets/figures/composite-tool.svg"><img alt="For M1, the agent makes three calls to read the definition, counts, and unit. In the other version, the agent calls get_return_rate once. The function performs the same three reads and takes the denominator from the definition. Both paths give 10 percent." src="../../assets/figures/composite-tool.svg" /></a></p>
 </div>
-<figcaption>Февральский итог одинаков. В левой ветке поля для деления выбирает агент, в правой их задаёт версия определения показателя. <span class="diagram-files"><a href="../../assets/figures/composite-tool.svg">Увеличить схему</a> · <a download="composite-tool.excalidraw" href="../../assets/figures/composite-tool.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>February's result is the same. In the left branch, the agent chooses which fields to divide. In the right branch, the metric definition version specifies them. <span class="diagram-files"><a href="../../assets/figures/composite-tool.svg">Enlarge diagram</a> · <a download="composite-tool.excalidraw" href="../../assets/figures/composite-tool.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_4">Запустите сравнение</h2>
-<p>Откройте M1 и раскройте вызовы по очереди. Включите «Подменить знаменатель у агента». У отдельного расчёта теперь 10 возвратов на 125 оформлений — <strong>8%</strong>. У составной функции остались 10 возвратов на 100 доставок — <strong>10%</strong>. Эту ошибку мы вносим специально. В исходной записи агент выбрал <code>delivered</code> правильно. <a href="playground.html">Запустить пример в браузере</a></p>
-<p>Выключите подмену и перейдите к M2. Для месячной сводки мы сознательно дали <code>get_return_rate</code> узкий контракт — она выдаёт только общий итог. При запросе разбивки функция возвращает <code>unsupported_grain</code> до чтения источников. Это понятный вызывающей стороне отказ, но аналитик всё ещё ждёт две цифры. Если вместо отказа молча вернуть общие 10%, получится правдивое число с ответом на другой вопрос.</p>
+<h2 id="_4">Run the comparison</h2>
+<p>Open M1 and reveal the calls in order. Enable “Подменить знаменатель у агента” (“Replace the agent's denominator”) in the interactive example. The separate calculation now uses 10 returns over 125 orders placed, which gives <strong>8%</strong>. The composite function still has 10 returns over 100 deliveries, which gives <strong>10%</strong>. We inject that mistake deliberately. In the recorded run, the agent correctly chose <code>delivered</code>. <a href="playground.html">Run the example in the browser</a></p>
+<p>Turn off the substitution and go to M2. We gave <code>get_return_rate</code> a narrow contract for the monthly summary: it only returns the overall total. If called for a breakdown, it returns <code>unsupported_grain</code> before reading the sources. The caller understands the rejection, but the analyst still needs two figures. Returning the overall 10% in its place would give a true number for a different question.</p>
 <table>
 <thead>
 <tr>
-<th>Запрос</th>
-<th>Отдельные вызовы агента</th>
-<th>Составной инструмент</th>
+<th>Request</th>
+<th>Separate agent calls</th>
+<th>Composite tool</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>M1. Февраль, все каналы</td>
-<td>10 из 100 → 10%</td>
-<td>10 из 100 → 10%</td>
+<td>M1. February, all channels</td>
+<td>10 of 100 → 10%</td>
+<td>10 of 100 → 10%</td>
 </tr>
 <tr>
-<td>M2. Февраль, каждый канал отдельно</td>
-<td>Сайт — 5%, маркетплейс — 30%</td>
-<td>Разбивка не поддерживается</td>
+<td>M2. February, each channel separately</td>
+<td>Website 5%, marketplace 30%</td>
+<td>Breakdown unsupported</td>
 </tr>
 <tr>
-<td>M3. Март, все каналы</td>
-<td>Есть строки, доставок 0. Доля не определена</td>
-<td>Доля не определена</td>
+<td>M3. March, all channels</td>
+<td>Rows exist, with 0 deliveries. Rate undefined</td>
+<td>Rate undefined</td>
 </tr>
 <tr>
-<td>M4. Апрель, все каналы</td>
-<td>В учебном журнале нет строк за апрель</td>
-<td>Данных за период нет</td>
+<td>M4. April, all channels</td>
+<td>No April rows in the example log</td>
+<td>No data for the period</td>
 </tr>
 </tbody>
 </table>
-<p>В M3 за март оформили 15 заказов, а доставок в журнале нет. Формула приводит к <code>0 / 0</code>, поэтому вывести процент нельзя. При подмене знаменателя ответ внезапно превращается в <strong>0%</strong>. Ноль возвратов делится на пятнадцать оформлений. Новое число выглядит убедительнее сообщения о нулевом знаменателе, хотя определение нарушено. Для настоящих 0% нужны положительное число доставок и ноль возвратов. В M4 журнал вообще не вернул строк. Из этого нельзя узнать, сколько было доставок.</p>
-<h2 id="_5">Что именно исполняет пример</h2>
-<p>В записи — действия, которые агент в Codex выбрал для четырёх запросов, получая ответы доступных ему инструментов. Сохранены имена функций, их аргументы и завершающий выбор полей. Это запись одного опыта, по ней нельзя оценить, как часто модель ошибается. При каждом запуске программа заново исполняет эти действия на данных. Период и группировку для составной функции берём из того же вызова <code>get_counts</code>, который использовал агент. Так оба пути считают одну и ту же выборку. Отдельный эталон нужен только после расчёта. В нём проверяются и число, и единица, и то, из каких полей и за какой период получен результат. <a href="decisions.json">Действия агента</a> · <a href="expected.json">Эталоны четырёх запросов</a></p>
-<p>Для офлайн-запуска достаточно Python 3.12. Первая команда сравнит все четыре запроса, вторая покажет подмену на мартовских данных, третья напечатает все аргументы и результаты вызовов для разбивки по каналам.</p>
+<p>In M3, fifteen orders were placed in March, and the log has no deliveries. The formula is <code>0 / 0</code>, so a percentage is undefined. With the substituted denominator, the result suddenly becomes <strong>0%</strong>. It divides zero returns by fifteen placed orders. The number can look more persuasive than a message about a zero denominator, even though it violates the definition. An actual 0% requires a positive number of deliveries and zero returns. In M4, the log returns no rows at all. The number of deliveries can't be inferred from that.</p>
+<h2 id="_5">What the example actually runs</h2>
+<p>The recording contains the actions a Codex agent selected for four requests as it received results from available tools. It preserves the function names, arguments, and final selection of fields. This is one experiment, so it can't establish how often the model makes mistakes. Each run executes those actions against the data again. The composite function takes its period and grouping from the agent's <code>get_counts</code> call. Both paths calculate over the same subset. Evaluation uses a separate reference after the calculation. It checks the number and unit as well as which fields and period produced the result. <a href="decisions.json">Agent actions</a> · <a href="expected.json">References for the four requests</a></p>
+<p>For an offline run, Python 3.12 is enough. The first command compares all four requests. The second demonstrates the substitution on the March data. The third prints the arguments and results of all calls for the channel breakdown.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--wrong-denominator
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--json
 </code></pre></div>
-<p>Можно отделить проверку расчёта от проверки самой модели. Если у вас запущен локальный Ollama, подставьте имя установленной модели вместо <code>MODEL_NAME</code>. Скрипт отправит ей тексты запросов, будет передавать результаты выбранных инструментов и сохранит новую запись. Для каждого запроса начинается новый диалог. По ней можно увидеть, где модель выбрала другой месяц, другую группировку или другой знаменатель. <a href="live.py">Скрипт для новых прогонов</a> · <a href="https://docs.ollama.com/api/chat">Локальный API Ollama</a></p>
+<p>You can separate evaluation of the calculation from evaluation of the model itself. With a local Ollama instance running, substitute the name of an installed model for <code>MODEL_NAME</code>. The script sends it requests, passes along the results of selected tools, and saves a new recording. Each request starts a new conversation. The record lets you see whether the model chose a different month, grouping, or denominator. <a href="live.py">Script for new runs</a> · <a href="https://docs.ollama.com/api/chat">Ollama's local API</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
-<h2 id="_6">Где провести границу инструмента</h2>
-<p>Для карточки с одним согласованным показателем я бы дал агенту составную функцию. Тогда изменение определения попадёт в расчёт в одном месте, а пользователь сможет проверить число по возвращённым количествам. Для аналитика, который исследует каналы, я бы сохранил доступ к более подробным данным. Большая доля возвратов на маркетплейсе указывает, где задать следующий вопрос. Сама по себе она не объясняет причин возвратов.</p>
-<p>Если разбивку начали запрашивать каждую неделю, появляется основание расширить контракт <code>get_return_rate</code>. Проверить такое изменение можно на тех же данных. M2 должен вернуть две строки с исходными количествами. M1 должен по-прежнему давать 10%, а март и апрель — сохранять различие между нулевым знаменателем и отсутствием данных. Эти четыре проверки опишут новую возможность точнее, чем обещание «инструмент теперь поддерживает аналитику».</p>
-<p>А если нужный источник вообще не вернул данные? В <a href="../planning/">главе 6 о планировании и исполнении</a> сравним повторный запрос с переходом к архиву и определим, какой отчёт можно выдать при неполных данных.</p>
+<h2 id="_6">Where to draw the tool boundary</h2>
+<p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
+<p>If users start asking for the breakdown each week, consider expanding the contract of <code>get_return_rate</code>. You can test that change on the same data. M2 should return two rows with source counts. M1 should still return 10%, and March and April should still distinguish a zero denominator from missing data. These four checks define the new capability more precisely than a promise to “support analytics.”</p>
+<p>What if a source returns no data at all? In <a href="../planning/">Chapter 6 on planning and execution</a> we compare retrying a request with opening an archive and decide what report we can deliver with partial data.</p>
 
 
 
@@ -1272,7 +1302,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1304,7 +1334,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

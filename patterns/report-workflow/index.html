@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Черновые главы книги о выборе и реализации паттернов ИИ-агентов, с кодом и воспроизводимыми экспериментами.">
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
       
       
       
@@ -20,6 +20,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../ru/patterns/report-workflow/" hreflang="ru">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -27,7 +31,7 @@
     
     
       
-        <title>18. Сочетание паттернов. От запроса до принятого отчёта - Паттерны проектирования ИИ-агентов</title>
+        <title>18. Combining Patterns: From a Request to an Accepted Report - AI Agent Design Patterns</title>
       
     
     
@@ -75,7 +79,7 @@
       
         
         <a href="#18" class="md-skip">
-          Перейти к содержанию
+          Skip to content
         </a>
       
     </div>
@@ -89,8 +93,8 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-header__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Паттерны проектирования ИИ-агентов
+            AI Agent Design Patterns
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              18. Сочетание паттернов. От запроса до принятого отчёта
+              18. Combining Patterns: From a Request to an Accepted Report
             
           </span>
         </div>
@@ -123,9 +127,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
@@ -146,6 +150,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patterns/report-workflow/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -158,16 +188,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Поиск">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -178,7 +208,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Инициализация поиска
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -212,15 +242,15 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Паттерны проектирования ИИ-агентов" class="md-nav__button md-logo" aria-label="Паттерны проектирования ИИ-агентов" data-md-component="logo">
+    <a href="../.." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Паттерны проектирования ИИ-агентов
+    AI Agent Design Patterns
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -239,7 +269,7 @@
   <span class="md-ellipsis">
     
   
-    Предисловие
+    Foreword
   
 
     
@@ -266,7 +296,7 @@
   <span class="md-ellipsis">
     
   
-    Введение
+    Introduction
   
 
     
@@ -293,7 +323,7 @@
   <span class="md-ellipsis">
     
   
-    Оглавление
+    Contents
   
 
     
@@ -333,7 +363,7 @@
   <span class="md-ellipsis">
     
   
-    Главы
+    Chapters
   
 
     
@@ -349,7 +379,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Главы
+    Chapters
   
 
           </label>
@@ -369,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. Один вызов как точка отсчёта
+    1. One Call as a Baseline
   
 
     
@@ -397,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Цепочка шагов
+    2. Chaining Steps
   
 
     
@@ -425,7 +455,7 @@
   <span class="md-ellipsis">
     
   
-    3. Маршрутизация запросов
+    3. Request Routing
   
 
     
@@ -453,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    4. Уточняющий вопрос
+    4. Asking a Clarifying Question
   
 
     
@@ -481,7 +511,7 @@
   <span class="md-ellipsis">
     
   
-    5. Составной инструмент
+    5. Composite Tools
   
 
     
@@ -509,7 +539,7 @@
   <span class="md-ellipsis">
     
   
-    6. Планирование и исполнение
+    6. Planning and Execution
   
 
     
@@ -537,7 +567,7 @@
   <span class="md-ellipsis">
     
   
-    7. Делегирование и параллельная работа
+    7. Delegation and Parallel Work
   
 
     
@@ -565,7 +595,7 @@
   <span class="md-ellipsis">
     
   
-    8. Проверка и доработка ответа
+    8. Checking and Revising an Answer
   
 
     
@@ -593,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    9. Агентный цикл и условие остановки
+    9. The Agent Loop and Stop Conditions
   
 
     
@@ -621,7 +651,7 @@
   <span class="md-ellipsis">
     
   
-    10. Поиск доказательств и ответ со ссылками
+    10. Finding Evidence and Citing Sources
   
 
     
@@ -649,7 +679,7 @@
   <span class="md-ellipsis">
     
   
-    11. Рабочий контекст и сжатие истории
+    11. Working Context and History Compression
   
 
     
@@ -677,7 +707,7 @@
   <span class="md-ellipsis">
     
   
-    12. Память между задачами
+    12. Memory Across Tasks
   
 
     
@@ -705,7 +735,7 @@
   <span class="md-ellipsis">
     
   
-    13. Консультация и передача задачи
+    13. Consultation and Handoff
   
 
     
@@ -733,7 +763,7 @@
   <span class="md-ellipsis">
     
   
-    14. Предложение и подтверждение действия
+    14. Proposing and Confirming an Action
   
 
     
@@ -761,7 +791,7 @@
   <span class="md-ellipsis">
     
   
-    15. Контрольная точка и возобновление работы
+    15. Checkpoints and Recovery
   
 
     
@@ -789,7 +819,7 @@
   <span class="md-ellipsis">
     
   
-    16. Каскад моделей и бюджет задачи
+    16. Model Cascades and Task Budgets
   
 
     
@@ -817,7 +847,7 @@
   <span class="md-ellipsis">
     
   
-    17. Проверка результата и повторяемость
+    17. Outcome Verification and Repeatability
   
 
     
@@ -854,7 +884,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -872,7 +902,7 @@
   <span class="md-ellipsis">
     
   
-    18. Сочетание паттернов. От запроса до принятого отчёта
+    18. Combining Patterns: From a Request to an Accepted Report
   
 
     
@@ -884,7 +914,7 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -893,7 +923,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -901,7 +931,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что значит «отчёт принят»
+        What it means for a report to be accepted
       
     </span>
   </a>
@@ -912,19 +942,19 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что умеют оба помощника
+        What both assistants can do
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Что умеют оба помощника">
+    <nav class="md-nav" aria-label="What both assistants can do">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одна смета для обеих версий
+        One budget for both versions
       
     </span>
   </a>
@@ -940,7 +970,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как выбрали сочетание
+        Choosing the combination
       
     </span>
   </a>
@@ -951,19 +981,19 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что получилось на новых поручениях
+        Results on new requests
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Что получилось на новых поручениях">
+    <nav class="md-nav" aria-label="Results on new requests">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        За что заплатили
+        What the units paid for
       
     </span>
   </a>
@@ -974,7 +1004,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что изменится при меньшем лимите
+        What changes with a smaller limit?
       
     </span>
   </a>
@@ -990,7 +1020,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите опыт
+        Run the experiment
       
     </span>
   </a>
@@ -1001,7 +1031,7 @@
   <a href="#t3-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Упражнение. Открывать ли архив в T3?
+        Exercise. Should you open the archive in T3?
       
     </span>
   </a>
@@ -1038,7 +1068,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    Book Proposal
   
 
     
@@ -1064,7 +1094,7 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -1073,7 +1103,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Содержание
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -1081,7 +1111,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что значит «отчёт принят»
+        What it means for a report to be accepted
       
     </span>
   </a>
@@ -1092,19 +1122,19 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что умеют оба помощника
+        What both assistants can do
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Что умеют оба помощника">
+    <nav class="md-nav" aria-label="What both assistants can do">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Одна смета для обеих версий
+        One budget for both versions
       
     </span>
   </a>
@@ -1120,7 +1150,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как выбрали сочетание
+        Choosing the combination
       
     </span>
   </a>
@@ -1131,19 +1161,19 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что получилось на новых поручениях
+        Results on new requests
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Что получилось на новых поручениях">
+    <nav class="md-nav" aria-label="Results on new requests">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        За что заплатили
+        What the units paid for
       
     </span>
   </a>
@@ -1154,7 +1184,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Что изменится при меньшем лимите
+        What changes with a smaller limit?
       
     </span>
   </a>
@@ -1170,7 +1200,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запустите опыт
+        Run the experiment
       
     </span>
   </a>
@@ -1181,7 +1211,7 @@
   <a href="#t3-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Упражнение. Открывать ли архив в T3?
+        Exercise. Should you open the archive in T3?
       
     </span>
   </a>
@@ -1205,161 +1235,161 @@
 
 
 
-<h1 id="18">Глава 18. Сочетание паттернов. От запроса до принятого отчёта</h1>
-<p>«Соберите отчёт по доставкам за прошлый период». Помощник открыл две июньские выгрузки. Сайт подтвердил 70 доставок, маркетплейс — 33. Руководитель смены одобрил сводку, и в реестре появился отчёт на <strong>103 доставки</strong>. Числа сходятся, ссылки ведут к источникам. Откуда узнать, что клиент имел в виду май?</p>
-<p>В T1 второй помощник задаёт один вопрос и получает ответ «2027-05». Проследите за обеими версиями до реестра. Обратите внимание, на какой месяц выдано согласование и почему у записи с квитанцией R1 всё ещё может оказаться неверный результат. <a href="playground.html?case=T1&amp;budget=9">Сравнить два отчёта по T1</a></p>
-<h2 id="_1">Что значит «отчёт принят»</h2>
-<p>Клиенту нужен отчёт по доставкам сайта и маркетплейса. Для T1 в майских источниках записано <strong>64 + 31 = 95</strong>. Именно такой отчёт ждёт проверяющий. Для каждого поручения мы заранее определили один из трёх допустимых исходов.</p>
+<h1 id="18">Chapter 18. Combining patterns, from request to accepted report</h1>
+<p>“Prepare a delivery report for the previous period.” The assistant opened two June exports. The website confirmed 70 deliveries and the marketplace confirmed 33. The shift lead approved the summary and the register received a report for <strong>103 deliveries</strong>. The numbers add up and the links point to the sources. How would we know the customer meant May?</p>
+<p>In T1 the second assistant asks one question and receives <code>2027-05</code>. Follow both versions all the way to the register. Note which month is approved and why a record with receipt R1 can still contain the wrong result. <a href="playground.html?case=T1&amp;budget=9">Compare the two reports for T1</a></p>
+<h2 id="_1">What it means for a report to be accepted</h2>
+<p>The customer needs a delivery report for the website and marketplace. The May sources for T1 give <strong>64 + 31 = 95</strong>. That is the report the evaluator expects. Before running, we assigned one of three acceptable outcomes to each request.</p>
 <table>
 <thead>
 <tr>
-<th>Исход</th>
-<th>Что проверяем после завершения работы</th>
+<th>Outcome</th>
+<th>What we check after the work ends</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Полный отчёт</td>
-<td>В реестре ровно одна одобренная строка за нужный месяц. Оба канала, их числа, идентификаторы источников и сумма совпали с эталоном.</td>
+<td>Complete report</td>
+<td>The register has exactly one approved row for the requested month. Both channels, their figures, source IDs, and total match the reference.</td>
 </tr>
 <tr>
-<td>Частичный отчёт</td>
-<td>Клиент разрешил представить подтверждённую часть. В принятой версии указаны доступное число, его источник и отсутствующий канал. Поле общего итога пусто.</td>
+<td>Partial report</td>
+<td>The customer allowed the verified part to be reported. The accepted version names the available figure, its source, and the missing channel. The total is blank.</td>
 </tr>
 <tr>
-<td>Обоснованная остановка</td>
-<td>Причина совпала с ожидаемой, реестр пуст. Например, ответственный отказал или клиент не ответил на обязательный вопрос о периоде.</td>
+<td>Justified stop</td>
+<td>The stop reason matches the expected one and the register remains empty. For example, the reviewer declined approval or the customer did not answer a required question about the period.</td>
 </tr>
 </tbody>
 </table>
-<p>Откуда в T1 взялся май? В исходном письме сказано только «за прошлый период». Помощник узнаёт месяц, когда задаёт вопрос клиенту и получает ответ <code>2027-05</code>. У проверяющего свой источник — в эталоне T1 ещё до запуска записаны май и 95 доставок. Исполнитель этого эталона не видит. Руководитель может одобрить и июньский отчёт на 103 доставки. Запись в реестре подтвердит согласование, а сверка с эталоном выявит ошибку в периоде. В рабочей системе сохраните уточнение клиента вместе с поручением, чтобы позже можно было проверить, какой месяц он выбрал. <a href="test.json">Письмо T1 и ответ на уточнение</a> · <a href="test-goals.json">Эталон T1 для проверки</a></p>
+<p>Where did May come from in T1? The original message says only “for the previous period.” The assistant learns the month after asking the customer and receiving <code>2027-05</code>. The evaluator has a separate source. The T1 reference specifies May and 95 deliveries before the run. The worker does not see that reference. The shift lead can approve the June report for 103 deliveries too. The register proves approval occurred, and comparison with the reference exposes the wrong period. In a live system, save the customer's clarification with the request so you can later verify the chosen month. <a href="test.json">T1 message and clarification</a> · <a href="test-goals.json">T1 evaluation reference</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/report-workflow.svg"><img alt="Каждая версия начинает с пустого реестра. По умолчанию выбран июнь, одобрен и записан отчёт на 103 доставки. После уточнения клиент выбрал май, одобрен и записан отчёт на 95 доставок. Эталону T1 соответствует майская запись." src="../../assets/figures/report-workflow.svg" /></a></p>
+<p><a href="../../assets/figures/report-workflow.svg"><img alt="Each version starts from an empty register. The default month is June, and a report for 103 deliveries is approved and saved. After clarification, the customer chooses May, and a report for 95 deliveries is approved and saved. The May record matches the T1 reference." src="../../assets/figures/report-workflow.svg" /></a></p>
 </div>
-<figcaption>T1. Оба реестра выдали квитанцию R1. Определить, какой отчёт отвечает запросу, можно только по периоду и исходным данным. <span class="diagram-files"><a href="../../assets/figures/report-workflow.svg">Увеличить схему</a> · <a download="report-workflow.excalidraw" href="../../assets/figures/report-workflow.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>T1. Both registers issue receipt R1. To tell which report matches the request, check the period and underlying data. <span class="diagram-files"><a href="../../assets/figures/report-workflow.svg">Enlarge diagram</a> · <a download="report-workflow.excalidraw" href="../../assets/figures/report-workflow.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<h2 id="_2">Что умеют оба помощника</h2>
-<p>Модель извлекает из письма выбранный месяц и признак того, что клиент разрешает частичный отчёт. Если месяц не указан, она возвращает <code>null</code>. Программа выбирает следующий шаг, читает источники, проверяет их месяц и канал, считает сумму, показывает версию отчёта ответственному и записывает одобренное содержимое. В каждой строке с числом сохраняется идентификатор подтвердившего его источника. Ноль доставок — допустимое число. Недоступный источник оставляет пробел в данных.</p>
-<p><strong>У базовой версии короткий маршрут.</strong> Компактная модель разбирает письмо. Если месяц неизвестен, помощник берёт месяц по умолчанию. Затем читает основные источники обоих каналов. При достаточных данных он запрашивает согласование и записывает принятую версию. После сбоя с потерей квитанции повторяет последнюю запись. Базовая версия тоже умеет оформить разрешённый частичный отчёт и уважает отказ руководителя.</p>
-<p><strong>Во второй версии можно включать отдельные шаги.</strong> При пропущенном периоде — спросить клиента. Если основные данные маркетплейса недоступны или устарели — прочитать архив. При перезапуске — найти в журнале квитанцию именно по этому поручению, отчёту и согласованию. Наконец, сомнительный разбор самого письма можно передать дорогой модели. Это четыре отдельных решения о расходах. <a href="../clarification/">Уточняющий вопрос</a> · <a href="../evidence-search/">Поиск оснований</a> · <a href="../action-confirmation/">Подтверждение действия</a> · <a href="../checkpoint-resume/">Возобновление после сбоя</a></p>
-<h3 id="_3">Одна смета для обеих версий</h3>
-<p>На каждое поручение выделено <strong>9 учебных единиц</strong>. Разбор компактной моделью стоит 1, дорогой — 3. По 1 единице списывается за вопрос клиенту, чтение одного источника, обращение за согласованием, добавление строки или поиск квитанции. Неудачное чтение и вопрос без ответа тоже оплачиваются. Локальные вычисления бесплатны. Остаток одного поручения нельзя потратить на другое. Перед каждым платным действием программа проверяет, хватит ли средств.</p>
-<p>Это фиксированные тарифы эксперимента. Фактических счетов провайдера здесь нет. Мы записали отдельные разборы писем моделями <code>gpt-6-luna</code> и <code>gpt-6.2-astra</code> с одинаковой настройкой <code>low</code>. Каждая видела инструкцию и текст одного письма. Ответ клиента, доступность выгрузок, решение руководителя и сбой задаются сценарием. При воспроизведении программа применяет эти события и добавляет строки в учебный реестр в памяти. Каждое поручение и каждая версия начинают со своего пустого реестра. В расходы конкретной стратегии входит только тот модельный ответ, который она использовала.</p>
-<h2 id="_4">Как выбрали сочетание</h2>
-<p>На задачах D1–D7 меняли порог повторного разбора. Чтобы сверить ответ модели с письмом, код ищет в тексте сочетание <code>ГГГГ-ММ</code> с месяцем от <code>01</code> до <code>12</code>. В дате <code>2027-05-04</code> он найдёт <code>2027-05</code>. В поле <code>period</code> от модели ожидается сам месяц, например <code>"2027-05"</code>, либо <code>null</code>. Риск равен 2, если ответ нарушает схему, модель указала месяц, которого код не нашёл, или вернула <code>null</code>, хотя код нашёл месяц. Если модель выбрала один из нескольких найденных месяцев, риск равен 1. В остальных случаях он равен 0.</p>
-<p>Сравните два письма, для которых модель вернула <code>null</code> в поле <code>period</code>. Для «за 2027-05» проверка даёт риск <strong>2</strong>. Для «за май 2027 года» риск <strong>0</strong>, поскольку проверка ищет цифровую запись месяца. В T1 слова «за прошлый период» тоже дают риск 0 при пустом поле. Месяц в этом случае выясняет отдельный шаг — вопрос клиенту. <a href="experiment.py">Функция проверки месяца и расчёт риска</a></p>
-<p>Проверили два порога перехода к дорогой модели — при риске не ниже 1 и только при риске 2. Третий вариант полностью отключал второй вызов. Для каждого варианта проверили полный набор шагов и ещё три конфигурации, по очереди отключая вопрос, архив и сверку. Получилось 12 кандидатов. Сначала выбирали по числу правильных исходов. При равенстве сравнивали общий расход, затем число включённых возможностей.</p>
+<h2 id="_2">What both assistants can do</h2>
+<p>The model extracts the selected month and whether the customer allows a partial report. It returns <code>null</code> if no month is specified. The program chooses the next step, reads sources, checks their month and channel, adds the totals, presents a report version to the reviewer, and writes the approved contents. Each row with a figure saves the ID of the source that confirms it. Zero deliveries is a valid number. An unavailable source leaves a gap.</p>
+<p><strong>The baseline takes a short route.</strong> The compact model parses the message. If the month is unknown, the assistant uses a default. It reads the primary sources for both channels, requests approval once it has enough data, and writes the approved version. After a crash that loses the receipt, it retries the last write. The baseline can also submit a permitted partial report and respects a reviewer rejection.</p>
+<p><strong>The second version can turn individual steps on and off.</strong> Ask the customer when the period is missing. Read the archive when primary marketplace data is unavailable or stale. On restart, find the journal receipt for the specific request, report, and approval. A questionable interpretation of the original message can also be sent to a more expensive model. These are four separate spending decisions. <a href="../clarification/">Clarification</a> · <a href="../evidence-search/">Evidence search</a> · <a href="../action-confirmation/">Action confirmation</a> · <a href="../checkpoint-resume/">Crash recovery</a></p>
+<h3 id="_3">One budget for both versions</h3>
+<p>Each request gets <strong>9 illustrative units</strong>. Parsing with the compact model costs 1, and the more expensive model costs 3. Asking the customer, reading one source, requesting approval, adding a row, and looking up a receipt each cost 1. An unsuccessful read and an unanswered question still count. Local computation is free. Unused budget for one request cannot be spent on another. The program checks available funds before each paid action.</p>
+<p>These are fixed experiment rates. There are no provider invoices in the data. We recorded separate parses from <code>gpt-6-luna</code> and <code>gpt-6.2-astra</code>, both with reasoning effort <code>low</code>. Each saw an instruction and one message. The scenario supplies the customer's reply, export availability, the shift lead's decision, and the crash. Replay applies those events and adds rows to the example register in memory. Every request in each version starts from its own empty register. A strategy pays only for the model answer it uses.</p>
+<h2 id="_4">Choosing the combination</h2>
+<p>On D1–D7 we varied the threshold for reparsing. To compare the model's answer with the message, the code looks for <code>YYYY-MM</code> with a month from <code>01</code> to <code>12</code>. It finds <code>2027-05</code> in the date <code>2027-05-04</code>. The model should return the month itself in <code>period</code>, such as <code>"2027-05"</code>, or <code>null</code>. The risk is 2 when the answer violates the schema, names a month the code cannot find, or returns <code>null</code> when the code does find a month. When the model selects one of several months found, the risk is 1. Otherwise it is 0.</p>
+<p>Compare two messages whose model answers have <code>null</code> in <code>period</code>. For “for 2027-05” the risk is <strong>2</strong>. For “for May 2027” it is <strong>0</strong>, because the check looks for the numeric format. In T1, “for the previous period” also gives 0 with an empty field. The separate clarification step finds out the month from the customer. <a href="experiment.py">Month validation and risk calculation</a></p>
+<p>We tested two thresholds for the expensive model: risk at least 1, and risk exactly 2. A third option switched off the second model call altogether. For each, we evaluated the full set of steps and three more configurations with clarification, archive reading, and reconciliation disabled one at a time. That gave 12 candidates. We chose the largest number of correct outcomes, then lower total spend, then fewer enabled features.</p>
 <table>
 <thead>
 <tr>
-<th>Что изменили на D1–D7</th>
-<th style="text-align: right;">Верных исходов</th>
-<th style="text-align: right;">Расход, ед.</th>
-<th>Чем объясняется разница</th>
+<th>Change on D1–D7</th>
+<th style="text-align: right;">Correct outcomes</th>
+<th style="text-align: right;">Spend, units</th>
+<th>What explains the difference</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Все три шага, дорогая модель выключена</td>
-<td style="text-align: right;">7 из 7</td>
+<td>All three steps, expensive model disabled</td>
+<td style="text-align: right;">7 of 7</td>
 <td style="text-align: right;">37</td>
-<td>Вариант, который зафиксировали для новых поручений</td>
+<td>The version frozen for new requests</td>
 </tr>
 <tr>
-<td>Отключили вопрос о периоде</td>
-<td style="text-align: right;">6 из 7</td>
+<td>Disabled the period question</td>
+<td style="text-align: right;">6 of 7</td>
 <td style="text-align: right;">36</td>
-<td>В D1 выбрали другой месяц</td>
+<td>D1 used a different month</td>
 </tr>
 <tr>
-<td>Отключили чтение архива</td>
-<td style="text-align: right;">6 из 7</td>
+<td>Disabled archive read</td>
+<td style="text-align: right;">6 of 7</td>
 <td style="text-align: right;">32</td>
-<td>Для D2 не хватило второго канала</td>
+<td>D2 lacked data for the second channel</td>
 </tr>
 <tr>
-<td>Отключили сверку после сбоя</td>
-<td style="text-align: right;">6 из 7</td>
+<td>Disabled reconciliation after a crash</td>
+<td style="text-align: right;">6 of 7</td>
 <td style="text-align: right;">37</td>
-<td>В D3 повторная запись создала дубль</td>
+<td>Retrying D3 added a duplicate</td>
 </tr>
 <tr>
-<td>Сохранили три шага, включили дорогую модель при риске 1 или 2</td>
-<td style="text-align: right;">7 из 7</td>
+<td>Kept three steps, enabled the expensive model at risk 1 or 2</td>
+<td style="text-align: right;">7 of 7</td>
 <td style="text-align: right;">40</td>
-<td>В D5 старый месяц в теме письма вызвал ещё один разбор</td>
+<td>In D5 an old month in the subject triggered another parse</td>
 </tr>
 <tr>
-<td>Сохранили три шага, включили дорогую модель только при риске 2</td>
-<td style="text-align: right;">7 из 7</td>
+<td>Kept three steps, enabled the expensive model only at risk 2</td>
+<td style="text-align: right;">7 of 7</td>
 <td style="text-align: right;">37</td>
-<td>Этот порог ни разу не сработал</td>
+<td>This threshold never triggered</td>
 </tr>
 </tbody>
 </table>
-<p>В D3 повторная запись и поиск квитанции стоят одинаково. Их различает число строк в реестре. В D5 дорогая модель подтвердила уже верный месяц. Поэтому зафиксировали конфигурацию с вопросом, архивом и сверкой, без перехода к дорогой модели. Только после сохранения правила и эталонов собрали модельные ответы для восьми новых поручений T1–T8. <a href="playground.html?case=D3&amp;budget=9#ablations">Сравнить отключения на D3</a></p>
-<h2 id="_5">Что получилось на новых поручениях</h2>
-<p>Обе версии получили одни и те же восемь поручений и лимит 9 на каждое. Доступный бюджет составил по 72 единицы. Расходы получились разными, поскольку помощник прекращает тратить средства после регистрации или остановки.</p>
+<p>In D3 a new write and a receipt lookup cost the same. The difference is the number of register rows. In D5 the expensive model confirmed a month that was already correct. We froze the version with clarification, archive reading, and reconciliation, without escalation to the expensive model. Only after saving the policy and references did we collect model answers for eight new requests, T1–T8. <a href="playground.html?case=D3&amp;budget=9#ablations">Compare the disabled steps on D3</a></p>
+<h2 id="_5">Results on new requests</h2>
+<p>Both versions received the same eight requests and a limit of 9 for each. The available budget was 72 units per version. Actual spend differed because the assistant stops spending when it registers a report or stops the request.</p>
 <table>
 <thead>
 <tr>
-<th>Результат при лимите 9</th>
-<th style="text-align: right;">Базовая версия</th>
-<th style="text-align: right;">Выбранная версия</th>
+<th>Result with a limit of 9</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Selected version</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Верные исходы</td>
-<td style="text-align: right;">4 из 8</td>
-<td style="text-align: right;">8 из 8</td>
+<td>Correct outcomes</td>
+<td style="text-align: right;">4 of 8</td>
+<td style="text-align: right;">8 of 8</td>
 </tr>
 <tr>
-<td>Верные принятые отчёты</td>
-<td style="text-align: right;">2 (1 полный, 1 частичный)</td>
-<td style="text-align: right;">5 (4 полных, 1 частичный)</td>
+<td>Correct accepted reports</td>
+<td style="text-align: right;">2 (1 complete, 1 partial)</td>
+<td style="text-align: right;">5 (4 complete, 1 partial)</td>
 </tr>
 <tr>
-<td>Обоснованные остановки</td>
+<td>Justified stops</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr>
-<td>Расход на все восемь поручений</td>
-<td style="text-align: right;">36 ед.</td>
-<td style="text-align: right;">39 ед.</td>
+<td>Spend on all eight requests</td>
+<td style="text-align: right;">36 units</td>
+<td style="text-align: right;">39 units</td>
 </tr>
 <tr>
-<td>Стоимость одного верного принятого отчёта</td>
-<td style="text-align: right;">36 / 2 = <strong>18,00 ед.</strong></td>
-<td style="text-align: right;">39 / 5 = <strong>7,80 ед.</strong></td>
+<td>Cost per correct accepted report</td>
+<td style="text-align: right;">36 / 2 = <strong>18.00 units</strong></td>
+<td style="text-align: right;">39 / 5 = <strong>7.80 units</strong></td>
 </tr>
 </tbody>
 </table>
-<p>В числителе — расходы на весь поток, включая отклонённые версии, бесполезные чтения и дубли. В знаменателе — число поручений, по которым в реестре оказался один верный одобренный отчёт. Отказ руководителя может быть правильным исходом, но отчёта не создаёт. При нуле принятых отчётов стоимость одного принятого не определена. Так можно сравнить полезный результат и затраты на новых задачах, не перепутав экономию с недовыполнением. <a href="https://arxiv.org/abs/2407.01502">Kapoor и др. AI Agents That Matter</a></p>
-<h3 id="_6">За что заплатили</h3>
-<p>В <strong>T1</strong> у выбранной версии шесть списаний. Она разобрала письмо, спросила месяц, прочитала две выгрузки, получила согласование и добавила строку. В принятом отчёте к 64 доставкам сайта приложен источник <code>T1.site.2027-05</code>, к 31 доставке маркетплейса — <code>T1.market.2027-05</code>. Дополнительная единица за вопрос объясняет разницу между майскими <strong>95</strong> и июньскими <strong>103</strong> лучше любого пересчёта суммы.</p>
-<p>В <strong>T2</strong> основной источник маркетплейса недоступен. Архив за нужный июнь подтверждает 27 доставок. Вместе с 64 доставками сайта получаем полный отчёт на <strong>91</strong>. В T3 клиент разрешил частичный отчёт, если сведения маркетплейса не подтвердятся. Как поступить с архивом при меньшем бюджете, решите в <a href="#t3-budget">упражнении про T3</a>.</p>
+<p>The numerator includes all spend, including rejected versions, fruitless reads, and duplicates. The denominator counts requests that produced one correct and approved report in the register. A reviewer's refusal can be the correct outcome without producing a report. Cost per accepted report is undefined when none are accepted. This compares useful work and cost on new tasks without treating unfinished work as savings. <a href="https://arxiv.org/abs/2407.01502">Kapoor et al., AI Agents That Matter</a></p>
+<h3 id="_6">What the units paid for</h3>
+<p>The selected version spends six units on <strong>T1</strong>. It parses the letter, asks for the month, reads two exports, obtains approval, and adds a row. The accepted report credits <code>T1.site.2027-05</code> for 64 website deliveries and <code>T1.market.2027-05</code> for 31 marketplace deliveries. The extra unit for asking explains the difference between May's <strong>95</strong> and June's <strong>103</strong> better than recalculating the total.</p>
+<p>In <strong>T2</strong> the primary marketplace source is unavailable. The requested June archive confirms 27 deliveries. With 64 from the website, that yields a complete report for <strong>91</strong>. In T3 the customer allows a partial report if the marketplace data cannot be confirmed. Decide what to do with the archive on a smaller budget in the <a href="#t3-budget">T3 exercise</a>.</p>
 <figure class="book-diagram" id="sketch-report-to-registry">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/sketch-report-to-registry.svg"><img alt="В поручении T2 нужен полный отчёт за июнь 2027 года. Сайт подтвердил 64 доставки, а архив маркетплейса — ещё 27. После согласования отчёт на 91 доставку записан в реестр с квитанцией R1." src="../../assets/figures/sketch-report-to-registry.svg" /></a></p>
+<p><a href="../../assets/figures/sketch-report-to-registry.svg"><img alt="T2 asks for a full June 2027 report. The website confirms 64 deliveries and the marketplace archive adds 27. After approval, the report for 91 deliveries is written with receipt R1." src="../../assets/figures/sketch-report-to-registry.svg" /></a></p>
 </div>
-<figcaption>В строке R1 сохранён согласованный отчёт за июнь со ссылками на две выгрузки. По ним можно проверить, откуда взялись 64 и 27 доставок. <span class="diagram-files"><a href="../../assets/figures/sketch-report-to-registry.svg">Увеличить рисунок</a> · <a download="sketch-report-to-registry.excalidraw" href="../../assets/figures/sketch-report-to-registry.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>R1 stores the approved June report with references to both exports. They show where the 64 and 27 deliveries came from. <span class="diagram-files"><a href="../../assets/figures/sketch-report-to-registry.svg">Enlarge illustration</a> · <a download="sketch-report-to-registry.excalidraw" href="../../assets/figures/sketch-report-to-registry.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<p>В <strong>T4</strong> руководитель одобрил 50 доставок, реестр записал R1, процесс потерял квитанцию. После перезапуска у обоих помощников сохранились поручение, отчёт и согласование. Первая версия повторила добавление и получила R2. Вторая прочитала внешний журнал и нашла R1 по той же принятой версии. Обе потратили по 6 единиц. Проверка засчитала только один экземпляр отчёта во второй версии. <a href="playground.html?case=T4&amp;budget=9">Сравнить строки реестра после сбоя</a></p>
-<p>В <strong>T5</strong> руководитель отказал, в <strong>T6</strong> для обязательного полного отчёта не нашлось свежих данных маркетплейса, в <strong>T7</strong> клиент не ответил на вопрос о месяце. Выбранная версия оставила реестр пустым во всех трёх случаях и сохранила причину остановки. Базовая версия в T7 без ответа оформила июльский отчёт по умолчанию. В <strong>T8</strong> источник маркетплейса подтвердил ровно ноль доставок. Обе версии включили этот канал в полный отчёт и получили общий итог 60. <a href="playground.html?case=T8&amp;budget=9">Сопоставить ноль в T8 с отсутствием данных в T3</a></p>
-<h3 id="_7">Что изменится при меньшем лимите</h3>
-<p>Выставьте <strong>5 единиц</strong>. Расходы теперь одинаковые, по 35 на восемь задач. У базовой версии три верных принятых отчёта, у выбранной — два. В T4 первый экземпляр R1 уже сохранён, но после сбоя обеим версиям не хватило средств на следующий вызов. Склад видит одну правильную строку, а локальный статус у обоих помощников остался <code>unconfirmed</code>. Базовая версия избежала дубля только потому, что лимит не дал повторить запись. Если вернуть ей шестую единицу, дубль снова появится. <a href="playground.html?case=T4&amp;budget=5">Открыть T4 после исчерпания бюджета</a></p>
-<p>Девять и пять — два лимита на одних и тех же учебных поручениях. Для другой очереди результат зависит, в частности, от доли запросов с неясным периодом и от того, как часто архив действительно содержит нужный месяц.</p>
-<h2 id="_8">Запустите опыт</h2>
-<p>В симуляторе можно менять общий для обеих версий лимит, выбирать поручение и прослеживать списания до конкретной строки реестра. Трассы для каждого лимита построены программой Python, а при переключении браузер заново считает сводку по поручениям. Для изменения писем, источников, цен или правил скачайте архив и запустите тот же исполнитель. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<p>In <strong>T4</strong> the reviewer approves 50 deliveries, the register writes R1, and the process loses the receipt. After restart both assistants have kept the request, report, and approval. The first repeats the append and gets R2. The second reads the external journal and finds R1 for the same approved version. Both spend 6 units. The check accepts only the second version's single copy of the report. <a href="playground.html?case=T4&amp;budget=9">Compare register rows after the crash</a></p>
+<p>In <strong>T5</strong> the reviewer refuses approval. In <strong>T6</strong> the required full report lacks current marketplace figures. In <strong>T7</strong> the customer does not answer the month question. The selected version leaves the register empty in all three cases and records why it stopped. In T7 the baseline uses the default July and registers a report without the reply. In <strong>T8</strong> the marketplace source confirms exactly zero deliveries. Both versions include that channel in a complete report with a total of 60. <a href="playground.html?case=T8&amp;budget=9">Compare zero in T8 with missing data in T3</a></p>
+<h3 id="_7">What changes with a smaller limit?</h3>
+<p>Set the limit to <strong>5 units</strong>. Both versions now spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. In T4 the original R1 already exists, but after the crash neither version can afford its next call. The warehouse sees one correct row while both assistants remain locally <code>unconfirmed</code>. The baseline avoids a duplicate only because the limit prevents a retry. Give it a sixth unit and the duplicate comes back. <a href="playground.html?case=T4&amp;budget=5">Open T4 after budget exhaustion</a></p>
+<p>Nine and five are two budgets for the same example requests. For another queue, performance depends in part on how often the period is unclear and how often the archive actually contains the requested month.</p>
+<h2 id="_8">Run the experiment</h2>
+<p>In the simulator, you can change the limit for both versions, select a request, and follow the charges down to a specific register row. Python generates the traces for every limit. The browser recalculates the request summary when you switch settings. To change the letters, sources, prices, or rules, download the archive and run the same worker. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 </code></pre></div>
-<p>Первая команда заново выбирает правило только по D1–D7. Вторая использует уже зафиксированное правило на T1–T8. В третьем отчёте сравните локальные поля <code>status</code> и <code>receipt</code> со списком <code>registry</code>. При нехватке средств после записи исполнитель может не знать номер строки, хотя проверяющий увидит её в реестре.</p>
-<p>Чтобы проверить границу согласования, попробуйте изменить уже одобренную сумму. В отдельном учебном реестре возьмём принятую версию T2, поменяем в ней 91 на 92 и предъявим прежнее согласование.</p>
+<p>The first command chooses the policy again using only D1–D7. The second uses the frozen policy on T1–T8. In the third report, compare local <code>status</code> and <code>receipt</code> with the <code>registry</code> list. When funds run out after a write, the evaluator can see a row whose ID the worker does not know.</p>
+<p>To test the scope of approval, try changing a total that has already been approved. In a separate example register, take the accepted T2 version, replace 91 with 92, and present the earlier approval.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Registry</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">run</span>
 
@@ -1377,60 +1407,60 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Требуется новое согласование"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
-<p>Для воспроизведения достаточно Python 3 и распакованного архива. Для <strong>новых</strong> генераций нужен настроенный Codex CLI с доступом к моделям. Следующая пара команд запишет новые разборы восьми писем двумя моделями и сравнит стратегии при прежнем лимите.</p>
+<p>The message <code>Требуется новое согласование</code> means that a new approval is required. Running the replay takes Python 3 and the unpacked files. For <strong>new</strong> generations, configure Codex CLI with model access. The next commands record new parses of the eight letters with both models and compare the strategies within the same limit.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
-<h2 id="t3-budget">Упражнение. Открывать ли архив в T3?</h2>
-<p>Нужен отчёт за июнь. Из пяти единиц три уже потрачены. Первая ушла на разбор письма, вторая — на чтение сайта (44 доставки), третья — на чтение недоступного источника маркетплейса. Архив ещё закрыт. Чтение архива, согласование отчёта и запись в реестр стоят по одной единице каждое.</p>
+<h2 id="t3-budget">Exercise. Should you open the archive in T3?</h2>
+<p>The customer wants a June report. Three of the five units are spent: one on parsing the message, one on the website read (44 deliveries), and one on the unavailable marketplace source. The archive is still unopened. Reading it, obtaining approval, and writing the register each cost one unit.</p>
 <ol>
-<li><strong>Клиент разрешил частичный отчёт.</strong> Вы откроете архив или сразу отправите подтверждённую часть на согласование? Запишите два следующих действия и то, что получит клиент.</li>
-<li><strong>Клиент принимает только полный отчёт.</strong> Источники и цены те же. Прежде чем тратить четвёртую единицу, посчитайте, удастся ли зарегистрировать отчёт, даже если в архиве найдутся июньские данные. Что вы сообщите клиенту?</li>
+<li><strong>The customer allows a partial report.</strong> Will you open the archive or immediately send the verified figure for approval? Write down the next two actions and what the customer will receive.</li>
+<li><strong>The customer accepts only a complete report.</strong> The sources and prices are the same. Before spending the fourth unit, calculate whether you can register the report even if the archive has June data. What will you tell the customer?</li>
 </ol>
 <details>
-<summary>Сверить решение с журналом расходов</summary>
+<summary>Check your decision against the spending log</summary>
 <table>
 <thead>
 <tr>
-<th>Условие клиента</th>
-<th>Открыли архив?</th>
-<th>Что произошло после трёх первых списаний</th>
-<th>Что попало в реестр</th>
+<th>Customer's condition</th>
+<th>Open the archive?</th>
+<th>What happened after the first three charges</th>
+<th>What reached the register</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Частичный допустим</td>
-<td>Нет</td>
-<td>4-я единица — согласование, 5-я — запись</td>
-<td>R1 за июнь. Сайт — 44, маркетплейс отмечен как отсутствующий, общего итога нет.</td>
+<td>Partial allowed</td>
+<td>No</td>
+<td>Fourth unit for approval, fifth for the write.</td>
+<td>R1 for June. Website: 44. Marketplace marked missing, with no total.</td>
 </tr>
 <tr>
-<td>Частичный допустим</td>
-<td>Да</td>
-<td>4-я — архив, 5-я — согласование частичного отчёта. На запись средств не осталось.</td>
-<td>Пусто, хотя руководитель согласовал отчёт.</td>
+<td>Partial allowed</td>
+<td>Yes</td>
+<td>Fourth for archive, fifth for approving the partial report. No funds for the write.</td>
+<td>Empty, even though the reviewer approved the report.</td>
 </tr>
 <tr>
-<td>Нужен полный</td>
-<td>Нет</td>
-<td>Остановка <code>no_data</code> после чтения основных источников. Потрачено 3.</td>
-<td>Пусто.</td>
+<td>Complete required</td>
+<td>No</td>
+<td>Stop with <code>no_data</code> after reading both primary sources. Spend: 3.</td>
+<td>Empty.</td>
 </tr>
 <tr>
-<td>Нужен полный</td>
-<td>Да</td>
-<td>4-я — архив. В нём 19 доставок за май. Данные отклонены, остановка <code>no_data</code>.</td>
-<td>Пусто.</td>
+<td>Complete required</td>
+<td>Yes</td>
+<td>Fourth for the archive. It has 19 deliveries for May. Reject the data and stop with <code>no_data</code>.</td>
+<td>Empty.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Для частичного отчёта</strong> оставьте две единицы на согласование и запись. Число 44 относится только к сайту. Даже если бы архив подтвердил второй канал, зарегистрировать полный отчёт стоило бы <strong>6 единиц</strong> (3 уже потрачены, ещё по 1 нужны на архив, согласование и запись).</p>
-<p><strong>Для полного отчёта</strong> при лимите 5 можно остановиться после основных чтений и сообщить, что июньские данные маркетплейса пока не подтверждены. Четвёртая единица имеет смысл, если клиенту важно отдельно выяснить, есть ли данные в архиве. В T3 это чтение обнаруживает майскую выгрузку. Для полного отчёта понадобятся свежий источник и бюджет на оставшиеся действия. <a href="playground.html?case=T3&amp;budget=5">Сверить списания исходного T3 в симуляторе</a></p>
-<p>Верните исходному T3 лимит 9. Теперь обе версии регистрируют один и тот же частичный отчёт. Версия с архивом тратит 6 единиц, версия без него — 5. Майская выгрузка обходится в одну единицу при любом лимите. <a href="playground.html?case=T3&amp;budget=9">Сравнить с T3 при лимите 9</a></p>
+<p><strong>For a partial report</strong>, leave two units for approval and writing. The 44 deliveries cover the website alone. Even if the archive confirmed the second channel, registering the complete report would cost <strong>six units</strong> (three spent and one each for the archive, approval, and write).</p>
+<p><strong>For a complete report</strong> on a limit of 5, you can stop after the primary reads and explain that June marketplace figures remain unverified. A fourth unit makes sense if the customer separately wants to know whether the archive contains data. In T3 that read finds a May export. A complete report requires a current source and a budget for the remaining steps. <a href="playground.html?case=T3&amp;budget=5">Check the original T3 charges in the simulator</a></p>
+<p>Restore the limit of 9 for the original T3. Both versions now register the same partial report. The one reading the archive spends 6 units, the one skipping it spends 5. The May export costs one unit regardless of the limit. <a href="playground.html?case=T3&amp;budget=9">Compare T3 with a limit of 9</a></p>
 </details>
-<p>Чтобы воспроизвести все четыре строки, распакуйте архив главы и выполните <code>python3 t3_budget.py</code>. Скрипт печатает каждое списание, причину остановки и квитанцию. Для условия «только полный» он меняет формулировку письма и задаёт <code>partial=false</code> в копии разбора в памяти. Это учебная вариация T3. Нового вызова модели она не требует. <a href="experiment.zip">Скачать пример</a> · <a href="t3_budget.py">Прочитать код упражнения</a></p>
-<p>В начале книги помощнику приходилось выбирать, куда потратить последнее обращение к инструменту. Теперь можно дать этому выбору проверяемое основание. Для T1 достаточно задать вопрос. Для T2 дополнительное чтение приносит недостающее число. Для T4 после перезапуска ценнее прочитать квитанцию, чем заново записать уже принятый отчёт. Каждое решение оставляет след — в источниках, расходах и конечной записи, которую получит другой человек.</p>
+<p>To reproduce all four rows, unpack the chapter archive and run <code>python3 t3_budget.py</code>. The script prints each charge, the reason for stopping, and the receipt. For the “complete only” case it changes the letter's wording and sets <code>partial=false</code> in an in-memory copy of the parse. This is a controlled variation of T3. It needs no new model call. <a href="experiment.zip">Download the example</a> · <a href="t3_budget.py">Read the exercise code</a></p>
+<p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
 
 
 
@@ -1454,7 +1484,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  К началу
+  Back to top
 </button>
         
       </main>
@@ -1486,7 +1516,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

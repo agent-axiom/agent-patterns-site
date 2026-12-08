@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "P1",
+      "query": "Как оплатить счёт? Как настроить webhook?",
+      "tasks": [
+        {
+          "description": "Узнать, как оплатить счёт",
+          "article_id": "billing-pay"
+        },
+        {
+          "description": "Найти инструкцию по настройке webhook",
+          "article_id": "integration-webhook"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "query": "Вход работает. Как оплатить счёт? Как настроить webhook?",
+      "tasks": [
+        {
+          "description": "Узнать, как оплатить счёт",
+          "article_id": "billing-pay"
+        },
+        {
+          "description": "Найти инструкцию по настройке webhook",
+          "article_id": "integration-webhook"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "query": "Не помню пароль. И где взять API-токен?",
+      "tasks": [
+        {
+          "description": "Восстановить пароль",
+          "article_id": "access-password"
+        },
+        {
+          "description": "Получить ключ API",
+          "article_id": "integration-api"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "query": "Как задать новый пароль? В каком формате доступна выгрузка данных?",
+      "tasks": [
+        {
+          "description": "Задать новый пароль",
+          "article_id": "access-password"
+        },
+        {
+          "description": "Узнать формат выгрузки",
+          "article_id": "integration-export"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "query": "Как скачать закрывающие документы? И в каком формате доступна выгрузка данных?",
+      "tasks": [
+        {
+          "description": "Скачать закрывающие документы",
+          "article_id": "billing-documents"
+        },
+        {
+          "description": "Узнать формат выгрузки записей",
+          "article_id": "integration-export"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "query": "Электронную почту на странице авторизации уже указали. Как оплатить счёт и настроить webhook?",
+      "tasks": [
+        {
+          "description": "Узнать, как оплатить счёт",
+          "article_id": "billing-pay"
+        },
+        {
+          "description": "Найти инструкцию по настройке webhook",
+          "article_id": "integration-webhook"
+        }
+      ]
+    }
+  ]
+}

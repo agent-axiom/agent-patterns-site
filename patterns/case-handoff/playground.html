@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Спорный счёт — консультация и передача задачи</title>
+  <title>Disputed invoice · Consultation and task handoff</title>
   <style>
     :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#192e35; background:#f6f7f4; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -52,41 +52,43 @@
 </head>
 <body><main>
   <header>
-    <a id="back" href="./">← Глава 13. Консультация и передача задачи</a>
-    <h1>Кто ответит на поправку к счёту?</h1>
-    <p>Одна служба поддержки, один специалист по начислениям и одна очередь сообщений клиента. Сравните, кто ведёт обращение до и после приёмки.</p>
+    <a id="back" href="./">← Chapter 13. Consultation and task handoff</a>
+    <h1>Who replies to the invoice correction?</h1>
+    <p>One support team, one billing specialist, and one customer message queue. Compare who owns the ticket before and after acceptance.</p>
   </header>
-  <noscript>Для сравнения в браузере включите JavaScript или скачайте пример для Python в главе.</noscript>
-  <p id="loading" role="status">Загружаем обращение…</p>
+  <noscript>Enable JavaScript for the browser comparison, or download the Python example in the chapter.</noscript>
+  <p id="loading" role="status">Loading the ticket…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <label class="chooser">Сценарий<select id="caseId"></select></label>
-      <label class="toggle"><input id="snapshot" type="checkbox">Проверять счёт только по первоначальному пакету</label>
+      <label class="chooser">Scenario<select id="caseId"></select></label>
+      <label class="toggle"><input id="snapshot" type="checkbox">Review the invoice using only the original packet</label>
     </div>
     <div class="stepper">
       <output id="position" aria-live="polite"></output>
-      <p class="hint">По умолчанию показан весь прогон. Начните с первого сообщения, чтобы проследить передачу по шагам.</p>
+      <p class="hint">The complete run appears first. Start with the first message to follow the handoff step by step.</p>
       <div class="buttons">
-        <button id="begin" type="button">С начала</button><button id="prev" type="button">Назад</button>
-        <button id="next" type="button">Вперёд</button><button id="end" type="button">Все шаги</button>
+        <button id="begin" type="button">Restart</button><button id="prev" type="button">Back</button>
+        <button id="next" type="button">Next</button><button id="end" type="button">All steps</button>
       </div>
     </div>
-    <section aria-label="Переписка"><h3 id="ticket"></h3><div id="inputs"></div></section>
+    <section aria-label="Conversation"><h3 id="ticket"></h3><div id="inputs"></div></section>
     <div class="grid">
-      <section id="consult" class="panel"><h2>Консультация</h2><p class="meta">Специалист передаёт заключение в поддержку.</p><div class="result"></div></section>
-      <section id="handoff" class="panel"><h2>Передача обращения</h2><p class="meta">После приёмки клиенту отвечает специалист.</p><div class="result"></div></section>
+      <section id="consult" class="panel"><h2>Consultation</h2><p class="meta">The specialist sends a finding to support.</p><div class="result"></div></section>
+      <section id="handoff" class="panel"><h2>Task handoff</h2><p class="meta">After acceptance, the specialist replies to the customer.</p><div class="result"></div></section>
     </div>
   </div>
 </main><script type="module">
+const scenarioTitles = {"H1": "Original dispute, no correction", "H2": "Correction before the specialist request", "H3": "Correction between request and acceptance", "H4": "Correction just after acceptance", "H5": "Correction after the first finding", "H6": "Repeated acceptance and attempts to reply", "H7": "Specialist declines the work"};
+const lineTitles = {delivery:"delivery",carry:"carry upstairs"};
 const el = (id) => document.getElementById(id);
-const actors = {support:'поддержка',specialist:'специалист'};
-const phases = {open:'не запрашивали',pending:'ожидается',accepted:'принято',declined:'отклонено'};
+const actors = {support:'support',specialist:'specialist'};
+const phases = {open:'not requested',pending:'pending',accepted:'accepted',declined:'declined'};
 const actionLabels = {
-  request:'Подготовить пакет',accept:'Принять запрос',decline:'Отклонить запрос',
-  amend:'Получить поправку',inspect:'Сверить строку счёта с актом',send:'Ответить клиенту',
-  send_support:'Попытка ответа поддержки',send_specialist:'Попытка ответа специалиста'
+  request:'Prepare packet',accept:'Accept request',decline:'Decline request',
+  amend:'Receive correction',inspect:'Check line against service record',send:'Reply to customer',
+  send_support:'Support attempts to reply',send_specialist:'Specialist attempts to reply'
 };
-const blockLabels = {duplicate:'повтор пропущен',wrong_owner:'отправка запрещена — отвечает другой участник',no_finding:'отправка остановлена — заключения ещё нет',stale:'отправка остановлена — заключение устарело',ignored:'переход пропущен в текущем состоянии'};
+const blockLabels = {duplicate:'duplicate blocked',wrong_owner:'send refused: another participant owns the ticket',no_finding:'send blocked: finding unavailable',stale:'send blocked: finding is stale',ignored:'event skipped in the current state'};
 function node(tag,text,cls) {
   const x = document.createElement(tag);
   if (text !== undefined) x.textContent = text;
@@ -168,46 +170,46 @@ function fact(list,label,value,key,raw) {
 }
 function describe(data, f) {
   const line=data.lines[f.line];
-  const amount=f.adjustment ? 'Уменьшить начисление на '+f.adjustment+' ₽.' : 'Оснований уменьшать начисление нет.';
-  return 'По строке «'+line.title+'» в счёте '+line.units_billed+' ед. по '+line.unit_price+' ₽, по акту '+line.record+' подтверждено '+line.units_confirmed+' ед. '+amount+' Проверено по сообщению '+f.source+' (версия '+f.rev+').';
+  const amount=f.adjustment ? 'Reduce the charge by '+f.adjustment+' ₽.' : 'No grounds for reducing the charge.';
+  return 'For “'+(lineTitles[f.line] ?? line.title)+'” the invoice lists '+line.units_billed+' units at '+line.unit_price+' ₽ each. Service record '+line.record+' confirms '+line.units_confirmed+' units. '+amount+' Checked against message '+f.source+' (version '+f.rev+').';
 }
 function eventText(row,mode,packet,snapshotOnly) {
   if (blockLabels[row.status]) return blockLabels[row.status];
   switch(row.status) {
-    case 'requested': return 'запрос открыт, версия пакета '+row.rev;
-    case 'accepted': return 'прочитал переписку по версию '+row.rev+'. Ответственный — '+actors[row.owner];
-    case 'declined': return 'отклонил запрос. За обращение отвечает поддержка';
-    case 'routed': return 'принята поправка. Версия обращения — '+row.rev;
-    case 'advised': return 'заключение по версии '+(snapshotOnly ? packet.rev : row.rev)+' передано поддержке';
-    case 'reviewed': return 'готово заключение по версии '+(snapshotOnly ? packet.rev : row.rev);
-    case 'sent': return 'ответ записан в исходящие';
+    case 'requested': return 'Request open, packet version '+row.rev;
+    case 'accepted': return 'Caught up through version '+row.rev+'. Owner: '+actors[row.owner];
+    case 'declined': return 'Declined request. Support still owns the ticket';
+    case 'routed': return 'Correction received. Ticket version: '+row.rev;
+    case 'advised': return 'Finding for version '+(snapshotOnly ? packet.rev : row.rev)+' sent to support';
+    case 'reviewed': return 'Finding ready for version '+(snapshotOnly ? packet.rev : row.rev);
+    case 'sent': return 'reply recorded in the outbox';
     default: return row.status;
   }
 }
 function renderPanel(data,mode,s,snapshotOnly) {
   const target=el(mode).querySelector('.result');
   const wasOpen=target.querySelector('.journal')?.open ?? true;
-  const verdict=node('p','Отправлено клиенту — '+s.outbox.length,'verdict');
+  const verdict=node('p','Sent to customer: '+s.outbox.length,'verdict');
   verdict.dataset.count=s.outbox.length;
   const facts=node('dl');
-  fact(facts,'Кто отвечает',actors[s.owner],'owner',s.owner);
-  fact(facts,'Приёмка',phases[s.phase],'phase',s.phase);
-  fact(facts,'Получатель поправки',s.recipient ? actors[s.recipient] : 'ещё не поступала','recipient',s.recipient);
-  fact(facts,'Видела поддержка',s.seen.support.join(', ') || '—','support',s.seen.support);
-  fact(facts,'Видел специалист',s.seen.specialist.join(', ') || '—','specialist',s.seen.specialist);
-  fact(facts,'Версия обращения',String(s.rev),'rev',s.rev);
-  fact(facts,'Первоначальный пакет',s.packet ? 'версия '+s.packet.rev+' · '+s.packet.source+' · '+data.lines[s.packet.line].title : 'ещё не собран','packet',s.packet);
-  const review=node('p',s.finding ? describe(data,s.finding) : 'Специалист ещё не закончил сверку.','finding');
+  fact(facts,'Owner',actors[s.owner],'owner',s.owner);
+  fact(facts,'Acceptance',phases[s.phase],'phase',s.phase);
+  fact(facts,'Correction recipient',s.recipient ? actors[s.recipient] : 'not received yet','recipient',s.recipient);
+  fact(facts,'Seen by support',s.seen.support.join(', ') || '—','support',s.seen.support);
+  fact(facts,'Seen by specialist',s.seen.specialist.join(', ') || '—','specialist',s.seen.specialist);
+  fact(facts,'Ticket version',String(s.rev),'rev',s.rev);
+  fact(facts,'Original packet',s.packet ? 'version '+s.packet.rev+' · '+s.packet.source+' · '+(lineTitles[s.packet.line] ?? data.lines[s.packet.line].title) : 'not prepared yet','packet',s.packet);
+  const review=node('p',s.finding ? describe(data,s.finding) : 'The specialist has not finished checking the invoice.','finding');
   review.dataset.value=JSON.stringify(s.finding);
   const outgoing=node('div',undefined,'outgoing');
   for(const item of s.outbox) {
     const p=node('p',actors[item.actor]+': '+describe(data,item));
     p.dataset.value=JSON.stringify(item); outgoing.append(p);
   }
-  if (!s.outbox.length) outgoing.textContent='Клиент ещё не получил ответ.';
+  if (!s.outbox.length) outgoing.textContent='The customer has not received a reply.';
   const journal=node('details',undefined,'journal');
   journal.open=wasOpen;
-  journal.append(node('summary','Журнал шагов ('+s.trace.length+')'));
+  journal.append(node('summary','Execution log ('+s.trace.length+')'));
   const ol=node('ol',undefined,'trace');
   for(const event of s.trace) {
     const li=node('li',actionLabels[event.action]+'. '+actors[event.actor]+' — '+eventText(event,mode,s.packet,snapshotOnly)+'.');
@@ -218,17 +220,17 @@ function renderPanel(data,mode,s,snapshotOnly) {
   const grading=node('p',undefined,'meta grading');
   if (s.score) {
     const ok=Object.values(s.score).every(Boolean);
-    grading.textContent=ok?'Итог совпал с ожидаемым.':'Итог расходится с ожидаемым.';
+    grading.textContent=ok?'Result matches the reference.':'Result differs from the reference.';
     Object.assign(grading.dataset,s.score);
   }
-  target.replaceChildren(verdict,facts,node('h3','Последнее заключение'),review,node('h3','Исходящие сообщения'),outgoing,journal,grading);
+  target.replaceChildren(verdict,facts,node('h3','Latest finding'),review,node('h3','Outbox'),outgoing,journal,grading);
 }
 async function start() {
   const response=await fetch('data.json');
   if (!response.ok) throw Error('HTTP '+response.status);
   const data=await response.json();
   const chooser=el('caseId'), toggle=el('snapshot');
-  for(const scenario of data.scenarios) chooser.add(new Option(scenario.id+' · '+scenario.title,scenario.id));
+  for(const scenario of data.scenarios) chooser.add(new Option(scenario.id+' · '+(scenarioTitles[scenario.id] ?? scenario.title),scenario.id));
   const params=new URLSearchParams(location.search);
   chooser.value=data.scenarios.some(s=>s.id===params.get('case')) ? params.get('case') : 'H3';
   const selected=()=>data.scenarios.find(s=>s.id===chooser.value);
@@ -239,9 +241,9 @@ async function start() {
     const scenario=selected();
     const consult=run(data,scenario,'consult',limit,toggle.checked);
     const handoff=run(data,scenario,'handoff',limit,toggle.checked);
-    el('ticket').textContent='Обращение '+data.ticket+' · счёт '+data.invoice;
-    el('position').textContent=limit===0 ? 'До начала передачи · 0 из '+scenario.steps.length
-      : 'Шаг '+limit+' из '+scenario.steps.length+' · '+actionLabels[scenario.steps[limit-1]];
+    el('ticket').textContent='Ticket '+data.ticket+' · invoice '+data.invoice;
+    el('position').textContent=limit===0 ? 'Before the handoff · 0 of '+scenario.steps.length
+      : 'Step '+limit+' of '+scenario.steps.length+' · '+actionLabels[scenario.steps[limit-1]];
     el('position').dataset.step=limit;
     el('begin').disabled=el('prev').disabled=limit===0;
     el('next').disabled=el('end').disabled=limit===scenario.steps.length;
@@ -264,5 +266,5 @@ async function start() {
   el('end').onclick=()=>{limit=selected().steps.length;refresh();};
   refresh(false); el('experiment').hidden=false; el('loading').hidden=true;
 }
-start().catch(e=>{el('loading').textContent='Не удалось открыть опыт ('+e.message+'). Обновите страницу или запустите пример Python из главы.';});
+start().catch(e=>{el('loading').textContent='Could not open the example ('+e.message+'). Reload or run the Python example in the chapter.';});
 </script></body></html>

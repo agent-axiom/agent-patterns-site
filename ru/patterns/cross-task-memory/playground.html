@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какой лист приложить к заказу? · Память между задачами</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#263339; background:#f6f5f0; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:1.75rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#205774; text-underline-offset:.18em; }
+    h1,h2,.answer { font-family:Georgia,serif; color:#223c49; font-weight:500; line-height:1.18; }
+    h1 { margin:1.2rem 0 .45rem; font-size:clamp(2rem,4vw,3.55rem); }
+    h2 { margin:0 0 .65rem; font-size:clamp(1.35rem,2.4vw,1.8rem); }
+    p { margin:.45rem 0; }
+    header p { max-width:72ch; }
+    .controls { display:flex; flex-wrap:wrap; gap:.75rem 1.4rem; align-items:end; margin:1.3rem 0; }
+    label { cursor:pointer; }
+    .chooser { display:grid; gap:.25rem; min-width:0; max-width:100%; font-weight:630; }
+    select { font:inherit; width:100%; min-width:0; padding:.45rem .3rem; border:1px solid #87999c; border-radius:.3rem; background:white; color:#21343e; }
+    .toggle { display:flex; align-items:center; gap:.5rem; min-height:2.5rem; }
+    input { accent-color:#305f65; width:1.12rem; height:1.12rem; flex:none; }
+    .facts { display:flex; flex-wrap:wrap; gap:.25rem 1rem; padding:.7rem 0; margin:.4rem 0; border-top:1px solid #b5c3c4; border-bottom:1px solid #b5c3c4; }
+    .facts > div { display:flex; gap:.35rem; flex-wrap:wrap; align-items:baseline; }
+    .facts dt,.meta,.explain { color:#465961; font-size:.92rem; }
+    .facts dd { margin:0; font-weight:650; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; align-items:start; }
+    .panel,.ledger { border:1px solid #bdc9c8; background:white; padding:1rem clamp(.8rem,2vw,1.4rem); border-radius:.2rem; }
+    .panel { border-top:3px solid #847058; min-width:0; }
+    #scoped { border-top-color:#407169; }
+    .answer { font-size:1.65rem; margin:.65rem 0 .4rem; }
+    .source,.source-id { font: .9em ui-monospace,Menlo,Consolas,monospace; white-space:nowrap; }
+    .source { margin-left:.3em; }
+    .answer .source { font-size:.63em; }
+    .problem { color:#8a3920; }
+    .trace { border-top:1px solid #d5dddd; margin:.85rem 0 0; padding-top:.45rem; }
+    summary { cursor:pointer; font-weight:650; }
+    .trace ol { margin:.45rem 0 0; padding-left:1.65rem; }
+    .trace li { margin:.35rem 0; }
+    .trace .source { margin:0 .35rem 0 0; }
+    .trace li::marker { color:#58696e; }
+    .reason { display:block; font-size:.91rem; color:#44585c; }
+    .ledger > summary { font-size:1.1rem; }
+    .ledger article { border-top:1px solid #d5dddd; margin-top:.75rem; padding:.8rem .35rem .2rem; scroll-margin-top:1.5rem; }
+    .ledger article:target { background:#fff3cd; }
+    .ledger blockquote { margin:.25rem 0 .45rem; max-width:74ch; white-space:pre-wrap; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    [hidden] { display:none !important; }
+    :focus-visible { outline:3px solid #206a94; outline-offset:3px; }
+    @media (max-width:48rem) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a id="back" href="./">← Глава 12. Память между задачами</a>
+    <h1>Какой лист приложить к заказу?</h1>
+    <p>Оба помощника видят просьбы одного клиента. Сравните, какой формат они выберут для заказа, и откройте сообщение, которым обоснован выбор.</p>
+  </header>
+  <noscript>Для сравнения в браузере включите JavaScript или скачайте пример для Python в главе.</noscript>
+  <p id="loading" role="status">Загружаем заказы…</p>
+  <div id="experiment" hidden>
+    <div class="controls">
+      <label class="chooser">Сценарий<select id="caseId"></select></label>
+      <label class="toggle"><input id="miswrite" type="checkbox">Ошибочно записать разовую просьбу как постоянную</label>
+    </div>
+    <dl id="facts" class="facts"></dl>
+    <p class="explain">Дата заказа определяет, какие правила уже вступили в силу. На дату ответа помощнику доступны только поступившие к тому времени сообщения клиента.</p>
+    <div class="grid">
+      <section id="latest" class="panel" aria-labelledby="latest-title"><h2 id="latest-title">Последнее упоминание</h2><p class="meta">Берём самый свежий формат в памяти клиента.</p><div class="result"></div></section>
+      <section id="scoped" class="panel" aria-labelledby="scoped-title"><h2 id="scoped-title">Память с областью действия</h2><p class="meta">Проверяем дату начала и номер заказа. Просьба для конкретного заказа имеет приоритет.</p><div class="result"></div></section>
+    </div>
+    <details id="ledger" class="ledger"><summary>Сообщения клиента на дату ответа <span id="count"></span></summary><div id="sources"></div></details>
+    <p class="sr" role="status" id="update"></p>
+  </div>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+function element(tag, value, cls) {
+  const item = document.createElement(tag);
+  if (value !== undefined) item.textContent = value;
+  if (cls) item.className = cls;
+  return item;
+}
+
+function ordering(a, b, fields) {
+  for (const key of fields) {
+    if (a[key] !== b[key]) return a[key] < b[key] ? -1 : 1;
+  }
+  return 0;
+}
+function visible(events, order, asOf) {
+  return events.filter(e => e.client === order.client && e.recorded_at <= asOf)
+    .sort((a,b) => ordering(a,b,['recorded_at','id']));
+}
+function remembered(events, miswrite) {
+  return events.map(e => miswrite && e.id === 'S4' ? {...e,scope:'default',order:null} : e);
+}
+function choose(records, order, mode) {
+  const reasons = new Map();
+  let selected = null;
+  if (mode === 'latest') {
+    selected = records.at(-1) ?? null;
+  } else {
+    const eligible = [];
+    for (const e of records) {
+      if (e.valid_from > order.date) reasons.set(e.id,'future_start');
+      else if (e.scope === 'order' && e.order !== order.id) reasons.set(e.id,'other_order');
+      else eligible.push(e);
+    }
+    const priority = e => Number(e.scope === 'order');
+    eligible.sort((a,b) => priority(a)-priority(b) || ordering(a,b,['valid_from','recorded_at','id']));
+    selected = eligible.at(-1) ?? null;
+    if (selected?.scope === 'order') {
+      for (const e of eligible) if (e.scope === 'default') reasons.set(e.id,'overridden');
+    }
+  }
+  return {
+    format:selected?.format ?? null, source:selected?.id ?? null,
+    trace:records.map(e => ({id:e.id,status:e === selected ? 'chosen' : reasons.get(e.id) ?? 'older'}))
+  };
+}
+
+function citation(probeId, id) {
+  const link=element('a','['+id+']','source');
+  link.href='#'+encodeURIComponent(probeId+'-'+id);
+  link.dataset.source=id;
+  link.setAttribute('aria-label','Открыть исходное сообщение '+id);
+  return link;
+}
+function date(value) {
+  return value.split('-').reverse().join('.');
+}
+function scope(e) {
+  return e.scope === 'order' ? 'только для заказа '+e.order : 'постоянное предпочтение';
+}
+const reasons = {
+  chosen:'Выбрано для ответа.',
+  older:'Уступило более новой записи.',
+  future_start:'Ещё не действует на дату этого заказа.',
+  other_order:'Относится к другому заказу.',
+  overridden:'Общее правило уступило просьбе для этого заказа.'
+};
+function renderPanel(mode, result, probe, records) {
+  const target=get(mode).querySelector('.result');
+  const opened=target.querySelector('.trace')?.open ?? true;
+  const answer=element('p',result.format ?? 'Формат неизвестен','answer');
+  if (result.source) answer.append(citation(probe.id,result.source));
+  const unknown=records.length ? 'Среди доступных просьб нет применимой к заказу.' : 'К этой дате у клиента нет сохранённых сообщений.';
+  const formatOK=result.format === probe.expected.format, sourceOK=result.source === probe.expected.source;
+  const evaluation=element('p',formatOK && sourceOK
+    ? (result.source ? 'Формат и основание совпали с эталоном.' : 'Отсутствие сведений подтверждено эталоном.')
+    : 'По эталону нужен '+(probe.expected.format ?? 'ответ «формат неизвестен»')+'.', 'evaluation '+(formatOK && sourceOK?'meta':'problem'));
+  if (!sourceOK && probe.expected.source) evaluation.append(citation(probe.id,probe.expected.source));
+  evaluation.dataset.formatOk=String(formatOK); evaluation.dataset.sourceOk=String(sourceOK);
+  const steps=element('details',undefined,'trace');
+  steps.open=opened;
+  steps.append(element('summary','Ход выбора ('+result.trace.length+')'));
+  const list=element('ol');
+  for(const [index,entry] of result.trace.entries()) {
+    const e=records[index], row=element('li');
+    row.dataset.status=entry.status;
+    row.append(citation(probe.id,entry.id),e.format+' · '+scope(e),element('span',reasons[entry.status],'reason'));
+    list.append(row);
+  }
+  steps.append(list);
+  target.replaceChildren(answer);
+  if (!result.source) target.append(element('p',unknown,'meta'));
+  target.append(evaluation,steps);
+}
+function showSources(probe, events, records) {
+  const box=get('sources');
+  box.replaceChildren();
+  for(const [i,e] of events.entries()) {
+    const record=records[i], row=element('article');
+    row.id=probe.id+'-'+e.id; row.tabIndex=-1;
+    row.append(element('strong',e.id+' · '+e.format,'source-id'),element('blockquote',e.text));
+    row.append(element('p','Получено '+date(e.recorded_at)+'. Действует с '+date(e.valid_from)+'. В памяти — '+scope(record)+'.','meta'));
+    if (record.scope !== e.scope) row.append(element('p','При записи потерян номер заказа '+e.order+'. Первоначальная просьба показана выше.','problem'));
+    box.append(row);
+  }
+  if (!events.length) box.append(element('p','Доступных сообщений нет.','meta'));
+  get('count').textContent='('+events.length+')';
+}
+async function start() {
+  const response=await fetch('data.json');
+  if (!response.ok) throw Error('HTTP '+response.status);
+  const data=await response.json();
+  const chooser=get('caseId');
+  for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+probe.title,probe.id));
+  chooser.value='P5';
+  function refresh() {
+    const probe=data.probes.find(p => p.id === chooser.value);
+    const order=data.orders.find(o => o.id === probe.order);
+    const client=data.clients.find(c => c.id === order.client);
+    const originals=visible(data.events,order,probe.as_of);
+    const records=remembered(originals,get('miswrite').checked);
+    const facts=get('facts');
+    facts.replaceChildren();
+    for(const [label,value] of [['Клиент',client.name],['Заказ',order.id],['Дата заказа',date(order.date)],['Что было известно на',date(probe.as_of)]]) {
+      const pair=element('div');
+      pair.append(element('dt',label),element('dd',value));
+      facts.append(pair);
+    }
+    showSources(probe,originals,records);
+    const announcements=[];
+    for(const mode of ['latest','scoped']) {
+      const result=choose(records,order,mode);
+      renderPanel(mode,result,probe,records);
+      announcements.push(get(mode).querySelector('h2').textContent+' — '+(result.format ?? 'формат неизвестен'));
+    }
+    get('update').textContent=announcements.join('. ')+'.';
+  }
+  chooser.addEventListener('change',() => {
+    if (location.hash) history.replaceState(null,'',location.pathname+location.search);
+    refresh();
+  });
+  get('miswrite').addEventListener('change',refresh);
+  function openSource() {
+    let key;
+    try { key=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const probe=data.probes.find(p => key.startsWith(p.id+'-'));
+    if (!probe) return;
+    const order=data.orders.find(o => o.id === probe.order);
+    if (!visible(data.events,order,probe.as_of).some(e => probe.id+'-'+e.id === key)) return;
+    if (chooser.value !== probe.id) { chooser.value=probe.id; refresh(); }
+    const row=get(key);
+    get('ledger').open=true;
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('click', event => { if (event.target.closest('a.source')) get('ledger').open=true; });
+  window.addEventListener('hashchange',openSource);
+  refresh();
+  get('loading').hidden=true;
+  get('experiment').hidden=false;
+  openSource();
+}
+start().catch(e => { get('loading').textContent='Не удалось загрузить заказы ('+e.message+'). Обновите страницу или запустите Python-пример из главы.'; });
+</script>
+</body>
+</html>

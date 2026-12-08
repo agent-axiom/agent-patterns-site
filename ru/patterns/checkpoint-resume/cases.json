@@ -1,0 +1,18 @@
+{
+  "intent": {
+    "operation": "CAT-417",
+    "payload": {"sku": "FLT-42", "edition": 3, "unit": "шт."}
+  },
+  "foreign": {
+    "operation": "CAT-392",
+    "payload": {"sku": "FLT-42", "edition": 2, "unit": "шт."}
+  },
+  "scenarios": [
+    {"id": "R1", "title": "Сбой после контрольной точки", "steps": ["commit", "checkpoint", "crash", "publish", "resume", "checkpoint"]},
+    {"id": "R2", "title": "Сбой между записью и контрольной точкой", "steps": ["commit", "crash", "publish", "resume", "checkpoint"]},
+    {"id": "R3", "title": "Каталог окончательно отклонил первую попытку", "steps": ["reject", "crash", "publish", "resume", "checkpoint"]},
+    {"id": "R4", "title": "Запись есть, журнал запаздывает", "steps": ["commit", "crash", "resume", "checkpoint", "publish", "resume", "checkpoint"]},
+    {"id": "R5", "title": "Запрос потерян, в журнале другая операция", "steps": ["foreign", "drop", "crash", "publish", "resume", "checkpoint"]},
+    {"id": "R6", "title": "Второй сбой после повторной отправки", "steps": ["reject", "crash", "publish", "resume", "crash", "publish", "resume", "checkpoint"]}
+  ]
+}

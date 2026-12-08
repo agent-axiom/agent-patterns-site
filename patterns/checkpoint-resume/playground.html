@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сбой после записи в каталог — опыт к главе 15</title>
+  <title>Crash after a catalog write · Chapter 15 experiment</title>
   <style>
     :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -47,31 +47,31 @@
 <body>
 <main>
 <header>
-  <a id="back" href="./">← Глава 15. Контрольная точка и возобновление работы</a>
-  <h1>Сколько записей останется после перезапуска?</h1>
-  <p>Пройдите одни и те же события с двумя исполнителями. Первый повторяет незавершённый шаг. Второй перед повтором читает внешний журнал.</p>
+  <a id="back" href="./">← Chapter 15. Checkpoints and Recovery</a>
+  <h1>How many rows will remain after a restart?</h1>
+  <p>Run the same events with two workers. One retries the unfinished step. The other checks the external journal before it retries.</p>
 </header>
-<noscript>Включите JavaScript или <a href="experiment.zip">скачайте опыт для Python</a>.</noscript>
-<p id="loading" role="status">Загружаем сценарии…</p>
+<noscript>Enable JavaScript or <a href="experiment.zip">download the Python experiment</a>.</noscript>
+<p id="loading" role="status">Loading scenarios…</p>
 <div id="experiment" hidden>
   <div class="controls">
-    <div><label for="caseId">Сценарий</label><select id="caseId"></select></div>
+    <div><label for="caseId">Scenario</label><select id="caseId"></select></div>
     <div>
       <output id="position" aria-live="polite"></output>
       <div class="buttons">
-        <button id="begin" type="button">С начала</button><button id="prev" type="button">Назад</button>
-        <button id="next" type="button">Вперёд</button><button id="end" type="button">Все шаги</button>
+        <button id="begin" type="button">Start</button><button id="prev" type="button">Back</button>
+        <button id="next" type="button">Next</button><button id="end" type="button">All steps</button>
       </div>
     </div>
-    <label class="toggle"><input id="trustEmpty" type="checkbox"><span>Проверить ошибку сверки — завершать шаг при отсутствии квитанции</span></label>
+    <label class="toggle"><input id="trustEmpty" type="checkbox"><span>Simulate the faulty rule that closes the step without a receipt</span></label>
   </div>
   <p id="intent"></p>
   <div class="grid">
-    <section class="panel" id="repeat"><h2>Повтор шага</h2><div class="result"></div></section>
-    <section class="panel" id="reconcile"><h2>Сверка с журналом</h2><div class="result"></div></section>
+    <section class="panel" id="repeat"><h2>Retry the step</h2><div class="result"></div></section>
+    <section class="panel" id="reconcile"><h2>Reconcile with the journal</h2><div class="result"></div></section>
   </div>
-  <p class="hint">«Не хватает» показывает, сколько записей ещё нужно до одной. Пропуск становится скрытым, если исполнитель уже закрыл шаг, а нужной записи в каталоге по-прежнему нет.</p>
-  <a href="experiment.zip" download>Скачать пример для Python (.zip)</a>
+  <p class="hint">“Missing” counts how many rows are still needed to reach one. A missing row is a silent omission if the worker has already closed the step.</p>
+  <a href="experiment.zip" download>Download Python example (.zip)</a>
 </div>
 </main>
 <script type="module" src="playground.js"></script>

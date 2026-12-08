@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Какую замену согласовал клиент? · Рабочий контекст</title>
+  <title>Which replacement did the customer approve? · Working context</title>
   <style>
     :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#272f35; background:#f6f6f2; }
     *, *::before, *::after { box-sizing:border-box; }
@@ -50,36 +50,38 @@
 <body>
 <main>
   <header>
-    <a id="back" href="./">← Глава 11. Рабочий контекст и сжатие истории</a>
-    <h1>Какую замену согласовал клиент?</h1>
-    <p>Три способа готовят один и тот же заказ. Сравните решение по каждой позиции и откройте сообщения, из которых оно получилось.</p>
+    <a id="back" href="./">← Chapter 11. Working context and history compression</a>
+    <h1>Which replacement did the customer approve?</h1>
+    <p>Three approaches prepare the same order. Compare each item’s decision and open the messages that support it.</p>
   </header>
-  <noscript>Для сравнения в браузере включите JavaScript. В главе есть пример для Python.</noscript>
-  <p id="loading" role="status">Загружаем переписку…</p>
+  <noscript>Enable JavaScript for the browser comparison, or use the Python example in the chapter.</noscript>
+  <p id="loading" role="status">Loading the conversation…</p>
   <div id="experiment" hidden>
     <div class="controls">
-      <label>Сценарий<select id="caseId"></select></label>
-      <label>Чем ограничить контекст<select id="budgetMode"><option value="slots">Числом записей</option><option value="chars">Числом символов</option></select></label>
-      <label id="slotsControl">Мест помимо общего решения<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
-      <label id="charsControl" hidden>Лимит символов<input id="maxChars" type="number" min="0" step="1" value="256" required></label>
-      <label id="checkControl">Перепроверить позицию<select id="checkSku"><option value="">Без перепроверки</option></select></label>
+      <label>Scenario<select id="caseId"></select></label>
+      <label>Limit context by<select id="budgetMode"><option value="slots">Number of entries</option><option value="chars">Number of characters</option></select></label>
+      <label id="slotsControl">Slots beyond the general instruction<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
+      <label id="charsControl" hidden>Character limit<input id="maxChars" type="number" min="0" step="1" value="256" required></label>
+      <label id="checkControl">Recheck item<select id="checkSku"><option value="">No recheck</option></select></label>
     </div>
     <p id="scope" class="scope"></p>
     <p class="question" id="question"></p>
     <p id="update" class="sr" role="status"></p>
     <div id="results" class="grid">
-      <section id="full" class="card" aria-labelledby="fullTitle"><h2 id="fullTitle">Полная история</h2><div class="result"></div></section>
-      <section id="summary" class="card" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Краткая сводка</h2><div class="result"></div></section>
-      <section id="select" class="card" aria-labelledby="selectTitle"><h2 id="selectTitle">Отбор фрагментов</h2><div class="result"></div></section>
+      <section id="full" class="card" aria-labelledby="fullTitle"><h2 id="fullTitle">Full history</h2><div class="result"></div></section>
+      <section id="summary" class="card" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Short summary</h2><div class="result"></div></section>
+      <section id="select" class="card" aria-labelledby="selectTitle"><h2 id="selectTitle">Selected excerpts</h2><div class="result"></div></section>
     </div>
-    <details id="history" class="history"><summary>Исходная переписка <span id="historyCount"></span></summary><div id="messages"></div></details>
+    <details id="history" class="history"><summary>Original conversation <span id="historyCount"></span></summary><div id="messages"></div></details>
   </div>
 </main>
 <script type="module">
+const scenarioTitles = {"C1": "Exception at the beginning", "C2": "Exception in the middle", "C3": "Exception at the end", "C4": "The customer changed their mind", "C5": "Only general agreement and confirmations"};
+const roleLabels = {"клиент":"customer","помощник":"assistant","оператор":"operator"};
 const get = id => document.getElementById(id);
 const modes = ['full','summary','select'];
 const generalText = 'Общее решение — заменить все позиции.';
-const actions = {keep:'оставить', replace:'заменить', unknown:'решение неизвестно'};
+const actions = {keep:'keep', replace:'replace', unknown:'unknown'};
 const unique = values => [...new Set(values)];
 function node(tag, text, cls) {
   const result = document.createElement(tag);
@@ -197,7 +199,7 @@ function ref(caseID,id) {
   const a = node('a','['+id+']','source');
   a.href = '#' + encodeURIComponent(caseID+'-'+id);
   a.dataset.source = id;
-  a.setAttribute('aria-label','Открыть исходное сообщение '+id);
+  a.setAttribute('aria-label','Open original message '+id);
   return a;
 }
 function entries(caseID,messages,kind) {
@@ -205,7 +207,7 @@ function entries(caseID,messages,kind) {
   for (const message of messages) {
     const li = node('li');
     li.dataset.id = message.id;
-    li.append(ref(caseID,message.id),node('span',message.role,'meta role'),node('span',message.text,'entry-text'));
+    li.append(ref(caseID,message.id),node('span',roleLabels[message.role] ?? message.role,'meta role'),node('span',message.text,'entry-text'));
     ul.append(li);
   }
   return ul;
@@ -224,10 +226,10 @@ function originalsFor(caseID, history) {
     const row = node('article');
     row.id = caseID+'-'+message.id;
     row.tabIndex = -1;
-    row.append(node('strong',(index+1)+'. '+message.role+' · '+message.id),node('p',message.text,'entry-text'));
+    row.append(node('strong',(index+1)+'. '+(roleLabels[message.role] ?? message.role)+' · '+message.id),node('p',message.text,'entry-text'));
     list.append(row);
   });
-  get('historyCount').textContent = '('+history.length+' сообщений)';
+  get('historyCount').textContent = '('+history.length+' messages)';
 }
 function render(panel, run, score, scenario, items, check) {
   const container = panel.querySelector('.result');
@@ -242,13 +244,13 @@ function render(panel, run, score, scenario, items, check) {
     row.append(node('strong',id,'sku'), ' · '+name.toLowerCase()+' — '+actions[run.decisions[id]]);
     if (run.basis[id]) row.append(ref(scenario.id,run.basis[id]));
     if (run.decisions[id] !== expected.decisions[id]) {
-      const note = node('span','По исходной переписке — '+actions[expected.decisions[id]]+'.','note problem');
+      const note = node('span','From the full conversation: '+actions[expected.decisions[id]]+'.','note problem');
       note.append(ref(scenario.id,expected.basis[id]));
       row.append(note);
     }
     list.append(row);
   }
-  const metric = node('p','Верных действий — '+score.correct+'/'+score.total+'. Совпала последняя реплика-основание — '+score.basis_correct+'/'+score.total+'.','meta score');
+  const metric = node('p','Correct actions: '+score.correct+'/'+score.total+'. With the latest supporting message: '+score.basis_correct+'/'+score.total+'.','meta score');
   for (const [key,val] of Object.entries(score)) metric.dataset[key]=val;
   container.append(list,metric);
   const active = Object.keys(expected.decisions).filter(id => expected.decisions[id] === 'keep');
@@ -256,28 +258,28 @@ function render(panel, run, score, scenario, items, check) {
   const exc = node('p',undefined,'exception');
   exc.dataset.before=before; exc.dataset.after=after;
   if (active.length) {
-    exc.append(node('strong','Действующее исключение. '));
-    exc.append('В первичном контексте — '+before+'/'+active.length+'. ');
-    if (check) exc.append('После перепроверки — '+after+'/'+active.length+'. ');
-    exc.append('Учтено в решении — '+score.exceptions_kept+'/'+active.length+', с исходным основанием — '+score.exceptions_grounded+'/'+active.length+'.');
+    exc.append(node('strong','Active exception. '));
+    exc.append('In initial context: '+before+'/'+active.length+'. ');
+    if (check) exc.append('After rechecking: '+after+'/'+active.length+'. ');
+    exc.append('Applied to the decision: '+score.exceptions_kept+'/'+active.length+', with original evidence: '+score.exceptions_grounded+'/'+active.length+'.');
   } else {
-    exc.textContent = 'Действующих исключений нет.';
+    exc.textContent = 'No active exceptions.';
   }
   container.append(exc);
-  const sizes = node('p','Символов в контексте — '+run.initial_chars+(check?' → '+run.chars:'')+'. Дополнительных чтений — '+run.checked.length+'.','meta sizes');
+  const sizes = node('p','Context characters: '+run.initial_chars+(check?' → '+run.chars:'')+'. Additional reads: '+run.checked.length+'.','meta sizes');
   sizes.dataset.initial=run.initial_chars; sizes.dataset.final=run.chars;
   container.append(sizes);
-  const initial = detail('Первичный контекст ('+run.initial.length+')',currentOpen.get('initial') ?? panel.id !== 'full','initial');
+  const initial = detail('Initial context ('+run.initial.length+')',currentOpen.get('initial') ?? panel.id !== 'full','initial');
   initial.append(entries(scenario.id,run.initial,'initial'));
   container.append(initial);
   if (check) {
-    const additions=detail('Перепроверка позиции '+check,currentOpen.get('checked') ?? true,'checked');
-    const line=node('p','Прочитано из переписки ('+run.checked.length+')');
+    const additions=detail('Recheck item '+check,currentOpen.get('checked') ?? true,'checked');
+    const line=node('p','Read from the conversation ('+run.checked.length+')');
     line.className='checked';
     run.checked.forEach(id => line.append(ref(scenario.id,id)));
     additions.append(line);
     container.append(additions);
-    const final=detail('Контекст после перепроверки ('+run.context.length+')',currentOpen.get('final') ?? false,'final');
+    const final=detail('Context after rechecking ('+run.context.length+')',currentOpen.get('final') ?? false,'final');
     final.append(entries(scenario.id,run.context,'final'));
     container.append(final);
   }
@@ -287,7 +289,7 @@ async function start() {
   if (!response.ok) throw Error('HTTP '+response.status);
   const data = await response.json();
   const corpus = new Map(data.messages.map(message => [message.id,message]));
-  for (const option of data.scenarios) get('caseId').add(new Option(option.id+' · '+option.title,option.id));
+  for (const option of data.scenarios) get('caseId').add(new Option(option.id+' · '+(scenarioTitles[option.id] ?? option.title),option.id));
   for (const item of data.items) get('checkSku').add(new Option(item.id+' · '+item.name,item.id));
   const params = new URLSearchParams(location.search);
   const requestedCase = params.get('case');
@@ -314,14 +316,14 @@ async function start() {
     const invalid = limited && (!charInput.validity.valid || !Number.isInteger(charLimit));
     get('results').hidden = invalid;
     get('scope').textContent = limited
-      ? 'Лимит одинаков для сводки и отбора. Считаем текст сообщений и один перевод строки между ними. Полная история показана для сравнения вне лимита. Перепроверка выключена.'
-      : 'Лимит мест действует для сводки и отбора. Перепроверка открывает все исходные реплики клиента с выбранным кодом, в том числе уже видимые.';
+      ? 'The summary and excerpts use the same limit. We count message text and one newline between messages. Full history is shown for comparison outside the limit. Rechecking is off.'
+      : 'The slot limit applies to the summary and excerpts. Rechecking opens all original customer messages containing the chosen item ID, including any already in view.';
     if (caseID !== previousCase) {
       originalsFor(caseID,history);
       previousCase = caseID;
     }
     if (invalid) {
-      get('scope').textContent = get('update').textContent = 'Введите целое число символов от нуля.';
+      get('scope').textContent = get('update').textContent = 'Enter a whole number of characters, zero or greater.';
       return;
     }
     if (syncUrl) {
@@ -340,7 +342,7 @@ async function start() {
       const ran = run(mode,history,data,slots,check,charLimit);
       const score=evaluate(ran,scenario.expected,data.items);
       render(get(mode),ran,score,scenario,data.items,check);
-      results.push(get(mode).querySelector('h2').textContent+' — '+score.correct+' из '+score.total);
+      results.push(get(mode).querySelector('h2').textContent+' — '+score.correct+' of '+score.total);
     }
     get('update').textContent = results.join('. ')+'.';
   }
@@ -370,6 +372,6 @@ async function start() {
   get('experiment').hidden=false;
   focusSource();
 }
-start().catch(error => {get('loading').textContent='Не удалось загрузить переписку ('+error.message+'). Обновите страницу или запустите Python-пример из главы.';});
+start().catch(error => {get('loading').textContent='Could not load the conversation ('+error.message+'). Reload or run the Python example in the chapter.';});
 </script>
 </body></html>

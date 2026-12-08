@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка сводки о возвратах · Глава 8</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <style>
+    .review-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 1.25rem; }
+    .review-grid > *, .review-grid fieldset { min-width: 0; }
+    .review-grid table { width: 100%; font-variant-numeric: tabular-nums; }
+    .review-grid th, .review-grid td { text-align: right; }
+    .review-grid th:first-child { text-align: left; }
+    .review-grid fieldset { border: 0; margin: 0; padding: 0; }
+    .claim-list { display: grid; gap: .45rem; margin: .8rem 0 1rem; }
+    .claim { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); align-items: baseline; gap: .1rem .7rem; cursor: pointer; border: 1px solid var(--line); border-radius: .4rem; padding: .65rem .8rem; }
+    .claim:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .claim input { margin: 0; width: 1rem; height: 1rem; align-self: start; margin-top: .24rem; accent-color: var(--accent); }
+    .claim small { grid-column: 2; font-weight: 650; color: var(--good); }
+    .claim small[data-match="false"] { color: var(--bad); }
+    .review-proof { margin: 0; padding: 0; list-style: none; }
+    .review-proof li { display: flex; gap: .2rem .8rem; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: .45rem 0; }
+    .review-proof strong { font-variant-numeric: tabular-nums; }
+    .review-result { margin-top: 1.25rem; }
+    .review-result blockquote { margin: .6rem 0 1rem; padding-left: 1rem; border-left: 3px solid var(--accent); }
+    @media (max-width: 48rem) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <script defer src="playground.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav" aria-label="Навигация по книге"><a href="./">← Глава 8. Проверка и доработка ответа</a></nav>
+  <header class="lab-header">
+    <h1>Проверка сводки о возвратах</h1>
+    <p>Перед вами таблица за два месяца и черновик помощника. Какие фразы вы отправите на доработку?</p>
+  </header>
+  <noscript><p>Для опыта включите JavaScript или <a href="experiment.zip">скачайте версию для Python</a>.</p></noscript>
+  <p id="load-status" class="status" role="status" hidden>Загружаем таблицы и черновики…</p>
+  <div id="workbench" hidden>
+    <div class="controls">
+      <label for="case">Набор данных</label>
+      <select id="case"></select>
+    </div>
+    <div class="review-grid">
+      <section class="panel" aria-labelledby="source-title">
+        <h2 id="source-title">Исходная таблица</h2>
+        <table aria-labelledby="source-title">
+          <thead><tr><th scope="col">Месяц</th><th scope="col">Заказы</th><th scope="col">Возвраты</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+        </table>
+        <p class="muted">Возвраты относятся к заказам своего месяца. Период наблюдения одинаков для обеих строк.</p>
+      </section>
+      <section class="panel" aria-labelledby="draft-title">
+        <h2 id="draft-title">Черновик помощника</h2>
+        <form id="review-form">
+          <fieldset aria-labelledby="draft-title" aria-describedby="instructions">
+            <p id="instructions">Отметьте все фразы, которые требуют правки. Если сводка верна, оставьте поля пустыми.</p>
+            <div class="claim-list" id="claim-list"></div>
+          </fieldset>
+          <div class="actions"><button class="primary" type="submit">Проверить выбор</button></div>
+        </form>
+      </section>
+    </div>
+    <section class="panel review-result" id="result" aria-labelledby="score" hidden>
+      <h2 id="score" tabindex="-1"></h2>
+      <h3>Сверка с таблицей</h3>
+      <ul class="review-proof" id="calculation"></ul>
+      <p id="evidence"></p>
+      <h3>Редакция помощника</h3>
+      <blockquote id="revision"></blockquote>
+      <p id="revision-note" class="muted"></p>
+      <div class="actions"><button id="retry" type="button">Попробовать ещё раз</button></div>
+    </section>
+    <footer class="actions"><a href="experiment.zip" download>Скачать код и данные</a> · <a href="./">Вернуться к тексту главы</a></footer>
+  </div>
+</main>
+</body>
+</html>

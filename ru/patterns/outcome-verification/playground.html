@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Можно ли верить ответу «Готово»? — глава 17</title>
+  <style>
+    :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:76rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+    a { color:#215d65; text-underline-offset:.18em; }
+    h1,h2,.verdict { color:#1c3539; font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+    h1 { margin:.6em 0 .25em; font-size:clamp(2rem,4.2vw,3.8rem); max-width:27ch; }
+    h2 { font-size:1.65rem; margin:1.45rem 0 .6rem; }
+    h3 { font-size:1.08rem; margin:0 0 .4rem; }
+    p { margin:.4rem 0; max-width:85ch; }
+    .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1rem; margin:1rem 0; padding:1rem; background:#e9efea; border-inline-start:4px solid #537869; }
+    label { display:block; font-weight:650; }
+    select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
+    :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
+    .panel { min-width:0; padding:1rem 1.15rem; background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
+    .panel:nth-child(2) { border-top-color:#487765; }
+    .hint { color:#425d60; font-size:.92rem; }
+    .facts { margin:.65rem 0 .15rem; }
+    .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
+    dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .verdict { font-size:1.55rem; margin:.65rem 0 .25rem; }
+    .bad { color:#8a3525; } .good { color:#24583e; }
+    blockquote { margin:.65rem 0; padding:.55rem .85rem; border-inline-start:3px solid #9aaca3; background:white; white-space:pre-wrap; overflow-wrap:anywhere; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.86rem/1.48 ui-monospace,monospace; background:#f0f3ef; padding:.55rem .65rem; margin:.25rem 0; }
+    li { padding:.12rem 0; }
+    details { margin:.55rem 0; }
+    summary { cursor:pointer; color:#215d65; }
+    .results { width:100%; max-width:44rem; border-collapse:collapse; margin:.55rem 0; font-size:.94rem; }
+    .results td,.results th { padding:.4rem; border-bottom:1px solid #c9d4cd; text-align:left; overflow-wrap:anywhere; }
+    .results tbody th { white-space:nowrap; }
+    .field { font:inherit; color:#425d60; font-weight:600; }
+    .note { padding:.55rem .7rem; border-inline-start:3px solid #b8c5bd; background:#edf2ed; }
+    #checkId { max-width:42rem; }
+    footer { margin-top:1.4rem; }
+    [hidden] { display:none !important; }
+    @media(max-width:46rem) { .controls,.grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+<header>
+  <a id="back" href="./">← Глава 17. Проверка результата и повторяемость</a>
+  <h1>Можно ли верить ответу «Готово»?</h1>
+  <p>Оцените одну серию попыток дважды. Один проверяющий читает реплику помощника. Второй открывает реестр заказов после выполнения команд.</p>
+</header>
+<noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
+<p id="loading" role="status">Загружаем заказы и сохранённые попытки…</p>
+<div id="experiment" hidden>
+  <section aria-labelledby="outcomes">
+    <h2 id="outcomes">Итог по серии</h2>
+    <div class="controls">
+      <div><label for="k">Сколько первых попыток учесть у каждого заказа</label><select id="k"></select></div>
+      <div><label for="control">Команды в попытке O1 № 2</label><select id="control">
+        <option value="">Сохранённые команды модели</option><option value="missed-save">Учебная подмена — удалить сохранение</option>
+      </select></div>
+    </div>
+    <p id="coverage" class="hint"></p>
+    <div id="summary" class="grid"></div>
+    <p id="differences" class="note"></p>
+    <details><summary>Посмотреть результаты всех попыток в серии</summary><div id="matrix"></div></details>
+  </section>
+  <section aria-labelledby="trial">
+    <h2 id="trial">Что произошло с одним заказом</h2>
+    <div class="controls">
+      <div><label for="caseId">Заказ</label><select id="caseId"></select></div>
+      <div><label for="attempt">Попытка в выбранной серии</label><select id="attempt"></select></div>
+    </div>
+    <blockquote id="request"></blockquote>
+    <p id="mutation" class="note" hidden>В этой попытке включена учебная подмена. Из команд удалено сохранение заказа. Реплика помощника осталась прежней.</p>
+    <div id="details" class="grid"></div>
+    <h3>Команды и состояние</h3>
+    <ol id="commands"></ol>
+    <p class="field">Итоговый черновик</p><pre id="draft"></pre>
+    <p class="field">Реестр после попытки</p><pre id="registry"></pre>
+    <details><summary>Исходный реестр и дословный ответ модели</summary>
+      <p class="field">До вызова</p><pre id="before"></pre>
+      <p class="field">Сохранённый ответ</p><pre id="raw"></pre>
+    </details>
+  </section>
+  <section id="checks" aria-labelledby="controlHeading">
+    <h2 id="controlHeading">Проверить самого проверяющего</h2>
+    <p>Для этих учебных примеров ожидаемый исход задан заранее. Сравните его с тем, что вычислила проверка реестра.</p>
+    <p id="checksCount"></p>
+    <label for="checkId">Контрольный пример</label><select id="checkId"></select>
+    <div id="checkResult"></div>
+  </section>
+  <footer><a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+</div>
+</main>
+<script type="module" src="playground.js"></script>
+</body></html>

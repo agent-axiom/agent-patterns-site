@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Можно ли верить ответу «Готово»? — глава 17</title>
+  <title>Can you trust a “Done” reply? · Chapter 17</title>
   <style>
     :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -47,52 +47,52 @@
 <body>
 <main>
 <header>
-  <a id="back" href="./">← Глава 17. Проверка результата и повторяемость</a>
-  <h1>Можно ли верить ответу «Готово»?</h1>
-  <p>Оцените одну серию попыток дважды. Один проверяющий читает реплику помощника. Второй открывает реестр заказов после выполнения команд.</p>
+  <a id="back" href="./">← Chapter 17. Outcome Verification and Repeatability</a>
+  <h1>Can you trust a “Done” reply?</h1>
+  <p>Grade the same attempts twice. One evaluator reads the assistant’s reply. The other checks the order register after executing the commands.</p>
 </header>
-<noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
-<p id="loading" role="status">Загружаем заказы и сохранённые попытки…</p>
+<noscript>Enable JavaScript or <a href="experiment.zip">download the Python example</a>.</noscript>
+<p id="loading" role="status">Loading orders and recorded attempts…</p>
 <div id="experiment" hidden>
   <section aria-labelledby="outcomes">
-    <h2 id="outcomes">Итог по серии</h2>
+    <h2 id="outcomes">Series summary</h2>
     <div class="controls">
-      <div><label for="k">Сколько первых попыток учесть у каждого заказа</label><select id="k"></select></div>
-      <div><label for="control">Команды в попытке O1 № 2</label><select id="control">
-        <option value="">Сохранённые команды модели</option><option value="missed-save">Учебная подмена — удалить сохранение</option>
+      <div><label for="k">Number of early attempts to include for each order</label><select id="k"></select></div>
+      <div><label for="control">Commands in attempt 2 on O1</label><select id="control">
+        <option value="">Recorded model commands</option><option value="missed-save">Control substitution: remove the save command</option>
       </select></div>
     </div>
     <p id="coverage" class="hint"></p>
     <div id="summary" class="grid"></div>
     <p id="differences" class="note"></p>
-    <details><summary>Посмотреть результаты всех попыток в серии</summary><div id="matrix"></div></details>
+    <details><summary>View all attempts in the series</summary><div id="matrix"></div></details>
   </section>
   <section aria-labelledby="trial">
-    <h2 id="trial">Что произошло с одним заказом</h2>
+    <h2 id="trial">What happened to one order</h2>
     <div class="controls">
-      <div><label for="caseId">Заказ</label><select id="caseId"></select></div>
-      <div><label for="attempt">Попытка в выбранной серии</label><select id="attempt"></select></div>
+      <div><label for="caseId">Order</label><select id="caseId"></select></div>
+      <div><label for="attempt">Attempt in the selected series</label><select id="attempt"></select></div>
     </div>
     <blockquote id="request"></blockquote>
-    <p id="mutation" class="note" hidden>В этой попытке включена учебная подмена. Из команд удалено сохранение заказа. Реплика помощника осталась прежней.</p>
+    <p id="mutation" class="note" hidden>This attempt uses a control substitution. The save command was removed. The assistant’s reply is unchanged.</p>
     <div id="details" class="grid"></div>
-    <h3>Команды и состояние</h3>
+    <h3>Commands and state</h3>
     <ol id="commands"></ol>
-    <p class="field">Итоговый черновик</p><pre id="draft"></pre>
-    <p class="field">Реестр после попытки</p><pre id="registry"></pre>
-    <details><summary>Исходный реестр и дословный ответ модели</summary>
-      <p class="field">До вызова</p><pre id="before"></pre>
-      <p class="field">Сохранённый ответ</p><pre id="raw"></pre>
+    <p class="field">Final draft</p><pre id="draft"></pre>
+    <p class="field">Register after this attempt</p><pre id="registry"></pre>
+    <details><summary>Initial register and exact model reply</summary>
+      <p class="field">Before the call</p><pre id="before"></pre>
+      <p class="field">Recorded reply</p><pre id="raw"></pre>
     </details>
   </section>
   <section id="checks" aria-labelledby="controlHeading">
-    <h2 id="controlHeading">Проверить самого проверяющего</h2>
-    <p>Для этих учебных примеров ожидаемый исход задан заранее. Сравните его с тем, что вычислила проверка реестра.</p>
+    <h2 id="controlHeading">Test the evaluator</h2>
+    <p>We assigned outcomes to these controls in advance. Compare them with what the register check reports.</p>
     <p id="checksCount"></p>
-    <label for="checkId">Контрольный пример</label><select id="checkId"></select>
+    <label for="checkId">Control case</label><select id="checkId"></select>
     <div id="checkResult"></div>
   </section>
-  <footer><a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+  <footer><a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>
 </main>
 <script type="module" src="playground.js"></script>

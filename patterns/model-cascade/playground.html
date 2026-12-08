@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сколько стоит верно разобранное обращение? — глава 16</title>
+  <title>What does a correct parse cost? · Chapter 16</title>
   <style>
     :root { color-scheme:light; font:100%/1.53 system-ui,sans-serif; color:#203638; background:#f6f7f4; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -46,36 +46,36 @@
 <body>
 <main>
 <header>
-  <a id="back" href="./">← Глава 16. Каскад моделей и бюджет задачи</a>
-  <h1>Сколько стоит верно разобранное обращение?</h1>
-  <p>Сравните три способа обработать один набор обращений. Измените бюджет или проверку полей и проследите, кому достался второй вызов.</p>
+  <a id="back" href="./">← Chapter 16. Model Cascades and Task Budgets</a>
+  <h1>What does a correct parse cost?</h1>
+  <p>Compare three ways to handle the same requests. Change the budget or field checks and see which requests get a second call.</p>
 </header>
-<noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
-<p id="loading" role="status">Загружаем обращения и сохранённые ответы…</p>
+<noscript>Enable JavaScript or <a href="experiment.zip">download the Python example</a>.</noscript>
+<p id="loading" role="status">Loading requests and recorded responses…</p>
 <div id="experiment" hidden>
   <div class="controls">
-    <div><label for="split">Набор обращений</label><select id="split"><option value="dev">Настройка правила</option><option value="test">Отложенная проверка</option></select></div>
-    <div><label for="gate">Когда принять компактный ответ</label><select id="gate"><option value="schema">Поля прошли проверку формата</option><option value="grounded">Формат верен, значения есть в тексте</option></select></div>
-    <div><label for="budget">Лимит на одно обращение, ед.</label><select id="budget"></select></div>
-    <div class="toggle"><div><label for="control">Компактный ответ для T2</label>
-      <select id="control"><option value="">Сохранённый ответ</option><option value="stale-qty">Контрольная подмена — прежнее количество</option><option value="qty-type">Контрольная подмена — количество строкой</option></select></div></div>
+    <div><label for="split">Request set</label><select id="split"><option value="dev">Tuning set</option><option value="test">Held-out test set</option></select></div>
+    <div><label for="gate">When to accept a compact-model answer</label><select id="gate"><option value="schema">Fields pass the format check</option><option value="grounded">Format passes and values appear in the text</option></select></div>
+    <div><label for="budget">Limit per request, units</label><select id="budget"></select></div>
+    <div class="toggle"><div><label for="control">Compact-model answer for T2</label>
+      <select id="control"><option value="">Recorded answer</option><option value="stale-qty">Control substitution: previous quantity</option><option value="qty-type">Control substitution: quantity as a string</option></select></div></div>
   </div>
   <p id="pricing" class="hint"></p>
   <section aria-labelledby="outcomes">
-    <h2 id="outcomes">Итог по набору</h2>
-    <p>Все списания делятся на число обращений, где совпали все три поля. В сумму входят вызовы с ошибками и вызовы по незавершённым обращениям.</p>
+    <h2 id="outcomes">Summary for the set</h2>
+    <p>Divide all spend by the count of requests where all three fields match. Include calls that made mistakes and calls for unfinished requests.</p>
     <div class="grid" id="summary"></div>
   </section>
   <section aria-labelledby="drilldown">
-    <h2 id="drilldown">Разбор одного обращения</h2>
+    <h2 id="drilldown">Inspect one request</h2>
     <div class="ticket">
-      <label for="caseId">Обращение из выбранного набора</label><select id="caseId"></select>
+      <label for="caseId">Request from the selected set</label><select id="caseId"></select>
       <blockquote id="request"></blockquote>
-      <p class="hint">Эталон для итоговой оценки</p><pre id="gold"></pre>
+      <p class="hint">Grading reference</p><pre id="gold"></pre>
     </div>
     <div class="grid" id="details"></div>
   </section>
-  <footer><a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
+  <footer><a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>
 </main>
 <script type="module" src="playground.js"></script>
