@@ -25,6 +25,10 @@ MODES = {
 }
 
 
+def unchanged_case(case, mode):
+    return case
+
+
 def request_text(common, case, mode):
     inputs = {"draft": case["draft"], "sources": case["sources"]}
     return f"{common.rstrip()}\n{MODES[mode]}\n\n{json.dumps(inputs, ensure_ascii=False)}\n"
@@ -64,12 +68,10 @@ def record_call(case, mode, common):
     return {**result, "status": "completed", "raw": messages[0], "usage": turns[0]}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-    args = parser.parse_args()
-    inputs = (ROOT / "paired_cases.json").read_bytes()
-    common = (ROOT / "paired_prompt.txt").read_text(encoding="utf-8")
+def capture_run(series, jobs, prepare=unchanged_case):
+    inputs = (ROOT / f"{series}_cases.json").read_bytes()
+    reference = (ROOT / f"{series}_reference.json").read_bytes()
+    common = (ROOT / f"{series}_prompt.txt").read_text(encoding="utf-8")
     cases = json.loads(inputs)["cases"]
     schedule = [
         (case, mode)
@@ -80,20 +82,27 @@ def main():
 
     def collect(item):
         case, mode = item
-        row = record_call(case, mode, common)
+        row = record_call(prepare(case, mode), mode, common)
         print(f"{case['id']} {mode} {row['status']}", file=sys.stderr, flush=True)
         return row
 
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
         records = list(pool.map(collect, schedule))
-    print(json.dumps({
+    return {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "client": client, "model": MODEL, "reasoning_effort": "low",
         "max_answer_chars": CAP, "calls_per_draft_per_mode": 1,
         "cases_sha256": sha256(inputs).hexdigest(),
-        "reference_sha256": sha256((ROOT / "paired_reference.json").read_bytes()).hexdigest(),
+        "reference_sha256": sha256(reference).hexdigest(),
         "records": records,
-    }, ensure_ascii=False, indent=2))
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    args = parser.parse_args()
+    print(json.dumps(capture_run("paired", args.jobs), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

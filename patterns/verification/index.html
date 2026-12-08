@@ -918,6 +918,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recalculation-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When both the figures and the explanation are wrong
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When both the figures and the explanation are wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the model receives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes in the recalculation step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the example and check N3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results across all six pairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1538,6 +1599,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recalculation-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When both the figures and the explanation are wrong
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When both the figures and the explanation are wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the model receives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes in the recalculation step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the example and check N3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recalculation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results across all six pairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1559,7 +1681,7 @@
 <p>In the first month, customers returned 40 of 1,000 orders. In the second, they returned 60 of 1,200. The assistant's summary reads, “The return rate rose from 4% to 5%, an increase of 1%.” The figures look familiar and the direction is right. It would be easy to approve after a quick read. The difference is one <strong>percentage point</strong>, and the relative increase is <strong>25%</strong>.</p>
 <p>Add a verifier. Repeating the calculation can fix the error. Accepting a plausible explanation can leave one in place. A verifier may even turn a good answer into a bad one. Count both the corrections and the errors introduced during revision.</p>
 <p>In this chapter we process the same drafts in three ways. Leave them as written, recompute the figures in code, then allow one revision by an assistant with access to the original table. Start by defining the metric. Even a flawless calculator can otherwise verify the answer to a different question.</p>
-<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a></p>
+<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a></p>
 <h2 id="_1">What we are measuring</h2>
 <p>In the practice tables, each return belongs to the order cohort for its month. The observation window is the same length and has closed for both cohorts. That assumption matters. Dividing every return received in June by all June orders would give the wrong rate if some of those returns belonged to May orders.</p>
 <p>Let <code>p0</code> and <code>p1</code> be the return rates for the first and second months. They yield two different measures of change.</p>
@@ -2040,6 +2162,111 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <summary>Answer. Which finding is still missing?</summary>
 <p>The hypothetical edit withdraws the incorrect explanation and acknowledges that the preliminary export was withdrawn. It fixes <code>superseded:description-growth</code>. An approved breakdown is available, so <code>finding:picking-growth</code> remains missing. In the recorded run, both branches identified picking errors and cited the approved breakdown. Each fixed two errors in M3.</p>
 </details>
+<h2 id="recalculation-first">When both the figures and the explanation are wrong</h2>
+<p>The M1–M6 drafts already contained verified figures. Let's move one step earlier in the editing process. Suppose a report gives a wrong figure and draws a conclusion the source cannot support. We can ask the model to revise the whole report, or we can first recompute the figures from the register and let the model edit only the explanation and citations. We compare these two workflows on the same six original drafts.</p>
+<table>
+<thead>
+<tr>
+<th>Draft</th>
+<th>Error in the figures</th>
+<th>What to check in the explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>The difference between rates is given as a percentage.</td>
+<td>Picking errors account for the rise. The start date of the warehouse night shift cannot link the shift to those errors.</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Month two returns are divided by month one orders. Two derived figures inherit the error.</td>
+<td>More returns were attributed to damaged seals. The order count also grew, so the rate needs its own calculation.</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>The relative change is calculated from rounded rates.</td>
+<td>The labeling log covers two of the eight pickup points.</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>The second month's rate is used as the base for relative change.</td>
+<td>Return rates within the two delivery methods are steady. Their shares of orders changed.</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>The draft rounds −21.875% to −21.87%.</td>
+<td>Order volume grew and returns stayed at eight. The evidence cannot connect that outcome to a buyer guide.</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>A rate at 180% of its original level is reported as a 180% increase.</td>
+<td>One return can have two tags. Counting tags and counting returns answer different questions.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recalculation-contract">What the model receives</h3>
+<p>In <code>full</code> mode, the model sees the original draft and all sources. It can replace the four numeric fields, the explanation, and the source list. In <code>scoped</code> mode, the program takes four raw counts from the register, recomputes the numeric section, and keeps the original explanation. The model sees this intermediate report and the same sources. It returns an explanation and source list only, and the program preserves the recalculated fields.</p>
+<p>The structured counts in the <a href="recalculation_cases.json">draft set</a> come from the same register excerpts supplied to both branches. The numerator and denominator refer to the same order month and completed observation window. For a live report, select and reconcile the register rows before calculating the rates. An exact formula cannot repair a count taken from the wrong month.</p>
+<p>Both branches use <code>gpt-6.2-sol</code> with one attempt per draft and a 640-character JSON acceptance limit. The model sees figures in both modes. The prepared text and the fields available for editing differ. Both branches must cite the register for the overall counts and cite evidence for their findings. A rejected response leaves the original report in the full branch and the recomputed report in the scoped branch. The report left by that branch is the one the evaluator scores.</p>
+<h3 id="recalculation-stage">What changes in the recalculation step</h3>
+<p>Take N2. In month one there were 12 returns on 200 orders. In month two there were 25 on 500. The rates are 6% and 5%. The rate fell by 1 percentage point, a relative change of −16.67%. The draft gets the first rate right. Its denominator error produces three incorrect fields, each counted separately in the score.</p>
+<p>The seal figures illustrate the same distinction. Damaged seals account for 4 returns out of 200 orders and 10 out of 500. Both are 2% of orders. The count went up while the rate held steady. Dividing 4 by 12 and 10 by 25 gives the share of returns assigned to this reason. That calculation answers a different question.</p>
+<p>The script recomputes from the original counts. It reports the intermediate result as <code>after_recalculation</code>, before editing the explanation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">"draft"</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="s2">"table"</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
+<span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
+</code></pre></div>
+<p>The <code>arithmetic_correction</code> function preserves the old explanation and replaces the numeric prefix. It calculates the rates, the difference, and the relative change from exact fractions, rounding to two decimal places for display. If the explanation contains its own figures, such as “10 additional returns,” the numeric prefix does not cover them. Those claims still need to be read and checked against the source.</p>
+<h3 id="recalculation-exercise">Run the example and check N3</h3>
+<p><a href="experiment.zip">Download the archive</a> and unpack it in a separate directory. Before running the example, decide what you would change in N3. Returns went from 12 on 360 orders to 18 on 480 orders. What is the relative change from the exact rates? How much of the explanation about labeling defects can you keep if the log covers two of eight pickup points?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>recalculation.py<span class="w"> </span>--case<span class="w"> </span>N3<span class="w"> </span>--json
+</code></pre></div>
+<p>Compare <code>draft</code>, <code>after_recalculation.response</code>, and the two entries in <code>results</code>. Within <code>fixed</code>, <code>missed</code>, and <code>introduced</code>, error IDs for the calculated fields start with <code>number:</code>. Check the calculation against the original counts and check the explanation against the log.</p>
+<details>
+<summary>Answer. Rounding and the limits of the log</summary>
+<p>The ratio of the exact rates is (18/480) / (12/360) = 1.125. The relative change is +12.5%. The first rate displays as 3.33% after rounding. Using that displayed value as the denominator yields about +12.61%. You can retain the three confirmed labeling-related returns and cite the log covering two pickup points. The log cannot establish the cause of the increase across the network.</p>
+</details>
+<h3 id="recalculation-results">Results across all six pairs</h3>
+<p>Run <code>python3 recalculation.py</code> in the same directory. The offline replay needs Python 3.10 or later. The script applies the <a href="recalculation_records.json">recorded model replies</a> and checks the figures against the <a href="recalculation_reference.json">reference</a> frozen before the calls. The explanations were <a href="recalculation_review.json">assessed against their sources</a> with branch labels hidden. The program also checks the citation to the register containing the overall counts. All three results are scored against the errors in the same original draft.</p>
+<p>The original drafts contain eight numerical errors and eight errors in the explanations. Each error column shows three counts in the order “fixed / missed / introduced.”</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Figures</th>
+<th style="text-align: right;">Explanation and citations</th>
+<th style="text-align: right;">Error-free drafts</th>
+<th style="text-align: right;">Output tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After recalculation alone</td>
+<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">0 / 8 / 0</td>
+<td style="text-align: right;">0 of 6</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>After full revision</td>
+<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">6 of 6</td>
+<td style="text-align: right;">825</td>
+</tr>
+<tr>
+<td>After recalculation and scoped revision</td>
+<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">6 of 6</td>
+<td style="text-align: right;">667</td>
+</tr>
+</tbody>
+</table>
+<p>Both branches applied all six replies. Full revision fixed the figures and the explanations. In the scoped branch, all eight numerical errors disappeared before the model call, and the reply changed the explanation score. Keeping the two checks separate makes it possible to see which step did the work, even when the report is delivered as one piece of text.</p>
+<p>In N6 both revisions distinguished the rise from 7 to 17 tags from the rise from 6 to 13 distinct tagged returns. The scoped edit explicitly said that one return could have both tags. In the full edit this follows from the reported counts, since there are more tags than tagged returns. The reference gives both replies credit for the distinction, even though one spells it out.</p>
+<p>The scoped branch reported fewer output tokens. With one attempt per draft, the results describe this recorded run. The scoped workflow's guarantee comes from code that preserves the recomputed fields. It depends on the accuracy of the raw counts. The explanation still depends on the evidence and how the editor uses it.</p>
+<p>With Codex CLI configured, you can collect a new run with <code>python3 recalculation.py --record &gt; new_run.json</code>. New replies need their own review of explanations and citations. The archived run reproduces this exact count offline. Both editions use the same Russian source data and replies.</p>
 <p>What if we need to find the original table first? In <a href="../agent-loop/">Chapter 9, Agent loops and stopping conditions</a>, we start from an old name in a report, follow each rename, and determine when we have reached the authoritative source.</p>
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from compare_revisions import NUMBERS, apply_full, apply_scoped
 from experiment import parse
-from record_paired import CAP, MODEL, MODES, request_text
+from record_paired import CAP, MODEL, MODES, request_text, unchanged_case
 
 ROOT = Path(__file__).resolve().parent
 
@@ -55,7 +55,7 @@ def diff_errors(before, after):
     }
 
 
-def apply_run(cases, capture, common):
+def apply_run(cases, capture, common, prepare=unchanged_case):
     if (capture["calls_per_draft_per_mode"], capture["max_answer_chars"], capture["model"]) != (1, CAP, MODEL):
         raise ValueError("The capture does not use this experiment's model and budget.")
     records = {(r["id"], r["mode"]): r for r in capture["records"]}
@@ -68,10 +68,11 @@ def apply_run(cases, capture, common):
         results = {}
         for mode in MODES:
             record = records[case["id"], mode]
-            fingerprint = sha256(request_text(common, case, mode).encode()).hexdigest()
+            prepared = prepare(case, mode)
+            fingerprint = sha256(request_text(common, prepared, mode).encode()).hexdigest()
             if fingerprint != record["prompt_sha256"]:
                 raise ValueError(f"{case['id']}/{mode}: prompt does not match the recorded run.")
-            result = apply_record(case, mode, record, CAP)
+            result = apply_record(prepared, mode, record, CAP)
             results[mode] = {**result, "usage": record.get("usage")}
         rows.append({"id": case["id"], "draft": case["draft"], "results": results})
     return rows
@@ -108,16 +109,16 @@ def evaluate(rows, reference, review):
     return totals
 
 
-def read_run():
-    cases = (ROOT / "paired_cases.json").read_bytes()
-    reference = (ROOT / "paired_reference.json").read_bytes()
-    capture = json.loads((ROOT / "paired_records.json").read_text(encoding="utf-8"))
+def read_run(series="paired", prepare=unchanged_case):
+    cases = (ROOT / f"{series}_cases.json").read_bytes()
+    reference = (ROOT / f"{series}_reference.json").read_bytes()
+    capture = json.loads((ROOT / f"{series}_records.json").read_text(encoding="utf-8"))
     if sha256(cases).hexdigest() != capture["cases_sha256"]:
         raise ValueError("The cases differ from the frozen run.")
     if sha256(reference).hexdigest() != capture["reference_sha256"]:
         raise ValueError("The reference differs from the frozen run.")
-    common = (ROOT / "paired_prompt.txt").read_text(encoding="utf-8")
-    rows = apply_run(json.loads(cases)["cases"], capture, common)
+    common = (ROOT / f"{series}_prompt.txt").read_text(encoding="utf-8")
+    rows = apply_run(json.loads(cases)["cases"], capture, common, prepare)
     return rows, json.loads(reference)["cases"], capture
 
 
