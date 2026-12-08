@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "V1",
+      "register": {
+        "before": {"orders": 400, "returns": 12},
+        "after": {"orders": null, "returns": 20}
+      },
+      "summary": {
+        "before": {"orders": 400, "returns": 12},
+        "after": {"orders": 400, "returns": 20}
+      }
+    },
+    {
+      "id": "V2",
+      "register": {
+        "before": {"orders": null, "returns": 8},
+        "after": {"orders": 400, "returns": 12}
+      },
+      "summary": {
+        "before": {"orders": 400, "returns": 8},
+        "after": {"orders": 400, "returns": 12}
+      }
+    },
+    {
+      "id": "V3",
+      "register": {
+        "before": {"orders": 500, "returns": 10},
+        "after": {"orders": 500, "returns": 25}
+      },
+      "summary": {
+        "before": {"orders": 500, "returns": 10},
+        "after": {"orders": 500, "returns": 20}
+      }
+    },
+    {
+      "id": "V4",
+      "register": {
+        "before": {"orders": 400, "returns": 16},
+        "after": {"orders": 600, "returns": 18}
+      },
+      "summary": {
+        "before": {"orders": 400, "returns": 16},
+        "after": {"orders": 500, "returns": 18}
+      }
+    },
+    {
+      "id": "V5",
+      "register": {
+        "before": {"orders": 300, "returns": 9},
+        "after": {"orders": 400, "returns": 10}
+      },
+      "summary": {
+        "before": {"orders": 300, "returns": 9},
+        "after": {"orders": 400, "returns": 10}
+      }
+    },
+    {
+      "id": "V6",
+      "register": {
+        "before": {"orders": 250, "returns": 0},
+        "after": {"orders": 250, "returns": 5}
+      },
+      "summary": {
+        "before": {"orders": 250, "returns": 0},
+        "after": {"orders": 250, "returns": 5}
+      }
+    }
+  ]
+}

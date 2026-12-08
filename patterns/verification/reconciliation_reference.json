@@ -1,0 +1,40 @@
+{
+  "expected": {
+    "V1": {
+      "before": "3",
+      "after": "4",
+      "pp": "1",
+      "relative": "33.33"
+    },
+    "V2": {
+      "before": "2",
+      "after": "3",
+      "pp": "1",
+      "relative": "50"
+    },
+    "V3": {
+      "before": "2",
+      "after": "4",
+      "pp": "2",
+      "relative": "100"
+    },
+    "V4": {
+      "before": "4",
+      "after": "3",
+      "pp": "-1",
+      "relative": "-25"
+    },
+    "V5": {
+      "before": "3",
+      "after": "2.5",
+      "pp": "-0.5",
+      "relative": "-16.67"
+    },
+    "V6": {
+      "before": "0",
+      "after": "2",
+      "pp": "2",
+      "relative": null
+    }
+  }
+}

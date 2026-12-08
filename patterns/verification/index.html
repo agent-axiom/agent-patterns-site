@@ -979,6 +979,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconcile-before-recalculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to postpone the recalculation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When to postpone the recalculation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the reader gets before reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Where should V4 stop?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare both policies across all cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1660,6 +1710,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconcile-before-recalculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to postpone the recalculation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When to postpone the recalculation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the reader gets before reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Where should V4 stop?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare both policies across all cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1681,7 +1781,7 @@
 <p>In the first month, customers returned 40 of 1,000 orders. In the second, they returned 60 of 1,200. The assistant's summary reads, “The return rate rose from 4% to 5%, an increase of 1%.” The figures look familiar and the direction is right. It would be easy to approve after a quick read. The difference is one <strong>percentage point</strong>, and the relative increase is <strong>25%</strong>.</p>
 <p>Add a verifier. Repeating the calculation can fix the error. Accepting a plausible explanation can leave one in place. A verifier may even turn a good answer into a bad one. Count both the corrections and the errors introduced during revision.</p>
 <p>In this chapter we process the same drafts in three ways. Leave them as written, recompute the figures in code, then allow one revision by an assistant with access to the original table. Start by defining the metric. Even a flawless calculator can otherwise verify the answer to a different question.</p>
-<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a></p>
+<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a> · <a href="#reconcile-before-recalculation">Check totals before recalculating</a></p>
 <h2 id="_1">What we are measuring</h2>
 <p>In the practice tables, each return belongs to the order cohort for its month. The observation window is the same length and has closed for both cohorts. That assumption matters. Dividing every return received in June by all June orders would give the wrong rate if some of those returns belonged to May orders.</p>
 <p>Let <code>p0</code> and <code>p1</code> be the return rates for the first and second months. They yield two different measures of change.</p>
@@ -2267,6 +2367,89 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>In N6 both revisions distinguished the rise from 7 to 17 tags from the rise from 6 to 13 distinct tagged returns. The scoped edit explicitly said that one return could have both tags. In the full edit this follows from the reported counts, since there are more tags than tagged returns. The reference gives both replies credit for the distinction, even though one spells it out.</p>
 <p>The scoped branch reported fewer output tokens. With one attempt per draft, the results describe this recorded run. The scoped workflow's guarantee comes from code that preserves the recomputed fields. It depends on the accuracy of the raw counts. The explanation still depends on the evidence and how the editor uses it.</p>
 <p>With Codex CLI configured, you can collect a new run with <code>python3 recalculation.py --record &gt; new_run.json</code>. New replies need their own review of explanations and citations. The archived run reproduces this exact count offline. Both editions use the same Russian source data and replies.</p>
+<h2 id="reconcile-before-recalculation">When to postpone the recalculation</h2>
+<p>In N1–N6, the program received counts that had already been checked against the register. Now suppose the register lists 20 returns but omits the order count. The summary lists 400 orders. We can plug in 400 and calculate a rate, or we can verify which orders and which snapshot that row represents. The same choice arises when the register and the summary disagree.</p>
+<p>We compare two policies. Both start with the <a href="reconciliation_cases.json">same initial data</a> and use the formulas from earlier in the chapter. In this example the sources describe the same metric, order months, and completed observation windows. We compare order and return counts separately for each month. Even equal rates, such as 1 in 100 and 2 in 200, can come from different underlying totals.</p>
+<h3 id="reconciliation-policies">What the reader gets before reconciliation</h3>
+<p><strong>Recalculate under an explicit assumption.</strong> If the register omits the number of orders, use the summary count for that same month. If both sources supply different values, prefer the register for the provisional calculation. Return <code>provisional</code> and record which field was filled or how the source was chosen. In V1, for instance, <code>use_summary_orders</code> explains the use of 400 orders in month two. If both sources lack the required count, this branch stops as well.</p>
+<p><strong>Stop for reconciliation.</strong> For a missing count or a discrepancy, return <code>needs_reconciliation</code> and identify the fields to check. Leave <code>figures</code> empty so the next step knows to wait before preparing a summary with the rate. For V1 the question is specific. How many distinct orders belong to the completed second month? For V3, check return IDs. The order counts agree and the return counts differ.</p>
+<p>In both branches, <code>verified</code> means the input fields agree and pass checks on the numerator and denominator. In a live workflow, we would also check where the exports came from. A summary built from the same stale export can repeat its error.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What we know before reconciliation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>There are 20 returns in month two. The preliminary summary alone supplies the order count.</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>The month one order count appears only in the summary. Return counts and month two totals agree.</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>In month two the register shows 25 returns and the summary shows 20, both on 500 orders.</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>In month two the register shows 600 orders and the summary shows 500, both with 18 returns.</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Both sources agree on all four counts.</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>There are 250 orders and zero returns in month one. Both sources agree.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reconciliation-exercise">Exercise. Where should V4 stop?</h3>
+<p>Look at V4. What rate would you get from the register? What rate would you get from the summary? Identify the field you need to check and decide whether the reader can accept the register figure now. Then <a href="experiment.zip">download the chapter archive</a>, unpack it in a separate directory, and run the example with Python 3.10 or later.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--json
+python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--after-check<span class="w"> </span>--json
+</code></pre></div>
+<p>Compare <code>issues</code>, <code>results</code>, and the <code>resolution</code> note after the review. The first run reads the initial data. The second loads <a href="reconciliation_after.json">new snapshots of the register and the summary</a> that record the outcome of the review.</p>
+<details>
+<summary>Answer. How 18 returns give two rates</summary>
+<p>18 out of 600 is 3%. 18 out of 500 is 3.6%. The disputed denominator is the second month's order count. Before reconciliation, 3% is a provisional estimate with the reason <code>prefer_register</code>. The period closing log then confirms 600 orders. The summary was missing the final batch of 100. On the new data, both policies return 3% with status <code>verified</code>.</p>
+</details>
+<h3 id="reconciliation-results">Compare both policies across all cases</h3>
+<p>Run <code>python3 reconcile_counts.py</code> to compare the policies on the initial data. With <code>--after-check</code>, the script applies the same checks to the new snapshots. The example runs offline and makes no model calls.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Verified before reconciliation</th>
+<th style="text-align: right;">Provisional estimates</th>
+<th style="text-align: right;">Stops</th>
+<th style="text-align: right;">Verified after reconciliation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recalculate under an assumption</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Stop for reconciliation</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>The evaluator compares the displayed figures with the <a href="reconciliation_reference.json">reference</a> after the policy has made its decision. V1 and V3 produce wrong estimates. In V1, the review finds 500 orders, changing the second month's rate from 5% to 4%. In V3, the register had five duplicate return entries. The estimates in V2 and V4 match the figures confirmed later. Their initial status remains <code>provisional</code>. The match is visible in hindsight.</p>
+<p>V6 passes without assumptions. Zero returns on 250 orders gives an initial rate of 0%. We can report an increase of 2 percentage points, and the relative change is undefined. The JSON expresses this as <code>"relative": null</code> inside <code>figures</code>. A stop sets the whole <code>figures</code> field to <code>null</code>. The next step can distinguish a missing report from a report with one undefined statistic.</p>
+<p>Keep those outcomes distinct in the report itself. A provisional estimate can show how sensitive a conclusion is to a disputed denominator. To use the rate in the summary, trace the count to evidence the reader can check, such as a log that identifies the unique orders in the relevant month.</p>
 <p>What if we need to find the original table first? In <a href="../agent-loop/">Chapter 9, Agent loops and stopping conditions</a>, we start from an old name in a report, follow each rename, and determine when we have reached the authoritative source.</p>
 
 

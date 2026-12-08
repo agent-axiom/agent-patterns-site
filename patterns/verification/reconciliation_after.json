@@ -1,0 +1,148 @@
+{
+  "cases": [
+    {
+      "id": "V1",
+      "register": {
+        "before": {
+          "orders": 400,
+          "returns": 12
+        },
+        "after": {
+          "orders": 500,
+          "returns": 20
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 400,
+          "returns": 12
+        },
+        "after": {
+          "orders": 500,
+          "returns": 20
+        }
+      },
+      "resolution": "По журналу закрытия периода нашли 500 уникальных заказов во втором месяце. В сводке остались 400 из промежуточной выгрузки."
+    },
+    {
+      "id": "V2",
+      "register": {
+        "before": {
+          "orders": 400,
+          "returns": 8
+        },
+        "after": {
+          "orders": 400,
+          "returns": 12
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 400,
+          "returns": 8
+        },
+        "after": {
+          "orders": 400,
+          "returns": 12
+        }
+      },
+      "resolution": "Число заказов за первый месяц восстановили по уникальным идентификаторам в журнале отгрузок и получили 400. Оно совпало с числом в сводке."
+    },
+    {
+      "id": "V3",
+      "register": {
+        "before": {
+          "orders": 500,
+          "returns": 10
+        },
+        "after": {
+          "orders": 500,
+          "returns": 20
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 500,
+          "returns": 10
+        },
+        "after": {
+          "orders": 500,
+          "returns": 20
+        }
+      },
+      "resolution": "При сверке идентификаторов возвратов нашли пять повторных записей второго месяца. После удаления дублей в реестре осталось 20 возвратов."
+    },
+    {
+      "id": "V4",
+      "register": {
+        "before": {
+          "orders": 400,
+          "returns": 16
+        },
+        "after": {
+          "orders": 600,
+          "returns": 18
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 400,
+          "returns": 16
+        },
+        "after": {
+          "orders": 600,
+          "returns": 18
+        }
+      },
+      "resolution": "По журналу закрытия периода подтвердили все 600 заказов второго месяца из реестра. Сводка не включала последний пакет из 100 заказов."
+    },
+    {
+      "id": "V5",
+      "register": {
+        "before": {
+          "orders": 300,
+          "returns": 9
+        },
+        "after": {
+          "orders": 400,
+          "returns": 10
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 300,
+          "returns": 9
+        },
+        "after": {
+          "orders": 400,
+          "returns": 10
+        }
+      },
+      "resolution": "Итоги реестра и сводки уже совпадают за оба месяца. Исправлять исходные числа не требуется."
+    },
+    {
+      "id": "V6",
+      "register": {
+        "before": {
+          "orders": 250,
+          "returns": 0
+        },
+        "after": {
+          "orders": 250,
+          "returns": 5
+        }
+      },
+      "summary": {
+        "before": {
+          "orders": 250,
+          "returns": 0
+        },
+        "after": {
+          "orders": 250,
+          "returns": 5
+        }
+      },
+      "resolution": "За первый месяц оба источника показывают 250 заказов и ноль возвратов. Разность долей равна двум процентным пунктам, а относительное изменение не определено при нулевой исходной доле."
+    }
+  ]
+}
