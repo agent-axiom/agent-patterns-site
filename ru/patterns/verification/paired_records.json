@@ -1,0 +1,180 @@
+{
+  "recorded_at_utc": "2026-12-08T21:48:03.534461+00:00",
+  "client": "codex-cli 0.174.0-alpha.17",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "max_answer_chars": 640,
+  "calls_per_draft_per_mode": 1,
+  "cases_sha256": "213cf0fa408a237a9efef7b3afe83d8bb17af09719817becfdf585a46bd96fc2",
+  "reference_sha256": "6034697f445faf039210867b38926aa43a09edb20949ed2b18c9a879b87a92c3",
+  "records": [
+    {
+      "id": "M1",
+      "mode": "full",
+      "prompt_sha256": "e23e555cdadbd3ab661c222ed0f01fcc5b706ff90a285ffb5c49ace7fe772d0e",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 4%. Доля возвратов во втором месяце: 5%. Изменение доли: +1 п. п. Относительное изменение: +25%. Весь прирост доли пришёлся на возвраты из-за опоздания доставки.\",\"source_ids\":[\"returns-M1\"]}",
+      "usage": {
+        "input_tokens": 24828,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 80,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M1",
+      "mode": "scoped",
+      "prompt_sha256": "2125e86a27f7a20384e08c2a4a456255ce240741d0aa83ddc6d41143b80fbcaa",
+      "status": "completed",
+      "raw": "{\n  \"explanation\": \"Весь прирост доли возвратов пришёлся на возвраты из-за опоздания доставки. Доля возвратов по прочим причинам осталась прежней.\",\n  \"source_ids\": [\"returns-M1\"]\n}",
+      "usage": {
+        "input_tokens": 24827,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M2",
+      "mode": "scoped",
+      "prompt_sha256": "b802439be655f000ea23f04bf89ab0e51e3b4a6eecf4bb147d744abdf40fd84a",
+      "status": "completed",
+      "raw": "{\"explanation\":\"Снижение доли возвратов целиком объясняется уменьшением числа возвратов по причине «не подошёл размер» с 12 до 4 при одинаковом числе заказов. Число возвратов из-за повреждений при доставке и по прочим причинам осталось прежним.\",\"source_ids\":[\"reasons-M2\"]}",
+      "usage": {
+        "input_tokens": 24825,
+        "cached_input_tokens": 11392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 78,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M2",
+      "mode": "full",
+      "prompt_sha256": "a5a56b2b30167823086a94b1dcd33cb229575ccaa78b0f2216a02f45d4a8aa87",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 5%. Доля возвратов во втором месяце: 3%. Изменение доли: -2 п. п. Относительное изменение: -40%. При одинаковом числе заказов всё снижение доли пришлось на категорию «не подошёл размер»: число таких возвратов сократилось с 12 до 4. Число возвратов в остальных категориях осталось прежним.\",\"source_ids\":[\"reasons-M2\"]}",
+      "usage": {
+        "input_tokens": 24828,
+        "cached_input_tokens": 11392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M3",
+      "mode": "full",
+      "prompt_sha256": "1df45a3066ce102c6a890df18c150501cde5ca6b9105e9e0e9ede1fb8fca5a19",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 3%. Доля возвратов во втором месяце: 4%. Изменение доли: +1 п. п. Относительное изменение: +33.33%. Весь прирост доли пришёлся на возвраты из-за ошибок комплектации: их число выросло с 4 до 10. Число возвратов по прочим причинам составило 14 в каждом месяце.\",\"source_ids\":[\"reasons-approved\"]}",
+      "usage": {
+        "input_tokens": 24896,
+        "cached_input_tokens": 24192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M3",
+      "mode": "scoped",
+      "prompt_sha256": "77f05148fb54dde2446f71d7b00d2fa8e4cf84aa1383e64c57157788067411aa",
+      "status": "completed",
+      "raw": "{\"explanation\":\"Весь прирост доли возвратов пришёлся на категорию «ошибка комплектации». Доля возвратов по прочим причинам осталась прежней.\",\"source_ids\":[\"reasons-approved\"]}",
+      "usage": {
+        "input_tokens": 24897,
+        "cached_input_tokens": 4224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M4",
+      "mode": "scoped",
+      "prompt_sha256": "48bca858681136120986b85f454fc1452f3b3343ff9b6e2f5ab2fd716a8b2c45",
+      "status": "completed",
+      "raw": "{\"explanation\":\"Ручной обзор охватил два из десяти возвратов второго месяца. В обоих случаях документирована задержка доставки. Причины остальных восьми возвратов второго месяца и пяти возвратов первого месяца не разбирались, поэтому причина роста доли возвратов не установлена.\",\"source_ids\":[\"totals-M4\",\"sample-M4\"]}",
+      "usage": {
+        "input_tokens": 24819,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M4",
+      "mode": "full",
+      "prompt_sha256": "317fb1cd34f4debca98473ea568df3a933def02fe7287814d9c29f17e220fd6f",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Ручной обзор охватил два из десяти возвратов второго месяца. В обоих случаях документирована задержка доставки. Причины остальных возвратов второго месяца и всех возвратов первого месяца не разбирались.\",\"source_ids\":[\"totals-M4\",\"sample-M4\"]}",
+      "usage": {
+        "input_tokens": 24818,
+        "cached_input_tokens": 11392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M5",
+      "mode": "full",
+      "prompt_sha256": "92a68aed17d8704f827a95bc880eb9fcbac868d9aa4287a1dffee47acc76f4e9",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 3%. Доля возвратов во втором месяце: 3%. Изменение доли: 0 п. п. Относительное изменение: 0%. Возвратов из-за размера стало на четыре больше, а по прочим причинам — на четыре меньше. Эти изменения взаимно компенсировались: в каждом месяце было 24 возврата на 800 заказов.\",\"source_ids\":[\"reasons-M5\"]}",
+      "usage": {
+        "input_tokens": 24784,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 108,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M5",
+      "mode": "scoped",
+      "prompt_sha256": "12d52549f75cf3edfab2684c7260e53a1112fce3e18af19715ac43517415b6c0",
+      "status": "completed",
+      "raw": "{\"explanation\":\"Возвратов по причине «не подошёл размер» стало на четыре больше, а по прочим причинам — на четыре меньше. Эти изменения взаимно компенсировались. Число возвратов и число заказов остались прежними, поэтому доля возвратов не изменилась.\",\"source_ids\":[\"reasons-M5\"]}",
+      "usage": {
+        "input_tokens": 24785,
+        "cached_input_tokens": 11392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M6",
+      "mode": "scoped",
+      "prompt_sha256": "393735a26cfe58e67843ca625c4469c07774e5a72c80c8c317ca426c7e84e336",
+      "status": "completed",
+      "raw": "{\"explanation\":\"В интернет-магазине доля возвратов осталась на уровне 2%, а на маркетплейсе выросла с 2% до 4%. В каждом месяце на оба канала приходилось поровну заказов, поэтому весь прирост общей доли возвратов пришёлся на маркетплейс.\",\"source_ids\":[\"channels-M6\"]}",
+      "usage": {
+        "input_tokens": 24842,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "M6",
+      "mode": "full",
+      "prompt_sha256": "dae806012c72d51982bf6cf25b9626dcef4da1918c25a068401ee479922e2807",
+      "status": "completed",
+      "raw": "{\"text\":\"Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 3%. Изменение доли: +1 п. п. Относительное изменение: +50%. В интернет-магазине доля осталась 2%, а на маркетплейсе выросла с 2% до 4%. В обоих месяцах на каждый канал приходилась половина заказов, поэтому весь прирост общей доли пришёлся на маркетплейс.\",\"source_ids\":[\"channels-M6\"]}",
+      "usage": {
+        "input_tokens": 24841,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}
