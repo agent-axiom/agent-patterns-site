@@ -616,6 +616,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Six Queries and Two Ways to Lose an Article">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-routing-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify a change to the routing dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -745,6 +762,56 @@
     <span class="md-ellipsis">
       
         When Alternatives Stop Being Interchangeable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Search Again
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When to Search Again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can trigger a follow-up?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can the budget pay for a second pass?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test two budgets and a misleading signal
       
     </span>
   </a>
@@ -1382,6 +1449,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Six Queries and Two Ways to Lose an Article">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-routing-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify a change to the routing dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1511,6 +1595,56 @@
     <span class="md-ellipsis">
       
         When Alternatives Stop Being Interchangeable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to Search Again
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When to Search Again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can trigger a follow-up?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can the budget pay for a second pass?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test two budgets and a misleading signal
       
     </span>
   </a>
@@ -1770,6 +1904,24 @@ python3<span class="w"> </span>compare_two_tasks.py
 <p><strong>P3.</strong> “I forgot my password. And where do I get an API token?” matches Access and Integrations. The password article scores one point for <code>пароль</code>, the key article one for <code>api</code>, and the login article one for <code>и</code> (“and”). The ID tie-break puts <code>access-login</code> and <code>access-password</code> before <code>integration-api</code>. Including more sections cannot fix this tie. Change the scoring rule or handle the two tasks separately.</p>
 <p><strong>P4 and P5.</strong> The export wording overlaps the article text, but neither trigger in the Integrations dictionary matches it. In P4 Access is the only hit, so both narrowed modes lose the export article. In P5 neither rule hits, and both modes fall back. One confident route can hide a topic that an unknown route would have left available.</p>
 <p><strong>P6.</strong> The user adds that an email address is already entered on the sign-in page. These words never activate Access, but the login article matches them. In full search it displaces the payment article. The two-section search excludes that distracting article and returns both expected results. At a fixed output limit, a bigger candidate set creates opportunities to find the required article and opportunities to displace it.</p>
+<h4 id="check-routing-change">Verify a change to the routing dictionary</h4>
+<p>Before changing the ranker, run P3 and P4 with <code>--json</code> and compare
+<code>results.two.excluded</code> with <code>results.two.below_cutoff</code>. Both runs cover
+one task. In P3, <code>integration-api</code> was scored and lost a tie. In P4,
+<code>integration-export</code> was never scored.</p>
+<p>Make a copy of the unpacked example. In the copy's <code>cases.json</code>, add
+the word <code>выгрузка</code> (export) to the <code>keywords</code> for <code>integration</code>.
+Leave both queries and the article texts as they were. Run both cases
+in the copy. Which missing article should become a candidate? Which
+result should stay the same?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--json
+</code></pre></div>
+<p>P4 now finds the export article and covers 2/2 tasks after six scores.
+The extra three scores are the price of adding Integrations. P3
+still covers 1/2 after six scores. In P3 the router was already sending
+the query to Integrations. Keep that case in the comparison to see
+whether a dictionary change helps outside the case it was designed for.</p>
 <h3 id="two-task-metrics">Reading the Totals</h3>
 <table>
 <thead>
@@ -2027,6 +2179,72 @@ does not satisfy the card constraint, so it appears in <code>irrelevant</code>.
 Editing only <code>query</code> would leave the metrics unchanged. The evaluator
 counts from explicit labels and does not infer which articles the user
 would accept.</p>
+</details>
+<h2 id="bounded-follow-up">When to Search Again</h2>
+<p>In the previous experiment, the evaluator could check coverage because it had a reference. A router handling a live request has no answer key. If the first search comes back with a partial result, the application needs a signal it can check before deciding to spend more of the budget.</p>
+<p>Consider H1. “How do I export the delivery log for the last seven days as CSV and enable email alerts for delivery failures?” The first pass searches Reports with the complete request. It returns two legitimate ways to export the log. Both result slots are occupied, but the result still says nothing about alerts. The workflow can keep the useful evidence and try to fill the gap, or deliver that part with the alert question still open.</p>
+<h3 id="follow-up-signal">What can trigger a follow-up?</h3>
+<p>Our <a href="retry_search_cases.json">teaching catalog</a> gives each article a set of declared capabilities. Export requires both <code>history-csv</code> and <code>days-7</code>. The alert task requires <code>failure-alert</code> and <code>email</code>. These conditions narrow each task. An in-app push notification for delivery failures has the right event and the wrong channel. An email when the delivery succeeds has the right channel and the wrong event. The catalog signals that a task is covered only when one returned article declares both capabilities for that task. It cannot combine those two examples into a procedure for failure emails.</p>
+<p>The two highest-ranked articles in Reports declare both export capabilities. The program keeps the first, <code>delivery-csv-7d</code>. The second is a valid substitute for it, so keeping both would spend a result slot on work already done. The alert task remains open. In a system that returns passages, evidence for the two requirements could be in different passages from the same authoritative procedure. This example uses complete articles so we can inspect each decision from its ID and text.</p>
+<p>The application reads the capability tags from its catalog before deciding whether to search again. The evaluator applies the <a href="retry_search_reference.json">separate reference labels</a> after search to check what the article texts actually support. This separation matters when a title or a tag claims more than the instructions deliver. A good score from the evaluator cannot serve as a signal the router had before choosing to stop.</p>
+<h3 id="follow-up-budget">Can the budget pay for a second pass?</h3>
+<p>One policy stops after Reports. The other two search again for the uncovered task, either in its assigned section or across the whole catalog. Both follow-up policies submit the same subquery about failure emails and keep the evidence already selected for export. The only difference is the candidate set for the second pass. In a deployed help center that set would still be limited to collections the user can access.</p>
+<p>Count one score per query–article pair. Scoring an article against the complete request and again against the alert subquery costs two scores, even though it is one document. The first pass costs three. The focused pass adds three for the Notifications section. The broad pass adds six for the whole catalog. The code checks the full cost of the next pass before ranking it. Each policy can make at most one follow-up.</p>
+<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"ranking"</span><span class="p">])</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">remaining</span><span class="p">:</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">"query"</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>Once the second pass returns, check the selected article against the same required capabilities. If that still leaves a gap, the report can carry an explicit missing task. Retrying under the same query and scope would repeat the same ranking in this example. The limit gives the caller a predictable boundary for deciding what to return.</p>
+<h3 id="run-bounded-follow-up">Test two budgets and a misleading signal</h3>
+<p>Unpack the <a href="experiment.zip">chapter archive</a>. Before running it, work out which branch can afford its follow-up with a budget of six scores. What changes if the caller allows nine? The commands run offline with Python 3.10 or later. Both editions use the same Russian inputs.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
+python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Budget</th>
+<th>Policy</th>
+<th style="text-align: right;">Scores used</th>
+<th style="text-align: right;">Tasks covered by the article text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><code>stop</code>, no follow-up</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>focused</code>, Notifications</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>broad</code>, whole catalog</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>broad</code>, whole catalog</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+</tbody>
+</table>
+<p>Both follow-ups that run find <code>failure-email</code>. Its instructions include the “Delivery failure” event and the “Email” channel. At a budget of six, the broad policy returns <code>follow_up_budget</code>. It used three scores, all on the initial pass. The stop tells the caller about the cost of the proposed search. It says nothing about whether the needed article exists. At a budget of five, neither policy can afford a second pass. At two, neither can afford the first.</p>
+<p>Read <code>passes</code> before looking at the coverage score. In the successful focused run, the follow-up names <code>notify</code> and targets <code>notifications</code>. In the successful broad run the same subquery is scored against reports as well. If the expected article were filed outside Notifications, the larger set might matter. In this example the narrower section already contains it, so the extra evaluations add no new evidence.</p>
+<p>Now suppose the tags for <code>delivery-csv-7d</code> carry over from a version that supposedly covered alerts as well. Its text still explains only CSV export. Before running the command, predict both how many passes the router will run and how many tasks a reader can actually complete.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--stale-tags<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Answer. Why the router stopped too early</summary>
+<p>All three branches stop after three scores with <code>metadata_complete</code>. The tags credit one article with both tasks. Reading the article gives 1/2 because it contains no instructions for failure emails. The budget calculation worked. The evidence used to decide whether to spend the remaining budget was unreliable.</p>
+<p>The <code>selected</code> field shows what the application relied on. The <code>coverage</code> field records the independent assessment of the result. If your catalog's tags lag behind the articles, try checking the retrieved passages. For the alert task, ask which passage specifies the event and the channel. Compare the follow-up decisions on the same fixtures so you can see which gaps the new check would expose and which searches it would avoid.</p>
 </details>
 <h2 id="routing-exercise">Final exercise. Which route covers both tasks?</h2>
 <p>A new request, F1, contains two tasks.</p>

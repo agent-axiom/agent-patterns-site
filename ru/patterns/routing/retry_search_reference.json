@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "id": "export",
+      "accepts": ["delivery-csv-7d", "delivery-calendar"]
+    },
+    {
+      "id": "notify",
+      "accepts": ["failure-email"]
+    }
+  ]
+}

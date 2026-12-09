@@ -616,6 +616,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Шесть запросов и два места потери">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-routing-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверьте правку словаря
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -745,6 +762,56 @@
     <span class="md-ellipsis">
       
         Когда равноценность заканчивается
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда искать ещё раз
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Когда искать ещё раз">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Откуда берётся сигнал для повторного поиска
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Хватит ли бюджета на второй проход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверьте два бюджета и один ошибочный сигнал
       
     </span>
   </a>
@@ -1382,6 +1449,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Шесть запросов и два места потери">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-routing-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверьте правку словаря
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1511,6 +1595,56 @@
     <span class="md-ellipsis">
       
         Когда равноценность заканчивается
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда искать ещё раз
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Когда искать ещё раз">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Откуда берётся сигнал для повторного поиска
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Хватит ли бюджета на второй проход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-bounded-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверьте два бюджета и один ошибочный сигнал
       
     </span>
   </a>
@@ -1940,6 +2074,21 @@ python3<span class="w"> </span>compare_two_tasks.py
 отсечена, поэтому обе нужные инструкции остаются. Больший набор кандидатов
 даёт больше возможностей найти нужную статью, но при том же лимите даёт
 больше возможностей и отвлечь выдачу.</p>
+<h4 id="check-routing-change">Проверьте правку словаря</h4>
+<p>Сравните P3 и P4 в режиме <code>--json</code>. Оба запроса в режиме <code>two</code> получили
+по одной инструкции. В P3 статья <code>integration-api</code> есть в <code>below_cutoff</code>,
+а в P4 <code>integration-export</code> числится в <code>excluded</code>.</p>
+<p>В копии распакованного архива добавьте слово <code>выгрузка</code> в список
+<code>keywords</code> правила <code>integration</code> файла <code>cases.json</code>. Запросы и статьи
+оставьте прежними. Какая инструкция теперь дойдёт до поиска? Где
+прежний результат сохранится?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--json
+</code></pre></div>
+<p>В P4 теперь покрыты 2/2 задачи за шесть оценок. Три дополнительные оценки
+пришлись на раздел «Интеграции». В P3 осталось 1/2 за шесть оценок.
+Этот запрос и до правки попадал в «Интеграции». Держите его в сравнении,
+чтобы увидеть, где эффект от правки словаря заканчивается.</p>
 <h3 id="two-task-metrics">Как прочитать итог</h3>
 <table>
 <thead>
@@ -2305,6 +2454,69 @@ python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<sp
 <code>query</code> и оставить старую разметку, результат не изменится.
 Оценщик считает по явным меткам и не выводит допустимые статьи из
 текста запроса.</p>
+</details>
+<h2 id="bounded-follow-up">Когда искать ещё раз</h2>
+<p>В предыдущем опыте покрытие видит оценщик, у которого есть эталон. В рабочем запросе эталона нет. Чтобы решить, нужен ли второй поиск, приложению нужен признак, который можно получить из первой выдачи.</p>
+<p>Рассмотрим обращение H1 «Как выгрузить журнал доставки за последние семь дней в CSV и включить уведомления о сбоях доставки на почту?» Первый проход ищет по цельному запросу в разделе отчётов. Он возвращает две инструкции по выгрузке одного журнала. По счётчику выдача полна. По задаче уведомлений пока нет ничего.</p>
+<h3 id="follow-up-signal">Откуда берётся сигнал для повторного поиска</h3>
+<p>В <a href="retry_search_cases.json">учебной справке</a> есть метки возможностей статей. Для выгрузки нужны обе метки <code>history-csv</code> и <code>days-7</code>. Для уведомлений — <code>failure-alert</code> и <code>email</code>. Инструкция по push-уведомлениям помечена как инструкция о сбоях, но с почтой она не помогает. И наоборот, письмо об успешной доставке подходит по каналу, а событие у него другое. Обе метки должны быть у одной выбранной статьи.</p>
+<p>В разделе отчётов две верхние статьи имеют обе метки выгрузки. Программа сохраняет первую, <code>delivery-csv-7d</code>, и оставляет задачу уведомлений открытой. Видимые приложению метки берутся из каталога, а <a href="retry_search_reference.json">отдельный эталон</a> проверяет смысл текстов после поиска. Решение о повторе не зависит от того, какой идентификатор автор зачёл бы задним числом.</p>
+<h3 id="follow-up-budget">Хватит ли бюджета на второй проход</h3>
+<p>Сравним остановку, повтор в профильном разделе и повтор по всей справке. Обе ветки повторяют поиск с подзапросом про уведомления. Уже найденную инструкцию по выгрузке сохраняем. На повтор можно потратить только остаток бюджета, и повтор разрешён один раз.</p>
+<p>Число оценок — число пар «запрос — статья». Даже если статья уже участвовала в первом проходе, оценка с другим запросом считается отдельно. Первый проход стоит три оценки. Поиск по уведомлениям в профильном разделе добавляет три, по всей справке — шесть. Скрипт проверяет цену следующего прохода <strong>до</strong> ранжирования. При нехватке бюджета он оставляет тот результат, на который хватило данных и работы.</p>
+<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"ranking"</span><span class="p">])</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">remaining</span><span class="p">:</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">"query"</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="run-bounded-follow-up">Проверьте два бюджета и один ошибочный сигнал</h3>
+<p>Распакуйте <a href="experiment.zip">архив главы</a>. До запуска предскажите, сколько повторов оплатит бюджет 6 для каждой ветки и что изменится при бюджете 9. Команды работают офлайн на Python 3.10 или новее.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
+python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Бюджет</th>
+<th>Политика</th>
+<th style="text-align: right;">Оценок фактически</th>
+<th style="text-align: right;">Покрыто по текстам</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><code>stop</code> — без повтора</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>focused</code> — профильный раздел</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>broad</code> — вся справка</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>broad</code> — вся справка</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+</tbody>
+</table>
+<p>Оба выполненных повтора находят <code>failure-email</code>, где указаны событие «Сбой доставки» и канал «Электронная почта». При бюджете 6 широкий повтор вернёт <code>follow_up_budget</code>. В отчёте только первый проход и три потраченные оценки. Сам факт остановки ничего не говорит о наличии нужной статьи в справке. При бюджете 5 остановятся обе ветки с повтором. Для бюджета 2 не начнётся даже первый проход.</p>
+<p>Теперь представьте, что метки статьи <code>delivery-csv-7d</code> остались от старой версии, где якобы были и уведомления. Предскажите, что станет с покрытием и числом проходов, если текст по-прежнему объясняет только выгрузку.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--stale-tags<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Разбор. Почему условие остановки сработало раньше времени</summary>
+<p>Все три ветки завершаются после трёх оценок с <code>metadata_complete</code>. По меткам обе задачи закрывает одна статья. При сверке текста выходит 1/2, потому что в статье нет инструкции по отправке писем о сбоях. Слагаемые бюджета здесь верны, ошибка в сигнале для повторного поиска.</p>
+<p>В отчёте <code>selected</code> показывает, на что опиралось приложение, а <code>coverage</code> содержит независимую оценку. Если для вашей справки метки часто отстают от текста, проверку можно строить по найденным фрагментам. На этой же серии сравните, изменится ли решение о повторе, если до остановки требовать фрагмент про нужное событие и канал.</p>
 </details>
 <h2 id="routing-exercise">Итоговое упражнение. Какой маршрут закроет обе задачи?</h2>
 <p>Новый запрос F1 включает две задачи.</p>
