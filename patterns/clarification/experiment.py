@@ -42,6 +42,10 @@ def describe(as_of, period):
 
 def make_report(as_of, period, daily_orders):
     start, end = previous_interval(as_of, period)
+    return report_for_interval(period, start, end, daily_orders)
+
+
+def report_for_interval(period, start, end, daily_orders):
     total = sum(count for day, count in daily_orders.items() if start <= day <= end)
     return {
         "period": period,

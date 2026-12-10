@@ -591,6 +591,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delayed-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a reply arrives after the period changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1118,6 +1129,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delayed-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a reply arrives after the period changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1280,10 +1302,58 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>The change applies only to the branch that generates a report immediately. A weekly fallback happened to yield five correct outcomes for our cases. Choosing a real team's fallback requires a sample of its requests with confirmed dates.</p>
 <p>For the second exercise, restore the monthly fallback and <strong>make a copy of the extracted example</strong>. In the copy's <code>data.json</code>, change only R5's <code>available</code> from <code>false</code> to <code>true</code>. Both branches behave as before until the next message. Check the R5 result again. Asking produces one correct report, and the assumption now incurs rework. What changed is the ability to recover. The first report based on the assumption still gives nine orders for February.</p>
+<h2 id="delayed-reply">When a reply arrives after the period changes</h2>
+<p>On Monday, March 16, the assistant asks which period the report should cover. It offers the week of March 9–15 or the month of February 1–28. The user opens the conversation a week later, on Monday, March 23, and replies, “The week.” By then, the week of March 16–22 has ended. The user still sees March 9–15 in the question.</p>
+<p>Compare two implementations. The first saves the dates for each option when it asks the question. When the reply arrives, it selects the saved interval labeled “week.” The second keeps the option labels and calculates the dates for the selected period on the day of the reply. Both read the same order log as the original experiment. Each implementation uses one question, one reply, and one calculation.</p>
+<ol>
+<li>For the March 23 reply, write down the dates and order count each implementation will report.</li>
+<li>Move the reply to Sunday, March 22. Predict whether the dates in either report will change.</li>
+</ol>
+<p>Extract the chapter archive and run these commands from the directory containing <code>experiment.py</code>. The first run uses a reply of “the week” on March 23. The second changes only the reply date. <a href="experiment.zip">Chapter archive</a> · <a href="delayed_reply.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--json
+python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-03-22<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the dates and order counts</summary>
+<table>
+<thead>
+<tr>
+<th>Reply date</th>
+<th>Use the dates from the question (<code>saved</code>)</th>
+<th>Calculate the dates on the reply day (<code>recomputed</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunday, March 22</td>
+<td>March 9–15, 6 orders</td>
+<td>March 9–15, 6 orders</td>
+</tr>
+<tr>
+<td>Monday, March 23</td>
+<td>March 9–15, 6 orders</td>
+<td>March 16–22, 8 orders</td>
+</tr>
+</tbody>
+</table>
+<p>On Sunday, the previous week still runs from March 9 through 15. On Monday, recalculating moves the interval forward by a week and counts the eight orders from March 16. The arithmetic is correct for those dates. The user selected the dates shown in the question. Check both <code>start</code> and <code>end</code> in the JSON output. The <code>matches_offer</code> field indicates whether those dates match the offered option. Two intervals may happen to have identical totals.</p>
+<p>When the assistant sends the question, it fills <code>offered</code> with the exact dates. The reply supplies the key <code>week</code> or <code>month</code>. The code then either looks up the dates by key or calculates them again. Both branches use the same function to count orders for their selected dates.</p>
+<div class="highlight"><pre><span></span><code><span class="n">offered</span> <span class="o">=</span> <span class="p">{</span><span class="n">period</span><span class="p">:</span> <span class="n">previous_interval</span><span class="p">(</span><span class="n">offered_on</span><span class="p">,</span> <span class="n">period</span><span class="p">)</span> <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">PERIODS</span><span class="p">}</span>
+<span class="n">saved_start</span><span class="p">,</span> <span class="n">saved_end</span> <span class="o">=</span> <span class="n">offered</span><span class="p">[</span><span class="n">reply</span><span class="p">]</span>
+<span class="n">reply_start</span><span class="p">,</span> <span class="n">reply_end</span> <span class="o">=</span> <span class="n">previous_interval</span><span class="p">(</span><span class="n">reply_on</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span>
+</code></pre></div>
+<p>In a live conversation, associate the saved options with the specific question. If the user says “Use the week of March 16–22,” the reply supplies new dates directly.</p>
+</details>
+<p><strong>Test the month boundary.</strong> Keep the same question from March 16. The user replies “The month” on April 1. Which month will each implementation use? Predict both totals from the log, then run the comparison.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--period<span class="w"> </span>month<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-04-01<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the monthly reports</summary>
+<p>The saved option gives 9 orders from February 1 through 28. Calculating the previous month on April 1 gives 22 orders from March 1 through 31. Both runs need one calculation. They diverge when they select the dates.</p>
+</details>
 <h2 id="_6">When it's worth asking</h2>
 <p>Start with what the system already knows. It can put the agreed dates next to the count and produce a report immediately. For these five requests, the rule “ask only when the cadence is unknown” removes the questions in R1 and R2. That leaves three questions, four correct reports, and one pending request.</p>
 <p>When two periods are plausible, the decision depends on how the result will be used. If an analyst reviews the draft with the assistant, an explicit assumption can be convenient. The dates are visible and recalculation is inexpensive. If the count will go into a distribution before the manager reads it, one short question may save a correction for everyone who gets the report.</p>
-<p>A good clarifying question closes a particular gap so work can resume where it paused. Our assistant only needs to save the request and its two proposed intervals. If the user answers “the week” tomorrow, we'll use the March dates they saw in the question. Reinterpreting “last” relative to the day of the reply can introduce an error, especially after a new week begins.</p>
 <p>Once we agree on the dates, we still need to get the number. In <a href="../composite-tool/">Chapter 5 on composite tools</a>, we calculate the return rate and trace who chooses the denominator.</p>
 
 
