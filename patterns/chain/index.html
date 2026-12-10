@@ -585,6 +585,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#restore-with-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting a version and making a new correction
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1224,6 +1235,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#restore-with-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting a version and making a new correction
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1479,6 +1501,51 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <details>
 <summary>Check when automatic rollback applies</summary>
 <p>With M3 current, the button identifies one particular size change. Undoing it restores A4 and keeps the quantity at 80. The free-form message leaves the scope of the rollback open. Both earlier versions are valid, so either version passes field validation. One short question about quantity identifies the desired version. If another exchange is costly, it is worth deciding when the operator can proceed under an explicit assumption. <a href="../clarification/">Chapter 4 on clarifying questions</a> explores that trade-off.</p>
+</details>
+<h3 id="restore-with-correction">Selecting a version and making a new correction</h3>
+<p>The operator offers two options in this order. The first is M2, A4 with 80 copies. The second is M1, A4 with 120 copies. The customer replies in M5, “The first option, but make it 100 copies.”</p>
+<p>Write down which version the customer selected and which message should supply each field. What draft would restoring the whole version produce? What would the draft say if it also used the second part of the reply? Predict whether both sets of fields pass validation.</p>
+<p>Download and extract the chapter archive. Run the example from the directory containing <code>chain.py</code>. Both branches receive the same two values extracted in advance from M5, <code>option=1</code> and <code>copies=100</code>. The script selects the first option in the order shown to the customer. <a href="experiment.zip">Chapter archive</a> · <a href="restore_with_correction.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py
+</code></pre></div>
+<details>
+<summary>Check the version, quantity, and validation result</summary>
+<table>
+<thead>
+<tr>
+<th>How M5 was handled</th>
+<th>Quantity source</th>
+<th>Fields sent for validation</th>
+<th>Validation decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restore all M2 fields (<code>snapshot</code>)</td>
+<td>Saved M2</td>
+<td>M-207, A4, 80 copies</td>
+<td>Ready for operator review</td>
+</tr>
+<tr>
+<td>Restore M2 and apply the correction (<code>amended</code>)</td>
+<td>New reply, M5</td>
+<td>M-207, A4, 100 copies</td>
+<td>Ready for operator review</td>
+</tr>
+</tbody>
+</table>
+<p>The option number refers to the question just asked. M1 comes first in the history table above, while M2 was the first option shown to the customer. Take A4 and layout M-207 from M2, which inherited both from M1. Take the new quantity from M5. Apply the correction to a copy of the fields so that saved M2 still describes the 80-copy order.</p>
+<div class="highlight"><pre><span></span><code><span class="n">base_version</span><span class="p">,</span> <span class="n">original_fields</span> <span class="o">=</span> <span class="n">options</span><span class="p">[</span><span class="n">option</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">amended_fields</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">original_fields</span><span class="p">,</span> <span class="s2">"copies"</span><span class="p">:</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]}</span>
+</code></pre></div>
+<p>The validator sees the order fields and the print shop's rules. Both 80 and 100 are allowed, so both drafts pass validation. To catch the dropped correction, compare the quantity used in the draft with M5. The <code>--json</code> output shows this check as <code>kept_requested_copies</code>.</p>
+</details>
+<p><strong>Test the limit.</strong> Change 100 to 250 in the reply. The print shop accepts orders of 1 to 200 copies. Write down what validation should report for each branch and what quantity saved M2 should retain. Then run the example and compare <code>fields</code>, <code>validation</code>, and <code>draft</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">250</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the result for 250 copies</summary>
+<p><code>snapshot</code> again submits 80 copies for validation and gets <code>ready_for_review</code>. <code>amended</code> submits the requested 250 and gets <code>needs_clarification</code>. The second draft asks the customer to clarify the quantity. Saved M2 still describes 80 copies. Validating after applying the correction lets the same print shop rules cover new orders and requests to restore earlier versions.</p>
 </details>
 <h2 id="_5">When to split out a step</h2>
 <p>If the operator only needs a standard draft today and the direct call works on new orders, five examples don't justify a redesign. A chain becomes useful when the next participant needs the intermediate fields. For example, an operator might need the original out-of-range quantity, or a production specialist might want to change the catalog independently of how customers phrase orders.</p>

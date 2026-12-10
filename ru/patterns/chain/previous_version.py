@@ -44,8 +44,12 @@ def automatic(versions, policy):
     return {**draft, "questions": 0, "question": None, "answer": None}
 
 
+def offered_versions(versions):
+    return list(reversed(versions[:-1]))
+
+
 def ask(versions, policy, get_customer_reply):
-    candidates = list(reversed(versions[:-1]))
+    candidates = offered_versions(versions)
     labels = [
         f"{fields['layout']}, {fields['size']}, {fields['copies']} экз. ({version_id})"
         for version_id, fields in candidates
