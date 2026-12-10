@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -520,6 +520,73 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поправка между извлечением и проверкой
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Поправка между извлечением и проверкой">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какой шаг повторить
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-same-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда одинаковое письмо скрывает ошибку
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «Верните предыдущий вариант»
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="«Верните предыдущий вариант»">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#previous-version-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способа обработать одну просьбу
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1096,6 +1163,73 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поправка между извлечением и проверкой
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Поправка между извлечением и проверкой">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какой шаг повторить
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-same-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда одинаковое письмо скрывает ошибку
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «Верните предыдущий вариант»
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="«Верните предыдущий вариант»">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#previous-version-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способа обработать одну просьбу
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1130,7 +1264,7 @@
 <p>В учебной типографии принимают два макета, M-104 и M-207, в форматах A4 и A5. Допустимый тираж — целое число от 1 до 200 включительно. Помощнику поручили подготовить для оператора короткий ответ клиенту. Когда все поля заполнены и допустимы, ответ начинается словами «К проверке». Если чего-то не хватает, нужно перечислить поля для уточнения. Передавать заказ в производство будет человек.</p>
 <p><strong>Прямой ответ.</strong> Модель за один вызов читает заявку, применяет правила и пишет фразу целиком. Оператор сразу получает текст. Если вместо 80 в нём окажется 120, мы увидим ошибку в результате. По одной фразе уже трудно установить, на каком этапе исчезло исправление клиента.</p>
 <p><strong>Цепочка.</strong> Первый шаг поручаем модели. Она возвращает три значения из сообщения клиента. Вот что получилось для заявки с исправленным тиражом.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"layout"</span><span class="p">:</span><span class="s2">"M-207"</span><span class="p">,</span><span class="nt">"size"</span><span class="p">:</span><span class="s2">"A4"</span><span class="p">,</span><span class="nt">"copies"</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;layout&quot;</span><span class="p">:</span><span class="s2">&quot;M-207&quot;</span><span class="p">,</span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="s2">&quot;A4&quot;</span><span class="p">,</span><span class="nt">&quot;copies&quot;</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
 </code></pre></div>
 <p>Второй шаг выполняет Python. Он проверяет код макета и формат по каталогу, тип и диапазон тиража — по регламенту. На третьем шаге программа подставляет проверенные значения или названия проблемных полей в один из двух шаблонов. В данном случае получается «К проверке: макет M-207, формат A4, тираж 80 экз.».</p>
 <p>На каждую заявку у обоих вариантов приходится по одному обращению к модели. Отличается работа, которую мы ей поручили. В цепочке модель читает свободный текст, а решение о допустимости полей и окончательная формулировка доступны по отдельности. Если бы требовалось составить персональное письмо по проверенным данным, его подготовку можно было бы поручить ещё одному вызову модели. Перед таким усложнением у нас уже есть работающий шаблон для сравнения. В литературе последовательность нескольких модельных вызовов называют <em>prompt chaining</em>. <a href="https://www.anthropic.com/research/building-effective-agents">Разбор Anthropic</a></p>
@@ -1155,10 +1289,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">chain</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_reply</span><span class="p">,</span> <span class="n">validate_fields</span>
 
-<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"policy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"layout"</span><span class="p">:</span> <span class="s2">"M-900"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="s2">"A5"</span><span class="p">,</span> <span class="s2">"copies"</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
+<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;policy.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;layout&quot;</span><span class="p">:</span> <span class="s2">&quot;M-900&quot;</span><span class="p">,</span> <span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="s2">&quot;A5&quot;</span><span class="p">,</span> <span class="s2">&quot;copies&quot;</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
 <span class="n">decision</span> <span class="o">=</span> <span class="n">validate_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">"requested_fields"</span><span class="p">])</span>         <span class="c1"># ['layout', 'copies']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">&quot;requested_fields&quot;</span><span class="p">])</span>         <span class="c1"># [&#39;layout&#39;, &#39;copies&#39;]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">render_reply</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">decision</span><span class="p">))</span>       <span class="c1"># Уточните: макет, тираж.</span>
 </code></pre></div>
 <p>Для опыта мы заранее записали две вещи по каждой заявке — какие значения сообщил клиент и какой ответ должен получить оператор. Затем, 4 декабря 2026 года, для каждой заявки открыли два новых диалога в Codex. В одном попросили готовый ответ, в другом — поля. В обоих случаях использовали один регламент. Эталоны и ответы из другого контекста модели не передавались. В архиве сохранены первые результаты всех десяти запросов. Версия модели в записи не зафиксирована. Локальный запуск читает эти записи и заново выполняет проверку полей, сборку черновика и оценку обоих вариантов. <a href="cases.json">Заявки</a> · <a href="recorded.json">Запись ответов</a> · <a href="chain.py">Код</a></p>
@@ -1205,13 +1339,13 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"recorded.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">])</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;recorded.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">])</span>
 <span class="k">for</span> <span class="n">copies</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">250</span><span class="p">):</span>
-    <span class="n">fields</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
-    <span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+    <span class="n">fields</span><span class="p">[</span><span class="s2">&quot;copies&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
+    <span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
     <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_run.py
@@ -1220,6 +1354,132 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 </code></pre></div>
 <p>Оба сравнения с изменённой записью завершаются кодом 1. Его достаточно, чтобы при автоматическом прогоне заметить расхождение в полях или в готовом ответе. В первом запуске извлечённый тираж 120 допустим. Проверка пропускает поля, а шаблон добросовестно переносит неверное число в письмо. Ошибку ловит оценка на размеченном примере. При обработке новой заявки такого эталона у типографии не будет. Если именно поправки клиента часто теряются, стоит проверить извлечение на новых сообщениях с оборотами «сначала просил», «вместо» и «оставьте всё, кроме». Расширение списка разрешённых значений здесь ничего не даст.</p>
 <p>Во втором запуске тираж 250 выходит за предел. Черновик просит уточнить тираж. Так проверка перехватывает недопустимое значение, но правильного числа 80 она всё равно не восстановила. По заданию это тоже ошибка — клиент уже сообщил, сколько экземпляров ему нужно. В обоих опытах прямой ответ остаётся прежним, поскольку мы изменили только запись шага извлечения.</p>
+<h2 id="late-correction">Поправка между извлечением и проверкой</h2>
+<p>В S2 помощник получил весь заказ сразу. Теперь клиент пишет несколько раз. Оператор уже извлёк значения из первой реплики, когда пришла вторая. Если передать на проверку первоначальный тираж, он пройдёт по регламенту и попадёт в письмо. Проверяющему придётся ответить на два разных вопроса. Допустим ли тираж? Из какой реплики известно, что клиент всё ещё хочет именно столько экземпляров?</p>
+<p>Разберите заявку L1. В таблице приведён смысл сообщений. После каждой строки запишите макет, формат и тираж. Возле каждого значения поставьте номер реплики, в которой клиент его установил. Какой черновик получит оператор после M3?</p>
+<table>
+<thead>
+<tr>
+<th>Реплика</th>
+<th>Что сообщил клиент</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Для макета M-207 нужен формат A4, 120 экземпляров.</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Исправьте тираж со 120 на 80.</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Поменяйте формат на A5. Число 120 клиент снова упоминает, когда говорит о прежнем тираже.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Сверить значения и их источники</summary>
+<p>После M2 получаем M-207 из M1, A4 из M1 и 80 из M2. После M3 меняется формат. Заявка содержит M-207 из <strong>M1</strong>, A5 из <strong>M3</strong>, 80 из <strong>M2</strong>. Программа подготовит «К проверке: макет M-207, формат A5, тираж 80 экз.». Клиент упомянул число 120 последним, но в этой реплике не заказывал 120 экземпляров.</p>
+</details>
+<h3 id="late-correction-replay">Какой шаг повторить</h3>
+<p>У типографии теперь есть журнал изменений. Для опыта каждое сообщение снабжено явной записью, какие поля клиент изменил. Такой вход легко получить в форме заказа, где оператор исправляет конкретную ячейку. В свободной переписке эту запись ещё предстоит извлечь и проверить. Обе ветки получают одни и те же изменения. Так мы можем изучить поведение цепочки, когда поправка уже распознана.</p>
+<p><strong>Полный пересчёт.</strong> Перед проверкой программа заново восстанавливает все три поля из накопленного журнала. Для каждого поля она находит последнее изменение и сохраняет номер реплики. Эту версию легко проверить вручную. Она пригодится и как точка отсчёта для более экономной стратегии.</p>
+<p><strong>Выборочное обновление.</strong> Программа хранит для каждого поля пару «значение и источник». После M2 она заново определяет только тираж, после M3 — только формат. Проверку и сборку черновика обе ветки выполняют по всей актуальной заявке. Иначе после правильного обновления формата в письме всё ещё могло бы остаться A4.</p>
+<p>В <a href="experiment.zip">архиве главы</a> запустите <a href="late_correction.py">пример с поправками</a> в той же папке, что и <code>chain.py</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L1
+</code></pre></div>
+<p>Сравните, сколько полей пришлось восстановить <strong>после первоначального извлечения</strong>. За две поправки L1 полный пересчёт обработал шесть полей, выборочный — два. Каждый способ дважды проверил заявку и дважды собрал черновик. Мы считали поля и вызовы этапов. Для оценки задержки или стоимости модельного извлечения понадобятся отдельные замеры на выбранной модели. Этот опыт работает локально на подготовленных записях.</p>
+<h3 id="late-correction-same-reply">Когда одинаковое письмо скрывает ошибку</h3>
+<p>В L2 клиент сначала указывает M-900, A5 и 250 экземпляров. Следом он меняет тираж на 240. До запуска предскажите две вещи. Изменится ли текст письма? По какой записи оператор отличит обработанную поправку от пропущенной?</p>
+<p>Проверьте прогноз по двум записям. В выводе <code>stale_control</code> программа намеренно подставляет старые поля в проверку после M2.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L2<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить решение L2</summary>
+<p>Макета M-900 нет в каталоге, а оба тиража превышают предел 200. Обе версии письма гласят «Уточните: макет, тираж.». В актуальной заявке хранится <strong>240 из M2</strong>. Если оператор видит <strong>250 из M1</strong>, цепочка пропустила поправку, даже если итоговая фраза прошла проверку. Поэтому в этом опыте мы сверяем также промежуточные значения и их источники. Уже при следующем звонке оператор сможет начать с фактического запроса клиента.</p>
+</details>
+<h2 id="previous-version">«Верните предыдущий вариант»</h2>
+<p>Продолжим заявку L1. После M3 у оператора открыт макет M-207, формат A5, тираж 80. В M4 клиент просит «Верните предыдущий вариант». До проверки заказа остаётся один шаг. Какие значения передать проверяющему?</p>
+<table>
+<thead>
+<tr>
+<th>Версия заявки</th>
+<th>Формат</th>
+<th style="text-align: right;">Тираж</th>
+<th>Как её получить из текущей</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>После M1</td>
+<td>A4</td>
+<td style="text-align: right;">120</td>
+<td>Вернуть прежний формат и первоначальный тираж</td>
+</tr>
+<tr>
+<td>После M2</td>
+<td>A4</td>
+<td style="text-align: right;">80</td>
+<td>Вернуть прежний формат</td>
+</tr>
+<tr>
+<td>После M3, текущая</td>
+<td>A5</td>
+<td style="text-align: right;">80</td>
+<td>Оставить заказ в его нынешнем виде</td>
+</tr>
+</tbody>
+</table>
+<p>Представьте, что следующей реплики клиента пока нет. Запишите, какой черновик получится при отмене последней правки. Затем сформулируйте один вопрос, ответ на который позволит выбрать между двумя прежними заказами. Достаточно ли спросить «Вернуть A4?» Что должно остаться в заявке, пока оператор ждёт ответа?</p>
+<h3 id="previous-version-policies">Два способа обработать одну просьбу</h3>
+<p><strong>Автоматический откат</strong> трактует M4 как команду «отменить последнюю правку». Последней была смена A4 на A5, поэтому программа возвращает версию M2 с тиражом 80. Макет, формат и тираж проходят ту же проверку, что и прежде. Оператор получает черновик за один ход. При такой политике слово «предыдущий» уже имеет точное значение для программы. Клиент этого правила мог и не знать.</p>
+<p><strong>Уточняющий вопрос</strong> показывает клиенту, чем различаются варианты. Например, «Вернуть A4 с тиражом 80 экземпляров или исходный A4 с тиражом 120?» Ответ «да» на вопрос про A4 подошёл бы к обоим заказам. Выбор тиража здесь указывает на одну конкретную версию. Пока клиент выбирает, рабочей остаётся M3. После выбора программа берёт все три поля из выбранной версии, проверяет их и готовит новый черновик.</p>
+<p>В <a href="experiment.zip">архиве главы</a> есть <a href="previous_version.py">пример возврата к версии</a>. Он восстанавливает историю L1 и сравнивает два способа на одних и тех же сообщениях до M4 включительно. Ветка <code>ask</code> показывает два варианта. Ответ M5 в опыте — идентификатор выбранного варианта, <code>M2</code> или <code>M1</code>, как при нажатии кнопки в форме. Ветка <code>auto</code> выполняет откат сразу после M4. Обе работают локально на подготовленных данных.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R2
+python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить выбор, черновик и число вопросов</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Выбор клиента при уточнении</th>
+<th>Автоматический откат</th>
+<th>Один вопрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Вернуть A4 и оставить 80 экземпляров</td>
+<td>M2, A4 × 80</td>
+<td>M2, A4 × 80</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Вернуться к исходному заказу на 120 экземпляров</td>
+<td>M2, A4 × 80</td>
+<td>M1, A4 × 120</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Ответа нет</td>
+<td>M2, черновик на 80 экземпляров</td>
+<td>M3 остаётся рабочей, запрос на возврат ждёт ответа</td>
+</tr>
+</tbody>
+</table>
+<p>В R2 оба черновика годятся для передачи оператору по формальным правилам. Но если автоматический черновик попадёт в печать, клиенту не хватит сорока экземпляров. Причину можно увидеть до печати, сопоставив выбранную версию с ответом клиента. В R3 такого ответа нет. В журнале видно, что автоматический откат выбрал M2. Угадала ли программа пожелание клиента, остаётся неизвестным. Ветка <code>ask</code> вернула <code>awaiting_choice</code>. В ней сохранён прежний заказ A5 × 80, а запрос на возврат ждёт решения. В R1 и R2 эта же ветка вернула <code>draft_ready</code>.</p>
+<p>В двух случаях с известным выбором автоматический откат совпал с ним один раз, уточнение — дважды. За три случая ветки задали соответственно ноль и три вопроса. В R1 дополнительный вопрос стоил одного обмена сообщениями при том же результате. В R2 он изменил тираж. В R3 появился незавершённый запрос. Эти три исхода стоит считать раздельно, если вы проверяете такую политику на своих заявках.</p>
+</details>
+<p><strong>Перенесите решение в интерфейс заказа.</strong> Если клиент нажимает кнопку «Отменить смену формата с A4 на A5», какое состояние должна вернуть цепочка? Теперь замените надпись кнопки свободным сообщением «Верните как было» и решите, какие сведения ещё нужны оператору.</p>
+<details>
+<summary>Проверить границу автоматического отката</summary>
+<p>При текущей M3 кнопка указывает на конкретную смену формата. Её отмена возвращает A4 и сохраняет тираж 80. В свободном сообщении объект отмены не указан. Обе прежние версии допустимы, поэтому обычная проверка полей пропустит любую. Один короткий вопрос о тираже связывает выбор с нужной версией. Если эта дополнительная реплика обходится дорого, полезно заранее выяснить, когда можно действовать по явно названному допущению. Этому посвящена <a href="../clarification/">глава 4 об уточняющем вопросе</a>.</p>
+</details>
 <h2 id="_5">Когда стоит выделить шаг</h2>
 <p>Если сегодня оператору нужен только стандартный черновик и результат прямого вызова устраивает его на новых заявках, пяти примеров недостаточно, чтобы оправдать переделку. У цепочки появляется практический смысл, когда промежуточные поля нужны следующему участнику работы. Например, оператору важно увидеть исходный тираж вне диапазона, а технолог хочет менять каталог независимо от того, как клиенты формулируют заявки.</p>
 <p>Чтобы попробовать одну заявку на своей модели, выведите обе инструкции и передайте каждую в отдельный новый чат. У прямого варианта можно оценить готовый ответ. В цепочке можно ещё сопоставить извлечённые поля с заявкой, посмотреть решение проверки и увидеть, как из него получился текст.</p>
@@ -1287,10 +1547,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span cl
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

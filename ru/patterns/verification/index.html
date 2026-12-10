@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1986,16 +1986,16 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
 
 <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"table"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"before"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"returns"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
-        <span class="s2">"after"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"returns"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;before&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;orders&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;returns&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+        <span class="s2">&quot;after&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;orders&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;returns&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
     <span class="p">},</span>
-    <span class="s2">"draft"</span><span class="p">:</span> <span class="p">(</span>
-        <span class="s2">"Доля возвратов в первом месяце: 0%. "</span>
-        <span class="s2">"Доля возвратов во втором месяце: 5%. "</span>
-        <span class="s2">"Изменение доли: 5 п. п. "</span>
-        <span class="s2">"Относительное изменение: 5%. "</span>
-        <span class="s2">"Рост вызван ухудшением упаковки."</span>
+    <span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;Доля возвратов в первом месяце: 0%. &quot;</span>
+        <span class="s2">&quot;Доля возвратов во втором месяце: 5%. &quot;</span>
+        <span class="s2">&quot;Изменение доли: 5 п. п. &quot;</span>
+        <span class="s2">&quot;Относительное изменение: 5%. &quot;</span>
+        <span class="s2">&quot;Рост вызван ухудшением упаковки.&quot;</span>
     <span class="p">),</span>
 <span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">arithmetic_correction</span><span class="p">(</span><span class="n">record</span><span class="p">))</span>
@@ -2082,13 +2082,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 подлинность реестра или правильность кодов причин.</p>
 <p>После проверки источника остаётся сравнить два изменения в процентных
 пунктах. Ниже основное правило из <a href="check_explanation.py">скрипта</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">packaging_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"packaging"</span><span class="p">)</span>
-<span class="n">other_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">packaging_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">&quot;packaging&quot;</span><span class="p">)</span>
+<span class="n">other_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">&quot;other&quot;</span><span class="p">)</span>
 <span class="k">return</span> <span class="p">{</span>
-    <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"supported"</span> <span class="k">if</span> <span class="n">packaging_pp</span> <span class="o">==</span> <span class="n">change</span> <span class="k">else</span> <span class="s2">"contradicted"</span><span class="p">,</span>
-    <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"breakdown"</span><span class="p">,</span>
-    <span class="s2">"packaging_pp"</span><span class="p">:</span> <span class="n">packaging_pp</span><span class="p">,</span>
-    <span class="s2">"other_pp"</span><span class="p">:</span> <span class="n">other_pp</span><span class="p">,</span>
+    <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;supported&quot;</span> <span class="k">if</span> <span class="n">packaging_pp</span> <span class="o">==</span> <span class="n">change</span> <span class="k">else</span> <span class="s2">&quot;contradicted&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;reason&quot;</span><span class="p">:</span> <span class="s2">&quot;breakdown&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;packaging_pp&quot;</span><span class="p">:</span> <span class="n">packaging_pp</span><span class="p">,</span>
+    <span class="s2">&quot;other_pp&quot;</span><span class="p">:</span> <span class="n">other_pp</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><code>change</code> — изменение общей доли. Поскольку категории исчерпывают
@@ -2159,8 +2159,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <p>Скопируйте <code>source_cases.json</code> в <code>my_source_cases.json</code>. В источнике
 <code>registry-s2</code> поставьте <code>complete</code> в <code>false</code>, а поля <code>before</code> и
 <code>after</code> замените на приведённые ниже. Общую сводку оставьте прежней.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
-<span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;before&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;packaging&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;other&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
+<span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;packaging&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;other&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
 </code></pre></div>
 <p>Ноль в первом месяце означает, что в доступном фрагменте нет
 записей за этот месяц.</p>
@@ -2238,22 +2238,22 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 фразу и список источников. Четыре числовых поля к этой операции
 не относятся. В R1 правка выглядит так.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"explanation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Весь рост доли возвратов пришёлся на категорию «повреждение упаковки»."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"registry-s2"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">&quot;explanation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;source_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;registry-s2&quot;</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>В <a href="compare_revisions.py">скрипте</a> программа проверяет поля правки,
 затем берёт числовую часть из проверенного черновика и подставляет
 новое объяснение.</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"explanation"</span><span class="p">,</span> <span class="s2">"source_ids"</span><span class="p">}:</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Разрешена только замена объяснения и списка источников."</span><span class="p">)</span>
-<span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">&quot;explanation&quot;</span><span class="p">,</span> <span class="s2">&quot;source_ids&quot;</span><span class="p">}:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Разрешена только замена объяснения и списка источников.&quot;</span><span class="p">)</span>
+<span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">&quot;explanation&quot;</span><span class="p">]</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">explanation</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Нужно непустое объяснение."</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Нужно непустое объяснение.&quot;</span><span class="p">)</span>
 <span class="n">source_ids</span> <span class="o">=</span> <span class="n">source_ids_for</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span>
-<span class="n">original</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
-<span class="n">numeric_prefix</span> <span class="o">=</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">])</span>
-<span class="k">return</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">numeric_prefix</span> <span class="o">+</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">"source_ids"</span><span class="p">:</span> <span class="n">source_ids</span><span class="p">}</span>
+<span class="n">original</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span>
+<span class="n">numeric_prefix</span> <span class="o">=</span> <span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">&quot;explanation&quot;</span><span class="p">])</span>
+<span class="k">return</span> <span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">numeric_prefix</span> <span class="o">+</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">&quot;source_ids&quot;</span><span class="p">:</span> <span class="n">source_ids</span><span class="p">}</span>
 </code></pre></div>
 <p>Если в правке появляется лишнее поле, программа отклоняет весь
 набор изменений. В отчёте остаётся исходный черновик с признаком
@@ -2504,8 +2504,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Возьмём N2. В первом месяце было 12 возвратов на 200 заказов, во втором — 25 на 500 заказов. Доли получаются 6% и 5%. Изменение — −1 п. п., относительное изменение — −16,67%. У исходного текста верно только первое числовое поле. Ошибка в знаменателе дала три неверных поля, и при оценке каждое считается отдельно.</p>
 <p>С числами по пломбам происходит похожая вещь. Причину «повреждённая пломба» записали у 4 из 200 заказов и у 10 из 500. В каждом месяце это 2% заказов. Абсолютное число выросло. Долю возвратов по этой причине считают от всех заказов, поэтому она осталась прежней. Если поделить 4 на 12 и 10 на 25, получится доля причины среди возвратов. Такой расчёт отвечает на другой вопрос.</p>
 <p>В скрипте пересчёт берёт исходные счётчики. Результат показывается отдельно как <code>after_recalculation</code>, пока к объяснению никто не прикасался.</p>
-<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">"draft"</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="s2">"table"</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
-<span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
+<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">],</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
+<span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
 </code></pre></div>
 <p>Функция <code>arithmetic_correction</code> оставляет прежнее объяснение и заменяет числовой префикс. Доли, разность и относительное изменение она вычисляет из точных дробей. Округление до двух знаков происходит при выводе. Если объяснение содержит собственные числа, например «10 дополнительных возвратов», числовой блок их не охватывает. Такие утверждения по-прежнему нужно читать и сверять с источником.</p>
 <h3 id="recalculation-exercise">Запустите пример и проверьте N3</h3>
@@ -2776,10 +2776,10 @@ python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figu
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

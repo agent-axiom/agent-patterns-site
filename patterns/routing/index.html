@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1719,13 +1719,13 @@
 <p><strong>Fallback on ambiguity</strong> checks every dictionary. Exactly one match limits the search to that collection. With zero or multiple matches, search uses the whole help center.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">choose_unambiguous</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">routes</span><span class="p">):</span>
     <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">rule</span><span class="p">[</span><span class="s2">"collection_id"</span><span class="p">]</span>
+        <span class="n">rule</span><span class="p">[</span><span class="s2">&quot;collection_id&quot;</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">routes</span>
-        <span class="k">if</span> <span class="n">query</span> <span class="o">&amp;</span> <span class="n">tokens</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">"keywords"</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">query</span> <span class="o">&amp;</span> <span class="n">tokens</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">&quot;keywords&quot;</span><span class="p">]))</span>
     <span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"single"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"unknown"</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span> <span class="k">else</span> <span class="s2">"ambiguous"</span>
+        <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;single&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;unknown&quot;</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span> <span class="k">else</span> <span class="s2">&quot;ambiguous&quot;</span>
     <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
 </code></pre></div>
 <p>The function returns the selected collection, a reason, and the number of rules checked. <code>None</code> means full search. In this example “ambiguous” means the words matched several collections. This check does not resolve what the user meant.</p>
@@ -1837,13 +1837,13 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<sp
 <p>When no dictionary matches, both narrowed modes fall back to the full help center. “Up to two” means a second section must match a rule. The order of words in the question does not change the order of the rules.</p>
 <p>The selected candidates are ranked as one list. Returning two articles from each section would give the union up to four slots. The <a href="compare_two_tasks.py">script</a> keeps the output budget equal.</p>
 <div class="highlight"><pre><span></span><code><span class="n">scopes</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"one"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
-    <span class="s2">"two"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
-    <span class="s2">"all"</span><span class="p">:</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;one&quot;</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;two&quot;</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;all&quot;</span><span class="p">:</span> <span class="n">all_sections</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="n">ranking</span> <span class="o">=</span> <span class="n">rank_articles</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">candidates</span><span class="p">)</span>
-<span class="n">returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">ranking</span> <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">"words"</span><span class="p">]][:</span><span class="n">LIMIT</span><span class="p">]</span>
+<span class="n">returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">ranking</span> <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">&quot;words&quot;</span><span class="p">]][:</span><span class="n">LIMIT</span><span class="p">]</span>
 </code></pre></div>
 <p>The <a href="two_tasks.json">query set</a> supplies the labels. Paying an invoice and configuring a webhook need <code>billing-pay</code> and <code>integration-webhook</code>. Retrieval never uses the labels. Evaluation separates articles excluded by routing from candidates that failed to make the output. A scoring change cannot recover an article outside the candidate set. Adding its section again cannot help when the article was already scored.</p>
 <h3 id="two-task-results">Six Queries and Two Ways to Lose an Article</h3>
@@ -2044,8 +2044,8 @@ python3<span class="w"> </span>compare_split.py<span class="w"> </span>--case<sp
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">carry_scope</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">scope</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
         <span class="k">return</span> <span class="n">query</span>
-    <span class="n">core</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">" .?!"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">core</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scope</span><span class="si">}{</span><span class="n">query</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">core</span><span class="p">):]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">core</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot; .?!&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">core</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scope</span><span class="si">}{</span><span class="n">query</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">core</span><span class="p">):]</span><span class="si">}</span><span class="s2">&quot;</span>
 </code></pre></div>
 <p><code>shared_scope</code> is an instructor-provided label. This function checks whether the phrase appears and does not infer its scope from free text. An application can carry an environment as an explicit field on each search request and validate it before retrieving results. If the constraint applies to just one task, the other keeps its own environment. When the request is unclear, see <a href="../clarification/">Chapter 4 on clarifying questions</a>.</p>
 <h3 id="split-query-exercise">Test a Constraint That Applies to Only One Task</h3>
@@ -2104,7 +2104,7 @@ than how a ranker produced it. The limit of two articles still applies.</p>
 <p>The <a href="task_coverage.py">code</a> intersects the returned IDs with the accepted IDs
 for each task. It retains the output order in the trace. Coverage is
 independent of that order.</p>
-<div class="highlight"><pre><span></span><code><span class="n">hits</span><span class="p">[</span><span class="n">task</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">article</span> <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">returned</span> <span class="k">if</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">acceptable</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="n">hits</span><span class="p">[</span><span class="n">task</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">article</span> <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">returned</span> <span class="k">if</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">acceptable</span><span class="p">]</span>
 </code></pre></div>
 <p>The report separately lists articles that cover no task. That distinction
 lets us tell an irrelevant result from another valid way to satisfy an
@@ -2190,9 +2190,9 @@ would accept.</p>
 <h3 id="follow-up-budget">Can the budget pay for a second pass?</h3>
 <p>One policy stops after Reports. The other two search again for the uncovered task, either in its assigned section or across the whole catalog. Both follow-up policies submit the same subquery about failure emails and keep the evidence already selected for export. The only difference is the candidate set for the second pass. In a deployed help center that set would still be limited to collections the user can access.</p>
 <p>Count one score per query–article pair. Scoring an article against the complete request and again against the alert subquery costs two scores, even though it is one document. The first pass costs three. The focused pass adds three for the Notifications section. The broad pass adds six for the whole catalog. The code checks the full cost of the next pass before ranking it. Each policy can make at most one follow-up.</p>
-<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"ranking"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">&quot;ranking&quot;</span><span class="p">])</span>
 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">remaining</span><span class="p">:</span>
-    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">"query"</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">&quot;query&quot;</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
 <p>Once the second pass returns, check the selected article against the same required capabilities. If that still leaves a gap, the report can carry an explicit missing task. Retrying under the same query and scope would repeat the same ranking in this example. The limit gives the caller a predictable boundary for deciding what to return.</p>
 <h3 id="run-bounded-follow-up">Test two budgets and a misleading signal</h3>
@@ -2404,10 +2404,10 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

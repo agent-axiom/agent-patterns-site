@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -520,6 +520,73 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A correction between extraction and validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A correction between extraction and validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which step needs to run again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-same-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the same reply hides a mistake
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        “Go back to the previous version”
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="“Go back to the previous version”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#previous-version-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to handle the same request
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1096,6 +1163,73 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A correction between extraction and validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A correction between extraction and validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which step needs to run again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#late-correction-same-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the same reply hides a mistake
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        “Go back to the previous version”
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="“Go back to the previous version”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#previous-version-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to handle the same request
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1130,7 +1264,7 @@
 <p>Our fictional print shop accepts layouts M-104 and M-207 in A4 and A5. The number of copies must be an integer from 1 to 200 inclusive. The assistant prepares a short customer reply for the operator. If all fields are filled and allowed, the reply begins with “К проверке” (“For review”). If anything is missing, the reply lists the fields to clarify. A person sends the order to production.</p>
 <p><strong>Direct reply.</strong> In one call the model reads the request, applies the rules, and writes the complete reply. The operator gets the text immediately. If it says 120 instead of 80, the error is visible in the output, but the reply alone gives little evidence of when the customer's correction was lost.</p>
 <p><strong>Chain.</strong> Let the model handle the first step. It returns three values from the customer's message. This is what it returned for the request with the corrected quantity.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"layout"</span><span class="p">:</span><span class="s2">"M-207"</span><span class="p">,</span><span class="nt">"size"</span><span class="p">:</span><span class="s2">"A4"</span><span class="p">,</span><span class="nt">"copies"</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;layout&quot;</span><span class="p">:</span><span class="s2">&quot;M-207&quot;</span><span class="p">,</span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="s2">&quot;A4&quot;</span><span class="p">,</span><span class="nt">&quot;copies&quot;</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
 </code></pre></div>
 <p>Python runs the second step. It checks the layout code and paper size against the catalog and the type and range of the quantity against the rules. In the third step, the program puts the checked values or the names of the problematic fields into one of two templates. In this case, its reply is “К проверке: макет M-207, формат A4, тираж 80 экз.” It puts layout M-207, A4 size, and 80 copies up for review.</p>
 <p>Both versions make one model call per order. The model's responsibilities differ. In the chain, the model reads the free-form request, while the validation decision and final wording are available as separate results. If we needed a personalized email based on the checked data, we could add another model call for writing it. Before adding that step, we have a working template to compare it against. A sequence of model calls is often called <em>prompt chaining</em>. <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic's discussion</a></p>
@@ -1155,10 +1289,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">chain</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_reply</span><span class="p">,</span> <span class="n">validate_fields</span>
 
-<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"policy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"layout"</span><span class="p">:</span> <span class="s2">"M-900"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="s2">"A5"</span><span class="p">,</span> <span class="s2">"copies"</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
+<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;policy.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;layout&quot;</span><span class="p">:</span> <span class="s2">&quot;M-900&quot;</span><span class="p">,</span> <span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="s2">&quot;A5&quot;</span><span class="p">,</span> <span class="s2">&quot;copies&quot;</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
 <span class="n">decision</span> <span class="o">=</span> <span class="n">validate_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">"requested_fields"</span><span class="p">])</span>         <span class="c1"># ['layout', 'copies']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">&quot;requested_fields&quot;</span><span class="p">])</span>         <span class="c1"># [&#39;layout&#39;, &#39;copies&#39;]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">render_reply</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">decision</span><span class="p">))</span>       <span class="c1"># Уточните: макет, тираж.</span>
 </code></pre></div>
 <p>Before the experiment, we recorded which values the customer supplied and what reply the operator should receive for each request. On December 4, 2026, we opened two new Codex conversations for each request. In one, we asked for a reply. In the other, we asked for the fields. Both used the same rules. The model received neither the references nor the response from the other context. The archive retains the first results of all ten calls, and the record doesn't specify the model version. The local run reads those records and repeats validation, draft rendering, and evaluation for both versions. <a href="cases.json">Requests</a> · <a href="recorded.json">Recorded answers</a> · <a href="chain.py">Code</a></p>
@@ -1205,13 +1339,13 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"recorded.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">])</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;recorded.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">])</span>
 <span class="k">for</span> <span class="n">copies</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">250</span><span class="p">):</span>
-    <span class="n">fields</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
-    <span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+    <span class="n">fields</span><span class="p">[</span><span class="s2">&quot;copies&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
+    <span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
     <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_run.py
@@ -1220,6 +1354,132 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 </code></pre></div>
 <p>Both comparisons with modified records exit with code 1. That's enough to flag a discrepancy in the fields or the finished reply in an automated run. In the first run, 120 is an allowed quantity. Validation passes the fields, and the template dutifully carries the wrong value into the reply. The evaluation catches the error because it has a labeled example. The print shop won't have that reference for a new order. If customer corrections often go missing, test extraction on more messages containing phrases such as “I first asked for,” “instead of,” and “keep everything except.” Expanding the set of allowable quantities won't help.</p>
 <p>In the second run, 250 exceeds the limit. The draft asks the customer to clarify the quantity. Validation catches an out-of-range value, but it doesn't recover the correct number, 80. By the task's definition, that's still an error because the customer already supplied the quantity. The direct reply stays the same in both runs because we changed only the recording of the extraction step.</p>
+<h2 id="late-correction">A correction between extraction and validation</h2>
+<p>In S2, the assistant received the whole request at once. Now the customer sends several messages. The operator has extracted the first set of values when a correction arrives. If the original quantity goes into validation, it passes the print shop's rules and makes it into the reply. Two questions matter here. Is the quantity allowed? Which message establishes that the customer still wants that many copies?</p>
+<p>Work through order L1. The table paraphrases the messages. After each row, write down the layout, size, and quantity. Beside each value, record the message that set it. Which draft should the operator see after M3?</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What the customer said</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Use layout M-207, size A4, 120 copies.</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Change the quantity from 120 to 80.</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Change the size to A5. The customer mentions 120 again when referring to the old quantity.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Check the values and their sources</summary>
+<p>After M2, the layout is M-207 from M1, the size is A4 from M1, and the quantity is 80 from M2. M3 changes the size. The order now contains M-207 from <strong>M1</strong>, A5 from <strong>M3</strong>, and 80 from <strong>M2</strong>. The resulting draft reads, in translation, “For review: layout M-207, size A5, 80 copies.” The last number mentioned was 120, but the customer was referring to an earlier order quantity.</p>
+</details>
+<h3 id="late-correction-replay">Which step needs to run again?</h3>
+<p>The print shop now has a change log. In the experiment each message comes with an explicit record of the fields the customer changed. An order form can provide this information when an operator edits a particular cell. In free-form correspondence, identifying those fields is a separate extraction problem. Both strategies receive the same changes, so we can study what the chain does once a correction has been recognized.</p>
+<p><strong>Full replay.</strong> Before validation, the program reconstructs all three fields from the change log. For each field, it finds the last change and retains the message ID. You can check this version by hand and use it as a baseline for a more selective strategy.</p>
+<p><strong>Selective update.</strong> For each field, the program keeps its value and source together. After M2 it resolves only the quantity. After M3 it resolves only the size. Both strategies validate the entire current order and render the draft again. Otherwise the field could correctly show A5 while the operator's letter still said A4.</p>
+<p>Download the <a href="experiment.zip">chapter archive</a> and run the <a href="late_correction.py">late correction example</a> in the same folder as <code>chain.py</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L1
+</code></pre></div>
+<p>Count fields resolved <strong>after the initial extraction</strong>. Across the two corrections in L1, full replay resolves six fields and selective update resolves two. Both strategies validate twice and render two drafts. These figures count fields and processing steps. To estimate latency or the cost of model-based extraction, measure those on the model you intend to use. This experiment runs locally on prepared records.</p>
+<h3 id="late-correction-same-reply">When the same reply hides a mistake</h3>
+<p>For L2, the customer initially requests layout M-900, size A5, and 250 copies. They then change the quantity to 240. Before you run the case, predict two outcomes. Will the letter change? What record would tell the operator whether the chain picked up the correction?</p>
+<p>Test your prediction against the two records. In <code>stale_control</code> the program deliberately submits the old fields for validation after M2.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L2<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check your answer for L2</summary>
+<p>The catalog has no layout M-900, and both quantities exceed the limit of 200. In both versions the letter says, in translation, “Please clarify the layout and quantity.” The current order holds <strong>240 from M2</strong>. If the operator sees <strong>250 from M1</strong>, the chain missed the correction even though the final sentence passed its check. That is why the exercise also checks the intermediate values and their sources. The operator can start the next call with the quantity the customer actually requested.</p>
+</details>
+<h2 id="previous-version">“Go back to the previous version”</h2>
+<p>Return to order L1. After M3, the operator has layout M-207 open at size A5, with a run of 80 copies. In M4 the customer asks to “go back to the previous version.” The next step in the chain is validation. Which values should the validator receive?</p>
+<table>
+<thead>
+<tr>
+<th>Order version</th>
+<th>Size</th>
+<th style="text-align: right;">Copies</th>
+<th>How to get there from the current order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After M1</td>
+<td>A4</td>
+<td style="text-align: right;">120</td>
+<td>Restore the previous size and the original quantity</td>
+</tr>
+<tr>
+<td>After M2</td>
+<td>A4</td>
+<td style="text-align: right;">80</td>
+<td>Restore the previous size</td>
+</tr>
+<tr>
+<td>After M3, current</td>
+<td>A5</td>
+<td style="text-align: right;">80</td>
+<td>Keep the current order</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the customer has sent nothing further. Write down the draft you would get by undoing the last edit. Then write one question whose answer would distinguish the two earlier orders. Would “Switch back to A4?” be enough? Which values should the operator see while waiting for an answer?</p>
+<h3 id="previous-version-policies">Two ways to handle the same request</h3>
+<p><strong>Automatic rollback</strong> interprets M4 as “undo the last edit.” The most recent edit changed A4 to A5, so the program restores M2, with its run of 80 copies. The layout, size, and quantity pass the same checks as before. The operator gets a draft in one turn. This policy gives “previous” a precise meaning inside the program. The customer may have a different convention in mind.</p>
+<p><strong>A clarifying question</strong> names the difference between the alternatives. For example, “Would you like A4 with 80 copies, or the original A4 order for 120?” A yes to a question about A4 alone would fit both orders. Choosing a quantity identifies one version in this history. M3 stays current while the customer chooses. Once the choice arrives, the program takes all three fields from the selected version, validates them, and prepares a fresh draft.</p>
+<p>The <a href="experiment.zip">chapter archive</a> contains the <a href="previous_version.py">version rollback example</a>. It reconstructs the L1 history and runs both strategies against the same messages up to and including M4. The <code>ask</code> branch presents two options. In this experiment M5 carries the selected option’s ID, <code>M2</code> or <code>M1</code>, as if the customer had selected a button on a form. The <code>auto</code> branch rolls back as soon as it receives M4. Both run locally on prepared data.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R2
+python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the version, draft, and question count</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Customer's choice when asked</th>
+<th>Automatic rollback</th>
+<th>One question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Restore A4 and keep 80 copies</td>
+<td>M2, A4 × 80</td>
+<td>M2, A4 × 80</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Return to the original 120-copy order</td>
+<td>M2, A4 × 80</td>
+<td>M1, A4 × 120</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>No reply</td>
+<td>M2, draft for 80 copies</td>
+<td>M3 stays current, rollback request pending</td>
+</tr>
+</tbody>
+</table>
+<p>In R2, both drafts pass the print shop's rules for operator review. If the automatic draft went to print, the customer would receive forty copies too few. You can catch this before printing by comparing the chosen version with the customer's answer. R3 has no such answer. The trace shows that automatic rollback selected M2. Whether it guessed the customer's preference remains unknown. The <code>ask</code> branch returned <code>awaiting_choice</code>. Its current order is still A5 × 80, and the rollback request is pending. The same branch returned <code>draft_ready</code> in R1 and R2.</p>
+<p>Of the two cases with a known choice, automatic rollback matched one and clarification matched both. Across all three cases, the strategies asked zero and three questions respectively. In R1, another exchange produced the same draft. In R2, it changed the quantity. In R3, the request remained open. These are three separate outcomes worth counting when you test this policy on your own orders.</p>
+</details>
+<p><strong>Try the decision in an order form.</strong> The customer presses a button labeled “Undo size change from A4 to A5.” Which state should the chain restore? Now replace the button with a message that says “Put it back the way it was.” What else does the operator need to know?</p>
+<details>
+<summary>Check when automatic rollback applies</summary>
+<p>With M3 current, the button identifies one particular size change. Undoing it restores A4 and keeps the quantity at 80. The free-form message leaves the scope of the rollback open. Both earlier versions are valid, so either version passes field validation. One short question about quantity identifies the desired version. If another exchange is costly, it is worth deciding when the operator can proceed under an explicit assumption. <a href="../clarification/">Chapter 4 on clarifying questions</a> explores that trade-off.</p>
+</details>
 <h2 id="_5">When to split out a step</h2>
 <p>If the operator only needs a standard draft today and the direct call works on new orders, five examples don't justify a redesign. A chain becomes useful when the next participant needs the intermediate fields. For example, an operator might need the original out-of-range quantity, or a production specialist might want to change the catalog independently of how customers phrase orders.</p>
 <p>To try one request on your own model, print both instructions and pass each to a separate fresh chat. For the direct version, assess the completed reply. For the chain, you can also compare the extracted fields with the order, see the validation decision, and trace how the reply was built.</p>
@@ -1287,10 +1547,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span cl
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

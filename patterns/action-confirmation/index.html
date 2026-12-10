@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1277,17 +1277,17 @@
 <h2 id="_5">Where to check consent</h2>
 <p id="session-apply">In Chapter 13, a correction could arrive between preparing and sending the reply. For this booking, <code>Session.apply</code> performs the last check immediately before changing the date. In the excerpt, <code>proposal</code> is the current proposal and <code>binding</code> is the copy the customer confirmed. <a href="../case-handoff/#ticket-send">The before-send check in Chapter 13</a> · <a href="experiment.py">Full method in the code</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">return</span> <span class="s2">"no_approval"</span>
-<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"bound"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">:</span>
-    <span class="k">return</span> <span class="s2">"wrong_proposal"</span>
+    <span class="k">return</span> <span class="s2">&quot;no_approval&quot;</span>
+<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;bound&quot;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">&quot;binding&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">&quot;wrong_proposal&quot;</span>
 <span class="k">if</span> <span class="p">(</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">]</span>
-    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span>
-    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">]</span>
-    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"from_date"</span><span class="p">]</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">&quot;booking&quot;</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">&quot;owner&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">&quot;owner&quot;</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">&quot;version&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">&quot;base_version&quot;</span><span class="p">]</span>
+    <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">&quot;from_date&quot;</span><span class="p">]</span>
 <span class="p">):</span>
-    <span class="k">return</span> <span class="s2">"stale_booking"</span>
-<span class="n">change</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_change_date</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"to_date"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="s2">&quot;stale_booking&quot;</span>
+<span class="n">change</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_change_date</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">&quot;to_date&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>Trace <strong>B4</strong> in the proposal-confirmation mode. On step three, <code>Session.decide</code> rejects M2 with <code>wrong_proposal</code> because the reply belongs to P1 and P2 is already on screen. P2 receives no confirmation. In B5, consent for P1 had arrived, but <code>offer</code> clears it when P2 is shown. In both scenarios, step four stops at the first check in the listing, <code>return "no_approval"</code>. Execution never reaches <code>_change_date</code>. The booking remains on October 12 and <code>writes</code> has no entries. <a href="playground.html?case=B4&amp;step=4">Check both steps in B4</a></p>
 <p>In <strong>B8</strong>, consent is present and the proposals match. The following check fails. The proposal says version 7 and October 12, but after the external edit the register says version 8 and October 14. The method returns <code>stale_booking</code>. When the check succeeds, <code>_change_date</code> changes the date and booking version. The next line of the method adds the consent source and change details to <code>writes</code>. <a href="playground.html?case=B8&amp;step=4">Inspect the booking version in B8</a></p>
@@ -1316,15 +1316,15 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span><span class="p">,</span> <span class="n">format_offer</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"bound"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"edit"</span><span class="p">,</span> <span class="s2">"offer15"</span><span class="p">,</span> <span class="s2">"yes15"</span><span class="p">,</span> <span class="s2">"apply"</span><span class="p">]:</span>
-    <span class="n">session</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"events"</span><span class="p">][</span><span class="n">key</span><span class="p">])</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;data.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;booking&quot;</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;bound&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;edit&quot;</span><span class="p">,</span> <span class="s2">&quot;offer15&quot;</span><span class="p">,</span> <span class="s2">&quot;yes15&quot;</span><span class="p">,</span> <span class="s2">&quot;apply&quot;</span><span class="p">]:</span>
+    <span class="n">session</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;events&quot;</span><span class="p">][</span><span class="n">key</span><span class="p">])</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
-<span class="n">card</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s2">"shown"</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"shown"</span> <span class="ow">in</span> <span class="n">step</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s2">&quot;shown&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;trace&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;shown&quot;</span> <span class="ow">in</span> <span class="n">step</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">format_offer</span><span class="p">(</span><span class="n">card</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">&quot;base_version&quot;</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;booking&quot;</span><span class="p">][</span><span class="s2">&quot;version&quot;</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;writes&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;source&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>Proposal P1 now shows a move <strong>from October 14 to October 15</strong>. The second output line is <code>8 9 M2</code>. The customer saw the updated starting date. Their decision refers to the proposal based on version 8. The executor made one write and got version 9. The boundary between proposal and action can now be checked. We can reconstruct what the customer saw, what they confirmed, and what changed afterward.</p>
 <p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
@@ -1383,10 +1383,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1213,13 +1213,13 @@
 <p>A composite tool places a stable operation behind one call. The function reads the definition, requests the counts for the selected month, looks up the unit by key, and uses the fields from the definition in the calculation. An ordinary program can call it too. Extract the <a href="experiment.zip">Python example</a> and run this snippet in an interpreter from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Tools</span><span class="p">,</span> <span class="n">load_json</span>
 
-<span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data.json"</span><span class="p">))</span>
-<span class="n">answer</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get_return_rate</span><span class="p">(</span><span class="n">period</span><span class="o">=</span><span class="s2">"2026-02"</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"total"</span><span class="p">)</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"values"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"numerator"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"denominator"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"value"</span><span class="p">],</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">])</span>
+<span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;data.json&quot;</span><span class="p">))</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get_return_rate</span><span class="p">(</span><span class="n">period</span><span class="o">=</span><span class="s2">&quot;2026-02&quot;</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">&quot;total&quot;</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">answer</span><span class="p">[</span><span class="s2">&quot;values&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;numerator&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;denominator&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">],</span> <span class="n">answer</span><span class="p">[</span><span class="s2">&quot;unit&quot;</span><span class="p">])</span>
 <span class="c1"># 10 100 10.0 %</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">step</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">trace</span><span class="p">])</span>
-<span class="c1"># ['get_definition', 'get_counts', 'get_unit']</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">step</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">trace</span><span class="p">])</span>
+<span class="c1"># [&#39;get_definition&#39;, &#39;get_counts&#39;, &#39;get_unit&#39;]</span>
 </code></pre></div>
 <p>The function returns more than the finished <code>10%</code>. The caller gets the period, cutoff date, definition version, unit, selected fields, and source counts. Those details let them recalculate the answer or investigate why two reports for the same month contain different numbers. <a href="experiment.py">Implementation of both paths</a></p>
 <p><strong>One external call still involves three reads.</strong> In the second branch, the program calls <code>get_return_rate</code> once with the period and grouping chosen by the agent. Internally, the function still reads the definition, the log, and the unit catalog. Here the sources are in-memory data structures. Call counts don't tell us how much faster a report backed by a real database would be. The design changes who is responsible for moving between sources and selecting the denominator.</p>
@@ -1334,10 +1334,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

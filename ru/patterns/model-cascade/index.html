@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1180,15 +1180,15 @@
 <h2 id="_3">Как выбрали проверку</h2>
 <p>До открытия тестовых ответов мы сравнили два правила на пяти обращениях D1–D5. Первое правило (<code>schema</code>) проверяет JSON, состав и типы полей, вид номера заказа и совместимость количества с действием. Второе (<code>grounded</code>) добавляет буквальную сверку. Номер заказа должен встретиться в письме, количество — отдельным числом, записанным цифрами. Цифры внутри номера заказа исключаются. Такая проверка легко повторяется в коде, но сама по себе не умеет считать короба или понимать поправку клиента.</p>
 <p id="cascade-route">Проследим решение в функции <code>route</code>. Компактная модель уже отработала, и её вызов учтён в <code>cost</code>. Функция <code>gate_errors</code> возвращает список нарушений. Какой путь пройдёт обращение, если список пуст? А если нарушение есть, но из пяти единиц бюджета одна уже потрачена? <a href="experiment.py">Исходный код примера</a></p>
-<div class="highlight"><pre><span></span><code><span class="n">errors</span> <span class="o">=</span> <span class="n">gate_errors</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">schema_errors</span><span class="p">,</span> <span class="n">case</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">gate</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">errors</span> <span class="o">=</span> <span class="n">gate_errors</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">schema_errors</span><span class="p">,</span> <span class="n">case</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">],</span> <span class="n">gate</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">errors</span><span class="p">:</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"accepted"</span>
-<span class="k">elif</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">tariffs</span><span class="p">[</span><span class="s2">"large"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
-    <span class="n">answer</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">"large"</span><span class="p">)</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"fallback"</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;accepted&quot;</span>
+<span class="k">elif</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">tariffs</span><span class="p">[</span><span class="s2">&quot;large&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
+    <span class="n">answer</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">&quot;large&quot;</span><span class="p">)</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;fallback&quot;</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"budget_fallback"</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;budget_fallback&quot;</span>
 </code></pre></div>
 <p>В D1 клиент просит добавить 3 упаковки к заказу Z-1101. Команда <code>add 3</code> проходит проверку. Список пуст, и ветка <code>accepted</code> завершает разбор за одну единицу. <a href="playground.html?split=dev&amp;case=D1&amp;budget=6">Проверить поля и число вызовов в D1</a></p>
 <p>Если проверка нашла ошибку, в дело вступает бюджет. Попробуйте D2 с лимитом 5. После первого вызова остаются 4 единицы, а дорогой разбор стоит 5. Ветка <code>budget_fallback</code> оставляет обращение без команды. <a href="playground.html?split=dev&amp;case=D2&amp;budget=5">Открыть D2 с лимитом 5</a></p>
@@ -1280,13 +1280,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Что произойдёт, если вы оплатили обе попытки, а дорогая модель всё-таки вернула устаревшие 9 упаковок? Это можно проверить из папки с примером. Изменим ответ второй модели только в памяти, а в первый положим число строкой, чтобы вызвать переход.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">read</span>
 
-<span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"records.json"</span><span class="p">)</span>
-<span class="n">records</span><span class="p">[</span><span class="s2">"large"</span><span class="p">][</span><span class="s2">"T2"</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'{"order":"Z-2402","action":"set","qty":9}'</span>
-<span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="s2">"cases.json"</span><span class="p">),</span> <span class="n">records</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="s2">"expected.json"</span><span class="p">),</span>
-                 <span class="n">case_id</span><span class="o">=</span><span class="s2">"T2"</span><span class="p">,</span> <span class="n">gate</span><span class="o">=</span><span class="s2">"grounded"</span><span class="p">,</span> <span class="n">budget</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-                 <span class="n">control</span><span class="o">=</span><span class="s2">"qty-type"</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">(</span><span class="s2">"cascade"</span><span class="p">,))</span>
-<span class="n">run</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"cost"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"per_correct"</span><span class="p">])</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;records.json&quot;</span><span class="p">)</span>
+<span class="n">records</span><span class="p">[</span><span class="s2">&quot;large&quot;</span><span class="p">][</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;{&quot;order&quot;:&quot;Z-2402&quot;,&quot;action&quot;:&quot;set&quot;,&quot;qty&quot;:9}&#39;</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;cases.json&quot;</span><span class="p">),</span> <span class="n">records</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;expected.json&quot;</span><span class="p">),</span>
+                 <span class="n">case_id</span><span class="o">=</span><span class="s2">&quot;T2&quot;</span><span class="p">,</span> <span class="n">gate</span><span class="o">=</span><span class="s2">&quot;grounded&quot;</span><span class="p">,</span> <span class="n">budget</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                 <span class="n">control</span><span class="o">=</span><span class="s2">&quot;qty-type&quot;</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;cascade&quot;</span><span class="p">,))</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;runs&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">&quot;rows&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;status&quot;</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">][</span><span class="s2">&quot;cost&quot;</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">][</span><span class="s2">&quot;per_correct&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>Получится <code>wrong 6 None</code>. Стоимость этого обращения известна — 6 единиц. Верных результатов в прогоне нет, поэтому вычислить стоимость одного верного невозможно.</p>
 <p>Если у вас настроен Codex CLI с доступом к моделям, можно получить новую независимую запись. Следующие команды отправят обращения моделям и сохранят новые ответы в отдельный файл. Исторический прогон останется доступен для сравнения.</p>
@@ -1350,10 +1350,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

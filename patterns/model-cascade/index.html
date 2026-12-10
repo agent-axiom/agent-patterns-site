@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1180,15 +1180,15 @@
 <h2 id="_3">Choosing the check</h2>
 <p>Before opening the test replies we compared two rules on five requests, D1–D5. The first rule (<code>schema</code>) checks JSON, the set and types of fields, the order ID format, and whether the quantity is compatible with the action. The second (<code>grounded</code>) adds literal matching. The order ID must appear in the letter and the quantity must appear as a standalone numeral. Digits inside an order ID do not count. Code can reproduce that rule easily, but the rule cannot count cartons or interpret a customer's correction.</p>
 <p id="cascade-route">Follow the decision in <code>route</code>. The compact model's call is already included in <code>cost</code>. <code>gate_errors</code> returns the violations it found. Which path does the request take if the list is empty? What if there is a violation and one unit out of five has already been spent? <a href="experiment.py">Example source code</a></p>
-<div class="highlight"><pre><span></span><code><span class="n">errors</span> <span class="o">=</span> <span class="n">gate_errors</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">schema_errors</span><span class="p">,</span> <span class="n">case</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">gate</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">errors</span> <span class="o">=</span> <span class="n">gate_errors</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">schema_errors</span><span class="p">,</span> <span class="n">case</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">],</span> <span class="n">gate</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">errors</span><span class="p">:</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"accepted"</span>
-<span class="k">elif</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">tariffs</span><span class="p">[</span><span class="s2">"large"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
-    <span class="n">answer</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">"large"</span><span class="p">)</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"fallback"</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;accepted&quot;</span>
+<span class="k">elif</span> <span class="n">cost</span> <span class="o">+</span> <span class="n">tariffs</span><span class="p">[</span><span class="s2">&quot;large&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
+    <span class="n">answer</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">&quot;large&quot;</span><span class="p">)</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;fallback&quot;</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"budget_fallback"</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;budget_fallback&quot;</span>
 </code></pre></div>
 <p>D1 asks to add three packs to Z-1101. <code>add 3</code> passes the check. The error list is empty, so the <code>accepted</code> branch finishes the parse for one unit. <a href="playground.html?split=dev&amp;case=D1&amp;budget=6">Check fields and call count in D1</a></p>
 <p>When the check finds a problem, the budget comes into play. Try D2 with a limit of 5. Four units remain after the first call, while the expensive parse costs 5. The <code>budget_fallback</code> branch leaves the request without a command. <a href="playground.html?split=dev&amp;case=D2&amp;budget=5">Open D2 with a limit of 5</a></p>
@@ -1280,13 +1280,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>What if you paid for both attempts and the expensive model still returned the stale count of 9 packs? Try it from the example folder. Change the second model's reply in memory and make the first model use a string quantity to trigger escalation.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">read</span>
 
-<span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"records.json"</span><span class="p">)</span>
-<span class="n">records</span><span class="p">[</span><span class="s2">"large"</span><span class="p">][</span><span class="s2">"T2"</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'{"order":"Z-2402","action":"set","qty":9}'</span>
-<span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="s2">"cases.json"</span><span class="p">),</span> <span class="n">records</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="s2">"expected.json"</span><span class="p">),</span>
-                 <span class="n">case_id</span><span class="o">=</span><span class="s2">"T2"</span><span class="p">,</span> <span class="n">gate</span><span class="o">=</span><span class="s2">"grounded"</span><span class="p">,</span> <span class="n">budget</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-                 <span class="n">control</span><span class="o">=</span><span class="s2">"qty-type"</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">(</span><span class="s2">"cascade"</span><span class="p">,))</span>
-<span class="n">run</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"cost"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">][</span><span class="s2">"per_correct"</span><span class="p">])</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;records.json&quot;</span><span class="p">)</span>
+<span class="n">records</span><span class="p">[</span><span class="s2">&quot;large&quot;</span><span class="p">][</span><span class="s2">&quot;T2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;{&quot;order&quot;:&quot;Z-2402&quot;,&quot;action&quot;:&quot;set&quot;,&quot;qty&quot;:9}&#39;</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;cases.json&quot;</span><span class="p">),</span> <span class="n">records</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;expected.json&quot;</span><span class="p">),</span>
+                 <span class="n">case_id</span><span class="o">=</span><span class="s2">&quot;T2&quot;</span><span class="p">,</span> <span class="n">gate</span><span class="o">=</span><span class="s2">&quot;grounded&quot;</span><span class="p">,</span> <span class="n">budget</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                 <span class="n">control</span><span class="o">=</span><span class="s2">&quot;qty-type&quot;</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;cascade&quot;</span><span class="p">,))</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;runs&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">&quot;rows&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;status&quot;</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">][</span><span class="s2">&quot;cost&quot;</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">&quot;summary&quot;</span><span class="p">][</span><span class="s2">&quot;per_correct&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>The output is <code>wrong 6 None</code>. This request costs 6 units. The run has no correct result, so cost per correct result is undefined.</p>
 <p>With Codex CLI configured and model access available, you can record a new independent run. These commands send the requests to the models and save new replies separately. The historical run remains available for comparison.</p>
@@ -1350,10 +1350,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

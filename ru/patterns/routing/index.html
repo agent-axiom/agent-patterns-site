@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1755,13 +1755,13 @@ API и экспорт данных. В каждой коллекции по тр
 используется вся база. Ядро нового правила занимает несколько строк.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">choose_unambiguous</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">routes</span><span class="p">):</span>
     <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">rule</span><span class="p">[</span><span class="s2">"collection_id"</span><span class="p">]</span>
+        <span class="n">rule</span><span class="p">[</span><span class="s2">&quot;collection_id&quot;</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">routes</span>
-        <span class="k">if</span> <span class="n">query</span> <span class="o">&amp;</span> <span class="n">tokens</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">"keywords"</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">query</span> <span class="o">&amp;</span> <span class="n">tokens</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">&quot;keywords&quot;</span><span class="p">]))</span>
     <span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"single"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
-    <span class="n">reason</span> <span class="o">=</span> <span class="s2">"unknown"</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span> <span class="k">else</span> <span class="s2">"ambiguous"</span>
+        <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;single&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;unknown&quot;</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span> <span class="k">else</span> <span class="s2">&quot;ambiguous&quot;</span>
     <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">routes</span><span class="p">)</span>
 </code></pre></div>
 <p>Функция возвращает выбранную коллекцию, причину выбора и число проверенных
@@ -1970,14 +1970,14 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<sp
 объясняться большей выдачей. Вот строки из <a href="compare_two_tasks.py">нового скрипта</a>,
 которые задают сравнение.</p>
 <div class="highlight"><pre><span></span><code><span class="n">scopes</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"one"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
-    <span class="s2">"two"</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
-    <span class="s2">"all"</span><span class="p">:</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;one&quot;</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;two&quot;</span><span class="p">:</span> <span class="n">matches</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="n">all_sections</span><span class="p">,</span>
+    <span class="s2">&quot;all&quot;</span><span class="p">:</span> <span class="n">all_sections</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>За ними для каждого набора кандидатов выполняются ровно две операции.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ranking</span> <span class="o">=</span> <span class="n">rank_articles</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">candidates</span><span class="p">)</span>
-<span class="n">returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">ranking</span> <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">"words"</span><span class="p">]][:</span><span class="n">LIMIT</span><span class="p">]</span>
+<span class="n">returned</span> <span class="o">=</span> <span class="p">[</span><span class="n">match</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">ranking</span> <span class="k">if</span> <span class="n">match</span><span class="p">[</span><span class="s2">&quot;words&quot;</span><span class="p">]][:</span><span class="n">LIMIT</span><span class="p">]</span>
 </code></pre></div>
 <p>Эталон из <a href="two_tasks.json">набора запросов</a> нужен для разбора результата.
 Например, для оплаты и webhook он содержит <code>billing-pay</code> и
@@ -2288,8 +2288,8 @@ webhook верна.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">carry_scope</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">scope</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
         <span class="k">return</span> <span class="n">query</span>
-    <span class="n">core</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">" .?!"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">core</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scope</span><span class="si">}{</span><span class="n">query</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">core</span><span class="p">):]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">core</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot; .?!&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">core</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">scope</span><span class="si">}{</span><span class="n">query</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">core</span><span class="p">):]</span><span class="si">}</span><span class="s2">&quot;</span>
 </code></pre></div>
 <p>Здесь <code>shared_scope</code> вручную помечает условие, которое относится
 к обеим задачам. Функция лишь проверяет, встречается ли эта фраза
@@ -2375,7 +2375,7 @@ webhook верна.</p>
 <p>В <a href="task_coverage.py">коде</a> для каждой задачи собираем пересечение
 выдачи с её разметкой. Порядок выдачи сохраняется в следе, но на
 полноту задач не влияет.</p>
-<div class="highlight"><pre><span></span><code><span class="n">hits</span><span class="p">[</span><span class="n">task</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">article</span> <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">returned</span> <span class="k">if</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">acceptable</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="n">hits</span><span class="p">[</span><span class="n">task</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="n">article</span> <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">returned</span> <span class="k">if</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">acceptable</span><span class="p">]</span>
 </code></pre></div>
 <p>Отдельно выводим статьи, которые не засчитаны ни по одной задаче.
 Это позволяет отличить нерелевантный результат от ещё одной подходящей
@@ -2464,9 +2464,9 @@ python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<sp
 <h3 id="follow-up-budget">Хватит ли бюджета на второй проход</h3>
 <p>Сравним остановку, повтор в профильном разделе и повтор по всей справке. Обе ветки повторяют поиск с подзапросом про уведомления. Уже найденную инструкцию по выгрузке сохраняем. На повтор можно потратить только остаток бюджета, и повтор разрешён один раз.</p>
 <p>Число оценок — число пар «запрос — статья». Даже если статья уже участвовала в первом проходе, оценка с другим запросом считается отдельно. Первый проход стоит три оценки. Поиск по уведомлениям в профильном разделе добавляет три, по всей справке — шесть. Скрипт проверяет цену следующего прохода <strong>до</strong> ранжирования. При нехватке бюджета он оставляет тот результат, на который хватило данных и работы.</p>
-<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"ranking"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="n">remaining</span> <span class="o">=</span> <span class="n">budget</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">&quot;ranking&quot;</span><span class="p">])</span>
 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">remaining</span><span class="p">:</span>
-    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">"query"</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">rank_pass</span><span class="p">(</span><span class="n">missing</span><span class="p">[</span><span class="s2">&quot;query&quot;</span><span class="p">],</span> <span class="n">section</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="run-bounded-follow-up">Проверьте два бюджета и один ошибочный сигнал</h3>
 <p>Распакуйте <a href="experiment.zip">архив главы</a>. До запуска предскажите, сколько повторов оплатит бюджет 6 для каждой ветки и что изменится при бюджете 9. Команды работают офлайн на Python 3.10 или новее.</p>
@@ -2676,10 +2676,10 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

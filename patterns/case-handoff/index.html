@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1254,15 +1254,15 @@
 <p id="ticket-send">In <strong>H5</strong>, the specialist checked delivery against record A17 and produced a finding for ticket version 1. The adjustment is ₽0. Then M2 arrives about the upstairs carry. On step five, the owner tries to reply. Follow the <code>Ticket.send</code> method to see whether it adds this finding to the <code>outbox</code>. <a href="experiment.py">Experiment code</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">actor</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"wrong_owner"</span>
+        <span class="k">return</span> <span class="s2">&quot;wrong_owner&quot;</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">outbox</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"duplicate"</span>
+        <span class="k">return</span> <span class="s2">&quot;duplicate&quot;</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">finding</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"no_finding"</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">finding</span><span class="p">[</span><span class="s2">"rev"</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">journal</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"rev"</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="s2">"stale"</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">outbox</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"actor"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">finding</span><span class="p">})</span>
-    <span class="k">return</span> <span class="s2">"sent"</span>
+        <span class="k">return</span> <span class="s2">&quot;no_finding&quot;</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">finding</span><span class="p">[</span><span class="s2">&quot;rev&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">journal</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;rev&quot;</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">&quot;stale&quot;</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">outbox</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;actor&quot;</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">finding</span><span class="p">})</span>
+    <span class="k">return</span> <span class="s2">&quot;sent&quot;</span>
 </code></pre></div>
 <p>M2 adds a version 2 entry to the log. The method compares it with version 1 in the delivery finding. It returns <code>"stale"</code> before calling <code>append</code>. The trace shows why the attempt stopped, and the <code>outbox</code> remains empty. <a href="playground.html?case=H5&amp;step=5">See the sending attempt on step 5</a></p>
 <p>On step six, the specialist checks the upstairs carry against A18 and prepares a finding for version 2. On step seven, the versions match, and <code>self.outbox.append(...)</code> records one reply about a ₽450 adjustment. The sender is support in consultation and the specialist in a handoff. <a href="playground.html?case=H5&amp;step=7">Check the outbox on step 7</a></p>
@@ -1346,14 +1346,14 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ticket</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">middle</span> <span class="ow">in</span> <span class="p">([</span><span class="s2">"amend"</span><span class="p">,</span> <span class="s2">"accept"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"accept"</span><span class="p">,</span> <span class="s2">"amend"</span><span class="p">]):</span>
-    <span class="n">ticket</span> <span class="o">=</span> <span class="n">Ticket</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"handoff"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"request"</span><span class="p">,</span> <span class="o">*</span><span class="n">middle</span><span class="p">,</span> <span class="s2">"inspect"</span><span class="p">,</span> <span class="s2">"send"</span><span class="p">]:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;data.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">middle</span> <span class="ow">in</span> <span class="p">([</span><span class="s2">&quot;amend&quot;</span><span class="p">,</span> <span class="s2">&quot;accept&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;accept&quot;</span><span class="p">,</span> <span class="s2">&quot;amend&quot;</span><span class="p">]):</span>
+    <span class="n">ticket</span> <span class="o">=</span> <span class="n">Ticket</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;handoff&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;request&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">middle</span><span class="p">,</span> <span class="s2">&quot;inspect&quot;</span><span class="p">,</span> <span class="s2">&quot;send&quot;</span><span class="p">]:</span>
         <span class="n">ticket</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">ticket</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
-    <span class="p">(</span><span class="n">reply</span><span class="p">,)</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"outbox"</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"recipient"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"record"</span><span class="p">])</span>
+    <span class="p">(</span><span class="n">reply</span><span class="p">,)</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;outbox&quot;</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;recipient&quot;</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">&quot;actor&quot;</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">&quot;record&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>The first line is <code>support specialist A18</code>, and the second is <code>specialist specialist A18</code>. Moving the correction across the acceptance boundary preserves the amount and service record. It changes who should receive the next message. That is where I would start when choosing the pattern. If the task only needs expertise about the invoice, support can remain the customer’s sole point of contact. If the specialist should now conduct the investigation, give them the ticket, unread messages, and authority to reply.</p>
 <p>An executor can own a ticket while a particular change still awaits the customer’s decision. In the next chapter we check which date the booking owner agreed to. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
@@ -1412,10 +1412,10 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
