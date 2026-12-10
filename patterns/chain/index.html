@@ -596,6 +596,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#resume-after-clarification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling a reply to the quantity question
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1246,6 +1257,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#resume-after-clarification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling a reply to the quantity question
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1546,6 +1568,52 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <details>
 <summary>Check the result for 250 copies</summary>
 <p><code>snapshot</code> again submits 80 copies for validation and gets <code>ready_for_review</code>. <code>amended</code> submits the requested 250 and gets <code>needs_clarification</code>. The second draft asks the customer to clarify the quantity. Saved M2 still describes 80 copies. Validating after applying the correction lets the same print shop rules cover new orders and requests to restore earlier versions.</p>
+</details>
+<h3 id="resume-after-clarification">Handling a reply to the quantity question</h3>
+<p>Continue the 250-copy case. After M5, the order with layout M-207 and size A4 is waiting for a corrected quantity. In M6 the customer answers the quantity question with “Then make it 180.”</p>
+<p>Predict what fields the validator receives if the handler sees only the values extracted from M6. Then suppose the handler also receives the order fields saved after M5. Write down what information it would have to ask the customer for in each case.</p>
+<p>Extract the chapter archive and run the example from the directory containing <code>chain.py</code>. Both branches receive the same prepared update, <code>copies=180</code>. The example already links the number to the quantity question and compares what fields reach the validator. <a href="experiment.zip">Chapter archive</a> · <a href="resume_after_clarification.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py
+</code></pre></div>
+<details>
+<summary>Check the fields and drafts</summary>
+<table>
+<thead>
+<tr>
+<th>How M6 was handled</th>
+<th>Fields sent for validation</th>
+<th>Draft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use fields from the reply alone (<code>reply_only</code>)</td>
+<td>180 copies, layout and size missing</td>
+<td>Ask for the layout and size</td>
+</tr>
+<tr>
+<td>Update the saved order (<code>with_pending</code>)</td>
+<td>M-207, A4, 180 copies</td>
+<td>Order ready for operator review</td>
+</tr>
+</tbody>
+</table>
+<p>In the first branch, layout and size are missing, so validation asks for information the customer already supplied. In the second, the reply fills only the field that the question asked about. The layout and size come from the order that was awaiting a reply after M5. Using M3 would yield A5 at 180 copies, which also passes the print shop's rules even though the customer selected the A4 version.</p>
+<div class="highlight"><pre><span></span><code><span class="n">patch</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"copies"</span><span class="p">:</span> <span class="n">copies</span><span class="p">}</span>
+<span class="n">empty_fields</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">FIELDS</span><span class="p">)</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"reply_only"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">empty_fields</span><span class="p">,</span> <span class="o">**</span><span class="n">patch</span><span class="p">},</span>
+    <span class="s2">"with_pending"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">pending</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">],</span> <span class="o">**</span><span class="n">patch</span><span class="p">},</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The code builds two sets of fields and sends both through the same validator. In the <code>--json</code> output, <code>pending</code> still holds the quantity of 250. That is the state before the reply. Both new records contain 180, and only <code>with_pending</code> has the decision <code>ready_for_review</code>.</p>
+</details>
+<p><strong>Try a quantity above the limit.</strong> If the customer says “Then make it 201,” which fields will each branch ask about? Write down your prediction, then compare it with <code>validation.requested_fields</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">201</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the result for 201 copies</summary>
+<p>With the reply alone, validation asks for all three fields. With the saved order, it asks only for the quantity. The layout and size already passed validation and are available when the customer replies again.</p>
 </details>
 <h2 id="_5">When to split out a step</h2>
 <p>If the operator only needs a standard draft today and the direct call works on new orders, five examples don't justify a redesign. A chain becomes useful when the next participant needs the intermediate fields. For example, an operator might need the original out-of-range quantity, or a production specialist might want to change the catalog independently of how customers phrase orders.</p>

@@ -596,6 +596,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#resume-after-clarification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на уточняющий вопрос о тираже
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1246,6 +1257,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#resume-after-clarification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на уточняющий вопрос о тираже
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1546,6 +1568,52 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <details>
 <summary>Сверить результат при тираже 250</summary>
 <p><code>snapshot</code> снова передаёт на проверку 80 экземпляров и получает <code>ready_for_review</code>. <code>amended</code> передаёт запрошенные 250 и получает <code>needs_clarification</code>. Черновик второй ветки просит уточнить тираж. Сохранённая версия M2 описывает 80 экземпляров. Проверка после применения поправки позволяет использовать общие правила типографии и для новых заявок, и для возврата к прежней версии.</p>
+</details>
+<h3 id="resume-after-clarification">Ответ на уточняющий вопрос о тираже</h3>
+<p>Продолжим случай с тиражом 250. После M5 заявка с макетом M-207 и форматом A4 ждёт уточнения тиража. Оператор просит уточнить тираж. Клиент отвечает в M6 «Тогда 180».</p>
+<p>Предскажите, какие поля получит проверяющий, если обработчик видит только результат разбора M6. Повторите прогноз для обработчика, который также получает поля заявки, сохранённые после M5. Запишите, какие сведения придётся запросить у клиента в каждом случае.</p>
+<p>Распакуйте архив и запустите пример из папки с <code>chain.py</code>. Обе ветки получают готовую поправку <code>copies=180</code>. В этом опыте мы заранее связали число с вопросом о тираже и сравниваем, какие поля после этого попадут на проверку. <a href="experiment.zip">Архив главы</a> · <a href="resume_after_clarification.py">Код примера</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py
+</code></pre></div>
+<details>
+<summary>Сверить поля и черновики</summary>
+<table>
+<thead>
+<tr>
+<th>Как обработали M6</th>
+<th>Поля перед проверкой</th>
+<th>Черновик</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Взяли поля только из ответа (<code>reply_only</code>)</td>
+<td>Тираж 180, макет и формат пусты</td>
+<td>Запросить макет и формат</td>
+</tr>
+<tr>
+<td>Дополнили сохранённую заявку (<code>with_pending</code>)</td>
+<td>M-207, A4, 180 экз.</td>
+<td>Заявка готова к проверке оператором</td>
+</tr>
+</tbody>
+</table>
+<p>В первой ветке макет и формат остались пустыми, поэтому проверяющий просит уже известные сведения. Во второй новая реплика заполняет только запрошенное поле. Значения макета и формата берутся из заявки, которая ждала ответа после M5. Если взять поля из M3, то A5 × 180 тоже пройдёт проверку типографии, хотя клиент выбрал версию с A4.</p>
+<div class="highlight"><pre><span></span><code><span class="n">patch</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"copies"</span><span class="p">:</span> <span class="n">copies</span><span class="p">}</span>
+<span class="n">empty_fields</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">FIELDS</span><span class="p">)</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"reply_only"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">empty_fields</span><span class="p">,</span> <span class="o">**</span><span class="n">patch</span><span class="p">},</span>
+    <span class="s2">"with_pending"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">pending</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">],</span> <span class="o">**</span><span class="n">patch</span><span class="p">},</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Код собирает два набора полей и передаёт каждый в одну и ту же функцию проверки. В выводе <code>--json</code> запись <code>pending</code> по-прежнему содержит тираж 250. Это состояние до ответа. Тираж 180 появляется в обеих новых записях, а решение <code>ready_for_review</code> — только в <code>with_pending</code>.</p>
+</details>
+<p><strong>Попробуйте тираж выше предела.</strong> Если клиент ответит «Тогда 201», какие поля запросит каждая ветка? Сначала запишите прогноз, затем сопоставьте его с <code>validation.requested_fields</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">201</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить результат при тираже 201</summary>
+<p>При обработке одной реплики проверка запрашивает все три поля. При продолжении сохранённой заявки она запрашивает только тираж. Значения макета и формата уже прошли проверку и остаются доступны для следующего ответа клиента.</p>
 </details>
 <h2 id="_5">Когда стоит выделить шаг</h2>
 <p>Если сегодня оператору нужен только стандартный черновик и результат прямого вызова устраивает его на новых заявках, пяти примеров недостаточно, чтобы оправдать переделку. У цепочки появляется практический смысл, когда промежуточные поля нужны следующему участнику работы. Например, оператору важно увидеть исходный тираж вне диапазона, а технолог хочет менять каталог независимо от того, как клиенты формулируют заявки.</p>
