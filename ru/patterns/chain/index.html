@@ -613,6 +613,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итоговое упражнение. Каталог изменился между репликами
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1274,6 +1285,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итоговое упражнение. Каталог изменился между репликами
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1615,6 +1637,55 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <summary>Сверить результат при тираже 201</summary>
 <p>При обработке одной реплики проверка запрашивает все три поля. При продолжении сохранённой заявки она запрашивает только тираж. Значения макета и формата уже прошли проверку и остаются доступны для следующего ответа клиента.</p>
 </details>
+<h2 id="chapter-exercise">Итоговое упражнение. Каталог изменился между репликами</h2>
+<p>После M5 в заявке сохранены макет M-207, формат A4 и тираж 250. Макет и формат прошли проверку по каталогу v1, а тираж превысил предел в 200 экземпляров. Оператор просит уточнить только тираж. Пока он ждёт ответа, типография публикует каталог v2 и убирает A4 из списка доступных форматов. Условия по макетам и тиражам прежние. В M6 клиент отвечает «Тогда 180».</p>
+<p>Обе стратегии применяют поправку к сохранённой заявке. Ветка <code>reuse</code> заново проверяет тираж по действующим правилам и берёт результаты проверки макета и формата из M5. Ветка <code>recheck</code> проверяет все поля по действующим правилам.</p>
+<ol>
+<li>Запишите значения трёх полей после M6. Из какой реплики взялся тираж?</li>
+<li>Предскажите, сколько полей заново проверит каждая ветка и что прочитает оператор в черновике.</li>
+<li>Повторите прогноз для случая, в котором каталог v1 остался в силе. Какие результаты должны совпасть?</li>
+</ol>
+<p>Распакуйте архив, запустите обе команды из папки с <code>chain.py</code> и сравните <code>checked_fields</code> и <code>validation.requested_fields</code>. Первая команда использует v2 после M6, вторая оставляет v1. <a href="experiment.zip">Архив главы</a> · <a href="revalidate_after_policy_change.py">Код примера</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--json
+python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--unchanged<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить поля, проверки и черновики</summary>
+<p>После M6 в обеих ветках получаем M-207, A4 и 180 экземпляров. Макет и формат взяты из сохранённой заявки, тираж — из M6. Значения совпадают, а проверка формата опирается на разные версии каталога.</p>
+<table>
+<thead>
+<tr>
+<th>Каталог после M6</th>
+<th><code>reuse</code> проверяет 1 поле</th>
+<th><code>recheck</code> проверяет 3 поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2, доступен только A5</td>
+<td>Ошибочно считает черновик A4 × 180 готовым. Допуск A4 взят из v1</td>
+<td>Черновик просит уточнить формат. Макет и тираж сохранены</td>
+</tr>
+<tr>
+<td>v1, доступны A4 и A5</td>
+<td>Черновик A4 × 180 готов к проверке оператором</td>
+<td>Тот же черновик A4 × 180 готов к проверке оператором</td>
+</tr>
+</tbody>
+</table>
+<p>В отчёте <code>policies.before</code> и <code>policies.current</code> показывают, какие форматы допускал каждый каталог. У <code>reuse</code> список <code>checked_fields</code> содержит только <code>copies</code>, а <code>reused_fields</code> содержит <code>layout</code> и <code>size</code>. У <code>recheck</code> по каталогу v2 поле <code>validation.requested_fields</code> содержит только <code>size</code>. В полях остаётся запрошенный A4. Реплика «Тогда 180» относится только к тиражу.</p>
+<p>В <code>reuse</code> программа берёт прежний список ошибок, удаляет ошибку тиража и проверяет новый тираж. Последняя строка показывает, что делает <code>recheck</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">problems</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="s2">"validation"</span><span class="p">][</span><span class="s2">"problems"</span><span class="p">])</span>
+<span class="n">problems</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"copies"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="n">problem</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">quantity_problem</span><span class="p">(</span><span class="n">fields</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">],</span> <span class="n">current</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">problems</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span>
+<span class="n">reuse</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">validation_result</span><span class="p">(</span><span class="n">problems</span><span class="p">)</span>
+<span class="n">recheck</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">validate_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">current</span><span class="p">)</span>
+</code></pre></div>
+<p>Если проверку дорого повторять, храните вместе с результатом сведения о входах и правилах, от которых он зависит. Для формата здесь это значение A4 и список допустимых форматов. При переходе на v2 этот список меняется, поэтому прежний результат проверки формата использовать нельзя. Проверка макета зависит от другого списка, который остался прежним. Такой способ экономии требует знать зависимости каждой проверки. Здесь мы посчитали только поля, проверенные после M6. Проверки после M5 уже выполнили обе ветки.</p>
+</details>
+<p><strong>Перенесите решение в свою цепочку.</strong> Выберите одну проверку, которую хотелось бы переиспользовать после уточнения. Назовите её входы и придумайте изменение правила, которое должно заставить запустить её снова.</p>
 <h2 id="_5">Когда стоит выделить шаг</h2>
 <p>Если сегодня оператору нужен только стандартный черновик и результат прямого вызова устраивает его на новых заявках, пяти примеров недостаточно, чтобы оправдать переделку. У цепочки появляется практический смысл, когда промежуточные поля нужны следующему участнику работы. Например, оператору важно увидеть исходный тираж вне диапазона, а технолог хочет менять каталог независимо от того, как клиенты формулируют заявки.</p>
 <p>Чтобы попробовать одну заявку на своей модели, выведите обе инструкции и передайте каждую в отдельный новый чат. У прямого варианта можно оценить готовый ответ. В цепочке можно ещё сопоставить извлечённые поля с заявкой, посмотреть решение проверки и увидеть, как из него получился текст.</p>

@@ -613,6 +613,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. The catalog changes between replies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1274,6 +1285,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. The catalog changes between replies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1615,6 +1637,55 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <summary>Check the result for 201 copies</summary>
 <p>With the reply alone, validation asks for all three fields. With the saved order, it asks only for the quantity. The layout and size already passed validation and are available when the customer replies again.</p>
 </details>
+<h2 id="chapter-exercise">Final exercise. The catalog changes between replies</h2>
+<p>After M5, the saved request contains layout M-207, size A4, and 250 copies. The layout and size passed validation against catalog v1, while the quantity exceeded the limit of 200. The operator asks only about quantity. While waiting for the reply, the print shop publishes catalog v2 and removes A4 from its list of available sizes. The layout and quantity rules stay the same. In M6 the customer replies, “Then make it 180.”</p>
+<p>Both strategies apply the correction to the saved request. The <code>reuse</code> branch checks the quantity against the current rules and takes the layout and size validation results from M5. The <code>recheck</code> branch checks every field against the current rules.</p>
+<ol>
+<li>Write down all three values after M6. Which message supplied the quantity?</li>
+<li>Predict how many fields each branch checks again and what the operator will see in the draft.</li>
+<li>Make the same prediction with catalog v1 still in effect. Which results should match?</li>
+</ol>
+<p>Extract the archive, run both commands from the directory containing <code>chain.py</code>, and compare <code>checked_fields</code> and <code>validation.requested_fields</code>. The first run uses v2 after M6. The second keeps v1. <a href="experiment.zip">Chapter archive</a> · <a href="revalidate_after_policy_change.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--json
+python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--unchanged<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the fields, validation steps, and drafts</summary>
+<p>After M6 both branches have M-207, A4, and 180 copies. The layout and size come from the saved request, and the quantity comes from M6. The values match, while the size validation draws on different versions of the catalog.</p>
+<table>
+<thead>
+<tr>
+<th>Catalog after M6</th>
+<th><code>reuse</code> checks 1 field</th>
+<th><code>recheck</code> checks 3 fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2, only A5 available</td>
+<td>Incorrectly marks A4 × 180 ready. A4 was allowed under v1</td>
+<td>The draft asks about size. Layout and quantity stay in the request</td>
+</tr>
+<tr>
+<td>v1, both A4 and A5 available</td>
+<td>A4 × 180 is ready for operator review</td>
+<td>The same A4 × 180 is ready for operator review</td>
+</tr>
+</tbody>
+</table>
+<p>In the report, <code>policies.before</code> and <code>policies.current</code> show the sizes each catalog permits. The <code>reuse</code> branch lists only <code>copies</code> in <code>checked_fields</code> and lists <code>layout</code> and <code>size</code> in <code>reused_fields</code>. With catalog v2, the <code>recheck</code> branch lists only <code>size</code> in <code>validation.requested_fields</code>. The fields retain A4 as the requested size. “Then make it 180” settles only the quantity.</p>
+<p>The <code>reuse</code> branch copies the previous errors, drops the old quantity error, and checks the new quantity. The last line shows what <code>recheck</code> does.</p>
+<div class="highlight"><pre><span></span><code><span class="n">problems</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">pending</span><span class="p">[</span><span class="s2">"validation"</span><span class="p">][</span><span class="s2">"problems"</span><span class="p">])</span>
+<span class="n">problems</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"copies"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="n">problem</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">quantity_problem</span><span class="p">(</span><span class="n">fields</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">],</span> <span class="n">current</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">problems</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]</span> <span class="o">=</span> <span class="n">problem</span>
+<span class="n">reuse</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">validation_result</span><span class="p">(</span><span class="n">problems</span><span class="p">)</span>
+<span class="n">recheck</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">validate_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">current</span><span class="p">)</span>
+</code></pre></div>
+<p>If a check is expensive to repeat, record the inputs and rules its result depends on. Here, the size check depends on the value A4 and the list of permitted sizes. The list changes in v2, so the earlier size check must run again. The layout check depends on a separate list that has stayed the same. Selective revalidation requires knowing what each check depends on. The counts in the table cover fields checked after M6. Both branches already ran the checks after M5.</p>
+</details>
+<p><strong>Try it in your own chain.</strong> Pick a check you would like to reuse after a clarification. Name the inputs it depends on and give one example of a rule change that would require running it again.</p>
 <h2 id="_5">When to split out a step</h2>
 <p>If the operator only needs a standard draft today and the direct call works on new orders, five examples don't justify a redesign. A chain becomes useful when the next participant needs the intermediate fields. For example, an operator might need the original out-of-range quantity, or a production specialist might want to change the catalog independently of how customers phrase orders.</p>
 <p>To try one request on your own model, print both instructions and pass each to a separate fresh chat. For the direct version, assess the completed reply. For the chain, you can also compare the extracted fields with the order, see the validation decision, and trace how the reply was built.</p>

@@ -79,25 +79,31 @@ def build_prompt(root: Path, branch: str, request: str, policy: dict) -> str:
     )
 
 
-def validate_fields(fields: dict, policy: dict) -> dict:
-    problems = {}
-    for field, catalogue in (("layout", "layouts"), ("size", "sizes")):
-        if not isinstance(fields[field], str) or fields[field] not in policy[catalogue]:
-            problems[field] = f"Нужно одно значение из {policy[catalogue]}"
-    copies = fields["copies"]
+def quantity_problem(copies: object, policy: dict) -> str | None:
     if type(copies) is not int:
-        problems["copies"] = (
-            "Нужен целочисленный тираж; bool, строка и null не подходят"
-        )
-    elif not policy["min_copies"] <= copies <= policy["max_copies"]:
-        problems["copies"] = (
-            f"Допустим тираж от {policy['min_copies']} до {policy['max_copies']}"
-        )
+        return "Нужен целочисленный тираж; bool, строка и null не подходят"
+    if not policy["min_copies"] <= copies <= policy["max_copies"]:
+        return f"Допустим тираж от {policy['min_copies']} до {policy['max_copies']}"
+    return None
+
+
+def validation_result(problems: dict) -> dict:
     return {
         "decision": "needs_clarification" if problems else "ready_for_review",
         "problems": problems,
         "requested_fields": [field for field in FIELDS if field in problems],
     }
+
+
+def validate_fields(fields: dict, policy: dict) -> dict:
+    problems = {}
+    for field, catalogue in (("layout", "layouts"), ("size", "sizes")):
+        if not isinstance(fields[field], str) or fields[field] not in policy[catalogue]:
+            problems[field] = f"Нужно одно значение из {policy[catalogue]}"
+    problem = quantity_problem(fields["copies"], policy)
+    if problem is not None:
+        problems["copies"] = problem
+    return validation_result(problems)
 
 
 def render_reply(fields: dict, validation: dict) -> str:
