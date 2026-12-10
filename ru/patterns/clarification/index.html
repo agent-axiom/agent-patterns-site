@@ -599,6 +599,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда ответ приходит после смены периода">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explicit-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда пользователь называет свои даты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1137,6 +1154,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда ответ приходит после смены периода">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explicit-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда пользователь называет свои даты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1350,6 +1384,52 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <details>
 <summary>Сверить месячные отчёты</summary>
 <p>Сохранённый вариант даёт 9 заказов с 1 по 28 февраля. Если вычислить прошлый месяц на 1 апреля, получится 22 заказа с 1 по 31 марта. В обоих случаях достаточно одного расчёта. Различие возникает в момент выбора дат.</p>
+</details>
+<h3 id="explicit-dates">Когда пользователь называет свои даты</h3>
+<p>Вернёмся к вопросу от 16 марта. Помощник предложил неделю 9–15 марта или месяц 1–28 февраля. На этот раз 23 марта пользователь отвечает «С 12 по 18 марта». Год уже следует из переписки. Ответ задаёт новый интервал, обе его границы включены.</p>
+<p>Сравним две ветки. Ветка <code>closest</code> ищет среди предложенных интервал с наибольшим числом общих календарных дней. Если один вариант выигрывает, она считает за весь этот вариант. Ветка <code>exact</code> передаёт в расчёт даты из ответа. Обе ветки получают уже разобранные даты и используют один и тот же журнал заказов.</p>
+<ol>
+<li>Найдите общие дни у запроса «с 12 по 18 марта» с каждым из двух предложенных вариантов. Какие даты попадут в отчёт каждой ветки?</li>
+<li>В журнале 9 марта было 4 заказа, 15 марта — 2, а 16 марта — 8. Сколько заказов посчитает каждая ветка?</li>
+<li>Представьте, что пользователь написал «С 9 по 15 марта». Какие результаты двух веток теперь должны совпасть?</li>
+</ol>
+<p>Распакуйте архив главы и запустите обе команды в папке с <code>experiment.py</code>. Первая берёт ответ про 12–18 марта, вторая подставляет даты из контрольного случая. <a href="experiment.zip">Архив главы</a> · <a href="explicit_dates.py">Код примера</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--json
+python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<span class="w"> </span><span class="m">2026</span>-03-09<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--end<span class="w"> </span><span class="m">2026</span>-03-15<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить пересечение, границы и число заказов</summary>
+<table>
+<thead>
+<tr>
+<th>Даты в ответе</th>
+<th>Ближайший предложенный период</th>
+<th>Расчёт за указанные даты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12–18 марта</td>
+<td>9–15 марта, 6 заказов</td>
+<td>12–18 марта, 10 заказов</td>
+</tr>
+<tr>
+<td>9–15 марта</td>
+<td>9–15 марта, 6 заказов</td>
+<td>9–15 марта, 6 заказов</td>
+</tr>
+</tbody>
+</table>
+<p>У интервала 12–18 марта с февралём нет общих дней. С неделей 9–15 марта совпадают четыре дня, с 12-го по 15-е. Поэтому <code>closest</code> выбирает всю неделю 9–15 марта. В отчёт попадают четыре заказа за 9 марта, а восемь за 16 марта остаются за границей. Ветка <code>exact</code> берёт два заказа за 15 марта и восемь за 16 марта.</p>
+<p>В отчёте <code>offered</code> показывает для каждого варианта число общих календарных дней в <code>overlap_days</code>. Функция берёт более позднее начало и более ранний конец. Прибавляет единицу, чтобы включить оба края, и возвращает ноль для непересекающихся интервалов.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">overlap_days</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span> <span class="n">offered</span><span class="p">):</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">last</span> <span class="o">-</span> <span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>Если пересечения нет или варианты делят первое место, <code>closest</code> не формирует отчёт. В двух запусках выше обе ветки выполняют по одному расчёту. Чтобы обнаружить подмену периода, сопоставьте обе границы отчёта с ответом пользователя. Это сравнение записано в <code>matches_requested</code>. В контрольном случае совпадают и даты, и число заказов.</p>
+<p>В ответе «За неделю» пользователь выбирает вариант из вопроса. В ответе «С 12 по 18 марта» он передаёт границы для расчёта. Если сервис умеет считать только за предложенные периоды, назовите ограничение и предложите пользователю выбрать один из доступных интервалов. Общее число дней помогает подобрать вариант для повторного вопроса.</p>
 </details>
 <h2 id="_6">Когда стоит спросить</h2>
 <p>Я бы начал с того, что уже знает система. Согласованные даты можно показать рядом с числом и сразу построить отчёт. На наших пяти запросах правило «спросить только при неизвестной периодичности» убирает вопросы в R1 и R2. Остаются три вопроса, четыре верных отчёта и один ожидающий запрос.</p>

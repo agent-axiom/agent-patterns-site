@@ -599,6 +599,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When a reply arrives after the period changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explicit-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the user supplies their own dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1137,6 +1154,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When a reply arrives after the period changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explicit-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the user supplies their own dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1350,6 +1384,52 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <details>
 <summary>Check the monthly reports</summary>
 <p>The saved option gives 9 orders from February 1 through 28. Calculating the previous month on April 1 gives 22 orders from March 1 through 31. Both runs need one calculation. They diverge when they select the dates.</p>
+</details>
+<h3 id="explicit-dates">When the user supplies their own dates</h3>
+<p>Return to the question from March 16. The assistant offered the week of March 9–15 or the month of February 1–28. This time the user replies on March 23, “From March 12 through March 18.” The conversation establishes the year. The reply supplies a new interval with both endpoints included.</p>
+<p>Compare two branches. The <code>closest</code> branch finds the offered interval with the most calendar days in common with the requested dates. If one option wins, it calculates over that entire option. The <code>exact</code> branch passes the dates from the reply to the calculation. Both branches receive the dates already extracted from the reply and use the same order log.</p>
+<ol>
+<li>Find the days March 12–18 has in common with each offered option. What dates will each branch put in its report?</li>
+<li>The log shows four orders on March 9, two on March 15, and eight on March 16. How many orders will each branch count?</li>
+<li>Suppose the user replies, “From March 9 through March 15.” Which results should now match?</li>
+</ol>
+<p>Extract the chapter archive and run both commands from the directory containing <code>experiment.py</code>. The first uses the March 12–18 reply. The second uses the dates from the control case. <a href="experiment.zip">Chapter archive</a> · <a href="explicit_dates.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--json
+python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<span class="w"> </span><span class="m">2026</span>-03-09<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--end<span class="w"> </span><span class="m">2026</span>-03-15<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the overlap, report dates, and order counts</summary>
+<table>
+<thead>
+<tr>
+<th>Dates in the reply</th>
+<th>Closest offered interval</th>
+<th>Report for the requested dates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>March 12–18</td>
+<td>March 9–15, 6 orders</td>
+<td>March 12–18, 10 orders</td>
+</tr>
+<tr>
+<td>March 9–15</td>
+<td>March 9–15, 6 orders</td>
+<td>March 9–15, 6 orders</td>
+</tr>
+</tbody>
+</table>
+<p>March 12–18 shares zero days with February and four days with the offered week, March 12 through 15. The <code>closest</code> branch therefore uses the entire week of March 9–15. Its report includes four orders from March 9 and leaves out eight from March 16. The <code>exact</code> branch counts two orders from March 15 and eight from March 16.</p>
+<p>In the output, <code>offered</code> lists each option's <code>overlap_days</code>. The function takes the later start and the earlier end. It adds one to count both endpoints and returns zero for disjoint intervals.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">overlap_days</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span> <span class="n">offered</span><span class="p">):</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">last</span> <span class="o">-</span> <span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>If no interval overlaps or options tie for first place, <code>closest</code> leaves the report empty. In the two runs above, both branches calculate one report. To catch a substituted period, compare both report endpoints with the user's reply. The output records this check in <code>matches_requested</code>. In the control case, the dates and the order count both match.</p>
+<p>“The week” selects an option from the question. “From March 12 through March 18” supplies dates for the calculation. If your service can only report on the offered periods, state that limit and ask the user to choose one of the available intervals. The overlap can help you choose which option to suggest in that question.</p>
 </details>
 <h2 id="_6">When it's worth asking</h2>
 <p>Start with what the system already knows. It can put the agreed dates next to the count and produce a report immediately. For these five requests, the rule “ask only when the cadence is unknown” removes the questions in R1 and R2. That leaves three questions, four correct reports, and one pending request.</p>
