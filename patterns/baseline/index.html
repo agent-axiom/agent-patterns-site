@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1178,7 +1178,7 @@
 </table>
 <p>For each question, we send the full text of the same guide and one instruction. Previous answers stay out of the request. The assistant has no search, log access, or reviewer for its draft. We can repeat this exact procedure later and change just one step. The downloadable guide and prompts retain the Russian text used in the original runs. <a href="document.txt">Backup guide</a> · <a href="prompt.txt">Model instruction</a></p>
 <p>The answer has three fields. Here's a response to a straightforward question about retention on Pro.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="s2">&quot;known&quot;</span><span class="p">,</span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="s2">&quot;30&quot;</span><span class="p">,</span><span class="nt">&quot;evidence&quot;</span><span class="p">:[</span><span class="s2">&quot;2&quot;</span><span class="p">]}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"known"</span><span class="p">,</span><span class="nt">"value"</span><span class="p">:</span><span class="s2">"30"</span><span class="p">,</span><span class="nt">"evidence"</span><span class="p">:[</span><span class="s2">"2"</span><span class="p">]}</span>
 </code></pre></div>
 <p><code>status</code> tells us whether there is enough information, <code>value</code> contains the answer in the agreed format, and <code>evidence</code> lists the necessary paragraphs. When information is missing, we use <code>{"status":"insufficient","value":null,"evidence":[]}</code>. These three fields let us check separately the decision to answer, the value, and its basis.</p>
 <h2 id="_2">What to agree on before running the experiment</h2>
@@ -1257,10 +1257,10 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
 </code></pre></div>
 <p>This makes five independent requests. Only the question changes between them. The outgoing data is visible in the code. The POST body includes the model name, the populated prompt, and the format settings.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
-    <span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
-    <span class="s2">&quot;stream&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;format&quot;</span><span class="p">:</span> <span class="s2">&quot;json&quot;</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
+    <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
+    <span class="s2">"stream"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"json"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The reference value and paragraph numbers stay with the evaluator. The model has one attempt. An unmatched bracket counts as a miss even if the answer contains the right number. The report shows which questions produce different answers. An unavailable service is recorded as a request error. To compare two models, keep the guide, the questions, and the acceptance criteria the same. <a href="https://docs.ollama.com/api/generate">Ollama's local generation endpoint</a></p>
@@ -1269,9 +1269,9 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">answers</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;recorded.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">answers</span><span class="p">[</span><span class="s2">&quot;Q5&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;known&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;да&quot;</span><span class="p">,</span> <span class="s2">&quot;evidence&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;2&quot;</span><span class="p">]})</span>
-<span class="n">Path</span><span class="p">(</span><span class="s2">&quot;candidate.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<span class="n">answers</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"recorded.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">answers</span><span class="p">[</span><span class="s2">"Q5"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"known"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"да"</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">]})</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>make_candidate.py
 python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<span class="w"> </span>candidate.json
@@ -1335,10 +1335,10 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<sp
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

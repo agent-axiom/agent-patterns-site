@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1221,13 +1221,13 @@
 <p>This boundary is visible in the code. <code>revise</code> receives the name of the source just read, the validation result, and the remaining queue. It doesn't see the archive's contents or the retry outcome. Try calling it in the extracted example.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">revise</span>
 
-<span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;market&quot;</span><span class="p">,</span> <span class="s2">&quot;archive&quot;</span><span class="p">]</span>
-<span class="n">after_timeout</span><span class="p">,</span> <span class="n">change</span> <span class="o">=</span> <span class="n">revise</span><span class="p">(</span><span class="s2">&quot;market&quot;</span><span class="p">,</span> <span class="s2">&quot;timeout&quot;</span><span class="p">,</span> <span class="n">pending</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">after_timeout</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;market&quot;</span><span class="p">,</span> <span class="s2">&quot;archive&quot;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">change</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">]</span>
+<span class="n">after_timeout</span><span class="p">,</span> <span class="n">change</span> <span class="o">=</span> <span class="n">revise</span><span class="p">(</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"timeout"</span><span class="p">,</span> <span class="n">pending</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">after_timeout</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">change</span> <span class="ow">is</span> <span class="kc">None</span>
 
-<span class="n">after_maintenance</span><span class="p">,</span> <span class="n">change</span> <span class="o">=</span> <span class="n">revise</span><span class="p">(</span><span class="s2">&quot;market&quot;</span><span class="p">,</span> <span class="s2">&quot;maintenance&quot;</span><span class="p">,</span> <span class="n">pending</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">after_maintenance</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;archive&quot;</span><span class="p">,</span> <span class="s2">&quot;market&quot;</span><span class="p">]</span>
-<span class="k">assert</span> <span class="n">change</span><span class="p">[</span><span class="s2">&quot;before&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">pending</span>
+<span class="n">after_maintenance</span><span class="p">,</span> <span class="n">change</span> <span class="o">=</span> <span class="n">revise</span><span class="p">(</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"maintenance"</span><span class="p">,</span> <span class="n">pending</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">after_maintenance</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"archive"</span><span class="p">,</span> <span class="s2">"market"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">change</span><span class="p">[</span><span class="s2">"before"</span><span class="p">]</span> <span class="o">==</span> <span class="n">pending</span>
 </code></pre></div>
 <p>The reordered queue still contains the retry. Whether it happens depends on the remaining budget and whether the archive yields a usable record.</p>
 <h2 id="_2">How one observation changes the report</h2>
@@ -1328,11 +1328,11 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">scenarios</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;scenarios.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">scenarios</span><span class="p">[</span><span class="s2">&quot;cases&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;P5&quot;</span><span class="p">)</span>
-<span class="k">case</span><span class="p">[</span><span class="s2">&quot;market&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;timeout&quot;</span>
-<span class="n">Path</span><span class="p">(</span><span class="s2">&quot;p5-timeout.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">scenarios</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+<span class="n">scenarios</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"scenarios.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">scenarios</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"P5"</span><span class="p">)</span>
+<span class="k">case</span><span class="p">[</span><span class="s2">"market"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"timeout"</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"p5-timeout.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">scenarios</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
@@ -1402,10 +1402,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

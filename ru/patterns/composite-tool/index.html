@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1213,13 +1213,13 @@
 <p>У составного инструмента стабильная работа спрятана за одним вызовом. Функция сама читает определение, запрашивает количества за нужный месяц, по ключу находит единицу и подставляет в расчёт поля из определения. Её можно вызвать и из обычной программы. Распакуйте <a href="experiment.zip">пример для Python</a> и запустите этот фрагмент в интерпретаторе из той же папки.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Tools</span><span class="p">,</span> <span class="n">load_json</span>
 
-<span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;data.json&quot;</span><span class="p">))</span>
-<span class="n">answer</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get_return_rate</span><span class="p">(</span><span class="n">period</span><span class="o">=</span><span class="s2">&quot;2026-02&quot;</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">&quot;total&quot;</span><span class="p">)</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">answer</span><span class="p">[</span><span class="s2">&quot;values&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;numerator&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;denominator&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">],</span> <span class="n">answer</span><span class="p">[</span><span class="s2">&quot;unit&quot;</span><span class="p">])</span>
+<span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data.json"</span><span class="p">))</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get_return_rate</span><span class="p">(</span><span class="n">period</span><span class="o">=</span><span class="s2">"2026-02"</span><span class="p">,</span> <span class="n">group_by</span><span class="o">=</span><span class="s2">"total"</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"values"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"numerator"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"denominator"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"value"</span><span class="p">],</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">])</span>
 <span class="c1"># 10 100 10.0 %</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">step</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">trace</span><span class="p">])</span>
-<span class="c1"># [&#39;get_definition&#39;, &#39;get_counts&#39;, &#39;get_unit&#39;]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">step</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">trace</span><span class="p">])</span>
+<span class="c1"># ['get_definition', 'get_counts', 'get_unit']</span>
 </code></pre></div>
 <p>Функция возвращает больше, чем готовые <code>10%</code>. У вызывающей стороны остаются период, дата среза, версия определения, единица, выбранные поля и исходные количества. По этим данным можно пересчитать ответ или выяснить, почему в двух отчётах за один месяц появились разные числа. <a href="experiment.py">Реализация обоих путей</a></p>
 <p><strong>Один внешний вызов не устраняет три чтения.</strong> Во второй ветке программа вызывает <code>get_return_rate</code> один раз с периодом и группировкой агента. Внутри функция всё равно читает определение, журнал и справочник единиц. Здесь источники представлены структурами в памяти. По числу вызовов нельзя заключить, во сколько раз ускорился бы отчёт с настоящей базой данных. Изменилось то, кто отвечает за переход от одного источника к другому и выбор знаменателя.</p>
@@ -1334,10 +1334,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

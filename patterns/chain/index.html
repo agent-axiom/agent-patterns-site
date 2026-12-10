@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1264,7 +1264,7 @@
 <p>Our fictional print shop accepts layouts M-104 and M-207 in A4 and A5. The number of copies must be an integer from 1 to 200 inclusive. The assistant prepares a short customer reply for the operator. If all fields are filled and allowed, the reply begins with “К проверке” (“For review”). If anything is missing, the reply lists the fields to clarify. A person sends the order to production.</p>
 <p><strong>Direct reply.</strong> In one call the model reads the request, applies the rules, and writes the complete reply. The operator gets the text immediately. If it says 120 instead of 80, the error is visible in the output, but the reply alone gives little evidence of when the customer's correction was lost.</p>
 <p><strong>Chain.</strong> Let the model handle the first step. It returns three values from the customer's message. This is what it returned for the request with the corrected quantity.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;layout&quot;</span><span class="p">:</span><span class="s2">&quot;M-207&quot;</span><span class="p">,</span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="s2">&quot;A4&quot;</span><span class="p">,</span><span class="nt">&quot;copies&quot;</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"layout"</span><span class="p">:</span><span class="s2">"M-207"</span><span class="p">,</span><span class="nt">"size"</span><span class="p">:</span><span class="s2">"A4"</span><span class="p">,</span><span class="nt">"copies"</span><span class="p">:</span><span class="mi">80</span><span class="p">}</span>
 </code></pre></div>
 <p>Python runs the second step. It checks the layout code and paper size against the catalog and the type and range of the quantity against the rules. In the third step, the program puts the checked values or the names of the problematic fields into one of two templates. In this case, its reply is “К проверке: макет M-207, формат A4, тираж 80 экз.” It puts layout M-207, A4 size, and 80 copies up for review.</p>
 <p>Both versions make one model call per order. The model's responsibilities differ. In the chain, the model reads the free-form request, while the validation decision and final wording are available as separate results. If we needed a personalized email based on the checked data, we could add another model call for writing it. Before adding that step, we have a working template to compare it against. A sequence of model calls is often called <em>prompt chaining</em>. <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic's discussion</a></p>
@@ -1289,10 +1289,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">chain</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_reply</span><span class="p">,</span> <span class="n">validate_fields</span>
 
-<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;policy.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;layout&quot;</span><span class="p">:</span> <span class="s2">&quot;M-900&quot;</span><span class="p">,</span> <span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="s2">&quot;A5&quot;</span><span class="p">,</span> <span class="s2">&quot;copies&quot;</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
+<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"policy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"layout"</span><span class="p">:</span> <span class="s2">"M-900"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="s2">"A5"</span><span class="p">,</span> <span class="s2">"copies"</span><span class="p">:</span> <span class="mi">250</span><span class="p">}</span>
 <span class="n">decision</span> <span class="o">=</span> <span class="n">validate_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">&quot;requested_fields&quot;</span><span class="p">])</span>         <span class="c1"># [&#39;layout&#39;, &#39;copies&#39;]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">decision</span><span class="p">[</span><span class="s2">"requested_fields"</span><span class="p">])</span>         <span class="c1"># ['layout', 'copies']</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">render_reply</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">decision</span><span class="p">))</span>       <span class="c1"># Уточните: макет, тираж.</span>
 </code></pre></div>
 <p>Before the experiment, we recorded which values the customer supplied and what reply the operator should receive for each request. On December 4, 2026, we opened two new Codex conversations for each request. In one, we asked for a reply. In the other, we asked for the fields. Both used the same rules. The model received neither the references nor the response from the other context. The archive retains the first results of all ten calls, and the record doesn't specify the model version. The local run reads those records and repeats validation, draft rendering, and evaluation for both versions. <a href="cases.json">Requests</a> · <a href="recorded.json">Recorded answers</a> · <a href="chain.py">Code</a></p>
@@ -1339,13 +1339,13 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;recorded.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">])</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"recorded.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">])</span>
 <span class="k">for</span> <span class="n">copies</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">250</span><span class="p">):</span>
-    <span class="n">fields</span><span class="p">[</span><span class="s2">&quot;copies&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
-    <span class="n">records</span><span class="p">[</span><span class="s2">&quot;S2&quot;</span><span class="p">][</span><span class="s2">&quot;extract&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+    <span class="n">fields</span><span class="p">[</span><span class="s2">"copies"</span><span class="p">]</span> <span class="o">=</span> <span class="n">copies</span>
+    <span class="n">records</span><span class="p">[</span><span class="s2">"S2"</span><span class="p">][</span><span class="s2">"extract"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"copies-</span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
     <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_run.py
@@ -1547,10 +1547,10 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span cl
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

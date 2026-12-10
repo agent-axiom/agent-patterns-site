@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1986,16 +1986,16 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
 
 <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;before&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;orders&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;returns&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
-        <span class="s2">&quot;after&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;orders&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;returns&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="s2">"table"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"before"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"returns"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+        <span class="s2">"after"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"orders"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"returns"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
     <span class="p">},</span>
-    <span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="p">(</span>
-        <span class="s2">&quot;Доля возвратов в первом месяце: 0%. &quot;</span>
-        <span class="s2">&quot;Доля возвратов во втором месяце: 5%. &quot;</span>
-        <span class="s2">&quot;Изменение доли: 5 п. п. &quot;</span>
-        <span class="s2">&quot;Относительное изменение: 5%. &quot;</span>
-        <span class="s2">&quot;Рост вызван ухудшением упаковки.&quot;</span>
+    <span class="s2">"draft"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"Доля возвратов в первом месяце: 0%. "</span>
+        <span class="s2">"Доля возвратов во втором месяце: 5%. "</span>
+        <span class="s2">"Изменение доли: 5 п. п. "</span>
+        <span class="s2">"Относительное изменение: 5%. "</span>
+        <span class="s2">"Рост вызван ухудшением упаковки."</span>
     <span class="p">),</span>
 <span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">arithmetic_correction</span><span class="p">(</span><span class="n">record</span><span class="p">))</span>
@@ -2044,13 +2044,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 <p>First use the same recalculation as before. It compares all four numeric statements, rewrites them where needed, and preserves the last sentence. The numbers in this draft are already right. Recalculation changes neither the figures nor the conclusion.</p>
 <p>The conclusion receives a separate check. An absent source, a source covering a different cohort, or a partial log supplies too little evidence about the entire increase. Treat a supposedly complete register with only 19 of 20 returns the same way. Reconcile such a discrepancy before editing. Checking the totals can flag a discrepancy, but it does not authenticate the log or validate its reason codes.</p>
 <p>After checking the source, compare the two changes in percentage points. The key rule is in the <a href="check_explanation.py">script</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">packaging_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">&quot;packaging&quot;</span><span class="p">)</span>
-<span class="n">other_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">&quot;other&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">packaging_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"packaging"</span><span class="p">)</span>
+<span class="n">other_pp</span> <span class="o">=</span> <span class="n">category_change</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">)</span>
 <span class="k">return</span> <span class="p">{</span>
-    <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;supported&quot;</span> <span class="k">if</span> <span class="n">packaging_pp</span> <span class="o">==</span> <span class="n">change</span> <span class="k">else</span> <span class="s2">&quot;contradicted&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;reason&quot;</span><span class="p">:</span> <span class="s2">&quot;breakdown&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;packaging_pp&quot;</span><span class="p">:</span> <span class="n">packaging_pp</span><span class="p">,</span>
-    <span class="s2">&quot;other_pp&quot;</span><span class="p">:</span> <span class="n">other_pp</span><span class="p">,</span>
+    <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"supported"</span> <span class="k">if</span> <span class="n">packaging_pp</span> <span class="o">==</span> <span class="n">change</span> <span class="k">else</span> <span class="s2">"contradicted"</span><span class="p">,</span>
+    <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"breakdown"</span><span class="p">,</span>
+    <span class="s2">"packaging_pp"</span><span class="p">:</span> <span class="n">packaging_pp</span><span class="p">,</span>
+    <span class="s2">"other_pp"</span><span class="p">:</span> <span class="n">other_pp</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><code>change</code> is the overall rate change. The categories exhaust the summary. If <code>packaging_pp</code> equals that change, the other category contributes zero. Even if packaging explains part of the increase, the word “all” calls for correction unless it explains all of it. Exact fractions are compared and only the displayed values are rounded. The example verifies one predetermined claim. For arbitrary text, first decide exactly which claim to check and which data could support it.</p>
@@ -2095,8 +2095,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <h3 id="explanation-evidence-exercise">Is one record enough?</h3>
 <p>Suppose that S2 has a report on one return with damaged packaging in place of the complete breakdown. That report establishes that a package was damaged. Does it justify leaving “all” in the claim? Write down your answer before running the example.</p>
 <p>Copy <code>source_cases.json</code> to <code>my_source_cases.json</code>. In <code>registry-s2</code>, set <code>complete</code> to <code>false</code> and replace <code>before</code> and <code>after</code> with the values below. Keep the main summary unchanged.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;before&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;packaging&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;other&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
-<span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;packaging&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;other&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
+<span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
 </code></pre></div>
 <p>Zero in the first month means the available fragment contains no entries for that month.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--dataset<span class="w"> </span>my_source_cases.json<span class="w"> </span>--json
@@ -2141,20 +2141,20 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <p><strong>Full revision.</strong> The editor returns complete replacement text and a source list. The program checks that the teaching template can parse the text and that all referenced source IDs exist. The replacement can rephrase the calculations and alter the figures. If it confuses the rate difference with the relative increase, the format check alone will accept that error.</p>
 <p><strong>Explanation-only revision.</strong> The editor returns the final explanation and the source list. The four numerical fields are outside the edit's scope. R1 uses the following patch, with the original Russian wording retained in the runnable data.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;explanation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;source_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;registry-s2&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"explanation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Весь рост доли возвратов пришёлся на категорию «повреждение упаковки»."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"registry-s2"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The <a href="compare_revisions.py">script</a> validates the patch fields, keeps the numeric prefix from the verified draft, and substitutes the new explanation.</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">&quot;explanation&quot;</span><span class="p">,</span> <span class="s2">&quot;source_ids&quot;</span><span class="p">}:</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Разрешена только замена объяснения и списка источников.&quot;</span><span class="p">)</span>
-<span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">&quot;explanation&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"explanation"</span><span class="p">,</span> <span class="s2">"source_ids"</span><span class="p">}:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Разрешена только замена объяснения и списка источников."</span><span class="p">)</span>
+<span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">]</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">explanation</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Нужно непустое объяснение.&quot;</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Нужно непустое объяснение."</span><span class="p">)</span>
 <span class="n">source_ids</span> <span class="o">=</span> <span class="n">source_ids_for</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="n">sources</span><span class="p">)</span>
-<span class="n">original</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span>
-<span class="n">numeric_prefix</span> <span class="o">=</span> <span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">&quot;explanation&quot;</span><span class="p">])</span>
-<span class="k">return</span> <span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">numeric_prefix</span> <span class="o">+</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">&quot;source_ids&quot;</span><span class="p">:</span> <span class="n">source_ids</span><span class="p">}</span>
+<span class="n">original</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+<span class="n">numeric_prefix</span> <span class="o">=</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">])</span>
+<span class="k">return</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">numeric_prefix</span> <span class="o">+</span> <span class="n">explanation</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="s2">"source_ids"</span><span class="p">:</span> <span class="n">source_ids</span><span class="p">}</span>
 </code></pre></div>
 <p>An extra field makes the program reject the entire patch. The report retains the original draft with <code>applied: false</code>, a distinct check outcome. A retained draft still needs revision.</p>
 <p>The scope rule protects the verified fields from replacement. The editor can still make an error in the free-text explanation, including writing a wrong number in words. Check the effect of applying the patch and the meaning of the new text separately.</p>
@@ -2369,8 +2369,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Take N2. In month one there were 12 returns on 200 orders. In month two there were 25 on 500. The rates are 6% and 5%. The rate fell by 1 percentage point, a relative change of −16.67%. The draft gets the first rate right. Its denominator error produces three incorrect fields, each counted separately in the score.</p>
 <p>The seal figures illustrate the same distinction. Damaged seals account for 4 returns out of 200 orders and 10 out of 500. Both are 2% of orders. The count went up while the rate held steady. Dividing 4 by 12 and 10 by 25 gives the share of returns assigned to this reason. That calculation answers a different question.</p>
 <p>The script recomputes from the original counts. It reports the intermediate result as <code>after_recalculation</code>, before editing the explanation.</p>
-<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">],</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
-<span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">&quot;draft&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
+<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">"draft"</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="s2">"table"</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
+<span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
 </code></pre></div>
 <p>The <code>arithmetic_correction</code> function preserves the old explanation and replaces the numeric prefix. It calculates the rates, the difference, and the relative change from exact fractions, rounding to two decimal places for display. If the explanation contains its own figures, such as “10 additional returns,” the numeric prefix does not cover them. Those claims still need to be read and checked against the source.</p>
 <h3 id="recalculation-exercise">Run the example and check N3</h3>
@@ -2641,10 +2641,10 @@ python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figu
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

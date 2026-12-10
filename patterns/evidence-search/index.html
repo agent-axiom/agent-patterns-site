@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1248,12 +1248,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Library</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;data.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">library</span> <span class="o">=</span> <span class="n">Library</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;docs&quot;</span><span class="p">],</span> <span class="n">unavailable</span><span class="o">=</span><span class="p">[])</span>
-<span class="n">hits</span> <span class="o">=</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="s2">&quot;повтор&quot;</span><span class="p">,</span> <span class="s2">&quot;выгрузка&quot;</span><span class="p">,</span> <span class="s2">&quot;срок&quot;</span><span class="p">,</span> <span class="s2">&quot;пилот&quot;</span><span class="p">])</span>
-<span class="k">assert</span> <span class="n">hits</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;base-v2&quot;</span><span class="p">,</span> <span class="s2">&quot;app-v1&quot;</span><span class="p">,</span> <span class="s2">&quot;app-v2&quot;</span><span class="p">]</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">library</span> <span class="o">=</span> <span class="n">Library</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"docs"</span><span class="p">],</span> <span class="n">unavailable</span><span class="o">=</span><span class="p">[])</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="s2">"повтор"</span><span class="p">,</span> <span class="s2">"выгрузка"</span><span class="p">,</span> <span class="s2">"срок"</span><span class="p">,</span> <span class="s2">"пилот"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">hits</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"base-v2"</span><span class="p">,</span> <span class="s2">"app-v1"</span><span class="p">,</span> <span class="s2">"app-v2"</span><span class="p">]</span>
 <span class="n">paragraph</span> <span class="o">=</span> <span class="n">library</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">hits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="k">assert</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">&quot;facts&quot;</span><span class="p">][</span><span class="s2">&quot;pilot_ref&quot;</span><span class="p">]])</span> <span class="o">==</span> <span class="p">[</span><span class="s2">&quot;app-v2&quot;</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">library</span><span class="o">.</span><span class="n">search</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">"facts"</span><span class="p">][</span><span class="s2">"pilot_ref"</span><span class="p">]])</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"app-v2"</span><span class="p">]</span>
 </code></pre></div>
 <p>Try read budgets of <strong>one</strong>, <strong>two</strong>, and <strong>three</strong> for E2. With one read, both strategies learn the counting rule. With two reads, the follow-up query changes the answer. With three reads, the single search reaches the current appendix, while the follow-up strategy finishes after two. The cheaper choice in your service depends on the costs of querying the index and opening a document. The experiment counts operations. It does not measure time or money.</p>
 <figure class="book-diagram">
@@ -1388,10 +1388,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<spa
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

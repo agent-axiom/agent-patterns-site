@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1393,18 +1393,18 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Registry</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">run</span>
 
-<span class="n">cases</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;test.json&quot;</span><span class="p">)[</span><span class="s2">&quot;cases&quot;</span><span class="p">]</span>
-<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cases</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;T2&quot;</span><span class="p">)</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">case</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;records-test.json&quot;</span><span class="p">),</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">&quot;policy.json&quot;</span><span class="p">)[</span><span class="s2">&quot;selected&quot;</span><span class="p">],</span> <span class="mi">9</span><span class="p">)</span>
-<span class="n">draft</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;report&quot;</span><span class="p">]</span>
+<span class="n">cases</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"test.json"</span><span class="p">)[</span><span class="s2">"cases"</span><span class="p">]</span>
+<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cases</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"T2"</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">case</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"records-test.json"</span><span class="p">),</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"policy.json"</span><span class="p">)[</span><span class="s2">"selected"</span><span class="p">],</span> <span class="mi">9</span><span class="p">)</span>
+<span class="n">draft</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"report"</span><span class="p">]</span>
 <span class="n">register</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">()</span>
-<span class="n">decision</span> <span class="o">=</span> <span class="n">register</span><span class="o">.</span><span class="n">review</span><span class="p">(</span><span class="s2">&quot;T2&quot;</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="s2">&quot;approve&quot;</span><span class="p">)</span>
+<span class="n">decision</span> <span class="o">=</span> <span class="n">register</span><span class="o">.</span><span class="n">review</span><span class="p">(</span><span class="s2">"T2"</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="s2">"approve"</span><span class="p">)</span>
 <span class="n">changed</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">draft</span><span class="p">)</span>
-<span class="n">changed</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="n">changed</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">register</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;T2&quot;</span><span class="p">,</span> <span class="n">changed</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+    <span class="n">register</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"T2"</span><span class="p">,</span> <span class="n">changed</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Требуется новое согласование&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Требуется новое согласование"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
 <p>Для воспроизведения достаточно Python 3 и распакованного архива. Для <strong>новых</strong> генераций нужен настроенный Codex CLI с доступом к моделям. Следующая пара команд запишет новые разборы восьми писем двумя моделями и сравнит стратегии при прежнем лимите.</p>
@@ -1516,10 +1516,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

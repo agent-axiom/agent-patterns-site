@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -35,10 +35,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1187,15 +1187,15 @@
 </tbody>
 </table>
 <p id="run-resume">Consider the first recovery in R2. The <code>Run.resume</code> method reads the request (<code>intent</code>) and latest attempt number (<code>attempt</code>) from the checkpoint. Which branch will add another catalog row? <a href="experiment.py">Example source code</a></p>
-<div class="highlight"><pre><span></span><code><span class="n">status</span><span class="p">,</span> <span class="n">receipt</span> <span class="o">=</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span> <span class="kc">None</span>
-<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;reconcile&quot;</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="n">status</span><span class="p">,</span> <span class="n">receipt</span> <span class="o">=</span> <span class="s2">"unknown"</span><span class="p">,</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"reconcile"</span><span class="p">:</span>
     <span class="n">status</span><span class="p">,</span> <span class="n">receipt</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">journal</span><span class="p">,</span> <span class="n">intent</span><span class="p">,</span> <span class="n">attempt</span><span class="p">)</span>
 <span class="n">action</span> <span class="o">=</span> <span class="n">recovery_action</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">trust_empty</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;retry&quot;</span><span class="p">:</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">&quot;attempt&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;A</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">attempt</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">ack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">&quot;attempt&quot;</span><span class="p">])</span>
-<span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;confirm&quot;</span><span class="p">:</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">&quot;done&quot;</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"retry"</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">attempt</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">])</span>
+<span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
 </code></pre></div>
 <p>The journal already contains receipt K1 for request CAT-417 and attempt A1. <code>lookup</code> matches the entry's parameters against the request and returns <code>("applied", "K1")</code>. This makes <code>recovery_action</code> choose <code>confirm</code>. The worker saves K1 in the checkpoint and closes the step. The catalog still has one row. The simple retry takes the <code>retry</code> branch, assigns A2 to the new attempt, and adds K2 via <code>catalog.apply</code>. The revision history at step 4 shows the difference. <a href="playground.html?case=R2&amp;step=4">Compare K1 and K2 in R2</a></p>
 <p>The difference is especially clear when the journal lags. In R4 the request already succeeded, but the journal is empty at the first check. <code>lookup</code> returns <code>unknown</code>, so the worker chooses <code>wait</code>. Receipt K1 appears by the second check. Waiting costs one additional journal read and lets the worker complete the request with one row. Between checks, the assistant can truthfully say, “The request has been sent. I have yet to receive confirmation of the write.” <a href="playground.html?case=R4&amp;step=3">Open R4 at the first journal check</a></p>
@@ -1205,12 +1205,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">lookup</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;cases.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
-<span class="n">runs</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">case_id</span><span class="o">=</span><span class="s2">&quot;R6&quot;</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">6</span><span class="p">)[</span><span class="s2">&quot;runs&quot;</span><span class="p">]</span>
-<span class="n">reconciled</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">run</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span> <span class="k">if</span> <span class="n">run</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;reconcile&quot;</span><span class="p">)</span>
-<span class="n">journal</span> <span class="o">=</span> <span class="n">reconciled</span><span class="p">[</span><span class="s2">&quot;trace&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">&quot;journal&quot;</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">lookup</span><span class="p">(</span><span class="n">journal</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;intent&quot;</span><span class="p">],</span> <span class="s2">&quot;A1&quot;</span><span class="p">))</span>  <span class="c1"># (&#39;rejected&#39;, None)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">lookup</span><span class="p">(</span><span class="n">journal</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;intent&quot;</span><span class="p">],</span> <span class="s2">&quot;A2&quot;</span><span class="p">))</span>  <span class="c1"># (&#39;applied&#39;, &#39;K1&#39;)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"cases.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">runs</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">case_id</span><span class="o">=</span><span class="s2">"R6"</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">6</span><span class="p">)[</span><span class="s2">"runs"</span><span class="p">]</span>
+<span class="n">reconciled</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">run</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span> <span class="k">if</span> <span class="n">run</span><span class="p">[</span><span class="s2">"mode"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"reconcile"</span><span class="p">)</span>
+<span class="n">journal</span> <span class="o">=</span> <span class="n">reconciled</span><span class="p">[</span><span class="s2">"trace"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"journal"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lookup</span><span class="p">(</span><span class="n">journal</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"intent"</span><span class="p">],</span> <span class="s2">"A1"</span><span class="p">))</span>  <span class="c1"># ('rejected', None)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lookup</span><span class="p">(</span><span class="n">journal</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"intent"</span><span class="p">],</span> <span class="s2">"A2"</span><span class="p">))</span>  <span class="c1"># ('applied', 'K1')</span>
 </code></pre></div>
 <p>The checkpoint holds A2, so the second worker has grounds to complete the step using receipt K1. <a href="playground.html?case=R6&amp;step=6">Open R6 before the second journal check</a></p>
 <figure class="book-diagram">
@@ -1346,10 +1346,10 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
