@@ -663,6 +663,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#duplicate-channel-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a channel row arrives twice
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1212,6 +1223,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#duplicate-channel-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a channel row arrives twice
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1589,6 +1611,51 @@ python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<
 <summary>Check the report version against the request</summary>
 <p>In both runs, <code>unchecked</code> gives 7 / 100 → 7% under <code>v2</code>. With a <code>v1</code> request, both rows appear in <code>mismatched_channels</code>. With a <code>v2</code> request, those same rows give a checked result of 7%. A shared version makes the two counts comparable under one rule. The version in the request determines whether the total answers the analyst's question.</p>
 </details>
+<h3 id="duplicate-channel-rows">When a channel row arrives twice</h3>
+<p>Build the February report using <code>v1</code> and the May 15 snapshot. The website supplies 4 orders with a return out of 80 delivered. The first marketplace row has 6 out of 20. A repeat export brings another marketplace row with the same 6 out of 20. The channel list is complete, and the snapshot dates and definition versions match.</p>
+<p>The source contract promises one summary row for each combination of delivery period, snapshot date, definition version, and channel. These four fields form the row key. Each received message has its own receipt identifier. For example, <code>R2</code> and <code>R3</code> are two receipts for the marketplace row under one key.</p>
+<ol>
+<li>Calculate the overall rate if you add all three rows. How many delivered orders end up in the denominator?</li>
+<li>Predict the checked result when all three counts match, including <code>placed</code>, <code>delivered</code>, and <code>returned</code>. How many rows enter the calculation?</li>
+<li>Suppose <code>R3</code> has 7 out of 20 under the same key. What does simple summation give? What would you need to know before choosing between 6 and 7?</li>
+</ol>
+<p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first run shows an exact repeat. The second uses two rows with the same key and different counts. <a href="experiment.zip">Chapter archive</a> · <a href="duplicate_channels.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--json
+python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--case<span class="w"> </span>conflict<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the rows, keys, and overall totals</summary>
+<table>
+<thead>
+<tr>
+<th>Marketplace rows</th>
+<th>Add all rows (<code>unchecked</code>)</th>
+<th>Check for duplicates (<code>checked</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 out of 20 arrives twice</td>
+<td>16 / 120 → 13.3%</td>
+<td>10 / 100 → 10%</td>
+</tr>
+<tr>
+<td>6 out of 20, then 7 out of 20</td>
+<td>17 / 120 → 14.2%</td>
+<td>Overall total awaits reconciliation</td>
+</tr>
+<tr>
+<td>One row with 6 out of 20</td>
+<td>10 / 100 → 10%</td>
+<td>10 / 100 → 10%</td>
+</tr>
+</tbody>
+</table>
+<p>Adding the replay counts the same 20 deliveries twice in the denominator and the same six orders with a return twice in the numerator. The repeated row still passes the period, snapshot, and version checks. The key, which includes the channel, lets the tool check how many rows for each channel enter the calculation.</p>
+<p>The code uses <code>tuple(row[field] for field in KEY_FIELDS)</code> to build the key. It keeps the counts from the first receipt. If the same key arrives with the same counts, only one row goes into the calculation. The <code>duplicates</code> list retains the key and both receipt IDs. You can then explain why the calculation used two of the three received rows.</p>
+<p>When counts differ, the tool adds an entry to <code>conflicts</code>. The <code>changed_counts</code> field identifies which count differs. In this example it is <code>returned</code>. The <code>checked</code> branch returns <code>conflicting_duplicate</code> and leaves <code>overall</code> empty. Receipt order alone tells you nothing about which counts are authoritative. If the source issues corrections, you need a revision number and a replacement rule, or confirmation from the source.</p>
+</details>
+<p><strong>Check what belongs in the key.</strong> Run the control with <code>python3 duplicate_channels.py --case clean --json</code>. Both branches receive one row per channel. Now suppose the website and marketplace send identical counts. The channel field gives them distinct keys, so both rows contribute. If the source sends warehouse partitions for each channel, find the partition identifier and check how the source guarantees that orders do not overlap across partitions.</p>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
 <p>If users start asking for the breakdown each week, consider expanding the contract of <code>get_return_rate</code>. You can test that change on the same data. M2 should return two rows with source counts. M1 should still return 10%, and March and April should still distinguish a zero denominator from missing data. These four checks define the new capability more precisely than a promise to “support analytics.”</p>
