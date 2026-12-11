@@ -708,6 +708,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delivery-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The delivery receipt never arrives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1184,6 +1195,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delivery-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The delivery receipt never arrives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1508,6 +1530,57 @@ python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-
 </details>
 <p>If the channel never responded, the outcome of the first attempt is unknown. The message might have arrived even if the receipt got lost. I'd first check the status using the send attempt ID. Keep the case open for reconciliation until you can confirm success or failure.</p>
 <p>Record each attempt separately. Count delivered copies for each pair of correction and recipient. If the channel supports idempotency keys, reuse the same key for retries to one recipient, for example <code>R2:v1:v2:API-41:C</code>. Use a different key for a new correction or a different recipient. Check how long the channel remembers keys. A key alone can't guarantee delivery of exactly one copy.</p>
+<h2 id="delivery-status">The delivery receipt never arrives</h2>
+<p>Change one entry in the mailing log. Delivery of correction <code>R2:v1:v2:API-41</code> is still confirmed for A, B, and D. For C, the editor has only the ID of the first attempt. The channel reported neither success nor failure.</p>
+<p>The <code>immediate</code> policy resends the notice to C at once. The <code>reconcile</code> policy first asks the channel for the status of the original attempt. If delivery is confirmed, we're done. If the channel confirms that the attempt ended without delivery, retry. If the outcome is still unknown, defer the decision until the next status check.</p>
+<p>In this experiment every retry succeeds. The channel delivers identical messages separately. <strong>How many copies will C get if the first notice arrived and only the receipt was lost?</strong> Try a lookup that returns “delivered” and one that returns “unknown.” What changes if the response is still “unknown” but the first attempt actually failed?</p>
+<p>Run <a href="delivery_status.py">delivery_status.py</a> from the <a href="experiment.zip">example archive</a>. Both sending and status checks are simulated locally.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_status.py
+python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<span class="w"> </span>U4<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare copies delivered with what the editor knows</summary>
+<p>The first two columns describe the initial attempt. The last two count the copies C has at the end of the run. The evaluator knows the actual outcome of the first attempt. The editor can learn it only from the channel's reply.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">First copy</span></th>
+<th>Status lookup</th>
+<th>Retry now</th>
+<th>Check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1. Yes</td>
+<td>Delivered</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U2. No</td>
+<td>Failed</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U3. Yes</td>
+<td>Unknown</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U4. No</td>
+<td>Unknown</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Retrying immediately creates a duplicate in U1 and U3. In U1 the status check confirms delivery and closes the case. In U2 both policies retry, and checking first adds one lookup. After the lookup in U3 and U4, the editor still has three confirmed deliveries out of four. In U3 everyone already has the correction. In U4 C still has only the original promise of exports for all stores.</p>
+<p>In the output of the second command, follow attempt <code>C-1</code> in <code>reconcile.trace</code>. After the <code>lookup</code> event, the status is still <code>unknown</code>. The editor can record “Delivery to C unknown. Retry deferred” (<code>hold</code>). Only the evaluation data in <code>measurement</code> tell us that C received zero copies. Under <code>immediate</code>, the receipt is for the new attempt, <code>C-2</code>. It tells us nothing about <code>C-1</code>.</p>
+</details>
+<p>Decide when to revisit a deferred send and who will make the call if time runs out. A status lookup that times out or returns “not found” doesn't by itself establish that delivery failed. While there's time, check again using the original attempt ID. If you can't wait, check whether the channel will still deduplicate a resend with the same idempotency key. Without that guarantee, the editor has to weigh the risk of sending a duplicate against the risk of leaving a reader with the wrong version.</p>
 <h2 id="_6">When I'd delegate</h2>
 <p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
 <p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
