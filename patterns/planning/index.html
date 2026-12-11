@@ -675,6 +675,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#time-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One read and four minutes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1174,6 +1185,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#time-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One read and four minutes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1404,8 +1426,56 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <p>Across the two scenarios, retrying took <strong>eight reads instead of six</strong> and produced one complete report instead of none. That's the cost of one additional complete report in this example. Two handpicked cases don't tell us that half of all retries will succeed.</p>
 </details>
 <p>In the output of the second command, compare the third entry in each <code>trace</code>. The rejection reason is <code>wrong_period</code>, the queue is <code>["market"]</code>, and <code>remaining</code> is 1. The <code>partial</code> trace ends there with the stop reason <code>partial_by_choice</code>. The <code>retry</code> trace has a fourth entry. Simply lowering the limit to three would yield the same 64 deliveries, but the trace wouldn't tell us whether the executor would stop while it still had a choice.</p>
+<h2 id="time-budget">One read and four minutes</h2>
+<p>“We'll be back in three minutes,” the marketplace promises. The website has confirmed 64 June deliveries. We've rejected the archive's record of 31 deliveries in May. From this point on, we have <strong>one read and four minutes</strong> to collect data. We've already set aside time to prepare and send the report.</p>
+<p>The executor knows where to find a separate marketplace export, approved as a source for the same report. It doesn't know which month the export covers or how long the request will take. All three choices start from the same evidence.</p>
+<ul>
+<li><code>wait</code> — wait three minutes and retry the log. Reserve one minute for the request itself.</li>
+<li><code>alternative</code> — request the separate export now. Stop waiting at the deadline.</li>
+<li><code>partial</code> — send the confirmed website figures now.</li>
+</ul>
+<p>The editor can wait all four minutes but will publish only a combined total. <strong>Which option would you choose? What changes if you have only three minutes?</strong> Write down when you'd skip sending a request altogether. If the export arrives in two minutes and covers May again, can you still check the log?</p>
+<p>Run <a href="deadline.py">deadline.py</a> from the <a href="experiment.zip">example archive</a>. The program uses a virtual clock that counts whole minutes. A response that arrives exactly at the deadline still counts.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>deadline.py
+python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P6<span class="w"> </span>--minutes<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
+python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check your choice and test the deadline</summary>
+<p>The read count includes the first three requests (<code>prefix</code>), while <code>elapsed</code> measures time since the decision. With four minutes available, <code>partial</code> stops at three reads and immediately returns <code>subtotal: 64</code>, <code>total: null</code> in all three cases. The other two options spend the last read.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Wait and retry</th>
+<th>Request the export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P6</td>
+<td>4 min. June: 36. Total: 100.</td>
+<td>2 min. May again. Total unknown.</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>4 min. Still under maintenance.</td>
+<td>2 min. June: 36. Total: 100.</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>4 min. Still under maintenance.</td>
+<td>4 min. Deadline reached. No response.</td>
+</tr>
+</tbody>
+</table>
+<p>In P6 the export leaves two minutes on the clock. A retry would fit in the remaining time. It would take a fifth read, outside the budget. Now shorten the deadline to three minutes and look at <code>wait</code>. You have a read left, but by the promised recovery time you'll have zero minutes for the request. The executor rules out the retry immediately (<code>insufficient_time</code>). The <code>trace</code> of additional reads is empty.</p>
+<p>In P8 compare the export with four minutes and with five. Only the five-minute run receives the 36 June deliveries and confirms a total of 100. At four minutes the timeout leaves the export's contents unknown. The retry estimate is in the maintenance notice at <code>prefix[1].response.retry_after_minutes</code>. The <code>reason</code> field distinguishes “no response” (<code>timeout</code>) from “received figures for the wrong month” (<code>wrong_period</code>).</p>
+</details>
+<p>With three minutes to spare, I'd request the export for the editor. It's the only remaining way to get a combined total on time. For an operator who can use the website figures alone, I'd reply immediately. With four minutes, the editor has a choice. To weigh the options, I'd check how often the log recovered as promised and how often a closed export for the right month arrived within four minutes. P6, P7, and P8 look identical to the executor at the start.</p>
+<p>In production, I'd set a single deadline using a monotonic clock and check the remaining time again after waiting. If the executor wakes up late, the retry may no longer fit. Cap each request's timeout at the time left for data collection so you can still send a partial report.</p>
 <h2 id="_6">When to revise a plan</h2>
-<p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. The five teaching scenarios suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
+<p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. Scenarios P1–P5 suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
 <p>P4 illustrates a useful boundary on the planner's authority. It can change the source or action order. It can't switch the month, raise its own budget, or report a combined total based on a single channel. Even when a language model chooses the next action, those three decisions stay with the executor and the report assembler.</p>
 <p>If independent sources are all available from the start, there is another choice. Have one agent read them concurrently or assign one log to each worker. What does that change for the person reading the digest? <a href="../delegation/">Chapter 7. Delegation and parallel work</a></p>
 
