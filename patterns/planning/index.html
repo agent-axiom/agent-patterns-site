@@ -708,6 +708,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#planning-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. What would you do at 12:04?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1240,6 +1251,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#planning-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. What would you do at 12:04?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1607,6 +1629,89 @@ python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span c
 </details>
 <p>In the code, <code>dispatch</code> checks <code>calls &gt;= budget</code> before it schedules a request. An allowed dispatch increments <code>calls</code> immediately. Response handling only decides which data go into the report. If two executors can send requests in production, check the budget and reserve a read in one atomic operation before dispatch. Otherwise both executors can see the same last read and spend it twice.</p>
 <p>I'd release a reservation only after confirming the request never went out. Canceling the wait or hitting a timeout after dispatch doesn't prove the source never accepted the request. If the connection drops during dispatch and the outcome is uncertain, keep the request ID and hold the reservation until you can reconcile it.</p>
+<h2 id="planning-exercise">Exercise. What would you do at 12:04?</h2>
+<p>The editor needs the combined June total. If there's a chance of getting it on time, the editor is willing to spend the remaining reads. If the data fall short, a partial report will do as long as it spells out what's missing.</p>
+<p>The outgoing shift hands you the execution log. The website confirmed 64 June deliveries. The marketplace reported maintenance. The archive's count of 31 was for May, so the executor rejected it. At 12:03 the executor sent a retry to the marketplace log. It's now 12:04. The response is still pending. The existing status stream now puts full recovery at 12:08.</p>
+<p>You have three choices.</p>
+<ul>
+<li><code>wait</code> — wait for the response to the request already in flight.</li>
+<li><code>export</code> — request the separate export now and keep listening for the log response.</li>
+<li><code>partial</code> — stop collecting data and send the confirmed figures now.</li>
+</ul>
+<p>For this replay, the response times are given and the contents are hidden. The export takes two minutes. The table shows the total read limit and the deadline for collecting data. An answer right at that deadline counts. Time to deliver the report is already set aside.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Limit</th>
+<th>Deadline</th>
+<th>Log response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P14</td>
+<td>4</td>
+<td>12:06</td>
+<td>12:05</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>5</td>
+<td>12:06</td>
+<td>12:05</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>5</td>
+<td>12:05</td>
+<td>12:06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Write down your decision for each case before running the program.</strong> How many reads have you spent? How many remain? Which actions can you rule out, and why? What would you choose for the editor? Draft a message in case you reach the deadline with only the data you have now. Then consider what you'd change for an operator who needs to start reconciling website orders.</p>
+<p>Extract the <a href="experiment.zip">example archive</a>. The first command shows only the inputs. Times in the output are minutes since 12:00. In the second command, replace <code>wait</code> with your choice for P15. <a href="planning_exercise.py">Exercise code</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--brief
+python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P15<span class="w"> </span>--action<span class="w"> </span><span class="nb">wait</span>
+</code></pre></div>
+<details>
+<summary>Compare the three choices and check the report</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py
+python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P16<span class="w"> </span>--json
+</code></pre></div>
+<p>By 12:04 the executor has sent four requests and received three responses. The notice cost no reads. P14 has no reads left. P15 and P16 each have one. In all three cases, <code>partial</code> finishes at 12:04. The executor stops waiting for the log. The fourth read still counts.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Wait</th>
+<th>Request the export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P14</td>
+<td>12:05. Total: 100.</td>
+<td>No reads left.</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>12:05. Website only: 64.</td>
+<td>12:06. Total: 100.</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>Response would arrive late.</td>
+<td>Export would arrive late.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>P14.</strong> I'd wait for the log. A fifth read is off limits (<code>read_budget</code>), and the fourth request could still help. It does: the log confirms 36 June deliveries. I can tell the editor, “We delivered 100 orders in June: 64 through the website and 36 through the marketplace.”</p>
+<p><strong>P15.</strong> I'd request the export at 12:04. If I wait for the log first, even an immediate decision at 12:05 puts the export at 12:07. When I choose, I don't yet know that the log will report maintenance again. The fifth read buys a second chance at the total. It pays off here: the export confirms 36 deliveries exactly at 12:06. In another run the log could have returned the data first, as in P13.</p>
+<p><strong>P16.</strong> I'd reply immediately: “The website confirmed 64 June deliveries. We don't have June figures from the marketplace yet, so the combined total is unknown.” No new data can arrive by 12:05. The executor rules out waiting and never sends an export request. Even if a valid count arrives at 12:06, it wasn't part of the report at submission time.</p>
+<p>In the output of the second command, compare the <code>report</code> fields for all three choices. The executor blocked <code>wait</code> and <code>export</code> because of the deadline (<code>deadline</code>), so neither produced a report (<code>report: null</code>). With <code>partial</code> there's a report. It contains <code>subtotal: 64</code> and <code>total: null</code>.</p>
+<p>For the operator, I'd send the partial report at 12:04 in all three cases. It already contains everything needed to reconcile website orders. To apply this choice to another task, ask the recipient what decision they can make with the data in hand and which missing facts are worth waiting for.</p>
+</details>
 <h2 id="_6">When to revise a plan</h2>
 <p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. Scenarios P1–P5 suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
 <p>P4 illustrates a useful boundary on the planner's authority. It can change the source or action order. It can't switch the month, raise its own budget, or report a combined total based on a single channel. Even when a language model chooses the next action, those three decisions stay with the executor and the report assembler.</p>
