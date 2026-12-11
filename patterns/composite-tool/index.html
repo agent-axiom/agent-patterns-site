@@ -641,6 +641,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#snapshot-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A late row with a different snapshot date
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1168,6 +1179,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#snapshot-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A late row with a different snapshot date
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1448,6 +1470,55 @@ python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case
 <details>
 <summary>Check the rates when there are zero returns</summary>
 <p>The marketplace rate is 0 / 20 → 0%. Its 20 deliveries are added to the 80 website deliveries. The overall rate is 4 / 100 → 4%.</p>
+</details>
+<h3 id="snapshot-alignment">A late row with a different snapshot date</h3>
+<p>Continue the February report for all channels. The website has 4 returns out of 80 deliveries as of May 15. The marketplace row arrives on May 22. It has 7 returns out of 20 deliveries and a snapshot date of May 22. The report still calls for the May 15 snapshot.</p>
+<p>The delivery month and metric definition <code>v1</code> match across both rows. The snapshot date sets the last day of returns counted. The receipt date records when the row became available for the report. A row received on May 22 can contain an earlier snapshot.</p>
+<p>Compare two branches. <code>unchecked</code> adds the numerators and denominators from the channels it receives without checking snapshot dates. <code>checked</code> compares each row's snapshot date with the requested report date. If the dates match, the tool uses the same channel coverage check and rate calculation.</p>
+<ol>
+<li>Calculate what <code>unchecked</code> returns for the two different snapshots. Could you assign a May 15 or May 22 snapshot date to that result?</li>
+<li>Predict the result from <code>checked</code> and name the row you would request again.</li>
+<li>Now suppose the marketplace row arrives on May 22 with a May 15 snapshot. It contains 6 returns out of 20 deliveries. How does this change the checked result?</li>
+</ol>
+<p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run uses two different snapshot dates. The second uses a late row for the requested date. <a href="experiment.zip">Chapter archive</a> · <a href="snapshot_dates.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--json
+python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>same-snapshot<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the snapshot dates and calculations</summary>
+<table>
+<thead>
+<tr>
+<th>Rows for the May 15 report</th>
+<th>Add without checking</th>
+<th>Check against the request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website as of May 15, marketplace as of May 22</td>
+<td>11 / 100 → 11%</td>
+<td>Overall rate unavailable. Request May 15 from the marketplace</td>
+</tr>
+<tr>
+<td>Both as of May 15, marketplace row received May 22</td>
+<td>10 / 100 → 10%</td>
+<td>10 / 100 → 10%</td>
+</tr>
+</tbody>
+</table>
+<p>In the first run, adding 4 and 7 gives 11 returns. The sum is arithmetically correct for the rows supplied. The rows have different cutoff dates, so the <code>unchecked</code> result has <code>snapshot</code> set to <code>null</code>. The <code>checked</code> branch returns <code>snapshot_mismatch</code>, lists the marketplace in <code>mismatched_channels</code>, and leaves <code>overall</code> empty. To inspect the discrepancy, compare <code>requested_snapshot</code> with <code>snapshot</code> and <code>received_on</code> in <code>rows</code>.</p>
+<p>The condition <code>row.get("snapshot") != requested_snapshot</code> flags rows with a different snapshot date. The receipt date stays in the record.</p>
+<p>In the second run, both rows describe the same snapshot. The marketplace row is eligible even though it arrived a week later. The combined result uses 4 plus 6 returns out of 100 deliveries.</p>
+<p>For the original report, request the missing row with the same delivery period, definition <code>v1</code>, and May 15 cutoff. If the analyst wants to refresh the report, record the new cutoff and obtain both rows as of that date. The three fields and the source counts let a caller verify the total.</p>
+</details>
+<p><strong>Try two rows with the new cutoff.</strong> The website also has a May 22 update with 5 returns out of 80 deliveries. The marketplace still has 7 out of 20 as of May 22. First keep the request for May 15. Then explicitly change it to May 22. Predict when <code>checked</code> will return a rate.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>wrong-snapshot<span class="w"> </span>--json
+python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>new-snapshot<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the new snapshot against the requested date</summary>
+<p>In both runs, <code>unchecked</code> gives 12 / 100 → 12% as of May 22. For the May 15 request, <code>checked</code> lists both channels in <code>mismatched_channels</code> and leaves the total empty. For the May 22 request, both branches return 12%. Matching row dates make the counts comparable, and checking the requested date determines whether the total belongs in this report.</p>
 </details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
