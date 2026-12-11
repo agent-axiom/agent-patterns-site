@@ -686,6 +686,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plan-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recovery estimate changes while the executor waits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1196,6 +1207,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plan-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recovery estimate changes while the executor waits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1474,6 +1496,57 @@ python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span cl
 </details>
 <p>With three minutes to spare, I'd request the export for the editor. It's the only remaining way to get a combined total on time. For an operator who can use the website figures alone, I'd reply immediately. With four minutes, the editor has a choice. To weigh the options, I'd check how often the log recovered as promised and how often a closed export for the right month arrived within four minutes. P6, P7, and P8 look identical to the executor at the start.</p>
 <p>In production, I'd set a single deadline using a monotonic clock and check the remaining time again after waiting. If the executor wakes up late, the retry may no longer fit. Cap each request's timeout at the time left for data collection so you can still send a partial report.</p>
+<h2 id="plan-update">The recovery estimate changes while the executor waits</h2>
+<p>At 12:00 we rejected the archive's record of 31 deliveries in May. We have confirmed only the website's 64 June deliveries. The executor plans to retry the marketplace log at 12:03. The request takes one minute, and data collection must end by 12:04. We've already set aside time to send the report.</p>
+<p>At 12:01 a notice arrives. The marketplace now expects service to resume at 12:06. The notice comes over an existing status stream. The executor still has <strong>one</strong> read left. The <code>keep</code> policy sticks to the original schedule. The <code>revise</code> policy checks whether a retry at the new recovery time would still finish by the deadline. If so, it reschedules the timer. Otherwise it requests the separate export immediately.</p>
+<p>Suppose the export takes two minutes to arrive. The executor doesn't know that in advance. <strong>Would the export arrive in time if the notice came at 12:01? What if the notice arrived at 12:03, just as the timer fired?</strong> In the second case, process the notice first. Write down which source gets the fourth request and whether you can report a combined total. Then allow one extra minute and predict which result will change.</p>
+<p>Run <a href="plan_update.py">plan_update.py</a> from the <a href="experiment.zip">example archive</a>. On the virtual clock, 12:00 is minute 0. The new recovery estimate is minute 6 from that starting point. The deadlines in the commands are also relative to minute 0.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>plan_update.py
+python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P9<span class="w"> </span>--minutes<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare the schedule with the outcome</summary>
+<p>In the first run, data collection ends by 12:04. With fewer than four minutes, both policies return a partial report immediately because the original retry already falls outside the deadline. The previous experiment covers requesting the export at the start. Each policy uses four reads, including the three before the wait.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Keep the plan</th>
+<th>Revise the plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P9, 12:01</td>
+<td>At 12:04 the log reports maintenance.</td>
+<td>At 12:03 the export confirms 36. Total: 100.</td>
+</tr>
+<tr>
+<td>P10, 12:03</td>
+<td>At 12:04 maintenance continues.</td>
+<td>At 12:04 the export request times out.</td>
+</tr>
+<tr>
+<td>P11, none</td>
+<td>At 12:04 the log confirms 36. Total: 100.</td>
+<td>Same request, same total.</td>
+</tr>
+</tbody>
+</table>
+<p>Find these two lines in the <code>revise</code> trace for P9:</p>
+<div class="highlight"><pre><span></span><code>t=1 notice: retry at t=6
+t=1..3 read export
+</code></pre></div>
+<p>The first line records the new estimate. The second shows the only read. In P9 the executor revises the plan two minutes before the timer fires. If the program simply sleeps until 12:03 and only then checks for notices, it loses those two minutes. That puts it in the same position as P10: one minute left for the export. Both policies in P10 can confirm only the website's 64 deliveries. The combined total is unknown (<code>total: null</code>). The log reported ongoing maintenance (<code>maintenance</code>), whereas the export request got no response (<code>timeout</code>). A timeout tells us nothing about the month or the delivery count.</p>
+<p>The second command gives P10 until 12:05. The export arrives exactly on time: 64 + 36 = 100. The third command gives P9 until 12:07. The executor reschedules the retry for 12:06 and gets 36 from the log a minute later. Adding six minutes to the notice's arrival time would put recovery at 12:07. The planner would mistakenly rule out the retry.</p>
+</details>
+<p>I'd have the executor listen for status updates while the timer is running. If they coincide, I'd first check that the notice refers to this source and the current maintenance window and that its version is newer than the last one accepted. Then I'd replace the scheduled step and cancel the old timer. Have the dispatcher check that the step is still current and reserve the last read before sending it. A timer callback may already be queued when the plan changes.</p>
+<p>For <code>P9 revise</code>, the output shows when the notice arrived and when the export was read.</p>
+<div class="highlight"><pre><span></span><code>    t=1 notice: retry at t=6
+    t=1..3 read export
+</code></pre></div>
+<p>In <code>trace</code>, compare the <code>notice</code> event with the <code>read</code> that follows. The first records when the update arrived and the new estimate. The second records the source that was actually called, its timing, and its outcome. Keep the original <code>retry_after_minutes</code> from <code>prefix</code> when you log the revision. That lets you check whether the executor revised the plan in time and whether the change helped the report. If you have to poll for status, count the poll against the budget. With the same limit, it could consume the last read before you ask for any data.</p>
 <h2 id="_6">When to revise a plan</h2>
 <p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. Scenarios P1–P5 suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
 <p>P4 illustrates a useful boundary on the planner's authority. It can change the source or action order. It can't switch the month, raise its own budget, or report a combined total based on a single channel. Even when a language model chooses the next action, those three decisions stay with the executor and the report assembler.</p>
