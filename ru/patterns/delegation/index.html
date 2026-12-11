@@ -675,6 +675,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поправка пришла после публикации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1118,6 +1129,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#late-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поправка пришла после публикации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1298,8 +1320,9 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">web</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">source</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]</span> <span class="k">if</span> <span class="n">source</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"web"</span><span class="p">)</span>
+<span class="n">src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">web</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"web"</span><span class="p">)</span>
 <span class="n">web</span><span class="p">[</span><span class="s2">"delay_ms"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">200</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"slower-web.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
@@ -1307,9 +1330,52 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>slower_web.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked
 </code></pre></div>
 <p>Расчётное ожидание станет <strong>360 / 200 / 200 мс</strong>. Все четыре оценки качества останутся прежними. Если для вашей системы такая замена меняет сводку, проверьте, дождался ли сборщик последнего источника и по какому признаку он связывает поправку с изменением.</p>
+<h2 id="late-correction">Поправка пришла после публикации</h2>
+<p>Вернёмся к исходному R2 из <code>data.json</code>. Увеличим задержку журнала эксплуатации с 40 до 200 мс. Все три чтения начинаются одновременно. Журнал веб-интерфейса приходит через 80 мс, журнал API через 120 мс, журнал эксплуатации через 200 мс. Как только журнал приходит, сборщик получает все его записи, включая поправки к чужим изменениям.</p>
+<p>Редактору предлагают выпускать дайджест через 120 мс. Одну версию фиксируем на этой отметке. Вторую собираем, дождавшись всех журналов. Ответ ровно на границе входит в сводку. Поздние ответы не меняют уже отправленный текст.</p>
+<p><strong>Что можно сообщить магазинам на отметке 120 мс?</strong> Напишите короткую предварительную сводку. Затем предскажите, сколько журналов успеет получить сборщик и сколько из трёх строк пройдёт проверку, если перенести границу на 200 мс. Понадобится ли ещё одно чтение?</p>
+<p>Запустите <a href="late_correction.py">late_correction.py</a> из <a href="experiment.zip">архива примеров</a>. Программа воспроизводит расписание по заданным задержкам без сетевых запросов.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py
+python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutoff-ms<span class="w"> </span><span class="m">200</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить строки дайджеста и их основания</summary>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th>120 мс</th>
+<th>200 мс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Начато чтений</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Получено журналов</td>
+<td>2 из 3</td>
+<td>3 из 3</td>
+</tr>
+<tr>
+<td>Верных строк</td>
+<td>1 из 3</td>
+<td>3 из 3</td>
+</tr>
+</tbody>
+</table>
+<p>В первой строке вывода сопоставьте <code>logs=2/3</code> и <code>correct=1/3</code>. Через 120 мс сборщик уже получил два журнала, но проверку по итоговому эталону проходит только строка WEB-12 о дате формирования выгрузки. Строка API-41 обещает экспорт всем магазинам. Срока хранения в сводке пока нет. Одна строка неверна, другая отсутствует.</p>
+<p>Я бы показал черновик с открытыми вопросами. «Предварительно. На странице выгрузок появилась дата формирования [WEB-12]. Ждём журнал эксплуатации, чтобы уточнить, каким магазинам доступен экспорт и сколько хранится выгрузка». Если просто пометить обещание «всем магазинам» как предварительное, служба поддержки всё равно может посоветовать магазину искать функцию, которая ему недоступна.</p>
+<p>На отметке 200 мс OPS-18 добавляет срок хранения в семь суток. OPS-19 уточняет доступность экспорта. «Экспорт заказов доступен только пилотной группе магазинов [API-41, OPS-19]». Во второй команде обе версии совпадают: ответ эксплуатации пришёл ровно к сроку. Ожидание последнего журнала добавляет <strong>80 мс</strong> по расписанию модели. В обоих вариантах начаты одни и те же три чтения.</p>
+</details>
+<p>При отборе «только свои поправки» редактор получил все три сообщения. В выдержке эксплуатации была OPS-18, а OPS-19 потерялась при передаче. Здесь к 120 мс нет даже OPS-18: журнал ещё не пришёл. Прежде чем менять инструкцию исполнителю, проверьте, какие источники сборщик успел учесть к моменту публикации.</p>
+<p>Для итогового выпуска я бы сверял список обязательных журналов со списком полученных и применял поправки ко всей сводке. Получить пустой журнал и не дождаться ответа — разные исходы. Если срок истёк, а журнал ещё в пути, можно показать черновик с явными пропусками. Когда журнал придёт, пересоберите и замените черновик. Если прежний текст уже разослан, отправьте исправление тем же читателям.</p>
 <h2 id="_6">Когда я бы делегировал</h2>
 <p>Для трёх коротких журналов я бы оставил одного редактора с параллельным чтением. Он видит ограничения запуска, никому не пересылает материал и ждёт столько же, сколько три исполнителя. Делегирование становится интереснее, если в каждом журнале сотни строк и для отбора требуется знание своего компонента. Тогда я бы отдельно измерил, сколько пришлось прочитать редактору после отбора и сколько межкомандных поправок дошло до дайджеста. Проверку начал бы с пары вроде API-41 и OPS-19: у потерянной связи здесь есть имя.</p>
 <p>В этой главе мы заранее знали, какую строку признать верной. Что делать с готовой сводкой, когда нужно проверить и число, и объяснение его изменения, разберём на примере возвратов. <a href="../verification/">Глава 8. Проверка и доработка ответа</a></p>
