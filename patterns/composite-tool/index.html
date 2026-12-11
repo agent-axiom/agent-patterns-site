@@ -652,6 +652,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#definition-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One snapshot date and different metric versions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1190,6 +1201,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#definition-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One snapshot date and different metric versions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1519,6 +1541,53 @@ python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<s
 <details>
 <summary>Check the new snapshot against the requested date</summary>
 <p>In both runs, <code>unchecked</code> gives 12 / 100 → 12% as of May 22. For the May 15 request, <code>checked</code> lists both channels in <code>mismatched_channels</code> and leaves the total empty. For the May 22 request, both branches return 12%. Matching row dates make the counts comparable, and checking the requested date determines whether the total belongs in this report.</p>
+</details>
+<h3 id="definition-versions">One snapshot date and different metric versions</h3>
+<p>Both rows now cover February deliveries at the May 15 snapshot. The rule for counting returns has changed. Under <code>v1</code>, an order contributes to the numerator if at least one return was registered by the cutoff. Under <code>v2</code>, at least one return must have been completed by then. Both definitions count an order at most once. The denominator still includes all orders delivered in February, and the tool returns the same <code>returned</code> and <code>delivered</code> fields and the same <code>%</code> unit.</p>
+<p>The analyst requests a <code>v1</code> report. Under <code>v1</code>, 4 of the website's 80 deliveries had a registered return. Under <code>v2</code>, 4 of the marketplace's 20 deliveries had a completed return. The <code>unchecked</code> branch adds the counts immediately. The <code>checked</code> branch first compares each row's <code>version</code> with the requested version. When the check passes, it uses the same calculation.</p>
+<ol>
+<li>Calculate the overall rate without checking. Which definition could you put alongside that figure?</li>
+<li>Predict which channel prevents <code>checked</code> from returning a total. Which row would you request to finish the <code>v1</code> report?</li>
+<li>Suppose the marketplace sends 6 out of 20 under <code>v1</code>. What rate will both branches return?</li>
+</ol>
+<p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run uses two different definitions. In the second, both rows use <code>v1</code>. <a href="experiment.zip">Chapter archive</a> · <a href="metric_versions.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--json
+python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>same-version<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the definition and overall rate</summary>
+<table>
+<thead>
+<tr>
+<th>Rows for the <code>v1</code> report</th>
+<th>Add without checking</th>
+<th>Check against the request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website <code>v1</code>, marketplace <code>v2</code></td>
+<td>8 / 100 → 8%</td>
+<td>Overall rate unavailable. Request the marketplace row under <code>v1</code></td>
+</tr>
+<tr>
+<td>Both channels <code>v1</code></td>
+<td>10 / 100 → 10%</td>
+<td>10 / 100 → 10%</td>
+</tr>
+</tbody>
+</table>
+<p>In the first run, the numerator of 8 combines counts built from two different criteria. The rows have no shared version, so <code>unchecked.version</code> is <code>null</code>. The condition <code>row.get("version") != requested_version</code> flags the marketplace row. The <code>checked</code> branch returns <code>definition_mismatch</code>, lists the channel in <code>mismatched_channels</code>, and leaves <code>overall</code> empty.</p>
+<p>With both rows under <code>v1</code>, the tool adds 4 and 6 orders with returns. You can now reproduce the overall rate of 10% using the same rule for both channels. To diagnose the first run, compare <code>requested_version</code> with each row's <code>version</code> in <code>rows</code>. The delivery month and snapshot date are the same in both runs.</p>
+<p>A count of orders with a registered return cannot tell you how many orders meet the completed-return criterion. Renaming a field or changing its version label leaves the old count in place. To switch definitions, request both channel rows under the intended rule or recalculate them from events with order IDs and the dates when returns were registered and completed.</p>
+</details>
+<p><strong>Try two rows under the new version.</strong> The website sends 3 out of 80 under <code>v2</code> and the marketplace sends 4 out of 20 under <code>v2</code>. First keep the request for <code>v1</code>. Then explicitly request <code>v2</code>. Predict when <code>checked</code> will return a rate.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>wrong-version<span class="w"> </span>--json
+python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>new-version<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the report version against the request</summary>
+<p>In both runs, <code>unchecked</code> gives 7 / 100 → 7% under <code>v2</code>. With a <code>v1</code> request, both rows appear in <code>mismatched_channels</code>. With a <code>v2</code> request, those same rows give a checked result of 7%. A shared version makes the two counts comparable under one rule. The version in the request determines whether the total answers the analyst's question.</p>
 </details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
