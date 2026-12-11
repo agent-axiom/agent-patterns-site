@@ -26,6 +26,7 @@ STOP_REASONS = {
     "complete": "подтверждены оба канала",
     "budget": "исчерпан бюджет чтений",
     "plan_exhausted": "исчерпаны разрешённые шаги",
+    "partial_by_choice": "решили вернуть частичный отчёт без повтора",
 }
 
 
@@ -95,7 +96,7 @@ def assemble(accepted):
     }
 
 
-def run(strategy, period, budget, read):
+def run(strategy, period, budget, read, *, stop_on_stale=False):
     if budget not in (2, 3, 4):
         raise ValueError("Лимит чтений должен быть равен 2, 3 или 4")
     if strategy not in STRATEGY_NAMES:
@@ -127,11 +128,22 @@ def run(strategy, period, budget, read):
                 "remaining": budget - len(trace) - 1,
             }
         )
+        if (
+            stop_on_stale
+            and source == "archive"
+            and reason == "wrong_period"
+            and "shop" in accepted
+            and queue == ["market"]
+            and len(trace) < budget
+        ):
+            break
     report = assemble(accepted)
     if report["status"] == "full":
         stop = "complete"
     elif not queue:
         stop = "plan_exhausted"
+    elif len(trace) < budget:
+        stop = "partial_by_choice"
     else:
         stop = "budget"
     return {

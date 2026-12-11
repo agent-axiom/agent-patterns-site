@@ -664,6 +664,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архив устарел. На что потратить последнее чтение?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1152,6 +1163,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архив устарел. На что потратить последнее чтение?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1328,21 +1350,60 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">scenarios</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"scenarios.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">scenarios</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"P5"</span><span class="p">)</span>
+<span class="n">src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"scenarios.json"</span><span class="p">)</span>
+<span class="n">scenarios</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">cases</span> <span class="o">=</span> <span class="n">scenarios</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span>
+<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cases</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"P5"</span><span class="p">)</span>
 <span class="k">case</span><span class="p">[</span><span class="s2">"market"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"timeout"</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"p5-timeout.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">scenarios</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
 <p>В выводе найдите строку третьего чтения у каждой стратегии и сравните с тем, что записали.</p>
 <details>
 <summary>Сверить прогноз с разбором P5</summary>
 <p>В выводе обеих стратегий третье чтение помечено <code>3. маркетплейс</code>. Фиксированный план сохранил исходный порядок. Для плана с пересмотром решающим был тайм-аут на втором чтении. При таком сигнале планировщик оставляет повтор перед архивом. Повторный запрос возвращает 36 июньских доставок, и обе стратегии подтверждают общий итог <strong>64 + 36 = 100</strong>. Архив остался непрочитанным.</p>
 </details>
+<h2 id="last-read">Архив устарел. На что потратить последнее чтение?</h2>
+<p>Вернёмся к исходному <code>scenarios.json</code>. Теперь у исполнителя четыре чтения. Первые три он уже потратил: сайт подтвердил 64 доставки за июнь, маркетплейс сообщил о техработах, архив вернул 31 доставку за май. В очереди остался один шаг — снова запросить журнал маркетплейса.</p>
+<p>Представьте, что оператор сверяет заказы сайта и готов принять неполный отчёт прямо сейчас. А для месячного обзора редактору нужна сумма по двум каналам, и он готов подождать ещё один запрос. <strong>Кому вы ответите сразу, а для кого потратите последнее чтение?</strong> Запишите текст ответа на случай, если техработы продолжаются.</p>
+<p>Проверьте решение на P4 и P5. В обоих случаях первые три ответа совпадают. Поэтому правило «повторить в P5, остановиться в P4» потребовало бы знать ответ на четвёртый запрос до его отправки.</p>
+<p>В папке с <a href="experiment.zip">распакованным примером</a> запустите <a href="last_read.py">last_read.py</a>. Программа дважды проходит один и тот же сценарий с начала. Вариант <code>retry</code> выполняет оставшийся шаг, а <code>partial</code> разрешает исполнителю остановиться после отклонения майской записи. У обоих один и тот же лимит.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
+python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить решение и расход чтений</summary>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Сценарий</span></th>
+<th>Повторить запрос</th>
+<th>Ответить сразу</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P4</td>
+<td>4 чтения. Снова техработы. Известны только 64 доставки сайта.</td>
+<td>3 чтения. Только сайт: 64.</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>4 чтения. Маркетплейс подтвердил 36. Всего 100.</td>
+<td>3 чтения. Только сайт: 64.</td>
+</tr>
+</tbody>
+</table>
+<p>Оператору я бы ответил после третьего чтения: «В июне через сайт доставили 64 заказа. По маркетплейсу есть данные только за май. Общий итог за июнь пока неизвестен». В отчёте это <code>subtotal: 64</code> и <code>total: null</code>. Оператор уже может начать сверку.</p>
+<p>Для обзора я бы повторил запрос. В P5 теперь есть что отправить редактору: «В июне доставили 100 заказов: 64 через сайт и 36 через маркетплейс». В P4 после повтора придётся сообщить о тех же 64 доставках и отложить публикацию общего итога.</p>
+<p>На два сценария повтор потребовал <strong>восьми чтений вместо шести</strong> и дал один полный отчёт вместо нуля. Это цена одного дополнительного полного отчёта в нашем примере. По двум специально подобранным случаям нельзя заключить, что каждый второй повтор будет успешным.</p>
+</details>
+<p>В выводе второй команды сопоставьте третьи записи <code>trace</code> у обоих вариантов. Причина отказа — <code>wrong_period</code>, в очереди <code>["market"]</code>, остаток <code>remaining</code> равен 1. У <code>partial</code> на этом журнал заканчивается с пометкой <code>partial_by_choice</code>. У <code>retry</code> есть четвёртая запись. Если бы мы просто снизили лимит до трёх, то получили бы те же 64 доставки, но по журналу так и не узнали бы, готов ли исполнитель остановиться, пока у него ещё есть выбор.</p>
 <h2 id="_6">Когда пересматривать план</h2>
 <p>Я бы начал с фиксированной очереди, если сбои похожи и один повтор обычно укладывается в срок. Её легко объяснить по журналу. Добавлять пересмотр стоит там, где конкретный сигнал действительно помогает выбрать между действиями. Для нашего отчёта я бы проверил по журналам, как часто после тайм-аута помогал повтор и как часто во время техработ в архиве уже лежал закрытый отчёт за нужный месяц. Пять учебных сценариев подсказывают, какие случаи различать. Частоту каждого случая можно оценить по рабочим журналам.</p>
 <p>Полезная граница полномочий планировщика видна в P4. Он вправе поменять источник и порядок действий. Подменить месяц, увеличить себе бюджет или объявить общий итог по одному каналу он не может. Даже если следующий шаг выбирает языковая модель, эти три решения остаются у исполнителя и сборщика отчёта.</p>
