@@ -613,6 +613,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#partial-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When only the end date is known
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1168,6 +1179,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#partial-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When only the end date is known
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1431,6 +1453,66 @@ python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<
 <p>If no interval overlaps or options tie for first place, <code>closest</code> leaves the report empty. In the two runs above, both branches calculate one report. To catch a substituted period, compare both report endpoints with the user's reply. The output records this check in <code>matches_requested</code>. In the control case, the dates and the order count both match.</p>
 <p>“The week” selects an option from the question. “From March 12 through March 18” supplies dates for the calculation. If your service can only report on the offered periods, state that limit and ask the user to choose one of the available intervals. The overlap can help you choose which option to suggest in that question.</p>
 </details>
+<h3 id="partial-dates">When only the end date is known</h3>
+<p>The user replies on March 23 to the question from March 16 with “Through March 18.” The reply gives the last day of the report, March 18 inclusive. The start date is still unknown. “The week” would select an offered interval. Here the assistant needs to keep the known endpoint and decide how to get the other one.</p>
+<p>Compare two branches after this reply.</p>
+<ul>
+<li><code>ask</code> asks for the start date and waits for an answer.</li>
+<li><code>assume</code> takes March 9, the first day of the previously offered week, and calculates a provisional report immediately. The draft states where March 9 came from. The report becomes final once the user supplies a start date.</li>
+</ul>
+<p>Both branches use the same order log. In each scenario they receive the same prepared follow-up. In the first branch it answers the question. In the second the user confirms or corrects the start date after seeing the draft. The last scenario has no follow-up.</p>
+<ol>
+<li>Write a short question in response to “Through March 18.” What information has the user already supplied?</li>
+<li>Predict the dates, order count, and number of calculations if the next message is “From March 12.” What will each branch show before that message?</li>
+<li>Repeat your prediction for “From March 9” and for no reply. In which of these cases can you use the count as final?</li>
+</ol>
+<p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first command shows all three scenarios. The second runs only the case with no reply. <a href="experiment.zip">Chapter archive</a> · <a href="partial_dates.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--json
+python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<span class="w"> </span>silent<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the question, draft, and calculation counts</summary>
+<p>A short question is enough. “What date should I start from? I’ll include March 18.” The user only needs to supply one date. The assumption branch shows a provisional report for March 9–18. Four orders on March 9, two on March 15, and eight on March 16 make 14. Both branches keep March 18 as the end date.</p>
+<table>
+<thead>
+<tr>
+<th>Follow-up</th>
+<th>Ask for the start date (<code>ask</code>)</th>
+<th>Produce a draft (<code>assume</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“From March 12”</td>
+<td>Final report for March 12–18, 10 orders. One calculation</td>
+<td>14 orders in the draft, then 10 for March 12–18. Two calculations</td>
+</tr>
+<tr>
+<td>“From March 9”</td>
+<td>Final report for March 9–18, 14 orders. One calculation</td>
+<td>The same calculation becomes final. One calculation</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>Wait for the start date. Zero calculations</td>
+<td>Draft remains March 9–18. One calculation</td>
+</tr>
+</tbody>
+</table>
+<p>When the user says March 12, the report drops the four orders from March 9. When the user confirms March 9, the draft already covers the agreed dates, and the total can be reused. With no reply, both branches leave <code>final</code> empty. The <code>ask</code> branch has status <code>waiting_for_start</code>, and the <code>assume</code> branch has status <code>draft_only</code>.</p>
+<p>The draft and final report use the same fixed log. The code reuses the draft calculation when the user confirms the assumed start date.</p>
+<div class="highlight"><pre><span></span><code><span class="n">draft</span> <span class="o">=</span> <span class="n">report_for_interval</span><span class="p">(</span><span class="s2">"custom"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">daily_orders</span><span class="p">)</span>
+<span class="n">final</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">calculations</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">if</span> <span class="n">follow_up</span> <span class="o">==</span> <span class="n">start</span><span class="p">:</span>
+    <span class="n">final</span> <span class="o">=</span> <span class="n">draft</span>
+<span class="k">elif</span> <span class="n">follow_up</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">final</span> <span class="o">=</span> <span class="n">report_for_interval</span><span class="p">(</span><span class="s2">"custom"</span><span class="p">,</span> <span class="n">follow_up</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">daily_orders</span><span class="p">)</span>
+    <span class="n">calculations</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div>
+<p>Compare <code>questions</code> and <code>calculations</code> for each branch. The counters cover what happens after “Through March 18.” Asking adds one question. Producing the draft calculates straight away and costs another calculation if the start date changes. Check <code>draft</code> separately from <code>final</code>. When the user does not reply, 14 is available to inspect, and the start date for that number remains an assumption.</p>
+</details>
+<p><strong>Apply the same approach to your report.</strong> The user writes “Through March 18, retail only.” Write a clarifying question and list what the assistant needs to keep while waiting. Check whether the next step can start calculating as soon as the user supplies a start date.</p>
 <h2 id="_6">When it's worth asking</h2>
 <p>Start with what the system already knows. It can put the agreed dates next to the count and produce a report immediately. For these five requests, the rule “ask only when the cadence is unknown” removes the questions in R1 and R2. That leaves three questions, four correct reports, and one pending request.</p>
 <p>When two periods are plausible, the decision depends on how the result will be used. If an analyst reviews the draft with the assistant, an explicit assumption can be convenient. The dates are visible and recalculation is inexpensive. If the count will go into a distribution before the manager reads it, one short question may save a correction for everyone who gets the report.</p>
