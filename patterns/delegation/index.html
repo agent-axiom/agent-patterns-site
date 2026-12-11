@@ -719,6 +719,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#same-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long does the channel remember a key?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1206,6 +1217,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#same-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long does the channel remember a key?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1581,6 +1603,44 @@ python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<
 <p>In the output of the second command, follow attempt <code>C-1</code> in <code>reconcile.trace</code>. After the <code>lookup</code> event, the status is still <code>unknown</code>. The editor can record “Delivery to C unknown. Retry deferred” (<code>hold</code>). Only the evaluation data in <code>measurement</code> tell us that C received zero copies. Under <code>immediate</code>, the receipt is for the new attempt, <code>C-2</code>. It tells us nothing about <code>C-1</code>.</p>
 </details>
 <p>Decide when to revisit a deferred send and who will make the call if time runs out. A status lookup that times out or returns “not found” doesn't by itself establish that delivery failed. While there's time, check again using the original attempt ID. If you can't wait, check whether the channel will still deduplicate a resend with the same idempotency key. Without that guarantee, the editor has to weigh the risk of sending a duplicate against the risk of leaving a reader with the wrong version.</p>
+<h2 id="same-key">How long does the channel remember a key?</h2>
+<p>The receipt for attempt <code>C-1</code> never arrived. The status lookup also returned “unknown.” This time, before sending the notice, the editor saved an idempotency key for correction <code>R2:v1:v2:API-41</code> and recipient C.</p>
+<p>Here are the rules of our simulated channel. As soon as it accepts a message, it delivers one copy. For that recipient and key, it stores the text and a receipt with a delivery ID. A retry with the same text and key returns the stored receipt if fewer than ten minutes have passed since acceptance. At exactly ten minutes the record expires.</p>
+<p>In K1 the channel accepted the notice at minute zero, but the receipt was lost. In K2 the channel never accepted the notice. The editor can't tell which happened. Five minutes later the editor makes a second attempt, <code>C-2</code>. The recipient and text stay the same. The <code>same_key</code> policy reuses the saved key, while <code>new_key</code> generates a fresh one.</p>
+<p><strong>How many copies will C receive in each case?</strong> Predict when the two attempts will share a delivery ID. Move the retry from minute five to minute ten. Which predictions change?</p>
+<p>Run <a href="same_key.py">same_key.py</a> from the <a href="experiment.zip">example archive</a>. The program uses a virtual clock. It makes no network requests and needs no additional reads of the release logs.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>same_key.py
+python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span class="w"> </span>K1<span class="w"> </span>--minutes<span class="w"> </span><span class="m">10</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the copies and delivery IDs</summary>
+<p>The table counts copies delivered to C across both attempts.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Retry after 5 minutes</th>
+<th>Retry after 10 minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>1 with the same key, 2 with a new key</td>
+<td>2 with either key</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>1 with either key</td>
+<td>1 with either key</td>
+</tr>
+</tbody>
+</table>
+<p>In K1 after five minutes, the channel recognizes the original key. Attempt <code>C-2</code> returns the stored receipt for delivery <code>D1</code> (<code>replayed D1</code>). There's no second copy. With a fresh key, the channel records another delivery of the same correction (<code>accepted D2</code>).</p>
+<p>In K2 the channel stored no key on the first attempt. Whichever key the editor supplies on the second attempt, C gets a first copy.</p>
+<p>In the second run, compare the <code>initial</code> and <code>resend</code> events in <code>same_key.trace</code>. They share a <code>correction_id</code> and a <code>key</code>, while the <code>attempt_id</code> changes from <code>C-1</code> to <code>C-2</code>. The <code>receipt</code> event shows delivery ID <code>D2</code>. The original delivery ID, <code>D1</code>, appears only in the simulator's <code>measurement</code>. The channel has forgotten the first send even though C still has the first copy.</p>
+</details>
+<p>Before automating retries, check the scope of the service's keys, when the retention period starts, and what happens if the same key arrives with different text. If you change the correction itself, issue a new version. If the key has expired and the first attempt's outcome is unknown, I'd hold the retry and check the delivery history. Also check what the receipt confirms. In this example it confirms delivery. In production it may mean only that the message entered a queue.</p>
 <h2 id="_6">When I'd delegate</h2>
 <p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
 <p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
