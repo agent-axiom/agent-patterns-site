@@ -641,6 +641,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. A draft and a distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1218,6 +1229,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. A draft and a distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1597,6 +1619,150 @@ python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<s
 <p>In <code>correct_end</code>, both reports show zero orders. Compare <code>report.start</code> and <code>report.end</code> to catch the error. The <code>swap</code> branch is graded as a <code>mismatch</code> because its range differs from the one the user specified. With no reply it is <code>unconfirmed</code>, since the example has no answer to check the assumption against.</p>
 </details>
 <p><strong>Test the rule in your own interface.</strong> In a calendar, two clicks might mark the endpoints in either order. Sorting then fits the input design. In this conversation, “start on” and “through” already assign roles. If the dates conflict in those roles, what question lets you proceed?</p>
+<h2 id="chapter-exercise">Final exercise. A draft and a distribution</h2>
+<p>On Monday, March 16, the user again asks for a report “for the previous period.” The assistant knows where the result will go. A private draft is visible to an analyst who can check the dates before using the number. A report for distribution goes to the next step at a deadline. The example represents that step with the status <code>ready_to_send</code>. Both strategies use the same request date, deadline, and order log.</p>
+<p><strong>Use an explicit assumption in all cases (<code>assume</code>).</strong> When an agreed reporting schedule specifies the period, the assistant uses it. Otherwise it counts February and states that it chose February by default. It recalculates if a correction arrives before the deadline. This strategy also marks a report based on a stated assumption as ready for distribution.</p>
+<p><strong>Choose based on the destination (<code>by_destination</code>).</strong> A draft follows the same procedure. Before distribution, if the reporting schedule is unknown, the assistant asks “Should I use the week of March 9–15 or the month of February 1–28?” If the deadline passes without a reply, the request stays open. With an agreed reporting schedule, the assistant can calculate immediately and show the dates.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Destination</th>
+<th>Schedule</th>
+<th>What the user wants</th>
+<th>Replies by deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Draft</td>
+<td>None</td>
+<td>Week</td>
+<td>No</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Distribution</td>
+<td>None</td>
+<td>Week</td>
+<td>No</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Distribution</td>
+<td>None</td>
+<td>Week</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Distribution</td>
+<td>Monthly</td>
+<td>Month</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The assistant receives the destination and reporting schedule from the table. The last two specify the user's behavior and the expected result for evaluation. In D3, for instance, the user gives the intended period when asked or corrects the dates on seeing February. The strategy learns the selected period from a reply or the agreed schedule. D1 and D2 differ only in where the report will go.</p>
+<ol>
+<li>Decide when to ask. Write down what the analyst will see in D1 and what will reach the distribution step by the deadline in D2.</li>
+<li>Predict how many calculations each branch will make in D3. Which dates will end up in the final report?</li>
+<li>Count how many reports will be ready for distribution and how many requests will wait. Separately count the reports ready for distribution whose dates differ from what the user intended.</li>
+</ol>
+<p>Extract the archive and run both commands from the directory containing <code>experiment.py</code>. The first prints all four cases and the summary. The second isolates D2 so you can trace each decision when the user has not replied. <a href="experiment.zip">Chapter archive</a> · <a href="report_destination.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>report_destination.py<span class="w"> </span>--json
+python3<span class="w"> </span>report_destination.py<span class="w"> </span>--case<span class="w"> </span>D2<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the dates, statuses, and costs</summary>
+<table>
+<thead>
+<tr>
+<th><code>assume</code> at the deadline</th>
+<th><code>by_destination</code> at the deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1.</strong> Draft for February, 9 orders</td>
+<td>Same draft</td>
+</tr>
+<tr>
+<td><strong>D2.</strong> Report for February ready for distribution, user wanted the week</td>
+<td>Request awaiting a reply</td>
+</tr>
+<tr>
+<td><strong>D3.</strong> 6 orders for the week, ready after recalculating</td>
+<td>Same dates and 6 orders, ready after one calculation</td>
+</tr>
+<tr>
+<td><strong>D4.</strong> 9 orders for February, ready under the agreed schedule</td>
+<td>Same report</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Across four cases</th>
+<th style="text-align: right;"><code>assume</code></th>
+<th style="text-align: right;"><code>by_destination</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questions</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Of those, recalculations</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reports ready for distribution</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Of those, reports for the wrong period</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Drafts for the analyst</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Requests waiting for dates</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The code chooses a branch using the destination and reporting schedule. When a schedule is available, <code>assume</code> takes the period from it.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">strategy_for</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">cadence</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">policy</span> <span class="o">==</span> <span class="s2">"by_destination"</span>
+        <span class="ow">and</span> <span class="n">destination</span> <span class="o">==</span> <span class="s2">"distribution"</span>
+        <span class="ow">and</span> <span class="n">cadence</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"ask"</span>
+    <span class="k">return</span> <span class="s2">"assume"</span>
+</code></pre></div>
+<p>In D2, find <code>status</code>, <code>period_source</code>, and <code>reports</code> for both branches. The <code>assume</code> branch has a February report, a period source of <code>assumption</code>, and a status of <code>ready_to_send</code>. For <code>by_destination</code>, the report list is empty and <code>waiting_for_period</code> tells you that the assistant is waiting for a choice. The summary counts this request as waiting and separately counts the errors in reports ready for distribution.</p>
+<p>Compare this with D3. The user replies by the deadline. In <code>reports</code>, <code>assume</code> has two periods, February and then March 9–15. The <code>by_destination</code> branch calculates the week straight away. Both reports are ready on time. In D4, the agreed schedule already supplies the dates, so asking would add no information.</p>
+<p>In D2, the request has no report at the deadline. Waiting also has a cost if recipients need the number on time. Decide in advance what the analyst should see when the report is delayed. For example, show the status and the dates that need checking, then resume distribution when someone confirms the period. In D1, an analyst is already in place to review the draft, so a stated assumption gives them something they can work with.</p>
+</details>
+<p><strong>Change one condition.</strong> In D2 the schedule now calls for a weekly report, and the user still does not reply. Which dates will be ready for distribution, and how many questions will each branch ask? In a copy of <code>report_destination.py</code>, change D2's <code>cadence</code> from <code>None</code> to <code>"week"</code> and rerun D2. Compare it with D4. The steps should match and the dates should differ.</p>
 <h2 id="_6">When it's worth asking</h2>
 <p>Start with what the system already knows. It can put the agreed dates next to the count and produce a report immediately. For these five requests, the rule “ask only when the cadence is unknown” removes the questions in R1 and R2. That leaves three questions, four correct reports, and one pending request.</p>
 <p>When two periods are plausible, the decision depends on how the result will be used. If an analyst reviews the draft with the assistant, an explicit assumption can be convenient. The dates are visible and recalculation is inexpensive. If the count will go into a distribution before the manager reads it, one short question may save a correction for everyone who gets the report.</p>
