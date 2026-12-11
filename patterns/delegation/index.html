@@ -686,6 +686,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#explicit-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sees the correction?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1140,6 +1151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#explicit-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sees the correction?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1376,6 +1398,52 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 </details>
 <p>Under the “own corrections only” rule, the editor received all three messages. The operations extract included OPS-18 but lost OPS-19 in the handoff. Here even OPS-18 is absent at 120 ms because the log hasn't arrived. Before changing the worker's instructions, check which sources the assembler had at publication time.</p>
 <p>For a final digest, I'd match the required logs against the ones received and apply corrections across the whole digest. An empty log and a missing response are different outcomes. If the deadline passes with a log still pending, you can show a draft that spells out the gaps. Once the log arrives, rebuild and replace the draft. If the earlier text has gone out, send a correction to the same readers.</p>
+<h2 id="explicit-correction">Who sees the correction?</h2>
+<p>Suppose the editor did send out the first version of the R2 digest (<code>v1</code>), assembled at 120 ms. Four readers, A, B, C, and D, read that all stores could export orders. At 200 ms, OPS-19 narrowed access to stores in the pilot group.</p>
+<p>Under both policies, the editor updates the shared page to <code>v2</code>. The <code>silent</code> policy stops there. The <code>explicit</code> policy also sends one correction notice to each recipient of <code>v1</code>.</p>
+<p>In the observation window, only A reopens the page. The notice events are given in the table.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Reader</span></th>
+<th>Notice status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Delivered, unopened</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Delivered and opened</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Delivery failed</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Delivered, unopened</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Under each policy, who opened a page or notice with the correction?</strong> List the readers. Separately count how many notices were sent, delivered, and opened. Write a correction that B can understand without following a link.</p>
+<p>Run <a href="digest_correction.py">digest_correction.py</a> from the <a href="experiment.zip">example archive</a>. The program simulates the activity of fictional readers. It sends no messages. Both policies use the same three log reads as before.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>digest_correction.py
+python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--policy<span class="w"> </span>explicit<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the reader list and the wording</summary>
+<p>The notice can stand on its own.</p>
+<blockquote>
+<p>Correction to the R2 digest. In v1 we incorrectly stated that all stores could export orders. In this release, order exports are available <strong>only to stores in the pilot group</strong>. See R2 digest v2, entries API-41 and OPS-19.</p>
+</blockquote>
+<p>I'd link the words “R2 digest v2” to that specific revision so the reader can open the version the notice refers to.</p>
+<p>With <code>silent</code> the editor sent no notices. <strong>One of four readers</strong> opened the updated page: A. With <code>explicit</code>, three of the four notices were delivered and one was opened. Compare <code>opened=1</code> with <code>observed=2/4</code> in the output. <strong>Two of four readers</strong> saw the correction: A on the page and B in the notice. Count each person once.</p>
+<p>In the output of the second command, compare C and D under <code>explicit.readers</code>. For C, delivery failed (<code>failed</code>): check the address and retry. For D, the notice arrived but hasn't been opened (<code>delivered_unread</code>). If D needs the correction to make a decision, ask D to acknowledge the revised wording. Even opening a message doesn't establish that someone understood the correction or acted on it.</p>
+</details>
+<p>To run this check after a real release, save the recipient list with the version you sent. Channel membership may change before you issue a correction. For each recipient and correction, record which version it replaces and which events you can confirm. If you have no delivery evidence, leave the status unknown. The events in the example are predefined so you can verify the counts.</p>
 <h2 id="_6">When I'd delegate</h2>
 <p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
 <p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
