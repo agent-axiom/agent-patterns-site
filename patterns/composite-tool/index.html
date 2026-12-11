@@ -627,6 +627,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Calculating the overall rate from a channel breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#channel-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero deliveries and a missing channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1137,6 +1154,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Calculating the overall rate from a channel breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#channel-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero deliveries and a missing channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1360,6 +1394,60 @@ python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<s
 <details>
 <summary>Check a zero denominator and missing rows</summary>
 <p>March has rows for both channels. All denominators are zero, so the channel rates, their mean, and the overall percentage are undefined. If just one channel has no deliveries, its rate remains undefined. The overall rate can still use the deliveries from the other channels. April has no rows to aggregate and <code>breakdown.pooled</code> is empty. The two outcomes have different statuses. An actual 0% requires a positive delivery count and zero returns.</p>
+</details>
+<h3 id="channel-coverage">Zero deliveries and a missing channel</h3>
+<p>The February report still needs the website, the marketplace, and an “All channels” row. The website reports 4 returns out of 80 deliveries. In the first run, the source supplies a marketplace row with zero deliveries and zero returns. In the second, that row is missing from the export. The website data, reporting period, and metric definition stay the same.</p>
+<ol>
+<li>Predict the numerator and denominator for each run if you add all the counts the source returned.</li>
+<li>Decide when you can label the result “All channels.” What should the report show for the marketplace itself?</li>
+<li>Suppose both rows are present and both show zero deliveries. What can you say about completeness and the overall rate?</li>
+</ol>
+<p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run sets marketplace returns and deliveries to zero. The second removes the marketplace row from a copy of the February data. <a href="experiment.zip">Chapter archive</a> · <a href="channel_coverage.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--json
+python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>missing-channel<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the rows and the scope of each rate</summary>
+<table>
+<thead>
+<tr>
+<th>Marketplace data</th>
+<th>Rate over the rows received</th>
+<th>Rate across all channels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row with 0 returns and 0 deliveries</td>
+<td>4 / 80 → 5%</td>
+<td><strong>5%</strong>. Both rows are present</td>
+</tr>
+<tr>
+<td>Row missing</td>
+<td>4 / 80 → 5%</td>
+<td>Insufficient data for an overall rate</td>
+</tr>
+</tbody>
+</table>
+<p>In the first run, the marketplace contributes two known zeros. Its own rate is undefined, and the combined denominator is 80. In the second run, only the website counts are known. You can show 5% with the label “Website.” A rate for all channels requires the marketplace counts too.</p>
+<p>The example defines <code>expected_channels</code> independently of the export. <code>observed_channels</code> contains the channels actually received. If you derive the expected channels from the rows you receive, an export with a missing row would pass the completeness check. Here, <code>missing_channels</code> identifies the missing channel.</p>
+<p>The tool checks the channel scope before providing the overall row. A missing channel yields <code>incomplete_coverage</code>. An unexpected channel also takes the result outside the requested scope.</p>
+<div class="highlight"><pre><span></span><code><span class="n">status</span> <span class="o">=</span> <span class="n">breakdown</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">missing_channels</span><span class="p">:</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="s2">"incomplete_coverage"</span>
+<span class="k">elif</span> <span class="n">unexpected_channels</span><span class="p">:</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="s2">"scope_mismatch"</span>
+<span class="n">overall</span> <span class="o">=</span> <span class="n">pooled</span> <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"ok"</span> <span class="k">else</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Compare <code>channels</code> in the two runs. For the marketplace row with status <code>zero_denominator</code>, the counts are both zero and the rate is <code>null</code>. With <code>missing_data</code>, both counts and the rate are <code>null</code>. Callers can use <code>observed</code> for a result labeled with its narrower scope. <code>overall</code> contains a row with the overall rate when the returned channels match the request and the combined denominator is positive. If both channels report zero deliveries, the export passes the completeness check and the overall calculation has status <code>zero_denominator</code>.</p>
+<p>The tool returns the reporting period, snapshot date, and metric definition version with the return and delivery counts. If a missing row arrives later, those fields help you check that it belongs to the same set of orders before recalculating the total.</p>
+</details>
+<p><strong>Check a genuine zero percent.</strong> The marketplace reports 20 deliveries and zero returns. Predict its rate and the overall rate, then check the result.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>zero-returns<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the rates when there are zero returns</summary>
+<p>The marketplace rate is 0 / 20 → 0%. Its 20 deliveries are added to the 80 website deliveries. The overall rate is 4 / 100 → 4%.</p>
 </details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
