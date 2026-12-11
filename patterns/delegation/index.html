@@ -697,6 +697,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who should get a retry?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1162,6 +1173,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who should get a retry?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1444,6 +1466,48 @@ python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--pol
 <p>In the output of the second command, compare C and D under <code>explicit.readers</code>. For C, delivery failed (<code>failed</code>): check the address and retry. For D, the notice arrived but hasn't been opened (<code>delivered_unread</code>). If D needs the correction to make a decision, ask D to acknowledge the revised wording. Even opening a message doesn't establish that someone understood the correction or acted on it.</p>
 </details>
 <p>To run this check after a real release, save the recipient list with the version you sent. Channel membership may change before you issue a correction. For each recipient and correction, record which version it replaces and which events you can confirm. If you have no delivery evidence, leave the status unknown. The events in the example are predefined so you can verify the counts.</p>
+<h2 id="retry-delivery">Who should get a retry?</h2>
+<p>After four send attempts, the editor has delivery confirmations for A, B, and D. The channel reported a delivery failure for C. Each retry sends the same correction to API-41 in digest R2. The wording and version numbers stay the same: <code>v2</code> replaces <code>v1</code>.</p>
+<p>Compare two policies. The <code>all</code> policy resends the notice to every original recipient. The <code>failed_only</code> policy retries only confirmed delivery failures. In this example, the channel delivers each successful send as a separate message.</p>
+<p><strong>Who gets a second copy if every retry now succeeds?</strong> For each policy, list the retry recipients and count the additional attempts and duplicate copies. What would you do if the channel had given no response for C instead of reporting a failure?</p>
+<p>Run <a href="retry_delivery.py">retry_delivery.py</a> from the <a href="experiment.zip">example archive</a>. The program simulates retries locally. It sends no messages and makes no additional log requests. In the second command, delivery to C fails again.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_delivery.py
+python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-fails<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check attempts, deliveries, and duplicates</summary>
+<p>In the first run, all four recipients got the correction. The table includes the initial mailing.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Measure</span></th>
+<th>Everyone</th>
+<th>C only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attempts</td>
+<td>4 + 4 = 8</td>
+<td>4 + 1 = 5</td>
+</tr>
+<tr>
+<td>Copies delivered</td>
+<td>3 + 4 = 7</td>
+<td>3 + 1 = 4</td>
+</tr>
+<tr>
+<td>Duplicate copies</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>C's first attempt failed, so the second attempt delivered the <strong>first</strong> copy. A, B, and D already had one copy each. Retrying everyone gave each of them a duplicate. Even D, who never opened the first message, now has two copies.</p>
+<p>With <code>--still-fails</code>, compare <code>deliveries</code> and <code>coverage</code>. The <code>all</code> policy produced six deliveries and <code>failed_only</code> produced three. Both reached the same three of four recipients. Under <code>copies</code>, C has zero. A count of total deliveries can hide the fact that the message never reached C.</p>
+</details>
+<p>If the channel never responded, the outcome of the first attempt is unknown. The message might have arrived even if the receipt got lost. I'd first check the status using the send attempt ID. Keep the case open for reconciliation until you can confirm success or failure.</p>
+<p>Record each attempt separately. Count delivered copies for each pair of correction and recipient. If the channel supports idempotency keys, reuse the same key for retries to one recipient, for example <code>R2:v1:v2:API-41:C</code>. Use a different key for a new correction or a different recipient. Check how long the channel remembers keys. A key alone can't guarantee delivery of exactly one copy.</p>
 <h2 id="_6">When I'd delegate</h2>
 <p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
 <p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
