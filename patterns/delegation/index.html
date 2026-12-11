@@ -730,6 +730,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delivery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Five stores, one correction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1228,6 +1239,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delivery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Five stores, one correction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1641,6 +1663,70 @@ python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span cl
 <p>In the second run, compare the <code>initial</code> and <code>resend</code> events in <code>same_key.trace</code>. They share a <code>correction_id</code> and a <code>key</code>, while the <code>attempt_id</code> changes from <code>C-1</code> to <code>C-2</code>. The <code>receipt</code> event shows delivery ID <code>D2</code>. The original delivery ID, <code>D1</code>, appears only in the simulator's <code>measurement</code>. The channel has forgotten the first send even though C still has the first copy.</p>
 </details>
 <p>Before automating retries, check the scope of the service's keys, when the retention period starts, and what happens if the same key arrives with different text. If you change the correction itself, issue a new version. If the key has expired and the first attempt's outcome is unknown, I'd hold the retry and check the delivery history. Also check what the receipt confirms. In this example it confirms delivery. In production it may mean only that the message entered a queue.</p>
+<h2 id="delivery-exercise">Exercise. Five stores, one correction</h2>
+<p>At minute 12 you take over the R2 mailing. Five stores were sent a correction to API-41. Version <code>v2</code> limits exports to the pilot group. Reach the stores that missed the notice without sending duplicates.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Store</span></th>
+<th>Time since first attempt</th>
+<th>What the editor knows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>12 min</td>
+<td>Delivered, unopened</td>
+</tr>
+<tr>
+<td>B</td>
+<td>5 min</td>
+<td>The channel confirmed a final rejection.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>5 min</td>
+<td>Outcome unknown</td>
+</tr>
+<tr>
+<td>D</td>
+<td>10 min</td>
+<td>Outcome unknown</td>
+</tr>
+<tr>
+<td>E</td>
+<td>11 min</td>
+<td>Outcome unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The wording hasn't changed. The channel remembers a key for ten minutes after acceptance. It keeps attempt history separately, so you can still look up a status after a key expires.</p>
+<p><strong>Write a plan for each store.</strong> Who gets an immediate retry? Whose status will you check? Decide what you'll do if the channel confirms delivery, reports a definitive failure, or still says “unknown.” Specify the key for each retry. If you defer a decision, assign someone to check again and set a time.</p>
+<p>Run <a href="delivery_exercise.py">delivery_exercise.py</a> in the directory where you extracted the <a href="experiment.zip">example archive</a>. The program uses a virtual clock and sends no messages.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--brief
+python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span>--action<span class="w"> </span>check
+</code></pre></div>
+<p>Run the second command for C, D, and E. Every run starts from the same inputs. Predict how many copies and confirmed deliveries your plan will leave. Mark any count the editor cannot verify.</p>
+<details>
+<summary>Check the plan and find potential duplicates</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py
+python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span>--json
+</code></pre></div>
+<p>For <strong>A</strong> I'd stop. An unopened message still counts as delivered. For <strong>B</strong> I'd retry immediately with the original key. The channel rejected the first attempt, so the retry delivers the first copy.</p>
+<p>For <strong>C</strong> and <strong>D</strong> the lookup returned “unknown.” Compare two fields in the second command’s JSON output for C. The status of <code>C-1</code> is unknown in the <code>trace</code>, but the evaluation data in <code>measurement</code> already show one copy.</p>
+<p>Five minutes have passed for C. If the channel accepted the message, it still remembers the key. Retrying with that key will return the saved receipt. Otherwise the channel will accept the message for the first time. The retry gets its own attempt ID, <code>C-2</code>. The idempotency key stays the same.</p>
+<p>For <strong>D</strong>, exactly ten minutes have passed. Any key record from that first attempt has expired. I'd leave a note for the editor on duty. “D, R2 correction from v1 to v2. First attempt's outcome unknown. Retry deferred. Check the original attempt again at minute 15.” For <strong>E</strong> the channel confirmed delivery even though the key had expired. No retry needed.</p>
+<p>That gives us <strong>three lookups, two retries, and four confirmed deliveries</strong>. Only the simulation data reveal that all five stores have one copy each. The editor still can't count D as either a confirmed delivery or a failure.</p>
+<p>Change one decision at a time to see when a duplicate appears.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>check+new_key
+python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>D<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>check+same_key
+</code></pre></div>
+<p>Both runs produce a second copy. For C we replaced a key that still worked. For D we kept the key, but the channel had already forgotten the first send.</p>
+</details>
 <h2 id="_6">When I'd delegate</h2>
 <p>For three short logs, I'd have one editor read them concurrently. The editor sees rollout constraints, forwards nothing, and waits just as long as three workers. Delegation becomes more interesting when each log has hundreds of lines and selection requires component knowledge. I'd then measure separately how much text the editor reads after selection and how many cross-team corrections reach the digest. Start with a pair like API-41 and OPS-19: the lost link has an identifier you can track.</p>
 <p>Here we knew in advance what made a line correct. In <a href="../verification/">Chapter 8 on checking and revising an answer</a> we turn to a finished returns report and check both the number and the explanation for its change.</p>
