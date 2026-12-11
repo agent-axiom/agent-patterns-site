@@ -741,6 +741,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versioned-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Имя повторилось. А версия?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1128,6 +1139,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versioned-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Имя повторилось. А версия?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1296,17 +1318,59 @@ python3<span class="w"> </span>replay.py
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"T3"</span><span class="p">)</span>
+<span class="n">src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"T3"</span><span class="p">)</span>
 <span class="k">case</span><span class="p">[</span><span class="s2">"history"</span><span class="p">][</span><span class="s2">"orders_day"</span><span class="p">][</span><span class="s2">"from"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"refunds_day"</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"wrong-event.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_event.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <p>В обеих ветках четвёртое чтение теперь заканчивается ошибкой проверки. Пятое чтение допустимо по бюджету, но переход к <code>orders_fact</code> уже нечем обосновать. Верните поле на место — и тот же план снова доведёт до цели.</p>
+<h2 id="versioned-catalog">Имя повторилось. А версия?</h2>
+<p>Каталог хранит несколько неизменяемых снимков. В первом снимке у <code>sales_daily</code> есть ссылка на <code>orders_day</code>. Из карточки <code>orders_day</code> ссылка ведёт обратно к <code>sales_daily</code>. Достаточно ли этого, чтобы сообщить аналитику о цикле?</p>
+<p>В этом опыте нужен только каталог. Запрос принимает имя и версию снимка. Поля ссылки <code>next</code> и <code>next_version</code> задают оба аргумента следующего запроса. Проверьте первую ссылку в T7: версия указана явно, даже когда обе карточки лежат в одном снимке. Исполнитель не подставляет последнюю доступную версию.</p>
+<p>В T7 и T8 совпадают первые два запроса. Сначала читаем <code>sales_daily</code> в v1, затем <code>orders_day</code> в v1. Во второй карточке получаем разные ссылки.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Случай</span></th>
+<th><code>next</code></th>
+<th><code>next_version</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T7</td>
+<td><code>sales_daily</code></td>
+<td>v2</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><code>sales_daily</code></td>
+<td>v1</td>
+</tr>
+</tbody>
+</table>
+<p>Один исполнитель запоминает только имя (<code>name</code>), другой — пару «имя, версия» (<code>name_version</code>). <strong>Кто из них разрешит третье чтение в каждом случае?</strong> Теперь сократите бюджет до двух. Какую причину остановки вы назовёте в T7 и T8, если следите за парой?</p>
+<p>Запустите <a href="versioned_catalog.py">versioned_catalog.py</a> в папке с <a href="experiment.zip">распакованным примером</a>. По умолчанию у каждого исполнителя три чтения.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versioned_catalog.py
+python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T7<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить причины остановки и число чтений</summary>
+<p>Проверка по имени во всех трёх случаях объявляет цикл после двух чтений. Только в T8 это верно. Здесь следующий запрос в точности повторил бы первый. Лишнее чтение для доказательства цикла не требуется.</p>
+<p>В T7 исполнитель ещё не читал <code>sales_daily</code> в v2. Третье чтение подтверждает, что в v2 есть действующая таблица <code>sales_daily</code> с идентификатором <code>tbl_742</code>. Сократите бюджет до двух и сравните поля <code>pending</code> и <code>reason</code> в выводе второй команды. Оба исполнителя остановились перед одной и той же карточкой. Первый объявил цикл (<code>cycle</code>), второй исчерпал лимит (<code>budget</code>). У обоих цель пока не подтверждена (<code>target: null</code>). В T8 при том же лимите уже можно доказать цикл.</p>
+<p>В T9 третья карточка снова указывает на <code>orders_day</code>, теперь в v2. Бюджет в три чтения исчерпан. В выводе последней команды проследите ещё два чтения. Карточка <code>orders_day</code> в v2 ведёт к <code>sales_daily</code> в v3. Только пятая карточка подтверждает <code>tbl_742</code>.</p>
+</details>
+<p>Пара «имя, версия» достаточна, пока снимок неизменяем, остальные условия запроса фиксированы и из каждой карточки ведёт не больше одной ссылки. Если вернём инструмент истории, добавим в ключ и название инструмента. Смена версии сама по себе не доказывает, что перед нами та же таблица. Нужна явная связь между карточками и идентификатор в конце пути. Сохраняйте отдельный лимит чтений. Цепочка может пройти через новые версии без единого повторного запроса.</p>
 <p>Для каталога с одним форматом карточек и известной глубиной я бы начал с фиксированного маршрута. Если разные поколения карточек дают разные подсказки, а длина цепочки заранее неизвестна, удобнее выбирать следующий запрос по наблюдению. В обоих случаях ссылку в отчёте я бы заменил после двух проверок. Последнее имя подтверждено действующей карточкой, и каждый переход к ней можно объяснить по предыдущей записи.</p>
 <p>В следующей главе применим выбор по наблюдению к поиску по регламенту. Первый прочитанный пункт подскажет адрес приложения, а для вывода понадобятся ссылки на оба фрагмента. <a href="../evidence-search/">Глава 10. Поиск доказательств и ответ со ссылками</a></p>
 

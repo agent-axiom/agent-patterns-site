@@ -741,6 +741,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versioned-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same name, same version?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1128,6 +1139,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versioned-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same name, same version?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1296,17 +1318,59 @@ python3<span class="w"> </span>replay.py
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"T3"</span><span class="p">)</span>
+<span class="n">src</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data.json"</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">case</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cases"</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"T3"</span><span class="p">)</span>
 <span class="k">case</span><span class="p">[</span><span class="s2">"history"</span><span class="p">][</span><span class="s2">"orders_day"</span><span class="p">][</span><span class="s2">"from"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"refunds_day"</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"wrong-event.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_event.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <p>In both strategies the fourth read now fails validation. The budget permits a fifth read, but the transition to <code>orders_fact</code> no longer has evidence behind it. Restore the original field and the same plan reaches the target again.</p>
+<h2 id="versioned-catalog">Same name, same version?</h2>
+<p>The catalog keeps immutable snapshots. An entry for <code>orders_day</code> points back to <code>sales_daily</code>. Does that close the path?</p>
+<p>This experiment uses only the catalog. Each link supplies <code>next</code> and <code>next_version</code>, even when both entries are in the same snapshot. The executor reads the requested version.</p>
+<p>T7 and T8 send the same first two requests. They read <code>sales_daily</code> in v1, then <code>orders_day</code> in v1. The link they get back in the second entry differs.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th><code>next</code></th>
+<th><code>next_version</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T7</td>
+<td><code>sales_daily</code></td>
+<td>v2</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><code>sales_daily</code></td>
+<td>v1</td>
+</tr>
+</tbody>
+</table>
+<p>One executor tracks only the name (<code>name</code>). The other tracks the name and version together (<code>name_version</code>). <strong>Which executor will allow a third read in each case?</strong> Now lower the budget to two. If you track the pair, what reason would you give for stopping in T7 and T8?</p>
+<p>Run <a href="versioned_catalog.py">versioned_catalog.py</a> in the directory where you extracted the <a href="experiment.zip">example archive</a>. Each executor gets three reads by default.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versioned_catalog.py
+python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T7<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the stopping reasons and read counts</summary>
+<p>Tracking only the name reports a cycle after two reads in all three cases. Only T8 justifies that conclusion. The next request would exactly repeat the first. Proving the cycle takes no additional read.</p>
+<p>In T7 the executor hasn't seen <code>sales_daily</code> in v2 yet. The third read confirms that v2 contains an active table named <code>sales_daily</code> with ID <code>tbl_742</code>. Lower the budget to two and compare <code>pending</code> and <code>reason</code> in the output of the second command. Both executors stopped just before the same entry. The first reported a cycle (<code>cycle</code>). The second ran out of reads (<code>budget</code>). Neither has confirmed a target (<code>target: null</code>). In T8 the same budget is enough to establish a cycle.</p>
+<p>In T9 the third entry points to <code>orders_day</code> again, this time in v2. With three reads the executor stops before reading that entry. Follow the last two reads in the output of the final command. The entry for <code>orders_day</code> in v2 leads to <code>sales_daily</code> in v3. Only the fifth entry confirms <code>tbl_742</code>.</p>
+</details>
+<p>The name and version suffice as long as snapshots are immutable, the rest of the lookup context stays fixed, and each entry has at most one outgoing link. If we bring back the history tool, the key must include the tool name too. A change of version alone doesn't establish that we're following the same table. We need explicit links between entries and an ID at the end of the path. Keep a separate read limit. A chain can go through new versions without repeating a single request.</p>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 
