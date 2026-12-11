@@ -619,6 +619,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#channel-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calculating the overall rate from a channel breakdown
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1118,6 +1129,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#channel-aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calculating the overall rate from a channel breakdown
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1182,7 +1204,7 @@
 </tr>
 </tbody>
 </table>
-<p>For the combined metric, add the counts first: <code>(4 + 6) / (80 + 20) × 100 = 10%</code>. Calculating the two rates first and giving them equal weight produces 17.5%. The marketplace's twenty deliveries then count as much as the website's eighty.</p>
+<p>For the combined metric, add the counts first: <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
 <h2 id="_2">When the agent controls the calls</h2>
 <p>Let the agent read three sources. The recorded experiment took the following steps for M1.</p>
 <table>
@@ -1275,6 +1297,70 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
+<h2 id="channel-aggregation">Calculating the overall rate from a channel breakdown</h2>
+<p>The manager asks for the return rate by channel and wants an “All channels” row in the same report. Use the February breakdown from M2. Customers returned 4 of 80 delivered website orders and 6 of 20 delivered marketplace orders. Both rows use the same delivery month, cutoff date, and metric definition.</p>
+<ol>
+<li>Calculate the two channel rates. Take their mean, then separately divide the total number of returned orders by the total number delivered. Which figure belongs in the “All channels” row?</li>
+<li>For a control, multiply every marketplace count by four. That gives 24 returns out of 80 deliveries. Keep the website figures as they were. Predict what happens to the channel rates, their mean, and the overall rate.</li>
+</ol>
+<p>Extract the archive and run both commands from the directory containing <code>experiment.py</code>. The first uses February's data. The second changes only the marketplace volume in a copy of the data. <a href="experiment.zip">Chapter archive</a> · <a href="channel_shares.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py
+python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>equal-volume<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the rates, counts, and overall result</summary>
+<table>
+<thead>
+<tr>
+<th>Calculation</th>
+<th>February</th>
+<th>Equal delivery volumes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website</td>
+<td>4 / 80 → 5%</td>
+<td>4 / 80 → 5%</td>
+</tr>
+<tr>
+<td>Marketplace</td>
+<td>6 / 20 → 30%</td>
+<td>24 / 80 → 30%</td>
+</tr>
+<tr>
+<td>Mean of the channel rates</td>
+<td>(5% + 30%) / 2 → <strong>17.5%</strong></td>
+<td><strong>17.5%</strong></td>
+</tr>
+<tr>
+<td>Rate across all delivered orders</td>
+<td>10 / 100 → <strong>10%</strong></td>
+<td>28 / 160 → <strong>17.5%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The simple mean gives each channel half the weight. Holding delivery counts fixed, one extra marketplace return changes the mean four times as much as one extra website return. In the overall result, each order has the same weight. The website accounts for 80% of deliveries and the marketplace accounts for 20%. That gives <code>0.8 × 5% + 0.2 × 30% = 10%</code>. Both calculations agree in the control because the delivery volumes are equal.</p>
+<p>The “All channels” row answers what share of all delivered orders came back. A mean of channel rates suits a question that gives each channel equal weight. The channel percentages alone do not determine the overall rate. They stay the same between the two runs, while the overall rate changes from 10% to 17.5%.</p>
+<p><strong>What the composite tool should return.</strong></p>
+<p><code>get_return_breakdown</code> reads the metric definition, the counts by channel, and the unit. It calculates the breakdown and the total from the same rows. The tool adds the <code>returned</code> and <code>delivered</code> counts before dividing, so rounding the channel rates has no effect on the overall figure. It rounds each displayed rate according to the unit catalog.</p>
+<p>The tool assembles the row for the overall calculation like this.</p>
+<div class="highlight"><pre><span></span><code><span class="n">pooled_counts</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+    <span class="s2">"channel"</span><span class="p">:</span> <span class="s2">"Все каналы"</span><span class="p">,</span>
+    <span class="n">numerator</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">numerator</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">),</span>
+    <span class="n">denominator</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">denominator</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">),</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>In the JSON output, <code>breakdown</code> includes the period, cutoff date, definition version, and unit. <code>channels</code> gives the rates together with their numerators and denominators. <code>pooled</code> gives the combined counts and the overall rate. For comparison, the script returns the mean separately in <code>mean</code>. It also uses the source counts and rounds only at the end. The comparison then isolates how each calculation assigns weights. The trace shows the same three reads, with one read for the grouped data.</p>
+</details>
+<p><strong>Check the edge cases for the tool.</strong> What rows should it give when there are records but zero deliveries? What should it report when there are no records for the month? Predict the results and compare the statuses of the two runs.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>march<span class="w"> </span>--json
+python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>april<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check a zero denominator and missing rows</summary>
+<p>March has rows for both channels. All denominators are zero, so the channel rates, their mean, and the overall percentage are undefined. If just one channel has no deliveries, its rate remains undefined. The overall rate can still use the deliveries from the other channels. April has no rows to aggregate and <code>breakdown.pooled</code> is empty. The two outcomes have different statuses. An actual 0% requires a positive delivery count and zero returns.</p>
+</details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
 <p>If users start asking for the breakdown each week, consider expanding the contract of <code>get_return_rate</code>. You can test that change on the same data. M2 should return two rows with source counts. M1 should still return 10%, and March and April should still distinguish a zero denominator from missing data. These four checks define the new capability more precisely than a promise to “support analytics.”</p>
