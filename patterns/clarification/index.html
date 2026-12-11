@@ -624,6 +624,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#reversed-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the start date comes after the end date
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1190,6 +1201,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#reversed-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the start date comes after the end date
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1513,6 +1535,68 @@ python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<sp
 <p>Compare <code>questions</code> and <code>calculations</code> for each branch. The counters cover what happens after “Through March 18.” Asking adds one question. Producing the draft calculates straight away and costs another calculation if the start date changes. Check <code>draft</code> separately from <code>final</code>. When the user does not reply, 14 is available to inspect, and the start date for that number remains an assumption.</p>
 </details>
 <p><strong>Apply the same approach to your report.</strong> The user writes “Through March 18, retail only.” Write a clarifying question and list what the assistant needs to keep while waiting. Check whether the next step can start calculating as soon as the user supplies a start date.</p>
+<h3 id="reversed-dates">When the start date comes after the end date</h3>
+<p>Continue from “Through March 18.” The assistant asks for the start date. This time the user replies, “Start on March 20.” Both dates are known, and each has a role. March 20 is the start, and March 18 is the last day. The calculation requires a valid interval.</p>
+<p>Compare two branches after “Start on March 20.”</p>
+<ul>
+<li><code>swap</code> puts the dates in chronological order and immediately runs the report for the resulting interval.</li>
+<li><code>ask</code> shows the conflicting dates and waits for clarification. Once the user replies, it runs the report for the interval they specify.</li>
+</ul>
+<ol>
+<li>Write down the dates the swap branch would use. What is the assistant assuming about the user's two messages?</li>
+<li>Write one short question that lets the user correct either endpoint.</li>
+<li>Predict the result if the user clarifies, “From March 20 through March 22.” The log has zero orders for March 18–22. Is checking only the count enough?</li>
+</ol>
+<p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first command shows every scenario. The second runs the case with a corrected end date. <a href="experiment.zip">Chapter archive</a> · <a href="reversed_dates.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--json
+python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<span class="w"> </span>correct_end<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the dates, reports, and calculation counts</summary>
+<p>The assistant can ask, “You gave March 20 as the start and March 18 as the end. Which dates should the report cover?” The user can confirm the swap or correct either date. In the example, the reply is prepared in advance. Only the branch that asks the question receives it. Both branches count from the same log and include both endpoints.</p>
+<table>
+<thead>
+<tr>
+<th>Reply to the clarification</th>
+<th>Swap dates (<code>swap</code>)</th>
+<th>Ask (<code>ask</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“March 18 through 20”</td>
+<td>March 18–20, 0 orders</td>
+<td>March 18–20, 0 orders</td>
+</tr>
+<tr>
+<td>“March 12 through 18”</td>
+<td>March 18–20, 0 orders</td>
+<td>March 12–18, 10 orders</td>
+</tr>
+<tr>
+<td>“March 20 through 22”</td>
+<td>March 18–20, 0 orders</td>
+<td>March 20–22, 0 orders</td>
+</tr>
+<tr>
+<td>No reply</td>
+<td>March 18–20, 0 orders. Dates unconfirmed</td>
+<td>Request waits for an answer</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>ask</code> branch checks the dates again after the clarification. If the dates still conflict, the calculation waits for a valid interval.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">reply</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">question</span><span class="p">,</span> <span class="kc">None</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">reply</span>
+<span class="k">if</span> <span class="n">first</span> <span class="o">&gt;</span> <span class="n">last</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">question</span><span class="p">,</span> <span class="kc">None</span>
+<span class="k">return</span> <span class="n">question</span><span class="p">,</span> <span class="n">report_for_interval</span><span class="p">(</span><span class="s2">"custom"</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">daily_orders</span><span class="p">)</span>
+</code></pre></div>
+<p>Swapping does one calculation without another question. Asking adds one question and runs one calculation if the user replies. While waiting, it runs zero calculations. Compare the <code>questions</code> and <code>calculations</code> counters.</p>
+<p>In <code>correct_end</code>, both reports show zero orders. Compare <code>report.start</code> and <code>report.end</code> to catch the error. The <code>swap</code> branch is graded as a <code>mismatch</code> because its range differs from the one the user specified. With no reply it is <code>unconfirmed</code>, since the example has no answer to check the assumption against.</p>
+</details>
+<p><strong>Test the rule in your own interface.</strong> In a calendar, two clicks might mark the endpoints in either order. Sorting then fits the input design. In this conversation, “start on” and “through” already assign roles. If the dates conflict in those roles, what question lets you proceed?</p>
 <h2 id="_6">When it's worth asking</h2>
 <p>Start with what the system already knows. It can put the agreed dates next to the count and produce a report immediately. For these five requests, the rule “ask only when the cadence is unknown” removes the questions in R1 and R2. That leaves three questions, four correct reports, and one pending request.</p>
 <p>When two periods are plausible, the decision depends on how the result will be used. If an analyst reviews the draft with the assistant, an explicit assumption can be convenient. The dates are visible and recalculation is inexpensive. If the count will go into a distribution before the manager reads it, one short question may save a correction for everyone who gets the report.</p>
