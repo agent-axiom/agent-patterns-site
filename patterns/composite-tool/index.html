@@ -680,6 +680,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Decide which rows belong in the overall rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1240,6 +1251,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chapter-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Decide which rows belong in the overall rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1656,6 +1678,77 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 <p>When counts differ, the tool adds an entry to <code>conflicts</code>. The <code>changed_counts</code> field identifies which count differs. In this example it is <code>returned</code>. The <code>checked</code> branch returns <code>conflicting_duplicate</code> and leaves <code>overall</code> empty. Receipt order alone tells you nothing about which counts are authoritative. If the source issues corrections, you need a revision number and a replacement rule, or confirmation from the source.</p>
 </details>
 <p><strong>Check what belongs in the key.</strong> Run the control with <code>python3 duplicate_channels.py --case clean --json</code>. Both branches receive one row per channel. Now suppose the website and marketplace send identical counts. The channel field gives them distinct keys, so both rows contribute. If the source sends warehouse partitions for each channel, find the partition identifier and check how the source guarantees that orders do not overlap across partitions.</p>
+<h2 id="chapter-exercise">Final exercise. Decide which rows belong in the overall rate</h2>
+<p>An analyst requests the return rate across all orders delivered in February 2026. The report covers the website and marketplace, uses the May 15 snapshot, and applies definition <code>v1</code>. Under that definition, an order contributes to the numerator if at least one return was registered by the snapshot date.</p>
+<p>The tool receives a batch of rows from several exports. Some rows may belong to other reports. Use the analyst's request to define the scope, then decide which rows in the batch can be used. Labels such as <code>R1</code> and <code>R2</code> identify individual receipts. Each fraction gives the number of orders with a return over the number of delivered orders.</p>
+<p>Every row uses the same delivery period. Unless the table says otherwise, a row uses May 15 and <code>v1</code>. The website has row <code>R1</code> with 4 / 80 in all cases except F4.</p>
+<table>
+<thead>
+<tr>
+<th>Case and input rows</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1.</strong> Marketplace rows <code>R2</code> and <code>R3</code> each have 6 / 20 and identical counts. <code>R4</code> has 4 / 20 under <code>v2</code></td>
+<td>Which marketplace rows will count when the batch contains several?</td>
+</tr>
+<tr>
+<td><strong>F2.</strong> Marketplace row <code>R2</code> has 7 / 20 under <code>v1</code> as of May 22. <code>R3</code> has 4 / 20 under <code>v2</code> as of May 15</td>
+<td>Which marketplace rows match both the date and the version?</td>
+</tr>
+<tr>
+<td><strong>F3.</strong> Marketplace row <code>R2</code> has 6 / 20. <code>R3</code> has 7 / 20 under the same key</td>
+<td>What do you need to establish before choosing a count?</td>
+</tr>
+<tr>
+<td><strong>F4.</strong> Website row <code>R1</code> and marketplace row <code>R2</code> each report 0 / 0</td>
+<td>Does having both channels give you enough to calculate the rate?</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>For each case, list the receipts that match the request. Name the field that differs for every row you exclude.</li>
+<li>Identify exact repeats and conflicts among the matching rows. Then check whether both channels are still represented.</li>
+<li>Decide whether the tool can return an overall rate. Write down the resulting fraction or the reason the tool would stop.</li>
+</ol>
+<p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first shows all four cases. The second isolates F2 so you can check which marketplace rows were excluded. <a href="experiment.zip">Chapter archive</a> · <a href="validate_breakdown.py">Exercise source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--json
+python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--case<span class="w"> </span>F2<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the rows and when an overall rate is available</summary>
+<table>
+<thead>
+<tr>
+<th>Case and decision</th>
+<th>What determines the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1.</strong> Overall rate <strong>10 / 100 → 10%</strong></td>
+<td>Exclude <code>R4</code> because of its version. <code>R3</code> repeats <code>R2</code>. Calculate from <code>R1</code> and <code>R2</code></td>
+</tr>
+<tr>
+<td><strong>F2.</strong> Missing channel</td>
+<td>Exclude <code>R2</code> because of its date and <code>R3</code> because of its version. Only the website has a matching row</td>
+</tr>
+<tr>
+<td><strong>F3.</strong> Conflicting counts</td>
+<td><code>R2</code> and <code>R3</code> match the period, snapshot, and version, but differ in their counts of orders with a return</td>
+</tr>
+<tr>
+<td><strong>F4.</strong> Zero deliveries</td>
+<td>Both channels have matching rows and zero deliveries in total</td>
+</tr>
+</tbody>
+</table>
+<p>Start with <code>rejected</code>. Each entry gives the receipt ID and the fields that differ from the request. The tool checks the matching rows using a key made up of the period, snapshot, version, and channel. Exact repeats appear in <code>duplicates</code>, and different counts under the same key appear in <code>conflicts</code>. The status <code>conflicting_duplicate</code> leaves the total pending until the source reconciles the counts.</p>
+<p>The tool then compares the remaining channels with the list in the request. F2 has marketplace rows in the input, but none match both the date and the definition version. The <code>coverage</code> result therefore lists the marketplace as missing, and the status is <code>incomplete_coverage</code>. The fraction 4 / 80 describes the website alone, and <code>overall</code> is <code>null</code>. F4 passes the coverage check and has status <code>zero_denominator</code>.</p>
+</details>
+<p><strong>Apply the rule to the next export.</strong> In F2, another marketplace row arrives under <code>v1</code> as of May 15. It reports zero delivered orders and zero orders with a return. Which rows can now be used, and can you return an overall rate? Check your decision against the <a href="#channel-coverage">missing channel example</a>.</p>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
 <p>If users start asking for the breakdown each week, consider expanding the contract of <code>get_return_rate</code>. You can test that change on the same data. M2 should return two rows with source counts. M1 should still return 10%, and March and April should still distinguish a zero denominator from missing data. These four checks define the new capability more precisely than a promise to “support analytics.”</p>
