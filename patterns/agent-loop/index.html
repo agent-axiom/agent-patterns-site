@@ -763,6 +763,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#migration-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovering the version from the migration log
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1172,6 +1183,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#migration-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovering the version from the migration log
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1438,6 +1460,90 @@ python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<
 </details>
 <p>On stopping, I'd give the analyst the entry and the missing detail. “Entry C-10 in v1 points to <code>orders_day</code> without specifying a version. Please confirm the destination snapshot or share the rename event from the migration log. Let's keep the report link as it is for now.”</p>
 <p>Another catalog might explicitly define an unversioned link to mean the latest snapshot. In that case the format specification justifies the transition. Our catalog has no such rule.</p>
+<h2 id="migration-version">Recovering the version from the migration log</h2>
+<p>The analyst has given us access to the migration log. Start with the same entry C-10 as in T10. It points from <code>sales_daily</code> in v1 to <code>orders_day</code> without a destination version. The <code>stop</code> policy ends the search after one read. The <code>migration</code> policy requests events for the name <code>sales_daily</code>. In this example one read returns all events for a name, including any from other snapshots.</p>
+<p>Here are the three events you'll encounter. All specify entry C-10, the original name <code>sales_daily</code>, and the new name <code>orders_day</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Source version</th>
+<th>Destination</th>
+<th>Table ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-41</td>
+<td>v1</td>
+<td>v2</td>
+<td><code>tbl_742</code></td>
+</tr>
+<tr>
+<td>M-42</td>
+<td>v0</td>
+<td>v3</td>
+<td><code>tbl_951</code></td>
+</tr>
+<tr>
+<td>M-43</td>
+<td>v1</td>
+<td>v3</td>
+<td><code>tbl_951</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Which snapshot would you open on the third read if the log returned only M-42? What if it returned both M-41 and M-43?</strong> Decide what you could tell the analyst if the log returned only M-41 but the entire task allowed just two reads.</p>
+<p>Run <a href="migration_version.py">migration_version.py</a> from the <a href="experiment.zip">example archive</a>. All data are local. Each policy gets three reads by default.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_version.py
+python3<span class="w"> </span>migration_version.py<span class="w"> </span>--case<span class="w"> </span>T13<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>migration_version.py<span class="w"> </span>--case<span class="w"> </span>T16<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the transitions and stopping reasons</summary>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Log events</th>
+<th><code>migration</code> result</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T13</td>
+<td>M-41</td>
+<td>Confirmed <code>tbl_742</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>M-42</td>
+<td>No match</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>M-41 and M-43</td>
+<td>Two destination versions</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>M-41</td>
+<td>Table IDs disagree</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>In T13 each read answers a different question. C-10 gives us the name <code>orders_day</code>. M-41 specifies snapshot v2 and the expected ID <code>tbl_742</code>. Entry C-20 in that snapshot confirms that the table is active and its ID matches.</p>
+<p>With a budget of two, compare <code>pending</code> and <code>target</code> in the output of the second command. The executor knows to open <code>orders_day</code> in v2 but hasn't read the entry yet. The target remains empty. With just one read it can't even consult the log.</p>
+<p>In T14 both names and the entry ID match M-42, but the source version is v0. That event can't explain a transition from v1 (<code>no_match</code>). In T15 both events match the source and give different destinations. Choosing the newer destination snapshot would favor M-43 without evidence. The executor stops with reason <code>ambiguous</code>, leaving one read unused.</p>
+<p>In T16 the log points unambiguously to v2. Compare the <code>table_id</code> fields of M-41 and C-20 in the output of the third command. The IDs disagree (<code>table_mismatch</code>). I'd tell the analyst, “M-41 specifies tbl_742. The v2 catalog lists tbl_951 under orders_day. Please check M-41 against entry C-20 before updating the report link.”</p>
+</details>
+<p>Check the event before querying the destination. It must have an ID, match the source entry, name, and version, point to the name in <code>next</code>, and supply a destination version and table ID. In this example the executor needs exactly one such event to proceed. At the destination, check that the active table's ID matches the ID in the selected event.</p>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 
