@@ -774,6 +774,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#superseded-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a later event supersedes an earlier one
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1194,6 +1205,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#superseded-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a later event supersedes an earlier one
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1544,6 +1566,72 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 <p>In T16 the log points unambiguously to v2. Compare the <code>table_id</code> fields of M-41 and C-20 in the output of the third command. The IDs disagree (<code>table_mismatch</code>). I'd tell the analyst, “M-41 specifies tbl_742. The v2 catalog lists tbl_951 under orders_day. Please check M-41 against entry C-20 before updating the report link.”</p>
 </details>
 <p>Check the event before querying the destination. It must have an ID, match the source entry, name, and version, point to the name in <code>next</code>, and supply a destination version and table ID. In this example the executor needs exactly one such event to proceed. At the destination, check that the active table's ID matches the ID in the selected event.</p>
+<h2 id="superseded-migration">When a later event supersedes an earlier one</h2>
+<p>In T15 the log returned two matching events. Both apply to C-10 for <code>sales_daily</code> in v1 and point to <code>orders_day</code>, with different destination versions. Suppose the log adds a sequence number, <code>seq</code>, and a <code>supersedes</code> field. The sequence orders the records. The field identifies which event the newer record replaces for this transition.</p>
+<p>In all three cases, M-41 has sequence 10 and points to <code>tbl_742</code> in v2. M-43 has sequence 20 and points to <code>tbl_951</code> in v3. Only the replacement field varies.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>M-43 <code>supersedes</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T17</td>
+<td><code>M-41</code></td>
+</tr>
+<tr>
+<td>T18</td>
+<td>Field absent</td>
+</tr>
+<tr>
+<td>T19</td>
+<td><code>M-42</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>When would you read the destination entry, and what would justify the choice?</strong> Write down whether sequence 20 is enough in each case. Then decide what you can confirm in T17 with two reads.</p>
+<p>The <code>latest</code> policy picks the highest sequence number. The <code>supersession</code> policy checks that the later event explicitly replaces the other matching event. Both first check the source entry, name, version, and destination name.</p>
+<p>Extract the <a href="experiment.zip">example archive</a> and run <a href="superseded_migration.py">superseded_migration.py</a> in its directory. One log read returns both events. Each policy gets three reads by default.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py
+python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T19<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the choice, evidence, and read count</summary>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Pick by sequence</th>
+<th>Check supersession</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T17</td>
+<td>Candidate in v3, 3 reads</td>
+<td>Confirmed in v3, 3 reads</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>Candidate in v3, 3 reads</td>
+<td>Ambiguous, 2 reads</td>
+</tr>
+<tr>
+<td>T19</td>
+<td>Candidate in v3, 3 reads</td>
+<td>Ambiguous, 2 reads</td>
+</tr>
+</tbody>
+</table>
+<p>In T17, M-43 supersedes M-41. The executor can now open <code>orders_day</code> in v3. Entry C-30 confirms <code>tbl_951</code>, as specified by M-43. With two reads, the decision is already made and C-30 is still unread. In the JSON output for <code>supersession</code>, the log step has <code>selected: "M-43"</code>, and <code>pending</code> gives the destination. The <code>target</code> field is still empty.</p>
+<p>In T18 the two records still disagree about the same transition. The log may list M-43 first. Its sequence still makes it the later record, and the missing replacement field leaves the conflict open. In T19 a reference to M-42 does not supersede M-41. In both cases the policy stops at the journal with reason <code>ambiguous</code> and leaves one read unused.</p>
+<p>Picking by sequence finds an active entry in v3 in all three cases. The example labels it a <code>candidate</code>. Updating the report link requires a reason to follow M-43. The second policy checks for that reason.</p>
+</details>
+<p>If the events conflict, I'd give the analyst both IDs and ask for a record that resolves the conflict for this source entry. If the journal returns events in pages, check that you have enough of the history to establish supersession. This example compares a complete pair and verifies the destination entry separately.</p>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 

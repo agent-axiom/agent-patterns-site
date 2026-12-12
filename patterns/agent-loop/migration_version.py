@@ -47,7 +47,7 @@ def matches(event, card, name, version):
     )
 
 
-def execute(read_catalog, read_journal, policy, budget=3):
+def execute(read_catalog, read_journal, policy, budget=3, *, choose_link=None):
     if policy not in POLICIES or type(budget) is not int or not 1 <= budget <= 9:
         raise ValueError("Expected a known policy and a budget of 1–9 reads")
     trace = []
@@ -86,10 +86,14 @@ def execute(read_catalog, read_journal, policy, budget=3):
     step["matches"] = [row["id"] for row in links]
     if not links:
         return finish("no_match")
-    if len(links) > 1:
-        return finish("ambiguous")
+    if len(links) == 1:
+        link = links[0]
+    else:
+        link = choose_link(links) if choose_link is not None else None
+        if link is None:
+            return finish("ambiguous")
+        step["selected"] = link["id"]
 
-    link = links[0]
     destination = {"tool": "catalog", "name": link["to"], "version": link["to_version"]}
     if len(trace) == budget:
         return finish("budget", pending=destination)
