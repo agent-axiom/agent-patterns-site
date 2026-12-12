@@ -752,6 +752,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#missing-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The link has no version
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1150,6 +1161,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#missing-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The link has no version
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1371,6 +1393,51 @@ python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--cas
 <p>In T9 the third entry points to <code>orders_day</code> again, this time in v2. With three reads the executor stops before reading that entry. Follow the last two reads in the output of the final command. The entry for <code>orders_day</code> in v2 leads to <code>sales_daily</code> in v3. Only the fifth entry confirms <code>tbl_742</code>.</p>
 </details>
 <p>The name and version suffice as long as snapshots are immutable, the rest of the lookup context stays fixed, and each entry has at most one outgoing link. If we bring back the history tool, the key must include the tool name too. A change of version alone doesn't establish that we're following the same table. We need explicit links between entries and an ID at the end of the path. Keep a separate read limit. A chain can go through new versions without repeating a single request.</p>
+<h2 id="missing-version">The link has no version</h2>
+<p>The old entry C-10 for <code>sales_daily</code> in v1 has <code>next</code> set to <code>orders_day</code>, but no <code>next_version</code>. The analyst suggests opening the latest catalog snapshot. If it contains an active table with that name, can we update the report link?</p>
+<p>The <code>latest</code> policy fills in the missing version. The <code>stop</code> policy ends the search at the incomplete link. At the start of the run, the catalog metadata already identify v3 as the latest snapshot. These metadata are part of the exercise setup. If they require a separate request in your system, count it against the budget.</p>
+<p>T10 and T11 omit the version. In T12 the same entry explicitly points to v2. <strong>For each case, write down which entry each executor will read second or why it will stop.</strong> What will the response establish if the catalog contains an active <code>orders_day</code> in v3?</p>
+<p>Run <a href="missing_version.py">missing_version.py</a> from the <a href="experiment.zip">example archive</a>. The default budget is two reads.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>missing_version.py
+python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span>--json
+python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the entries and the evidence for updating the link</summary>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th><code>latest</code></th>
+<th><code>stop</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T10</td>
+<td>v3, candidate <code>tbl_951</code></td>
+<td>Missing version</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>v3, candidate <code>tbl_742</code></td>
+<td>Missing version</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>v2, confirmed <code>tbl_742</code></td>
+<td>v2, confirmed <code>tbl_742</code></td>
+</tr>
+</tbody>
+</table>
+<p>In T10 and T11 the evaluator knows that the original link should lead to <code>tbl_742</code> in v2. Neither executor has that reference. In two reads, <code>latest</code> establishes that <code>orders_day</code> exists in v3. In T10 it's a different table. Find <code>assumed_version</code> in the output of the second command. The executor supplied v3. The entry C-10 contains no such value. The table appears in <code>candidate</code>, while <code>target</code> remains empty.</p>
+<p>In T11 compare <code>id_match=True</code> with <code>confirmed=False</code>. The ID happens to match the reference. If we checked only the ID, that answer would pass even though C-10 still gives us no reason to follow the link to v3.</p>
+<p>With one read in T10, both executors see only C-10. The <code>latest</code> policy has a pending request for <code>orders_day</code> in v3 and no budget left to read it. The <code>stop</code> policy records <code>missing_version</code>. Raising the read limit still leaves the link incomplete.</p>
+<p>In T12 both policies follow the explicit link to v2. We now have evidence for the transition and an active entry with an ID. Two reads suffice.</p>
+</details>
+<p>On stopping, I'd give the analyst the entry and the missing detail. “Entry C-10 in v1 points to <code>orders_day</code> without specifying a version. Please confirm the destination snapshot or share the rename event from the migration log. Let's keep the report link as it is for now.”</p>
+<p>Another catalog might explicitly define an unversioned link to mean the latest snapshot. In that case the format specification justifies the transition. Our catalog has no such rule.</p>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 
