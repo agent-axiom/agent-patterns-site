@@ -785,6 +785,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#paged-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что осталось на следующей странице
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loop-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Можно ли обновить недельный отчёт?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1216,6 +1238,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#paged-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что осталось на следующей странице
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loop-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Можно ли обновить недельный отчёт?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1632,6 +1676,129 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 <p>Во всех трёх случаях выбор по номеру находит действующую карточку в v3. Пример помечает её как <code>candidate</code>. Чтобы заменить ссылку в отчёте, нужно обосновать, почему выбрано M-43. Такую проверку выполняет второй вариант.</p>
 </details>
 <p>При противоречии я бы назвал аналитику M-41 и M-43 и попросил запись, которая явно разрешает конфликт для этой исходной карточки. Если журнал выдаёт события частями, сначала проверьте, достаточно ли их для вывода об отмене. Пример сравнивает целую пару и проверяет карточку назначения отдельно.</p>
+<h2 id="paged-migration">Что осталось на следующей странице</h2>
+<p>У вас осталось одно чтение. Карточка C-10 уже дала имя <code>orders_day</code>, а журнал вернул M-41. Событие указывает на v2 и таблицу <code>tbl_742</code>. Можно открыть карточку в v2. Посмотрите на последнее поле ответа журнала.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"next_cursor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p2"</span><span class="p">}</span>
+</code></pre></div>
+<p><strong>На что вы потратите последнее чтение — на карточку или на вторую страницу журнала?</strong> Запишите, что вы сможете сказать аналитику после каждого из этих запросов. Изменится ли ваш выбор, если журнал вернёт <code>next_cursor: null</code>?</p>
+<p>В T20 возьмём те же две записи, что в T17, и разделим их между страницами. В T21 оставим только первую запись. Все страницы относятся к одному неизменному снимку журнала. Каждый запрос страницы стоит одно чтение. В этом API значение <code>null</code> означает конец выдачи. Иначе полученный курсор нужно передать со следующим запросом по тому же имени.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Случай</span></th>
+<th>Первая страница</th>
+<th>Продолжение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T20</td>
+<td>M-41 ведёт в v2, курсор <code>p2</code></td>
+<td>M-43 отменяет M-41 и ведёт в v3. Конец выдачи</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>M-41 ведёт в v2, курсор <code>null</code></td>
+<td>Нет</td>
+</tr>
+</tbody>
+</table>
+<p>Исполнитель <code>first</code> открывает карточку по первому подходящему событию. Исполнитель <code>complete</code> сначала дочитывает журнал. Если подходят две записи, он применяет правило отмены из предыдущего раздела. Оба сверяют идентификатор таблицы с выбранным событием.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="paged_migration.py">paged_migration.py</a> из его папки. Сравните третье обращение в двух трассировках T20. Затем разрешите четвёртое чтение.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T21<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
+</code></pre></div>
+<details>
+<summary>Сверить третье чтение и результат</summary>
+<table>
+<thead>
+<tr>
+<th>Случай и лимит</th>
+<th>Первое совпадение</th>
+<th>До конца выдачи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T20, 3</td>
+<td>Кандидат в v2</td>
+<td>Выбрано M-43, карточка в v3 ещё не прочитана</td>
+</tr>
+<tr>
+<td>T20, 4</td>
+<td>Кандидат в v2</td>
+<td>Подтверждена <code>tbl_951</code> в v3</td>
+</tr>
+<tr>
+<td>T21, 3</td>
+<td>Подтверждена <code>tbl_742</code> в v2</td>
+<td>Подтверждена <code>tbl_742</code> в v2</td>
+</tr>
+</tbody>
+</table>
+<p>В T20 третье чтение у <code>first</code> выглядит убедительно. C-20 сообщает, что таблица действует, и её идентификатор совпадает с M-41. Но в T21 эта карточка выглядит точно так же. По ней невозможно узнать, отменил ли кто-нибудь M-41. Поэтому в T20 программа записывает данные о <code>tbl_742</code> в поле <code>candidate</code> и оставляет <code>target</code> пустым. Даже с большим бюджетом <code>first</code> заканчивает работу за три чтения.</p>
+<p>У <code>complete</code> третье чтение уходит на страницу <code>p2</code>. В последнем шаге <code>trace</code> видно <code>selected: "M-43"</code>. В <code>pending</code> лежит запрос к каталогу, который можно выполнить, если аналитик разрешит ещё одно чтение. Аналитику уже можно сообщить, что журнал указывает на v3. Осталось проверить, что в этом снимке под именем <code>orders_day</code> действительно находится <code>tbl_951</code>.</p>
+<p>В T21 уже на второй запрос приходит признак конца выдачи. Оба исполнителя тратят третье чтение на C-20 и могут обновить ссылку.</p>
+</details>
+<p>Запрос журнала с тем же именем и новым курсором даёт следующую страницу. Если журнал снова выдал уже использованный курсор, исполнитель останавливается с причиной <code>cursor_cycle</code> до повторного запроса. Для карточек ключом по-прежнему служит пара «имя, версия».</p>
+<h2 id="loop-exercise">Упражнение. Можно ли обновить недельный отчёт?</h2>
+<p>В недельном отчёте стоит ссылка на <code>orders_week</code> в v1. На всю задачу отведено <strong>четыре чтения</strong>. Первые три уже сделаны.</p>
+<ol>
+<li>Карточка C-50 для <code>orders_week</code> в v1 отправляет вас к <code>sales_week</code> в v1.</li>
+<li>Карточка C-60 для <code>sales_week</code> в v1 возвращает имя <code>orders_week</code> без версии.</li>
+<li>Первая страница журнала для <code>sales_week</code> содержит M-71. Для перехода из C-60 указаны v2 и <code>tbl_820</code>. Журнал вернул курсор <code>p2</code>.</li>
+</ol>
+<p><strong>Запишите четвёртый запрос со всеми аргументами.</strong> Коллега увидел повтор имени и предлагает остановиться. Чего не хватает, чтобы доказать цикл?</p>
+<p>Теперь рассмотрите три возможных ответа на запрос страницы <code>p2</code>. Во всех трёх случаях это последняя страница. В ней одно более позднее событие M-73 для той же C-60. Оно указывает на <code>orders_week</code> и ожидаемый идентификатор <code>tbl_830</code>.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Случай</span></th>
+<th>Версия в M-73</th>
+<th>Какое событие отменено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T22</td>
+<td>v3</td>
+<td>M-71</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>v1</td>
+<td>M-71</td>
+</tr>
+<tr>
+<td>T24</td>
+<td>v3</td>
+<td>Поле отсутствует</td>
+</tr>
+</tbody>
+</table>
+<p>Для каждого случая назовите причину остановки. Где поможет пятое чтение? Какую карточку вы откроете и при каком условии замените ссылку? Сверьте свой маршрут с <code>complete</code>. Для подробной трассировки добавьте <code>--json</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T23<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T24<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<details>
+<summary>Сверить решение для недельного отчёта</summary>
+<p>Четвёртым я бы вызвал <code>journal("sales_week", "p2")</code>. Журнал ищет события по исходному имени из C-60. Имя <code>orders_week</code> уже встречалось, но тогда мы читали v1. Чтобы доказать цикл, нужно установить и версию.</p>
+<p><strong>T22.</strong> M-73 отменяет M-71 и ведёт в v3. Пара <code>orders_week</code>, v3 ещё не встречалась. При четырёх чтениях причина остановки — <code>budget</code>. Пятое чтение открывает C-80. Карточка действующая, идентификатор совпадает с <code>tbl_830</code> из M-73. Ссылку можно заменить.</p>
+<p><strong>T23.</strong> M-73 возвращает нас ровно к <code>orders_week</code> в v1. Мы уже знаем, что C-50 ведёт к C-60. Четвёртым чтением замкнули маршрут и можем показать обе карточки и M-73. Исполнитель фиксирует <code>cycle</code> даже при нулевом остатке бюджета. Пятое чтение повторило бы первое.</p>
+<p>Посмотрите на порядок проверок в <code>execute</code>. К моменту входа в эту часть цикла адрес следующей карточки уже известен.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"cycle"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span> <span class="o">==</span> <span class="n">budget</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">,</span> <span class="n">pending</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">read_card</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+</code></pre></div>
+<p>Мысленно поменяйте первые две проверки местами. В T23 при лимите четыре вы получите <code>budget</code>, при лимите пять — <code>cycle</code>. Между этими запусками не прибавилось ни одной записи. Если из-за увеличения лимита меняется вывод о том же пути, проверьте, где исполнитель учитывает последнее наблюдение. Здесь бюджет ограничивает вызов <code>read_card</code>. Сравнить адрес с уже прочитанными можно бесплатно.</p>
+<p><strong>T24.</strong> На последней странице так и не нашлось основания снять M-71 с рассмотрения. Остаются две версии, причина остановки — <code>ambiguous</code>. Открыть любую одну карточку за пятое чтение можно, но даже совпадение идентификатора не разрешит спор между двумя событиями. Я бы попросил владельца журнала уточнить, какое из них действует для C-60.</p>
+<p>Сравните ответы <code>first</code> во всех трёх случаях. Исполнитель тратит четвёртое чтение на C-70 и каждый раз видит одну и ту же <code>tbl_820</code>. По его трассировке эти три ситуации неразличимы.</p>
+</details>
 <p>Для каталога с одним форматом карточек и известной глубиной я бы начал с фиксированного маршрута. Если разные поколения карточек дают разные подсказки, а длина цепочки заранее неизвестна, удобнее выбирать следующий запрос по наблюдению. В обоих случаях ссылку в отчёте я бы заменил после двух проверок. Последнее имя подтверждено действующей карточкой, и каждый переход к ней можно объяснить по предыдущей записи.</p>
 <p>В следующей главе применим выбор по наблюдению к поиску по регламенту. Первый прочитанный пункт подскажет адрес приложения, а для вывода понадобятся ссылки на оба фрагмента. <a href="../evidence-search/">Глава 10. Поиск доказательств и ответ со ссылками</a></p>
 

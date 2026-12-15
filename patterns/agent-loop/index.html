@@ -785,6 +785,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#paged-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is on the next page?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loop-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Can you update the weekly report?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1216,6 +1238,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#paged-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is on the next page?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loop-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Can you update the weekly report?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1632,6 +1676,129 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 <p>Picking by sequence finds an active entry in v3 in all three cases. The example labels it a <code>candidate</code>. Updating the report link requires a reason to follow M-43. The second policy checks for that reason.</p>
 </details>
 <p>If the events conflict, I'd give the analyst both IDs and ask for a record that resolves the conflict for this source entry. If the journal returns events in pages, check that you have enough of the history to establish supersession. This example compares a complete pair and verifies the destination entry separately.</p>
+<h2 id="paged-migration">What is on the next page?</h2>
+<p>You have one read left. Entry C-10 gave you the name <code>orders_day</code>, and the journal returned M-41. It points to table <code>tbl_742</code> in v2. You could open the v2 entry now. Then you notice one more field at the end of the journal response.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"next_cursor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p2"</span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Would you spend the last read on the catalog entry or on the second page of the journal?</strong> Write down what you could tell the analyst after each call. Would you make the same choice if the journal returned <code>next_cursor: null</code>?</p>
+<p>T20 splits the two events from T17 across two pages. T21 keeps only the first event. All pages come from a single fixed snapshot of the journal. Each page costs one read. In this API, <code>null</code> marks the end of the results. Otherwise, pass the cursor back with the next request for the same name.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>First page</th>
+<th>Next page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T20</td>
+<td>M-41 points to v2, cursor <code>p2</code></td>
+<td>M-43 supersedes M-41 and points to v3. End of results</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>M-41 points to v2, cursor <code>null</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>first</code> policy follows the first matching event to the catalog. The <code>complete</code> policy reads to the end of the results first. If two events match, it applies the supersession rule from the previous section. Both policies check the table ID against the selected event.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="paged_migration.py">paged_migration.py</a> from that directory. Compare the third call in the two T20 traces. Then allow a fourth read.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T21<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
+</code></pre></div>
+<details>
+<summary>Check the third read and the outcome</summary>
+<table>
+<thead>
+<tr>
+<th>Case and limit</th>
+<th>First match</th>
+<th>Read to the end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T20, 3</td>
+<td>Candidate in v2</td>
+<td>M-43 selected, v3 entry still unread</td>
+</tr>
+<tr>
+<td>T20, 4</td>
+<td>Candidate in v2</td>
+<td>Confirmed <code>tbl_951</code> in v3</td>
+</tr>
+<tr>
+<td>T21, 3</td>
+<td>Confirmed <code>tbl_742</code> in v2</td>
+<td>Confirmed <code>tbl_742</code> in v2</td>
+</tr>
+</tbody>
+</table>
+<p>The third read under <code>first</code> in T20 looks convincing. C-20 lists an active table, and its ID matches M-41. Yet C-20 looks exactly the same in T21. It cannot tell us whether anyone superseded M-41. In T20 the checker therefore puts <code>tbl_742</code> in <code>candidate</code> and leaves <code>target</code> empty. Even with a larger budget, <code>first</code> stops after three reads.</p>
+<p>The <code>complete</code> policy spends the third read on page <code>p2</code>. The last step in <code>trace</code> shows <code>selected: "M-43"</code>. The <code>pending</code> field holds the catalog request we can make if the analyst allows another read. I'd tell the analyst, “The journal corrects the version to v3. I still need to check that orders_day in that snapshot is tbl_951.”</p>
+<p>In T21 the second call already tells us we've reached the end of the results. Both policies spend the third read on C-20 and can update the link.</p>
+</details>
+<p>Two kinds of repetition matter here. A journal request with the same name and a new cursor fetches another page. If the journal returns a cursor we've already used, the loop stops with <code>cursor_cycle</code> before repeating the request. Catalog entries still use the pair of name and version as their key.</p>
+<h2 id="loop-exercise">Exercise. Can you update the weekly report?</h2>
+<p>The weekly report links to <code>orders_week</code> in v1. Your budget is <strong>four reads</strong>. You've already used three.</p>
+<ol>
+<li>Entry C-50 for <code>orders_week</code> in v1 sends you to <code>sales_week</code> in v1.</li>
+<li>Entry C-60 for <code>sales_week</code> in v1 gives you the name <code>orders_week</code> without a version.</li>
+<li>The first journal page for <code>sales_week</code> contains M-71. It gives v2 and <code>tbl_820</code> for the move from C-60. The journal returns cursor <code>p2</code>.</li>
+</ol>
+<p><strong>Write down the fourth call with all its arguments.</strong> A colleague suggests stopping because the name has come up twice. What evidence would you need to agree?</p>
+<p>Now consider three possible responses to a request for page <code>p2</code>. In each case this is the last page. It contains one later event, M-73, for the same C-60. It points to <code>orders_week</code> with expected ID <code>tbl_830</code>.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Case</span></th>
+<th>Version in M-73</th>
+<th>Event superseded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T22</td>
+<td>v3</td>
+<td>M-71</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>v1</td>
+<td>M-71</td>
+</tr>
+<tr>
+<td>T24</td>
+<td>v3</td>
+<td>Field absent</td>
+</tr>
+</tbody>
+</table>
+<p>For each row, give the reason to stop after four reads. Which case would benefit from a fifth? Write down the address of the next entry if it's worth opening, and the condition for updating the link. Then run the commands and compare your route with <code>complete</code>. Add <code>--json</code> to see every record.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T23<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T24<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<details>
+<summary>Check your decision for the weekly report</summary>
+<p>My fourth call would be <code>journal("sales_week", "p2")</code>. The journal indexes events by the source name from C-60. We've seen <code>orders_week</code> before, in v1. To establish a cycle we also need the destination version.</p>
+<p><strong>T22.</strong> M-73 supersedes M-71 and points to v3. We haven't seen the pair <code>orders_week</code>, v3 yet. With four reads the stop reason is <code>budget</code>. A fifth read opens C-80. The table is active and its ID matches <code>tbl_830</code> in M-73. We can replace the link.</p>
+<p><strong>T23.</strong> M-73 takes us right back to <code>orders_week</code> in v1. We already know that C-50 leads to C-60. The fourth read closes the loop, and we can cite both entries and M-73. The executor records <code>cycle</code> even with no reads left. A fifth read would repeat the first.</p>
+<p>Look at the order of the checks in <code>execute</code>. By the time the loop reaches this point, it already has the address of the next entry.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"cycle"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span> <span class="o">==</span> <span class="n">budget</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">,</span> <span class="n">pending</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">read_card</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span>
+</code></pre></div>
+<p>Imagine swapping the first two checks. In T23 a limit of four would give you <code>budget</code>, while a limit of five would give you <code>cycle</code>. Both runs saw exactly the same records. If raising the limit changes the conclusion about the same path, check where the loop takes its last observation into account. Here the budget limits calls to <code>read_card</code>. Comparing the address with those already visited costs nothing.</p>
+<p><strong>T24.</strong> Even on the last page we found no grounds to discard M-71. Two versions remain, so the stop reason is <code>ambiguous</code>. We could open either entry with a fifth read, but even a matching ID would leave the conflict unresolved. I'd ask the journal owner which event applies to C-60.</p>
+<p>Compare the <code>first</code> results across all three cases. This policy spends the fourth read on C-70 and sees the same <code>tbl_820</code> every time. Its trace gives us no way to tell these cases apart.</p>
+</details>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 
