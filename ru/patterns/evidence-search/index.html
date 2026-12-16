@@ -786,6 +786,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#effective-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какая редакция действовала в день заявки?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какая редакция действовала в день заявки?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два чтения на заявку
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1162,6 +1190,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#effective-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какая редакция действовала в день заявки?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какая редакция действовала в день заявки?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два чтения на заявку
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1332,6 +1388,96 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<spa
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>Теперь обе стратегии за один запрос откроют одни и те же два пункта и придут к одному выводу. Так можно решить, какое изменение нужно своему помощнику. Если номер документа обычно приходит в заявке, стоит передать его уже в первый запрос. Если адрес появляется только в прочитанном тексте, оставьте одно чтение для поиска по этой ссылке. В журнале сохраняйте и выдачу, и факт открытия, и адрес рядом с каждым выводом. Тогда по жалобе магазина можно будет установить, где именно потерялось исключение.</p>
+<h2 id="effective-date">Какая редакция действовала в день заявки?</h2>
+<p>«Первого апреля мы запросили повторную выгрузку. Отчёт закрыли ещё в марте. По каким правилам вы нас проверяли?»</p>
+<p>До сих пор магазин сам называл редакцию. Теперь в заявке есть две даты. По условиям нашего учебного регламента <strong>дата подачи заявки определяет редакцию</strong>, а от даты закрытия отчёта мы считаем, сколько дней прошло. Если проверять мартовское обращение в декабре, дата проверки ни на что не влияет.</p>
+<p>Первая редакция действует с 1 января 2026 года до 1 апреля. Вторая вступает в силу 1 апреля. У пилотных магазинов меняется последний допустимый день — с седьмого на десятый. Дату перехода можно проверить в <a href="sources.html#editions">календаре редакций</a>, сроки — в <a href="sources.html#app-v1">старом</a> и <a href="sources.html#app-v2">новом</a> приложениях.</p>
+<table>
+<thead>
+<tr>
+<th>Заявка</th>
+<th>Отчёт закрыт</th>
+<th>Заявка подана</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E6</td>
+<td>23 марта</td>
+<td>31 марта</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>24 марта</td>
+<td>1 апреля</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>25 марта</td>
+<td>1 апреля</td>
+</tr>
+</tbody>
+</table>
+<p>Все три заявки подали пилотные магазины в 2026 году. <strong>Какому магазину вы откажете?</strong> Для каждого выпишите редакцию, день обращения и последний допустимый день. Отдельно решите, что ответить магазину из E8, если он спросит, успел бы он ещё и завтра.</p>
+<h3 id="_7">Два чтения на заявку</h3>
+<p>Оба помощника один раз ищут среди приложений по словам <code>выгрузка</code>, <code>пилот</code>, <code>срок</code>. У <code>app-v1</code> совпадают все три метки, у <code>app-v2</code> — только <code>пилот</code>. Первым в выдаче всегда стоит старое приложение. В этом опыте вместе с адресами индекс отдаёт календарь редакций и адрес § 4 для каждой из них. Открытие каждого текста стоит одно чтение. Если в вашем сервисе календарь запрашивается отдельно, включите этот вызов в стоимость поиска.</p>
+<p>Вариант <code>rank</code> берёт первое приложение и открывает § 4 той же редакции. Вариант <code>as_of</code> сначала находит в календаре единственную редакцию, действовавшую в день подачи. Затем он открывает её приложение из выдачи и соответствующий § 4. Обе стратегии проверяют, что параграф отсылает к выбранному приложению.</p>
+<p>В <a href="effective_date.py">коде примера</a> границы интервала сравниваются с датой подачи <code>submitted</code>. Дата начала входит в интервал. Дата окончания — первый день, когда редакция уже не действует.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">covers</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">submitted</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">submitted</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">submitted</span> <span class="o">&lt;</span> <span class="n">end</span>
+</code></pre></div>
+<p>Как изменится выбор 1 апреля, если заменить <code>submitted &lt; end</code> на <code>submitted &lt;= end</code>? Сначала проверьте исходную версию. Затем внесите правку в копию скрипта и сравните результаты.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и выполните команды в его папке. Первая покажет все три заявки. Во второй сравните адреса в <code>hits</code>, фактические чтения в <code>reads</code> и ссылки в <code>claims</code>. В третьей оставьте каждому помощнику одно чтение.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>effective_date.py
+python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E8<span class="w"> </span>--json
+python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E7<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<details>
+<summary>Сверить решения и проверить ссылки</summary>
+<table>
+<thead>
+<tr>
+<th>Заявка</th>
+<th>День</th>
+<th>По месту в выдаче</th>
+<th>По дате подачи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E6</td>
+<td>8</td>
+<td>Нет, срок 7 дней</td>
+<td>Нет, срок 7 дней</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>8</td>
+<td>Нет, срок 7 дней</td>
+<td>Да, срок 10 дней</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>7</td>
+<td>Да, срок 7 дней</td>
+<td>Да, срок 10 дней</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E6 и E7.</strong> Отчёт закрыт восемь дней назад в обоих случаях. Заявка от 31 марта опоздала на день. Заявка от 1 апреля поступила вовремя. Если подставить в <code>covers</code> дату закрытия, обе заявки попадут под первую редакцию. Если всегда брать самую новую, помощник ошибочно одобрит E6.</p>
+<p><strong>E8.</strong> Оба помощника говорят «да». По первому ответу сегодня последний день. По второму у магазина в запасе ещё три дня. Завтра, 2 апреля, будет день 8, и магазин всё ещё успеет. Такой дополнительный вопрос помогает обнаружить ошибку даже при проверке вручную.</p>
+<p>В выводе <code>rank</code> для E8 стоит <code>allowed=True</code>, но подтверждено <strong>0 из 3</strong> утверждений. Почему потеряли даже балл за начало отсчёта, которое в обеих редакциях одинаково? Проверяющий требует ссылку на § 4 применимой редакции. Помощник открыл <code>base-v1</code> и <code>app-v1</code>. Обе ссылки ведут к подлинным пунктам, но ни одна не подтверждает условия для апрельской заявки. У <code>as_of</code> подтверждены <strong>3 из 3</strong>. Поле <code>date_ref</code> указывает на календарь. В оценку по-прежнему входят три утверждения о сроке, календарь позволяет отдельно проверить выбор редакции.</p>
+<p><strong>Граница интервала.</strong> При включении обеих границ 1 апреля попадёт сразу в две редакции. Вариант <code>as_of</code> остановится с причиной <code>overlap</code> ещё до открытия текстов. Если дата не входит ни в один интервал, причина остановки — <code>gap</code>. В обоих случаях нужен уточнённый календарь.</p>
+<p><strong>Одно чтение.</strong> В E7 вариант <code>as_of</code> уже открыл <code>app-v2</code> и знает предельный день. Для решения ему осталось проверить порядок отсчёта. В <code>pending</code> указан <code>base-v2</code>. До чтения § 4 программа оставляет список утверждений пустым.</p>
+<p>Для магазина из E7 достаточно короткого ответа со ссылками.</p>
+<blockquote>
+<p>Вы успели. На дату подачи, 1 апреля, уже действовала <a href="sources.html#editions">вторая редакция</a>. Дата закрытия, 24 марта, считается <a href="sources.html#base-v2">днём 0</a>. Вы обратились на восьмой день, а пилотные магазины могут подать заявку <a href="sources.html#app-v2">по десятый день включительно</a>.</p>
+</blockquote>
+</details>
 <p>В регламенте было важно найти нужный пункт. А если оговорка уже прозвучала и потерялась при передаче переписки следующему помощнику? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
 
 

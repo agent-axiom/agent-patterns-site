@@ -786,6 +786,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#effective-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which version applied on the submission date?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which version applied on the submission date?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-reads-per-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two reads per request
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1162,6 +1190,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#effective-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which version applied on the submission date?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which version applied on the submission date?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-reads-per-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two reads per request
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1332,6 +1388,96 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<spa
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>Now both strategies open the same two sections in one index query and reach the same conclusion. This tells you where to change your own assistant. When a document ID usually arrives with the request, pass it in the first query. When the address appears only in the first document, reserve a read for following it. Log the search results, which sources actually opened, and the address cited for each claim. Then a store’s complaint can be traced to the step where the exception disappeared.</p>
+<h2 id="effective-date">Which version applied on the submission date?</h2>
+<p>“We requested a second export on April 1. The report closed back in March. Which rules did you use to assess our request?”</p>
+<p>Until now, the store supplied the version number. Now the request gives us two dates. Under our example policy, <strong>the submission date determines the version</strong>. We use the report closing date to count how many days have elapsed. Reviewing a March request in December has no effect on either calculation.</p>
+<p>Version 1 applies from January 1, 2026 up to April 1. Version 2 takes effect on April 1. For pilot stores, the last eligible day moves from day 7 to day 10. Check the changeover date in the <a href="sources.html#editions">version history</a> and the deadlines in the <a href="sources.html#app-v1">old</a> and <a href="sources.html#app-v2">new</a> appendices.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Report closed</th>
+<th>Request submitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E6</td>
+<td>March 23</td>
+<td>March 31</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>March 24</td>
+<td>April 1</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>March 25</td>
+<td>April 1</td>
+</tr>
+</tbody>
+</table>
+<p>All three requests came from pilot stores in 2026. <strong>Which request would you turn down?</strong> For each one, write down the version, the day the store applied and the last eligible day. What would you tell the store in E8 if it asked whether it could still apply tomorrow?</p>
+<h3 id="two-reads-per-request">Two reads per request</h3>
+<p>Both assistants search the appendices once using the terms <code>выгрузка</code> (export), <code>пилот</code> (pilot) and <code>срок</code> (deadline). All three tags match <code>app-v1</code>. Only <code>пилот</code> matches <code>app-v2</code>. The old appendix always ranks first. In this experiment the index also supplies the effective dates and the address of § 4 for each version. Opening each passage costs one read. If your service needs a separate call to fetch the dates, include it in the cost of retrieval.</p>
+<p>The <code>rank</code> policy takes the first appendix and opens § 4 of the same version. The <code>as_of</code> policy first finds the single version in effect on the submission date. It then opens that version’s appendix from the results and the corresponding § 4. Both policies check that the section points to the selected appendix.</p>
+<p>In the <a href="effective_date.py">example code</a>, we compare the submission date, <code>submitted</code>, with the boundaries of each interval. The start date belongs to the interval. The end date is the first day the version no longer applies.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">covers</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">submitted</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">submitted</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">submitted</span> <span class="o">&lt;</span> <span class="n">end</span>
+</code></pre></div>
+<p>What happens on April 1 if you replace <code>submitted &lt; end</code> with <code>submitted &lt;= end</code>? Run the original first. Then make the change in a copy of the script and compare the results.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run these commands from its directory. The first shows all three requests. In the second, compare the addresses in <code>hits</code>, the passages opened in <code>reads</code> and the citations in <code>claims</code>. The third gives each assistant just one read.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>effective_date.py
+python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E8<span class="w"> </span>--json
+python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E7<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<details>
+<summary>Check the decisions and citations</summary>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Day</th>
+<th>By rank</th>
+<th>By submission date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E6</td>
+<td>8</td>
+<td>No, through day 7</td>
+<td>No, through day 7</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>8</td>
+<td>No, through day 7</td>
+<td>Yes, through day 10</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>7</td>
+<td>Yes, through day 7</td>
+<td>Yes, through day 10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E6 and E7.</strong> Both stores applied eight days after closing. The March 31 request was one day late. The April 1 request was on time. Pass the closing date to <code>covers</code> and both requests fall under Version 1. Always use the newest version and the assistant will incorrectly approve E6.</p>
+<p><strong>E8.</strong> Both assistants say yes. The first answer implies that today is the last day. The second gives the store three more days. Tomorrow, April 2, will be day 8, still within the window. Asking this follow-up question can expose the error even in a manual review.</p>
+<p>For E8, <code>rank</code> reports <code>allowed=True</code>, yet only <strong>0 of 3</strong> claims have support. Why lose credit even for the counting rule, which both versions share? The checker requires a citation to § 4 of the applicable version. The assistant opened <code>base-v1</code> and <code>app-v1</code>. Both links lead to genuine passages, but neither establishes the terms for an April request. With <code>as_of</code>, <strong>3 of 3</strong> claims have support. The <code>date_ref</code> field links to the version history. The score still covers the same three claims about the deadline. The history lets you check the choice of version separately.</p>
+<p><strong>The boundary.</strong> If both ends are inclusive, April 1 falls in two intervals. The <code>as_of</code> policy stops with <code>overlap</code> before opening either text. If no interval covers the date, it stops with <code>gap</code>. Both cases call for a check of the effective dates.</p>
+<p><strong>One read.</strong> In E7, <code>as_of</code> has opened <code>app-v2</code> and knows the last eligible day. It still needs to check how to count the days. The <code>pending</code> field contains <code>base-v2</code>. The program leaves the list of claims empty until it reads § 4.</p>
+<p>For E7, a short reply with citations gives the store everything it needs.</p>
+<blockquote>
+<p>You were on time. <a href="sources.html#editions">Version 2</a> was in effect when you applied on April 1. The report closed on March 24, which counts as <a href="sources.html#base-v2">day 0</a>. You applied on day 8, and pilot stores can apply <a href="sources.html#app-v2">through day 10 inclusive</a>.</p>
+</blockquote>
+</details>
 <p>The policy example depended on finding the right section. In the next case, the customer has already stated the exception, and it gets lost when we pass the conversation to another assistant. <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 

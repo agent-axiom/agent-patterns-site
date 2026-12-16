@@ -46,6 +46,24 @@
       "facts": {}
     }
   ],
+  "editions": [
+    {"edition": "v1", "start": "2026-01-01", "end": "2026-04-01", "base": "base-v1", "rule": "app-v1"},
+    {"edition": "v2", "start": "2026-04-01", "end": null, "base": "base-v2", "rule": "app-v2"}
+  ],
+  "dated_cases": [
+    {
+      "id": "E6", "closed": "2026-03-23", "submitted": "2026-03-31",
+      "expected": {"clock": "close", "limit": 7, "allowed": false, "base": "base-v1", "rule": "app-v1"}
+    },
+    {
+      "id": "E7", "closed": "2026-03-24", "submitted": "2026-04-01",
+      "expected": {"clock": "close", "limit": 10, "allowed": true, "base": "base-v2", "rule": "app-v2"}
+    },
+    {
+      "id": "E8", "closed": "2026-03-25", "submitted": "2026-04-01",
+      "expected": {"clock": "close", "limit": 10, "allowed": true, "base": "base-v2", "rule": "app-v2"}
+    }
+  ],
   "cases": [
     {
       "id": "E1", "title": "Магазин на общих условиях",
