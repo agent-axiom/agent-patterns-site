@@ -869,6 +869,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#message-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still 31 messages. Can we trust the summary?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Still 31 messages. Can we trust the summary?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-decide-what-to-reread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to decide what to reread
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-code-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the code checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-checking-the-four-citations-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is checking the four citations enough?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1261,6 +1311,56 @@
     <span class="md-ellipsis">
       
         Does a newer summary always get more actions right?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still 31 messages. Can we trust the summary?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Still 31 messages. Can we trust the summary?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-decide-what-to-reread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to decide what to reread
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-code-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the code checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-checking-the-four-citations-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is checking the four citations enough?
       
     </span>
   </a>
@@ -1681,6 +1781,109 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 <p>At message 15 the assistant has seen neither the exception nor its withdrawal. The general rule happens to predict the entire final shipment. One step later the assistant correctly records the customer’s request and the match with the future sheet gets worse. After the update, both runs give the last row of the table.</p>
 </details>
 <p>Decide when the answer needs to be correct. A sheet can be accurate when printed and stale by loading time. Before loading, compare the saved position with the end of the conversation and process any new messages.</p>
+<h2 id="message-versions">Still 31 messages. Can we trust the summary?</h2>
+<p>After the picker printed the C2 sheet, the customer edited <a href="playground.html#C2-E07">E07</a> in place. The chat marked it as edited.</p>
+<p><strong>E07@1.</strong> “Keep the original К-42. Our cable is already labeled for the equipment room. The installation team can find the ends by their tags.”</p>
+<p><strong>E07@2.</strong> “Replace К-42. We got a new labeling device and approved a different cable.”</p>
+<p>The sheet says “keep.” The picker follows the link to E07 and reads “replace.” When could the assistant have caught the discrepancy?</p>
+<h3 id="two-ways-to-decide-what-to-reread">Two ways to decide what to reread</h3>
+<p>In <strong>C6</strong> both assistants have the same four-line C2 summary (M02, E07, M18, M22) and access to the edited conversation.</p>
+<ul>
+<li><code>count</code> resumes at <code>through</code>. It processed 31 messages. There are still 31. It has nothing new to read.</li>
+<li><code>version</code> saves the IDs and versions of all processed messages in conversation order. If this list changes within the part already read, the assistant rebuilds the summary.</li>
+</ul>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="message_versions.py">example</a> from that directory. In the first run, compare the action and source for К-42. In the second, find <code>edit</code> and check which wording of E07 each method kept in <code>context</code>. The JSON uses the original Russian text for both editions.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6
+python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the C6 dispatch sheet</summary>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>К-42</th>
+<th style="text-align: right;">Characters</th>
+<th style="text-align: right;">Messages reread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>Keep per E07@1</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Replace per E07@2</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">31</td>
+</tr>
+</tbody>
+</table>
+<p>The sixteenth pair changed from <code>["E07", 1]</code> to <code>["E07", 2]</code>. The summary cites the old revision. A link without a version opens the current one. We store the <a href="data.json">original conversation</a> and <a href="edits.json">edits</a> separately so we can recover what the picker saw at print time.</p>
+</details>
+<h3 id="what-the-code-checks">What the code checks</h3>
+<p>In this chat, edits increment the version but leave the message in place. If the service changes the text without changing the version, both methods miss the edit.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">versions</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">by_version</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">versions</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">current</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">!=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]:</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="p">[]}</span>
+    <span class="n">updated</span> <span class="o">=</span> <span class="n">refresh</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+    <span class="n">updated</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">current</span>
+    <span class="k">return</span> <span class="n">updated</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span> <span class="o">-</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span>
+</code></pre></div>
+<p>The slice <code>current[:n]</code> covers the part of the history the assistant has already processed. Append R12 to C2, as in C4, and the first 31 pairs still match. The <code>refresh</code> function reads only R12. Edit E07 and the code passes an empty summary at position 0 to <code>refresh</code>. The original saved record remains available for comparison.</p>
+<p>The <code>reads</code> field counts message bodies passed from the history to <code>compact</code> during the update. It excludes fetching the version list and building the initial summary. Even without edits, <code>version</code> examines 31 pairs. Both snapshots already sit in memory in this experiment. If the service only returns version numbers together with full message bodies, you still have to fetch those bodies.</p>
+<h3 id="is-checking-the-four-citations-enough">Is checking the four citations enough?</h3>
+<p>In <strong>C7</strong> the customer corrected only the explanation in E07. The first sentence stayed the same. In <strong>C8</strong> the customer opened <a href="playground.html#C2-M24">M24 about parking</a> and added “Replace К-42. We approved a different cable.” Each experiment starts with the original C2.</p>
+<p>Predict which edit changes the action and which changes only the cited revision. Now suppose the assistant saves work by fetching versions only for M02, E07, M18, and M22. Which edit would it miss?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py
+python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C7<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the action and the message version</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Message count</th>
+<th>Version check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2, no edits</td>
+<td>Keep, E07@1</td>
+<td>Keep, E07@1</td>
+</tr>
+<tr>
+<td>C6, new decision</td>
+<td>Keep, E07@1</td>
+<td>Replace, E07@2</td>
+</tr>
+<tr>
+<td>C7, new explanation</td>
+<td>Keep, E07@1</td>
+<td>Keep, E07@2</td>
+</tr>
+<tr>
+<td>C8, addition to M24</td>
+<td>Keep, E07@1</td>
+<td>Replace, M24@2</td>
+</tr>
+</tbody>
+</table>
+<p>Both C7 summaries contain 99 characters. For <code>count</code>, the value of <code>action_ok</code> is <code>true</code> while <code>source_ok</code> is <code>false</code>. The picker loads the correct items but cites an outdated revision. Scoring only the actions would miss that distinction.</p>
+<p>In C8 all four cited revisions are still current. The original M24 said nothing about which items to ship, so the summary never cited it. After the edit, M24 contains a cable instruction and comes later in the conversation than E07. Detecting that change requires visibility into edits to messages the summary omitted.</p>
+</details>
+<p>For a long conversation, consider asking the service for changes since the last update. If there’s a gap in the change log, rebuild from the full history. A useful test for either approach is to update the summary and rebuild it independently from the same snapshot. For each item, compare the action, the message ID, and the version.</p>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 

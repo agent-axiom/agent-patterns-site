@@ -869,6 +869,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#message-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сообщений по-прежнему 31. Можно ли доверять сводке?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сообщений по-прежнему 31. Можно ли доверять сводке?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способа решить, что перечитывать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяет код
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Достаточно ли проверить четыре ссылки из сводки?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1261,6 +1311,56 @@
     <span class="md-ellipsis">
       
         Всегда ли более свежая сводка даёт больше верных ответов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сообщений по-прежнему 31. Можно ли доверять сводке?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сообщений по-прежнему 31. Можно ли доверять сводке?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способа решить, что перечитывать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяет код
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Достаточно ли проверить четыре ссылки из сводки?
       
     </span>
   </a>
@@ -1681,6 +1781,109 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 <p>После 15 реплик помощник ещё не видел ни исключения, ни его отмены. Он случайно угадал весь итоговый комплект по общему правилу. На следующем шаге он правильно учёл просьбу клиента, и совпадений с будущим листом стало меньше. В обоих запусках после обновления получаем последнюю строку таблицы.</p>
 </details>
 <p>Для проверки сводки зафиксируйте момент, на который нужен ответ. Лист мог быть безупречным при печати и устареть к погрузке. Перед погрузкой сравните позицию сохранённой сводки с концом переписки и обработайте новые сообщения.</p>
+<h2 id="message-versions">Сообщений по-прежнему 31. Можно ли доверять сводке?</h2>
+<p>В C2 комплектовщик распечатал лист. Клиент открыл <a href="playground.html#C2-E07">сообщение E07</a> и исправил его на месте. В чате появилась пометка «изменено».</p>
+<p><strong>E07@1.</strong> «К-42 — оставить без замены. Наш кабель уже промаркирован под аппаратную, монтажники найдут концы по биркам».</p>
+<p><strong>E07@2.</strong> «К-42 — заменить. Получили новый маркиратор и согласовали другой кабель».</p>
+<p>В листе стоит «оставить», а по ссылке на E07 комплектовщик читает «заменить». Когда помощник мог обнаружить расхождение?</p>
+<h3 id="_10">Два способа решить, что перечитывать</h3>
+<p>В <strong>C6</strong> оба помощника получают одну и ту же сводку C2 из четырёх строк (M02, E07, M18, M22) и доступ к исправленной переписке.</p>
+<ul>
+<li><code>count</code> продолжает с позиции <code>through</code>. Обработано 31 сообщение, в чате их по-прежнему 31. Читать дальше нечего.</li>
+<li><code>version</code> сохраняет пары «идентификатор, версия» для всех обработанных сообщений в порядке переписки. Если этот список изменился на уже прочитанном участке, помощник пересобирает сводку.</li>
+</ul>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="message_versions.py">пример</a> из его каталога. В первом запуске сравните действие и основание по К-42. Во втором найдите <code>edit</code> и посмотрите, какой текст E07 остался в <code>context</code> у каждого способа.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Проверить лист для C6</summary>
+<table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>К-42</th>
+<th style="text-align: right;">Символов</th>
+<th style="text-align: right;">Перечитано сообщений</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>Оставить по E07@1</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Заменить по E07@2</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">31</td>
+</tr>
+</tbody>
+</table>
+<p>Пара на шестнадцатом месте изменилась с <code>["E07", 1]</code> на <code>["E07", 2]</code>. Сводка ссылается на прежнюю редакцию. Ссылка без номера версии открывает текущую. Чтобы восстановить, что видел комплектовщик при печати, мы храним <a href="data.json">исходную переписку</a> и <a href="edits.json">правки</a> отдельно.</p>
+</details>
+<h3 id="_11">Что именно проверяет код</h3>
+<p>В учебном чате правка меняет версию сообщения и сохраняет его место в переписке. Если сервис изменит текст без смены версии, оба способа пропустят правку.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">versions</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">by_version</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">versions</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">current</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">!=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]:</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="p">[]}</span>
+    <span class="n">updated</span> <span class="o">=</span> <span class="n">refresh</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+    <span class="n">updated</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">current</span>
+    <span class="k">return</span> <span class="n">updated</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span> <span class="o">-</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span>
+</code></pre></div>
+<p>Срез <code>current[:n]</code> охватывает ту часть истории, которую помощник уже обработал. Если к C2 дописали R12, как в C4, список прежних пар не изменится и <code>refresh</code> прочитает только R12. Если исправили E07, функция передаст в <code>refresh</code> пустую сводку с позицией 0. Исходная сохранённая запись останется доступна для сравнения.</p>
+<p>Поле <code>reads</code> показывает, сколько сообщений из истории передали в <code>compact</code> при обновлении. Получение списка версий и первоначальное составление сводки в это число не входят. Даже при отсутствии правок способ <code>version</code> просматривает 31 пару. Оба снимка уже в памяти. Если сервис возвращает номера версий только вместе с полными текстами, эти тексты всё равно придётся получить.</p>
+<h3 id="_12">Достаточно ли проверить четыре ссылки из сводки?</h3>
+<p>В <strong>C7</strong> клиент исправил только пояснение в E07. Первая фраза осталась прежней. В <strong>C8</strong> он открыл <a href="playground.html#C2-M24">сообщение M24 о парковке</a> и дописал в конце «К-42 — заменить. Согласовали другой кабель». Каждый опыт начинается с исходной C2.</p>
+<p>Предскажите, в каком случае изменится действие, а в каком — только ссылка на редакцию. Теперь представьте, что помощник экономит на проверке и запрашивает версии только для M02, E07, M18 и M22. Какую правку он пропустит?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C7<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить действие и версию сообщения</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>По числу сообщений</th>
+<th>По версиям</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2, без правок</td>
+<td>Оставить, E07@1</td>
+<td>Оставить, E07@1</td>
+</tr>
+<tr>
+<td>C6, новое решение</td>
+<td>Оставить, E07@1</td>
+<td>Заменить, E07@2</td>
+</tr>
+<tr>
+<td>C7, новое пояснение</td>
+<td>Оставить, E07@1</td>
+<td>Оставить, E07@2</td>
+</tr>
+<tr>
+<td>C8, дополнение к M24</td>
+<td>Оставить, E07@1</td>
+<td>Заменить, M24@2</td>
+</tr>
+</tbody>
+</table>
+<p>В C7 обе сводки занимают 99 символов. У <code>count</code> поле <code>action_ok</code> равно <code>true</code>, а <code>source_ok</code> — <code>false</code>. Комплект собран верно. Указанная редакция сообщения устарела. Эту разницу легко пропустить, если оценивать только действия.</p>
+<p>В C8 все четыре старые ссылки ведут на действующие редакции. Раньше в M24 не было решения о составе заказа, поэтому ссылки на неё в сводке нет. После правки M24 содержит распоряжение по кабелю и стоит в переписке позже E07. Поэтому проверять приходится и те сообщения, которые не попали в сводку.</p>
+</details>
+<p>Для длинной переписки можно получать от сервиса список изменений с момента последней сборки. Если в журнале изменений обнаружился пропуск, пересоберите сводку по полной истории. Полезная проверка для обоих вариантов — взять один и тот же снимок переписки и сравнить результат обновления с пересборкой. Сверьте по каждой позиции действие, идентификатор сообщения и его версию.</p>
 <p>Что делать с оговоркой, когда заказ закрыт и начинается новый? Проследим, как одна просьба клиента меняет будущие заказы, а другая относится только к работе выездной бригады. <a href="../cross-task-memory/">Глава 12. Память между задачами</a></p>
 
 
