@@ -1014,6 +1014,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#attachment-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The attachment is listed. Can support use it?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The attachment is listed. Can support use it?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-identical-denials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two identical denials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-did-the-check-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did the check establish?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-should-get-the-next-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who should get the next question?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1439,6 +1489,56 @@
     <span class="md-ellipsis">
       
         What changes with a shared log?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attachment-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The attachment is listed. Can support use it?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The attachment is listed. Can support use it?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-identical-denials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two identical denials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-did-the-check-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did the check establish?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-should-get-the-next-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who should get the next question?
       
     </span>
   </a>
@@ -1889,7 +1989,100 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </details>
 <p>M3 and M4 add evidence to the same dispute. If the disputed line changes, it needs a fresh review.</p>
 <p>Open the ticket with the next owner’s permissions. Can they see the finding, trace the number and open the file? Here F52 always opens and the photo is usable. If access is blocked, ask the specialist for access first. The customer has done their part.</p>
-<p>An executor can own a ticket while a particular change still awaits the customer’s decision. In the next chapter we check which date the booking owner agreed to. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
+<h2 id="attachment-access">The attachment is listed. Can support use it?</h2>
+<p>Support opens ticket ОБ-73. The waybill number Н-52 is there. A paper clip appears next to M4. The support rep clicks it and sees “Access denied.” The assistant has already drafted a message.</p>
+<blockquote>
+<p>Please send the photo again.</p>
+</blockquote>
+<p>Before approving it, finish this sentence. “If the customer sends the same file again, then …” Where will the second copy go? Who will be able to open it?</p>
+<p>In H16 we assumed support could read everything the specialist passed along. Let’s test that assumption. Every case below starts with the <code>with_results</code> outcome from H16. Support has accepted the ticket and received the ₽450 finding based on service record A18 and a link to file F52. The recipient’s signature must be visible in the photo before support can file the request. In this exercise, repeat uploads go to the same storage service under the same access rules.</p>
+<h3 id="two-identical-denials">Two identical denials</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="attachment.py">attachment example</a> from that directory with Python 3.12. The <code>--first</code> flag stops the run after the first attempt to open the file.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--first
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--first
+</code></pre></div>
+<p>Support sees <code>denied</code> both times. The <code>resend</code> policy asks the customer to resend the file whenever it fails to open. On an access denial, <code>inspect</code> asks the specialist to check permissions. Write down who owns the ticket, who should receive the next request and whether support can file the adjustment yet.</p>
+<p>Run both cases past the first step. Compare what support sees after the access review.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20
+</code></pre></div>
+<details>
+<summary>Trace H18 and H20 step by step</summary>
+<p><strong>H18.</strong> The specialist verified the grounds for access. The storage service authorized support to open F52 for ticket ОБ-73 (<code>granted</code>). Support opened the file again. The entire page was in the frame, including the signature (<code>complete</code>). Support can prepare the request without contacting the customer.</p>
+<p><strong>H20.</strong> The traces match until support reopens the file. Only the top of the page is visible. The bottom edge with the signature is outside the frame (<code>cropped</code>). Now support has a reason to ask the customer to do something different.</p>
+<blockquote>
+<p>We have the waybill number Н-52. The bottom edge is cut off in the photo. Please take a new photo of the whole page so we can see the recipient’s signature.</p>
+</blockquote>
+<p>In H20 both policies propose one request to the customer. If the customer follows the first request literally and sends F52 again, the bottom edge will still be missing.</p>
+<p>Support retains ownership throughout the access review. The specialist answers one internal question. That is a consultation. Support decides what to tell the customer once it sees the result.</p>
+</details>
+<h3 id="what-did-the-check-establish">What did the check establish?</h3>
+<p>The <a href="handback.py">previous evaluator</a> would count a second request for the page under <code>repeated</code>. That count alone tells us little about H20. The customer has already sent a file, yet only the customer can take a new photo. What observation justifies each request?</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">policy</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"complete"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ready"</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"cropped"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ask_full_page"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"resend"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ask_again"</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"denied"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"check_access"</span>
+    <span class="k">return</span> <span class="s2">"pending"</span>
+</code></pre></div>
+<p>The function receives the result of one attempt to read the file. It never sees <code>granted</code>. That decision authorizes another attempt to open the file. Only then does <code>replay</code> call <code>decide</code> again. A second denial leaves the ticket pending internal review. Each run allows one access check.</p>
+<h3 id="who-should-get-the-next-question">Who should get the next question?</h3>
+<p>In H19 the file opens but the photo is cropped. In H21 policy bars support from viewing F52. In H22 storage times out. Who should act next in each case? Do you need the customer’s help?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare customer requests, pauses and readiness to file</summary>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ask for a copy on failure</th>
+<th>Investigate the cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H16</td>
+<td>Packet ready</td>
+<td>Packet ready</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>Resend</td>
+<td>Ready after access review</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>Retake photo</td>
+<td>Retake photo</td>
+</tr>
+<tr>
+<td>H20</td>
+<td>Resend</td>
+<td>Retake photo</td>
+</tr>
+<tr>
+<td>H21</td>
+<td>Resend</td>
+<td>Consult the access policy owner</td>
+</tr>
+<tr>
+<td>H22</td>
+<td>Resend</td>
+<td>Hold for internal review</td>
+</tr>
+</tbody>
+</table>
+<p>For H21 look at <code>runs.inspect.trace</code> in the JSON output. No second read follows <code>restricted</code>. Support keeps the ticket and checks who is authorized to file the adjustment. Asking for a copy through another channel would circumvent the restriction.</p>
+<p>In H22 even the permission status is unknown. H18, H21 and H22 all show <code>customer_request = false</code> under <code>inspect</code>. Only H18 has <code>ready = true</code>. Silence alone tells us little about whether the work is complete.</p>
+</details>
+<p>Storage and photo inspection results come from <code>CASES</code>. The program does not change permissions, recognize signatures or file requests. Ask the next owner how far they got. Can they see the link, open the file or actually see the signature?</p>
+<p>Who authorizes the action itself? Let’s try rescheduling a booking. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
 
 
 

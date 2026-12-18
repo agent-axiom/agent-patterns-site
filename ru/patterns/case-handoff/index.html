@@ -1014,6 +1014,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#attachment-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ссылка есть. Можно ли приложить снимок?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ссылка есть. Можно ли приложить снимок?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два одинаковых отказа
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что считать результатом проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому адресовать следующий вопрос
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1439,6 +1489,56 @@
     <span class="md-ellipsis">
       
         Что меняет общий журнал
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attachment-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ссылка есть. Можно ли приложить снимок?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ссылка есть. Можно ли приложить снимок?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два одинаковых отказа
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что считать результатом проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому адресовать следующий вопрос
       
     </span>
   </a>
@@ -1889,7 +1989,100 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </details>
 <p>M3 и M4 дополняют заявку. Предмет спора остался прежним. Если клиент изменит спорную строку, понадобится новая сверка.</p>
 <p>Откройте обращение с правами следующего исполнителя. Видны ли заключение и источник номера? Открывается ли файл? В примере по ссылке F52 всегда доступен читаемый снимок. Если доступ закрыт, сначала запросите его у коллеги. Клиент свою часть работы уже выполнил.</p>
-<p>У исполнителя может быть право вести обращение, пока конкретное изменение ещё ждёт решения клиента. В следующей главе проверим, на какую дату владелец брони согласился её перенести. <a href="../action-confirmation/">Глава 14. Предложение и подтверждение действия</a></p>
+<h2 id="attachment-access">Ссылка есть. Можно ли приложить снимок?</h2>
+<p>Поддержка открывает обращение ОБ-73. Номер накладной Н-52 на месте. Напротив сообщения M4 стоит значок скрепки. Сотрудник нажимает на него и видит «Доступ запрещён». Помощник уже подготовил черновик.</p>
+<blockquote>
+<p>Пришлите, пожалуйста, снимок ещё раз.</p>
+</blockquote>
+<p>Прежде чем одобрить сообщение, попробуйте закончить фразу «Если клиент снова пришлёт тот же файл, то…». Куда попадёт вторая копия? Кто сможет её открыть?</p>
+<p>Начнём с результата <code>with_results</code> в H16. Поддержка приняла обращение. У неё есть заключение по акту A18 на 450 ₽ и ссылка на F52. Для заявки нужно видеть на снимке подпись получателя. Повторные вложения попадают в то же хранилище с теми же правилами доступа.</p>
+<h3 id="_15">Два одинаковых отказа</h3>
+<p>Распакуйте <a href="experiment.zip">архив главы</a>. Запустите <a href="attachment.py">пример с вложением</a> из каталога архива. Достаточно Python 3.12. Флаг <code>--first</code> останавливает опыт сразу после первой попытки открыть файл.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>В обоих случаях поддержка видит <code>denied</code>. Если файл не открывается, ветвь <code>resend</code> просит клиента прислать его ещё раз. Ветвь <code>inspect</code> при отказе запрашивает проверку прав у специалиста. Запишите, кто ведёт обращение, кому адресована следующая просьба и можно ли уже подать заявку.</p>
+<p>Снимите ограничение первого шага. Сравните, что увидит поддержка после проверки прав.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Разобрать H18 и H20 по шагам</summary>
+<p><strong>H18.</strong> Специалист проверил основание для доступа. Служба хранения разрешила поддержке открыть F52 в рамках ОБ-73 (<code>granted</code>). Поддержка открыла файл ещё раз. В кадре вся страница, подпись видна (<code>complete</code>). Можно собирать заявку без нового сообщения клиенту.</p>
+<p><strong>H20.</strong> После такого же разрешения поддержка увидела, что нижний край страницы с подписью остался за кадром (<code>cropped</code>). Теперь можно объяснить клиенту, какой нужен снимок.</p>
+<blockquote>
+<p>Номер накладной Н-52 у нас есть. На снимке обрезан нижний край. Пришлите, пожалуйста, страницу целиком, чтобы была видна подпись получателя.</p>
+</blockquote>
+<p>В H20 у нас снова по одному сообщению клиенту в каждой ветви. Если он буквально выполнит первую просьбу и перешлёт F52, нижний край на фотографии не появится.</p>
+<p>Во время проверки прав обращение остаётся у поддержки. Специалист отвечает на один внутренний вопрос. Это консультация. Поддержка сама решит, что сказать клиенту, когда увидит результат.</p>
+</details>
+<h3 id="_16">Что считать результатом проверки</h3>
+<p>В <a href="handback.py">предыдущем опыте</a> проверяющий записал бы повторную просьбу о странице в <code>repeated</code>. Для H20 этого счётчика мало. Клиент уже прислал файл, но только он может сделать новый снимок. Посмотрим, на каком основании помощник выбирает просьбу.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">policy</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"complete"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ready"</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"cropped"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ask_full_page"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"resend"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"ask_again"</span>
+    <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"denied"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"check_access"</span>
+    <span class="k">return</span> <span class="s2">"pending"</span>
+</code></pre></div>
+<p>Функция получает результат одной попытки чтения. Ответ <code>granted</code> в неё не попадает. Он разрешает повторно открыть файл. Только после этого <code>replay</code> снова вызывает <code>decide</code>. Если хранилище второй раз отказало в доступе, пример останавливается для внутренней проверки. На один запуск отведена одна проверка прав.</p>
+<h3 id="_17">Кому адресовать следующий вопрос</h3>
+<p>В H19 файл открылся сразу, но снимок обрезан. В H21 правила запрещают показывать F52 поддержке. В H22 хранилище не ответило вовремя. Кто продолжит работу в каждом случае? Нужна ли помощь клиента?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сопоставить просьбы, остановки и готовность заявки</summary>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Копия при сбое</th>
+<th>Проверка причины</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H16</td>
+<td>Пакет готов</td>
+<td>Пакет готов</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>Повторить отправку</td>
+<td>Пакет готов после проверки прав</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>Переснять страницу</td>
+<td>Переснять страницу</td>
+</tr>
+<tr>
+<td>H20</td>
+<td>Повторить отправку</td>
+<td>Переснять страницу</td>
+</tr>
+<tr>
+<td>H21</td>
+<td>Повторить отправку</td>
+<td>Уточнить правила у ответственного за доступ</td>
+</tr>
+<tr>
+<td>H22</td>
+<td>Повторить отправку</td>
+<td>Оставить на внутренней проверке</td>
+</tr>
+</tbody>
+</table>
+<p>В H21 откройте <code>runs.inspect.trace</code> в JSON. После <code>restricted</code> чтений нет. Поддержка выясняет, кто вправе оформить заявку. Просить копию в обход запрета нельзя.</p>
+<p>В H22 права пока неизвестны. В H18, H21 и H22 у <code>inspect</code> совпадает <code>customer_request = false</code>. Клиента не беспокоят во всех трёх случаях. Пакет готов только в H18 (<code>ready = true</code>).</p>
+</details>
+<p>Ответы хранилища и результаты осмотра заданы в <code>CASES</code>. Программа не меняет права, не распознаёт подписи и не отправляет заявки. При передаче уточните, до какого шага дошёл исполнитель. Видит ссылку, открыл файл или уже нашёл подпись?</p>
+<p>Кто разрешает само действие? Проверим на примере переноса брони. <a href="../action-confirmation/">Глава 14. Предложение и подтверждение действия</a></p>
 
 
 
