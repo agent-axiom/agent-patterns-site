@@ -814,6 +814,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#source-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Both documents are current. Which deadline applies?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Both documents are current. Which deadline applies?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reverse-the-search-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse the search results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-authorizes-the-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What authorizes the choice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-today-is-day-seven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if today is day seven?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1218,6 +1268,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#source-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Both documents are current. Which deadline applies?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Both documents are current. Which deadline applies?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reverse-the-search-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse the search results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-authorizes-the-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What authorizes the choice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-today-is-day-seven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if today is day seven?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1478,7 +1578,126 @@ python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<s
 <p>You were on time. <a href="sources.html#editions">Version 2</a> was in effect when you applied on April 1. The report closed on March 24, which counts as <a href="sources.html#base-v2">day 0</a>. You applied on day 8, and pilot stores can apply <a href="sources.html#app-v2">through day 10 inclusive</a>.</p>
 </blockquote>
 </details>
-<p>The policy example depended on finding the right section. In the next case, the customer has already stated the exception, and it gets lost when we pass the conversation to another assistant. <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
+<h2 id="source-conflict">Both documents are current. Which deadline applies?</h2>
+<p>The store in E7 submitted its request through the portal. A minute later, the manager called support.</p>
+<blockquote>
+<p>The portal says we have ten days. The operator says seven. We applied on day eight. Did we make the deadline?</p>
+</blockquote>
+<p>Check the date of <a href="sources.html#support-v2">§ 6 of the support manual</a>. It took effect on April 1, the same day as <a href="sources.html#editions">version 2 of the policy</a>. Both texts cover pilot stores and count calendar days from the close of the report. The manual really does say seven. <a href="sources.html#app-v2">Appendix A</a> still says ten.</p>
+<p>Before resolving a conflict, pin down what the documents disagree about. If support promised to <em>reply</em> within seven days and the appendix gave stores ten days to <em>apply</em>, both deadlines could stand. Here the two documents give different last days for the same action. Our choice determines whether the store gets turned down.</p>
+<h3 id="reverse-the-search-results">Reverse the search results</h3>
+<p>Start where the date check left off. We already know from <a href="sources.html#base-v2">§ 4</a> that the store applied on day 8. Each assistant gets two reads for the disputed clauses. All three open both documents. Only the decision after reading them changes.</p>
+<ul>
+<li><code>first</code> takes the deadline from the first search result.</li>
+<li><code>priority</code> checks which document governs the submission channel when the deadlines differ. It pauses if it finds no rule.</li>
+<li><code>stop</code> refers every disagreement for review.</li>
+</ul>
+<p>The process owner has approved a <a href="sources.html#precedence">precedence table</a>. The appendix governs portal requests, and the manual governs phone requests. Chat has no rule yet. The table comes with the configuration. If you fetch it from a service, budget for one more call.</p>
+<p>For the opening request (E9), would you choose portal or phone? What if the appendix comes first?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="conflict.py">example</a> in that directory. The <code>--reverse</code> flag changes only the search order.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--reverse
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the decisions for all three channels</summary>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Manual first</th>
+<th>Appendix first</th>
+<th>Precedence</th>
+<th>Always pause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E9 · portal</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes, day 10</td>
+<td>Pause</td>
+</tr>
+<tr>
+<td>E10 · phone</td>
+<td>No</td>
+<td>Yes</td>
+<td>No, day 7</td>
+<td>Pause</td>
+</tr>
+<tr>
+<td>E11 · chat</td>
+<td>No</td>
+<td>Yes</td>
+<td>Pause</td>
+<td>Pause</td>
+</tr>
+</tbody>
+</table>
+<p>The first two answer columns show how <code>first</code> changed its decision in every case. The precedence column includes the last eligible day. In E9 the first run turned down an eligible store. In E10 the second run promised that support could still accept a late request. E9 remains a portal request. The call came after submission.</p>
+<p>The other two strategies are stable under reversal. But <code>stop</code> sent three requests for review, while <code>priority</code> sent one. You can measure accuracy on the two requests with a known rule. On the third, check separately whether the assistant withheld an unsupported verdict. Counting every pause as a mistake would reward guessing in E11.</p>
+</details>
+<h3 id="what-authorizes-the-choice">What authorizes the choice?</h3>
+<p>In the <a href="data.json">example data</a>, the <code>conflict</code> section stores search order in <code>hits</code> and precedence rules in <code>register</code>. Each rule has a scope. It resolves a disagreement between a specific pair of clauses about re-export deadlines. It tells us nothing about how long to retain reports, even if the same documents discuss retention.</p>
+<p>The program checks the pair of addresses and builds the <code>limits</code> dictionary in search order. Each key identifies a clause, and its value is the last eligible day. For <code>priority</code>, the value of <code>winner</code> comes from the row for the submission channel. For chat it is <code>None</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">limits</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">winner</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">limits</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">limits</span><span class="p">)),</span> <span class="s2">"agree"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"first"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">limits</span><span class="p">)),</span> <span class="s2">"first_hit"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"priority"</span> <span class="ow">and</span> <span class="n">winner</span> <span class="ow">in</span> <span class="n">limits</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">winner</span><span class="p">,</span> <span class="s2">"precedence"</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"conflict"</span>
+</code></pre></div>
+<p>Look at the JSON for E11. Under <code>priority</code>, <code>reads</code> contains both deadlines and <code>priority_ref</code> links to the table the assistant checked. The value of <code>decision</code> is <code>null</code>. In E10 the decision contains <code>allowed=false</code>. If both outcomes trigger the same “Reject” button, the store in E11 gets a refusal that nobody can justify.</p>
+<p>What can we tell the store while the process owner checks the rule? Include what we know and what remains open.</p>
+<blockquote>
+<p>You applied on day 8. The <a href="sources.html#support-v2">support manual</a> sets the deadline at day 7 and <a href="sources.html#app-v2">Appendix A</a> at day 10. The <a href="sources.html#precedence">precedence table</a> does not say which applies to chat requests. The process owner needs to clarify which rule applies.</p>
+</blockquote>
+<p>Send the channel and both links to the reviewer. The missing piece is a rule for chat, and repeating the search will only turn up the same two numbers.</p>
+<h3 id="what-if-today-is-day-seven">What if today is day seven?</h3>
+<p>Predict two answers for E11. Is the store still in time today? Can we advise the manager to wait until tomorrow?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--day<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Why the assistant still pauses</summary>
+<p>Both windows include day 7. If we have considered all applicable rules, the store is in time today. Tomorrow the answers diverge.</p>
+<p>The program owes the store an exact deadline, so <code>priority</code> and <code>stop</code> still return <code>conflict</code>. For the narrower question, check <code>consensus</code> in the JSON output.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>On time by the manual?</th>
+<th>By the appendix?</th>
+<th><code>consensus</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Yes</td>
+<td>Yes</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>No</td>
+<td>Yes</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>No</td>
+<td>No</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Replace 7 with 11. Both sources now confirm the store is late, although the exact deadline remains unknown.</p>
+<p>On day 7 we can say, “You’re in time under both rules today. If you wait until tomorrow, you’ll be late under the support manual.”</p>
+</details>
+<p>What if an exception gets lost when we pass on a conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 
 

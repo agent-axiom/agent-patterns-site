@@ -814,6 +814,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#source-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Оба документа действуют. Какой срок назвать?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Оба документа действуют. Какой срок назвать?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что меняется при перестановке результатов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Откуда берётся право выбрать срок
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если сегодня седьмой день?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1218,6 +1268,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#source-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Оба документа действуют. Какой срок назвать?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Оба документа действуют. Какой срок назвать?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что меняется при перестановке результатов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Откуда берётся право выбрать срок
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если сегодня седьмой день?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1478,7 +1578,126 @@ python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<s
 <p>Вы успели. На дату подачи, 1 апреля, уже действовала <a href="sources.html#editions">вторая редакция</a>. Дата закрытия, 24 марта, считается <a href="sources.html#base-v2">днём 0</a>. Вы обратились на восьмой день, а пилотные магазины могут подать заявку <a href="sources.html#app-v2">по десятый день включительно</a>.</p>
 </blockquote>
 </details>
-<p>В регламенте было важно найти нужный пункт. А если оговорка уже прозвучала и потерялась при передаче переписки следующему помощнику? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
+<h2 id="source-conflict">Оба документа действуют. Какой срок назвать?</h2>
+<p>Магазин из E7 подал заявку через портал. Через минуту управляющий позвонил в поддержку.</p>
+<blockquote>
+<p>На портале написано, что у нас десять дней. Оператор говорит, что семь. Сегодня восьмой. Мы успели или опоздали?</p>
+</blockquote>
+<p>Снова проверим дату. Откройте <a href="sources.html#support-v2">пункт 6 инструкции поддержки</a>. Инструкция вступила в силу 1 апреля, в тот же день, что и <a href="sources.html#editions">вторая редакция регламента</a>. Оба текста относятся к пилотным магазинам, оба считают календарные дни от закрытия отчёта. В инструкции действительно стоит семь. В <a href="sources.html#app-v2">приложении А</a> по-прежнему десять.</p>
+<p>Прежде чем разрешать противоречие, сформулируйте, в чём именно оно состоит. Если бы инструкция обещала <em>ответить</em> за семь дней, а приложение разрешало <em>подать</em> заявку в течение десяти, магазин мог бы опираться на оба срока. В нашем случае документы называют разные последние дни для одного действия. От выбора зависит, получит ли магазин отказ.</p>
+<h3 id="_8">Что меняется при перестановке результатов</h3>
+<p>Продолжим с того места, где закончилась проверка дат. День 8 уже вычислен по <a href="sources.html#base-v2">§ 4</a>. У каждого помощника есть два чтения для спорных пунктов. Все трое открывают оба документа. Меняется только способ принять решение после чтения.</p>
+<ul>
+<li><code>first</code> выбирает срок из первого результата поиска.</li>
+<li><code>priority</code> при расхождении проверяет, какой документ определяет срок для этого канала подачи. Если правила нет, помощник останавливается.</li>
+<li><code>stop</code> при любом расхождении передаёт вопрос на сверку.</li>
+</ul>
+<p>Владелец процесса утвердил <a href="sources.html#precedence">таблицу приоритетов</a>. Для заявок с портала действует приложение, для заявок по телефону — инструкция. Для чата правила пока нет. Таблица входит в настройки. Если получать её из сервиса, понадобится ещё один вызов.</p>
+<p>Для заявки из первого абзаца (E9) вы выберете портал или телефон? Что изменится, если первым в выдаче станет приложение?</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="conflict.py">пример</a> из его каталога. Флаг <code>--reverse</code> меняет только порядок выдачи.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--reverse
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить решения для трёх каналов</summary>
+<table>
+<thead>
+<tr>
+<th>Заявка</th>
+<th>Сначала инструкция</th>
+<th>Сначала приложение</th>
+<th>По приоритету</th>
+<th>Всегда стоп при споре</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E9 · портал</td>
+<td>Нет</td>
+<td>Да</td>
+<td>Да, день 10</td>
+<td>Стоп</td>
+</tr>
+<tr>
+<td>E10 · телефон</td>
+<td>Нет</td>
+<td>Да</td>
+<td>Нет, день 7</td>
+<td>Стоп</td>
+</tr>
+<tr>
+<td>E11 · чат</td>
+<td>Нет</td>
+<td>Да</td>
+<td>Стоп</td>
+<td>Стоп</td>
+</tr>
+</tbody>
+</table>
+<p>В первых двух столбцах с ответами вариант <code>first</code> сменил решение во всех трёх случаях. В столбце «По приоритету» рядом с решением указан последний допустимый день. В E9 при первом запуске магазин получил ошибочный отказ. В E10 при втором запуске помощник пообещал, что оператор примет просроченную заявку. Канал в E9 остался прежним. Звонок касался заявки, уже поданной на портале.</p>
+<p>У двух других способов ответы устойчивы к перестановке. Но <code>stop</code> отдал специалисту три обращения, а <code>priority</code> — одно. На двух заявках с известным правилом можно измерить долю верных решений. Для третьей проверьте отдельно, удержался ли помощник от ответа без основания. Если считать каждую остановку ошибкой, проверка будет поощрять догадку в E11.</p>
+</details>
+<h3 id="_9">Откуда берётся право выбрать срок</h3>
+<p>В <a href="data.json">данных примера</a> раздел <code>conflict</code> хранит порядок выдачи в <code>hits</code>, а правила выбора — в <code>register</code>. У правила есть границы применения. Оно разрешает расхождение между конкретной парой пунктов о повторной выгрузке. По нему нельзя решить, как долго хранить отчёт, даже если этот вопрос разбирается в тех же документах.</p>
+<p>Программа проверяет пару адресов и собирает прочитанные сроки в словарь <code>limits</code> в порядке выдачи. Ключ — адрес пункта, значение — номер последнего дня. Для <code>priority</code> в <code>winner</code> попадает адрес из строки нужного канала. Для чата это <code>None</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">limits</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">winner</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">limits</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">limits</span><span class="p">)),</span> <span class="s2">"agree"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"first"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">limits</span><span class="p">)),</span> <span class="s2">"first_hit"</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"priority"</span> <span class="ow">and</span> <span class="n">winner</span> <span class="ow">in</span> <span class="n">limits</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">winner</span><span class="p">,</span> <span class="s2">"precedence"</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"conflict"</span>
+</code></pre></div>
+<p>Посмотрите на JSON для E11. В <code>priority.reads</code> есть оба срока, а в <code>priority.priority_ref</code> — адрес проверенной таблицы. Поле <code>decision</code> равно <code>null</code>. В E10 поле <code>allowed</code> внутри решения равно <code>false</code>. Если свести оба исхода к кнопке «Отказать», магазин из E11 получит отказ, которого никто не обосновал.</p>
+<p>Что сказать магазину, пока владелец процесса проверяет правило? Сохраните в ответе и известные факты, и открытый вопрос.</p>
+<blockquote>
+<p>Вы обратились в день 8. <a href="sources.html#support-v2">Инструкция поддержки</a> указывает день 7, <a href="sources.html#app-v2">приложение А</a> — день 10. Для заявки из чата <a href="sources.html#precedence">таблица приоритетов</a> не указывает, какой срок применять. Нужно уточнить у владельца процесса, какой срок действует для чата.</p>
+</blockquote>
+<p>Передайте специалисту канал подачи и обе ссылки. Ему предстоит выяснить, какой пункт применять к заявке из чата.</p>
+<h3 id="_10">А если сегодня седьмой день?</h3>
+<p>Предскажите два ответа для E11. Успел ли магазин сегодня? Можно ли посоветовать ему подождать до завтра?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--day<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Почему помощник всё ещё останавливается</summary>
+<p>День 7 входит в оба интервала. Если мы учли все применимые правила, сегодня магазин успевает. Завтра ответы разойдутся.</p>
+<p>Программа должна назвать точный срок, поэтому <code>priority</code> и <code>stop</code> возвращают <code>conflict</code>. Чтобы проверить только своевременность заявки, найдите в JSON поле <code>consensus</code>.</p>
+<table>
+<thead>
+<tr>
+<th>День</th>
+<th>Успели по инструкции?</th>
+<th>По приложению?</th>
+<th><code>consensus</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Да</td>
+<td>Да</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Нет</td>
+<td>Да</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Нет</td>
+<td>Нет</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Замените 7 на 11. Теперь оба источника подтверждают опоздание, хотя точный срок по-прежнему неизвестен.</p>
+<p>Ответ на седьмой день может звучать так. «Сегодня вы успеваете по обоим правилам. Если отложить до завтра, по инструкции поддержки будет уже поздно».</p>
+</details>
+<p>Что, если при передаче переписки исчезло одно из условий? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
 
 
 

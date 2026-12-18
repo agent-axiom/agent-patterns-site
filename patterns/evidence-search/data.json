@@ -50,6 +50,25 @@
     {"edition": "v1", "start": "2026-01-01", "end": "2026-04-01", "base": "base-v1", "rule": "app-v1"},
     {"edition": "v2", "start": "2026-04-01", "end": null, "base": "base-v2", "rule": "app-v2"}
   ],
+  "conflict": {
+    "instruction": {
+      "id": "support-v2",
+      "title": "Инструкция поддержки · п. 6. Заявки пилотных магазинов",
+      "text": "Для пилотного магазина последний день подачи заявки на повторную выгрузку отчёта — день 7 включительно. Дни считаются по § 4 второй редакции регламента. Инструкция действует с 1 апреля 2026 года.",
+      "index": ["пилот", "поддержка"],
+      "facts": {"days": 7}
+    },
+    "hits": ["support-v2", "app-v2"],
+    "register": {
+      "pair": ["app-v2", "support-v2"],
+      "by_channel": {"portal": "app-v2", "phone": "support-v2"}
+    },
+    "cases": [
+      {"id": "E9", "channel": "portal"},
+      {"id": "E10", "channel": "phone"},
+      {"id": "E11", "channel": "chat"}
+    ]
+  },
   "dated_cases": [
     {
       "id": "E6", "closed": "2026-03-23", "submitted": "2026-03-31",
