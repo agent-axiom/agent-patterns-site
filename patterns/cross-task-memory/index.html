@@ -847,6 +847,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#preference-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer changed the default. Why does the assistant still suggest XLSX?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer changed the default. Why does the assistant still suggest XLSX?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-next-task-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the next task can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-do-the-answers-diverge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When do the answers diverge?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-restarting-make-the-error-disappear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why did restarting make the error disappear?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1172,6 +1222,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#preference-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer changed the default. Why does the assistant still suggest XLSX?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer changed the default. Why does the assistant still suggest XLSX?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-next-task-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the next task can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-do-the-answers-diverge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When do the answers diverge?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-restarting-make-the-error-disappear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why did restarting make the error disappear?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1355,6 +1455,103 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
 <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"format"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">run</span><span class="p">[</span><span class="s2">"score"</span><span class="p">])</span>
 </code></pre></div>
 <p>The result is <code>PDF S1 {'format_ok': True, 'source_ok': False}</code>. Personalization looks successful until someone asks why the file is a PDF. The May request S4 is the basis for N-119. When checking memory, keep a link to the customer’s decision next to the result. That lets you reconstruct both the effective date of a change and the boundary of a one-off exception.</p>
+<h2 id="preference-update">The customer changed the default. Why does the assistant still suggest XLSX?</h2>
+<p>On May 24, an operator starts preparing order N-131, due June 1. The assistant suggests XLSX under S2. The next morning Sever sends another confirmation.</p>
+<blockquote>
+<p><strong>S5, May 25.</strong> “Starting June 1, please send picking sheets for all our orders in PDF again. Our new printer prints files straight from email.”</p>
+</blockquote>
+<p>The operator saves S5 and prepares two sheets that same day. The first is for N-130, due May 31. The second is for N-131, due June 1. The assistant suggests XLSX under S2 both times. The operator can see the new request in the customer profile. Where would you look for the fault?</p>
+<p>Write down the format and source for each order. Then decide which file to attach to N-132, due June 8, if the customer says nothing more. Why include a second June order in the test?</p>
+<details>
+<summary>Check your choices at the turn of the month</summary>
+<p>Use <strong>XLSX under S2</strong> for N-130 and <strong>PDF under S5</strong> for N-131 and N-132. The words “for all our orders” cover June 8 as well. If the operator manually corrects just N-131, the first June sheet will go out in the right format and the mistake will recur a week later.</p>
+<p>Remember the May request for the field crew. A PDF under S4 looks just like a PDF under S5. But citing S4 for a June order would reveal that the assistant had once again extended a one-off exception to other orders.</p>
+</details>
+<h3 id="what-the-next-task-can-retrieve">What the next task can retrieve</h3>
+<p>The assistant now caches a list of confirmations for each customer. It can handle multiple orders in a row with a single read from SQLite. After reviewing the April and May orders, the cache holds S1, S2 and S4 for Sever. Yug has a separate list containing S3.</p>
+<p>Both strategies share a database and call the same <code>decision</code> function with scope checks enabled. They diverge as soon as the program saves S5.</p>
+<ul>
+<li><code>stale</code> keeps using the old list. As long as that list stays in the cache, the assistant never asks the database for Sever’s confirmations again.</li>
+<li><code>refresh</code> evicts Sever’s list. The next request for this customer loads the confirmations from the database again.</li>
+</ul>
+<p>These two lines appear together in the <a href="preference.py">program</a>. The call to <code>ingest</code> returns once the transaction commits.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ingest</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">[</span><span class="n">change</span><span class="p">])</span>
+<span class="n">caches</span><span class="p">[</span><span class="s2">"refresh"</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"client"</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Only the local copy goes away. Delete S2 from the database when S5 arrives and you lose the basis for using XLSX through May 31. Wait until June 1 to refresh the cache and the assistant will get June orders wrong when preparing them in advance. <strong>Refresh the list on May 25. Choose the format by order date.</strong></p>
+<h3 id="when-do-the-answers-diverge">When do the answers diverge?</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run these commands from the directory containing the <a href="preference.json">scenario data</a>. The program creates a temporary SQLite database and leaves your <code>memory.sqlite</code> untouched. The <code>--case</code> option filters the output. The program still processes the preceding orders.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P12
+python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P13
+python3<span class="w"> </span>preference.py
+</code></pre></div>
+<p>In P12, look at the list before the arrow. The <code>stale</code> list contains S1, S2 and S4. The <code>refresh</code> list also contains S5, even though the answers match. The assistant has already seen the new request and set it aside for a later order date. In P13 it uses that same updated list from the cache. It needs no further database read for N-131.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Order</th>
+<th>Old list</th>
+<th>With refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P11. Asked May 24</td>
+<td>N-131, June 1</td>
+<td>XLSX · S2</td>
+<td>XLSX · S2</td>
+</tr>
+<tr>
+<td>P12. Asked May 25</td>
+<td>N-130, May 31</td>
+<td>XLSX · S2</td>
+<td>XLSX · S2</td>
+</tr>
+<tr>
+<td>P13. Asked again May 25</td>
+<td>N-131, June 1</td>
+<td>XLSX · S2</td>
+<td><strong>PDF · S5</strong></td>
+</tr>
+<tr>
+<td>P14. Next order</td>
+<td>N-132, June 8</td>
+<td>XLSX · S2</td>
+<td><strong>PDF · S5</strong></td>
+</tr>
+<tr>
+<td>P15. Field crew</td>
+<td>N-119, May 6</td>
+<td>PDF · S4</td>
+<td>PDF · S4</td>
+</tr>
+<tr>
+<td>P16. Regular May order</td>
+<td>N-123, May 13</td>
+<td>XLSX · S2</td>
+<td>XLSX · S2</td>
+</tr>
+<tr>
+<td>P17. Another customer</td>
+<td>S-218, May 13</td>
+<td>CSV · S3</td>
+<td>CSV · S3</td>
+</tr>
+</tbody>
+</table>
+<p>The operator asks P14–P17 on June 8. We check both the format and its source. The old list gets <strong>5 of 7</strong> right. Refreshing the list gets <strong>7 of 7</strong>. Both errors occur on orders that need S5. A test limited to May orders would have missed the problem.</p>
+<h3 id="why-did-restarting-make-the-error-disappear">Why did restarting make the error disappear?</h3>
+<p>A developer gets a complaint about N-131, restarts the assistant and repeats the request. What will the developer see? Test your prediction. The <code>--restart</code> option simulates a restart just after the program saves S5 by clearing both local caches.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--restart
+python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P13<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the result and locate the fault</summary>
+<p>After a restart both strategies score 7 of 7. P12 makes both read the database for the first time since the reset, so both pick up S5 and choose PDF in P13. The second command replays the original sequence without a reset. S5 is missing from <code>stale.visible</code>. That is where the customer’s confirmation stopped short of the assistant.</p>
+<p>If S5 appears in <code>visible</code> but the assistant still picks XLSX for N-131, check the order date, the effective date and the scope of the request. If S5 is missing, first check whether the database contains it and when the assistant last read this customer’s confirmations.</p>
+</details>
+<p>The example models one process handling orders in sequence. If each worker keeps its own cache, calling <code>pop</code> clears the entry in only one of them. Try a test across workers. Have one worker read the old rule and another save S5. Then ask the first worker to prepare N-131 without restarting. Its list of sources will show whether the update reached it.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 

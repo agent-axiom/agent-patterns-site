@@ -1,0 +1,27 @@
+{
+  "warmup": ["N-111", "N-119", "N-120", "N-123", "S-218"],
+  "change": {
+    "id": "S5",
+    "client": "north",
+    "recorded_at": "2026-05-25",
+    "valid_from": "2026-06-01",
+    "scope": "default",
+    "order": null,
+    "format": "PDF",
+    "text": "С 1 июня для всех наших заказов снова присылайте комплектовочный лист в PDF. Новый принтер печатает файлы прямо из почты."
+  },
+  "orders": [
+    {"id": "N-130", "client": "north", "date": "2026-05-31"},
+    {"id": "N-131", "client": "north", "date": "2026-06-01"},
+    {"id": "N-132", "client": "north", "date": "2026-06-08"}
+  ],
+  "probes": [
+    {"id": "P11", "order": "N-131", "as_of": "2026-05-24", "expected": {"format": "XLSX", "source": "S2"}},
+    {"id": "P12", "order": "N-130", "as_of": "2026-05-25", "expected": {"format": "XLSX", "source": "S2"}},
+    {"id": "P13", "order": "N-131", "as_of": "2026-05-25", "expected": {"format": "PDF", "source": "S5"}},
+    {"id": "P14", "order": "N-132", "as_of": "2026-06-08", "expected": {"format": "PDF", "source": "S5"}},
+    {"id": "P15", "order": "N-119", "as_of": "2026-06-08", "expected": {"format": "PDF", "source": "S4"}},
+    {"id": "P16", "order": "N-123", "as_of": "2026-06-08", "expected": {"format": "XLSX", "source": "S2"}},
+    {"id": "P17", "order": "S-218", "as_of": "2026-06-08", "expected": {"format": "CSV", "source": "S3"}}
+  ]
+}
