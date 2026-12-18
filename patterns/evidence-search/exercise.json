@@ -1,0 +1,47 @@
+{
+  "id": "E18",
+  "signed": "2026-04-26",
+  "submitted": "2026-05-01",
+  "budget": 4,
+  "calendar": {
+    "ru": "Редакцию регламента выдачи копий выбирают по дате подачи запроса. С 1 января по 30 апреля 2026 года действует R1, с 1 мая включительно — R2. Инструкция S и таблица P действуют с 1 мая. Тарифы F и B действуют на дату запроса.",
+    "en": "The submission date determines which copy policy applies. R1 applies from January 1 through April 30, 2026. R2 applies from May 1 inclusive. Manual S and register P take effect on May 1. Rates F and B are current on the submission date."
+  },
+  "editions": [
+    {"rule": "R1", "start": "2026-01-01", "end": "2026-05-01"},
+    {"rule": "R2", "start": "2026-05-01", "end": null}
+  ],
+  "docs": {
+    "R1": {
+      "ru": ["Регламент выдачи копий, редакция 1", "Копию акта можно запросить по шестой календарный день включительно. День подписания акта считается днём 0."],
+      "en": ["Copy policy, version 1", "A copy may be requested through calendar day 6 inclusive. The signing date is day 0."],
+      "days": 6
+    },
+    "R2": {
+      "ru": ["Регламент выдачи копий, редакция 2", "Электронную копию акта можно запросить по шестой календарный день включительно. День подписания акта считается днём 0."],
+      "en": ["Copy policy, version 2", "A digital copy may be requested through calendar day 6 inclusive. The signing date is day 0."],
+      "days": 6
+    },
+    "S": {
+      "ru": ["Инструкция поддержки, § 3", "Заявки на электронную копию акта принимают по четвёртый календарный день включительно. День подписания акта считается днём 0."],
+      "en": ["Support manual, § 3", "Requests for a digital copy are accepted through calendar day 4 inclusive. The signing date is day 0."],
+      "days": 4
+    },
+    "P": {
+      "ru": ["Таблица приоритетов для копий актов", "Если сроки для электронной копии в R2 и S расходятся, для заявок через портал применяйте R2, для заявок по электронной почте — S."],
+      "en": ["Precedence register for copies", "If R2 and S disagree on the deadline for a digital copy, use R2 for portal requests and S for email requests."],
+      "pair": ["R2", "S"],
+      "by_channel": {"portal": "R2", "email": "S"}
+    },
+    "B": {
+      "ru": ["Тариф на бумажные копии", "Бумажная копия акта при заказе через портал стоит 300 рублей."],
+      "en": ["Paper copy fee", "A paper copy ordered through the portal costs RUB 300."],
+      "format": "paper", "channel": "portal", "rubles": 300
+    },
+    "F": {
+      "ru": ["Тариф на электронные копии", "Электронную копию акта при заказе через портал выдают бесплатно. Тариф не распространяется на другие каналы."],
+      "en": ["Digital copy fee", "A digital copy ordered through the portal is free. This fee schedule does not cover other channels."],
+      "format": "digital", "channel": "portal", "rubles": 0
+    }
+  }
+}

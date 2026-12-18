@@ -964,6 +964,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#evidence-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Four reads for one reply
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Four reads for one reply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#try-it-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-right-date-on-weak-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The right date on weak evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-one-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change one detail
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1507,6 +1557,56 @@
     <span class="md-ellipsis">
       
         Where the code rules out a price
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Four reads for one reply
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Four reads for one reply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#try-it-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-right-date-on-weak-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The right date on weak evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-one-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change one detail
       
     </span>
   </a>
@@ -2100,7 +2200,79 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <p>With a two-read budget, <code>tariff</code> stops before querying the index (<code>budget</code>). In the second run it finds the address but cannot open the document (<code>unavailable</code>). The attempt consumes the third read. In both cases we can report the deadline and ask the store for its fee schedule. Neither run has enough budget for a retry.</p>
 </details>
 <p>Before spending the last read, try completing this sentence. “If this passage says …, I’ll change ….” In E15 the price changes the decision about submitting the request. Opening the same appendix in a fixed version adds nothing to that decision. If the reply cites the wrong version, the deadline itself is in doubt. In that case, first establish which rule applies to the request.</p>
-<p>How do we preserve “only if it’s free” when we shorten the conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
+<h2 id="evidence-exercise">Exercise. Four reads for one reply</h2>
+<p><strong>E18.</strong> A store asks support about a copy of an acceptance certificate.</p>
+<blockquote>
+<p>We signed the certificate on April 26, 2026. On May 1 we requested a digital copy through the portal. A support agent said we were too late, but the portal accepted the request. Did we apply in time? Will we have to pay?</p>
+</blockquote>
+<p>A receipt from the portal alone can’t establish that the store met the deadline. Write a reply the store can forward to the support agent. Explain why the deadlines differ, give the last eligible date, and state the fee if you can establish it. Put each citation next to the claim it supports. Document IDs are enough for your draft.</p>
+<h3 id="try-it-first">Try it first</h3>
+<p>The index gives you six document titles and a calendar. The submission date determines which version applies. R1 covers January 1 through April 30. R2 takes effect on May 1 inclusive. Manual S and register P take effect on May 1. Both fee schedules are current on the submission date.</p>
+<p>You have <strong>four reads</strong>. The calendar comes with the search results. Reopening a passage costs another read. To investigate the complaint, read both disputed clauses. If they disagree, justify your choice. If you run out of evidence, tell the store exactly what remains unresolved.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What you can open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1, R2</td>
+<td>Two versions of the copy policy, one read each</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Support manual, § 3</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Precedence register for copies</td>
+</tr>
+<tr>
+<td>B, F</td>
+<td>Paper and digital copy fees, respectively</td>
+</tr>
+</tbody>
+</table>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. All you need is Python 3.12.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--play
+</code></pre></div>
+<p>Enter one ID at a time. After each read, ask which claim in your reply still lacks support. After the fourth, write your reply separately before pressing Enter. The program shows what the passages you opened establish and prints their links. Compare your wording with the walkthrough yourself.</p>
+<details>
+<summary>Check your choice of documents and your reply</summary>
+<p>I started with the <a href="sources.html#e18-calendar">calendar</a>. The April date starts the clock. The May date selects the version. I spent my first read on <a href="sources.html#e18-r2">R2</a>. The signing date is day 0. April 30 is day 4, May 1 is day 5, and May 2 is day 6.</p>
+<p>My second read was <a href="sources.html#e18-s">manual S</a>. It sets the cutoff at day 4, which explains the support agent’s reply. I spent the third read on <a href="sources.html#e18-p">register P</a>. R2 takes precedence for portal requests. That left one read for <a href="sources.html#e18-f">fee schedule F</a>.</p>
+<blockquote>
+<p>You applied in time. <a href="sources.html#e18-calendar">Version 2 applies</a> to your May 1 request. Under the <a href="sources.html#e18-r2">copy policy</a>, you had through May 2 to apply. The <a href="sources.html#e18-s">support manual</a> sets an earlier deadline of April 30, but <a href="sources.html#e18-p">the policy takes precedence</a> for portal requests. A digital copy requested through the portal is <a href="sources.html#e18-f">free</a>.</p>
+</blockquote>
+<p>If you started with the manual or the fee schedule, compare the set of documents you opened. Their order doesn’t affect this decision. To replay a run, pass the IDs on one line.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F
+</code></pre></div>
+</details>
+<h3 id="the-right-date-on-weak-evidence">The right date on weak evidence</h3>
+<p>Two assistants gave identical replies. Both named May 2 and promised a free copy. The first read R1, S, P, and F. The second read R2, S, R2 again, and F. How much of each reply would you send? Which document is missing in each case?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R1<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F
+python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>R2<span class="w"> </span>F
+</code></pre></div>
+<details>
+<summary>Explain the two reasons for stopping</summary>
+<p>The first run prints <code>missing R2</code>. <a href="sources.html#e18-r1">Version R1</a> also says six days. The calendar identifies R2 as the applicable version, but the assistant hasn’t read it. Citing R1 explains where the number came from while leaving its relevance to a May request unproven.</p>
+<p>The second run prints <code>conflict</code>. The assistant knows both deadlines. Reading one twice left no room to find out which takes precedence. Both replies can keep the claim about a free digital copy with a citation to F. If the store also needs the deadline, identify the missing passage and ask for one more read.</p>
+</details>
+<h3 id="change-one-detail">Change one detail</h3>
+<p>Suppose the store sent the same request <strong>by email</strong>. Keep the four documents from the first walkthrough. Which sentences need to change? Write your prediction before you run the command.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F<span class="w"> </span>--channel<span class="w"> </span>email
+</code></pre></div>
+<details>
+<summary>Check the deadline and fee for email</summary>
+<blockquote>
+<p>Your May 1 request arrived one day late. For email requests the <a href="sources.html#e18-p">precedence register</a> gives priority to the <a href="sources.html#e18-s">support manual</a>. The deadline was April 30. The <a href="sources.html#e18-r2">six-day policy window</a> doesn’t apply here. <a href="sources.html#e18-f">Fee schedule F</a> covers only the portal. We still need to check the fee for email requests.</p>
+</blockquote>
+<p>Changing the channel affects two claims. A different source determines the deadline, and the price loses its support. Even a fifth read of <a href="sources.html#e18-b">schedule B</a> would only tell us the cost of a paper copy. None of these results covers the fee we need. It’s time to change the search query.</p>
+</details>
+<p>Keep the submission date, channel, and copy format with the answer. Without those details the next assistant could easily reuse a correct answer for the wrong request.</p>
+<p>How do we keep these conditions when we shorten the conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 
 
