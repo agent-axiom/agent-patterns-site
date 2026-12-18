@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {"id": "S3", "org": "south", "scope": "org", "format": "CSV"},
+    {"id": "S11", "org": "north", "scope": "org", "format": "XLSX"},
+    {"id": "S12", "org": "north", "scope": "user", "user": "U1", "format": "PDF"},
+    {"id": "S13", "org": "north", "scope": "user", "user": "U2", "format": "CSV"},
+    {"id": "P26", "org": "north", "user": "U1", "order": "148"},
+    {"id": "P27", "org": "north", "user": "U2", "order": "149"},
+    {"id": "S14", "org": "north", "scope": "order", "user": "U1", "order": "150", "format": "XLSX"},
+    {"id": "P28", "org": "north", "user": "U1", "order": "150"},
+    {"id": "P29", "org": "north", "user": "U2", "order": "150"},
+    {"id": "P30", "org": "north", "user": "U1", "order": "151"},
+    {"id": "P31", "org": "north", "user": "U2", "order": "152"},
+    {"id": "P32", "org": "north", "user": "U3", "order": "153"},
+    {"id": "P33", "org": "south", "user": "U1", "order": "150"},
+    {"id": "P34", "org": "east", "user": "U1", "order": "150"}
+  ],
+  "expected": {
+    "P26": ["PDF", "S12"],
+    "P27": ["CSV", "S13"],
+    "P28": ["XLSX", "S14"],
+    "P29": ["XLSX", "S14"],
+    "P30": ["PDF", "S12"],
+    "P31": ["CSV", "S13"],
+    "P32": ["XLSX", "S11"],
+    "P33": ["CSV", "S3"],
+    "P34": [null, null]
+  }
+}

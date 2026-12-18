@@ -997,6 +997,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#preference-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anna handed the order to Boris. Whose format applies?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anna handed the order to Boris. Whose format applies?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-to-store-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to store the request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-the-employee-then-change-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the employee, then change the order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-the-numbers-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the numbers match?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1472,6 +1522,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#preference-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anna handed the order to Boris. Whose format applies?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anna handed the order to Boris. Whose format applies?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-to-store-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to store the request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-the-employee-then-change-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the employee, then change the order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-the-numbers-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the numbers match?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1899,6 +1999,162 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 </code></pre></div>
 <p>All four strategies accept version 11 in P24. In P25, all four retain <strong>XLSX under S11</strong>. In the JSON output, open <code>P25</code>, then <code>marker</code>. Both <code>answer</code> and <code>stored</code> should cite S11. Check <code>sort</code> and <code>south</code> too. Sever still sorts by bin under S8, and Yug still gets CSV under S3.</p>
 <p>Here “forget” means to stop applying a previous default to new orders. We tested one database, one cache and redelivery. A copy of S7 remained in the queue, and the example data still contains the original requests. An assistant asking for a format tells us little about whether every copy of the data has been erased.</p>
+<h2 id="preference-scope">Anna handed the order to Boris. Whose format applies?</h2>
+<p>Anna at Sever opens order 150 and asks for an XLSX picking sheet. Her shift ends before she finishes picking the order. Boris takes over. He normally imports the items into his application from a CSV file. Which file should he get?</p>
+<p>Here are four requests in the order the assistant received them. Each takes effect immediately in this example. A personal preference belongs to the person currently working on the order. A request for a specific order applies until picking is complete, even across a shift change.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Who asked for what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S11</td>
+<td>Sever chose XLSX again for all future orders.</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Anna. “Send my sheets in PDF. I print them out.”</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Boris. “Give me CSV so I can import the rows.”</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Anna. “Use XLSX for order 150 only. Both shifts will record remaining quantities in it.”</td>
+</tr>
+</tbody>
+</table>
+<p>Before S14, Anna and Boris each worked on a separate order. After handing off order 150, Anna starts order 151. Write down the format and source for three cases. Start with Anna on order 150, then Boris on the same order, then Anna on order 151. Should S14 follow Anna or the order?</p>
+<details>
+<summary>Check the two orders across the shift change</summary>
+<p>Both shifts need <strong>XLSX under S14</strong> for order 150. Anna needs <strong>PDF under S12</strong> for order 151. The words “for order 150 only” matter. If you save XLSX in Anna’s personal settings, the request will follow her when it should follow the order.</p>
+</details>
+<h3 id="where-to-store-the-request">Where to store the request</h3>
+<p>Start with one level of storage, then add a second and a third. All three strategies receive the same confirmations. When a strategy lacks a place for a request, it saves the request at the narrowest level available. This reproduces a failure in which a system accepts a request but loses its scope.</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Where S14 goes</th>
+<th>What it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org</code> — organization only</td>
+<td>Sever’s shared setting</td>
+<td>Boris’s CSV under S13, previously saved for the whole company</td>
+</tr>
+<tr>
+<td><code>user</code> — add an employee level</td>
+<td>Anna’s profile</td>
+<td>Her PDF under S12</td>
+</tr>
+<tr>
+<td><code>order</code> — add an order level</td>
+<td>The entry for order 150</td>
+<td>Nothing. S11, S12 and S13 keep their own entries</td>
+</tr>
+</tbody>
+</table>
+<p>The last strategy stores four rows for Sever. Each has a three-part key. For example, <code>north/user/U1</code> holds Anna’s personal preference and <code>north/order/150</code> holds the request for order 150. Here is the lookup order for each strategy.</p>
+<div class="highlight"><pre><span></span><code><span class="n">LEVELS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"org"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"org"</span><span class="p">,),</span>
+    <span class="s2">"user"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"org"</span><span class="p">),</span>
+    <span class="s2">"order"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"order"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"org"</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>order</code> strategy starts with the order. If there is no specific request, the assistant checks the current employee’s preference, then the company default. If all three lookups miss, ask for a format. This priority works for our warehouse because XLSX under S11 is a fallback. A mandatory company requirement would need its own check.</p>
+<h3 id="change-the-employee-then-change-the-order">Change the employee, then change the order</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="scope.py">example</a> from the directory containing the <a href="scope.json">data</a>. Each strategy gets its own temporary SQLite database. The program opens a fresh connection for each step. The <code>--case</code> option shows one question and the keys checked while preserving the sequence of earlier writes.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P28
+python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P29
+python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P30
+</code></pre></div>
+<p>In P29, Boris takes over order 150. The <code>user</code> strategy finds <code>north/user/U2</code> and returns CSV. The <code>order</code> strategy stops at <code>north/order/150</code>. It never needs to open Anna’s profile.</p>
+<p>Now go back to Anna. In P28, all three strategies gave her XLSX for order 150. In P30, she opens order 151. It has no specific request. The <code>order</code> strategy goes from <code>north/order/151</code> to <code>north/user/U1</code> and finds PDF. The <code>user</code> strategy reads that same employee key and gets XLSX. Changing lookup order alone cannot fix P30. Saving S14 already erased PDF from the profile.</p>
+<p>Now check all nine questions. For P26 and P27 the assistant has received S13 but has yet to see S14. From P28 onward it has all four requests.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py
+python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P32<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare formats and sources for P26–P34</summary>
+<table>
+<thead>
+<tr>
+<th>Recipient</th>
+<th><code>org</code></th>
+<th><code>user</code></th>
+<th><code>order</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P26. Anna, 148</td>
+<td>CSV · S13</td>
+<td>PDF · S12</td>
+<td>PDF · S12</td>
+</tr>
+<tr>
+<td>P27. Boris, 149</td>
+<td>CSV · S13</td>
+<td>CSV · S13</td>
+<td>CSV · S13</td>
+</tr>
+<tr>
+<td>P28. Anna, 150</td>
+<td>XLSX · S14</td>
+<td>XLSX · S14</td>
+<td>XLSX · S14</td>
+</tr>
+<tr>
+<td>P29. Boris, 150</td>
+<td>XLSX · S14</td>
+<td>CSV · S13</td>
+<td>XLSX · S14</td>
+</tr>
+<tr>
+<td>P30. Anna, 151</td>
+<td>XLSX · S14</td>
+<td>XLSX · S14</td>
+<td>PDF · S12</td>
+</tr>
+<tr>
+<td>P31. Boris, 152</td>
+<td>XLSX · S14</td>
+<td>CSV · S13</td>
+<td>CSV · S13</td>
+</tr>
+<tr>
+<td>P32. New hire, 153</td>
+<td>XLSX · S14</td>
+<td>XLSX · S11</td>
+<td>XLSX · S11</td>
+</tr>
+<tr>
+<td>P33. Yug, 150</td>
+<td>CSV · S3</td>
+<td>CSV · S3</td>
+<td>CSV · S3</td>
+</tr>
+<tr>
+<td>P34. Vostok, 150</td>
+<td>Ask</td>
+<td>Ask</td>
+<td>Ask</td>
+</tr>
+</tbody>
+</table>
+<p>On format alone the strategies get <strong>6, 7 and 9</strong> of 9 right. Require the correct source as well and the scores become <strong>5, 7 and 9</strong>. The one-point difference comes from P32. The new employee U3 has no personal setting. All three strategies return XLSX, but only S11 explains why it applies to order 153.</p>
+<p>In the JSON output, open <code>order</code>, then <code>P32</code>, then <code>path</code>. You will see three lookups, for order 153, employee U3 and finally Sever. The last one supplies the answer. Compare its source with the one cited by <code>org</code>.</p>
+</details>
+<h3 id="what-if-the-numbers-match">What if the numbers match?</h3>
+<p>In P33 and P34, two other companies also have an employee U1 and an order 150. These are local identifiers. Yug uses CSV under S3. Vostok has yet to choose a format. Looking up the order number alone would give both companies Sever’s request S14.</p>
+<p>The example supplies the organization and employee in the data. In an application, derive both from the authenticated user’s context and check their access to the order. The composite key separates stored preferences. It cannot grant an employee access to someone else’s order.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 
