@@ -919,6 +919,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда достаточно перечитать одну реплику?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Когда достаточно перечитать одну реплику?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько текстов откроет помощник
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Из сообщения убрали распоряжение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как код выбирает между обновлением и пересборкой
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два порядка и один пропуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1361,6 +1422,67 @@
     <span class="md-ellipsis">
       
         Достаточно ли проверить четыре ссылки из сводки?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда достаточно перечитать одну реплику?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Когда достаточно перечитать одну реплику?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько текстов откроет помощник
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Из сообщения убрали распоряжение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как код выбирает между обновлением и пересборкой
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два порядка и один пропуск
       
     </span>
   </a>
@@ -1883,7 +2005,120 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <p>В C7 обе сводки занимают 99 символов. У <code>count</code> поле <code>action_ok</code> равно <code>true</code>, а <code>source_ok</code> — <code>false</code>. Комплект собран верно. Указанная редакция сообщения устарела. Эту разницу легко пропустить, если оценивать только действия.</p>
 <p>В C8 все четыре старые ссылки ведут на действующие редакции. Раньше в M24 не было решения о составе заказа, поэтому ссылки на неё в сводке нет. После правки M24 содержит распоряжение по кабелю и стоит в переписке позже E07. Поэтому проверять приходится и те сообщения, которые не попали в сводку.</p>
 </details>
-<p>Для длинной переписки можно получать от сервиса список изменений с момента последней сборки. Если в журнале изменений обнаружился пропуск, пересоберите сводку по полной истории. Полезная проверка для обоих вариантов — взять один и тот же снимок переписки и сравнить результат обновления с пересборкой. Сверьте по каждой позиции действие, идентификатор сообщения и его версию.</p>
+<h2 id="change-log">Когда достаточно перечитать одну реплику?</h2>
+<p>В C8 мы перечитали 31 сообщение, хотя клиент изменил только <a href="playground.html#C2-M24">M24</a>. Представим, что чат ведёт журнал правок. В первой записи журнала указано, что у M24 появилась вторая версия. Помощник открывает её и видит в конце знакомого сообщения о парковке две новые фразы.</p>
+<blockquote>
+<p>К-42 — заменить. Согласовали другой кабель.</p>
+</blockquote>
+<p>В сводке пока стоит «оставить по E07». Для решения по кабелю осталось выяснить, какая реплика стоит в переписке позже. Нужен ли для этого текст остальных тридцати сообщений?</p>
+<h3 id="_13">Сколько текстов откроет помощник</h3>
+<p>В сводке есть общее правило и последнее явное распоряжение по каждому артикулу, для которого оно есть. Сохраним также порядок идентификаторов и номер последней обработанной правки. В этом опыте сообщения можно редактировать на месте, но нельзя перемещать или удалять.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="change_log.py">сравнение</a> из его каталога. Обе стратегии видят одну переписку после правки. <code>full</code> собирает сводку с нуля. <code>journal</code> по журналу находит и открывает изменённые сообщения.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--json
+</code></pre></div>
+<p>Сначала посмотрите в <code>saved</code>, какая реплика определяла выбор кабеля. Затем сравните <code>full.opened</code> и <code>journal.opened</code>. В поле <code>same</code> программа сверяет все строки двух сводок, включая текст, идентификаторы и версии. Что произойдёт, если отредактировать более раннее сообщение, чем E07?</p>
+<details>
+<summary>Проверить расчёт для C8</summary>
+<p>В C8 <a href="playground.html#C2-E07">E07</a> занимает шестнадцатое место, а M24 — двадцать пятое. Поэтому M24@2 заменяет E07@1 в строке кабеля. Для сравнения позиций хватило сохранённого порядка. Оба способа выбрали аналог по M24@2. Полная пересборка прочитала 31 сообщение, частичное обновление — одно.</p>
+<p>Счётчик <code>reads</code> учитывает обращения за текстом реплики после сохранения сводки. Строки сводки, список идентификаторов и журнал уже в памяти. На обработку списка позиций по-прежнему нужно время.</p>
+</details>
+<h3 id="_14">Из сообщения убрали распоряжение</h3>
+<p><strong>C9</strong> начинается там, где закончился C8. Клиент снова открыл M24 и стёр две фразы о кабеле. В M24@3 осталась только парковка. В сводке от C8 есть четыре строки с основаниями M02, M18, M22 и M24@2.</p>
+<p>Попробуйте вычеркнуть последнюю строку и собрать заказ по оставшимся трём. Какой кабель вы отправите? Теперь вернитесь к E07. Почему при первой правке хватило M24, а при второй из неё одной нельзя узнать, что делать?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Найти решение, которое исчезло из сводки</summary>
+<p>Без отдельной строки о кабеле читатель применит общее правило M02 и отправит аналог. Но в переписке сохранилась E07. Когда из M24 исчезло распоряжение о замене, последним решением по кабелю снова стало «оставить по E07@1».</p>
+<p>Это можно проверить мысленным опытом. Возьмите две переписки, в одной из которых была E07, а в другой её текст касался только бирок. После добавления команды в M24 сводки совпадут. После удаления команды из M24 правильные ответы будут разными. Ни четыре строки, ни текст M24@3 не подскажут, какая история перед нами.</p>
+<p>Программа пересобирает сводку с причиной <code>lost_source</code>. Первой в <code>journal.opened</code> стоит M24. Её текст уже в памяти, осталось открыть ещё 30 сообщений. Всего 31 чтение. Если хранить историю решений по артикулам, можно проверить предыдущее решение по К-42 отдельно.</p>
+</details>
+<h3 id="_15">Как код выбирает между обновлением и пересборкой</h3>
+<p>Функция <code>patch</code> получает строки сводки, правки, позиции сообщений и список артикулов. Если из реплики, на которую опиралась сводка, исчезла команда или сменился артикул, функция возвращает <code>None</code>. Это сигнал пересобрать сводку.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">patch</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">changed</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">msg</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sku</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">decision</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">decision</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sku</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">candidates</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">msg</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">compact</span><span class="p">(</span><span class="n">ordered</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+</code></pre></div>
+<p>Первый элемент результата <code>decision</code> — артикул или ключ <code>*</code> для общего решения. В C6 «оставить» сменилось на «заменить», но артикул остался тем же. В C9 из M24 исчезла сама команда.</p>
+<h3 id="_16">Два порядка и один пропуск</h3>
+<p>В <strong>C10</strong> клиент дописал «К-42 — заменить» в <a href="playground.html#C2-M12">M12 о бирке</a> из исходной C2. Правка свежая, но M12 стоит перед E07. Что случится, если просто приписать исправленную M12 в конец сводки?</p>
+<p>Во втором запуске уберём единственную запись из журнала C8. Чат отдельно сообщает номер последней правки <code>head</code>. Он равен 1, а сохранённая позиция <code>cursor</code> равна 0. Можно ли доверять пустому журналу?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--gap<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить выбор кабеля и число чтений</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Решение по К-42</th>
+<th style="text-align: right;"><code>full</code></th>
+<th style="text-align: right;"><code>journal</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2, правок нет</td>
+<td>Оставить, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>C6, смена решения</td>
+<td>Заменить, E07@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C7, новое пояснение</td>
+<td>Оставить, E07@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C8, команда в M24</td>
+<td>Заменить, M24@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C9, команду убрали</td>
+<td>Оставить, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>C10, команда в M12</td>
+<td>Оставить, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C8, пропуск в журнале</td>
+<td>Заменить, M24@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+</tbody>
+</table>
+<p>В C10 добавленная в конец M12 отменила бы E07. Функция <code>sorted</code> возвращает сообщения на свои места. Журнал определяет, <strong>что перечитать</strong>, а порядок переписки — <strong>какое распоряжение действует</strong>.</p>
+<p>В C2 журнал пуст и обе позиции равны 0. В C8 ожидалась запись 1. Помощник обнаружил пропуск (<code>gap</code>) и пересобрал сводку. Без независимого номера последней правки оба пустых журнала выглядели бы одинаково.</p>
+</details>
+<p>Перед следующим обновлением сохраните сводку и номер обработанной правки вместе. Даже когда правка ничего не меняет в отгрузочном листе, как в C10, она уже учтена.</p>
 <p>Что делать с оговоркой, когда заказ закрыт и начинается новый? Проследим, как одна просьба клиента меняет будущие заказы, а другая относится только к работе выездной бригады. <a href="../cross-task-memory/">Глава 12. Память между задачами</a></p>
 
 

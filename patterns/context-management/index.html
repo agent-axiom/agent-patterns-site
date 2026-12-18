@@ -919,6 +919,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When is one reread enough?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When is one reread enough?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-many-messages-will-the-assistant-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many messages will the assistant open?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-instruction-disappears" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An instruction disappears
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-code-chooses-between-an-update-and-a-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the code chooses between an update and a rebuild
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edit-order-message-order-and-a-missing-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit order, message order, and a missing entry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1361,6 +1422,67 @@
     <span class="md-ellipsis">
       
         Is checking the four citations enough?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When is one reread enough?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When is one reread enough?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-many-messages-will-the-assistant-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many messages will the assistant open?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-instruction-disappears" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An instruction disappears
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-code-chooses-between-an-update-and-a-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the code chooses between an update and a rebuild
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edit-order-message-order-and-a-missing-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit order, message order, and a missing entry
       
     </span>
   </a>
@@ -1883,7 +2005,120 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <p>Both C7 summaries contain 99 characters. For <code>count</code>, the value of <code>action_ok</code> is <code>true</code> while <code>source_ok</code> is <code>false</code>. The picker loads the correct items but cites an outdated revision. Scoring only the actions would miss that distinction.</p>
 <p>In C8 all four cited revisions are still current. The original M24 said nothing about which items to ship, so the summary never cited it. After the edit, M24 contains a cable instruction and comes later in the conversation than E07. Detecting that change requires visibility into edits to messages the summary omitted.</p>
 </details>
-<p>For a long conversation, consider asking the service for changes since the last update. If there’s a gap in the change log, rebuild from the full history. A useful test for either approach is to update the summary and rebuild it independently from the same snapshot. For each item, compare the action, the message ID, and the version.</p>
+<h2 id="change-log">When is one reread enough?</h2>
+<p>In C8 we reread 31 messages even though the customer edited only <a href="playground.html#C2-M24">M24</a>. Suppose the chat keeps a change log. The first entry says that M24 has a second version. The assistant opens it and finds two new sentences at the end of the familiar message about parking.</p>
+<blockquote>
+<p>Replace К-42. We approved a different cable.</p>
+</blockquote>
+<p>The summary still says “keep per E07.” To decide which cable to ship, we need to know which message comes later in the conversation. Do we need the other 30 message bodies to find out?</p>
+<h3 id="how-many-messages-will-the-assistant-open">How many messages will the assistant open?</h3>
+<p>Save the message IDs in conversation order and the last processed edit number alongside the summary. It holds the general rule and the latest instruction for each item that has one. Only in-place edits are allowed.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="change_log.py">comparison</a> there. Both methods see the same edited conversation. The <code>full</code> method rebuilds from scratch. The <code>journal</code> method uses the log to fetch edited messages.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--json
+</code></pre></div>
+<p>Start with <code>saved</code>. Which message determined the cable choice? Compare <code>full.opened</code> with <code>journal.opened</code>. The <code>same</code> field reports whether all the summary rows match, including text, IDs, and versions. What if the customer edits a message that comes before E07?</p>
+<details>
+<summary>Check the result for C8</summary>
+<p>In C8 <a href="playground.html#C2-E07">E07</a> is message 16 and M24 is message 25. M24@2 therefore takes the place of E07@1 on the cable line. The saved order was enough to compare positions. Both methods chose the substitute based on M24@2. The full rebuild read 31 messages. The partial update read one.</p>
+<p>The <code>reads</code> counter tracks message bodies fetched since the last save. The saved rows, ID list, and log are already in memory. Processing the position list still costs time and memory.</p>
+</details>
+<h3 id="an-instruction-disappears">An instruction disappears</h3>
+<p><strong>C9</strong> picks up where C8 ended. The customer opens M24 again and removes the two sentences about the cable. M24@3 now covers only parking. The four lines in the saved C8 summary cite M02, M18, M22, and M24@2.</p>
+<p>Cross out the last line and try to fill the order from the remaining three. Which cable would you ship? Now look back at E07. Why did reading M24 suffice for the first edit? What information is missing after the second?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Find the decision missing from the summary</summary>
+<p>Without an individual cable instruction, the reader falls back to M02 and ships the substitute. But E07 is still in the conversation. Once M24 loses its replacement instruction, the latest cable decision is once again “keep per E07@1.”</p>
+<p>Consider two conversations. In one, E07 said to keep the cable. In the other, it only mentioned the tags. After the customer adds the instruction to M24, the two summaries match. After the customer removes it, the correct answers differ. Neither the four saved lines nor M24@3 can tell us which conversation we have.</p>
+<p>The program rebuilds with reason <code>lost_source</code>. M24 comes first in <code>journal.opened</code>. Its text is already in memory, leaving 30 more reads, or 31 in total. With a decision history per item we could look up the previous К-42 instruction separately.</p>
+</details>
+<h3 id="how-the-code-chooses-between-an-update-and-a-rebuild">How the code chooses between an update and a rebuild</h3>
+<p>The <code>patch</code> function takes the saved rows, revised messages, conversation positions, and item IDs. If a cited message loses its instruction or switches to a different item, the function returns <code>None</code> to request a rebuild.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">patch</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">changed</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">msg</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sku</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">decision</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">decision</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sku</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">candidates</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">msg</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">compact</span><span class="p">(</span><span class="n">ordered</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+</code></pre></div>
+<p>The first element returned by <code>decision</code> is the item ID or <code>*</code> for the general rule. Changing the action for the same item is fine. In C6 “keep” became “replace,” and E07 remained the source, now in its second version. In C9 the edited M24 contains no instruction at all.</p>
+<h3 id="edit-order-message-order-and-a-missing-entry">Edit order, message order, and a missing entry</h3>
+<p>In <strong>C10</strong> the customer adds “Replace К-42” to <a href="playground.html#C2-M12">M12 about the tag</a> in C2. M12 still precedes E07. What if we simply appended the revised M12 to the summary?</p>
+<p>In the second run, drop C8’s only log entry. The chat reports the latest edit number (<code>head</code>) as 1. The saved <code>cursor</code> is 0. Can we trust an empty log?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py
+python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--gap
+</code></pre></div>
+<details>
+<summary>Check the cable decision and the number of reads</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>К-42 decision</th>
+<th style="text-align: right;"><code>full</code></th>
+<th style="text-align: right;"><code>journal</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2, no edits</td>
+<td>Keep, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>C6, new decision</td>
+<td>Replace, E07@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C7, new explanation</td>
+<td>Keep, E07@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C8, instruction in M24</td>
+<td>Replace, M24@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C9, instruction removed</td>
+<td>Keep, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>C10, instruction in M12</td>
+<td>Keep, E07@1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C8, missing log entry</td>
+<td>Replace, M24@2</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+</tbody>
+</table>
+<p>Appending M12 would override E07. The call to <code>sorted</code> restores the original order. The log tells us <strong>what to reread</strong>. Conversation order determines <strong>which instruction applies</strong>.</p>
+<p>C2 and C8 both return empty logs. In C2 both positions are 0. In C8 the assistant expects entry 1, detects a gap (<code>gap</code>), and rebuilds. Only the independent edit number distinguishes these cases.</p>
+</details>
+<p>Save the summary and cursor together. Even in C10, where the sheet stays the same, the cursor must advance.</p>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 
