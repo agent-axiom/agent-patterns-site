@@ -947,6 +947,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#forget-preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент попросил забыть формат. Почему XLSX вернулся?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент попросил забыть формат. Почему XLSX вернулся?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка сразу после удаления и после перезапуска
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что вернёт запоздавшая копия формата?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xlsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда XLSX снова уместен
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1372,6 +1422,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#forget-preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент попросил забыть формат. Почему XLSX вернулся?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент попросил забыть формат. Почему XLSX вернулся?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка сразу после удаления и после перезапуска
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что вернёт запоздавшая копия формата?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xlsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда XLSX снова уместен
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1722,6 +1822,86 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--js
 </blockquote>
 </details>
 <p>Проверка версии обнаружила, что карточка изменилась. Решение о повторе потребовало знания о работе склада. Если бы просьба о сортировке звучала «в таблице XLSX расположите строки по ячейкам», она зависела бы и от формата. Тогда перед повтором пришлось бы проверить оба поля.</p>
+<h2 id="forget-preference">Клиент попросил забыть формат. Почему XLSX вернулся?</h2>
+<p>Продолжим P18 с проверкой версии. У «Севера» в карточке версии 9 записаны XLSX по S7 и сортировка по ячейкам по S8. Помощник только что подготовил лист для N-140. Обе настройки есть и в его локальном кэше.</p>
+<blockquote>
+<p><strong>S10.</strong> «Уберите из наших настроек формат листа. Для каждого заказа будем выбирать его отдельно. Сортировку по ячейкам оставьте».</p>
+</blockquote>
+<p>В заказе N-141 формат не указан. Что спросит помощник? Можно ли взять PDF из прежней просьбы S5? А что делать с сортировкой?</p>
+<p>Сначала запишите ожидаемый ответ клиенту. Затем предскажите результат двух операций по отдельности. В первом случае удалите формат из базы, во втором — только из кэша. Какой из этих способов поможет, если перед следующим заказом помощник перезапустится?</p>
+<details>
+<summary>Сверить ответ для N-141</summary>
+<p>«В каком формате подготовить лист для N-141? Строки расположу по ячейкам».</p>
+<p>Слова «для каждого заказа будем выбирать его отдельно» отменяют сам выбор формата по умолчанию. Возврат к PDF по S5 нарушил бы эту просьбу так же, как и XLSX по S7. Сортировка по S8 остаётся в силе. Если клиент назовёт формат для N-141, эта просьба будет относиться к одному заказу.</p>
+</details>
+<h3 id="_13">Проверка сразу после удаления и после перезапуска</h3>
+<p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте его и запустите <a href="forget.py">пример</a> в каталоге архива. Программа воспроизводит P18 и переносит результат в четыре одинаковые временные базы SQLite. Чтобы удалить одно предпочтение, храним каждое поле отдельной строкой. Ключ строки состоит из клиента и имени поля.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P22<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>В P21 сравните два первых результата. При <code>db_only</code> программа удалила строку из базы (<code>rows=1</code>), но вернула XLSX из кэша. При <code>cache_only</code> помощник не нашёл формат в кэше, прочитал S7 из SQLite и тут же положил её обратно в кэш. Клиент получил бы одинаковые ответы по разным причинам.</p>
+<p>В P22 программа закрывает соединение, заново открывает базу и начинает с пустым кэшем. Теперь <code>db_only</code> даёт ожидаемый ответ. Если проверять удаление только после перезапуска, мы пропустим ошибку P21.</p>
+<h3 id="_14">Что вернёт запоздавшая копия формата?</h3>
+<p>До просьбы S10 в очередь на синхронизацию попала копия формата из версии 9. Представьте, что она задержалась и пришла уже после P22. Для P23 выберите между двумя способами. В обоих случаях очищаем кэш. В варианте <code>both</code> удаляем строку из базы. В варианте <code>marker</code> оставляем под тем же ключом номер версии 10, а в поля значения и источника записываем <code>NULL</code>.</p>
+<p>Какая разница между отсутствующей строкой и строкой без значения, если при чтении обе дают ответ «уточнить»?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проследить путь старой копии во всех четырёх вариантах</summary>
+<table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>P21. Сразу</th>
+<th>P22. Перезапуск</th>
+<th>P23. Копия версии 9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db_only</code></td>
+<td>XLSX · S7</td>
+<td>Уточнить</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td><code>cache_only</code></td>
+<td>XLSX · S7</td>
+<td>XLSX · S7</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td><code>both</code></td>
+<td>Уточнить</td>
+<td>Уточнить</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td><code>marker</code></td>
+<td>Уточнить</td>
+<td>Уточнить</td>
+<td>Уточнить</td>
+</tr>
+</tbody>
+</table>
+<p>В варианте <code>both</code> SQLite вставляет версию 9 как новую строку. Помощник дважды давал верный ответ, пока в базе не появилось старое правило. При <code>marker</code> ключ занят. SQLite сравнивает входящую версию 9 с сохранённой версией 10 и пропускает обновление. В выводе это <code>db=v10</code> и <code>rows=0</code>.</p>
+</details>
+<p>Во всех четырёх вариантах старая копия проходит через одну команду. Вот часть запроса из функции <code>store</code>, которая выполняется при совпадении ключей.</p>
+<div class="highlight"><pre><span></span><code><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span>
+<span class="w">    </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="p">,</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="n">value</span><span class="p">,</span>
+<span class="w">    </span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">source</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">prefs</span><span class="p">.</span><span class="k">version</span>
+</code></pre></div>
+<p>В <code>excluded.version</code> находится номер входящей записи, в <code>prefs.version</code> — номер в базе. <strong>Если строки нет, проверять версию не с чем.</strong> В этом и состоит назначение отметки об удалении. Она позволяет отличить «ещё ничего не знаем» от «уже получили просьбу забыть».</p>
+<p>Здесь номера выдаёт один источник в порядке изменения предпочтения. При повторной доставке копия сохраняет исходный номер. Если присвоить ей новый номер в момент получения, старая просьба сможет пройти проверку. Перед удалением отметки проверьте, могут ли старые копии ещё прийти из очереди или из резервной выгрузки.</p>
+<h3 id="xlsx">Когда XLSX снова уместен</h3>
+<p>Клиент присылает S11. «Теперь все бригады работают с таблицами. Снова запомните XLSX для следующих заказов». Это версия 11. После неё очередь ещё раз доставляет версию 9. Как отличить исполнение новой просьбы от возврата старой, если расширение файла совпадает?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P25<span class="w"> </span>--json
+</code></pre></div>
+<p>В P24 все четыре варианта принимают версию 11. В P25 у всех остаётся <strong>XLSX по S11</strong>. Откройте в JSON раздел <code>P25</code>, затем <code>marker</code>. В <code>answer</code> и <code>stored</code> должен стоять источник S11. Проверьте заодно <code>sort</code> и <code>south</code>. У «Севера» сохранилась сортировка по S8, у «Юга» — CSV по S3.</p>
+<p>В этом опыте «забыть» означает перестать применять прежний формат к новым заказам. Мы проверили одну базу, один кэш и повторную доставку. В очереди оставалась копия S7, а в учебных данных — история просьб. По ответу «уточнить» нельзя заключить, что все копии сведений уничтожены.</p>
 <p>В следующей главе изменится не предпочтение клиента, а сама задача. Клиент поправит название спорной услуги, пока поддержка передаёт обращение специалисту. <a href="../case-handoff/">Глава 13. Консультация и передача задачи</a></p>
 
 

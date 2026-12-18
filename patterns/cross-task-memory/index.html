@@ -947,6 +947,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#forget-preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer asked us to forget the format. Why did XLSX come back?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer asked us to forget the format. Why did XLSX come back?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-immediately-after-deletion-and-again-after-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check immediately after deletion and again after a restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-a-delayed-copy-restore-the-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a delayed copy restore the default?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-xlsx-is-right-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When XLSX is right again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1372,6 +1422,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#forget-preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer asked us to forget the format. Why did XLSX come back?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer asked us to forget the format. Why did XLSX come back?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-immediately-after-deletion-and-again-after-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check immediately after deletion and again after a restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-a-delayed-copy-restore-the-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a delayed copy restore the default?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-xlsx-is-right-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When XLSX is right again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1719,6 +1819,86 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--js
 <p>In the JSON output, <code>P20.checked</code> has two distinct results. The <code>profile</code> still holds version 8 with XLSX, and <code>release</code> is <code>false</code>. A question for the customer might be “For N-140 and future orders, should we send XLSX for manual notes or CSV for import into your warehouse application?”</p>
 </details>
 <p>The version check detected a change to the profile. Deciding whether to retry took knowledge of the warehouse workflow. Suppose the request had said “In the XLSX spreadsheet, sort the rows by bin.” That instruction would depend on the format too. We would have to check both fields before retrying.</p>
+<h2 id="forget-preference">The customer asked us to forget the format. Why did XLSX come back?</h2>
+<p>Pick up where P18 left off with version checks enabled. Version 9 of Sever’s profile specifies XLSX under S7 and sorting by bin under S8. The assistant has just prepared the sheet for N-140. Both settings are in its local cache.</p>
+<blockquote>
+<p><strong>S10.</strong> “Remove the sheet format from our preferences. We’ll choose it separately for each order. Keep sorting by bin.”</p>
+</blockquote>
+<p>Order N-141 specifies no format. What should the assistant ask? Can it fall back to PDF under S5? What should happen to the sort order?</p>
+<p>Write a reply to the customer first. Then predict the outcome of two separate operations. In the first, delete the format from the database. In the second, evict it only from the cache. Which approach will work if the assistant restarts before the next order?</p>
+<details>
+<summary>Check your reply for N-141</summary>
+<p>“Which format would you like for N-141? I’ll sort the rows by bin.”</p>
+<p>“We’ll choose it separately for each order” cancels the default itself. Falling back to PDF under S5 would violate that request just as much as using XLSX under S7. The sort order under S8 still applies. If the customer names a format for N-141, that choice covers one order.</p>
+</details>
+<h3 id="check-immediately-after-deletion-and-again-after-a-restart">Check immediately after deletion and again after a restart</h3>
+<p>Download and extract the <a href="experiment.zip">chapter archive</a>. Run the <a href="forget.py">example</a> from that directory. The program replays P18 and copies the result into four identical temporary SQLite databases. To delete a single preference, we store each field in a separate row keyed by customer and field name.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P21
+python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P22
+</code></pre></div>
+<p>Compare the first two results in P21. With <code>db_only</code>, the program deleted the database row (<code>rows=1</code>) but returned XLSX from the cache. With <code>cache_only</code>, the assistant missed the cache entry, read S7 from SQLite and put it straight back in the cache. The customer would get the same answer for two different reasons.</p>
+<p>In P22, the program closes the connection, reopens the database and starts with an empty cache. Now <code>db_only</code> gives the expected answer. Testing deletion only after restarting would miss the error in P21.</p>
+<h3 id="can-a-delayed-copy-restore-the-default">Can a delayed copy restore the default?</h3>
+<p>Before S10, a copy of the format from version 9 entered a synchronization queue. Suppose delivery takes so long that the copy arrives after P22. For P23, choose between two approaches. Both evict the cache entry. The <code>both</code> strategy deletes the database row. The <code>marker</code> strategy keeps version 10 under the same key and sets both the value and the source to <code>NULL</code>.</p>
+<p>What difference does it make whether a row is missing or has no value if both lead the assistant to ask for a format?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23
+</code></pre></div>
+<details>
+<summary>Trace the old copy through all four strategies</summary>
+<table>
+<thead>
+<tr>
+<th>Action on S10</th>
+<th>P21. Immediately</th>
+<th>P22. After restart</th>
+<th>P23. Version 9 arrives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delete from database (<code>db_only</code>)</td>
+<td>XLSX · S7</td>
+<td>Ask</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td>Evict from cache (<code>cache_only</code>)</td>
+<td>XLSX · S7</td>
+<td>XLSX · S7</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td>Remove from both (<code>both</code>)</td>
+<td>Ask</td>
+<td>Ask</td>
+<td>XLSX · S7</td>
+</tr>
+<tr>
+<td>Keep a deletion marker and evict from cache (<code>marker</code>)</td>
+<td>Ask</td>
+<td>Ask</td>
+<td>Ask</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>both</code>, version 9 goes straight into an empty slot. The assistant gave the right answer twice before the old rule returned. With <code>marker</code>, the key is taken. SQLite compares the incoming version 9 with the stored version 10 and skips the update. Look for <code>db=v10</code> and <code>rows=0</code> in the output.</p>
+</details>
+<p>All four strategies use the same statement to load the old copy. Here is the part of the query in <code>store</code> that runs when the keys match.</p>
+<div class="highlight"><pre><span></span><code><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span>
+<span class="w">    </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="p">,</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="n">value</span><span class="p">,</span>
+<span class="w">    </span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">source</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">prefs</span><span class="p">.</span><span class="k">version</span>
+</code></pre></div>
+<p>The incoming version is in <code>excluded.version</code>. The stored version is in <code>prefs.version</code>. <strong>If there is no row, there is no version to compare against.</strong> A deletion marker lets the system distinguish “we’ve never seen a preference” from “we’ve already been asked to forget it.”</p>
+<p>In this example one source assigns versions in the order the preference changes. A redelivered copy keeps its original number. Giving it a new number on arrival could let an old request pass the check. Before dropping the marker, check whether a queue or a backup import could still deliver an old copy.</p>
+<h3 id="when-xlsx-is-right-again">When XLSX is right again</h3>
+<p>The customer sends S11. “All our crews use spreadsheets now. Please save XLSX as our default again for future orders.” This is version 11. The queue then delivers version 9 once more. How can you tell whether the assistant followed the new request or restored the old one if the file extension is the same?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py
+python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P25<span class="w"> </span>--json
+</code></pre></div>
+<p>All four strategies accept version 11 in P24. In P25, all four retain <strong>XLSX under S11</strong>. In the JSON output, open <code>P25</code>, then <code>marker</code>. Both <code>answer</code> and <code>stored</code> should cite S11. Check <code>sort</code> and <code>south</code> too. Sever still sorts by bin under S8, and Yug still gets CSV under S3.</p>
+<p>Here “forget” means to stop applying a previous default to new orders. We tested one database, one cache and redelivery. A copy of S7 remained in the queue, and the example data still contains the original requests. An assistant asking for a format tells us little about whether every copy of the data has been erased.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 
