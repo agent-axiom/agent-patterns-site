@@ -864,6 +864,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconsult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer changed the question while the specialist was working
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer changed the question while the specialist was working">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h8-the-question-changes-halfway-through-the-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H8. The question changes halfway through the review
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-checking-the-amount-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is checking the amount enough?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-budget-allows-only-one-consultation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the budget allows only one consultation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1150,6 +1200,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconsult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer changed the question while the specialist was working
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer changed the question while the specialist was working">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h8-the-question-changes-halfway-through-the-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H8. The question changes halfway through the review
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-checking-the-amount-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is checking the amount enough?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-budget-allows-only-one-consultation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the budget allows only one consultation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1356,6 +1456,89 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
     <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"recipient"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"record"</span><span class="p">])</span>
 </code></pre></div>
 <p>The first line is <code>support specialist A18</code>, and the second is <code>specialist specialist A18</code>. Moving the correction across the acceptance boundary preserves the amount and service record. It changes who should receive the next message. That is where I would start when choosing the pattern. If the task only needs expertise about the invoice, support can remain the customer’s sole point of contact. If the specialist should now conduct the investigation, give them the ticket, unread messages, and authority to reply.</p>
+<h2 id="reconsult">The customer changed the question while the specialist was working</h2>
+<p>“Record A17 confirms both charges for carrying the goods upstairs. No adjustment is due.” That is one way to read the outbox entry for ticket ОБ-73. The sender is support, the ticket version is 2 and the customer message is M2. The check in <code>Ticket.send</code> passed. What went wrong?</p>
+<p>Look at the <a href="data.json">invoice and service records</a>. Which record can establish whether the second carry upstairs was justified? What adjustment would you quote to the customer?</p>
+<h3 id="h8-the-question-changes-halfway-through-the-review">H8. The question changes halfway through the review</h3>
+<p>In H5 the correction arrived after the finding was ready. Now separate the moment the specialist picks up the question from the moment the finding comes back. Support owns the ticket throughout.</p>
+<ol>
+<li>The specialist opens M1 about delivery and starts checking record A17.</li>
+<li>The customer sends M2. Both the log and the specialist’s inbox now show version 2. The customer disputes the carry upstairs.</li>
+<li>The specialist finishes the check already in progress. Both deliveries are confirmed. The finding for M1 recommends an adjustment of ₽0.</li>
+</ol>
+<p>Support sees the current ticket and a finding that just arrived. A recent arrival can look up to date. But which question was the specialist answering when they opened the record?</p>
+<p>The <a href="reconsult.py">program</a> fixes the order of events. In both runs the specialist starts with the same copy of the question. The log changes during the review. The copy stays the same.</p>
+<div class="highlight"><pre><span></span><code><span class="n">question</span> <span class="o">=</span> <span class="n">ticket</span><span class="o">.</span><span class="n">inboxes</span><span class="p">[</span><span class="s2">"specialist"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">amend</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">findings</span><span class="p">:</span>
+    <span class="n">ticket</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="s2">"amend"</span><span class="p">)</span>
+<span class="n">finding</span> <span class="o">=</span> <span class="n">check_line</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"lines"</span><span class="p">],</span> <span class="n">question</span><span class="p">)</span>
+<span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">finding</span><span class="p">)</span>
+</code></pre></div>
+<p>The first strategy, <code>reuse</code>, reproduces a mistake in drafting the reply. Support carries the specialist’s conclusion over to the current ticket. Which fields will this line overwrite?</p>
+<div class="highlight"><pre><span></span><code><span class="n">ticket</span><span class="o">.</span><span class="n">finding</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">finding</span><span class="p">,</span> <span class="o">**</span><span class="n">ticket</span><span class="o">.</span><span class="n">journal</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]}</span>
+</code></pre></div>
+<p>The second strategy, <code>reconsult</code>, passes the original finding to <code>Ticket.send</code> unchanged. If the method returns <code>stale</code>, support can request another consultation. Before running the program, predict the number of record checks, the number of replies and the adjustment for each strategy.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run these commands from that directory. The program uses only the Python 3.12 standard library. Each call to <code>check_line</code> simulates one consultation about a single invoice line.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8
+python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare the findings with the outbox in H8</summary>
+<table>
+<thead>
+<tr>
+<th>What to check</th>
+<th>Reuse the conclusion</th>
+<th>Consult again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record checks</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Send attempts</td>
+<td><code>sent</code></td>
+<td><code>stale</code>, then <code>sent</code></td>
+</tr>
+<tr>
+<td>Replies in the outbox</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Message and record in the reply</td>
+<td>M2 and A17</td>
+<td>M2 and A18</td>
+</tr>
+<tr>
+<td>Adjustment</td>
+<td>₽0</td>
+<td>₽450</td>
+</tr>
+</tbody>
+</table>
+<p>In the JSON output, open <code>H8</code>, then <code>reuse</code>. Compare the first entry in <code>findings</code> with the first entry in <code>outbox</code>. Merging the dictionaries replaced the version (<code>rev</code>), message (<code>source</code>) and invoice line (<code>line</code>) with values from the latest log entry. The service record (<code>record</code>) and amount (<code>adjustment</code>) still came from the delivery check. No finding the specialist produced ever paired M2 with A17.</p>
+<p>With <code>reconsult</code>, the first finding kept version 1. The first send attempt stopped before writing to the outbox. The specialist reopened the ticket, saw M2 and checked the carry upstairs against A18. The invoice lists two carries and the record confirms one. The difference is one service at ₽450. Support sent one reply.</p>
+</details>
+<h3 id="is-checking-the-amount-enough">Is checking the amount enough?</h3>
+<p>In <strong>H9</strong>, change one condition. Replace A18 with A19, a record confirming both carries upstairs. The customer still disputes the second charge. In <strong>H10</strong>, go back to the original invoice and leave out correction M2. <a href="reconsult.json">Scenario data</a></p>
+<p>Predict which case needs only one consultation to answer the customer’s question. Then check where grading the amount alone would miss a mistake.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H9<span class="w"> </span>--json
+python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H10
+</code></pre></div>
+<details>
+<summary>Why two zero adjustments call for different checks</summary>
+<p>In H9 both strategies suggest ₽0. Under <code>reuse</code>, the <code>amount</code> check in <code>score</code> passes. The <code>question</code> and <code>record</code> checks fail. A17 says nothing about the carry upstairs. Only after checking A19 can support explain why the paperwork supports both charges. If the customer disputes the record itself, the case needs further investigation.</p>
+<p>In H10 the customer asked only about delivery. Both strategies answer using M1 and A17 after a single consultation. A version mismatch is what triggers another check.</p>
+</details>
+<h3 id="when-the-budget-allows-only-one-consultation">When the budget allows only one consultation</h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p>The <code>reconsult</code> run shows one <code>stale</code> attempt, an empty outbox and a final status of <code>needs_review</code>. Support still owns the ticket and must arrange a review of A18. The adjustment for the carry upstairs remains unknown. Quoting the zero from the delivery check would mislead the customer.</p>
+<p>This experiment counts specialist work and customer replies separately. To test your own implementation, keep the question the specialist started with and compare it with the record in the outgoing reply. A version number assigned only when drafting the reply tells you which ticket the sender had open. It cannot tell you what the specialist checked.</p>
 <p>An executor can own a ticket while a particular change still awaits the customer’s decision. In the next chapter we check which date the booking owner agreed to. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
 
 

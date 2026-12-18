@@ -864,6 +864,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconsult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент изменил вопрос, пока специалист готовил ответ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент изменил вопрос, пока специалист готовил ответ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H8. Вопрос изменился в середине проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Можно ли проверить только сумму?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если второй консультации в бюджете нет
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1150,6 +1200,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reconsult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент изменил вопрос, пока специалист готовил ответ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент изменил вопрос, пока специалист готовил ответ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H8. Вопрос изменился в середине проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Можно ли проверить только сумму?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если второй консультации в бюджете нет
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1356,6 +1456,89 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
     <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"recipient"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"record"</span><span class="p">])</span>
 </code></pre></div>
 <p>Первая строка вывода — <code>support specialist A18</code>, вторая — <code>specialist specialist A18</code>. Сумма и акт сохранились при переносе поправки через границу приёмки. Изменился тот, кто должен принять следующее сообщение. С этого вопроса и стоит начинать выбор паттерна. Если для продолжения нужна только экспертиза по счёту, поддержку можно оставить единственным собеседником клиента. Если продолжать разбор теперь должен специалист, передайте ему обращение вместе с непрочитанными сообщениями и правом ответа.</p>
+<h2 id="reconsult">Клиент изменил вопрос, пока специалист готовил ответ</h2>
+<p>«По подъёму на этаж оба начисления подтверждены актом A17. Корректировка не требуется». Так можно прочитать запись в исходящих по ОБ-73. Отправитель — поддержка, версия обращения — 2, ссылка на сообщение клиента — M2. Проверка в <code>Ticket.send</code> прошла. Что здесь не так?</p>
+<p>Загляните в <a href="data.json">счёт и акты</a>. По какому документу можно проверить второе начисление за подъём? Какую сумму вы назвали бы клиенту?</p>
+<h3 id="h8">H8. Вопрос изменился в середине проверки</h3>
+<p>В H5 поправка пришла после заключения. В H8 она приходит во время сверки. Обращение ведёт поддержка.</p>
+<ol>
+<li>Специалист открывает M1 о доставке и берёт для сверки акт A17.</li>
+<li>Клиент присылает M2. В журнале и во входящих специалиста уже версия 2. Клиент оспаривает подъём на этаж.</li>
+<li>Специалист заканчивает начатую сверку. Обе доставки подтверждены. Он возвращает заключение по M1 с суммой 0 ₽.</li>
+</ol>
+<p>Заключение пришло позже поправки. Но на какой вопрос отвечал специалист, когда открывал акт?</p>
+<p>В обеих ветвях <a href="reconsult.py">программы</a> специалист работает с копией вопроса. Поправка меняет журнал, а копия остаётся прежней.</p>
+<div class="highlight"><pre><span></span><code><span class="n">question</span> <span class="o">=</span> <span class="n">ticket</span><span class="o">.</span><span class="n">inboxes</span><span class="p">[</span><span class="s2">"specialist"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">amend</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">findings</span><span class="p">:</span>
+    <span class="n">ticket</span><span class="o">.</span><span class="n">advance</span><span class="p">(</span><span class="s2">"amend"</span><span class="p">)</span>
+<span class="n">finding</span> <span class="o">=</span> <span class="n">check_line</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"lines"</span><span class="p">],</span> <span class="n">question</span><span class="p">)</span>
+<span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">finding</span><span class="p">)</span>
+</code></pre></div>
+<p>Первый вариант, <code>reuse</code>, воспроизводит ошибку при подготовке ответа. Поддержка переносит вывод специалиста в текущую карточку. Найдите поля, которые перезапишет эта строка.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ticket</span><span class="o">.</span><span class="n">finding</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">finding</span><span class="p">,</span> <span class="o">**</span><span class="n">ticket</span><span class="o">.</span><span class="n">journal</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]}</span>
+</code></pre></div>
+<p>Второй вариант, <code>reconsult</code>, передаёт в <code>Ticket.send</code> заключение в исходном виде. Если метод вернул <code>stale</code>, поддержка может запросить ещё одну консультацию. Перед запуском запишите для каждого варианта число сверок с актами, число ответов клиенту и сумму корректировки.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и выполните команды в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Консультацию моделирует функция <code>check_line</code>. Она проверяет одну строку за вызов.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить заключения и исходящие сообщения в H8</summary>
+<table>
+<thead>
+<tr>
+<th>Что проверяем</th>
+<th>Перенос вывода</th>
+<th>Повторная консультация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сколько раз открыли акт</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Результат попыток отправки</td>
+<td><code>sent</code></td>
+<td><code>stale</code>, затем <code>sent</code></td>
+</tr>
+<tr>
+<td>Сколько ответов в исходящих</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Сообщение и акт в ответе</td>
+<td>M2 и A17</td>
+<td>M2 и A18</td>
+</tr>
+<tr>
+<td>Сумма для корректировки</td>
+<td>0 ₽</td>
+<td>450 ₽</td>
+</tr>
+</tbody>
+</table>
+<p>В JSON откройте <code>H8</code>, затем <code>reuse</code>. Сравните первую запись в <code>findings</code> с первой записью в <code>outbox</code>. При объединении словарей правая часть заменила три поля — версию <code>rev</code>, сообщение <code>source</code> и строку счёта <code>line</code>. Акт <code>record</code> и сумма <code>adjustment</code> остались от проверки доставки. Так получилась пара M2 и A17, которой нет ни в одном заключении специалиста.</p>
+<p>В ветви <code>reconsult</code> у первого заключения сохранилась версия 1. Попытка ответить по нему остановилась до записи в исходящие. Специалист заново открыл обращение, увидел M2 и сверил подъём с A18. В счёте два подъёма, акт подтверждает один. Разница — одна услуга по 450 ₽. Поддержка отправила один ответ.</p>
+</details>
+<h3 id="_8">Можно ли проверить только сумму?</h3>
+<p>В <strong>H9</strong> изменим одно условие опыта. Вместо A18 дан акт A19, который подтверждает оба подъёма. Клиент по-прежнему оспаривает второй. В <strong>H10</strong> вернёмся к исходному счёту и уберём поправку M2. <a href="reconsult.json">Условия трёх сценариев</a></p>
+<p>Предскажите, в каком из этих случаев одного заключения хватит, чтобы ответить по существу. Затем проверьте, где оценка по сумме пропустит ошибку.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H9<span class="w"> </span>--json
+python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H10<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Почему два нуля требуют разных проверок</summary>
+<p>В H9 обе ветви предлагают 0 ₽. У <code>reuse</code> в разделе <code>score</code> проверка <code>amount</code> проходит. Проверки <code>question</code> и <code>record</code> проваливаются. Акт A17 ничего не говорит о подъёме. Объяснить клиенту, почему по документам подтверждены оба подъёма, можно только после сверки с A19. Если клиент не согласен с актом, это повод продолжить разбирательство.</p>
+<p>В H10 клиент спрашивал только о доставке. Обе ветви отвечают по M1 и A17 за одну консультацию. Вторую сверку запускает расхождение версий.</p>
+</details>
+<h3 id="_9">Если второй консультации в бюджете нет</h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>У <code>reconsult</code> одна попытка со статусом <code>stale</code>, пустой список исходящих и состояние <code>needs_review</code>. Обращение осталось у поддержки. Ей предстоит договориться о проверке акта A18. Пока сумма по подъёму неизвестна, подставлять в ответ ноль из заключения о доставке нельзя.</p>
+<p>В этом опыте мы считаем отдельно работу специалиста и ответы клиенту. Чтобы проверить свою реализацию, сохраните вопрос, с которым специалист начал работу, и сопоставьте его с актом в исходящем ответе. Если номер версии проставляется только при сборке ответа, он показывает, какая карточка была открыта у отправителя. По нему уже нельзя восстановить, что проверял специалист.</p>
 <p>У исполнителя может быть право вести обращение, пока конкретное изменение ещё ждёт решения клиента. В следующей главе проверим, на какую дату владелец брони согласился её перенести. <a href="../action-confirmation/">Глава 14. Предложение и подтверждение действия</a></p>
 
 

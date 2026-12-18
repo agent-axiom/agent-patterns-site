@@ -1,0 +1,15 @@
+{
+  "H8": {
+    "amend": true,
+    "expected": {"rev": 2, "source": "M2", "line": "carry", "record": "A18", "adjustment": 450}
+  },
+  "H9": {
+    "amend": true,
+    "carry_record": {"record": "A19", "units_confirmed": 2},
+    "expected": {"rev": 2, "source": "M2", "line": "carry", "record": "A19", "adjustment": 0}
+  },
+  "H10": {
+    "amend": false,
+    "expected": {"rev": 1, "source": "M1", "line": "delivery", "record": "A17", "adjustment": 0}
+  }
+}

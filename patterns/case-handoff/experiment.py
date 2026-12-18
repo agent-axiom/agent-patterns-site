@@ -34,6 +34,17 @@ STATUSES = {
 }
 
 
+def check_line(lines, view):
+    """Сверить строку из той версии вопроса, которую получил специалист."""
+    line = lines[view["line"]]
+    excess_units = max(0, line["units_billed"] - line["units_confirmed"])
+    return {
+        **view,
+        "record": line["record"],
+        "adjustment": excess_units * line["unit_price"],
+    }
+
+
 class Ticket:
     """События одного обращения обрабатываются последовательно в порядке журнала."""
 
@@ -95,13 +106,7 @@ class Ticket:
         if self.phase != "accepted":
             return "ignored"
         view = self.packet if self.snapshot_only else self.inboxes["specialist"][-1]
-        line = self.data["lines"][view["line"]]
-        excess_units = max(0, line["units_billed"] - line["units_confirmed"])
-        self.finding = {
-            **view,
-            "record": line["record"],
-            "adjustment": excess_units * line["unit_price"],
-        }
+        self.finding = check_line(self.data["lines"], view)
         return "advised" if self.mode == "consult" else "reviewed"
 
     def send(self, actor):
