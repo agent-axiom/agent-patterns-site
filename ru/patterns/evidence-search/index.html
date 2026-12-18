@@ -914,6 +914,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        На что потратить последнее чтение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="На что потратить последнее чтение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что даст третье чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому положена бесплатная выгрузка?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где код отбрасывает неподходящую цену
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1407,6 +1457,56 @@
     <span class="md-ellipsis">
       
         Что именно проверяет код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        На что потратить последнее чтение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="На что потратить последнее чтение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что даст третье чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому положена бесплатная выгрузка?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где код отбрасывает неподходящую цену
       
     </span>
   </a>
@@ -1915,6 +2015,91 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <p>Сегодня вы успеваете. По <a href="sources.html#base-v2">правилу отсчёта</a> у вас день 8, а <a href="sources.html#app-v2">заявки пилотных магазинов</a> принимают по день 10 включительно. В этих пунктах стоимость выгрузки не указана. Для проверки цены нужен тариф вашего магазина.</p>
 </blockquote>
 <p>Последнее предложение о тарифе мы добавили при подготовке ответа. Программа лишь указала открытый вопрос. Если магазин разрешил подачу <strong>только при бесплатной выгрузке</strong>, сообщить срок по-прежнему можно, а отправлять саму заявку до проверки цены нельзя.</p>
+<h2 id="last-read">На что потратить последнее чтение?</h2>
+<p>Магазин отвечает на письмо из E14.</p>
+<blockquote>
+<p>У нас тариф A. Если бесплатно, подавайте сегодня.</p>
+</blockquote>
+<p>Сейчас день 8. По <a href="sources.html#base-v2">§ 4</a> и <a href="sources.html#app-v2">приложению А</a> магазин успевает подать заявку до конца дня 10. Осталось одно чтение. Какой документ вы откроете? Что в нём может изменить ваше решение?</p>
+<h3 id="_14">Что даст третье чтение</h3>
+<p>Обе стратегии начинают с двух ответов E14. Лимит на каждую — три чтения с учётом первых двух. Документы за время опыта не меняются.</p>
+<ul>
+<li><code>recheck</code> повторно открывает приложение по ссылке из ответа и сверяет число 10.</li>
+<li><code>tariff</code> ищет цену по коду тарифа и каналу подачи. Индекс возвращает адреса. Помощник открывает первый результат и проверяет, относится ли цена к этому магазину.</li>
+</ul>
+<p>Стратегия <code>tariff</code> делает ещё один запрос к индексу. Он не расходует чтение. В выводе <code>--json</code> поле <code>query</code> содержит запрос и найденные адреса, а <code>reads</code> — все попытки открыть документы.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="last_read.py">пример</a> из его каталога. Сначала сравните два пути для <strong>E15</strong>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Проверить, что добавилось к ответу E14</summary>
+<p>Обе стратегии потратили три чтения. У <code>recheck</code> третий адрес снова <code>app-v2</code>. Повторная сверка числа 10 оставила цену в <code>unanswered</code>. По-прежнему два ответа из трёх.</p>
+<p>У <code>tariff</code> третий адрес — <a href="sources.html#fee-a">тариф A</a>. Пилотная группа платит за выгрузку через портал 0 рублей. В <code>answers</code> появилось поле <code>free</code> со значением <code>true</code>, ценой и ссылкой. Теперь есть все три ответа. Условие о цене выполнено. Пример заявок не отправляет.</p>
+</details>
+<h3 id="_15">Кому положена бесплатная выгрузка?</h3>
+<p>В <strong>E16</strong> у магазина <a href="sources.html#fee-b">тариф B</a>, в <strong>E17</strong> — <a href="sources.html#fee-c">тариф C</a>. Остальные условия те же. Ответьте каждому магазину одной фразой. Где условие о цене точно не выполнено? Где вам не хватает сведений?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить ответы для трёх тарифов</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Перечитали срок</th>
+<th>Открыли тариф</th>
+<th>Что известно о цене</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E15 · A</td>
+<td>2 из 3</td>
+<td>3 из 3</td>
+<td>Бесплатно</td>
+</tr>
+<tr>
+<td>E16 · B</td>
+<td>2 из 3</td>
+<td>3 из 3</td>
+<td>300 рублей</td>
+</tr>
+<tr>
+<td>E17 · C</td>
+<td>2 из 3</td>
+<td>2 из 3</td>
+<td>Цена для пилота неизвестна</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E16.</strong> «Повторная выгрузка стоит 300 рублей. Вы просили подать заявку только при бесплатной выгрузке, поэтому я её не подал». Значение <code>free</code> равно <code>false</code>. Вопрос о цене закрыт.</p>
+<p><strong>E17.</strong> «Вы успеваете до конца десятого дня. В тарифе C нулевая цена указана только для магазинов на общих условиях. Заявку я не подал. Нужен тариф пилотной группы». Вопрос <code>free</code> остался в <code>unanswered</code>.</p>
+</details>
+<h3 id="_16">Где код отбрасывает неподходящую цену</h3>
+<p>В E17 совпали все метки документа — <code>fee</code>, <code>portal</code>, <code>plan-C</code>. Группу магазина можно проверить только после чтения. Функция <code>fee_for</code> использует <a href="data.json">заранее размеченные поля</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fee_for</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">plan</span><span class="p">):</span>
+    <span class="n">facts</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"facts"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"edition"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">request</span><span class="p">[</span><span class="s2">"edition"</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">plan</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">request</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"portal"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">facts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rubles"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">price</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">price</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">price</span>
+</code></pre></div>
+<p>У этой функции два разных результата, которые Python считает ложными в условии <code>if price</code>. Ноль означает, что выгрузка бесплатна. Значение <code>None</code> означает, что подходящей цены нет. Поэтому вызывающий код проверяет <code>if price is not None</code>. Попробуйте заменить эту проверку на <code>if price</code> в распакованной копии и предскажите, какая строка таблицы изменится.</p>
+<details>
+<summary>Проверить прогноз и границу бюджета</summary>
+<p>Только E15 потеряет ответ о цене. В E16 число 300 проходит обе проверки. В E17 функция вернула <code>None</code> ещё при сравнении групп. Верните исходную проверку и сравните два способа остаться без цены в E15.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>-u<span class="w"> </span>fee-a<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>При лимите в два чтения стратегия <code>tariff</code> останавливается до запроса к индексу (<code>budget</code>). Во втором запуске адрес найден, но документ не открылся (<code>unavailable</code>). Попытка израсходовала третье чтение. В обоих случаях можно сообщить срок и попросить тариф у магазина. На повторную попытку в текущем бюджете чтений не осталось.</p>
+</details>
+<p>Перед последним чтением закончите фразу «Если в этом пункте окажется …, я изменю …». В E15 цена меняет решение о подаче заявки. Повторное чтение того же пункта ничего не добавляет. А если ссылка ведёт на чужую редакцию, под сомнением уже сам срок. Тогда сначала выясните, какое правило действует для этой заявки.</p>
 <p>Как сохранить условие «только бесплатно», если переписку нужно сократить? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
 
 

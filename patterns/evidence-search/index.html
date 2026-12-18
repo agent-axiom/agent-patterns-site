@@ -914,6 +914,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How should we spend the last read?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How should we spend the last read?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-third-read-buys-us" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the third read buys us
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-qualifies-for-a-free-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who qualifies for a free export?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-code-rules-out-a-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the code rules out a price
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1407,6 +1457,56 @@
     <span class="md-ellipsis">
       
         What the code checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#last-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How should we spend the last read?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How should we spend the last read?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-third-read-buys-us" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the third read buys us
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-qualifies-for-a-free-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who qualifies for a free export?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-code-rules-out-a-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the code rules out a price
       
     </span>
   </a>
@@ -1915,6 +2015,91 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <p>You’re in time today. Under the <a href="sources.html#base-v2">counting rule</a> you’re on day 8, and <a href="sources.html#app-v2">pilot stores</a> can apply through day 10 inclusive. Neither clause mentions fees. I’d need your store’s fee schedule to check the price.</p>
 </blockquote>
 <p>The support agent added the explanation about pricing. The program only identified the open question. Suppose the manager authorized the assistant to apply <strong>only if the export is free</strong>. We can still report the deadline, but we have to verify the fee before submitting the request.</p>
+<h2 id="last-read">How should we spend the last read?</h2>
+<p>The store follows up on E14.</p>
+<blockquote>
+<p>We’re on plan A. If it’s free, submit the request today.</p>
+</blockquote>
+<p>It’s still day 8. We’ve read <a href="sources.html#base-v2">§ 4</a> and <a href="sources.html#app-v2">Appendix A</a>. We know the store is in time and can apply through day 10 inclusive. We can open one more passage. Which would you choose? What would you have to find there to change your decision?</p>
+<h3 id="what-the-third-read-buys-us">What the third read buys us</h3>
+<p>Both strategies start with the two supported claims from E14. Each has a total budget of three reads. The documents stay fixed throughout the experiment.</p>
+<ul>
+<li><code>recheck</code> follows the citation in the reply back to the appendix and checks the number 10 again.</li>
+<li><code>tariff</code> looks up the fee by plan code and submission channel. The index returns a list of addresses. The assistant opens the first result and checks whether the price applies to this store.</li>
+</ul>
+<p>The first strategy already has the address. The second makes an extra index query. As before, querying the index costs no reads. In the <code>--json</code> output, <code>query</code> shows the search terms and the addresses returned. The <code>reads</code> list records every attempt to open a document.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="last_read.py">example</a> from that directory. Start by comparing the two paths for <strong>E15</strong>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15
+python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check what each path adds to E14</summary>
+<p>Both paths use three reads. The first opens <code>app-v2</code> again. The assistant confirms day 10 against the same passage. The fee stays in <code>unanswered</code>. The store still has answers to two of its three questions.</p>
+<p>The second path opens <a href="sources.html#fee-a">plan A</a>. It explicitly sets the price of a portal re-export for pilot stores at RUB 0. The <code>answers</code> object now includes <code>free</code> with the value <code>true</code>, the price, and a citation. The store has all three answers. Its price condition is met. This example never submits a request.</p>
+</details>
+<h3 id="who-qualifies-for-a-free-export">Who qualifies for a free export?</h3>
+<p>In <strong>E16</strong> the store names plan B. In <strong>E17</strong> it names plan C. Everything else stays the same. Read <a href="sources.html#fee-b">plan B</a> and <a href="sources.html#fee-c">plan C</a>. Write one sentence about the fee for each store. When do you know the store’s condition has failed? When do you still lack evidence?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
+</code></pre></div>
+<details>
+<summary>Compare the replies for all three plans</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Recheck</th>
+<th>Look up fee</th>
+<th>What we know about the price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E15 · A</td>
+<td>2 of 3</td>
+<td>3 of 3</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>E16 · B</td>
+<td>2 of 3</td>
+<td>3 of 3</td>
+<td>RUB 300</td>
+</tr>
+<tr>
+<td>E17 · C</td>
+<td>2 of 3</td>
+<td>2 of 3</td>
+<td>Pilot fee unknown</td>
+</tr>
+</tbody>
+</table>
+<p>For E16 we can say, “Your plan charges RUB 300 for a re-export. You asked me to submit only if it was free, so I haven’t submitted the request.” The value of <code>free</code> is <code>false</code>. That fully answers the fee question.</p>
+<p>In E17 the zero price applies to stores on standard terms. We could reply, “You can still apply through day 10. Plan C doesn’t list a price for pilot stores. I haven’t submitted the request. I need the pilot terms to check the fee.” The key <code>free</code> remains in <code>unanswered</code>. Substituting zero for a missing price would promise this store a benefit granted to a different group.</p>
+</details>
+<h3 id="where-the-code-rules-out-a-price">Where the code rules out a price</h3>
+<p>In E17 the search terms <code>fee</code>, <code>portal</code>, and <code>plan-C</code> match all three tags on the document. The tags omit the store group. Only opening the document reveals it. The <code>fee_for</code> function uses fields we annotated in the <a href="data.json">sample fee schedules</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fee_for</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">plan</span><span class="p">):</span>
+    <span class="n">facts</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"facts"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"edition"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">request</span><span class="p">[</span><span class="s2">"edition"</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">plan</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">request</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">facts</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"portal"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">facts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rubles"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">price</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">price</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">price</span>
+</code></pre></div>
+<p>Two distinct return values fail a Python <code>if price</code> test. Zero means the export is free. A return value of <code>None</code> means we have no applicable price. That’s why the caller checks <code>if price is not None</code>. Try changing that test to <code>if price</code> in your extracted copy. Predict which row in the table will change.</p>
+<details>
+<summary>Check your prediction and the budget boundary</summary>
+<p>Only E15 loses the answer about the fee. The number 300 in E16 passes both tests. In E17 the group mismatch already caused the function to return <code>None</code>. Restore the original check and compare two ways to finish E15 without a price.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--unavailable<span class="w"> </span>fee-a
+</code></pre></div>
+<p>With a two-read budget, <code>tariff</code> stops before querying the index (<code>budget</code>). In the second run it finds the address but cannot open the document (<code>unavailable</code>). The attempt consumes the third read. In both cases we can report the deadline and ask the store for its fee schedule. Neither run has enough budget for a retry.</p>
+</details>
+<p>Before spending the last read, try completing this sentence. “If this passage says …, I’ll change ….” In E15 the price changes the decision about submitting the request. Opening the same appendix in a fixed version adds nothing to that decision. If the reply cites the wrong version, the deadline itself is in doubt. In that case, first establish which rule applies to the request.</p>
 <p>How do we preserve “only if it’s free” when we shorten the conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 

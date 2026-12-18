@@ -50,6 +50,39 @@
     {"edition": "v1", "start": "2026-01-01", "end": "2026-04-01", "base": "base-v1", "rule": "app-v1"},
     {"edition": "v2", "start": "2026-04-01", "end": null, "base": "base-v2", "rule": "app-v2"}
   ],
+  "last_read": {
+    "cases": [
+      {"id": "E15", "plan": "A"},
+      {"id": "E16", "plan": "B"},
+      {"id": "E17", "plan": "C"}
+    ],
+    "fees": [
+      {
+        "id": "fee-a",
+        "title": "Тариф A · Повторная выгрузка через портал",
+        "text": "По редакции 2 для магазинов пилотной группы повторная выгрузка через портал стоит 0 руб.",
+        "index": ["fee", "portal", "plan-A"],
+        "edition": "v2",
+        "facts": {"plan": "A", "channel": "portal", "group": "pilot", "rubles": 0}
+      },
+      {
+        "id": "fee-b",
+        "title": "Тариф B · Повторная выгрузка через портал",
+        "text": "По редакции 2 для магазинов пилотной группы повторная выгрузка через портал стоит 300 руб.",
+        "index": ["fee", "portal", "plan-B"],
+        "edition": "v2",
+        "facts": {"plan": "B", "channel": "portal", "group": "pilot", "rubles": 300}
+      },
+      {
+        "id": "fee-c",
+        "title": "Тариф C · Повторная выгрузка через портал",
+        "text": "По редакции 2 для магазинов на общих условиях повторная выгрузка через портал стоит 0 руб.",
+        "index": ["fee", "portal", "plan-C"],
+        "edition": "v2",
+        "facts": {"plan": "C", "channel": "portal", "group": "standard", "rubles": 0}
+      }
+    ]
+  },
   "drafts": [
     {
       "id": "E12",
