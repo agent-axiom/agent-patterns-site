@@ -980,6 +980,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#item-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько памяти стоит одно прежнее решение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сколько памяти стоит одно прежнее решение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#m24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Убрали команду из M24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что входит в расход памяти
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если клиент меняет решение много раз
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Можно ли вернуть уже отменённое исключение?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1483,6 +1544,67 @@
     <span class="md-ellipsis">
       
         Два порядка и один пропуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#item-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько памяти стоит одно прежнее решение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сколько памяти стоит одно прежнее решение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#m24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Убрали команду из M24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что входит в расход памяти
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если клиент меняет решение много раз
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Можно ли вернуть уже отменённое исключение?
       
     </span>
   </a>
@@ -2119,6 +2241,136 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <p>В C2 журнал пуст и обе позиции равны 0. В C8 ожидалась запись 1. Помощник обнаружил пропуск (<code>gap</code>) и пересобрал сводку. Без независимого номера последней правки оба пустых журнала выглядели бы одинаково.</p>
 </details>
 <p>Перед следующим обновлением сохраните сводку и номер обработанной правки вместе. Даже когда правка ничего не меняет в отгрузочном листе, как в C10, она уже учтена.</p>
+<h2 id="item-history">Сколько памяти стоит одно прежнее решение?</h2>
+<p>В C9 после правки M24 помощник открыл ещё тридцать сообщений, чтобы найти одну строку. В ней клиент просил оставить исходный кабель. Эту строку помощник уже читал, когда впервые собирал сводку. Что изменится, если сохранить её до отправки машины?</p>
+<p>В <a href="playground.html#C2-E07">E07</a> клиент попросил сохранить К-42, а в M24 разрешил замену. В листе у комплектовщика стоит «заменить по M24@2». Сравним два способа сохранить решения для следующего обновления.</p>
+<table>
+<thead>
+<tr>
+<th>Что храним для К-42</th>
+<th>Записи перед правкой</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Только последнее решение (<code>last</code>)</td>
+<td>M24@2 — заменить</td>
+</tr>
+<tr>
+<td>Историю решений (<code>history</code>)</td>
+<td>E07@1 — оставить, M24@2 — заменить</td>
+</tr>
+</tbody>
+</table>
+<p>Для каждой команды храним идентификатор сообщения, версию и действие. Группируем команды по артикулам в порядке переписки. Ключ <code>*</code> отведён для общего правила. От каждого сообщения берём только действующую редакцию.</p>
+<h3 id="m24">Убрали команду из M24</h3>
+<p>Клиент удаляет из M24 слова о замене. В третьей редакции осталась только парковка. Закройте ладонью M24@2 в обеих строках таблицы. В какой из них вы видите основание для выбора кабеля? Можно ли во второй строке сразу обратиться к общему правилу M02?</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="item_history.py">пример</a>. В выводе <code>--json</code> найдите <code>cable_before</code>, <code>cable_after</code> и список прочитанных сообщений <code>opened</code> для каждого способа.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Проверить, откуда вернулась E07</summary>
+<p>Оба помощника открыли M24@3. У <code>last</code> исчезло единственное основание по К-42. Чтобы узнать, что было до M24, пришлось перечитать переписку. Всего 31 сообщение, включая M24.</p>
+<p>У <code>history</code> осталась E07@1. Это последнее распоряжение по кабелю. Правило M02 применилось бы только при отсутствии отдельной команды. Перечитывать E07 не понадобилось. По журналу с момента сохранения изменилась только M24.</p>
+<p>Оба способа дают «оставить по E07@1». В <code>correct</code> сверяем действия и версии источников по всем трём позициям с полной перепиской. Чтения для проверки в расход помощников не входят.</p>
+</details>
+<p>В функции <code>revise</code> переменная <code>key</code> содержит идентификатор изменённого сообщения, а <code>current</code> — команду из его новой редакции или <code>None</code>. Вот как функция убирает прежнюю команду.</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">sku</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">history</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sku</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="n">index</span><span class="p">[</span><span class="n">sku</span><span class="p">]</span> <span class="o">=</span> <span class="n">kept</span>
+</code></pre></div>
+<p>При <code>history=True</code> в <code>kept</code> остаётся E07. При <code>history=False</code> ветка <code>return None</code> запускает пересборку. Даже ради одного чтения этот код перебирает все сохранённые решения.</p>
+<h3 id="_17">Что входит в расход памяти</h3>
+<p>Сравниваем состояние <strong>до удаления команды</strong>, когда оба помощника уже готовы к следующей правке. В него входят номер обработанной правки, порядок идентификаторов и решения по артикулам. Полная переписка, журнал и временные объекты пересборки в замер не входят.</p>
+<table>
+<thead>
+<tr>
+<th>Состояние перед правкой</th>
+<th style="text-align: right;"><code>last</code></th>
+<th style="text-align: right;"><code>history</code></th>
+<th style="text-align: right;">Разница</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Объекты Python, байт</td>
+<td style="text-align: right;">2 951</td>
+<td style="text-align: right;">3 068</td>
+<td style="text-align: right;">117</td>
+</tr>
+<tr>
+<td>Запись JSON, байт</td>
+<td style="text-align: right;">334</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+<p>В <code>object_bytes</code> функция <code>measure</code> суммирует размеры объектов через <code>sys.getsizeof</code>. Если на один объект ссылаются несколько полей, учитываем его один раз. В нашем запуске на CPython 3.12.11 для arm64 дополнительный кортеж занял 64 байта, ссылка на него — 8, строка <code>keep</code> — 45. Идентификатор E07 уже есть в списке сообщений. Получилось <strong>64 + 8 + 45 = 117 байт</strong>.</p>
+<p>Это оценка размера объектов, достижимых из сохранённого состояния. По ней нельзя судить, на сколько вырастет память всего процесса. Другие заказы могут использовать те же строки. На другой сборке Python размеры могут отличаться. В <code>json_bytes</code> измеряем длину компактной записи в UTF-8. Складывать эти два числа не нужно.</p>
+<p>После правки в C9 обе структуры занимают по 2 996 байт, обе записи JSON — по 331 байту. Если измерять только после удаления, цена хранения предыдущей команды останется незаметной.</p>
+<h3 id="_18">Если клиент меняет решение много раз</h3>
+<p>Добавьте перед исходной перепиской сначала 10, затем 100 отдельных сообщений «К-42 — заменить». У каждого свой идентификатор. Что сохранит <code>last</code> от этих сообщений? Как изменится число чтений после удаления команды из M24?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">10</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">100</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить размеры перед правкой и число чтений</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Сообщений</th>
+<th style="text-align: right;"><code>last</code>, байт</th>
+<th style="text-align: right;"><code>history</code>, байт</th>
+<th style="text-align: right;">Чтения <code>last</code></th>
+<th style="text-align: right;">Чтения <code>history</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">2 951</td>
+<td style="text-align: right;">3 068</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">3 461</td>
+<td style="text-align: right;">4 298</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">8 141</td>
+<td style="text-align: right;">15 458</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Даже у <code>last</code> вырос список идентификаторов. Сравнивайте способы внутри строки. При 131 сообщении разница в размере объектов составила 7 317 байт. Все дополнительные команды стоят раньше E07. Ни одна из них не изменила итоговый лист.</p>
+<p>Если удаление команд — редкость, память под историю займут многие заказы, а сэкономят на чтениях единицы. Проверьте на своей переписке, как часто исчезает последняя команда и сколько чтений это стоит.</p>
+</details>
+<h3 id="_19">Можно ли вернуть уже отменённое исключение?</h3>
+<p>В <strong>C11</strong> начните с тех же двух записей, что и в C9. Сначала клиент заменил текст E07 на «На кабеле есть бирка». Комплектовщик всё ещё видит «заменить по M24@2». Затем клиент убрал команду и из M24.</p>
+<p>Запишите основание для выбора кабеля после каждой правки. Что произойдёт, если пропустить обновление истории на первом шаге, раз отгрузочный лист остался прежним?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--json
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить два шага C11 и контрольный запуск C9</summary>
+<p>После первой правки запись E07@1 должна исчезнуть из истории. После второй список решений по К-42 пуст. Теперь действует M02. Кабель заменяем, но основание сменилось с M24@2 на M02@1. Если бы мы сохранили E07@1, то отправили бы исходный кабель по отменённой просьбе.</p>
+<p>За два шага <code>last</code> потратил 32 чтения, <code>history</code> — два. Последняя команда запускает C9 с пропуском в журнале. Теперь неизвестно, действует ли E07. Оба способа открывают по 31 сообщению.</p>
+</details>
+<p>История решений сокращает число чтений, пока помощник обновляет и те записи, которых в листе сейчас не видно.</p>
 <p>Что делать с оговоркой, когда заказ закрыт и начинается новый? Проследим, как одна просьба клиента меняет будущие заказы, а другая относится только к работе выездной бригады. <a href="../cross-task-memory/">Глава 12. Память между задачами</a></p>
 
 

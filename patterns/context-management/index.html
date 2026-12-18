@@ -980,6 +980,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#item-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much memory does one earlier decision cost?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much memory does one earlier decision cost?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-customer-removes-the-instruction-from-m24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer removes the instruction from M24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-memory-figures-include" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the memory figures include
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-customers-keep-revising-their-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if customers keep revising their decisions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#could-a-withdrawn-exception-come-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Could a withdrawn exception come back?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1483,6 +1544,67 @@
     <span class="md-ellipsis">
       
         Edit order, message order, and a missing entry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#item-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much memory does one earlier decision cost?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much memory does one earlier decision cost?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-customer-removes-the-instruction-from-m24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer removes the instruction from M24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-memory-figures-include" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the memory figures include
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-customers-keep-revising-their-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if customers keep revising their decisions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#could-a-withdrawn-exception-come-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Could a withdrawn exception come back?
       
     </span>
   </a>
@@ -2119,6 +2241,136 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <p>C2 and C8 both return empty logs. In C2 both positions are 0. In C8 the assistant expects entry 1, detects a gap (<code>gap</code>), and rebuilds. Only the independent edit number distinguishes these cases.</p>
 </details>
 <p>Save the summary and cursor together. Even in C10, where the sheet stays the same, the cursor must advance.</p>
+<h2 id="item-history">How much memory does one earlier decision cost?</h2>
+<p>In C9 the assistant opened 30 more messages after checking M24, all to find a single line asking the picker to keep the original cable. The assistant had already read that line when it first built the summary. What if we kept it until dispatch?</p>
+<p>Go back one step. In <a href="playground.html#C2-E07">E07</a> the customer asked to keep К-42. Later, in M24, the customer approved a substitute. Both assistants show the picker the same latest decision, “replace per M24@2.” Only the information they retain for the next update differs.</p>
+<table>
+<thead>
+<tr>
+<th>What we keep for К-42</th>
+<th>Entries before the edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest decision only (<code>last</code>)</td>
+<td>M24@2 — replace</td>
+</tr>
+<tr>
+<td>Decision history (<code>history</code>)</td>
+<td>E07@1 — keep, M24@2 — replace</td>
+</tr>
+</tbody>
+</table>
+<p>Each entry holds a message ID, version, and action. Entries are grouped by item and ordered by position in the conversation. The general rule uses the key <code>*</code>. The history keeps only instructions in the current versions of messages. A new instruction in M24 replaces any previous entry with the same ID.</p>
+<h3 id="the-customer-removes-the-instruction-from-m24">The customer removes the instruction from M24</h3>
+<p>Version 3 of M24 now covers only parking. Cover M24@2 in both rows of the table. Which row still gives you a reason to choose a cable? Can you immediately apply the general rule M02 in the second row?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="item_history.py">example</a> from that directory. In the <code>--json</code> output, find <code>cable_before</code>, <code>cable_after</code>, and the list of messages each method read, <code>opened</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check how E07 came back</summary>
+<p>Both assistants opened M24@3. The <code>last</code> method lost its only entry for К-42. That entry tells us nothing about what came before M24. Rebuilding the summary took 31 reads in total, including M24.</p>
+<p>With <code>history</code>, removing M24@2 leaves E07@1 as the latest cable instruction. M02 would apply only if the cable had no individual instruction. There’s no need to reopen E07. The log shows only an edit to M24 since the last save.</p>
+<p>Both methods now return “keep per E07@1.” The <code>correct</code> field checks the actions and versioned citations for all three items against the full conversation. Reads for grading are separate from the assistants’ work.</p>
+</details>
+<p>In <code>revise</code>, the variable <code>key</code> holds the edited message ID. The variable <code>current</code> holds the instruction in the new version or <code>None</code>. Here’s how the function removes the old instruction.</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">sku</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">history</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sku</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="n">index</span><span class="p">[</span><span class="n">sku</span><span class="p">]</span> <span class="o">=</span> <span class="n">kept</span>
+</code></pre></div>
+<p>In C9 we remove M24 from the cable entries. With <code>history=True</code>, E07 stays in <code>kept</code>. With <code>history=False</code>, the <code>return None</code> branch asks the caller to rebuild. Even when the assistant reads only one message, this loop still visits every saved decision. That work grows with the number of entries.</p>
+<h3 id="what-the-memory-figures-include">What the memory figures include</h3>
+<p>Measure the state <strong>before the customer removes the instruction</strong>, when both assistants are ready for the next edit. Count the last processed edit number, the ordered message IDs, and the per-item decisions. Exclude the full conversation, change log, and temporary objects used during a rebuild.</p>
+<table>
+<thead>
+<tr>
+<th>State before the edit</th>
+<th style="text-align: right;"><code>last</code></th>
+<th style="text-align: right;"><code>history</code></th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python objects, bytes</td>
+<td style="text-align: right;">2,951</td>
+<td style="text-align: right;">3,068</td>
+<td style="text-align: right;">117</td>
+</tr>
+<tr>
+<td>JSON record, bytes</td>
+<td style="text-align: right;">334</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>object_bytes</code>, the <code>measure</code> function sums object sizes with <code>sys.getsizeof</code>. It counts each object once even when several fields refer to it. In our run on CPython 3.12.11 for arm64, the extra tuple took 64 bytes, the reference to it took 8, and the string <code>keep</code> took 45. The ID E07 was already in the message list. That gives <strong>64 + 8 + 45 = 117 bytes</strong>.</p>
+<p>This estimates the size of the objects reachable from the saved state. It can’t tell you how much the memory usage of the entire process will grow. Other orders may share the same strings. Sizes can vary across Python builds. The <code>json_bytes</code> field measures the length of the compact UTF-8 record. Don’t add the two measurements together.</p>
+<p>After the edit in C9, both structures occupy 2,996 bytes and both JSON records take 331 bytes. Measuring only after deletion would hide the cost of retaining the earlier instruction.</p>
+<h3 id="what-if-customers-keep-revising-their-decisions">What if customers keep revising their decisions?</h3>
+<p>Prepend 10 and then 100 separate “Replace К-42” messages to the original conversation. Each has a distinct ID. Which parts of these messages will <code>last</code> retain? How many reads will each method need when the customer removes the instruction from M24?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">10</span>
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">100</span>
+</code></pre></div>
+<details>
+<summary>Compare sizes before the edit and reads during the update</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Messages</th>
+<th style="text-align: right;"><code>last</code> bytes</th>
+<th style="text-align: right;"><code>history</code> bytes</th>
+<th style="text-align: right;"><code>last</code> reads</th>
+<th style="text-align: right;"><code>history</code> reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">2,951</td>
+<td style="text-align: right;">3,068</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">3,461</td>
+<td style="text-align: right;">4,298</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">8,141</td>
+<td style="text-align: right;">15,458</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Even <code>last</code> has a longer ID list. Compare methods within each row. At 131 messages the difference in object size reaches 7,317 bytes. All the extra instructions come before E07. None changes the final dispatch sheet.</p>
+<p>If customers rarely remove instructions, you’ll reserve extra memory for many orders to avoid a handful of rebuilds. In your own conversations, measure how often the latest instruction disappears and how many reads you can save when it does.</p>
+</details>
+<h3 id="could-a-withdrawn-exception-come-back">Could a withdrawn exception come back?</h3>
+<p>In <strong>C11</strong>, start with the same two entries as in C9. First the customer changes E07 to “There is a tag on the cable.” The picker still sees “replace per M24@2.” Then the customer removes the instruction from M24 as well.</p>
+<p>Write down the source for the cable decision after each edit. What would happen if you skipped the first history update because the dispatch sheet hadn’t changed?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--json
+python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
+</code></pre></div>
+<details>
+<summary>Check both steps in C11 and the control run in C9</summary>
+<p>The first edit must remove E07@1 from the history. After the second, К-42 has no individual decisions left. M02 now applies. We still replace the cable, but the source changes from M24@2 to M02@1. Keeping E07@1 would have caused us to ship the original cable on a withdrawn instruction.</p>
+<p>Across the two steps, <code>last</code> used 1 + 31 reads and <code>history</code> used 1 + 1. The last command runs the original C9 with a gap in the log. The assistant can’t tell whether E07 still applies. Both methods open 31 messages.</p>
+</details>
+<p>Keeping decision history lets us keep the dispatch sheet short. To save those reads, we must also maintain entries that the picker can’t currently see.</p>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 
