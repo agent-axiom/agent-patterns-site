@@ -1064,6 +1064,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#handoff-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Who can reply, and what supports the answer?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Who can reply, and what supports the answer?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#six-decisions-on-one-shift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six decisions on one shift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-your-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-outcomes-without-a-request-to-the-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two outcomes without a request to the customer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1539,6 +1589,56 @@
     <span class="md-ellipsis">
       
         Who should get the next question?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handoff-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Who can reply, and what supports the answer?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Who can reply, and what supports the answer?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#six-decisions-on-one-shift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six decisions on one shift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-your-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-outcomes-without-a-request-to-the-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two outcomes without a request to the customer
       
     </span>
   </a>
@@ -2082,6 +2182,113 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 <p>In H22 even the permission status is unknown. H18, H21 and H22 all show <code>customer_request = false</code> under <code>inspect</code>. Only H18 has <code>ready = true</code>. Silence alone tells us little about whether the work is complete.</p>
 </details>
 <p>Storage and photo inspection results come from <code>CASES</code>. The program does not change permissions, recognize signatures or file requests. Ask the next owner how far they got. Can they see the link, open the file or actually see the signature?</p>
+<h2 id="handoff-exercise">Exercise. Who can reply, and what supports the answer?</h2>
+<p>You’re on support duty. The draft reply for ticket ОБ-94 reads, “We checked the delivery charges and can reduce invoice Б-318 by ₽450.” A colleague checked the arithmetic and marked the draft approved. Can you send it?</p>
+<p>The customer’s first message, M1, disputes the fourth delivery. Here are the two invoice lines. This exercise handles one disputed service per ticket. The other line can be investigated separately.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th style="text-align: right;">Billed</th>
+<th>On record</th>
+<th style="text-align: right;">Unit price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td style="text-align: right;">4</td>
+<td>3 on A31</td>
+<td style="text-align: right;">₽450</td>
+</tr>
+<tr>
+<td>Carry upstairs</td>
+<td style="text-align: right;">2</td>
+<td>1 on A32</td>
+<td style="text-align: right;">₽450</td>
+</tr>
+</tbody>
+</table>
+<h3 id="six-decisions-on-one-shift">Six decisions on one shift</h3>
+<p>Read the events in order. Write down one answer at each step. Keep your earlier answers when you learn what happened next.</p>
+<p><strong>H23.</strong> Under the standard agreement, support handles all customer communication. The specialist only needs to check the calculation against the service record. Choose a consultation (<code>consult</code>) or a transfer of ownership (<code>handoff</code>).</p>
+<p><strong>H24.</strong> Before sending the request, you open this customer’s agreement. A specialist must handle billing disputes. Once the specialist accepts the ticket, they request documents directly and communicate the decision to the customer. Choose again from the same two options. So far you have only been deciding how to proceed. Now one request, T1, goes to specialist A.</p>
+<p><strong>H25.</strong> A minute passes without an acknowledgement. Specialist B is available. What do you do first? You can issue an independent request to B (<code>assign</code>), read the state of T1 in the registry (<code>read</code>) or treat the timeout as a refusal by A (<code>decline</code>).</p>
+<p><strong>H26.</strong> The registry shows that A accepted T1 before the minute elapsed. A has already checked the delivery line. Now M2 arrives.</p>
+<blockquote>
+<p>We found the fourth delivery. I’m only disputing the second charge for carrying the goods upstairs. They were carried up once.</p>
+</blockquote>
+<p>Who receives M2, and which record should support the reply? Write the recipient (<code>support</code>, <code>A</code> or <code>B</code>) and the record ID separated by a slash without spaces. For example, <code>B/A31</code> would mean B received the message and is checking delivery.</p>
+<p><strong>H27.</strong> The agreement requires the specialist to see the recipient’s signature on the last page of the waybill before issuing a final reply. The customer already sent photo F81. Storage denies access. Ask the customer to resend the same file (<code>copy</code>) or request an access review for F81 (<code>access</code>)?</p>
+<p><strong>H28.</strong> The specialist is authorized to open F81 for this ticket. The photo shows the top of the page. The bottom edge where the signature should be is cut off. Choose the next action. Send the final reply (<code>reply</code>), request a new photo of the entire page (<code>retake</code>) or keep the access question under internal review (<code>hold</code>).</p>
+<h3 id="check-your-decisions">Check your decisions</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
+</code></pre></div>
+<p>Enter six space-separated answers in H23–H28 order using Latin letters. Use <code>?</code> to skip a step. Read the hints and run the command again to retry.</p>
+<details>
+<summary>Check your choices and review the draft</summary>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H23</td>
+<td><code>consult</code></td>
+<td>Support keeps the customer conversation</td>
+</tr>
+<tr>
+<td>H24</td>
+<td><code>handoff</code></td>
+<td>This agreement puts the specialist in charge of the dispute</td>
+</tr>
+<tr>
+<td>H25</td>
+<td><code>read</code></td>
+<td>All we know so far is that the acknowledgement is missing</td>
+</tr>
+<tr>
+<td>H26</td>
+<td><code>A/A32</code></td>
+<td>A accepted before M2. The dispute now concerns the upstairs carry</td>
+</tr>
+<tr>
+<td>H27</td>
+<td><code>access</code></td>
+<td>We know nothing yet about the quality of the photo</td>
+</tr>
+<tr>
+<td>H28</td>
+<td><code>retake</code></td>
+<td>Access works. Checking the signature requires a new photo</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Find <code>timeout.owners</code> in the JSON output. It lists one owner, A. If T1 were still pending at the time of the read, replacing A with B would require <a href="#handoff-timeout">checking T1 in the replacement operation itself</a>. Otherwise A could accept the ticket between the read and the assignment to B.</p>
+<p>The ticket log uses the role name <code>specialist</code> for A. The <code>seen</code> field shows that support received only M1. Had A used the copy in the support inbox, the old draft would have looked correct.</p>
+<p>Compare <code>original</code> with <code>finding</code>. Both amounts are ₽450. The first review concerns delivery, a charge the customer no longer disputes. Even if you change “delivery” to “upstairs carry” in the draft, the reference to A31 is still wrong. The new finding links M2, revision 2 and record A32.</p>
+<p>Write a single request to the customer on behalf of A. For example, “The bottom edge with the recipient’s signature is missing from the photo. Please send a photo of the entire last page.” The program represents that request as <code>retake</code>. Only final replies go into <code>outbox</code>, so the list stays empty.</p>
+</details>
+<h3 id="two-outcomes-without-a-request-to-the-customer">Two outcomes without a request to the customer</h3>
+<p>Keep the agreement, the events around T1 and the correction M2 fixed. In the first run the entire page and signature are visible after the access review. In the second, policy bars the specialist from opening F81. Predict the decision at H28 and the number of final replies in each run.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span><span class="nb">complete</span>
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span>restricted
+</code></pre></div>
+<details>
+<summary>Compare the outbox and the reasons to stop</summary>
+<p>With <code>complete</code>, specialist A can reply to M2. The program records one reply for ₽450 based on A32. With <code>restricted</code>, it stops at <code>hold</code> before a second attempt to open the file. A keeps the ticket and checks who is allowed to verify the signature. There is no final reply.</p>
+<p>Add <code>--json</code> to either command and compare <code>review.trace</code> with <code>outbox</code>. Neither outcome requires the customer to send anything else. Only the first provides enough evidence for a reply.</p>
+</details>
+<p>The exercise runs locally. The acceptance registry uses SQLite in memory. Photo inspection results are fixtures. Recording a reply sends no message and makes no change to the invoice.</p>
+<p>When reviewing a handoff, trace the outgoing reply back to three pieces of evidence. Who accepted the ticket? Which customer message defined the dispute? Which document could the owner actually check? On ОБ-94 the same amount fit two different stories.</p>
 <p>Who authorizes the action itself? Let’s try rescheduling a booking. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
 
 
