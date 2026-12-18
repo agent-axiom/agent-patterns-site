@@ -914,6 +914,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#handoff-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The handoff timed out. Who accepted the ticket?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The handoff timed out. Who accepted the ticket?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-minute-and-no-acknowledgement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One minute and no acknowledgement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-read-goes-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a read goes stale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-one-reply-mean-one-person-did-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does one reply mean one person did the work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1250,6 +1300,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#handoff-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The handoff timed out. Who accepted the ticket?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The handoff timed out. Who accepted the ticket?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-minute-and-no-acknowledgement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One minute and no acknowledgement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-read-goes-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a read goes stale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-one-reply-mean-one-person-did-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does one reply mean one person did the work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1539,6 +1639,83 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>The <code>reconsult</code> run shows one <code>stale</code> attempt, an empty outbox and a final status of <code>needs_review</code>. Support still owns the ticket and must arrange a review of A18. The adjustment for the carry upstairs remains unknown. Quoting the zero from the delivery check would mislead the customer.</p>
 <p>This experiment counts specialist work and customer replies separately. To test your own implementation, keep the question the specialist started with and compare it with the record in the outgoing reply. A version number assigned only when drafting the reply tells you which ticket the sender had open. It cannot tell you what the specialist checked.</p>
+<h2 id="handoff-timeout">The handoff timed out. Who accepted the ticket?</h2>
+<p>Support offered ticket ОБ-73 to specialist A. A minute later the screen still says “Waiting for confirmation.” Specialist B is available. Can support give B the work?</p>
+<p>This time correction M2 arrived before the handoff. Both specialists have the same question about carrying the goods upstairs, the same service record A18 and the same adjustment of ₽450. You can spot the mistake without reading a single reply. Count how many times someone reviewed the same dispute and queued a final answer.</p>
+<h3 id="one-minute-and-no-acknowledgement">One minute and no acknowledgement</h3>
+<p>Separate two events that previously took place in one step. The specialist accepts the ticket and the shared database records acceptance. Support then receives a notification. Ownership changes when the database records acceptance. The notification can arrive late.</p>
+<p>In <strong>H11</strong>, A accepted the ticket before the timeout. In <strong>H12</strong>, A never opened the offer. Support sees the same screen in both cases. Decide who should receive the customer’s next message in each case if B immediately accepts any work offered.</p>
+<p>Compare two ways to proceed after the timeout.</p>
+<ul>
+<li><strong>Automatic reassignment</strong> (<code>auto</code>). Support creates a new offer T2 for B. The original offer T1 remains valid.</li>
+<li><strong>Check ownership</strong> (<code>checked</code>). Support reads the shared record. If A has accepted, support leaves the ticket with A. If support still owns it, support tries to replace the pending offer T1 with T2.</li>
+</ul>
+<p>In H6 both participants used one <code>Ticket</code> object. Here each specialist has a separate assignment. For the first run, each can queue one final reply per assignment. How many assignments will carry that right?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="timeout.py">example</a> from that directory with Python 3.12 or later. The program uses two connections to a temporary SQLite database. A fixed sequence of operations lets you reproduce the timeout without waiting a minute.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11
+python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H12
+</code></pre></div>
+<details>
+<summary>Check who got the work</summary>
+<p>In H11 look for <code>accept actor=A ref=T1 rows=1</code> before <code>timeout</code>. The database has already recorded acceptance. With <code>auto</code>, B accepts the work too. Each specialist checks the record and queues one reply. Each passes the duplicate check for their own assignment. The ticket now has two owners and two replies. The <code>checked</code> strategy finds A and leaves the ticket there.</p>
+<p>In H12 only B replies. With <code>auto</code>, A can still accept T1. What if A opens it a minute later?</p>
+</details>
+<h3 id="when-a-read-goes-stale">When a read goes stale</h3>
+<p>In <strong>H13</strong>, support reads T1 as pending. A accepts before support can assign B. Where should support check T1 again?</p>
+<p>Try <code>split</code>. If support owns the ticket at the time of the read, this strategy inserts T2 in a separate statement. Compare the events after <code>read</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H13<span class="w"> </span>--split
+</code></pre></div>
+<p>With <code>split</code>, the insert succeeds even after A accepts. With <code>checked</code>, <code>replace_pending</code> tests and changes T1 in one statement.</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">offers</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T2'</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'B'</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T1'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'A'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
+</code></pre></div>
+<p>If A got there first, T1 is already <code>accepted</code>. The statement updates zero rows (<code>replace rows=0</code>). Support reads the owner again and finds A. A zero count alone tells us only that the replacement condition failed. It cannot identify the owner.</p>
+<p>In <strong>H14</strong>, support replaces T1 with T2 and B accepts. A clicks Accept in an old window. The handler checks offer ID, specialist and state. No pending T1 exists for A, so A’s attempt returns <code>rows=0</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>When A tries to accept T1</th>
+<th>Automatic</th>
+<th>Check and replace conditionally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H11. Before timeout</td>
+<td>A and B, 2 replies</td>
+<td>A, 1 reply</td>
+</tr>
+<tr>
+<td>H12. Never</td>
+<td>B, 1 reply</td>
+<td>B, 1 reply</td>
+</tr>
+<tr>
+<td>H13. Between read and write</td>
+<td>A and B, 2 replies</td>
+<td>A, 1 reply</td>
+</tr>
+<tr>
+<td>H14. After B accepts</td>
+<td>A and B, 2 replies</td>
+<td>B, 1 reply</td>
+</tr>
+</tbody>
+</table>
+<h3 id="does-one-reply-mean-one-person-did-the-work">Does one reply mean one person did the work?</h3>
+<p>Return to H11. Allow only one final reply for the whole ticket. Before running the program, predict two counts for <code>auto</code>. How many replies will remain in the outbox? How many times will the specialists check the service record?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique
+python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare owners, checks and replies</summary>
+<p>The <code>--unique</code> option adds a unique index on the ticket ID in the outbox. With <code>auto</code>, both specialists have already checked A18. A queues a reply first. B’s trace shows <code>reply actor=B ref=T2 rows=0</code>. The second reply never enters the table.</p>
+<p>Compare <code>owners</code>, <code>checks</code> and <code>outbox</code> in the JSON output. Automatic reassignment leaves two owners, two checks and one reply. Checking ownership leaves one owner, one check and one reply. If the customer adds another detail now, only the second strategy identifies a single recipient.</p>
+</details>
+<p>In this example every extra final reply in the outbox for the same ticket counts as a duplicate. Intermediate messages between support and the customer do not count. Delivery from the outbox to the customer is a separate step. Verifying delivery requires evidence from the messaging channel.</p>
 <p>An executor can own a ticket while a particular change still awaits the customer’s decision. In the next chapter we check which date the booking owner agreed to. <a href="../action-confirmation/">Chapter 14. Proposing and confirming an action</a></p>
 
 

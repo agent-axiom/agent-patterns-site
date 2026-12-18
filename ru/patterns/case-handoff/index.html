@@ -914,6 +914,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#handoff-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Время ожидания истекло. Кто принял обращение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Время ожидания истекло. Кто принял обращение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Минута прошла, подтверждения нет
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда результат чтения успел устареть
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один ответ означает, что работу сделал один человек?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1250,6 +1300,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#handoff-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Время ожидания истекло. Кто принял обращение?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Время ожидания истекло. Кто принял обращение?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Минута прошла, подтверждения нет
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда результат чтения успел устареть
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один ответ означает, что работу сделал один человек?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1539,6 +1639,83 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>У <code>reconsult</code> одна попытка со статусом <code>stale</code>, пустой список исходящих и состояние <code>needs_review</code>. Обращение осталось у поддержки. Ей предстоит договориться о проверке акта A18. Пока сумма по подъёму неизвестна, подставлять в ответ ноль из заключения о доставке нельзя.</p>
 <p>В этом опыте мы считаем отдельно работу специалиста и ответы клиенту. Чтобы проверить свою реализацию, сохраните вопрос, с которым специалист начал работу, и сопоставьте его с актом в исходящем ответе. Если номер версии проставляется только при сборке ответа, он показывает, какая карточка была открыта у отправителя. По нему уже нельзя восстановить, что проверял специалист.</p>
+<h2 id="handoff-timeout">Время ожидания истекло. Кто принял обращение?</h2>
+<p>Поддержка предложила специалисту A принять обращение ОБ-73. Через минуту на экране всё ещё «Ждём подтверждения». Специалист B свободен. Можно ли передать ему работу?</p>
+<p>На этот раз поправку M2 получили заранее. У обоих специалистов один вопрос про подъём на этаж, один акт A18 и одна сумма для корректировки — 450 ₽. Теперь ошибку можно обнаружить, даже не читая текст ответа. Достаточно посчитать, сколько раз по одному спору подготовили и отправили решение.</p>
+<h3 id="_10">Минута прошла, подтверждения нет</h3>
+<p>Разделим два события, которые прежде происходили за один шаг. Специалист принимает обращение, и в общей базе появляется запись о приёме. Затем поддержка получает уведомление. Ответственность переходит к специалисту в момент записи. Уведомление может задержаться.</p>
+<p>В <strong>H11</strong> специалист A успел принять обращение до тайм-аута. В <strong>H12</strong> он так и не открыл назначение. Поддержка в обоих случаях видит один и тот же экран. Решите, кому должен уйти следующий вопрос клиента в каждом случае, если B сразу принимает предложенную работу.</p>
+<p>Сравним два способа продолжить работу после тайм-аута.</p>
+<ul>
+<li><strong>Автоматическая передача</strong> (<code>auto</code>). Поддержка создаёт для B новое назначение T2. Первое назначение T1 остаётся в силе.</li>
+<li><strong>Сверка владельца</strong> (<code>checked</code>). Поддержка читает общую запись. Если работу принял A, она оставляет обращение ему. Если владельцем пока числится поддержка, она пытается заменить ожидающее назначение T1 на T2.</li>
+</ul>
+<p>В H6 оба участника обращались к одному объекту <code>Ticket</code>. Здесь у специалистов отдельные задания. Для начала каждый может записать в исходящие один финальный ответ по своему назначению. Вопрос в том, сколько назначений получат такое право.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="timeout.py">пример</a> из каталога архива. Нужен Python 3.12 или новее. Программа использует два соединения с временной базой SQLite. Порядок операций задан заранее, поэтому ждать минуту не придётся.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H12<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проверить, кому досталась работа</summary>
+<p>В H11 найдите <code>accept actor=A ref=T1 rows=1</code> перед <code>timeout</code>. База уже зарегистрировала приём. В варианте <code>auto</code> специалист B тоже принимает работу. Каждый сверяет акт и записывает по одному ответу. У каждого отдельно проверка на дубль проходит. У обращения в целом два владельца и два ответа. Вариант <code>checked</code> находит A и оставляет обращение ему.</p>
+<p>В H12 оба варианта приводят к одному ответу от B. Но в первом случае у A всё ещё есть приглашение T1. Что произойдёт, если он откроет его через минуту?</p>
+</details>
+<h3 id="_11">Когда результат чтения успел устареть</h3>
+<p>В <strong>H13</strong> поддержка успела прочитать, что T1 ожидает приёма. Как раз в этот момент A принял работу. Теперь поддержка собирается назначить B. Где ещё раз проверить состояние T1?</p>
+<p>Включите третий вариант <code>split</code>. Он читает владельца, как <code>checked</code>, а затем отдельной командой добавляет T2, если при чтении за обращение ещё отвечала поддержка. Сравните события сразу после <code>read</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H13<span class="w"> </span>--split<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>В варианте <code>split</code> приём работы специалистом A не мешает вставке T2. В варианте <code>checked</code> функция <code>replace_pending</code> проверяет состояние старого назначения и меняет его одной командой.</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">offers</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T2'</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'B'</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T1'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'A'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
+</code></pre></div>
+<p>Если A успел первым, у T1 уже стоит <code>accepted</code>. Команда изменила ноль строк (<code>replace rows=0</code>). Поддержка перечитывает владельца и видит A. Сам по себе ноль сообщает только о том, что условие замены не выполнилось. По нему нельзя узнать владельца.</p>
+<p>В <strong>H14</strong> порядок обратный. Поддержка заменяет T1 на T2, и B принимает обращение. Затем A нажимает «Принять» в старом окне. Обработчик проверяет номер назначения, исполнителя и состояние. Строки с ожидающим T1 для A уже нет. В журнале у A будет <code>rows=0</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Когда A пытается принять T1</th>
+<th>Без сверки</th>
+<th>Со сверкой и заменой</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H11. До тайм-аута</td>
+<td>A и B, 2 ответа</td>
+<td>A, 1 ответ</td>
+</tr>
+<tr>
+<td>H12. Не пытается</td>
+<td>B, 1 ответ</td>
+<td>B, 1 ответ</td>
+</tr>
+<tr>
+<td>H13. Между чтением и записью</td>
+<td>A и B, 2 ответа</td>
+<td>A, 1 ответ</td>
+</tr>
+<tr>
+<td>H14. После приёма работы B</td>
+<td>A и B, 2 ответа</td>
+<td>B, 1 ответ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_12">Один ответ означает, что работу сделал один человек?</h3>
+<p>Вернитесь в H11. Разрешим записать только один финальный ответ на всё обращение. Перед запуском предскажите два числа для <code>auto</code>. Сколько ответов останется в исходящих? Сколько раз специалисты проверят акт?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сопоставить владельцев, сверки и ответы</summary>
+<p>Ключ <code>--unique</code> добавляет уникальный индекс по номеру обращения в таблице исходящих. В ветви <code>auto</code> оба специалиста уже сверили A18. Первым записывает ответ A. У B видим <code>reply actor=B ref=T2 rows=0</code>. Второй ответ в таблицу не попал.</p>
+<p>Сравните в JSON поля <code>owners</code>, <code>checks</code> и <code>outbox</code>. При автоматической передаче остаются два владельца, две сверки и один ответ. В ветви <code>checked</code> обращение ведёт один специалист. Он сверил акт один раз и записал один ответ. Если клиент сейчас сообщит ещё одну подробность, только во втором случае однозначно известно, кому её направить.</p>
+</details>
+<p>В этом опыте дублем считается каждая лишняя запись финального ответа по одному обращению. Промежуточные сообщения клиента и поддержки в этот счёт не входят. Доставка из исходящих до клиента — отдельный этап. Чтобы проверить её, понадобится подтверждение от канала связи.</p>
 <p>У исполнителя может быть право вести обращение, пока конкретное изменение ещё ждёт решения клиента. В следующей главе проверим, на какую дату владелец брони согласился её перенести. <a href="../action-confirmation/">Глава 14. Предложение и подтверждение действия</a></p>
 
 
