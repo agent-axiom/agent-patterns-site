@@ -50,6 +50,31 @@
     {"edition": "v1", "start": "2026-01-01", "end": "2026-04-01", "base": "base-v1", "rule": "app-v1"},
     {"edition": "v2", "start": "2026-04-01", "end": null, "base": "base-v2", "rule": "app-v2"}
   ],
+  "drafts": [
+    {
+      "id": "E12",
+      "claims": [
+        {"key": "allowed", "value": true, "refs": ["base-v2", "app-v2"]},
+        {"key": "limit", "value": 9, "refs": ["app-v2"]},
+        {"key": "free", "value": true, "refs": ["app-v2"]}
+      ]
+    },
+    {
+      "id": "E13",
+      "claims": [
+        {"key": "allowed", "value": true, "refs": ["base-v2", "app-v2"]},
+        {"key": "limit", "value": 10, "refs": ["app-v2"]},
+        {"key": "free", "value": true, "refs": ["app-v2"]}
+      ]
+    },
+    {
+      "id": "E14",
+      "claims": [
+        {"key": "allowed", "value": true, "refs": ["base-v2", "app-v2"]},
+        {"key": "limit", "value": 10, "refs": ["app-v2"]}
+      ]
+    }
+  ],
   "conflict": {
     "instruction": {
       "id": "support-v2",

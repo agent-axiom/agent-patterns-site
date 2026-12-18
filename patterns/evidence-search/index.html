@@ -864,6 +864,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#claim-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of the reply can we send?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much of the reply can we send?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-same-two-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same two reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-single-verdict-hides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a single verdict hides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-code-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the code checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1318,6 +1368,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#claim-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of the reply can we send?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much of the reply can we send?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-same-two-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same two reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-single-verdict-hides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a single verdict hides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-code-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the code checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1697,7 +1797,125 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>Replace 7 with 11. Both sources now confirm the store is late, although the exact deadline remains unknown.</p>
 <p>On day 7 we can say, “You’re in time under both rules today. If you wait until tomorrow, you’ll be late under the support manual.”</p>
 </details>
-<p>What if an exception gets lost when we pass on a conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
+<h2 id="claim-check">How much of the reply can we send?</h2>
+<p>It’s day 8 since the report closed. The pilot store from E2 asks if it can still apply through the portal, when the window closes, and whether there’s a fee for another export. Here’s draft <strong>E12</strong>.</p>
+<blockquote>
+<p>You are in time today. The last day to apply is day 9. The export is free.</p>
+</blockquote>
+<p>Both citations in the draft lead to real passages. Read <a href="sources.html#base-v2">§ 4</a> and <a href="sources.html#app-v2">item 2 of Appendix A</a>. Which statement would you keep as written? Which can you correct right away? Which requires another document?</p>
+<p>Withhold the reply and the manager won’t know the store can apply today. Send it unchanged and the manager may rush the request and promise accounting a free export.</p>
+<h3 id="the-same-two-reads">The same two reads</h3>
+<p>As in E9, the appendix takes precedence for portal requests. We run the follow-up search from E2 once. Both checks use the same draft and the same two passages.</p>
+<ul>
+<li><code>whole</code> makes one decision for the entire reply. A single unsupported claim holds up the message.</li>
+<li><code>per_claim</code> decides separately for each claim. It sends only supported statements with their citations and keeps track of the questions still open.</li>
+</ul>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="claim_check.py">checker</a> from that directory. The first command shows what would reach the store. In the second, compare the evidence in <code>facts</code> with the draft’s values and citations in <code>checks</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12
+python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the three verdicts for E12</summary>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In time</td>
+<td><code>supported</code></td>
+<td>Keep it. Today is day 8. The limit is day 10.</td>
+</tr>
+<tr>
+<td>Day 9</td>
+<td><code>contradicted</code></td>
+<td>Change it to day 10 per Appendix A and recheck.</td>
+</tr>
+<tr>
+<td>Free</td>
+<td><code>unknown</code></td>
+<td>Get the fee schedule. Neither passage mentions fees.</td>
+</tr>
+</tbody>
+</table>
+<p>The first claim holds even though the second is wrong. The program independently compared the submission day with the limit in the appendix. If it had borrowed the 9 from the next sentence, the error would have gone unnoticed today. On day 10 the same shortcut would have turned down an eligible store.</p>
+<p>The output shows a dash for <code>whole</code>. With <code>per_claim</code> one statement survives, with two citations. The <code>unanswered</code> list still contains two questions, the deadline and the fee. The checker only filters the draft. The person revising it supplies the new number.</p>
+</details>
+<h3 id="what-a-single-verdict-hides">What a single verdict hides</h3>
+<p>In <strong>E13</strong> the last day changes from day 9 to day 10. The promise of a free export stays. <strong>E14</strong> drops that promise. All three versions are in the <code>drafts</code> array in <a href="data.json">data.json</a>. Predict when the entire reply will first pass and when the store will first learn the exact deadline.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py
+</code></pre></div>
+<details>
+<summary>Compare the claims that reach the store</summary>
+<table>
+<thead>
+<tr>
+<th>Draft</th>
+<th>Supported</th>
+<th>Sent by <code>whole</code></th>
+<th>Sent by <code>per_claim</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E12</td>
+<td>1 of 3</td>
+<td>Nothing</td>
+<td>Still in time today</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>2 of 3</td>
+<td>Nothing</td>
+<td>Still in time today, last day is day 10</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>2 of 2</td>
+<td>Entire text</td>
+<td>The same two statements</td>
+</tr>
+</tbody>
+</table>
+<p>The overall verdict is identical for E12 and E13. Both messages are on hold. Yet by E13 a support agent can already tell the store exactly how much time it has left.</p>
+<p>Every claim in E14 has support, but the store asked three questions. Only two have answers. If we measure success by the fraction of claims supported, dropping the difficult question earns a perfect score. That’s why the program keeps the questions separate from the draft. The key <code>free</code> stays in <code>unanswered</code> even after the price disappears from the text.</p>
+</details>
+<h3 id="what-the-code-checks">What the code checks</h3>
+<p>The example uses claims that a person has already broken down into fields. The deadline claim has a key, <code>limit</code>, an integer value, and a list of citations, <code>refs</code>. With free text you’d also have to check that the extraction step preserved each claim. “You can still request another export for free today” contains two.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verdict</span><span class="p">(</span><span class="n">claim</span><span class="p">,</span> <span class="n">facts</span><span class="p">):</span>
+    <span class="n">fact</span> <span class="o">=</span> <span class="n">facts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">claim</span><span class="p">[</span><span class="s2">"key"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">fact</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"unknown"</span>
+    <span class="k">if</span> <span class="n">claim</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">fact</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">"contradicted"</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">claim</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">])</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">fact</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="s2">"wrong_citation"</span>
+    <span class="k">return</span> <span class="s2">"supported"</span>
+</code></pre></div>
+<p>The program builds <code>facts</code> from the passages it read. It never consults the answer key in <code>expected</code>. Each verifiable fact in this small corpus has one sufficient set of references. Comparing sets allows citations in any order, but an extra citation also triggers <code>wrong_citation</code>.</p>
+<p>Both checks use the same verdicts. Two lines in <code>review</code> explain the difference. The list <code>kept</code> gives the result for <code>per_claim</code> directly. For <code>whole</code>, every claim must have survived.</p>
+<div class="highlight"><pre><span></span><code><span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"supported"</span><span class="p">]</span>
+<span class="n">whole</span> <span class="o">=</span> <span class="n">kept</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
+</code></pre></div>
+<p>Now change one thing at a time. In E13 keep the correct number but cite § 4 instead of the appendix. In E12 keep the original citations and cut the budget to one read. Predict the verdict for <code>limit</code> in each run.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E13<span class="w"> </span>--wrong-cite
+python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<details>
+<summary>Choose the next step from the verdict</summary>
+<p>E13 gives <code>wrong_citation</code>. The assistant has already read the appendix that confirms day 10. Point the citation at the right clause. Another read would add nothing.</p>
+<p>E12 gives <code>unknown</code>. The assistant now has only § 4. It gives the deadline for standard stores and points to the appendix for pilot stores. Without the appendix the assistant can neither confirm nor rule out day 9. Even “You are in time today” loses its support. Both checks withhold the entire reply.</p>
+</details>
+<p>After fixing the citation in E13, a support agent could write this reply.</p>
+<blockquote>
+<p>You’re in time today. Under the <a href="sources.html#base-v2">counting rule</a> you’re on day 8, and <a href="sources.html#app-v2">pilot stores</a> can apply through day 10 inclusive. Neither clause mentions fees. I’d need your store’s fee schedule to check the price.</p>
+</blockquote>
+<p>The support agent added the explanation about pricing. The program only identified the open question. Suppose the manager authorized the assistant to apply <strong>only if the export is free</strong>. We can still report the deadline, but we have to verify the fee before submitting the request.</p>
+<p>How do we preserve “only if it’s free” when we shorten the conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 
 
 

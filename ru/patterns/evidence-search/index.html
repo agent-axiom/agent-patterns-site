@@ -864,6 +864,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#claim-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую часть ответа можно отправить?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какую часть ответа можно отправить?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Одни и те же два чтения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что скрывает общий вердикт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяет код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1318,6 +1368,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#claim-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую часть ответа можно отправить?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какую часть ответа можно отправить?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Одни и те же два чтения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что скрывает общий вердикт
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяет код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1697,7 +1797,125 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>Замените 7 на 11. Теперь оба источника подтверждают опоздание, хотя точный срок по-прежнему неизвестен.</p>
 <p>Ответ на седьмой день может звучать так. «Сегодня вы успеваете по обоим правилам. Если отложить до завтра, по инструкции поддержки будет уже поздно».</p>
 </details>
-<p>Что, если при передаче переписки исчезло одно из условий? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
+<h2 id="claim-check">Какую часть ответа можно отправить?</h2>
+<p>Сегодня восьмой день после закрытия отчёта. Пилотный магазин из E2 спрашивает, успеет ли он подать заявку через портал, когда истекает срок и нужно ли платить за повторную выгрузку. Вот черновик <strong>E12</strong>.</p>
+<blockquote>
+<p>Сегодня вы успеваете. Последний день подачи — 9-й. Выгрузка бесплатна.</p>
+</blockquote>
+<p>В черновике две ссылки, и обе открываются. Прочитайте <a href="sources.html#base-v2">§ 4</a> и <a href="sources.html#app-v2">пункт 2 приложения А</a>. Какую фразу вы оставите без изменений? Какую можете исправить прямо сейчас? Для какой придётся искать ещё один документ?</p>
+<p>Задержим письмо целиком — магазин так и не узнает, что заявку можно подать сегодня. Отправим как есть — отнимем у магазина день на подготовку и пообещаем бесплатную услугу.</p>
+<h3 id="_11">Одни и те же два чтения</h3>
+<p>Как и в E9, для портала приоритет у приложения А. Повторный поиск из E2 один раз читает § 4 и приложение. Оба способа проверки получают одни и те же сведения и один черновик.</p>
+<ul>
+<li><code>whole</code> даёт одно разрешение на отправку всего текста. Если хотя бы одной фразе не хватает подтверждения, помощник задерживает ответ целиком.</li>
+<li><code>per_claim</code> принимает решение по каждой фразе. В ответ попадают только подтверждённые утверждения со своими ссылками. Остальные вопросы остаются открытыми.</li>
+</ul>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="claim_check.py">проверку</a> из каталога с файлами. Первая команда показывает, что получит магазин. Во второй сравните извлечённые сведения в <code>facts</code> со значениями и ссылками черновика в <code>checks</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить три решения для E12</summary>
+<table>
+<thead>
+<tr>
+<th>Фраза</th>
+<th>Вердикт</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Успеваем</td>
+<td><code>supported</code></td>
+<td>Оставить. День 8 входит в срок.</td>
+</tr>
+<tr>
+<td>День 9</td>
+<td><code>contradicted</code></td>
+<td>Сверить с приложением А и исправить на 10.</td>
+</tr>
+<tr>
+<td>Цена 0</td>
+<td><code>unknown</code></td>
+<td>Запросить тариф. Оба пункта молчат о цене.</td>
+</tr>
+</tbody>
+</table>
+<p>Первая фраза остаётся верной, хотя во второй ошибка. Программа заново сравнила день обращения с числом из приложения. Если бы она взяла девятку из соседнего предложения, сегодня ошибка осталась бы незаметной. На десятый день тот же способ привёл бы к отказу.</p>
+<p>У <code>whole</code> в выводе стоит прочерк. У <code>per_claim</code> осталась одна фраза с двумя ссылками. В <code>unanswered</code> пока два вопроса — о предельном дне и о цене. Проверка только отбирает фразы. Новое число в черновик вносит автор следующей версии.</p>
+</details>
+<h3 id="_12">Что скрывает общий вердикт</h3>
+<p>В <strong>E13</strong> срок исправлен на десятый день. В <strong>E14</strong> автор также убрал обещание бесплатной выгрузки. Все версии есть в массиве <code>drafts</code> в <a href="data.json">data.json</a>. Когда впервые пройдёт проверку весь текст? Когда магазин впервые узнает точный срок?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить отправленные утверждения</summary>
+<table>
+<thead>
+<tr>
+<th>Версия</th>
+<th>С опорой на текст</th>
+<th><code>whole</code></th>
+<th><code>per_claim</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E12</td>
+<td>1 из 3</td>
+<td>Ничего</td>
+<td>Сегодня успеваем</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>2 из 3</td>
+<td>Ничего</td>
+<td>Успеваем до конца 10-го дня</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>2 из 2</td>
+<td>Весь текст</td>
+<td>Те же две фразы</td>
+</tr>
+</tbody>
+</table>
+<p>По общей оценке E12 и E13 неразличимы. В обоих случаях письмо задержано. Между тем в E13 сотрудник уже может сказать магазину, сколько времени осталось.</p>
+<p>В E14 подтверждены все высказанные утверждения, но магазин задал три вопроса. По-прежнему закрыты только два. Если считать успехом долю подтверждённых фраз, достаточно вычеркнуть трудный вопрос, чтобы получить 100%. Поэтому программа хранит список вопросов отдельно от черновика. Ключ <code>free</code> остаётся в <code>unanswered</code>, даже когда в тексте исчезло упоминание цены.</p>
+</details>
+<h3 id="_13">Что именно проверяет код</h3>
+<p>Входные фразы заранее разбиты на поля. Например, у фразы о последнем дне ключ <code>limit</code>, целое значение и список адресов <code>refs</code>. В этом примере разметку выполнил человек. Чтобы перенести проверку на свободный текст, придётся отдельно проверить, правильно ли из него извлечены утверждения. Фраза «Сегодня ещё можно бесплатно запросить выгрузку» содержит сразу два.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verdict</span><span class="p">(</span><span class="n">claim</span><span class="p">,</span> <span class="n">facts</span><span class="p">):</span>
+    <span class="n">fact</span> <span class="o">=</span> <span class="n">facts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">claim</span><span class="p">[</span><span class="s2">"key"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">fact</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"unknown"</span>
+    <span class="k">if</span> <span class="n">claim</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">fact</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">"contradicted"</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">claim</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">])</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">fact</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="s2">"wrong_citation"</span>
+    <span class="k">return</span> <span class="s2">"supported"</span>
+</code></pre></div>
+<p>Словарь <code>facts</code> собирается из результатов чтения. В него не попадают эталонные ответы из <code>expected</code>. В учебном корпусе у каждого проверяемого факта один достаточный набор ссылок. Сравнение множеств допускает другой порядок ссылок, но лишняя ссылка тоже приведёт к <code>wrong_citation</code>.</p>
+<p>В <code>review</code> обе проверки используют одни и те же вердикты. Для <code>per_claim</code> берём <code>kept</code>, для <code>whole</code> проверяем, все ли фразы прошли.</p>
+<div class="highlight"><pre><span></span><code><span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"supported"</span><span class="p">]</span>
+<span class="n">whole</span> <span class="o">=</span> <span class="n">kept</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
+</code></pre></div>
+<p>Теперь измените по одному условию. В E13 оставьте правильное число, а ссылку на приложение замените ссылкой на § 4. В E12 оставьте исходные ссылки и сократите бюджет до одного чтения. Что в каждом случае произойдёт с полем <code>limit</code>?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E13<span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Выбрать следующий шаг по причине ошибки</summary>
+<p>В E13 получим <code>wrong_citation</code>. Приложение уже прочитано и подтверждает десятый день. Достаточно поставить ссылку на нужный пункт. Новое чтение ничего не добавит.</p>
+<p>В E12 получим <code>unknown</code>. Теперь в распоряжении помощника только § 4. В нём есть срок для обычных магазинов и отсылка к приложению для пилотных. Без приложения нельзя ни подтвердить девятый день, ни опровергнуть его. Даже фраза «Сегодня вы успеваете» теряет основание. Оба способа проверки задерживают весь текст.</p>
+</details>
+<p>После исправления ссылки в E13 сотрудник может ответить так.</p>
+<blockquote>
+<p>Сегодня вы успеваете. По <a href="sources.html#base-v2">правилу отсчёта</a> у вас день 8, а <a href="sources.html#app-v2">заявки пилотных магазинов</a> принимают по день 10 включительно. В этих пунктах стоимость выгрузки не указана. Для проверки цены нужен тариф вашего магазина.</p>
+</blockquote>
+<p>Последнее предложение о тарифе мы добавили при подготовке ответа. Программа лишь указала открытый вопрос. Если магазин разрешил подачу <strong>только при бесплатной выгрузке</strong>, сообщить срок по-прежнему можно, а отправлять саму заявку до проверки цены нельзя.</p>
+<p>Как сохранить условие «только бесплатно», если переписку нужно сократить? <a href="../context-management/">Глава 11. Рабочий контекст и сжатие истории</a></p>
 
 
 
