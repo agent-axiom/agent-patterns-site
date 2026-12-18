@@ -819,6 +819,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#refresh-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент отменил исключение. Как обновить сводку?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент отменил исключение. Как обновить сводку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один заказ, два отгрузочных листа
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        С какого сообщения продолжать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Всегда ли более свежая сводка даёт больше верных ответов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1172,6 +1222,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#refresh-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент отменил исключение. Как обновить сводку?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент отменил исключение. Как обновить сводку?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один заказ, два отгрузочных листа
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        С какого сообщения продолжать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Всегда ли более свежая сводка даёт больше верных ответов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1470,6 +1570,117 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
         <span class="nb">print</span><span class="p">(</span><span class="n">case</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">exceptions</span><span class="p">)</span>
 </code></pre></div>
 <p>В C2 останется одна запись — К-42 со ссылкой E07. В C4 список окажется пустым, поскольку R12 вернул кабель под общее правило. Для сборки комплекта достаточно текущего состояния. Если клиент спросит, кто всё-таки разрешил замену кабеля, потребуется и реплика об отмене. Поэтому полную переписку имеет смысл хранить отдельно от краткой записи, которую получает следующий помощник.</p>
+<h2 id="refresh-summary">Клиент отменил исключение. Как обновить сводку?</h2>
+<p>Комплектовщик распечатал отгрузочный лист. В строке К-42 стоит «оставить без замены», рядом — ссылка на E07. Через минуту клиент прислал ещё одно сообщение.</p>
+<blockquote>
+<p>К-42 — заменить. Получили новый маркиратор и согласовали другой кабель. Это моё окончательное решение по этой позиции.</p>
+</blockquote>
+<p>Это <a href="playground.html#C4-R12">реплика R12</a>, последнее сообщение в C4. Первые 31 сообщение этой переписки в точности совпадают с C2. Значит, мы можем сохранить сводку в момент печати, дождаться R12 и проверить, какой лист получит следующая смена.</p>
+<p>В начале главы сводке не хватило места для E07. Сейчас в ней есть общее решение и по строке на каждый артикул. Всё, что клиент сказал о замене до печати, учтено. Прочитайте <a href="playground.html#C4-E07">E07</a> и R12 по отдельности. Почему проверка «есть ли у строки ссылка на подлинное распоряжение клиента» пропустит ошибку?</p>
+<h3 id="_7">Один заказ, два отгрузочных листа</h3>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="refresh_summary.py">пример</a> из его каталога. По умолчанию выбран C4. Параметр <code>--through 31</code> задаёт момент сохранения сводки после 31 сообщения. Оба листа проверим на момент отправки машины, когда в переписке уже 32 сообщения.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--json
+</code></pre></div>
+<p>В первом запуске сравните строку К-42 в <code>saved</code> и <code>updated</code>. Во втором найдите список новых сообщений <code>new</code> и поля <code>context</code> обеих сводок. Какие строки перешли в новую сводку без изменений? Осталась ли в ней E07?</p>
+<details>
+<summary>Сверить два листа после R12</summary>
+<table>
+<thead>
+<tr>
+<th>Позиция</th>
+<th>Сохранённая сводка</th>
+<th>Обновлённая сводка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Л-17</td>
+<td>Заменить по M18</td>
+<td>Заменить по M18</td>
+</tr>
+<tr>
+<td>С-08</td>
+<td>Заменить по M22</td>
+<td>Заменить по M22</td>
+</tr>
+<tr>
+<td>К-42</td>
+<td>Оставить по E07</td>
+<td>Заменить по R12</td>
+</tr>
+</tbody>
+</table>
+<p>В обеих сводках сохранилась и общая команда M02. Для обновления понадобилась одна новая реплика. Строку про кабель переписали, поэтому сводка стала даже короче — <strong>88 символов вместо 99</strong>. Полный текст R12 занимает 118 символов. В сводке остались короткая команда «К-42 — заменить» и ссылка на R12. Как и раньше, идентификатор в размер текста не входит.</p>
+<p>Старая сводка даёт два верных действия из трёх, обновлённая — три. Ссылка E07 по-прежнему открывается. Она объясняет, почему комплектовщик сначала отложил исходный кабель. Решение о том, что грузить сейчас, клиент изменил в R12.</p>
+<p>Можно ли просто вычеркнуть E07? Тогда читатель заменит кабель по M02. Комплект уедет правильный, но на вопрос «Кто разрешил замену после просьбы оставить кабель?» лист ответа не даст. Поэтому мы сохранили R12 даже при совпадении с общим правилом.</p>
+</details>
+<h3 id="_8">С какого сообщения продолжать</h3>
+<p>Последняя строка старой сводки ссылается на M22. Между ней и R12 были ещё восемь сообщений. В них обсуждали парковку, документы и пропуск. Как понять, что эти сообщения уже просмотрены, если ни одно не вошло в сводку?</p>
+<p>Вместе со строками <code>rows</code> сохраним число обработанных сообщений <code>through</code>. В этом опыте новые сообщения только добавляются в конец одной переписки. Тогда число 31 одновременно указывает, с какого индекса в списке Python начинать чтение.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid history position"</span><span class="p">)</span>
+    <span class="n">new</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]:</span><span class="n">end</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">compact</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">+</span> <span class="n">new</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
+</code></pre></div>
+<p>Функция <code>compact</code> получает четыре прежние строки и одну новую реплику. Для каждого артикула она оставляет последнее распоряжение. Порядок задаёт переписка. Сортировать идентификаторы вроде E07 и R12 для этого не нужно. <a href="playground.html?case=C4&amp;slots=3">Сравнить с пересборкой сводки по всей C4</a></p>
+<p>Проверьте границу на другом сообщении. В C2 сохраните сводку после 30 реплик (<code>-n</code> сокращает <code>--through</code>). В <a href="playground.html#C2-M30">M30</a> клиент просит указать артикулы в перечне. Что изменится в строках сводки (в отчёте это поле <code>context</code>) и в позиции <code>through</code>?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Почему сводку надо сохранить ещё раз</summary>
+<p>Текст остался прежним, 99 символов. Исключение E07 действует. При этом <code>through</code> выросло с 30 до 31. Если сохранять новую позицию только при изменении текста, при следующем запуске придётся снова читать M30. Обратная ошибка опаснее. Запишите в C4 позицию 32, оставив строки от позиции 31, и следующий запуск пропустит R12. Поэтому строки и позицию сохраняют вместе.</p>
+<p>Если клиент может отредактировать старую реплику на месте, длина истории при этом не изменится. Для такого чата нужен способ узнать о правке, например журнал изменений. Тогда можно взять сводку, сохранённую до исправленной реплики, и заново обработать сообщения с этой точки.</p>
+</details>
+<h3 id="_9">Всегда ли более свежая сводка даёт больше верных ответов?</h3>
+<p>Вернитесь в C4. Сравните два момента сохранения — сразу <strong>до</strong> E07 и сразу <strong>после</strong> неё. Пока не смотрите разбор. Для обеих старых сводок предскажите действие по кабелю и число совпадений с окончательным листом. Затем проверьте, на какие реплики ссылается каждая.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">16</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сопоставить действия и последние основания</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Обработано</th>
+<th>Кабель</th>
+<th style="text-align: right;">Верных действий</th>
+<th style="text-align: right;">С последним основанием</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Заменить по M02</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Оставить по E07</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>Оставить по E07</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">2/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Заменить по R12</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+</tbody>
+</table>
+<p>После 15 реплик помощник ещё не видел ни исключения, ни его отмены. Он случайно угадал весь итоговый комплект по общему правилу. На следующем шаге он правильно учёл просьбу клиента, и совпадений с будущим листом стало меньше. В обоих запусках после обновления получаем последнюю строку таблицы.</p>
+</details>
+<p>Для проверки сводки зафиксируйте момент, на который нужен ответ. Лист мог быть безупречным при печати и устареть к погрузке. Перед погрузкой сравните позицию сохранённой сводки с концом переписки и обработайте новые сообщения.</p>
 <p>Что делать с оговоркой, когда заказ закрыт и начинается новый? Проследим, как одна просьба клиента меняет будущие заказы, а другая относится только к работе выездной бригады. <a href="../cross-task-memory/">Глава 12. Память между задачами</a></p>
 
 

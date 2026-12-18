@@ -819,6 +819,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#refresh-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer withdrew an exception. How do we update the summary?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer withdrew an exception. How do we update the summary?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-order-two-dispatch-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One order, two dispatch sheets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-to-resume-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to resume reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-a-newer-summary-always-get-more-actions-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does a newer summary always get more actions right?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1172,6 +1222,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#refresh-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer withdrew an exception. How do we update the summary?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer withdrew an exception. How do we update the summary?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-order-two-dispatch-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One order, two dispatch sheets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-to-resume-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to resume reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-a-newer-summary-always-get-more-actions-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does a newer summary always get more actions right?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1470,6 +1570,117 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
         <span class="nb">print</span><span class="p">(</span><span class="n">case</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">exceptions</span><span class="p">)</span>
 </code></pre></div>
 <p>C2 retains one item, К-42, with reference E07. The list is empty for C4 because R12 brought the cable back under the general rule. The current state is enough for picking the order. If the customer asks who eventually authorized replacing the cable, we also need the message that revoked the exception. Keep the complete history separate from the compact record handed to the next assistant.</p>
+<h2 id="refresh-summary">The customer withdrew an exception. How do we update the summary?</h2>
+<p>The picker printed the dispatch sheet. The line for К-42 says “keep the original” and cites E07. A minute later the customer sent another message.</p>
+<blockquote>
+<p>Replace К-42. We got a new labeling device and approved a different cable. This is my final decision on this item.</p>
+</blockquote>
+<p>That’s <a href="playground.html#C4-R12">R12</a>, the last message in C4. The first 31 messages in C4 match C2 exactly. We can save the summary when the sheet goes to print, wait for R12, and see what the next shift gets.</p>
+<p>Earlier in the chapter the summary ran out of room for E07. This time it has space for the general rule and one line per item. It reflects every replacement decision in effect at print time. Read <a href="playground.html#C4-E07">E07</a> and R12 separately. Why would a check that each line cites a genuine customer instruction miss the error?</p>
+<h3 id="one-order-two-dispatch-sheets">One order, two dispatch sheets</h3>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="refresh_summary.py">example</a> from that directory. The default case is C4. The option <code>--through 31</code> means the saved summary covers the first 31 messages. We evaluate both sheets at dispatch time, when the conversation contains 32 messages.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span>
+python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--json
+</code></pre></div>
+<p>In the first run, compare the К-42 line in <code>saved</code> and <code>updated</code>. In the second, find the new message IDs under <code>new</code> and the two summaries under <code>context</code>. Which lines carried over unchanged? Is E07 still in the updated summary? The JSON retains the original Russian messages so that both editions measure the same text.</p>
+<details>
+<summary>Compare the two sheets after R12</summary>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Saved summary</th>
+<th>Updated summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Л-17</td>
+<td>Replace per M18</td>
+<td>Replace per M18</td>
+</tr>
+<tr>
+<td>С-08</td>
+<td>Replace per M22</td>
+<td>Replace per M22</td>
+</tr>
+<tr>
+<td>К-42</td>
+<td>Keep per E07</td>
+<td>Replace per R12</td>
+</tr>
+</tbody>
+</table>
+<p>Both summaries also retain the general instruction M02. The update took one new message. Rewriting the cable line actually shortened the summary to <strong>88 characters from 99</strong>. R12 itself contains 118 characters. The summary keeps just “К-42 — заменить.” (“Replace К-42”) and a reference to R12. As before, the character count excludes the ID.</p>
+<p>The saved summary gets two of three actions right. The updated one gets all three. The link to E07 still works. It explains why the picker initially set the original cable aside. R12 changes what should go on the truck now.</p>
+<p>Could we just delete E07? The reader would replace the cable under M02. The right items would ship, but the sheet couldn’t answer “Who approved the substitution after asking us to keep the cable?” That’s why we kept R12 even though it agrees with the general rule.</p>
+</details>
+<h3 id="where-to-resume-reading">Where to resume reading</h3>
+<p>The last line of the saved summary cites M22. Eight more messages came in before R12, covering parking, paperwork, and a gate pass. How can we tell we’ve already read them if none appears in the summary?</p>
+<p>Alongside the <code>rows</code>, store the number of messages processed as <code>through</code>. In this experiment messages can only be appended to one conversation. The count 31 also gives us the Python list index of the next message.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid history position"</span><span class="p">)</span>
+    <span class="n">new</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]:</span><span class="n">end</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">compact</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">+</span> <span class="n">new</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
+</code></pre></div>
+<p>The <code>compact</code> function receives four saved lines and one new message. It keeps the latest instruction for each item. Conversation order determines which came last. There’s no need to sort IDs such as E07 and R12. <a href="playground.html?case=C4&amp;slots=3">Compare with a rebuild from all of C4</a></p>
+<p>Test this boundary with another message. Save C2 after 30 messages (<code>-n</code> is short for <code>--through</code>). In <a href="playground.html#C2-M30">M30</a> the customer asks the picker to include item codes on the sheet. What will change in the summary rows (shown as <code>context</code> in the report) and in <code>through</code>?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+</code></pre></div>
+<details>
+<summary>Why save the summary again?</summary>
+<p>The text stays at 99 characters. E07 still applies. Yet <code>through</code> advances from 30 to 31. If we save our position only when the text changes, the next run will read M30 again. The reverse mistake is worse. In C4, save position 32 with the rows from position 31 and the next run will skip R12. Save the rows and their position together.</p>
+<p>If a customer can edit an earlier message in place, the history length won’t change. In that setting we need a way to detect edits, such as a change log. We can then start with a summary saved before the edited message and replay the conversation from there.</p>
+</details>
+<h3 id="does-a-newer-summary-always-get-more-actions-right">Does a newer summary always get more actions right?</h3>
+<p>Return to C4. Save the summary at two points, just <strong>before</strong> E07 and just <strong>after</strong> it. Before opening the walkthrough, predict the cable decision and the number of matches with the final sheet for each saved summary. Then check which messages each one cites.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">15</span>
+python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">16</span>
+</code></pre></div>
+<details>
+<summary>Compare actions and their latest supporting messages</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Processed</th>
+<th>Cable</th>
+<th style="text-align: right;">Correct actions</th>
+<th style="text-align: right;">With latest source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Replace per M02</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Keep per E07</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>Keep per E07</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">2/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>Replace per R12</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+</tbody>
+</table>
+<p>At message 15 the assistant has seen neither the exception nor its withdrawal. The general rule happens to predict the entire final shipment. One step later the assistant correctly records the customer’s request and the match with the future sheet gets worse. After the update, both runs give the last row of the table.</p>
+</details>
+<p>Decide when the answer needs to be correct. A sheet can be accurate when printed and stale by loading time. Before loading, compare the saved position with the end of the conversation and process any new messages.</p>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 
