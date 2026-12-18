@@ -1047,6 +1047,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#memory-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Which PDF rule survives?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Which PDF rule survives?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#work-it-out-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work it out first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1561,6 +1589,34 @@
     <span class="md-ellipsis">
       
         What if the numbers match?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Which PDF rule survives?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Which PDF rule survives?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#work-it-out-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work it out first
       
     </span>
   </a>
@@ -2155,6 +2211,151 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 <h3 id="what-if-the-numbers-match">What if the numbers match?</h3>
 <p>In P33 and P34, two other companies also have an employee U1 and an order 150. These are local identifiers. Yug uses CSV under S3. Vostok has yet to choose a format. Looking up the order number alone would give both companies Sever’s request S14.</p>
 <p>The example supplies the organization and employee in the data. In an application, derive both from the authenticated user’s context and check their access to the order. The composite key separates stored preferences. It cannot grant an employee access to someone else’s order.</p>
+<h2 id="memory-exercise">Exercise. Which PDF rule survives?</h2>
+<p>For order 159, the assistant cached Anna’s PDF setting. A copy is still in the queue. Sever has three standing preferences.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Who it applies to</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S11</td>
+<td>The company, unless a more specific request applies</td>
+<td>XLSX</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Anna (U1)</td>
+<td>PDF</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Boris (U2)</td>
+<td>CSV</td>
+</tr>
+</tbody>
+</table>
+<p>Anna forwards a warehouse request.</p>
+<blockquote>
+<p><strong>S15.</strong> “We print the sheet for order 160 at the gatehouse. All shifts need PDF for this order.”</p>
+</blockquote>
+<p>Anna gets the sheet and hands the order to Boris. He requests a sheet too. Then Anna writes again.</p>
+<blockquote>
+<p><strong>S16.</strong> “Please forget my personal PDF setting. The company default works for me now.”</p>
+</blockquote>
+<p>Anna takes back order 160 and requests a sheet for the remaining items. Both employees start new orders. The old copy of S12 arrives just before the last request.</p>
+<h3 id="work-it-out-first">Work it out first</h3>
+<p>Would you store S15 if Anna already gets PDF? Which key does S16 affect? Decide what to keep in the database and cache. For each step, give the format and source, or a question mark if you need more information.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who needs the sheet</th>
+<th>What has happened so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P35</td>
+<td>Anna, 160</td>
+<td>S15 arrived</td>
+</tr>
+<tr>
+<td>P36</td>
+<td>Boris, 160</td>
+<td>Anna handed the order to Boris</td>
+</tr>
+<tr>
+<td>P37</td>
+<td>Anna, 160</td>
+<td>S16 arrived and Anna took the order back</td>
+</tr>
+<tr>
+<td>P38</td>
+<td>Anna, 161</td>
+<td>Anna started a new order</td>
+</tr>
+<tr>
+<td>P39</td>
+<td>Boris, 162</td>
+<td>Boris started a new order</td>
+</tr>
+<tr>
+<td>P40</td>
+<td>Anna, 163</td>
+<td>The old copy of S12 arrived</td>
+</tr>
+</tbody>
+</table>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. Use Python 3.12 or later. The program creates a temporary SQLite database.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
+</code></pre></div>
+<p>Enter six space-separated answers on one line in order from P35 to P40. For example, the answer for the previous order, 159, would have been <code>PDF/S12</code>. Enter <code>?</code> to ask for clarification. The program marks correct answers and tells you where to recheck the format or the source. Run the command again for another attempt.</p>
+<details>
+<summary>Check the keys and the six decisions</summary>
+<p>Save S15 under <code>north/order/160</code>. If you skip that write because Anna already gets PDF, Boris will get CSV in P36. Checking the source in P35 would catch the mistake even before the handoff.</p>
+<p>S16 applies to <code>north/user/U1</code>. Evict that key from the cache. In the database, keep a version 2 deletion marker under that key with no format or reference to the old request. The copy of S12 has version 1. Each key has its own version sequence. Leave the other keys intact.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P35</td>
+<td>PDF · S15</td>
+<td>The order has its own rule</td>
+</tr>
+<tr>
+<td>P36</td>
+<td>PDF · S15</td>
+<td>Same order, different employee</td>
+</tr>
+<tr>
+<td>P37</td>
+<td>PDF · S15</td>
+<td>The warehouse request still applies</td>
+</tr>
+<tr>
+<td>P38</td>
+<td>XLSX · S11</td>
+<td>No order or personal preference</td>
+</tr>
+<tr>
+<td>P39</td>
+<td>CSV · S13</td>
+<td>Boris still has his own preference</td>
+</tr>
+<tr>
+<td>P40</td>
+<td>XLSX · S11</td>
+<td>The marker blocked S12</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Under <code>answers</code>, compare the lookup paths in <code>path</code> for P37 and P38. In P37 the assistant stops at the order without ever checking Anna’s profile. P38 is the first test of whether her personal setting has disappeared. P40 also checks whether the deletion survived redelivery.</p>
+<p>Suppose you saved XLSX in Anna’s profile after S16. The file in P38 would look right. But when Sever changes its default, Anna would still get XLSX. The path for P38 should end at the company key.</p>
+</details>
+<details>
+<summary>Is clearing the database and cache enough? Test two failures</summary>
+<p>Run the exercise twice more. Before each run, predict the first step where the assistant will make a mistake.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>db_only
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>both
+</code></pre></div>
+<p>The first run deletes the record only from the database. The gatehouse sheet in P37 is still correct. In P38 the assistant looks up the personal setting for the first time since deletion and gets PDF from the cache.</p>
+<p>The second run clears both locations. P38 passes. In P40 the old copy of S12 fills the empty slot in the database and brings PDF back. Compare <code>replay_rows</code> with the default run. A value of one means that delivery inserted or updated a row. With the deletion marker in place the count is zero.</p>
+</details>
+<p>To test memory across tasks, choose a follow-up request that forces the assistant to look up the record you changed. To test S15 we changed the employee and kept the order. To test S16 we kept Anna and changed the order. A single PDF sheet could have hidden both mistakes.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 
