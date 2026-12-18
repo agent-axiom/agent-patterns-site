@@ -1041,6 +1041,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#context-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. What should you save for the next edit?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1613,6 +1624,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. What should you save for the next edit?
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2371,6 +2393,101 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
 <p>Across the two steps, <code>last</code> used 1 + 31 reads and <code>history</code> used 1 + 1. The last command runs the original C9 with a gap in the log. The assistant can’t tell whether E07 still applies. Both methods open 31 messages.</p>
 </details>
 <p>Keeping decision history lets us keep the dispatch sheet short. To save those reads, we must also maintain entries that the picker can’t currently see.</p>
+<h2 id="context-exercise">Exercise. What should you save for the next edit?</h2>
+<p>Order C12 contains a pump (Н-11) and a filter (Ф-24). The assistant saves the order state so the next shift can pick up where the previous one left off. Each order gets <strong>192 bytes</strong>. After each edit, the new record replaces the old one. Pick one storage policy for the whole order. Which one stays within the limit and requires the fewest rereads?</p>
+<p>The conversation has eight messages. The table translates all the customer’s instructions and one message the customer will soon edit. All eight messages start at version 1.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>Replace all items.</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>Keep the original Ф-24.</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>Keep the original Н-11.</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>I’m checking the filter size.</td>
+</tr>
+<tr>
+<td>M06</td>
+<td>Replace Ф-24.</td>
+</tr>
+</tbody>
+</table>
+<p>The customer edits earlier messages. Each keeps its original position in the conversation.</p>
+<ol>
+<li>M04 now says “Keep the original Ф-24.”</li>
+<li>The instruction in M06 is gone. It now reads “I’ve attached the filter specs.”</li>
+<li>The service reports that the latest change number has advanced from 2 to 3. Event 3 is missing from the log. You can still read a complete snapshot of the current conversation.</li>
+</ol>
+<p>Download the <a href="experiment.zip">chapter archive</a>, extract it and run the <a href="exercise.py">example</a> from that directory. Use <code>--plan</code> to see only the record sizes. Save the <a href="exercise.json">order data</a> for later because it reveals the missing edit.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--plan
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>What you store</th>
+<th style="text-align: right;">Start</th>
+<th style="text-align: right;">Step 1</th>
+<th style="text-align: right;">Step 2</th>
+<th style="text-align: right;">Step 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest decision per key (<code>last</code>)</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">163</td>
+</tr>
+<tr>
+<td>Decision history per key (<code>history</code>)</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">197</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">180</td>
+</tr>
+</tbody>
+</table>
+<p>Sizes are in bytes of compact UTF-8 JSON, including the message order and the log cursor. The service keeps the conversation. The limit applies only to the saved record. Process memory is unrestricted.</p>
+<p>Write down your choice for 192 bytes and for 197. At each step, list the messages you need to open and the versions the picker should cite. If you lack evidence, say what you need to check before dispatch. Both policies read eight messages to set up the order. Leave those reads out of your count.</p>
+<details>
+<summary>Check your choice and the first two edits</summary>
+<p>Only <code>last</code> fits in 192 bytes. Comparing the initial and final sizes can fool you. History takes 180 bytes at both ends. But the shift could end just after the first edit, when history needs 197 bytes.</p>
+<p>Open M04. The picker should still replace the filter based on M06@1. The customer edited M04 more recently, but it still comes before M06 in the conversation. The extra 17 bytes preserve the instruction in M04@2 even though it has no effect on the dispatch sheet yet.</p>
+<p>Now open M06. Its instruction has disappeared. With <code>last</code>, the assistant must read the other seven messages. With <code>history</code>, it already knows to keep the original filter based on M04@2. Citing M02@1 would ship the same filter but miss the more recent instruction. Keep the original pump at both steps based on M03@1.</p>
+</details>
+<details>
+<summary>Check the dispatch sheet after the gap and count the reads</summary>
+<p>Change number 3 tells you something changed. It doesn’t even identify the item. Checking just the filter could miss an edit about the pump. Both policies read all eight messages from one consistent snapshot. If that snapshot is unavailable, hold the dispatch sheet.</p>
+<p>M03@2 now says “Replace Н-11.” The picker should <strong>replace the pump based on M03@2</strong> and <strong>keep the original filter based on M04@2</strong>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span>
+</code></pre></div>
+<p>The program simulates both policies to the end and rules out any policy that exceeded the limit even once. At 192 bytes, the cost is 1 + 8 + 8 = 17 reads. At 197 bytes, history fits and costs 1 + 1 + 8 = 10 reads. All seven saved reads come from the second edit.</p>
+</details>
+<details>
+<summary>What if you recover event 3 and keep the 192-byte limit?</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--complete
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span><span class="w"> </span>--complete<span class="w"> </span>--json
+</code></pre></div>
+<p>The log now points to M03@2. Only M03 needs a reread at the last step. At the original limit the cost is 1 + 8 + 1 = 10 reads. Raise the limit to 197 bytes as well and just three reads remain. In the JSON output, <code>opened</code> lists the messages read and <code>answers</code> gives the source for each decision.</p>
+</details>
+<p>The peak record sizes differ by 34 bytes. Why was a five-byte increase enough? The <code>last</code> policy used at most 163 of the original 192 bytes. We already had 29 bytes to spare.</p>
+<p>In C12, raising the limit saved seven reads. Recovering a single event saved just as many. To decide where to start in your system, look at what triggers rereads more often in your orders. Is the assistant trying to find a previous instruction or trying to identify which message changed?</p>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 
