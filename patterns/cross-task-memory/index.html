@@ -897,6 +897,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#concurrent-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two assistants read the same version. Whose edit survives?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two assistants read the same version. Whose edit survives?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-successful-writes-and-one-lost-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two successful writes and one lost update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-rows0-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading rows=[0, 1]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#both-requests-change-the-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Both requests change the format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1272,6 +1322,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#concurrent-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two assistants read the same version. Whose edit survives?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two assistants read the same version. Whose edit survives?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-successful-writes-and-one-lost-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two successful writes and one lost update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-rows0-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading rows=[0, 1]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#both-requests-change-the-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Both requests change the format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1552,6 +1652,73 @@ python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span 
 <p>If S5 appears in <code>visible</code> but the assistant still picks XLSX for N-131, check the order date, the effective date and the scope of the request. If S5 is missing, first check whether the database contains it and when the assistant last read this customer’s confirmations.</p>
 </details>
 <p>The example models one process handling orders in sequence. If each worker keeps its own cache, calling <code>pop</code> clears the entry in only one of them. Try a test across workers. Have one worker read the old rule and another save S5. Then ask the first worker to prepare N-131 without restarting. Its list of sources will show whether the update reached it.</p>
+<h2 id="concurrent-updates">Two assistants read the same version. Whose edit survives?</h2>
+<p>On June 10, Sever is changing how its warehouse staff pick orders. Two assistants open the same customer profile in the morning. Both see version 7. The picking sheet is a PDF under S5, with rows sorted by product code (<code>sku</code>) under S6.</p>
+<p>While both assistants have the profile open, the customer specifies two new defaults.</p>
+<ul>
+<li>Assistant A receives S7. “Send XLSX for all future orders. We now mark shortages directly in the file.”</li>
+<li>Assistant B receives S8. “Sort the rows by storage bin so the picker doesn’t have to walk back down the same aisle.”</li>
+</ul>
+<p>The next order is N-140. The picker opens the file and sees the rows in bin order (<code>bin</code>), but there is no spreadsheet to mark up. Both assistants reported saving the requests. How did the picker end up with a PDF?</p>
+<p>This time we are editing the <strong>profile of current preferences</strong>. The original customer confirmations from the previous example remain in the history. Each profile field stores a value and its source. One version number covers the entire profile.</p>
+<h3 id="two-successful-writes-and-one-lost-update">Two successful writes and one lost update</h3>
+<p>In P18, A saves first, then B. Each assistant edits one field in a local copy and submits the entire profile. In P19, reverse only the order of the writes. In both cases the two reads finish before the first write.</p>
+<p>Predict what the picker will get in P19. Write down the format, the sort order and both sources. Will the final version number differ from P18?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="concurrent_updates.py">example</a> from the directory containing the <a href="concurrent_updates.json">scenario data</a>. Use Python 3.12 or later. Two connections to a temporary SQLite database execute operations in a fixed order. This reproduces the overlap between tasks without random delays. After the writes, the program opens a third connection to read the final profile.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P18
+python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P19
+</code></pre></div>
+<details>
+<summary>Check both write orders</summary>
+<table>
+<thead>
+<tr>
+<th>Write order</th>
+<th>Overwrite (<code>blind</code>)</th>
+<th>Version check and retry (<code>checked</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P18. A then B</td>
+<td>PDF · S5, bin · S8</td>
+<td>XLSX · S7, bin · S8</td>
+</tr>
+<tr>
+<td>P19. B then A</td>
+<td>XLSX · S7, SKU · S6</td>
+<td>XLSX · S7, bin · S8</td>
+</tr>
+</tbody>
+</table>
+<p>In P18, A saved XLSX in version 8. B still has version 7 open with PDF. Saving the new sort order restores the old format as well. This is a <strong>lost update</strong>. In P19 the sort order disappears. A test that checks only the file extension would pass in P19.</p>
+<p>All four runs leave version 9 in the database. The counter advanced twice even when only one request survived.</p>
+</details>
+<h3 id="reading-rows0-1">Reading <code>rows=[0, 1]</code></h3>
+<p>Why can’t B just read the version number again before saving? A could write a change between that read and B’s unconditional update.</p>
+<p>The <code>checked</code> strategy uses <strong>optimistic concurrency control</strong>. Each assistant works on its local copy without locking the profile for the duration of the task. At save time, a single statement checks the version the assistant read and writes the change only if the version still matches.</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+    <span class="s2">"UPDATE profiles SET payload = ?, "</span>
+    <span class="s2">"version = version + 1 "</span>
+    <span class="s2">"WHERE client = ? AND version = ?"</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">base</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>In P18, B supplied version 7. By then Sever’s profile was at version 8. No row matched the condition, so <code>result.rowcount</code> is zero. Version 8 is intact.</p>
+<p>How can B save S8 now? B reads version 8 and compares the field it was asked to edit across both copies. Both say to sort by SKU under S6. The format changed, but in this task it has no bearing on the sort order. B <strong>starts from version 8</strong>, changes only the sort order and its source, and retries with the condition <code>version = 8</code>.</p>
+<p>That explains <code>rows=[0, 1]</code>. The first attempt changed zero rows and the second changed one. If B simply substituted 8 in the condition and resubmitted the old copy, the database would accept it, PDF and all. If the version changes again while B prepares the retry, the program stops and holds the sheet.</p>
+<h3 id="both-requests-change-the-format">Both requests change the format</h3>
+<p>In P20, B receives S9 instead of S8. “Send CSV for all future orders. We’ll import the rows into our warehouse application.” A still has S7 requesting XLSX. We know B is scheduled to write second. We have no evidence that one customer request supersedes the other.</p>
+<p>Before you run the example, decide whether to release the sheet for N-140. What question would you ask the customer?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P20
+python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Why the database says XLSX while the sheet is on hold</summary>
+<p>An unconditional overwrite picks CSV under S9. The write order has made the choice for the customer. With a version check, B sees that version 7 had PDF under S5 and version 8 already has XLSX under S7. The very field B intended to edit has changed. The program returns <code>clarify</code> without retrying.</p>
+<p>In the JSON output, <code>P20.checked</code> has two distinct results. The <code>profile</code> still holds version 8 with XLSX, and <code>release</code> is <code>false</code>. A question for the customer might be “For N-140 and future orders, should we send XLSX for manual notes or CSV for import into your warehouse application?”</p>
+</details>
+<p>The version check detected a change to the profile. Deciding whether to retry took knowledge of the warehouse workflow. Suppose the request had said “In the XLSX spreadsheet, sort the rows by bin.” That instruction would depend on the format too. We would have to check both fields before retrying.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 
 

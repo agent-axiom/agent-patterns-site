@@ -1,0 +1,21 @@
+{
+  "client": "north",
+  "order": "N-140",
+  "initial": {
+    "version": 7,
+    "fields": {
+      "format": {"value": "PDF", "source": "S5"},
+      "sort": {"value": "sku", "source": "S6"}
+    }
+  },
+  "changes": {
+    "S7": {"field": "format", "value": "XLSX"},
+    "S8": {"field": "sort", "value": "bin"},
+    "S9": {"field": "format", "value": "CSV"}
+  },
+  "cases": {
+    "P18": {"A": "S7", "B": "S8", "sequence": ["A", "B"]},
+    "P19": {"A": "S7", "B": "S8", "sequence": ["B", "A"]},
+    "P20": {"A": "S7", "B": "S9", "sequence": ["A", "B"]}
+  }
+}
