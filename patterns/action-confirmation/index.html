@@ -1014,6 +1014,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#delegated-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A colleague clicked Confirm. Can we move the booking?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A colleague clicked Confirm. Can we move the booking?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b22-and-b23-same-click-different-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B22 and B23. Same click, different authority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-does-the-grant-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does the grant cover?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b27-the-owner-revokes-the-grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B27. The owner revokes the grant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-anna-changes-her-mind-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if Anna changes her mind again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1383,6 +1444,67 @@
     <span class="md-ellipsis">
       
         B21. The executor returns at 10:15 for a second attempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegated-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A colleague clicked Confirm. Can we move the booking?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A colleague clicked Confirm. Can we move the booking?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b22-and-b23-same-click-different-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B22 and B23. Same click, different authority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-does-the-grant-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does the grant cover?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b27-the-owner-revokes-the-grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B27. The owner revokes the grant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-anna-changes-her-mind-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if Anna changes her mind again?
       
     </span>
   </a>
@@ -1814,6 +1936,121 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 </code></pre></div>
 <p>Both policies return <code>duplicate</code>. The log still contains a single move on Q4 and M7. The booking stays at version 8. Approval was valid at 10:09:59. Expiry one second later does not undo a completed operation.</p>
 <p>Here the executor remembers completing the move. Look back at the code. The deadline check applies only to an open offer. Once the move is complete, <a href="#session-apply"><code>Session.apply</code></a> recognizes the retry. While the session lives in memory, B21 is easy to distinguish from B18.</p>
+<h2 id="delegated-approval">A colleague clicked Confirm. Can we move the booking?</h2>
+<p>Anna invited Boris into the conversation to help pick a date for a business trip. Boris saw Q6 and clicked “Move to October 15 for ₽500.” Later Anna asked why the assistant accepted her colleague’s decision. What would you show her in the log?</p>
+<p>Anna (<code>C-17</code>) owns booking BR-204. Boris (<code>C-42</code>) is in the same conversation. The service knows who signed in and clicked the button. A name typed in the message has no bearing on that check.</p>
+<p>The card appeared at 10:00. Boris confirmed it at 10:02 with M10. At 10:04 the executor tries to move the booking from October 12 to October 15. The <a href="#offer-expiry">offer expires</a> at 10:10 and the <a href="#price-change">fee</a> is still ₽500. We’ll vary only Boris’s authority.</p>
+<h3 id="b22-and-b23-same-click-different-authority">B22 and B23. Same click, different authority</h3>
+<p>In B22 Anna invited Boris into the conversation. In B23 she also opened the booking settings and issued grant G1. The service recorded this entry in its registry.</p>
+<table>
+<thead>
+<tr>
+<th>Field in G1</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grantor and recipient</td>
+<td>Anna C-17 → Boris C-42</td>
+</tr>
+<tr>
+<td>Booking</td>
+<td>BR-204</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Reschedule</td>
+</tr>
+<tr>
+<td>Maximum fee</td>
+<td>₽500 inclusive</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>chat</code> policy accepts confirmation from any participant. The <code>checked</code> policy verifies that the participant may authorize this particular move. The owner can confirm directly. A colleague needs a valid grant from the owner.</p>
+<p>Predict which of the four runs will change the date. Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="authority.py">authorization example</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B22
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Identify the decision maker and the booking owner</summary>
+<p>In B22, <code>chat</code> recorded October 15. The <code>checked</code> policy rejected M10 (<code>not_authorized</code>). The write attempt returned <code>no_approval</code>. The booking stayed on October 12. The assistant could invite Anna to confirm Q6 herself while the offer is still valid.</p>
+<p>In B23 both policies recorded October 15. Open <code>writes[0]</code> in the JSON output. The <code>owner</code> is still C-17. Boris clicked the button, so <code>actor</code> is C-42. Compare the <code>basis</code> field. The first run says <code>chat</code>, the second says <code>G1</code>. You can look up G1 in <code>registry</code> and show Anna exactly what it covered.</p>
+<p>Recording Anna as the <code>actor</code> would make it look as if she clicked the button. The log would lose precisely the distinction she asked about.</p>
+</details>
+<h3 id="what-does-the-grant-cover">What does the grant cover?</h3>
+<p>In B24 Anna let Boris reschedule a different booking, BR-205. In B25 she gave him permission to view BR-204. In B26 she allowed him to reschedule BR-204 for a fee of up to ₽300. Compare each grant with G1. Which line of the check will rule it out?</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">covers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="n">card</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">delegate</span> <span class="o">==</span> <span class="n">actor</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="n">card</span><span class="p">[</span><span class="s2">"fee_rub"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit_rub</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>In the earlier cases only the owner could confirm. The original check remains in <code>Session.can_decide</code>. For this example, <code>DelegatedSession</code> adds a rule for a colleague.</p>
+<p>Run all cases. Start with B23–B26 and check which runs reached version 8. Then look at what happens to the grant between the click and the write in B27.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py
+</code></pre></div>
+<p>The <code>chat</code> policy records the move in all four cases B23–B26. Under <code>checked</code> only B23 reaches version 8. The booking ID differs in B24, the action differs in B25 and the fee exceeds the limit by ₽200 in B26.</p>
+<p>Notice the two roles of ₽500. For Anna it sets the upper limit on Boris’s authority. For Boris it is the exact fee on the button in Q6. If the fee drops to ₽400, G1 still covers the move. M10 remains bound to the ₽500 offer. Under the rule from B14 the assistant must show the new price again.</p>
+<h3 id="b27-the-owner-revokes-the-grant">B27. The owner revokes the grant</h3>
+<p>At 10:02 Boris held G1. At 10:03 Anna revoked it. At 10:04 the executor took the task off the queue. Stop just after the click, then run the entire case.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--first
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--json
+</code></pre></div>
+<p>Both policies report <code>confirmed</code> in the first run. In the full output under <code>checked</code>, compare three fields. The snapshot <code>at_click.basis</code> still says G1. In the last entry in <code>registry</code>, at second 180, <code>grant</code> is already empty. The <code>writes</code> list contains no move. Together these facts explain why the service accepted the click and why it later stopped.</p>
+<p>Our service requires authority to remain valid through the write. Once G1 is revoked, the executor clears the approval and returns <code>authority_changed</code>. The booking stays on its original date.</p>
+<h3 id="what-if-anna-changes-her-mind-again">What if Anna changes her mind again?</h3>
+<p>At 10:03:30 Anna issues a new grant G2 with the same terms. At 10:03:40 another copy of M10 arrives. In B28 that is the last message. In B29 Boris clicks the button again at 10:03:50 and the service receives M11.</p>
+<p>Predict the outcome under both policies. Is it enough to establish that Boris has permission again at 10:04?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29
+</code></pre></div>
+<details>
+<summary>Compare revocation, redelivery and a fresh decision</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th><code>chat</code></th>
+<th><code>checked</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B27. G1 revoked</td>
+<td>Oct 15 on M10</td>
+<td>Oct 12, no grant</td>
+</tr>
+<tr>
+<td>B28. G2 issued, M10 redelivered</td>
+<td>Oct 15 on M10</td>
+<td>Oct 12, M10 refers to G1</td>
+</tr>
+<tr>
+<td>B29. Boris clicks again</td>
+<td>Oct 15 on M11</td>
+<td>Oct 15 on M11 and G2</td>
+</tr>
+</tbody>
+</table>
+<p>In B28 both policies recognize the pair <code>C-42</code> and <code>M10</code> and report <code>duplicate</code>. Under <code>checked</code>, G2 is current at write time but the click refers to G1. We chose a rule that makes a new grant apply only to new decisions. Reissuing authority cannot revive an old click.</p>
+<p>In B29 find the line <code>Q6 · M11 · C-42 · G2</code>. The card ID stayed the same because the terms were unchanged and the offer was still valid. Both the decision and the grant behind it changed.</p>
+</details>
+<p>Here is how <code>DelegatedSession.apply</code> checks the basis for an open, confirmed offer just before the write.</p>
+<div class="highlight"><pre><span></span><code><span class="n">actor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">]</span>
+<span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">proposal</span><span class="p">)</span>
+<span class="n">original</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"basis"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span> <span class="o">!=</span> <span class="n">original</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="s2">"authority_changed"</span>
+</code></pre></div>
+<p>Imagine keeping only <code>current is None</code> in the condition. That would still stop the move in B27. It would let B28 through because G2 exists. Comparing the current grant with <code>original</code> catches that error. This works because the service gives every new grant a fresh ID and never reuses old IDs.</p>
+<p>This example keeps the registry in memory and handles events sequentially. In a live service, a revocation could take effect between reading G1 and writing the move. If authority must hold at write time, the service must check the grant version as part of the booking update. Checking the booking version alone would miss the change. It is 7 just before the write attempt in all three cases.</p>
 <p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
 
 

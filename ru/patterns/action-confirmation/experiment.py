@@ -64,8 +64,11 @@ class Session:
         self.phase = "open"
         return "offered"
 
+    def can_decide(self, event):
+        return event["actor"] == self.booking["owner"]
+
     def decide(self, event):
-        if event["actor"] != self.booking["owner"]:
+        if not self.can_decide(event):
             return "unknown_actor"
         if self.proposal is None:
             return "no_proposal"

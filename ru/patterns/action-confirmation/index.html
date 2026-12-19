@@ -1014,6 +1014,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#delegated-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Коллега нажал «Подтвердить». Можно переносить?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Коллега нажал «Подтвердить». Можно переносить?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b22-b23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B22 и B23. Одинаковое нажатие, разные основания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        На что распространяется разрешение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B27. Владелец отозвал разрешение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если Анна передумала ещё раз?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1383,6 +1444,67 @@
     <span class="md-ellipsis">
       
         B21. В 10:15 исполнитель пришёл повторно
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegated-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Коллега нажал «Подтвердить». Можно переносить?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Коллега нажал «Подтвердить». Можно переносить?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b22-b23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B22 и B23. Одинаковое нажатие, разные основания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        На что распространяется разрешение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B27. Владелец отозвал разрешение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если Анна передумала ещё раз?
       
     </span>
   </a>
@@ -1814,6 +1936,121 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 </code></pre></div>
 <p>Обе ветви вернут <code>duplicate</code>. В журнале останется один перенос по Q4 и M7, версия брони останется восьмой. Для записи в 10:09:59 согласие действовало. Истечение срока через секунду не отменило уже выполненную операцию.</p>
 <p>Здесь исполнитель помнит, что перенос завершён. Это видно и в коде выше. Проверка срока касается только открытого предложения. Если перенос выполнен, <a href="#session-apply"><code>Session.apply</code></a> распознаёт повтор. Пока сеанс живёт в памяти, отличить B21 от B18 легко.</p>
+<h2 id="delegated-approval">Коллега нажал «Подтвердить». Можно переносить?</h2>
+<p>Анна добавила в переписку Бориса, чтобы он помог выбрать дату командировки. Борис увидел карточку Q6 и нажал «Перенести на 15 октября за 500 ₽». Позже Анна спросила, почему помощник принял решение коллеги. Что вы покажете ей в журнале?</p>
+<p>Владелец брони BR-204 — Анна (<code>C-17</code>). Борис (<code>C-42</code>) участвует в том же диалоге. Сервис знает, кто вошёл в систему и нажал кнопку. Имя в тексте сообщения на эту проверку не влияет.</p>
+<p>Карточку показали в 10:00. Борис подтвердил её в 10:02 сообщением M10. В 10:04 исполнитель пытается перенести бронь с 12 на 15 октября. <a href="#offer-expiry">Срок предложения</a> истекает в 10:10, <a href="#price-change">доплата</a> по-прежнему составляет 500 ₽. В этих условиях меняем только полномочия Бориса.</p>
+<h3 id="b22-b23">B22 и B23. Одинаковое нажатие, разные основания</h3>
+<p>В B22 Анна пригласила Бориса в переписку. В B23 она вдобавок открыла настройки брони и выдала ему разрешение G1. В реестре сервиса появилась запись.</p>
+<table>
+<thead>
+<tr>
+<th>Поле G1</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кто выдал и кому</td>
+<td>Анна C-17 → Борис C-42</td>
+</tr>
+<tr>
+<td>Бронь</td>
+<td>BR-204</td>
+</tr>
+<tr>
+<td>Действие</td>
+<td>Перенос даты</td>
+</tr>
+<tr>
+<td>Предельная доплата</td>
+<td>500 ₽ включительно</td>
+</tr>
+</tbody>
+</table>
+<p>Ветвь <code>chat</code> принимает подтверждение любого участника переписки. Ветвь <code>checked</code> проверяет, вправе ли этот участник подтвердить именно такой перенос. Владелец может сделать это сам. Для коллеги требуется действующее разрешение от владельца.</p>
+<p>Предскажите, в каких из четырёх прогонов изменится дата. Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="authority.py">пример с разрешениями</a> из каталога архива. Достаточно Python 3.12 со стандартной библиотекой.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B22<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Проверить, кто принял решение и кому принадлежит бронь</summary>
+<p>В B22 ветвь <code>chat</code> записала 15 октября. Ветвь <code>checked</code> отклонила M10 (<code>not_authorized</code>). Попытка записи вернула <code>no_approval</code>. Бронь осталась на 12 октября. Анне можно предложить самой подтвердить Q6, пока карточка действует.</p>
+<p>В B23 обе ветви записали 15 октября. В JSON откройте <code>writes[0]</code>. Владелец (<code>owner</code>) остался прежним, C-17. Кнопку нажал Борис, поэтому в <code>actor</code> стоит C-42. Сравните поле <code>basis</code>. В первой ветви там <code>chat</code>, во второй — <code>G1</code>. По номеру G1 можно найти разрешение в <code>registry</code> и показать Анне, на что оно распространялось.</p>
+<p>Если указать Анну в поле <code>actor</code>, получится, что кнопку нажала она. Журнал потеряет как раз то различие, ради которого мы его открыли.</p>
+</details>
+<h3 id="_11">На что распространяется разрешение</h3>
+<p>В B24 Анна разрешила Борису переносить другую бронь, BR-205. В B25 дала право просматривать BR-204. В B26 разрешила переносить BR-204 с доплатой до 300 ₽. Сравните эти три случая с G1. Какая строка проверки исключит каждый из них?</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">covers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="n">card</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"owner"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">delegate</span> <span class="o">==</span> <span class="n">actor</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">booking</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="n">card</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span>
+        <span class="ow">and</span> <span class="n">card</span><span class="p">[</span><span class="s2">"fee_rub"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit_rub</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>В предыдущих опытах подтвердить перенос мог только владелец. Для этого примера в <code>Session.can_decide</code> оставили исходную проверку, а в <code>DelegatedSession</code> добавили отдельное правило для коллеги.</p>
+<p>Запустите все случаи. Сначала найдите в выводе B23–B26 и проверьте, где версия брони выросла до 8. Потом посмотрите, что происходит с разрешением между нажатием и записью в B27.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>Ветвь <code>chat</code> записывает перенос во всех четырёх случаях B23–B26. У <code>checked</code> версия 8 появляется только в B23. В B24 расходятся номера брони, в B25 — действия, в B26 доплата превышает лимит на 200 ₽.</p>
+<p>Обратите внимание на две роли суммы 500 ₽. Для Анны это верхняя граница полномочий Бориса. Для Бориса это точная доплата на кнопке Q6. Если тариф снизится до 400 ₽, разрешение G1 по-прежнему подойдёт. Решение M10 останется привязано к предложению за 500 ₽. По правилу из B14 новую цену придётся показать ещё раз.</p>
+<h3 id="b27">B27. Владелец отозвал разрешение</h3>
+<p>В 10:02 у Бориса было G1. В 10:03 Анна отозвала его. В 10:04 очередь дошла до переноса. Остановите программу сразу после нажатия, затем выполните весь сценарий.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--json
+</code></pre></div>
+<p>В первом запуске обе ветви показывают <code>confirmed</code>. В полном выводе <code>checked</code> сравните три поля. В <code>at_click.basis</code> сохранилось G1. В последней записи <code>registry</code> на 180-й секунде поле <code>grant</code> уже пусто. В <code>writes</code> нет переноса. Теперь видно, почему сервис сначала принял подтверждение, а затем остановил перенос.</p>
+<p>По правилам нашей службы полномочия должны сохраняться до записи. При отзыве G1 исполнитель сбрасывает подтверждение и возвращает <code>authority_changed</code>. Дата в календаре остаётся прежней.</p>
+<h3 id="_12">А если Анна передумала ещё раз?</h3>
+<p>В 10:03:30 Анна выдала новое разрешение G2 с теми же условиями. В 10:03:40 повторно пришло старое событие M10. В B28 на этом сообщения заканчиваются. В B29 Борис в 10:03:50 сам нажал кнопку ещё раз, и сервис получил M11.</p>
+<p>Предскажите результат для обеих ветвей. Достаточно ли проверить, что в 10:04 у Бориса снова есть право на перенос?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сопоставить отзыв, повторную доставку и новое решение</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th><code>chat</code></th>
+<th><code>checked</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B27. G1 отозвано</td>
+<td>15-е по M10</td>
+<td>12-е, разрешения нет</td>
+</tr>
+<tr>
+<td>B28. Выдано G2, пришла копия M10</td>
+<td>15-е по M10</td>
+<td>12-е, M10 относится к G1</td>
+</tr>
+<tr>
+<td>B29. Борис нажал кнопку заново</td>
+<td>15-е по M11</td>
+<td>15-е по M11 и G2</td>
+</tr>
+</tbody>
+</table>
+<p>В B28 обе ветви распознают повтор по паре <code>C-42</code> и <code>M10</code> и выводят <code>duplicate</code>. У <code>checked</code> в момент записи есть G2, но с нажатием связано G1. Мы договорились, что новое разрешение действует только на новые решения. Оно не восстанавливает силу старого нажатия.</p>
+<p>В B29 найдите строку <code>Q6 · M11 · C-42 · G2</code>. Номер карточки сохранился, поскольку условия переноса не менялись и срок ещё не вышел. Изменились и решение, и разрешение, на основании которого оно принято.</p>
+</details>
+<p>Вот как <code>DelegatedSession.apply</code> проверяет основание перед записью, когда карточка открыта и подтверждение уже получено.</p>
+<div class="highlight"><pre><span></span><code><span class="n">actor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">]</span>
+<span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">proposal</span><span class="p">)</span>
+<span class="n">original</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"basis"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current</span> <span class="o">!=</span> <span class="n">original</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="s2">"authority_changed"</span>
+</code></pre></div>
+<p>Мысленно оставьте в условии только <code>current is None</code>. В B27 проверка всё ещё остановит перенос. В B28 она пропустит его, потому что G2 существует. Сравнение с <code>original</code> ловит именно эту ошибку. Для этого сервис выдаёт каждому новому разрешению собственный номер и не использует старые номера повторно.</p>
+<p>В этом опыте реестр хранится в памяти, события обрабатываются по очереди. В рабочем сервисе Анна может отозвать G1 между чтением разрешения и записью переноса. Если правило требует действующих полномочий в момент записи, сервис должен проверить версию разрешения вместе с изменением брони. Версия самой брони во всех трёх случаях перед записью одна и та же — 7.</p>
 <p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
 
 
