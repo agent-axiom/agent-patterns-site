@@ -1,0 +1,32 @@
+{
+  "Q1": {
+    "text": "Из Z-3101 уберите два короба по 6 упаковок.",
+    "compact":  {"order":"Z-3101","action":"remove","qty":12},
+    "large":    {"order":"Z-3101","action":"remove","qty":6},
+    "expected": {"order":"Z-3101","action":"remove","qty":12}
+  },
+  "Q2": {
+    "text": "Заказ Z-3102. Когда прибудут 8 упаковок? Количество не меняйте.",
+    "compact":  {"order":"Z-3102","action":"check","qty":null},
+    "large":    {"order":"Z-3102","action":"check","qty":null},
+    "expected": {"order":"Z-3102","action":"check","qty":null}
+  },
+  "Q3": {
+    "text": "К заказу Z-3103 добавьте 3 упаковки пломб.",
+    "compact":  {"order":"Z-3103","action":"add","qty":30},
+    "large":    {"order":"Z-3103","action":"add","qty":3},
+    "expected": {"order":"Z-3103","action":"add","qty":3}
+  },
+  "Q4": {
+    "text": "В заказе Z-3104 вместо 9 упаковок оставьте всего 4.",
+    "compact":  {"order":"Z-3104","action":"set","qty":9},
+    "large":    {"order":"Z-3104","action":"set","qty":4},
+    "expected": {"order":"Z-3104","action":"set","qty":4}
+  },
+  "Q5": {
+    "text": "В заказе Z-3105 сейчас 20 упаковок. Прошу уменьшить количество на 2 упаковки.",
+    "compact":  {"order":"Z-3105","action":"remove","qty":18},
+    "large":    {"order":"Z-3105","action":"remove","qty":2},
+    "expected": {"order":"Z-3105","action":"remove","qty":2}
+  }
+}

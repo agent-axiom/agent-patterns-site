@@ -1026,6 +1026,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#queue-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two escalations for five requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two escalations for five requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#queue-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick two requests before seeing the answers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allocating a shared budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should the choice change?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1295,6 +1345,56 @@
     <span class="md-ellipsis">
       
         Measuring the benefit of a second attempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queue-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two escalations for five requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two escalations for five requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#queue-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick two requests before seeing the answers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allocating a shared budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should the choice change?
       
     </span>
   </a>
@@ -1619,6 +1719,149 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
 <p>The report shows <code>paid_net=+0</code> and <code>queue_net=-1</code>. The label <code>budget_fallback</code> means the cascade couldn’t afford the second attempt. Blaming the expensive model for the loss on T3 would send us looking for an error in its handling of a message it never received. The <code>queue_net</code> count includes every request, even those that stopped here.</p>
 </details>
 <p>These substitutions let us check the arithmetic. They tell us little about how often these errors occur on new messages. When reviewing your own queue, start with the pairs where a correct first command became a wrong one. Trace what triggered each escalation. For T3, check whether the application can relate the number of boxes to the number of packs in each box. Simply requiring the digits 12 to appear in the message will reject the right answer again.</p>
+<h2 id="queue-budget">Two escalations for five requests</h2>
+<p>Five requests need a decision before the orders ship. The budget for the whole queue is 15 units. The compact model has already read each message for one unit. A second read costs 5. Spend the rest on the first two messages and the employee will get the compact model’s draft for the fifth. What if a mistake on that last order is especially costly?</p>
+<p>All five drafts have passed the mandatory checks and can go to the employee. A second call is an opportunity to improve a command, with some risk of spoiling it. A reply that fails a mandatory check stays with an operator for review. It never enters this queue.</p>
+<p>All five requests are available at once. We’ll compare four ways to pick two. We can take the first arrivals (<code>fifo</code>), aim for the largest gain in correct commands (<code>gain</code>), start with the costliest mistakes (<code>loss</code>), or account for both the benefit of a call and the consequences of a mistake (<code>weighted</code>).</p>
+<h3 id="queue-choice">Pick two requests before seeing the answers</h3>
+<p>For each request type we have counts from ten earlier requests. Both models answered each one and a reviewer scored both replies. The table shows how often the expensive model fixed an error or spoiled a correct reply. The remaining pairs left the number of correct commands unchanged. All data in this exercise, including the historical counts, are synthetic.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Customer’s intent</th>
+<th style="text-align: right;">Fixed</th>
+<th style="text-align: right;">Spoiled</th>
+<th style="text-align: right;">Loss per error, points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Remove two boxes</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Check delivery time</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Add packs</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Revise the total</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Reduce the order by two packs</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>The order desk sets the loss per error in advance. In Q3 an employee can still adjust the quantity while picking the order. In Q5 a mistake could mean calling the truck back. For a given request, any wrong command incurs the same loss and a correct one incurs zero. <strong>We track loss points and model budget units separately.</strong></p>
+<p>Take Q1. Of ten second reads, four helped and three hurt. If that pattern holds for similar requests, the expected gain is (4 − 3) / 10 = 0.1 correct commands per call. Multiply by 12 to get an expected reduction in loss of 1.2 points. A mistake in Q5 carries a smaller penalty. Is that enough to give Q1 the first slot?</p>
+<p>Write down two pairs of requests. First pick a pair to maximize the number of correct commands. Then pick a pair to minimize losses. <a href="experiment.zip">Download and unpack the archive</a> and run <a href="queue_budget.py">queue_budget.py</a> from its directory with Python 3. In <code>--plan</code> mode the program never opens the file containing the answers.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--plan
+</code></pre></div>
+<details>
+<summary>Check your choices and forecasts</summary>
+<p>Q3 and Q4 lead on expected gain. Together they yield 0.7 + 0.6 = 1.3 additional correct commands on average per batch like this one. The expected reduction in loss is 0.7 × 2 + 0.6 × 3 = 3.2 points.</p>
+<p>Weight the gains by the cost of an error and Q5 comes first. Six fixes and two spoiled answers give (6 − 2) / 10 × 10 = 4 points. Q4 comes second with 1.8 points. Together that’s <strong>5.8 points</strong> for an expected gain of one correct command.</p>
+<p>Ranking by the cost of an error alone picks Q1 and Q5. To see why Q4 displaces Q1 once we account for the benefit of a call, compare how often the expensive model spoiled a correct answer in each group.</p>
+</details>
+<h3 id="queue-allocation">Allocating a shared budget</h3>
+<p>Subtract the cost of the five first reads. Divide the remainder by the price of the expensive call and round down to obtain the number of second reads available. That’s <code>slots</code> in <code>allocate</code>. We score requests using the earlier pairs. The code uses <code>Fraction</code> to keep the ratios exact so rounding can’t break a tie.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gain</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">fixed</span> <span class="o">-</span> <span class="n">item</span><span class="o">.</span><span class="n">spoiled</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">avoided_loss</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">gain</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">*</span> <span class="n">item</span><span class="o">.</span><span class="n">loss</span>
+</code></pre></div>
+<p>When calls have equal prices and choosing one request leaves the others’ scores unchanged, take the highest positive scores. Swapping a selected request for one with a lower score would cost just as much and reduce the expected benefit. Ties go to the earlier arrival. If the budget exceeds the number of useful calls, we can leave some units unspent.</p>
+<p>Now run the example without <code>--plan</code>. The program locks in the choices for every strategy before opening the <a href="queue_outcomes.json">responses and references</a>. Selected requests get the expensive model’s answer. All others keep the first reply. The <code>compact</code> row shows what we would have received without any second reads.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py
+</code></pre></div>
+<details>
+<summary>Check the results on the five new requests</summary>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Second reads</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Spend, units</th>
+<th style="text-align: right;">Loss, points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First read only</td>
+<td>—</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Arrival order</td>
+<td>Q1, Q2</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Expected gain</td>
+<td>Q3, Q4</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Loss per error</td>
+<td>Q1, Q5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Expected loss reduction</td>
+<td>Q5, Q4</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>The box problem returns at the head of the queue. In Q1 the expensive model replaces <code>remove 12</code> with <code>remove 6</code>. In Q2 both models correctly request delivery information. Together those two calls add 12 points to the loss.</p>
+<p>Compare the two rows with four correct commands. Both strategies fix Q4. Then their choices diverge. In Q3 the compact model proposed adding thirty packs instead of three. In Q5 it confused the number to remove with the number that would remain, proposing to remove 18 packs instead of two. Fix Q3 and we leave an error worth 10 points. Fix Q5 and we leave an error worth 2.</p>
+<p>We forecast a saving of 5.8 points for Q5 and Q4. On these five requests the saving was 15 − 2 = 13 points. The forecast allows for second calls that make things worse. Here both calls helped. One batch tells us little about the accuracy of the estimates.</p>
+</details>
+<h3 id="queue-boundary">When should the choice change?</h3>
+<p>The warehouse can now check Q5 before the truck leaves. A mistake costs only 3 points. Which request takes its place? In a separate run, restore the original penalties and cut the overall budget from 15 to 14. Which request gets the single remaining second read under <code>weighted</code>?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">14</span>
+</code></pre></div>
+<details>
+<summary>Check the point at which the decision changes</summary>
+<p>In the first run, Q5’s score falls to 0.4 × 3 = 1.2 points. We pick Q4 and Q3. To beat Q3’s 1.4 points, the penalty for Q5 must exceed 1.4 / 0.4 = 3.5 points. With whole points, a penalty of four puts Q5 back in the pair.</p>
+<p>In the second run, nine units remain after the first pass. We spend five on Q5 and leave four unused. Total spend is 10 out of 14. We made the allocation before any second calls. If messages arrive one at a time and need immediate replies, you’ll also have to decide how much to reserve for requests you haven’t seen yet.</p>
+</details>
+<p>This estimate needs paired replies even for requests the old rule rarely escalated. If you saved only the first answer for messages like Q3, the numbers of fixes and spoiled commands are unknown. Collect both parses on a separate sample, score each pair against the same reference, then compare the rules on the next batch.</p>
 <p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it introduces one. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
