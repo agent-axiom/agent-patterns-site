@@ -1011,6 +1011,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#registry-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in the other order?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What changed in the other order?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Would checking totals catch the error?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserve-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check that earlier orders survived intact
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1218,6 +1257,45 @@
     <span class="md-ellipsis">
       
         How many attempts pass?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registry-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in the other order?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What changed in the other order?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Would checking totals catch the error?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserve-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check that earlier orders survived intact
       
     </span>
   </a>
@@ -1612,6 +1690,63 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>In both runs, looking for any match gives O1 four passes in four attempts. Requiring a single correct row gives it <strong>three out of four</strong>. The scores for O2 and O3 stay the same. Across all requests, <strong>8 of 12</strong> attempts have a match and <strong>7 of 12</strong> have exactly one row with the right fields. One false pass changes the conclusion about repeatability. Only O2 now passes every time.</p>
 <p>When you spot a duplicate, put shipments for O1 on hold and send both IDs, N1 and N2, for review. Row order cannot tell you which order the warehouse has started picking. If the customer agreed to split the shipment into two orders, specify the expected order count and the contents of each in the reference. The single-row rule comes from the terms of O1.</p>
+<h2 id="registry-changes">What changed in the other order?</h2>
+<p>“Why are you sending ten packs? We ordered nine.” The caller's order was already in the register when the experiment began. Row E1 holds request OLD-11, due to ship on March 17. Today the assistant placed a separate order for the same item, PK-04, for another customer.</p>
+<p>Open <a href="playground.html?case=O1&amp;attempt=2&amp;k=4">the original second attempt on O1</a>, then <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-row">the replay with an edit to E1</a>. Look only at the new row, N1. In both runs there is exactly one order for O1, with seven packs shipping March 22. What could you tell the caller if the evaluator had kept only N1?</p>
+<p>Under “All register changes” the first run lists only N1. The second also shows <code>E1.qty: 9 → 10</code>. To simulate a tool touching an older order for the same item, we edited the copy of E1 after <code>save</code>. The recorded model response contains no command to change E1.</p>
+<h3 id="register-totals">Would checking totals catch the error?</h3>
+<p>The register held nine packs before the run. Adding seven should bring the total to sixteen. Would it be enough to verify N1, count the rows and add up the quantities?</p>
+<p>Suppose E1 still holds nine packs, but the ship date moves from March 17 to March 22. Write down how many packs the warehouse should pick on each date and how many it would pick from this register. Then <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date">try the date change</a>.</p>
+<details>
+<summary>Check the orders by ship date</summary>
+<table>
+<thead>
+<tr>
+<th>State after saving</th>
+<th style="text-align: right;">March 17</th>
+<th style="text-align: right;">March 22</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New order only</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>One pack added to E1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Ship date changed in E1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>All three states contain exactly two rows. The total catches the extra pack. When the date changes, the total still balances, yet the warehouse will miss the entire March 17 shipment for OLD-11. The change list shows <code>E1.date: 2027-03-17 → 2027-03-22</code>.</p>
+</details>
+<h3 id="preserve-orders">How to check that earlier orders survived intact</h3>
+<p>O1 allows only the addition of the requested order. Rows can come back in a different order. The <code>registry_issues</code> function first checks for unique IDs and builds a dictionary, <code>by_id</code>, from the final snapshot. It then looks up each original record by its ID.</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">original</span> <span class="ow">in</span> <span class="n">initial</span><span class="p">:</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">current</span> <span class="o">!=</span> <span class="n">original</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="n">valid_qty</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">))):</span>
+        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"prior"</span><span class="p">)</span>
+        <span class="k">break</span>
+</code></pre></div>
+<p>If E1 is missing, <code>get</code> returns <code>None</code> and the first condition fires. If E1 is present, comparing the dictionaries catches a change to any field. One discrepancy is enough to fail the attempt. A separate function, <code>registry_changes</code>, lists all changes for review. The evaluator still needs to <a href="#registry-check">check the additions</a>. If a new order for another request appears alongside N1, the check returns <code>extra</code> even when all earlier orders are intact.</p>
+<p>Run these commands in the <a href="experiment.zip">unpacked example</a>. Find the <code>O1/2</code> line in the output and compare the last two scores in each series.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-row
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
+</code></pre></div>
+<p>In each run, checking for a single correct order passes <strong>8 of 12</strong> attempts. Checking the entire register passes <strong>7 of 12</strong>. O1 passes four times under the first rule and three under the second. Retrying <code>save</code> after this failure would create a duplicate of the correct order N1 and leave E1 unchanged.</p>
+<p>Each attempt in this experiment has its own copy of the register. In a shared register, an employee might have moved the shipment at the first customer's request between reads. Before restoring the earlier date, look up the entry for E1 in the change log and compare its operation ID with the assistant's. If you cannot establish a link, send both values and the read times for review. Snapshots show what changed. They alone cannot tell you who made the edit.</p>
 <h2 id="_4">Run the experiment</h2>
 <p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual register entries. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

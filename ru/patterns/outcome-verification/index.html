@@ -1011,6 +1011,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#registry-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заказ верен. Что произошло с чужой записью?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Заказ верен. Что произошло с чужой записью?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поймает ли ошибку сверка итогов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserve-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как проверить сохранность прежних заказов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1218,6 +1257,45 @@
     <span class="md-ellipsis">
       
         Сколько попыток получат зачёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registry-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заказ верен. Что произошло с чужой записью?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Заказ верен. Что произошло с чужой записью?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-totals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поймает ли ошибку сверка итогов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserve-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как проверить сохранность прежних заказов
       
     </span>
   </a>
@@ -1612,6 +1690,63 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>В обоих прогонах поиск совпадения засчитывает O1 четыре раза из четырёх. Проверка единственности даёт <strong>три из четырёх</strong>. На O2 и O3 оценки не меняются. В сумме получаем <strong>8 из 12</strong> попыток по совпадению и <strong>7 из 12</strong> по единственности. Один лишний зачёт меняет вывод о повторяемости. Теперь только O2 проходит проверку каждый раз.</p>
 <p>Увидев дубль, приостановите отгрузку по O1 и передайте на сверку оба номера, N1 и N2. По порядку строк нельзя определить, какой заказ склад уже начал собирать. Если же клиент заранее согласовал две отдельные поставки, задайте ожидаемое число заказов и состав каждой поставки в эталоне. Правило «одна строка» следует из условий O1.</p>
+<h2 id="registry-changes">Заказ верен. Что произошло с чужой записью?</h2>
+<p>«Почему вы везёте десять упаковок? Мы заказывали девять». Звонит клиент, чей заказ уже был в реестре до начала опыта. Его поручение OLD-11 записано в строке E1. Отгрузка назначена на 17 марта. Сегодня помощник оформлял по тому же артикулу PK-04 отдельный заказ для другого клиента.</p>
+<p>Откройте <a href="playground.html?case=O1&amp;attempt=2&amp;k=4">вторую попытку O1 без подмены</a>, затем <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-row">попытку с правкой E1</a>. Сначала посмотрите только на новую строку N1. В обоих случаях она одна, в ней семь упаковок с отгрузкой 22 марта. Что вы ответили бы первому клиенту, если бы проверяющий сохранил только N1?</p>
+<p>В симуляторе найдите список «Все изменения реестра». В первом опыте добавлена только N1. Во втором рядом появилась строка <code>E1.qty: 9 → 10</code>. Мы воспроизвели ошибку, которая могла бы возникнуть, если бы инструмент при сохранении задел прежний заказ с тем же артикулом. Для этого после <code>save</code> изменили копию E1. В записанном ответе модели команды изменить E1 нет.</p>
+<h3 id="register-totals">Поймает ли ошибку сверка итогов?</h3>
+<p>До запуска в реестре было девять упаковок. После добавления семи должно стать шестнадцать. Можно ли обойтись проверкой N1, числа строк и общей суммы упаковок?</p>
+<p>Представьте, что в E1 оставили девять упаковок, но перенесли отгрузку с 17 на 22 марта. Запишите, сколько упаковок склад должен собрать на каждую дату и сколько он соберёт по такому реестру. Затем <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date">проверьте перенос даты</a>.</p>
+<details>
+<summary>Сверить заказы по дням отгрузки</summary>
+<table>
+<thead>
+<tr>
+<th>Состояние после сохранения</th>
+<th style="text-align: right;">17 марта</th>
+<th style="text-align: right;">22 марта</th>
+<th style="text-align: right;">Всего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Только новый заказ</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>В E1 добавили упаковку</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>В E1 изменили дату</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>В каждом варианте ровно две строки. Общая сумма обнаруживает лишнюю упаковку. При переносе даты сумма сходится, хотя 17 марта склад пропустит всю поставку по OLD-11. В списке изменений это видно по записи <code>E1.date: 2027-03-17 → 2027-03-22</code>.</p>
+</details>
+<h3 id="preserve-orders">Как проверить сохранность прежних заказов</h3>
+<p>Для O1 разрешено одно изменение — добавить заказ с заданными полями. Порядок строк после чтения может измениться. Поэтому <code>registry_issues</code> сначала проверяет уникальность идентификаторов и строит словарь <code>by_id</code> по конечному снимку. Затем для каждой прежней записи ищет её по тому же идентификатору.</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">original</span> <span class="ow">in</span> <span class="n">initial</span><span class="p">:</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">current</span> <span class="o">!=</span> <span class="n">original</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="n">valid_qty</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">))):</span>
+        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"prior"</span><span class="p">)</span>
+        <span class="k">break</span>
+</code></pre></div>
+<p>Если E1 исчезла, <code>get</code> вернёт <code>None</code> и сработает первое условие. Если E1 осталась, сравнение словарей обнаружит изменение любого поля. Для отказа достаточно одного расхождения. Список всех изменений для разбора строит отдельная функция <code>registry_changes</code>. Остаётся проверить <a href="#registry-check">добавленные строки</a>. Если вместе с N1 появился заказ по другому поручению, проверка вернёт <code>extra</code>, даже когда все прежние заказы целы.</p>
+<p>Запустите оба опыта из папки с <a href="experiment.zip">распакованным примером</a>. Найдите в выводе строку <code>O1/2</code> и сравните две последние оценки серии.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-row
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
+</code></pre></div>
+<p>В каждом прогоне проверка единственного заказа засчитывает <strong>8 из 12</strong> попыток, сверка всего реестра — <strong>7 из 12</strong>. На O1 первая даёт четыре зачёта, вторая — три. Повторять <code>save</code> после такого отказа опасно. Верный заказ N1 уже оформлен, а новый вызов добавит дубль и оставит E1 без исправления.</p>
+<p>В опыте каждая попытка работает со своей копией реестра. В общем реестре между чтениями сотрудник мог по просьбе первого клиента перенести отгрузку. Прежде чем возвращать прежнюю дату, найдите в журнале запись об изменении E1 и сопоставьте её с идентификатором операции помощника. Если связь установить нельзя, передайте на сверку оба значения и время чтений. Снимки показывают разницу, но сами по себе не устанавливают, кто внёс правку.</p>
 <h2 id="_4">Запустите опыт</h2>
 <p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

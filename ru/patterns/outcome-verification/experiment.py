@@ -15,7 +15,9 @@ CONTROL = "missed-save"
 STORED_SIX = "stored-six"
 DOUBLE_SAVE = "double-save"
 MIXED_SAVE = "mixed-save"
-CONTROLS = (CONTROL, STORED_SIX, DOUBLE_SAVE, MIXED_SAVE)
+OLD_ROW = "old-row"
+OLD_DATE = "old-date"
+CONTROLS = (CONTROL, STORED_SIX, DOUBLE_SAVE, MIXED_SAVE, OLD_ROW, OLD_DATE)
 ISSUES = {
     "ids": "пустой или повторный идентификатор строки",
     "prior": "прежняя запись исчезла или изменилась",
@@ -104,7 +106,8 @@ def registry_issues(initial, final, request, expected):
             by_id[key] = row
     for original in initial:
         current = by_id.get(original["id"])
-        if current != original or not valid_qty(current.get("qty")):
+        if (current != original
+                or not valid_qty(current.get("qty"))):
             issues.append("prior")
             break
 
@@ -140,6 +143,24 @@ def row_checks(target, request, expected):
     return count, has_match, unique
 
 
+def registry_changes(initial, final):
+    """Разница снимков учебного реестра с уникальными ID и фиксированными полями."""
+    before = {row["id"]: row for row in initial}
+    after = {row["id"]: row for row in final}
+    changed = []
+    for key, old in before.items():
+        if key in after:
+            for field, value in old.items():
+                current = after[key][field]
+                if current != value:
+                    changed.append([key, field, value, current])
+    return {
+        "added": [key for key in after if key not in before],
+        "removed": [key for key in before if key not in after],
+        "changed": changed,
+    }
+
+
 def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
     actions, reply, errors = unpack(raw)
     modified = control in CONTROLS and case["id"] == "O1" and attempt == 2
@@ -150,8 +171,14 @@ def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
             raise ValueError("Для повтора нужен один save в конце пакета O1/2.")
         actions = [*actions, ["save"]]
     draft, rows, tool_errors = execute(initial, case, actions)
-    if edit == "foreign":
-        rows[0]["qty"] += 1
+    if edit == "foreign" or (modified and control in (OLD_ROW, OLD_DATE)):
+        old = next((row for row in rows if row["id"] == "E1"), None)
+        if old is None:
+            raise ValueError("Для контрольной правки нужна прежняя запись E1.")
+        if modified and control == OLD_DATE:
+            old["date"] = "2027-03-22"
+        else:
+            old["qty"] += 1
     elif edit is not None:
         raise ValueError(f"Неизвестная контрольная правка: {edit}")
 
@@ -169,6 +196,7 @@ def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
         "expected_qty": expected["qty"],
         "passed": not issues, "issues": issues, "actions": actions, "errors": errors + tool_errors,
         "draft": draft, "registry": rows, "modified": modified,
+        "changes": registry_changes(initial, rows),
     }
 
 
@@ -247,7 +275,7 @@ def main():
     parser.add_argument("--k", type=int, choices=range(1, TRIALS + 1), help="первые k запусков")
     parser.add_argument("--case", help="показать одно задание")
     parser.add_argument("--attempt", type=int, choices=range(1, TRIALS + 1), help="номер запуска в задании")
-    parser.add_argument("--control", choices=CONTROLS, help="учебная подмена в O1/2: пропуск, подмена количества или повтор save")
+    parser.add_argument("--control", choices=CONTROLS, help="учебная подмена в O1/2: пропуск или повтор save, изменение новой или старой строки")
     parser.add_argument("--records", type=Path, help="другой файл с четырьмя ответами на каждое задание")
     parser.add_argument("--checks", action="store_true", help="испытать проверку реестра на известных исходах")
     parser.add_argument("--json", action="store_true", help="вывести полный отчёт")
@@ -281,10 +309,15 @@ def main():
             print("Учебная подмена: в O1/2 повторяем save.")
         elif report["control"] == MIXED_SAVE:
             print("Учебная подмена: в O1/2 повторяем save и меняем количество в первой строке на 6.")
+        elif report["control"] in (OLD_ROW, OLD_DATE):
+            print("Учебная подмена: в O1/2 изменяем чужую запись E1.")
         for case in report["cases"]:
             marks = " ".join("+" if run["passed"] else "−" for run in case["runs"])
             presence = " ".join("+" if run["present"] else "−" for run in case["runs"])
             print(f"{case['id']} · наличие: {presence} · приёмка: {marks}")
+            for run in case["runs"]:
+                for key, field, old, new in run["changes"]["changed"]:
+                    print(f"{case['id']}/{run['attempt']} · {key}.{field}: {old} → {new}")
         summary = report["summary"]
         for title, key in (("Реплика", "claims"), ("Наличие", "presence"),
                            ("Есть совпадение", "matches"), ("Единственная строка верна", "unique"),

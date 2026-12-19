@@ -34,6 +34,7 @@
     blockquote { margin:.65rem 0; padding:.55rem .85rem; border-inline-start:3px solid #9aaca3; background:white; white-space:pre-wrap; overflow-wrap:anywhere; }
     pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.86rem/1.48 ui-monospace,monospace; background:#f0f3ef; padding:.55rem .65rem; margin:.25rem 0; }
     li { padding:.12rem 0; }
+    .changes { margin:.25rem 0; padding-left:1.3rem; overflow-wrap:anywhere; }
     details { margin:.55rem 0; }
     summary { cursor:pointer; color:#215d65; }
     #matrix { overflow-x:auto; }
@@ -53,7 +54,7 @@
 <header>
   <a id="back" href="./">← Глава 17. Проверка результата и повторяемость</a>
   <h1>Можно ли верить ответу «Готово»?</h1>
-  <p>Помощник ответил «Готово». Есть ли среди новых строк подходящая? Сколько всего заказов появилось по одному поручению?</p>
+  <p>Помощник ответил «Готово». Есть ли среди новых строк подходящая? Сколько заказов появилось по одному поручению? Что ещё изменилось в реестре?</p>
 </header>
 <noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
 <p id="loading" role="status">Загружаем заказы и сохранённые попытки…</p>
@@ -67,6 +68,8 @@
         <option value="stored-six">В реестре 6 вместо 7</option>
         <option value="double-save">Два сохранения по 7</option>
         <option value="mixed-save">Две строки, 6 и 7</option>
+        <option value="old-row">В E1 стало 10 упаковок вместо 9</option>
+        <option value="old-date">В E1 изменили дату отгрузки</option>
       </select></div>
     </div>
     <p id="coverage" class="hint"></p>
@@ -85,6 +88,7 @@
     <p id="quantityEdit" class="note" hidden>Учебная подмена. После сохранения в новой строке поставили 6 вместо 7. Команды, черновик и реплика остались прежними.</p>
     <p id="duplicateEdit" class="note" hidden>В опыте повторили последнюю команду save. В исходном ответе модели она встречается один раз.</p>
     <p id="mixedEdit" class="note" hidden>В опыте повторили save и заменили 7 на 6 только в N1. В N2 осталось 7.</p>
+    <p id="priorEdit" class="note" hidden>При воспроизведении мы изменили одну ячейку E1 после сохранения заказа. В ответе модели такой команды нет. Сравните N1 с поручением и найдите второе изменение в реестре.</p>
     <div id="details" class="grid"></div>
     <h3>Команды и состояние</h3>
     <ol id="commands"></ol>
