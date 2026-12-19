@@ -888,6 +888,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The write succeeded, but the journal is empty
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The write succeeded, but the journal is empty">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#journal-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which attempt does the receipt confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journal-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One second too late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1096,6 +1135,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The write succeeded, but the journal is empty
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The write succeeded, but the journal is empty">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#journal-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which attempt does the receipt confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journal-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One second too late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1286,6 +1364,103 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span c
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R6<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--trust-empty
 </code></pre></div>
+<h2 id="journal-lag">The write succeeded, but the journal is empty</h2>
+<p>“We checked the journal before we retried. How did we end up with a duplicate?” The engineer on call points to two lines in the recovery log for CAT-417.</p>
+<div class="highlight"><pre><span></span><code>+0s A1 · unknown — → retry
+Checkpoint A2 done K2
+</code></pre></div>
+<p>The worker checked for a receipt, retried and saved the reply. When did it establish that the first request had left the catalog unchanged?</p>
+<p>In <a href="playground.html?case=R4&amp;step=3">R4</a> one worker skipped the journal entirely. This time <strong>both workers start by looking up A1</strong>. The catalog wrote K1 before the crash, and the worker lost the reply. The journal will show K1 two seconds after restart. Only the simulator knows how long that will take.</p>
+<p>Each worker gets its own copy of the catalog. On an empty lookup, the first worker sends A2 immediately (<code>immediate</code>). The second keeps A1 in its checkpoint and checks A1 again (<code>recheck</code>). Allow five seconds for reconciliation. Read the journal at restart and again two and five seconds after restart. Stop as soon as a receipt arrives. The clock is simulated and A2 returns a receipt immediately.</p>
+<h3 id="journal-receipt">Which attempt does the receipt confirm?</h3>
+<p>Predict the attempt and receipt IDs in each checkpoint. How many rows will the history show after the first decision and at the end?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="lag.py">lag.py</a> from that directory. Python 3.12 and the standard library are enough. The <code>--first</code> flag stops the simulation after the first decision. The second command replays the entire sequence from the start.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first
+python3<span class="w"> </span>lag.py
+</code></pre></div>
+<details>
+<summary>Check your predictions and trace the duplicate</summary>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Immediate retry</th>
+<th>Check again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After the first decision</td>
+<td>A2 closed with K2. History contains K1 and K2.</td>
+<td>A1 open, no receipt. History contains K1.</td>
+</tr>
+<tr>
+<td>Two seconds later</td>
+<td>The worker has finished. Both rows remain.</td>
+<td>A1 closed with K1. One row remains.</td>
+</tr>
+</tbody>
+</table>
+<p>The first log line concerns A1. The second concerns A2. Receipt K2 confirms only that A2 succeeded. It tells us nothing about the outcome of A1. The evaluator detects the duplicate by matching both rows to the same request ID and item details. The worker cannot inspect that history.</p>
+<p>The second worker spent two seconds waiting and made one extra journal read. In place of a second write, its log shows <code>+2s A1 · applied K1 → confirm</code>. The attempt ID stayed the same.</p>
+</details>
+<p>Both workers use <a href="#run-resume">the same lookup</a>. Only one branch differs.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"immediate"</span> <span class="ow">and</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"unknown"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"retry"</span>
+    <span class="k">return</span> <span class="n">recovery_action</span><span class="p">(</span><span class="s2">"reconcile"</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+</code></pre></div>
+<p>Remove the first two lines of the function body and rerun. Both workers will wait for K1. Restore the lines. Either worker would retry on a definitive rejection (<code>rejected</code>). Neither received one here.</p>
+<h3 id="journal-deadline">One second too late</h3>
+<p>Set <code>--lag</code> to the delay in seconds from restart to publication of K1. A lookup at the exact moment of publication can see K1.</p>
+<p>Try delays of 0, 2, 5 and 6 seconds (R7–R10). When will both workers close the step with K1? When will the evaluator see exactly one row while the assistant still lacks evidence to report success?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">0</span>
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span>
+</code></pre></div>
+<details>
+<summary>Compare four delays and draft a reply to the user</summary>
+<p>Each cell gives the <strong>number of journal reads, saved receipt and number of duplicates</strong>, in that order.</p>
+<table>
+<thead>
+<tr>
+<th>Delay</th>
+<th>Immediate retry</th>
+<th>Check again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7 · 0 s</td>
+<td>1, K1, 0</td>
+<td>1, K1, 0</td>
+</tr>
+<tr>
+<td>R8 · 2 s</td>
+<td>1, K2, 1</td>
+<td>2, K1, 0</td>
+</tr>
+<tr>
+<td>R9 · 5 s</td>
+<td>1, K2, 1</td>
+<td>3, K1, 0</td>
+</tr>
+<tr>
+<td>R10 · 6 s</td>
+<td>1, K2, 1</td>
+<td>3, no receipt, 0</td>
+</tr>
+</tbody>
+</table>
+<p>Compare the last two rows. In both runs the second worker read the journal three times. What did it learn on the third read?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span><span class="w"> </span>--json
+</code></pre></div>
+<p>Open <code>recheck</code> in both reports. The <code>history</code> list contains the same K1. In R9 the last entry in <code>reads</code> shows <code>applied</code> and K1. In R10 it shows <code>unknown</code>. The <code>checkpoint</code> still holds A1 with phase <code>pending</code> and an empty <code>receipt</code> field.</p>
+<p>Here is a possible reply for R10. “I sent the request to add revision three of FLT-42. The catalog hasn’t confirmed the write within five seconds. Your request ID is CAT-417.” Keep the item details and attempt ID A1 with the request for the next lookup. Sending A2 when the five seconds expire would simply create the duplicate five seconds later.</p>
+</details>
+<p>Try <code>--lag 3</code>. The receipt becomes available at three seconds, but the worker discovers it only at five. Would you add a read at three seconds to save those two seconds? In R9 you would pay for that extra read and still have to wait the full five seconds.</p>
 <h2 id="_5">Choosing a recovery strategy</h2>
 <p>If the catalog API supports <strong>idempotent writes</strong>, the client can send the same command using the same key within its validity window. The catalog must record the key and change the data in a single atomic operation. A retry then creates no second row. Recovering receipt K1 also depends on what the service returns. “Already done” contains no row ID. Returning the original result, or allowing a lookup by key, solves that problem. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">How AWS designs idempotent APIs</a></p>
 <p>The example catalog makes no such commitment. For reconciliation it is enough for the service to confirm a particular write or report a definitive rejection. Keep the request open while the outcome is unknown. To keep the example simple, one worker at a time recovers an operation. If two workers read the same definitive rejection concurrently, both can send A2. A concurrent version needs to coordinate who can initiate the next attempt.</p>

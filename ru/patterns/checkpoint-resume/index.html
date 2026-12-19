@@ -888,6 +888,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запись уже есть, а журнал пуст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Запись уже есть, а журнал пуст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#journal-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую попытку подтверждает квитанция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journal-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Квитанция опоздала на секунду
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1096,6 +1135,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запись уже есть, а журнал пуст
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Запись уже есть, а журнал пуст">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#journal-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую попытку подтверждает квитанция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journal-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Квитанция опоздала на секунду
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1286,6 +1364,103 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span c
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R6<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--trust-empty
 </code></pre></div>
+<h2 id="journal-lag">Запись уже есть, а журнал пуст</h2>
+<p>«Мы же проверили журнал перед повтором. Откуда взялся дубль?» Дежурный показывает протокол восстановления CAT-417.</p>
+<div class="highlight"><pre><span></span><code>+0s A1 · unknown — → retry
+Контрольная точка A2 done K2
+</code></pre></div>
+<p>Исполнитель запросил квитанцию, повторил команду и сохранил ответ. В какой момент он узнал, что первая отправка ничего не изменила?</p>
+<p>В <a href="playground.html?case=R4&amp;step=3">R4</a> один исполнитель пропускал чтение журнала. Теперь <strong>оба начинают со сверки A1</strong>. До сбоя каталог записал K1, а исполнитель потерял ответ. Квитанция появится в журнале через две секунды после перезапуска. Об этом знает только программа, которая воспроизводит события.</p>
+<p>У каждого исполнителя своя копия каталога. При пустом ответе первый сразу отправляет A2 (<code>immediate</code>). Второй оставляет A1 в контрольной точке и снова спрашивает о ней (<code>recheck</code>). Сверяемся при запуске, на второй и пятой секундах. Получив квитанцию, заканчиваем. Время условное, ответ на A2 приходит сразу.</p>
+<h3 id="journal-receipt">Какую попытку подтверждает квитанция</h3>
+<p>Предскажите номер попытки и квитанцию в каждой контрольной точке. Сколько строк будет в истории сразу после первого решения и к концу опыта?</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="lag.py">lag.py</a> из этой папки. Достаточно Python 3.12. Ключ <code>--first</code> останавливает опыт после первого решения. Вторая команда повторяет опыт с начала до конца.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить прогноз и найти причину дубля</summary>
+<table>
+<thead>
+<tr>
+<th>Когда смотрим</th>
+<th>Немедленный повтор</th>
+<th>Повторная сверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сразу после решения</td>
+<td>A2 закрыта по K2. В истории K1 и K2.</td>
+<td>A1 открыта, квитанции нет. В истории K1.</td>
+</tr>
+<tr>
+<td>Через две секунды</td>
+<td>Исполнитель уже закончил. Остались две строки.</td>
+<td>A1 закрыта по K1. В истории одна строка.</td>
+</tr>
+</tbody>
+</table>
+<p>Первая строка протокола дежурного относится к A1, а вторая — к A2. Квитанция K2 подтверждает только успех A2. По ней нельзя узнать, что произошло с A1. Чтобы увидеть дубль, проверяющий сопоставляет обе строки истории по номеру поручения и параметрам карточки. Исполнитель эту историю не читает.</p>
+<p>Второй исполнитель подождал две секунды и прочитал журнал ещё раз. Вместо второго вызова записи в его протоколе появилась строка <code>+2s A1 · applied K1 → confirm</code>. Номер попытки сохранился.</p>
+</details>
+<p>Оба исполнителя <a href="#run-resume">одинаково ищут квитанцию</a>. Вариант <code>immediate</code> меняет смысл одного результата.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"immediate"</span> <span class="ow">and</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"unknown"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"retry"</span>
+    <span class="k">return</span> <span class="n">recovery_action</span><span class="p">(</span><span class="s2">"reconcile"</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
+</code></pre></div>
+<p>Уберите первые две строки тела функции. При новом запуске оба дождутся K1. Верните строки. При окончательном отказе <code>rejected</code> оба и так разрешили бы повтор. Здесь отказа не было.</p>
+<h3 id="journal-deadline">Квитанция опоздала на секунду</h3>
+<p>Параметр <code>--lag</code> задаёт задержку публикации K1 в секундах от перезапуска. При совпадении времени публикации и сверки квитанция уже видна.</p>
+<p>Сравните задержки 0, 2, 5 и 6 секунд (R7–R10). Когда оба исполнителя закроют шаг по K1? Когда проверяющий увидит ровно одну строку, а помощник всё ещё не сможет сказать «готово»?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">0</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить четыре задержки и подготовить ответ пользователю</summary>
+<p>В каждой ячейке указаны <strong>число чтений журнала, сохранённая квитанция и число дублей</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Задержка</th>
+<th>Немедленный повтор</th>
+<th>Повторная сверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7 · 0 с</td>
+<td>1, K1, 0</td>
+<td>1, K1, 0</td>
+</tr>
+<tr>
+<td>R8 · 2 с</td>
+<td>1, K2, 1</td>
+<td>2, K1, 0</td>
+</tr>
+<tr>
+<td>R9 · 5 с</td>
+<td>1, K2, 1</td>
+<td>3, K1, 0</td>
+</tr>
+<tr>
+<td>R10 · 6 с</td>
+<td>1, K2, 1</td>
+<td>3, нет квитанции, 0</td>
+</tr>
+</tbody>
+</table>
+<p>В R9 и R10 второй исполнитель прочитал журнал трижды. Что он узнал на третьем чтении?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span><span class="w"> </span>--json
+</code></pre></div>
+<p>В обоих протоколах откройте <code>recheck</code>. В списке <code>history</code> лежит одна и та же K1. В R9 последняя запись в <code>reads</code> содержит <code>applied</code> и K1. В R10 там стоит <code>unknown</code>. В <code>checkpoint</code> осталась попытка A1 со статусом <code>pending</code> и пустым полем <code>receipt</code>.</p>
+<p>В R10 можно ответить так. «Запрос на добавление третьей редакции FLT-42 отправлен. За пять секунд каталог не подтвердил запись. Номер обращения — CAT-417». Для следующей сверки сохраните вместе с поручением параметры карточки и номер A1. Если отправить A2 по истечении пяти секунд, дубль появится на пять секунд позже.</p>
+</details>
+<p>Задайте <code>--lag 3</code>. Квитанция доступна с третьей секунды, но исполнитель увидит её на пятой. Стоят ли эти две секунды дополнительного чтения? В R9 за него тоже придётся заплатить, а закончить раньше не получится.</p>
 <h2 id="_5">Как выбрать способ восстановления</h2>
 <p>Если API каталога поддерживает <strong>идемпотентную запись</strong>, клиент может повторно послать ту же команду с тем же ключом в пределах срока его действия. Каталог должен связать сохранение ключа и изменение данных одной атомарной операцией. Повтор тогда не создаст вторую строку. Чтобы ещё и восстановить квитанцию K1, нужно знать, что вернёт сервис. Одни слова «уже выполнено» не содержат номера записи. Подойдёт возврат исходного результата либо возможность получить его по ключу. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Как AWS проектирует идемпотентные API</a></p>
 <p>В нашем опыте такого обязательства у каталога нет. Для сверки достаточно, чтобы сервис мог подтвердить конкретную запись или засвидетельствовать окончательный отказ. Пока исход неизвестен, сохраняем поручение открытым. Для простоты одну операцию здесь восстанавливает один исполнитель за раз. Если несколько исполнителей одновременно прочтут окончательный отказ, каждый сможет отправить A2. Для такого случая потребуется согласовать право на следующую попытку.</p>
