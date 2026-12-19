@@ -1027,6 +1027,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fence-and-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fencing tokens and idempotency keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fencing tokens and idempotency keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R18 and R19. What does K1 actually confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R20. A familiar key from a former owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R21. Who wrote the second row?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1362,6 +1412,56 @@
     <span class="md-ellipsis">
       
         R17. The same request arrives twice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fence-and-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fencing tokens and idempotency keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fencing tokens and idempotency keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R18 and R19. What does K1 actually confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R20. A familiar key from a former owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R21. Who wrote the second row?
       
     </span>
   </a>
@@ -1868,9 +1968,126 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 <p>A strict comparison would also reject W2’s first write in R16. Registration already set the floor to 42. One owner may issue several distinct commands during a lease. To handle redelivery, the catalog can separately store the result under request key CAT-417 and return the original receipt when the parameters match.</p>
 </details>
 <p>The example has one coordinator issuing tokens in order, and workers pass them through unchanged. In a deployed system, check that a coordinator restart cannot reissue an old token and that every write path for FLT-42 consults the same persisted floor. If the external tool ignores the token, passing the number as an argument still leaves you with the <code>lease</code> policy.</p>
+<h2 id="fence-and-key">Fencing tokens and idempotency keys</h2>
+<p>“The catalog accepted revision three. The reply got lost. I’ll send the request again. Which ID should I keep?”</p>
+<p>In <a href="#fence-replay">R17</a> both copies of the request carried token 42. The catalog rejected W1’s late command but accepted W2’s command twice. Now let’s have the catalog return the original receipt whenever it receives the same request again.</p>
+<p>Use the request ID CAT-417 as the <strong>idempotency key</strong>. It stays with the request when ownership changes. Attempt ID A2 is for journal lookups. The token changes with the lease. If the token were part of the key, the next owner would present a new key when trying to recover the old receipt with token 43.</p>
+<p>In the <a href="idempotency.py">example</a>, one client adds revisions to item FLT-42. The client and operation type are fixed. For a given key, the item ID, revision number and unit must match. Keys last for the entire run.</p>
+<h3 id="key-payload">R18 and R19. What does K1 actually confirm?</h3>
+<p>Each run starts with a fresh SQLite database. W2 uses token 42 to submit CAT-417 for revision 3, with the unit set to pieces. The catalog saves K1. The two scenarios diverge from there.</p>
+<ul>
+<li>In R18, W2 repeats the original request.</li>
+<li>In R19, W2 sends revision 4 with the same key. Another copy of the original revision 3 follows.</li>
+</ul>
+<p>Compare three policies. The <code>fenced</code> catalog checks only the token. The <code>key</code> catalog checks the key and parameters. The <code>combined</code> catalog checks both. Predict the reply to W2’s request for revision 4. Can W2 still recover K1 afterward?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the commands from that directory. Python 3.12 and the standard library are enough. The output labels item revisions as <code>v3</code> and <code>v4</code>. The arrow shows the token floor before and after each request.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18
+python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19
+</code></pre></div>
+<details>
+<summary>Check which revision the receipt covers</summary>
+<table>
+<thead>
+<tr>
+<th>After the initial write</th>
+<th>Token only</th>
+<th>Key only</th>
+<th>Both checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R18. Another v3</td>
+<td>New K2</td>
+<td>Replay K1</td>
+<td>Replay K1</td>
+</tr>
+<tr>
+<td>R19. First v4</td>
+<td>New K2</td>
+<td><code>conflict</code></td>
+<td><code>conflict</code></td>
+</tr>
+<tr>
+<td>R19. Then v3</td>
+<td>New K3</td>
+<td>Replay K1</td>
+<td>Replay K1</td>
+</tr>
+</tbody>
+</table>
+<p>Simply looking up CAT-417 and returning K1 could lead the assistant to report that revision four was saved. Open <code>R19.combined.history</code> in the JSON output. Its only row has <code>edition</code> set to 3. On conflict the catalog kept the original row and withheld the receipt for the changed request.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--json
+</code></pre></div>
+<p>If the client really wants to add another revision, start a new request. Automatically switching keys after a <code>conflict</code> could turn a typo in the revision number into a separate write.</p>
+</details>
+<h3 id="key-stale">R20. A familiar key from a former owner</h3>
+<p>After W2’s write, two commands arrive from W1 with token 41. The first repeats CAT-417 exactly. The second carries a new request, CAT-418 for revision 4. Which policy will produce K2? Which will return K1 to the former owner?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R20
+</code></pre></div>
+<details>
+<summary>Check the replies to both commands from W1</summary>
+<p>The <code>key</code> policy returns K1, then creates K2. Both <code>fenced</code> and <code>combined</code> return <code>stale</code> twice. The floor for FLT-42 is already 42. It applies to the new request CAT-418 for the same item as well.</p>
+<p>Our write API withholds even old receipts from former owners. If <code>submit</code> looked up the key first, a replay could bypass the token check.</p>
+</details>
+<p>In <code>submit</code>, <code>body</code> contains JSON with sorted field names. Reordering the fields leaves the comparison unchanged.</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="n">db</span><span class="p">:</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN IMMEDIATE"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">!=</span> <span class="s2">"key"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">advance</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"sku"</span><span class="p">],</span> <span class="n">lease</span><span class="o">.</span><span class="n">token</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"stale"</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">!=</span> <span class="s2">"fenced"</span><span class="p">:</span>
+        <span class="n">sql</span> <span class="o">=</span> <span class="s2">"""SELECT id, payload FROM history</span>
+<span class="s2">                 WHERE operation=?"""</span>
+        <span class="n">prior</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">prior</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">,</span> <span class="n">saved</span> <span class="o">=</span> <span class="n">prior</span>
+            <span class="k">if</span> <span class="n">saved</span> <span class="o">!=</span> <span class="n">body</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"conflict"</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="s2">"replay"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"K</span><span class="si">{</span><span class="n">row</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>A unique index on <code>operation</code> enforces one row per key. Its ID serves as the receipt. With two copies of CAT-417, the first starts a write transaction before the lookup. The second waits and can replay K1 after commit. A failed insert rolls back the floor as well.</p>
+<h3 id="key-handoff">R21. Who wrote the second row?</h3>
+<p>W3 takes over CAT-417 with token 43 and resends revision 3 to recover K1. Then W2’s command for a new request, CAT-418, arrives with token 42. W3 sends the same request with token 43.</p>
+<p>First predict the floor after the catalog returns K1. Then compare <code>R21.key.history</code> with <code>R21.combined.history</code>. Both end at K2. Which field reveals the mistake?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21
+python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--json
+</code></pre></div>
+<p>In <code>R21.combined.events</code>, follow the <code>before</code> and <code>after</code> values on the replay. Was a new row needed to raise the floor?</p>
+<details>
+<summary>Identify the writer of K2</summary>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Key only</th>
+<th>Both checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W3 repeats CAT-417</td>
+<td>Replay K1</td>
+<td>Replay K1, floor 43</td>
+</tr>
+<tr>
+<td>W2 sends CAT-418</td>
+<td>New K2</td>
+<td><code>stale</code></td>
+</tr>
+<tr>
+<td>W3 sends CAT-418</td>
+<td>Replay K2</td>
+<td>New K2</td>
+</tr>
+</tbody>
+</table>
+<p>Look at <code>worker</code> and <code>token</code> on K2. The first policy recorded W2 and 42. The second recorded W3 and 43. Checking only the final revision and the row count would make both results look correct.</p>
+<p>Under <code>combined</code>, leaving <code>with db</code> commits the higher floor even on <code>replay</code> or <code>conflict</code>. We chose this rule for the catalog. K1 still credits W2.</p>
+</details>
 <h2 id="_5">Choosing a recovery strategy</h2>
 <p>If the catalog API supports <strong>idempotent writes</strong>, the client can send the same command using the same key within its validity window. The catalog must record the key and change the data in a single atomic operation. A retry then creates no second row. Recovering receipt K1 also depends on what the service returns. “Already done” contains no row ID. Returning the original result, or allowing a lookup by key, solves that problem. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">How AWS designs idempotent APIs</a></p>
-<p>Our catalog adds a row for every accepted request. Before retrying, workers need to establish what happened to the previous attempt and who may send the next one. The rejection of A1 answers the first question. A successful transition from A1 to A2 in the shared checkpoint answers the second.</p>
+<p>Check how long the service remembers a key. Suppose the catalog drops its replay records after a day and the worker resumes an open task two days later. If the original write cannot be located by request ID, the saved key alone no longer makes a retry safe.</p>
 <p>Try this with your own tool. Stop a worker just after the external write. Which saved facts let the next process present a receipt to the user? What observation gives it grounds to send the command again? If both answers amount to “the conversation history shows an unfinished step,” the checkpoint currently tells you only where to resume the conversation.</p>
 <p>When retries consume task budget, at what point is another model call worth paying for? <a href="../model-cascade/">Chapter 16. Model cascades and task budgets</a></p>
 

@@ -1027,6 +1027,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fence-and-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Токен и ключ идемпотентности
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Токен и ключ идемпотентности">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R18 и R19. Что именно подтвердит K1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R20. Знакомый ключ у прежнего владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R21. Кто записал вторую строку?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1362,6 +1412,56 @@
     <span class="md-ellipsis">
       
         R17. Тот же запрос пришёл дважды
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fence-and-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Токен и ключ идемпотентности
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Токен и ключ идемпотентности">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R18 и R19. Что именно подтвердит K1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-stale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R20. Знакомый ключ у прежнего владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R21. Кто записал вторую строку?
       
     </span>
   </a>
@@ -1868,9 +1968,126 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 <p>Строгое сравнение отвергло бы и первую запись W2 в R16. Порог там уже равен 42 после регистрации. За время одной аренды владелец может выполнить несколько разных команд. Для защиты от повторной доставки каталог может отдельно запоминать результат по ключу поручения CAT-417 и при совпадении параметров возвращать прежнюю квитанцию.</p>
 </details>
 <p>В опыте один координатор последовательно выдаёт номера, а исполнители передают их без изменений. В рабочей системе проверьте, что после перезапуска координатор не выдаст старый номер и что все пути записи для FLT-42 используют один и тот же сохранённый порог. Если внешний инструмент вообще не проверяет токен, передача числа в аргументах оставит вас в варианте <code>lease</code>.</p>
+<h2 id="fence-and-key">Токен и ключ идемпотентности</h2>
+<p>«Каталог принял третью редакцию. Ответ потерялся. Я отправлю ещё раз. Какой номер мне оставить прежним?»</p>
+<p>В <a href="#fence-replay">R17</a> у обеих копий запроса был токен 42. Он позволил отсечь запоздавшую команду W1, но каталог дважды принял команду W2. Теперь договоримся с каталогом, что при повторной доставке одного поручения он вернёт квитанцию первой записи.</p>
+<p><strong>Ключ идемпотентности</strong> — номер поручения CAT-417. Попытку A2 ищем в журнале, а токен меняем при передаче аренды. Если включить токен в ключ, преемник с номером 43 придёт за старой квитанцией с новым ключом.</p>
+<p>В <a href="idempotency.py">примере</a> один клиент добавляет редакции карточки FLT-42. Ключ хранится до конца опыта. При повторе сверяем артикул, номер редакции и единицу измерения.</p>
+<h3 id="key-payload">R18 и R19. Что именно подтвердит K1</h3>
+<p>В начале каждого опыта W2 с токеном 42 отправляет CAT-417, редакцию 3 с единицей «шт.». Каталог сохраняет K1 в новой базе SQLite.</p>
+<ul>
+<li>В R18 W2 повторяет исходный запрос.</li>
+<li>В R19 W2 под тем же ключом присылает редакцию 4. Затем снова приходит исходная редакция 3.</li>
+</ul>
+<p>В <code>fenced</code> каталог проверяет токен, в <code>key</code> — ключ и параметры, в <code>combined</code> — и то и другое. Что получит W2 на редакцию 4? Сможет ли он потом восстановить K1?</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите пример из этой папки на Python 3.12. В выводе <code>v3</code> и <code>v4</code> обозначают редакции, стрелка показывает изменение порога токена.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проверить, к какой редакции относится квитанция</summary>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Только токен</th>
+<th>Только ключ</th>
+<th>Обе проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R18. Снова v3</td>
+<td>Новая K2</td>
+<td>Возврат K1</td>
+<td>Возврат K1</td>
+</tr>
+<tr>
+<td>R19. Сначала v4</td>
+<td>Новая K2</td>
+<td><code>conflict</code></td>
+<td><code>conflict</code></td>
+</tr>
+<tr>
+<td>R19. Затем v3</td>
+<td>Новая K3</td>
+<td>Возврат K1</td>
+<td>Возврат K1</td>
+</tr>
+</tbody>
+</table>
+<p>Если вернуть K1 по одному лишь ключу CAT-417, помощник может ошибочно подтвердить запись четвёртой редакции. Проверьте <code>R19.combined.history</code> в JSON. Там одна строка с <code>edition</code> равным 3. После конфликта исходная запись сохранилась.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--json
+</code></pre></div>
+<p>Если клиент действительно поручил добавить следующую редакцию, заведите новое поручение. Автоматически менять ключ после <code>conflict</code> опасно. Опечатка в номере редакции тогда превратится в отдельную запись.</p>
+</details>
+<h3 id="key-stale">R20. Знакомый ключ у прежнего владельца</h3>
+<p>После записи W2 до каталога дошли две команды от W1 с токеном 41. Первая в точности повторяет CAT-417. Вторая касается нового поручения CAT-418 на редакцию 4. У какого из трёх вариантов появится K2? Какой вернёт прежнему владельцу K1?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R20<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить ответы на обе команды W1</summary>
+<p>Вариант <code>key</code> вернёт K1, затем создаст K2. Варианты <code>fenced</code> и <code>combined</code> дважды ответят <code>stale</code>. Порог по FLT-42 уже равен 42. Он действует и для нового поручения CAT-418 на ту же карточку.</p>
+<p>Мы решили, что через команду записи прежний владелец не может получить даже старую квитанцию. Поэтому <code>submit</code> проверяет токен первым. При обратном порядке знакомый ключ позволил бы пропустить проверку токена.</p>
+</details>
+<p>В вариантах с ключом уникальный индекс по <code>operation</code> допускает одну строку на поручение. В ней лежат параметры, а её номер служит квитанцией. В <code>submit</code> переменная <code>body</code> содержит JSON с отсортированными именами полей, поэтому перестановка полей в запросе не вызовет конфликт.</p>
+<p>Проследите за двумя копиями CAT-417. Команда <code>BEGIN IMMEDIATE</code> начинает транзакцию записи до поиска по ключу. Пока первая копия обрабатывается, вторая ждёт. Если первая транзакция зафиксирует K1, вторая найдёт её. Если вставка сорвётся, вместе с ней откатится изменение порога.</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="n">db</span><span class="p">:</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN IMMEDIATE"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">!=</span> <span class="s2">"key"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">advance</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"sku"</span><span class="p">],</span> <span class="n">lease</span><span class="o">.</span><span class="n">token</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"stale"</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">!=</span> <span class="s2">"fenced"</span><span class="p">:</span>
+        <span class="n">sql</span> <span class="o">=</span> <span class="s2">"""SELECT id, payload FROM history</span>
+<span class="s2">                 WHERE operation=?"""</span>
+        <span class="n">prior</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">prior</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">,</span> <span class="n">saved</span> <span class="o">=</span> <span class="n">prior</span>
+            <span class="k">if</span> <span class="n">saved</span> <span class="o">!=</span> <span class="n">body</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"conflict"</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="s2">"replay"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"K</span><span class="si">{</span><span class="n">row</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<h3 id="key-handoff">R21. Кто записал вторую строку?</h3>
+<p>Поручение CAT-417 переходит к W3 с токеном 43. W3 повторяет редакцию 3, чтобы восстановить K1. Затем до каталога доходит команда W2 с токеном 42 по новому поручению CAT-418. Следом W3 отправляет то же поручение с токеном 43.</p>
+<p>Сначала решите, каким станет порог после возврата K1. Затем сравните <code>R21.key.history</code> и <code>R21.combined.history</code>. Обе истории заканчиваются на K2. Какое поле покажет ошибку?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Установить автора K2</summary>
+<table>
+<thead>
+<tr>
+<th>Событие</th>
+<th>Только ключ</th>
+<th>Обе проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W3 повторяет CAT-417</td>
+<td>Возврат K1</td>
+<td>Возврат K1, порог 43</td>
+</tr>
+<tr>
+<td>W2 присылает CAT-418</td>
+<td>Новая K2</td>
+<td><code>stale</code></td>
+</tr>
+<tr>
+<td>W3 присылает CAT-418</td>
+<td>Возврат K2</td>
+<td>Новая K2</td>
+</tr>
+</tbody>
+</table>
+<p>В строке K2 посмотрите на <code>worker</code> и <code>token</code>. В первом случае там W2 и 42, во втором — W3 и 43. Если проверять только итоговую редакцию и число строк, оба результата покажутся правильными.</p>
+<p>В <code>R21.combined.events</code> сравните <code>before</code> и <code>after</code> при возврате K1. Понадобилась ли новая строка для повышения порога?</p>
+<p>В <code>combined</code> выход из <code>with db</code> фиксирует новый порог даже при возврате квитанции или ответе <code>conflict</code>. Так мы определили правила каталога. Автором K1 остаётся W2.</p>
+</details>
 <h2 id="_5">Как выбрать способ восстановления</h2>
 <p>Если API каталога поддерживает <strong>идемпотентную запись</strong>, клиент может повторно послать ту же команду с тем же ключом в пределах срока его действия. Каталог должен связать сохранение ключа и изменение данных одной атомарной операцией. Повтор тогда не создаст вторую строку. Чтобы ещё и восстановить квитанцию K1, нужно знать, что вернёт сервис. Одни слова «уже выполнено» не содержат номера записи. Подойдёт возврат исходного результата либо возможность получить его по ключу. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Как AWS проектирует идемпотентные API</a></p>
-<p>В нашем каталоге каждая принятая команда добавляет строку. Перед повтором нужно выяснить судьбу предыдущей попытки, а затем определить, кому поручена следующая. Отказ по A1 отвечает на первый вопрос. Успешный переход от A1 к A2 в общей контрольной точке отвечает на второй.</p>
+<p>Уточните, как долго сервис помнит ключ. Допустим, каталог удаляет сведения о повторах через сутки, а исполнитель возвращается к открытой задаче через два дня. Если исходную запись нельзя найти по номеру поручения, одного сохранённого ключа уже недостаточно для безопасного повтора.</p>
 <p>Проверьте это рассуждение на своём инструменте. Остановите исполнителя сразу после внешней записи. Какие сохранённые сведения позволят следующему процессу предъявить пользователю квитанцию? Какое наблюдение даст ему право отправить команду ещё раз? Если ответ в обоих случаях «у нас в истории диалога шаг не завершён», контрольная точка пока отвечает лишь на вопрос, откуда продолжить разговор.</p>
 <p>Если повтор расходует бюджет задачи, в какой момент стоит оплатить ещё один вызов модели? <a href="../model-cascade/">Глава 16. Каскад моделей и бюджет задачи</a></p>
 
