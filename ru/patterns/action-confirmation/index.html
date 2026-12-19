@@ -953,6 +953,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#offer-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент подтвердил вовремя. Успел ли исполнитель?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент подтвердил вовремя. Успел ли исполнитель?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B18. От какого события отсчитать десять минут
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Одна секунда на границе срока
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B19. Вторая карточка и старое нажатие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b21-1015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B21. В 10:15 исполнитель пришёл повторно
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1272,6 +1333,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#offer-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Клиент подтвердил вовремя. Успел ли исполнитель?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Клиент подтвердил вовремя. Успел ли исполнитель?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B18. От какого события отсчитать десять минут
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Одна секунда на границе срока
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B19. Вторая карточка и старое нажатие
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b21-1015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B21. В 10:15 исполнитель пришёл повторно
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1579,6 +1701,119 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>Для B14 можно было бы предложить кнопку «Перенести на 15 октября с доплатой до 500 ₽ включительно». Тогда клиент задаёт верхнюю границу и 300 ₽ укладываются в неё. Чтобы так поступить, нужно заранее показать это условие и сохранить лимит вместе с решением. Заменив в коде <code>!=</code> на <code>&gt;</code> при прежнем тексте кнопки, мы молча изменили бы смысл согласия.</p>
 </details>
 <p>Программа меняет только локальную копию брони. Деньги не списываются. В журнале можно проверить, какую доплату записал исполнитель и на какое решение он сослался.</p>
+<h2 id="offer-expiry">Клиент подтвердил вовремя. Успел ли исполнитель?</h2>
+<p>В 10:00 сервис показал владельцу BR-204 новую карточку.</p>
+<blockquote>
+<p><strong>Q4. Перенести бронь с 12 на 15 октября за 500 ₽</strong></p>
+<p>Перенос нужно выполнить до 10:10. Если к этому времени бронь останется на 12 октября, мы спросим вас ещё раз.</p>
+</blockquote>
+<p>В 10:08 клиент нажал кнопку. Сервис принял подтверждение M7 и поставил задачу в очередь. Исполнитель вернулся к ней в 10:15. Место на 15 октября по-прежнему свободно, <a href="#price-change">доплата</a> осталась прежней. В реестре всё те же 12 октября и версия 7.</p>
+<p>Коллега посмотрел на часы. «Семь минут с момента подтверждения. У нас ещё три минуты в запасе». Какую дату вы ожидаете увидеть в календаре после попытки переноса?</p>
+<h3 id="b18">B18. От какого события отсчитать десять минут</h3>
+<p>В этой службе нужно <strong>выполнить перенос за десять минут с момента показа карточки</strong>. В 10:10:00 предложение уже истекло. При нажатии в 10:08:00 оставалось две минуты. В другой службе правила могут позволять принять заказ до 10:10 и выполнить его позже. Сначала прочитайте обещание, которое увидел клиент.</p>
+<p>Оба исполнителя принимают только своевременное подтверждение. Ветвь <code>reuse</code> считает, что после этого можно дождаться своей очереди и записать перенос. Ветвь <code>reconfirm</code> ещё раз проверяет срок в момент записи. Если время вышло, помощник показывает новую карточку. В примере считаем, что место и тариф по-прежнему доступны.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="expiry.py">пример с очередью</a> из каталога архива. Нужен Python 3.12 со стандартной библиотекой. Часы в программе учебные, ждать пятнадцать минут не придётся.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>Первый запуск останавливается сразу после попытки записи. Во втором видно, что помощник предложит дальше. Сначала найдите в каждой ветви последнюю строку с версией брони. Затем проверьте, каким предложением исполнитель обосновал перенос.</p>
+<details>
+<summary>Сверить время, дату и основание записи</summary>
+<p>У <code>reuse</code> в журнале есть строка <code>Q4 · M7 · 10:15:00 · до 10:10:00</code>. Клиент действительно нажал кнопку вовремя, но исполнитель опоздал на пять минут. Бронь уже перенесена на 15 октября, версия 8.</p>
+<p>У <code>reconfirm</code> первая попытка заканчивается со статусом <code>expired</code>. Исполнитель больше не может использовать M7. В календаре осталось 12 октября, версия 7. В 10:15 можно показать Q5 со сроком до 10:25.</p>
+<blockquote>
+<p>Перенести бронь до 10:10 мы не успели. За вами осталось 12 октября. Перенести на 15 октября за те же 500 ₽? Если не успеем до 10:25, мы снова запросим подтверждение.</p>
+</blockquote>
+<p>Если клиент промолчит, Q5 останется без подтверждения. Когда он откроет диалог, дата в календаре по-прежнему будет 12 октября.</p>
+</details>
+<h3 id="_10">Одна секунда на границе срока</h3>
+<p>Предскажите результат для двух соседних моментов. Сервис пытается записать перенос в 10:09:59 в B16 и в 10:10:00 в B17. Сравните эти случаи с B18. Во всех трёх M7 принято ровно в 10:08.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Первая попытка</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B16 · 10:09:59</td>
+<td>15-е по Q4</td>
+<td>15-е по Q4</td>
+</tr>
+<tr>
+<td>B17 · 10:10:00</td>
+<td>15-е по Q4</td>
+<td>12-е, показана Q5</td>
+</tr>
+<tr>
+<td>B18 · 10:15:00</td>
+<td>15-е по Q4</td>
+<td>12-е, показана Q5</td>
+</tr>
+</tbody>
+</table>
+<p>В <code>TimedSession.offer</code> срок записывается в карточку один раз. При подтверждении он попадает в её сохранённую копию <code>binding</code>. Вот начало метода <code>TimedSession.apply</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">==</span> <span class="s2">"open"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">][</span><span class="s2">"expires_at"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">deadline_policy</span> <span class="o">==</span> <span class="s2">"reconfirm"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">now</span> <span class="o">&gt;=</span> <span class="n">deadline</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expire</span><span class="p">()</span>
+</code></pre></div>
+<p>Замените мысленно <code>&gt;=</code> на <code>&gt;</code>. B16 и B18 дадут прежний результат. Только B17 обнаружит, что исполнитель получил лишнюю секунду. Если при каждом запуске прибавлять десять минут к текущему времени, карточка никогда не истечёт.</p>
+<p>В примере сервис бронирования проверяет срок и записывает перенос за один шаг. Если часы сверяет только помощник перед отправкой команды, он не учитывает время в очереди. Передайте сервису номер предложения, чтобы при записи он проверил исходный срок по своим часам.</p>
+<h3 id="b19">B19. Вторая карточка и старое нажатие</h3>
+<p>В 10:15:30, когда уже показана Q5, приходит ещё одна копия M7. В 10:16 клиент подтверждает Q5 сообщением M8. Через секунду исполнитель пробует записать перенос. Что должно произойти с каждой из двух реплик?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Проверить, какое нажатие попало в журнал</summary>
+<p>В ветви <code>reconfirm</code> найдите в <code>trace</code> второе появление M7. В 10:15:30 до окончания Q5 ещё девять с половиной минут. Сравните два поля этой строки. Сейчас открыта Q5 (<code>proposal</code>), а клиент ответил на Q4 (<code>reply_to</code>). Отсюда статус <code>wrong_proposal</code>.</p>
+<p>В JSON время отсчитывается в секундах от 10:00. Сравните поля единственной записи в <code>writes</code> у каждой стратегии.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Карточка и нажатие</td>
+<td>Q4 и M7</td>
+<td>Q5 и M8</td>
+</tr>
+<tr>
+<td>Подтвердили, <code>confirmed_at</code></td>
+<td>480</td>
+<td>960</td>
+</tr>
+<tr>
+<td>Записали, <code>applied_at</code></td>
+<td>900</td>
+<td>961</td>
+</tr>
+<tr>
+<td>Срок, <code>expires_at</code></td>
+<td>600</td>
+<td>1500</td>
+</tr>
+</tbody>
+</table>
+<p>В календаре у обоих исполнителей 15 октября с доплатой 500 ₽. Запись должна появиться не раньше согласия и строго до конца срока. В первой ветви проверка <code>480 ≤ 900 &lt; 600</code> проваливается на втором сравнении. Во второй выполняется <code>960 ≤ 961 &lt; 1500</code>.</p>
+</details>
+<p>В B20 клиент отклоняет Q5. В ветви <code>reconfirm</code> предложение закрыто, переносов нет. Ветвь <code>reuse</code> выполнила перенос по Q4, поэтому Q5 клиенту даже не показали.</p>
+<h3 id="b21-1015">B21. В 10:15 исполнитель пришёл повторно</h3>
+<p>Изменим одну деталь. Первый перенос уже записан в 10:09:59. В 10:15 исполнитель снова получает ту же задачу. Должен ли он просить клиента подтвердить перенос ещё раз?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B21<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>Обе ветви вернут <code>duplicate</code>. В журнале останется один перенос по Q4 и M7, версия брони останется восьмой. Для записи в 10:09:59 согласие действовало. Истечение срока через секунду не отменило уже выполненную операцию.</p>
+<p>Здесь исполнитель помнит, что перенос завершён. Это видно и в коде выше. Проверка срока касается только открытого предложения. Если перенос выполнен, <a href="#session-apply"><code>Session.apply</code></a> распознаёт повтор. Пока сеанс живёт в памяти, отличить B21 от B18 легко.</p>
 <p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
 
 

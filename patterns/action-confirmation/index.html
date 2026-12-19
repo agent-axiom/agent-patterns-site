@@ -953,6 +953,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#offer-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer confirmed in time. Did the executor act in time?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer confirmed in time. Did the executor act in time?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b18-when-do-the-ten-minutes-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B18. When do the ten minutes start?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-second-at-the-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One second at the deadline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b19-a-second-card-and-an-old-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B19. A second card and an old click
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b21-the-executor-returns-at-1015-for-a-second-attempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B21. The executor returns at 10:15 for a second attempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1272,6 +1333,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#offer-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The customer confirmed in time. Did the executor act in time?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The customer confirmed in time. Did the executor act in time?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b18-when-do-the-ten-minutes-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B18. When do the ten minutes start?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-second-at-the-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One second at the deadline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b19-a-second-card-and-an-old-click" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B19. A second card and an old click
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b21-the-executor-returns-at-1015-for-a-second-attempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B21. The executor returns at 10:15 for a second attempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1579,6 +1701,119 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>In B14, “Move to October 15 for up to ₽500” would allow ₽300. The customer must see that ceiling upfront and the decision must preserve it. Changing <code>!=</code> to <code>&gt;</code> while keeping the original button label would silently change what the customer agreed to.</p>
 </details>
 <p>The local simulation records the fee and its approval. No money changes hands.</p>
+<h2 id="offer-expiry">The customer confirmed in time. Did the executor act in time?</h2>
+<p>At 10:00 the booking service shows the owner of BR-204 a new card.</p>
+<blockquote>
+<p><strong>Q4. Move the booking from October 12 to October 15 for ₽500</strong></p>
+<p>We must complete the move before 10:10. If the booking is still on October 12 at that point, we’ll ask you again.</p>
+</blockquote>
+<p>At 10:08 the customer clicks the button. The service accepts confirmation M7 and queues the task. The executor picks it up at 10:15. October 15 is still available, the <a href="#price-change">fee</a> is unchanged and the booking still shows October 12 at version 7.</p>
+<p>A colleague checks the clock. “It’s been seven minutes since the customer confirmed. We still have three minutes left.” What date do you expect the calendar to show after the attempt?</p>
+<h3 id="b18-when-do-the-ten-minutes-start">B18. When do the ten minutes start?</h3>
+<p>This service gives the executor <strong>ten minutes from the time the card appears to complete the move</strong>. At 10:10:00 the offer has expired. When the customer clicked at 10:08:00, only two minutes remained. Another service might allow an order accepted before 10:10 to be filled later. Start with the promise the customer saw.</p>
+<p>Both executors require the customer to confirm in time. The <code>reuse</code> policy assumes the task can then wait in the queue until the executor is ready to write. The <code>reconfirm</code> policy checks the deadline again at the write. If the offer has expired, the assistant displays a new card. We assume the slot and fee remain available throughout.</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="expiry.py">queue example</a> from that directory. Python 3.12 and the standard library are enough. The program simulates the clock, so you won’t have to wait fifteen minutes.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--first
+python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18
+</code></pre></div>
+<p>The first run stops immediately after the write attempt. The second shows what the assistant offers next. Find the last line showing the booking version under each policy. Then check which offer the executor cited for the move.</p>
+<details>
+<summary>Check the time, the date and the authority for the write</summary>
+<p>Under <code>reuse</code> the log shows <code>Q4 · M7 · 10:15:00 · until 10:10:00</code>. The customer clicked in time, but the executor was five minutes late. The booking has already moved to October 15 at version 8.</p>
+<p>Under <code>reconfirm</code> the first attempt returns <code>expired</code>. The executor clears the approval for Q4. The calendar still shows October 12 at version 7. At 10:15 the assistant can show Q5 with a new deadline of 10:25.</p>
+<blockquote>
+<p>We missed the 10:10 deadline. Your booking is still for October 12. Moving to October 15 still costs ₽500. If you confirm, we must complete the move before 10:25. Shall we go ahead?</p>
+</blockquote>
+<p>If the customer stays silent, Q5 remains unconfirmed. When they return to the conversation, the calendar will still show October 12.</p>
+</details>
+<h3 id="one-second-at-the-deadline">One second at the deadline</h3>
+<p>Predict what happens at two adjacent instants. The service attempts the write at 10:09:59 in B16 and at 10:10:00 in B17. Compare both with B18. All three received M7 at exactly 10:08.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>First attempt</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B16 · 10:09:59</td>
+<td>Oct 15 on Q4</td>
+<td>Oct 15 on Q4</td>
+</tr>
+<tr>
+<td>B17 · 10:10:00</td>
+<td>Oct 15 on Q4</td>
+<td>Oct 12, Q5 shown</td>
+</tr>
+<tr>
+<td>B18 · 10:15:00</td>
+<td>Oct 15 on Q4</td>
+<td>Oct 12, Q5 shown</td>
+</tr>
+</tbody>
+</table>
+<p><code>TimedSession.offer</code> sets the deadline once when it creates the card. Confirmation preserves that deadline in the saved copy, <code>binding</code>. Here is the start of <code>TimedSession.apply</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">==</span> <span class="s2">"open"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">][</span><span class="s2">"expires_at"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">deadline_policy</span> <span class="o">==</span> <span class="s2">"reconfirm"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">now</span> <span class="o">&gt;=</span> <span class="n">deadline</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expire</span><span class="p">()</span>
+</code></pre></div>
+<p>Imagine changing <code>&gt;=</code> to <code>&gt;</code>. B16 and B18 would give the same results as before. Only B17 would expose the extra second. If each run instead adds ten minutes to the current time, the old card will never expire.</p>
+<p>In the example the booking service owns the clock and performs the check and the write in one step. If the assistant checks the time before sending a command and the service queues it, the command can still sit in that queue. Pass the offer ID to the service so it can check the original deadline against its own clock when it writes.</p>
+<h3 id="b19-a-second-card-and-an-old-click">B19. A second card and an old click</h3>
+<p>At 10:15:30, with Q5 already on screen, another copy of M7 arrives. At 10:16 the customer confirms Q5 with M8. One second later the executor attempts the move. What should happen to each message?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19
+python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Find the click that authorized the write</summary>
+<p>Under <code>reconfirm</code>, find the second occurrence of M7 in <code>trace</code>. At 10:15:30, Q5 has nine and a half minutes left. Compare two fields in this row. The open card is Q5 (<code>proposal</code>), but the customer clicked Q4 (<code>reply_to</code>). That explains the <code>wrong_proposal</code> result.</p>
+<p>The JSON output measures time in seconds since 10:00. Compare the single entry in <code>writes</code> under each policy.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card and click</td>
+<td>Q4 and M7</td>
+<td>Q5 and M8</td>
+</tr>
+<tr>
+<td>Confirmation, <code>confirmed_at</code></td>
+<td>480</td>
+<td>960</td>
+</tr>
+<tr>
+<td>Write, <code>applied_at</code></td>
+<td>900</td>
+<td>961</td>
+</tr>
+<tr>
+<td>Deadline, <code>expires_at</code></td>
+<td>600</td>
+<td>1500</td>
+</tr>
+</tbody>
+</table>
+<p>The customer sees October 15 and a ₽500 fee in both cases. Check that the write occurred at or after confirmation and strictly before the deadline. The first entry gives <code>480 ≤ 900 &lt; 600</code>. The last comparison fails. The second entry satisfies <code>960 ≤ 961 &lt; 1500</code>.</p>
+</details>
+<p>In B20 the customer declines Q5. Under <code>reconfirm</code> the offer closes without a move. Under <code>reuse</code> the executor completed the move on Q4, so the customer never saw Q5.</p>
+<h3 id="b21-the-executor-returns-at-1015-for-a-second-attempt">B21. The executor returns at 10:15 for a second attempt</h3>
+<p>Change one detail. The executor already recorded the move at 10:09:59. At 10:15 it receives the same task again. Should it ask the customer to confirm again?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B21
+</code></pre></div>
+<p>Both policies return <code>duplicate</code>. The log still contains a single move on Q4 and M7. The booking stays at version 8. Approval was valid at 10:09:59. Expiry one second later does not undo a completed operation.</p>
+<p>Here the executor remembers completing the move. Look back at the code. The deadline check applies only to an open offer. Once the move is complete, <a href="#session-apply"><code>Session.apply</code></a> recognizes the retry. While the session lives in memory, B21 is easy to distinguish from B18.</p>
 <p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
 
 
