@@ -1126,6 +1126,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cascade-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Five messages before dispatch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Five messages before dispatch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shift-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a rule first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review your shift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change one decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1495,6 +1545,56 @@
     <span class="md-ellipsis">
       
         What if we hold the reserve until the last message?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cascade-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Five messages before dispatch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Five messages before dispatch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shift-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a rule first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review your shift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change one decision
       
     </span>
   </a>
@@ -2054,6 +2154,75 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 <p>The reserve reduced losses in 72 sequences, tied in 24 and increased losses in 24. Try to account for the ties. When Q5 arrives second, both policies give it the last call. The other four requests can occupy the remaining positions in 24 ways. That accounts for every tie in this exercise.</p>
 <p>The replies to these five requests stayed fixed across all permutations. On your own data, keep the actual arrival order across several shifts. Choose a threshold and release point on earlier shifts, then test them on later ones.</p>
 <p>Compare the counts of errors fixed and introduced, the fraction of correct commands and the cost per correct parse. FrugalGPT also lets an intermediate result guide the choice of the next model. At the start of this chapter, a field check explained the decision to escalate. In a stream, keep the estimated benefit, arrival position and remaining budget as well. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
+<h2 id="cascade-exercise">Final exercise. Five messages before dispatch</h2>
+<p>You’re in charge of a new shift. The warehouse will receive five commands, one per message. You have 15 units to spend. Set aside one unit per message for the first read. That leaves enough for two calls to the expensive model at 5 units each. Your goal is to <strong>minimize the loss from incorrect commands</strong> within budget. You can leave money unspent.</p>
+<h3 id="shift-rule">Choose a rule first</h3>
+<p>All drafts have passed the mandatory checks. At this stage you see the same information as the program allocating the calls. You get counts from ten similar requests and the cost of a mistake on the current order. The messages, both models’ replies and the references become available after the shift. All data are synthetic.</p>
+<p>Write down your rule before the first request arrives. You could pay for a second read whenever the score is positive. You could reserve the last call until the fourth message, making an exception for scores of 2 points or more. You can also set your own threshold. In that case, decide up front whether to lower it as the shift ends.</p>
+<p><a href="experiment.zip">Download the chapter archive</a> and unpack it. Run the <a href="exercise.py">exercise</a> from that folder with Python 3.12. No model access is needed.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+</code></pre></div>
+<p>Choose which policy will suggest actions. Enter <code>1</code> for immediate spending or <code>2</code> for a reserve. To follow your own rule, choose either and enter your decisions manually.</p>
+<p>Requests S1–S5 arrive one at a time. For example, <code>+4 / -1</code> means the second call helped four times and hurt once on ten similar requests. If an error costs 2 points, the score is (4 − 1) / 10 × 2 = 0.6 points.</p>
+<ul>
+<li><code>1</code> buys a second read and accepts its result.</li>
+<li><code>0</code> keeps the compact model’s answer.</li>
+<li><code>Enter</code> accepts the suggestion based on the calls you have left.</li>
+</ul>
+<p>Each decision is final. Once the calls run out, the program fills in zeros for the remaining messages. At the end it displays your five-digit code and pauses. Add up the scores of the requests you selected. How many points do you expect to save compared with the compact model alone? Write down your forecast and press <code>Enter</code>.</p>
+<h3 id="shift-review">Review your shift</h3>
+<p>Find the row labeled “yours” and compare it with “compact.” Then inspect the commands for each message. Which paid call changed the outcome? Which order would you handle differently? If you spent both calls, identify the one you’d give up.</p>
+<details>
+<summary>Check the costs and explain the gap between forecast and outcome</summary>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Code</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Spend</th>
+<th style="text-align: right;">Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compact only</td>
+<td><code>00000</code></td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td><code>11000</code></td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Reserve</td>
+<td><code>10100</code></td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
+<p>Both policies spend the first expensive call on S1. The customer asks about delivery. Both models return <code>check</code>. Five units bought confirmation of an already correct command.</p>
+<p>The paths diverge at S2. An immediate second read replaces <code>set 12</code> with <code>set 7</code> and saves 4 points. The reserve policy passes on S2 with a score of 1.6 and picks S3 at 2.4. The customer asked to add three boxes of four packs each. The second model replaces the correct <code>add 12</code> with <code>add 4</code>. That costs 8 points.</p>
+<p>With a reserve, we expected to save 0.6 + 2.4 = 3 points. The actual saving was 16 − 24 = −8. To explain that negative result to the operator, show them the two commands for S3.</p>
+</details>
+<h3 id="shift-replay">Change one decision</h3>
+<p>Replay your choices with <code>--picks</code> and your own code. Then move one call to another request. If you have funds left, you can simply add a call. Predict how the spend, number of correct commands and loss will change. These two runs show how to move the second call from S2 to S4.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span class="w"> </span><span class="m">11000</span>
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span class="w"> </span><span class="m">10010</span>
+</code></pre></div>
+<details>
+<summary>Check the trade and find the limit of what the cascade can fix</summary>
+<p>In S4 the customer cited Z-4188 as an example and asked to remove five packs from their own order, Z-4104. The expensive model corrects the order number, preventing a 9-point loss. Giving up the second read on S2 brings back a 4-point error. Loss drops from 12 to 7. Both runs deliver three correct commands for 15 units, or 5 per correct parse. Both accuracy and cost per correct parse hide the benefit of the trade.</p>
+<p>Try <code>01010</code>. That fixes S2 and S4. One mistake remains, costing 3 points. In S5 both models propose <code>set 13</code> instead of <code>remove 3</code>. The results coincide while the order holds 16 packs. If the quantity rises to 20 before execution, the customer expects 17. Replaying the second model’s stored reply won’t fix this error.</p>
+</details>
+<p>Finish with a one-sentence rule for the next shift. State what you’d have to observe to buy a second read and when you’d save the money. Can you apply that rule before seeing later messages or the correct answers? Picking the best pair after seeing the references shows what was achievable on this shift. Evaluating a policy takes a fresh one.</p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
 

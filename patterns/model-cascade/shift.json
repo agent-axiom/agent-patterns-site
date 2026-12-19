@@ -1,0 +1,37 @@
+{
+  "S1": {
+    "ru": "Когда привезут 6 упаковок из Z-4101? Состав заказа не меняйте.",
+    "en": "When will the 6 packs in Z-4101 arrive? Leave the order unchanged.",
+    "compact":  {"order":"Z-4101","action":"check","qty":null},
+    "large":    {"order":"Z-4101","action":"check","qty":null},
+    "expected": {"order":"Z-4101","action":"check","qty":null}
+  },
+  "S2": {
+    "ru": "По Z-4102 я просил 12 упаковок. Поправка. Оставьте всего 7.",
+    "en": "I asked for 12 packs on Z-4102. Correction. Leave just 7 in total.",
+    "compact":  {"order":"Z-4102","action":"set","qty":12},
+    "large":    {"order":"Z-4102","action":"set","qty":7},
+    "expected": {"order":"Z-4102","action":"set","qty":7}
+  },
+  "S3": {
+    "ru": "Добавьте к Z-4103 ещё три короба по 4 упаковки в каждом.",
+    "en": "Add three more boxes of 4 packs each to Z-4103.",
+    "compact":  {"order":"Z-4103","action":"add","qty":12},
+    "large":    {"order":"Z-4103","action":"add","qty":4},
+    "expected": {"order":"Z-4103","action":"add","qty":12}
+  },
+  "S4": {
+    "ru": "Z-4188 был в примере. Снимите 5 упаковок с моего заказа Z-4104.",
+    "en": "Z-4188 was in the example. Remove 5 packs from my order Z-4104.",
+    "compact":  {"order":"Z-4188","action":"remove","qty":5},
+    "large":    {"order":"Z-4104","action":"remove","qty":5},
+    "expected": {"order":"Z-4104","action":"remove","qty":5}
+  },
+  "S5": {
+    "ru": "Сейчас в Z-4105 16 упаковок. Уберите три, остальное оставьте.",
+    "en": "Z-4105 currently has 16 packs. Remove three and leave the rest.",
+    "compact":  {"order":"Z-4105","action":"set","qty":13},
+    "large":    {"order":"Z-4105","action":"set","qty":13},
+    "expected": {"order":"Z-4105","action":"remove","qty":3}
+  }
+}
