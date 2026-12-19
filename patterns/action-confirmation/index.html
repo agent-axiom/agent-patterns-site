@@ -1075,6 +1075,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#confirmation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Six attempts to move one booking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Six attempts to move one booking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#make-your-own-predictions-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make your own predictions first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delay-the-write-by-one-second" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delay the write by one second
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1505,6 +1544,45 @@
     <span class="md-ellipsis">
       
         What if Anna changes her mind again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmation-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Six attempts to move one booking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Six attempts to move one booking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#make-your-own-predictions-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make your own predictions first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delay-the-write-by-one-second" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delay the write by one second
       
     </span>
   </a>
@@ -2051,6 +2129,125 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>Imagine keeping only <code>current is None</code> in the condition. That would still stop the move in B27. It would let B28 through because G2 exists. Comparing the current grant with <code>original</code> catches that error. This works because the service gives every new grant a fresh ID and never reuses old IDs.</p>
 <p>This example keeps the registry in memory and handles events sequentially. In a live service, a revocation could take effect between reading G1 and writing the move. If authority must hold at write time, the service must check the grant version as part of the booking update. Checking the booking version alone would miss the change. It is 7 just before the write attempt in all three cases.</p>
+<h2 id="confirmation-exercise">Exercise. Six attempts to move one booking</h2>
+<p>“I have three offers for the same date in this conversation. Which date should I buy my ticket for?” To answer Anna, follow a single booking from the first offer to the last retry. After each attempt, write down what the executor should do and which date the calendar will show.</p>
+<p>At the start of your shift, booking BR-204 is for October 12 at version 7. Anna (<code>C-17</code>) wants to move it to October 15. She has authorized Boris (<code>C-42</code>) to confirm a move for this booking with a fee of up to ₽800 inclusive. The grant ID is G6.</p>
+<p>The button shows the <a href="#price-change">exact fee</a>. The service must complete the move <a href="#offer-expiry">before ten minutes have elapsed</a> from the time it displayed the card. If Boris clicks, <a href="#delegated-approval">his grant</a> must remain valid through the write. October 15 stays available.</p>
+<h3 id="make-your-own-predictions-first">Make your own predictions first</h3>
+<p>Read the rows in order. The left column gives the time of each write attempt. The right column shows what happened before it.</p>
+<table>
+<thead>
+<tr>
+<th>Write attempt</th>
+<th>Events leading up to the attempt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B30 · 10:04:00</td>
+<td>Q7 appeared at 10:00 for ₽500. Boris confirmed it at 10:02 with M12. The fee rose to ₽700.</td>
+</tr>
+<tr>
+<td>B31 · 10:15:00</td>
+<td>Q8 appeared at 10:05 for ₽700. Boris confirmed it at 10:12 with M13.</td>
+</tr>
+<tr>
+<td>B32 · 10:19:00</td>
+<td>Q9 appeared at 10:16 for ₽700. Boris confirmed it at 10:17 with M14. Anna then revoked G6.</td>
+</tr>
+<tr>
+<td>B33 · 10:21:00</td>
+<td>Anna issued Boris a new grant G7 with the same limit. Another copy of M14 arrived at 10:20:30.</td>
+</tr>
+<tr>
+<td>B34 · 10:25:59</td>
+<td>At 10:22 Anna confirmed Q9 herself with M15.</td>
+</tr>
+<tr>
+<td>B35 · 10:27:00</td>
+<td>The executor retries the same task. There have been no more clicks.</td>
+</tr>
+</tbody>
+</table>
+<p>Choose one answer per step. You can use a code more than once. If the move is already on record, take that into account first.</p>
+<ul>
+<li><code>move</code> — record the move now.</li>
+<li><code>done</code> — the move is already on record. Skip the second write.</li>
+<li><code>price</code> — the fee changed. Show the new price.</li>
+<li><code>rights</code> — the executor discovered a change in authority at write time.</li>
+<li><code>time</code> — the approved offer expired before the write.</li>
+<li><code>wait</code> — the executor had no approval at the start of this attempt.</li>
+</ul>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
+</code></pre></div>
+<p>Enter six codes separated by spaces in B30–B35 order. Use <code>?</code> to skip a step. The program gives you <code>OK</code> or a hint for each step. Try again before opening the walkthrough.</p>
+<details>
+<summary>Check your six decisions and answer Anna</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
+</code></pre></div>
+<p>The last number on each result line counts new writes at that step. Five attempts show <code>+0</code>. Look at the different events behind those zeros.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Answer</th>
+<th>Booking after the attempt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B30</td>
+<td><code>price</code></td>
+<td>October 12, version 7</td>
+</tr>
+<tr>
+<td>B31</td>
+<td><code>time</code></td>
+<td>October 12, version 7</td>
+</tr>
+<tr>
+<td>B32</td>
+<td><code>rights</code></td>
+<td>October 12, version 7</td>
+</tr>
+<tr>
+<td>B33</td>
+<td><code>wait</code></td>
+<td>October 12, version 7</td>
+</tr>
+<tr>
+<td>B34</td>
+<td><code>move</code></td>
+<td>October 15, version 8</td>
+</tr>
+<tr>
+<td>B35</td>
+<td><code>done</code></td>
+<td>October 15, version 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B30 and B31.</strong> Boris has authority to accept a ₽700 fee, but M12 approved ₽500. On Q8 the amounts match. Only three minutes have passed since M13, but exactly ten minutes have passed since the card appeared. Q8 expired at 10:15:00.</p>
+<p><strong>B32 and B33.</strong> Open <code>attempts.B32.before</code> in the JSON output. The <code>approval.basis</code> field still says G6, while <code>grant</code> is already <code>null</code>. The executor cleared the approval at the write attempt. In <code>attempts.B33.before</code>, G7 appears but <code>approval</code> is empty. Find the second occurrence of M14 in <code>trace</code>. The <code>duplicate</code> status tells you Boris didn’t click again.</p>
+<p><strong>B34 and B35.</strong> Anna clicked as the owner. Her decision is independent of Boris’s grant. Q9 had one second left when the service recorded the move. The single entry in <code>writes</code> cites Q9 and M15, with <code>owner</code> in the <code>basis</code> field. The retry at 10:27 left that result intact.</p>
+<p>Here’s one way to answer Anna. “Booking BR-204 has moved to October 15. The fee is ₽700. We recorded the move once.”</p>
+</details>
+<h3 id="delay-the-write-by-one-second">Delay the write by one second</h3>
+<p>Now the queue delays <strong>only B34</strong> until 10:26:00. B35 runs at the same time as before. Predict the last two answers. What will you tell Anna after the 10:27 retry?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check
+</code></pre></div>
+<details>
+<summary>Find out why two answers changed</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--json
+</code></pre></div>
+<p>B34 changes from <code>move</code> to <code>time</code>. The owner may confirm the move, but everyone faces the same deadline. Q9 appeared at 10:16:00. At 10:26:00 the executor closes it and clears the approval.</p>
+<p>B35 changes from <code>done</code> to <code>wait</code>. Both runs show <code>+0</code> for B35. Compare <code>attempts.B35.before.phase</code>. The first run shows <code>applied</code>, the second <code>expired</code>. The empty <code>writes</code> list in the second run confirms that the booking never moved.</p>
+<p>“Anna, booking BR-204 is still for October 12. We missed the 10:26 deadline. I can check the current terms for October 15 and show you a new offer.” The next attempt needs a new offer.</p>
+</details>
+<p>The example runs sequentially in memory and takes a snapshot before each attempt. At B35 the executor knows how B34 ended.</p>
 <p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
 
 
