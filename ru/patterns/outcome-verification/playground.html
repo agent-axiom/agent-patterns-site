@@ -19,13 +19,14 @@
     label { display:block; font-weight:650; }
     select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
     :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.9rem; margin:.75rem 0; }
     .panel { min-width:0; padding:1rem 1.15rem; background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
-    .panel:nth-child(2) { border-top-color:#487765; }
+    .panel:nth-child(2) { border-top-color:#426889; }
+    .panel:nth-child(3) { border-top-color:#487765; }
     .hint { color:#425d60; font-size:.92rem; }
     .facts { margin:.65rem 0 .15rem; }
     .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
-    dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    dd { margin:0 0 0 .5rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
     .verdict { font-size:1.55rem; margin:.65rem 0 .25rem; }
     .bad { color:#8a3525; } .good { color:#24583e; }
     blockquote { margin:.65rem 0; padding:.55rem .85rem; border-inline-start:3px solid #9aaca3; background:white; white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -49,7 +50,7 @@
 <header>
   <a id="back" href="./">← Глава 17. Проверка результата и повторяемость</a>
   <h1>Можно ли верить ответу «Готово»?</h1>
-  <p>Оцените одну серию попыток дважды. Один проверяющий читает реплику помощника. Второй открывает реестр заказов после выполнения команд.</p>
+  <p>Сравните три проверки на одних и тех же попытках. Что ответил помощник? Появилась ли новая строка по поручению? Верно ли оформлен заказ?</p>
 </header>
 <noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
 <p id="loading" role="status">Загружаем заказы и сохранённые попытки…</p>
@@ -58,8 +59,9 @@
     <h2 id="outcomes">Итог по серии</h2>
     <div class="controls">
       <div><label for="k">Сколько первых попыток учесть у каждого заказа</label><select id="k"></select></div>
-      <div><label for="control">Команды в попытке O1 № 2</label><select id="control">
-        <option value="">Сохранённые команды модели</option><option value="missed-save">Учебная подмена — удалить сохранение</option>
+      <div><label for="control">Условия попытки O1 № 2</label><select id="control">
+        <option value="">Сохранённые команды модели</option><option value="missed-save">Пропустить сохранение</option>
+        <option value="stored-six">В реестре 6 вместо 7</option>
       </select></div>
     </div>
     <p id="coverage" class="hint"></p>
@@ -75,6 +77,7 @@
     </div>
     <blockquote id="request"></blockquote>
     <p id="mutation" class="note" hidden>В этой попытке включена учебная подмена. Из команд удалено сохранение заказа. Реплика помощника осталась прежней.</p>
+    <p id="quantityEdit" class="note" hidden>Учебная подмена. После сохранения в новой строке поставили 6 вместо 7. Команды, черновик и реплика остались прежними.</p>
     <div id="details" class="grid"></div>
     <h3>Команды и состояние</h3>
     <ol id="commands"></ol>

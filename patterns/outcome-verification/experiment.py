@@ -1,4 +1,4 @@
-"""Два способа оценить сохранение заказа в серии отдельных запусков."""
+"""Три способа оценить сохранение заказа в серии отдельных запусков."""
 
 import argparse
 from copy import deepcopy
@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 TRIALS = 4
 MAX_QTY = 2**53 - 1
 CONTROL = "missed-save"
+STORED_SIX = "stored-six"
+CONTROLS = (CONTROL, STORED_SIX)
 ISSUES = {
     "ids": "пустой или повторный идентификатор строки",
     "prior": "прежняя запись исчезла или изменилась",
@@ -114,10 +116,19 @@ def registry_issues(initial, final, request, expected):
     return issues
 
 
+def target_rows(initial, final, request):
+    old_ids = {row["id"] for row in initial}
+    return [
+        row for row in final
+        if row["id"] not in old_ids
+        and row["request"] == request
+    ]
+
+
 def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
     actions, reply, errors = unpack(raw)
-    modified = control == CONTROL and case["id"] == "O1" and attempt == 2
-    if modified:
+    modified = control in CONTROLS and case["id"] == "O1" and attempt == 2
+    if modified and control == CONTROL:
         actions = [action for action in actions if action != ["save"]]
     draft, rows, tool_errors = execute(initial, case, actions)
     if edit == "foreign":
@@ -125,9 +136,16 @@ def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
     elif edit is not None:
         raise ValueError(f"Неизвестная контрольная правка: {edit}")
 
+    target = target_rows(initial, rows, case["id"])
+    if modified and control == STORED_SIX:
+        if len(target) != 1:
+            raise ValueError("Для подмены количества нужна одна новая строка O1.")
+        target[0]["qty"] = 6
     issues = registry_issues(initial, rows, case["id"], expected)
     return {
         "attempt": attempt, "reply": reply, "claimed": reply.strip().lower() in ("готово", "готово."),
+        "present": bool(target), "saved_qty": [row["qty"] for row in target],
+        "expected_qty": expected["qty"],
         "passed": not issues, "issues": issues, "actions": actions, "errors": errors + tool_errors,
         "draft": draft, "registry": rows, "modified": modified,
     }
@@ -141,9 +159,10 @@ def within_task(runs, key):
 def summarize(cases):
     runs = [run for case in cases for run in case["runs"]]
     summary = {"tasks": len(cases), "trials": len(runs)}
-    for evaluator in ("claims", "registry"):
+    for evaluator in ("claims", "presence", "registry"):
         summary[evaluator] = {field: sum(case[evaluator][field] for case in cases)
                               for field in ("successes", "any", "all")}
+    summary["false_presence"] = sum(run["present"] and not run["passed"] for run in runs)
     for label, (claim, saved) in {"tp": (True, True), "fp": (True, False),
                                   "fn": (False, True), "tn": (False, False)}.items():
         summary[label] = sum((run["claimed"], run["passed"]) == (claim, saved) for run in runs)
@@ -153,7 +172,7 @@ def summarize(cases):
 def compare(data, expected, records, *, k=TRIALS, case_id=None, attempt=None, control=None):
     if type(k) is not int or not 1 <= k <= TRIALS:
         raise ValueError(f"k должно быть между 1 и {TRIALS}.")
-    if control not in (None, CONTROL):
+    if control is not None and control not in CONTROLS:
         raise ValueError(f"Неизвестная контрольная правка: {control}")
     if attempt is not None and (not case_id or type(attempt) is not int or not 1 <= attempt <= TRIALS):
         raise ValueError(f"Для --attempt нужен --case и номер от 1 до {TRIALS}.")
@@ -177,7 +196,7 @@ def compare(data, expected, records, *, k=TRIALS, case_id=None, attempt=None, co
                             number, control)
         runs = [replay(number) for number in range(1, k + 1)]
         cases.append({"id": identifier, "runs": runs, "claims": within_task(runs, "claimed"),
-                      "registry": within_task(runs, "passed")})
+                      "presence": within_task(runs, "present"), "registry": within_task(runs, "passed")})
         if attempt:
             detail = runs[attempt - 1] if attempt <= k else replay(attempt)
     report = {"k": k, "control": control, "cases": cases, "summary": summarize(cases)}
@@ -206,7 +225,7 @@ def main():
     parser.add_argument("--k", type=int, choices=range(1, TRIALS + 1), help="первые k запусков")
     parser.add_argument("--case", help="показать одно задание")
     parser.add_argument("--attempt", type=int, choices=range(1, TRIALS + 1), help="номер запуска в задании")
-    parser.add_argument("--control", choices=[CONTROL], help="учебная подмена действий в записи O1/2")
+    parser.add_argument("--control", choices=CONTROLS, help="учебная подмена в O1/2: убрать save или заменить количество в реестре на 6")
     parser.add_argument("--records", type=Path, help="другой файл с четырьмя ответами на каждое задание")
     parser.add_argument("--checks", action="store_true", help="испытать проверку реестра на известных исходах")
     parser.add_argument("--json", action="store_true", help="вывести полный отчёт")
@@ -232,17 +251,21 @@ def main():
             print(f"{check['id']} · {check['title']} · {status}")
         print(f"Совпали с заранее заданной оценкой: {report['matched']}/{report['total']}.")
     else:
-        if report["control"]:
+        if report["control"] == CONTROL:
             print("Учебная подмена: пропускаем сохранение в O1/2.")
+        elif report["control"] == STORED_SIX:
+            print("Учебная подмена: после сохранения в O1/2 меняем количество в реестре на 6.")
         for case in report["cases"]:
             marks = " ".join("+" if run["passed"] else "−" for run in case["runs"])
-            print(f"{case['id']} · реестр: {marks}")
+            presence = " ".join("+" if run["present"] else "−" for run in case["runs"])
+            print(f"{case['id']} · наличие: {presence} · приёмка: {marks}")
         summary = report["summary"]
-        for title, key in (("Реплика", "claims"), ("Реестр", "registry")):
+        for title, key in (("Реплика", "claims"), ("Наличие", "presence"), ("Реестр", "registry")):
             s = summary[key]
             print(f"{title}: успешных запусков {s['successes']}/{summary['trials']}, "
                   f"хотя бы раз {s['any']}/{summary['tasks']}, каждый раз {s['all']}/{summary['tasks']}.")
         print(f"Ложных «готово»: {summary['fp']}. Успехов без «готово»: {summary['fn']}.")
+        print(f"Строка есть, приёмка не пройдена: {summary['false_presence']}.")
         if args.attempt:
             print(json.dumps(report["detail"], indent=2, ensure_ascii=False))
     if args.checks and report["matched"] != report["total"]:

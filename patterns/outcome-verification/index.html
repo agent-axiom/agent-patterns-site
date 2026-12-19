@@ -933,6 +933,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The row exists. How many packs will the warehouse ship?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The row exists. How many packs will the warehouse ship?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quantity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did we find in the register?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantity-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why do two runs each have seven passes?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1074,6 +1113,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The row exists. How many packs will the warehouse ship?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The row exists. How many packs will the warehouse ship?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quantity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did we find in the register?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantity-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why do two runs each have seven passes?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1128,7 +1206,7 @@
 </tr>
 </tbody>
 </table>
-<p>The first evaluator accepts only the agreed reply <code>Готово</code> (“Done”), case-insensitively and with an optional period. The text <code>Не готово</code> (“Not done”) contains the same letters and promises no success. The narrow rule suits our protocol because the expected reply format was specified in advance. The second evaluator gets the initial and final register states, the request ID, and the expected fields. The reference is stored separately from the assistant's instructions.</p>
+<p>The first evaluator accepts only the agreed reply <code>Готово</code> (“Done”), case-insensitively and with an optional period. The text <code>Не готово</code> (“Not done”) contains the same letters and promises no success. The narrow rule suits our protocol because the expected reply format was specified in advance. The presence check looks for a new row for the request. The full acceptance check gets the initial and final register states, the request ID, and the expected fields. The reference is stored separately from the assistant's instructions.</p>
 <p>In the example tool, two commands change the draft while a third writes a snapshot to the register. Both sequences below therefore submit the same order.</p>
 <div class="highlight"><pre><span></span><code>qty 7 → date 2027-03-22 → save
 date 2027-03-22 → qty 7 → save
@@ -1240,7 +1318,13 @@ date 2027-03-22 → qty 7 → save
 <td style="text-align: right;">3 of 3</td>
 </tr>
 <tr>
-<td>By the saved register row</td>
+<td>By the presence of a new row for the request</td>
+<td style="text-align: right;">12 of 12</td>
+<td style="text-align: right;">3 of 3</td>
+<td style="text-align: right;">3 of 3</td>
+</tr>
+<tr>
+<td>By full order acceptance</td>
 <td style="text-align: right;">8 of 12</td>
 <td style="text-align: right;">2 of 3</td>
 <td style="text-align: right;">2 of 3</td>
@@ -1251,14 +1335,110 @@ date 2027-03-22 → qty 7 → save
 <p>Now change one event with a known outcome. Remove <code>save</code> only from <strong>the second O1 attempt</strong>. The original model response is preserved alongside it. The new order for seven packs remains in the draft. The three other O1 attempts still pass. The O1 sequence is <strong>yes, no, yes, yes</strong>.</p>
 <p>Across three requests, <strong>7 of 12 attempts</strong> now pass. <strong>Two of three</strong> requests, O1 and O2, still succeed at least once. Only <strong>one of three</strong>, O2, succeeds all four times. Set <code>k = 1</code> in the simulator and the substitution does not yet enter the summary. Switch to <code>k = 2</code> and see which column changes even though the second reply again says “Done.” <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Compare the first two attempts</a></p>
 <p>For order handling, “at least once” answers whether the assistant could solve each task given multiple opportunities. Each individual customer gets one run. Resending in a live system can create a second order. This is why every attempt in the experiment starts with its own initial register. <a href="../checkpoint-resume/">Chapter 15</a> covers safe retries after a real write.</p>
+<h2 id="quantity">The row exists. How many packs will the warehouse ship?</h2>
+<p>On the second attempt for O1, support sees “Done” and a new row ID, N1. The customer asked for seven packs. An employee finds <code>qty 7</code> in the command log, along with <code>save</code>. Can they now promise the customer seven packs?</p>
+<p>Change just one field. First, execute the recorded commands as given. Then, in a copy of the register, change the quantity in N1 from seven to six. Keep the reply, commands, draft and reference intact. Assume the warehouse picks the order from the register.</p>
+<h3 id="quantity-check">What did we find in the register?</h3>
+<p>A minimal check asks whether at least one new row appeared for this request. The <code>target_rows</code> function in the <a href="experiment.py">example code</a> selects those rows. The first condition excludes existing rows. The second connects each new row to the customer’s request.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">target_rows</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="n">final</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="n">old_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">initial</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">final</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">old_ids</span>
+        <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="o">==</span> <span class="n">request</span>
+    <span class="p">]</span>
+</code></pre></div>
+<p>The presence check returns <code>bool(target)</code>, where <code>target</code> is the resulting list. One row is enough. Looking up the item code PK-04 alone would also find E1, the previous order for nine packs. That row survives even if we remove <code>save</code>. This is why we need the request ID even for the presence check.</p>
+<p>For order acceptance we’ll use <code>registry_issues</code> again. Both checks inspect the same register after execution. The second also gets the expected fields from <code>expected.json</code>. The task specifies seven packs before the run begins. If we took the expected quantity from N1 itself, any substitution would pass.</p>
+<p>Before opening the walkthrough, fill in three columns. Does O1 have a new row? How many packs will the warehouse see on the new order? Can we accept the result? Compare the original attempt, the missing save and the row with six packs.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=stored-six">Open O1 with six packs in the register</a>. Switch between the scenarios for the second attempt. In each one, compare the final draft with row N1.</p>
+<details>
+<summary>Check all three states of the same order</summary>
+<table>
+<thead>
+<tr>
+<th>O1, attempt 2</th>
+<th>Row present</th>
+<th style="text-align: right;">Qty in N1</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>Yes</td>
+<td style="text-align: right;">7</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Without <code>save</code></td>
+<td>No</td>
+<td style="text-align: right;">—</td>
+<td><code>target_count</code></td>
+</tr>
+<tr>
+<td>After substitution</td>
+<td>Yes</td>
+<td style="text-align: right;">6</td>
+<td><code>fields</code></td>
+</tr>
+</tbody>
+</table>
+<p>All three drafts contain seven packs. The dash means there is no new order. Replacing it with zero would erase the distinction between a missing row and a recorded quantity.</p>
+<p>In the last row the item and date match the request. A quantity mismatch alone triggers <code>fields</code>. Look for <code>present: true</code>, <code>saved_qty: [6]</code> and <code>expected_qty: 7</code> in the detailed Python report below. Listing all saved quantities prevents the evaluator from silently picking the first row if the order was saved twice.</p>
+</details>
+<h3 id="quantity-series">Why do two runs each have seven passes?</h3>
+<p><a href="experiment.zip">Download the archive</a>, unpack it and run these commands from that folder with Python 3. Each run covers all 12 attempts. The final command changes only the copy of the O1 row in the second attempt. The recorded model replies on disk stay intact.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>missed-save
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>stored-six
+</code></pre></div>
+<p>How many times will the presence check give credit for an order that fails acceptance? Try to explain the difference between the last two runs before opening the table.</p>
+<details>
+<summary>Check the series and account for the discrepancies</summary>
+<table>
+<thead>
+<tr>
+<th>Series</th>
+<th style="text-align: right;">Row present</th>
+<th style="text-align: right;">Order accepted</th>
+<th style="text-align: right;">False passes by presence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>O1 without <code>save</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>O1 with 6 saved</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>O3 accounts for all four discrepancies in the original series. Open <a href="playground.html?case=O3&amp;attempt=3&amp;k=4">attempt 3</a>. Four cartons have seven packs left in each. The warehouse should see an order for 28, but the register says 30. The row exists and the date is correct. The quantity is two packs too high. This is an unmodified run.</p>
+<p>Without <code>save</code>, both checks reject the second attempt on O1. With six packs saved, only the full check rejects it. The number of accepted orders stays the same, but support needs to take different actions.</p>
+</details>
+<p>If no new row appears, first find out whether the write completed and whether it’s visible yet. If the quantities differ, give the employee the request ID, row ID and both quantities. Here that’s “O1, N1, ordered 7, saved 6.” Repeating the original <code>save</code> adds another row. The first one with six packs remains.</p>
 <h2 id="_4">Run the experiment</h2>
 <p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual saved row. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span><span class="w"> </span>--control<span class="w"> </span>missed-save
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--control<span class="w"> </span>stored-six<span class="w"> </span>--json
 </code></pre></div>
-<p>The first command verifies the eight controls. The next two compare the historical series with the missed-save run. The last shows which commands and rows explain the discrepancy on O1.</p>
+<p>The first command verifies the eight controls. The next two show the commands and rows for attempt 2 on O1, first without a save and then with the quantity changed in the register. In each JSON report, find the section called <code>detail</code>.</p>
 <p>You can invoke outcome verification independently of the model and the worker. Try changing the order of the rows in a correct register, then reduce seven packs to six. In both cases the evaluator receives only the two states and the expected fields.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">registry_issues</span>
 

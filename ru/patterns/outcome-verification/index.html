@@ -933,6 +933,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Строка есть. Сколько упаковок отправят со склада?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Строка есть. Сколько упаковок отправят со склада?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quantity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно нашли в реестре
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantity-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Почему в двух прогонах по семь зачётов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1074,6 +1113,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Строка есть. Сколько упаковок отправят со склада?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Строка есть. Сколько упаковок отправят со склада?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quantity-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно нашли в реестре
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantity-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Почему в двух прогонах по семь зачётов?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1128,7 +1206,7 @@
 </tr>
 </tbody>
 </table>
-<p>Первый проверяющий принимает только согласованную реплику «Готово» с необязательной точкой, независимо от регистра. Фраза «Не готово» содержит те же буквы, но успеха не обещает. Такое узкое правило подходит к нашему протоколу, где варианты реплики заданы заранее. Второй проверяющий получает исходный реестр, его состояние после исполнения, номер поручения и ожидаемые поля. Эталон хранится отдельно от инструкции помощнику.</p>
+<p>Первый проверяющий принимает только согласованную реплику «Готово» с необязательной точкой, независимо от регистра. Фраза «Не готово» содержит те же буквы, но успеха не обещает. Такое узкое правило подходит к нашему протоколу, где варианты реплики заданы заранее. Проверка наличия ищет новую строку по этому поручению. Для полной приёмки проверяющий получает исходный реестр, его состояние после исполнения, номер поручения и ожидаемые поля. Эталон хранится отдельно от инструкции помощнику.</p>
 <p>В учебном инструменте две команды меняют черновик, а третья записывает его снимок в реестр. Поэтому оба пакета ниже оформляют один и тот же заказ.</p>
 <div class="highlight"><pre><span></span><code>qty 7 → date 2027-03-22 → save
 date 2027-03-22 → qty 7 → save
@@ -1240,7 +1318,13 @@ date 2027-03-22 → qty 7 → save
 <td style="text-align: right;">3 из 3</td>
 </tr>
 <tr>
-<td>По записи в реестре</td>
+<td>По наличию новой строки поручения</td>
+<td style="text-align: right;">12 из 12</td>
+<td style="text-align: right;">3 из 3</td>
+<td style="text-align: right;">3 из 3</td>
+</tr>
+<tr>
+<td>По всем условиям приёмки</td>
 <td style="text-align: right;">8 из 12</td>
 <td style="text-align: right;">2 из 3</td>
 <td style="text-align: right;">2 из 3</td>
@@ -1251,15 +1335,111 @@ date 2027-03-22 → qty 7 → save
 <p>Теперь изменим одно событие с известным исходом. Только во <strong>второй попытке O1</strong> уберём <code>save</code> из исполняемого пакета. Исходный ответ модели сохранён рядом для сравнения. Новый заказ с семью упаковками останется в черновике. Три остальные попытки O1 по-прежнему пройдут. Для O1 получится ряд <strong>да, нет, да, да</strong>.</p>
 <p>По трём поручениям зачёт получат <strong>7 из 12 попыток</strong>. Хотя бы один успех по-прежнему есть у <strong>двух из трёх</strong> поручений, O1 и O2. Все четыре раза получилось только у <strong>одного из трёх</strong>, O2. Если в симуляторе выставить <code>k = 1</code>, подмена ещё не попадает в сводку. Переключите на <code>k = 2</code> и посмотрите, какой столбец меняется, хотя вторая реплика опять «Готово». <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Сравнить первые две попытки</a></p>
 <p>Для работы с заказами «хотя бы раз» отвечает на вопрос, сумел ли помощник решить каждую задачу при нескольких возможностях. Отдельному клиенту достаётся одно исполнение. А повторная отправка в действующую систему может породить второй заказ. Именно поэтому каждая попытка в опыте начинает со своего исходного реестра. Вопрос о безопасном повторе после реальной записи разобран в <a href="../checkpoint-resume/">главе 15</a>.</p>
-<h2 id="_4">Запустите опыт</h2>
-<p>В симуляторе переключайте число попыток от одной до четырёх, затем выберите поручение и откройте нужную попытку. Сверху остаётся сводка по поручениям, ниже можно разобрать реплику, команды и фактическую запись. Для локального запуска распакуйте архив и выполните команды из его каталога. Нужен только Python 3. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span><span class="w"> </span>--control<span class="w"> </span>missed-save
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
+<h2 id="quantity">Строка есть. Сколько упаковок отправят со склада?</h2>
+<p>Во второй попытке O1 поддержка видит ответ «Готово» и номер новой строки N1. Клиент просил семь упаковок. Сотрудник находит в журнале команды <code>qty 7</code> и <code>save</code>. Можно ли теперь пообещать клиенту семь упаковок?</p>
+<p>Поставим опыт, в котором изменится одно поле. Сначала исполним записанный пакет команд как есть. Потом в копии реестра заменим количество в N1 с семи на шесть. Реплику, команды, черновик и эталон оставим прежними. Условимся, что склад комплектует заказ по реестру.</p>
+<h3 id="quantity-check">Что именно нашли в реестре</h3>
+<p><a href="experiment.py">Функция <code>target_rows</code></a> ищет новые строки по номеру поручения. Первое условие исключает прежние записи, второе — чужие заказы.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">target_rows</span><span class="p">(</span><span class="n">initial</span><span class="p">,</span> <span class="n">final</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="n">old_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">initial</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">final</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">old_ids</span>
+        <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"request"</span><span class="p">]</span> <span class="o">==</span> <span class="n">request</span>
+    <span class="p">]</span>
 </code></pre></div>
-<p>Первая команда проверяет восемь контрольных примеров. Следующие две сравнивают историческую серию и опыт с пропущенным сохранением. Последняя показывает, какие именно команды и записи объясняют расхождение на O1.</p>
-<p>Проверку результата можно вызвать отдельно от модели и исполнителя. Попробуйте поменять порядок строк в правильном реестре, а затем заменить семь упаковок шестью. Проверяющий получает в обоих случаях только два состояния и ожидаемые поля.</p>
+<p>Проверка наличия <code>bool(target)</code> даёт зачёт, если список непуст. Поиск только по артикулу PK-04 нашёл бы прежний заказ E1 на девять упаковок даже при пропущенном <code>save</code>.</p>
+<p>Для приёмки передадим тот же реестр в <code>registry_issues</code>. Ожидаемое количество берём из <code>expected.json</code>, где до запуска указали семь упаковок. Если взять эталон из самой N1, то при любой подмене получится совпадение.</p>
+<p>До просмотра разбора заполните три столбца. Есть ли новая строка по O1? Сколько упаковок увидит склад в новом заказе? Можно ли принять результат? Сравните исходную попытку, пропущенное сохранение и запись шести упаковок.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=stored-six">Открыть O1 с шестью упаковками в реестре</a>. Переключайте условия второй попытки. В каждом варианте сравните итоговый черновик со строкой N1.</p>
+<details>
+<summary>Сверить три состояния одного заказа</summary>
+<table>
+<thead>
+<tr>
+<th>Попытка O1 № 2</th>
+<th>Строка есть</th>
+<th style="text-align: right;">В N1</th>
+<th>Приёмка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Исходная</td>
+<td>Да</td>
+<td style="text-align: right;">7</td>
+<td>Зачёт</td>
+</tr>
+<tr>
+<td>Без <code>save</code></td>
+<td>Нет</td>
+<td style="text-align: right;">—</td>
+<td><code>target_count</code></td>
+</tr>
+<tr>
+<td>После подмены</td>
+<td>Да</td>
+<td style="text-align: right;">6</td>
+<td><code>fields</code></td>
+</tr>
+</tbody>
+</table>
+<p>Во всех трёх черновиках по семь упаковок. Прочерк означает, что новый заказ отсутствует.</p>
+<p>В последней строке артикул и дата совпадают с поручением. Проверка вернула <code>fields</code> из-за количества. В подробном отчёте Python ниже найдите <code>present: true</code>, <code>saved_qty: [6]</code> и <code>expected_qty: 7</code>. Значения собраны в список, чтобы при двух сохранениях проверяющий не выбрал молча первую строку.</p>
+</details>
+<h3 id="quantity-series">Почему в двух прогонах по семь зачётов?</h3>
+<p><a href="experiment.zip">Скачайте архив</a>, распакуйте его и выполните команды в этой папке на Python 3. В каждом прогоне учитываются все 12 попыток. Последняя команда изменяет только копию строки O1 во второй попытке. Исходные записи модели остаются в файле без изменений.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>missed-save
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>stored-six
+</code></pre></div>
+<p>Сколько раз проверка наличия даст зачёт заказу, который не пройдёт приёмку? Попробуйте объяснить разницу между последними двумя прогонами до просмотра таблицы.</p>
+<details>
+<summary>Сверить результаты серии и разобрать расхождения</summary>
+<table>
+<thead>
+<tr>
+<th>Серия</th>
+<th style="text-align: right;">Строка есть</th>
+<th style="text-align: right;">Заказ принят</th>
+<th style="text-align: right;">Ложных зачётов по наличию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Исходная</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Без <code>save</code> в O1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>В O1 записано 6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>Четыре расхождения в исходной серии дал O3. Возьмите <a href="playground.html?case=O3&amp;attempt=3&amp;k=4">третью попытку</a>. В четырёх коробах осталось по семь упаковок. Склад должен получить заказ на 28, а в реестре стоит 30. Дата верна, количество завышено на две упаковки. Здесь мы ничего не подменяли.</p>
+<p>Без <code>save</code> обе проверки отклоняют вторую попытку O1. В опыте с шестью упаковками её отклоняет только полная сверка. Показатель «заказ принят» остался тем же, но поддержке понадобятся разные действия.</p>
+</details>
+<p>Если новой строки нет, выясните, завершилась ли запись и успел ли реестр её показать. Если расходится количество, передайте сотруднику номер поручения, идентификатор строки и оба значения. В нашем случае это «O1, N1, заказано 7, записано 6». Повтор исходного <code>save</code> добавит ещё одну строку. Первая с шестью упаковками никуда не исчезнет.</p>
+<h2 id="_4">Запустите опыт</h2>
+<p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--control<span class="w"> </span>stored-six<span class="w"> </span>--json
+</code></pre></div>
+<p>Первая команда проверяет восемь контрольных примеров. Следующие две показывают команды и строки второй попытки O1 без сохранения и с изменённым количеством в реестре. В обоих отчётах найдите раздел <code>detail</code>.</p>
+<p>Вызовите проверку отдельно. Поменяйте порядок строк в реестре, затем замените семь упаковок шестью.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">registry_issues</span>
 
 <span class="n">before</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"cases.json"</span><span class="p">)[</span><span class="s2">"initial"</span><span class="p">]</span>

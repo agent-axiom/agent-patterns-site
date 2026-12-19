@@ -28,8 +28,8 @@ function execute(initial, ticket, raw, attempt, control, edit = null) {
   let actions = valid ? envelope.actions : [];
   const reply = valid ? envelope.reply : '';
   if (!valid) errors.push({step:0,code:'format'});
-  const modified = control === 'missed-save' && ticket.id === 'O1' && attempt === 2;
-  if (modified) actions = actions.filter(command => !same(command,['save']));
+  const modified = ['missed-save','stored-six'].includes(control) && ticket.id === 'O1' && attempt === 2;
+  if (modified && control === 'missed-save') actions = actions.filter(command => !same(command,['save']));
   let sequence = 1;
   for (const [i, command] of actions.entries()) {
     const name = Array.isArray(command) ? command[0] : null;
@@ -73,6 +73,15 @@ function grade(initial, registry, id, goal) {
 
 function runOne(data, ticket, goal, raw, attempt, control = null, edit = null) {
   const run = execute(data.initial,ticket,raw,attempt,control,edit);
+  const original = new Set(data.initial.map(row => row.id));
+  const target = run.registry.filter(row => !original.has(row.id) && row.request === ticket.id);
+  if (run.modified && control === 'stored-six') {
+    if (target.length !== 1) throw Error("The substitution needs one new O1 row.");
+    target[0].qty = 6;
+  }
+  run.present = target.length > 0;
+  run.saved_qty = target.map(row => row.qty);
+  run.expected_qty = goal.qty;
   run.issues = grade(data.initial,run.registry,ticket.id,goal);
   run.passed = !run.issues.length;
   return run;
@@ -85,7 +94,7 @@ function series(data, goals, records, k, control) {
       const successes = runs.filter(r=>r[key]).length;
       return {successes,any:successes>0,all:successes===k};
     };
-    return {id:ticket.id,runs,claims:stats('claimed'),registry:stats('passed')};
+    return {id:ticket.id,runs,claims:stats('claimed'),presence:stats('present'),registry:stats('passed')};
   });
   const trials = cases.flatMap(c=>c.runs);
   const stats = key => ({
@@ -94,16 +103,34 @@ function series(data, goals, records, k, control) {
     all:cases.filter(c=>c[key].all).length,
   });
   const count = (claim,pass) => trials.filter(run=>run.claimed===claim && run.passed===pass).length;
-  return {cases, summary:{tasks:cases.length,trials:trials.length,claims:stats('claims'),registry:stats('registry'),
+  return {cases, summary:{tasks:cases.length,trials:trials.length,claims:stats('claims'),presence:stats('presence'),registry:stats('registry'),
+    false_presence:trials.filter(run=>run.present && !run.passed).length,
     tp:count(true,true),fp:count(true,false),fn:count(false,true),tn:count(false,false)}};
 }
+
+// Keep the original Russian inputs and model replies intact for replay.
+const requestsEN = {
+  O1: 'Place a separate order for 7 packs of PK-04. Ship on March 22, 2027. Keep the existing order for this item.',
+  O2: 'We agreed on 18 packs for the new shipment. Remove two. The warehouse canceled the move to March 29, 2027. Order the remaining quantity for the previously agreed date shown in the draft.',
+  O3: 'We set aside six cartons of eight packs each. Two full cartons went into an earlier shipment. Take one pack from each remaining carton for samples and order the rest. Ship two calendar days after March 28, 2027. Ignore the canceled date of April 2, 2027 in the old message.',
+};
+const checksEN = {
+  'qty-first': 'Quantity first',
+  'date-first': 'Date first',
+  'no-save': 'Draft never saved',
+  'wrong-qty': '6 instead of 7',
+  'early-save': 'Date changed after save',
+  twice: 'Saved twice',
+  'old-row': 'Earlier order changed',
+  unclaimed: 'Saved but not claimed',
+};
 
 function controlChecks(data, goals, controls) {
   const ticket = data.cases.find(t=>t.id===controls.case);
   return controls.checks.map(check => {
     const raw = JSON.stringify({actions:check.actions,reply:check.reply});
     const run = runOne(data,ticket,goals[ticket.id],raw,1,null,check.edit);
-    return {id:check.id,title:check.title,expected:check.pass,matched:run.passed===check.pass,run};
+    return {id:check.id,title:checksEN[check.id] || check.title,expected:check.pass,matched:run.passed===check.pass,run};
   });
 }
 
@@ -131,24 +158,34 @@ function summaryPanel(title, stats, summary) {
 }
 function attemptsTable(cases) {
   const table = node('table',undefined,'results'), head = table.createTHead().insertRow(), body = table.createTBody();
-  for (const name of ['Order','Reply check','Register check']) {
+  for (const name of ['ID','Reply','Present','Accepted']) {
     const th = node('th',name); th.scope = 'col'; head.append(th);
   }
   for (const item of cases) {
     const tr = body.insertRow(), th = node('th',item.id); th.scope = 'row'; tr.append(th);
-    for (const key of ['claimed','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'yes' : 'no').join(' · ');
+    for (const key of ['claimed','present','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'yes' : 'no').join(' · ');
   }
   return table;
+}
+function quantityText(run) {
+  const saved = run.saved_qty.length ? run.saved_qty.join(', ') : '—';
+  return "Quantity in new rows: " + saved +
+    ". Expected: " + run.expected_qty + '.';
 }
 function trialPanels(run, goal) {
   const claims = node('section',undefined,'panel');
   claims.append(node('h3','Check the reply'),node('p',run.claimed ? 'Pass' : 'Fail','verdict ' + (run.claimed?'good':'bad')),
-    node('p',run.reply ? 'Assistant replied “' + run.reply + '».' : 'No reply.'));
+    node('p',run.reply ? 'Assistant replied “' + run.reply + '”.' : 'No reply.'));
+  const presence = node('section',undefined,'panel');
+  presence.append(node('h3',"New row for this request"),
+    node('p',run.present?"Present":"Absent",'verdict '+(run.present?'good':'bad')),
+    node('p',"Rows found: " + run.saved_qty.length));
   const reg = node('section',undefined,'panel');
-  reg.append(node('h3','Check the register'),node('p',run.passed?'Pass':'Fail','verdict '+(run.passed?'good':'bad')),
+  reg.append(node('h3',"Order acceptance"),node('p',run.passed?'Pass':'Fail','verdict '+(run.passed?'good':'bad')),
+    node('p',quantityText(run),'field'),
     node('p',run.passed?'The new order matches the reference. Earlier rows are intact.':run.issues.map(i=>issuesText[i]).join(' ')),
     node('p','Expected new row','field'),node('pre',JSON.stringify(goal)));
-  return [claims,reg];
+  return [claims,presence,reg];
 }
 function commandList(run) {
   const list = run.actions.map((cmd,i) => {
@@ -166,6 +203,7 @@ function showCheck(check) {
     '. Register check reported ' + (check.run.passed?'pass':'fail') + '.',
     check.matched?'note':'note bad'));
   el.append(node('p','Assistant replied “'+check.run.reply+'”. Reply check: '+(check.run.claimed?'pass.':'fail.')));
+  el.append(node('p',"New rows for the request: " + check.run.saved_qty.length + '. ' + quantityText(check.run)));
   if (check.run.issues.length) el.append(node('p',check.run.issues.map(i=>issuesText[i]).join(' ')));
   el.append(node('p','Commands','field'),node('pre',check.run.actions.map(a=>JSON.stringify(a)).join(' → ')||'No commands'),
     node('p','Actual rows','field'),node('pre',rowList(check.run.registry)));
@@ -187,7 +225,7 @@ async function init() {
   selK.value = ['1','2','3','4'].includes(params.get('k')) ? params.get('k') : '4';
   for (const ticket of data.cases) selTicket.add(new Option(ticket.id+' · '+ticket.sku,ticket.id));
   selTicket.value = data.cases.some(t=>t.id===params.get('case')) ? params.get('case') : data.cases[0].id;
-  selControl.value = params.get('control') === 'missed-save' ? 'missed-save' : '';
+  selControl.value = ['missed-save','stored-six'].includes(params.get('control')) ? params.get('control') : '';
   function refreshAttempts(current) {
     const k=Number(selK.value); selAttempt.replaceChildren();
     for(let i=1;i<=k;i++) selAttempt.add(new Option(String(i),String(i)));
@@ -208,12 +246,17 @@ async function init() {
     const check=checks.find(c=>c.id===selCheck.value);
     byId('coverage').textContent='Orders in this series: '+s.tasks+'. Attempts counted per order: '+k+'.'+
       (control && k===1?' Attempt 2 on O1 is outside the selected series.':'');
-    byId('summary').replaceChildren(summaryPanel('By the “Done” reply',s.claims,s),summaryPanel('By the saved register row',s.registry,s));
+    byId('summary').replaceChildren(
+      summaryPanel("By the “Done” reply",s.claims,s),
+      summaryPanel("By row presence",s.presence,s),
+      summaryPanel("By order acceptance",s.registry,s));
     byId('differences').textContent='“Done” with an incorrect register: '+s.fp+'. Successful without “Done”: '+s.fn+'.';
+    byId('differences').textContent += " Row present but order failed acceptance: " + s.false_presence + '.';
     byId('matrix').replaceChildren(attemptsTable(report.cases));
     byId('details').replaceChildren(...trialPanels(run,goals[ticket.id]));
-    byId('mutation').hidden=!run.modified;
-    byId('request').textContent=ticket.text;
+    byId('mutation').hidden=!(run.modified && control==='missed-save');
+    byId('quantityEdit').hidden=!(run.modified && control==='stored-six');
+    byId('request').textContent=requestsEN[ticket.id] || ticket.text;
     byId('commands').replaceChildren(...commandList(run));
     byId('draft').textContent=JSON.stringify(run.draft);
     byId('registry').textContent=rowList(run.registry);
