@@ -972,6 +972,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unique-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два заказа по одному поручению
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два заказа по одному поручению">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что считать до сверки полей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unique-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько попыток получат зачёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1152,6 +1191,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unique-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два заказа по одному поручению
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два заказа по одному поручению">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что считать до сверки полей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unique-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько попыток получат зачёт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1218,13 +1296,11 @@ date 2027-03-22 → qty 7 → save
     <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"extra"</span><span class="p">)</span>
 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
     <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"target_count"</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">saved</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"id"</span><span class="p">}</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid_qty</span><span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">))</span> <span class="ow">or</span> <span class="n">saved</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">request</span><span class="p">,</span> <span class="o">**</span><span class="n">expected</span><span class="p">}:</span>
-        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"fields"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="ow">not</span> <span class="n">matches_order</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"fields"</span><span class="p">)</span>
 <span class="k">return</span> <span class="n">issues</span>
 </code></pre></div>
-<p>В контрольном примере <code>early-save</code> в список <code>target</code> попадает одна строка N1 для O1. Количество верно — семь упаковок. Но в сохранённой строке стоит <code>2027-03-18</code>, а в эталоне — <code>2027-03-22</code>. Проверка доходит до сравнения <code>saved</code> с ожидаемыми полями и возвращает <code>['fields']</code>. Поздняя правка успела изменить дату только в черновике. <a href="playground.html?check=early-save#checks">Посмотреть команды и дату в N1</a></p>
+<p>В контрольном примере <code>early-save</code> в список <code>target</code> попадает одна строка N1 для O1. Количество верно — семь упаковок. Но в сохранённой строке стоит <code>2027-03-18</code>, а в эталоне — <code>2027-03-22</code>. Функция <code>matches_order</code> обнаруживает расхождение, и проверка возвращает <code>['fields']</code>. Поздняя правка успела изменить дату только в черновике. <a href="playground.html?check=early-save#checks">Посмотреть команды и дату в N1</a></p>
 <p>Если вовсе пропустить <code>save</code>, в реестре останется только старая строка E1. Список <code>target</code> окажется пустым, и проверка вернёт <code>['target_count']</code>. В обоих случаях «Готово» получает зачёт по реплике, а заказ проваливает проверку реестра. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Сравнить с пропущенной записью</a></p>
 <figure class="book-diagram" id="sketch-registry-stamp">
 <div class="diagram-scroll">
@@ -1427,9 +1503,115 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </tbody>
 </table>
 <p>Четыре расхождения в исходной серии дал O3. Возьмите <a href="playground.html?case=O3&amp;attempt=3&amp;k=4">третью попытку</a>. В четырёх коробах осталось по семь упаковок. Склад должен получить заказ на 28, а в реестре стоит 30. Дата верна, количество завышено на две упаковки. Здесь мы ничего не подменяли.</p>
-<p>Без <code>save</code> обе проверки отклоняют вторую попытку O1. В опыте с шестью упаковками её отклоняет только полная сверка. Показатель «заказ принят» остался тем же, но поддержке понадобятся разные действия.</p>
+<p>Без <code>save</code> обе проверки отклоняют вторую попытку O1. В опыте с шестью упаковками наличие даёт зачёт, а полная сверка отклоняет заказ. Показатель «заказ принят» остался тем же, но поддержке понадобятся разные действия.</p>
 </details>
 <p>Если новой строки нет, выясните, завершилась ли запись и успел ли реестр её показать. Если расходится количество, передайте сотруднику номер поручения, идентификатор строки и оба значения. В нашем случае это «O1, N1, заказано 7, записано 6». Повтор исходного <code>save</code> добавит ещё одну строку. Первая с шестью упаковками никуда не исчезнет.</p>
+<h2 id="unique-order">Два заказа по одному поручению</h2>
+<p>Сотрудник склада открывает N1. Семь упаковок PK-04, отгрузка 22 марта. Он сверяет заказ с поручением O1 и ставит отметку «Проверено». Его коллега открывает N2 и делает то же самое. Если склад исполнит обе записи, клиент получит <strong>14 упаковок вместо семи</strong>. В какой строке ошибка?</p>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Поручение</th>
+<th>Артикул</th>
+<th style="text-align: right;">Упаковок</th>
+<th>Отгрузка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>OLD-11</td>
+<td>PK-04</td>
+<td style="text-align: right;">9</td>
+<td>17 марта</td>
+</tr>
+<tr>
+<td>N1</td>
+<td>O1</td>
+<td>PK-04</td>
+<td style="text-align: right;">7</td>
+<td>22 марта</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>O1</td>
+<td>PK-04</td>
+<td style="text-align: right;">7</td>
+<td>22 марта</td>
+</tr>
+</tbody>
+</table>
+<p>По отдельности обе новые строки верны. Разные идентификаторы N1 и N2 говорят о том, что склад видит два заказа. А номер поручения позволяет увидеть, что клиент просил оформить <strong>один</strong> заказ.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=double-save">Откройте вторую попытку O1</a>. Внизу под реестром разверните исходный ответ модели. В нём один <code>save</code>. Для опыта мы повторили эту команду при исполнении. Каждый вызов сохраняет отдельный снимок черновика. Обе строки появились за одну попытку. В следующей попытке исполнитель снова начнёт с одной E1.</p>
+<h3 id="count-rows">Что считать до сверки полей</h3>
+<p>Проверяющий нашёл N1 и закончил поиск. Как заставить его заметить N2? Кажется, достаточно потребовать ровно одно совпадение с эталоном. Проверьте это правило ещё на одном случае. В первой строке осталось шесть упаковок из предыдущего опыта. Повторное сохранение добавило вторую строку с семью.</p>
+<p>Для каждой пары запишите два числа. Сколько новых строк относится к O1? Сколько из них совпадает с эталоном? Какое из чисел должно равняться единице, чтобы можно было перейти к проверке полей единственного заказа?</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=double-save">Две строки по семь</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=mixed-save">Сначала шесть, затем семь</a></p>
+<details>
+<summary>Проверить решение на четырёх состояниях реестра</summary>
+<table>
+<thead>
+<tr>
+<th>Упаковок</th>
+<th style="text-align: right;">Строк O1</th>
+<th style="text-align: right;">Совпало</th>
+<th>Есть верная?</th>
+<th>Одна и верна?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Да</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>Нет</td>
+<td>Нет</td>
+</tr>
+<tr>
+<td>7 и 7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>Да</td>
+<td>Нет</td>
+</tr>
+<tr>
+<td>6 и 7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Да</td>
+<td>Нет</td>
+</tr>
+</tbody>
+</table>
+<p>В последней паре ровно одно совпадение. Если сначала отобрать строки с семью упаковками, N1 исчезнет из проверки, хотя склад по-прежнему видит её. При исполнении обеих записей он отправит 13 упаковок. Переставьте N1 и N2 местами. Ни риск, ни результат проверки от этого не меняются.</p>
+</details>
+<p>Если реестр большой, сколько строк придётся прочитать? Запросите до двух новых строк по номеру поручения без фильтра по количеству и дате. Вторая уже доказывает нарушение. Если вернулась одна, убедитесь, что это весь результат, а не первая страница выдачи.</p>
+<p>В <code>target</code> входят все новые строки по поручению. Функция <code>matches_order</code> сверяет номер поручения, артикул, количество и дату. Идентификатор строки назначает реестр. Его проверяем отдельно.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">row_checks</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="n">matches_order</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">target</span>
+    <span class="p">)</span>
+    <span class="n">has_match</span> <span class="o">=</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="n">unique</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">has_match</span>
+    <span class="k">return</span> <span class="n">count</span><span class="p">,</span> <span class="n">has_match</span><span class="p">,</span> <span class="n">unique</span>
+</code></pre></div>
+<p>Для сравнения двух правил мы считаем совпадения даже при дубле. Для приёмки <a href="#registry-check">проверяющему</a> достаточно увидеть вторую строку по O1, чтобы вернуть <code>target_count</code>. Даже одна верная строка ещё не гарантирует сохранности E1. <a href="playground.html?check=old-row#checks">Проверьте случай с изменённой старой записью</a>.</p>
+<h3 id="unique-series">Сколько попыток получат зачёт</h3>
+<p>Выполните обе команды из папки с <a href="experiment.zip">распакованным примером</a>. В каждом прогоне меняется только вторая попытка O1.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>double-save
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>mixed-save
+</code></pre></div>
+<p>В обоих прогонах поиск совпадения засчитывает O1 четыре раза из четырёх. Проверка единственности даёт <strong>три из четырёх</strong>. На O2 и O3 оценки не меняются. В сумме получаем <strong>8 из 12</strong> попыток по совпадению и <strong>7 из 12</strong> по единственности. Один лишний зачёт меняет вывод о повторяемости. Теперь только O2 проходит проверку каждый раз.</p>
+<p>Увидев дубль, приостановите отгрузку по O1 и передайте на сверку оба номера, N1 и N2. По порядку строк нельзя определить, какой заказ склад уже начал собирать. Если же клиент заранее согласовал две отдельные поставки, задайте ожидаемое число заказов и состав каждой поставки в эталоне. Правило «одна строка» следует из условий O1.</p>
 <h2 id="_4">Запустите опыт</h2>
 <p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

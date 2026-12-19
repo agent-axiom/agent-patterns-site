@@ -1,4 +1,4 @@
-"""Три способа оценить сохранение заказа в серии отдельных запусков."""
+"""Проверка заказа и единственности записи в серии отдельных запусков."""
 
 import argparse
 from copy import deepcopy
@@ -13,7 +13,9 @@ TRIALS = 4
 MAX_QTY = 2**53 - 1
 CONTROL = "missed-save"
 STORED_SIX = "stored-six"
-CONTROLS = (CONTROL, STORED_SIX)
+DOUBLE_SAVE = "double-save"
+MIXED_SAVE = "mixed-save"
+CONTROLS = (CONTROL, STORED_SIX, DOUBLE_SAVE, MIXED_SAVE)
 ISSUES = {
     "ids": "пустой или повторный идентификатор строки",
     "prior": "прежняя запись исчезла или изменилась",
@@ -84,6 +86,11 @@ def execute(initial, case, actions):
     return draft, rows, errors
 
 
+def matches_order(row, request, expected):
+    saved = {k: v for k, v in row.items() if k != "id"}
+    return valid_qty(saved.get("qty")) and saved == {"request": request, **expected}
+
+
 def registry_issues(initial, final, request, expected):
     """Оценщику доступны до/после и цель. Реплика, черновик и команды не нужны."""
     issues = []
@@ -109,10 +116,8 @@ def registry_issues(initial, final, request, expected):
         issues.append("extra")
     if len(target) != 1:
         issues.append("target_count")
-    else:
-        saved = {k: v for k, v in target[0].items() if k != "id"}
-        if not valid_qty(saved.get("qty")) or saved != {"request": request, **expected}:
-            issues.append("fields")
+    elif not matches_order(target[0], request, expected):
+        issues.append("fields")
     return issues
 
 
@@ -125,11 +130,25 @@ def target_rows(initial, final, request):
     ]
 
 
+def row_checks(target, request, expected):
+    count = sum(
+        matches_order(row, request, expected)
+        for row in target
+    )
+    has_match = count > 0
+    unique = len(target) == 1 and has_match
+    return count, has_match, unique
+
+
 def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
     actions, reply, errors = unpack(raw)
     modified = control in CONTROLS and case["id"] == "O1" and attempt == 2
     if modified and control == CONTROL:
         actions = [action for action in actions if action != ["save"]]
+    if modified and control in (DOUBLE_SAVE, MIXED_SAVE):
+        if actions.count(["save"]) != 1 or actions[-1] != ["save"]:
+            raise ValueError("Для повтора нужен один save в конце пакета O1/2.")
+        actions = [*actions, ["save"]]
     draft, rows, tool_errors = execute(initial, case, actions)
     if edit == "foreign":
         rows[0]["qty"] += 1
@@ -137,14 +156,16 @@ def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
         raise ValueError(f"Неизвестная контрольная правка: {edit}")
 
     target = target_rows(initial, rows, case["id"])
-    if modified and control == STORED_SIX:
-        if len(target) != 1:
-            raise ValueError("Для подмены количества нужна одна новая строка O1.")
+    if modified and control in (STORED_SIX, MIXED_SAVE):
+        if len(target) != (2 if control == MIXED_SAVE else 1):
+            raise ValueError("Неожиданное число строк O1 для подмены количества.")
         target[0]["qty"] = 6
+    count, has_match, unique = row_checks(target, case["id"], expected)
     issues = registry_issues(initial, rows, case["id"], expected)
     return {
         "attempt": attempt, "reply": reply, "claimed": reply.strip().lower() in ("готово", "готово."),
         "present": bool(target), "saved_qty": [row["qty"] for row in target],
+        "match_count": count, "has_match": has_match, "unique": unique,
         "expected_qty": expected["qty"],
         "passed": not issues, "issues": issues, "actions": actions, "errors": errors + tool_errors,
         "draft": draft, "registry": rows, "modified": modified,
@@ -159,7 +180,7 @@ def within_task(runs, key):
 def summarize(cases):
     runs = [run for case in cases for run in case["runs"]]
     summary = {"tasks": len(cases), "trials": len(runs)}
-    for evaluator in ("claims", "presence", "registry"):
+    for evaluator in ("claims", "presence", "matches", "unique", "registry"):
         summary[evaluator] = {field: sum(case[evaluator][field] for case in cases)
                               for field in ("successes", "any", "all")}
     summary["false_presence"] = sum(run["present"] and not run["passed"] for run in runs)
@@ -196,7 +217,8 @@ def compare(data, expected, records, *, k=TRIALS, case_id=None, attempt=None, co
                             number, control)
         runs = [replay(number) for number in range(1, k + 1)]
         cases.append({"id": identifier, "runs": runs, "claims": within_task(runs, "claimed"),
-                      "presence": within_task(runs, "present"), "registry": within_task(runs, "passed")})
+                      "presence": within_task(runs, "present"), "matches": within_task(runs, "has_match"),
+                      "unique": within_task(runs, "unique"), "registry": within_task(runs, "passed")})
         if attempt:
             detail = runs[attempt - 1] if attempt <= k else replay(attempt)
     report = {"k": k, "control": control, "cases": cases, "summary": summarize(cases)}
@@ -225,7 +247,7 @@ def main():
     parser.add_argument("--k", type=int, choices=range(1, TRIALS + 1), help="первые k запусков")
     parser.add_argument("--case", help="показать одно задание")
     parser.add_argument("--attempt", type=int, choices=range(1, TRIALS + 1), help="номер запуска в задании")
-    parser.add_argument("--control", choices=CONTROLS, help="учебная подмена в O1/2: убрать save или заменить количество в реестре на 6")
+    parser.add_argument("--control", choices=CONTROLS, help="учебная подмена в O1/2: пропуск, подмена количества или повтор save")
     parser.add_argument("--records", type=Path, help="другой файл с четырьмя ответами на каждое задание")
     parser.add_argument("--checks", action="store_true", help="испытать проверку реестра на известных исходах")
     parser.add_argument("--json", action="store_true", help="вывести полный отчёт")
@@ -255,12 +277,18 @@ def main():
             print("Учебная подмена: пропускаем сохранение в O1/2.")
         elif report["control"] == STORED_SIX:
             print("Учебная подмена: после сохранения в O1/2 меняем количество в реестре на 6.")
+        elif report["control"] == DOUBLE_SAVE:
+            print("Учебная подмена: в O1/2 повторяем save.")
+        elif report["control"] == MIXED_SAVE:
+            print("Учебная подмена: в O1/2 повторяем save и меняем количество в первой строке на 6.")
         for case in report["cases"]:
             marks = " ".join("+" if run["passed"] else "−" for run in case["runs"])
             presence = " ".join("+" if run["present"] else "−" for run in case["runs"])
             print(f"{case['id']} · наличие: {presence} · приёмка: {marks}")
         summary = report["summary"]
-        for title, key in (("Реплика", "claims"), ("Наличие", "presence"), ("Реестр", "registry")):
+        for title, key in (("Реплика", "claims"), ("Наличие", "presence"),
+                           ("Есть совпадение", "matches"), ("Единственная строка верна", "unique"),
+                           ("Реестр", "registry")):
             s = summary[key]
             print(f"{title}: успешных запусков {s['successes']}/{summary['trials']}, "
                   f"хотя бы раз {s['any']}/{summary['tasks']}, каждый раз {s['all']}/{summary['tasks']}.")

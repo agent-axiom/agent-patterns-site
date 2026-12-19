@@ -19,10 +19,12 @@
     label { display:block; font-weight:650; }
     select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
     :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.9rem; margin:.75rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
     .panel { min-width:0; padding:1rem 1.15rem; background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
     .panel:nth-child(2) { border-top-color:#426889; }
-    .panel:nth-child(3) { border-top-color:#487765; }
+    .panel:nth-child(3) { border-top-color:#88642b; }
+    .panel:nth-child(4) { border-top-color:#487765; }
+    .panel:last-child { grid-column:1/-1; border-top-color:#294b50; }
     .hint { color:#425d60; font-size:.92rem; }
     .facts { margin:.65rem 0 .15rem; }
     .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
@@ -34,7 +36,8 @@
     li { padding:.12rem 0; }
     details { margin:.55rem 0; }
     summary { cursor:pointer; color:#215d65; }
-    .results { width:100%; max-width:44rem; border-collapse:collapse; margin:.55rem 0; font-size:.94rem; }
+    #matrix { overflow-x:auto; }
+    .results { width:100%; min-width:52rem; border-collapse:collapse; margin:.55rem 0; font-size:.94rem; }
     .results td,.results th { padding:.4rem; border-bottom:1px solid #c9d4cd; text-align:left; overflow-wrap:anywhere; }
     .results tbody th { white-space:nowrap; }
     .field { font:inherit; color:#425d60; font-weight:600; }
@@ -50,7 +53,7 @@
 <header>
   <a id="back" href="./">← Chapter 17. Outcome Verification and Repeatability</a>
   <h1>Can you trust a “Done” reply?</h1>
-  <p>Compare three checks on the same attempts. What did the assistant say? Was a new row added for this request? Does the saved order meet the acceptance criteria?</p>
+  <p>The assistant says “Done.” Does any new row match the order? How many orders did that one request create?</p>
 </header>
 <noscript>Enable JavaScript or <a href="experiment.zip">download the Python example</a>.</noscript>
 <p id="loading" role="status">Loading orders and recorded attempts…</p>
@@ -62,6 +65,8 @@
       <div><label for="control">Scenario for attempt 2 on O1</label><select id="control">
         <option value="">Recorded model commands</option><option value="missed-save">Omit the save command</option>
         <option value="stored-six">Store 6 instead of 7</option>
+        <option value="double-save">Save twice, 7 packs each</option>
+        <option value="mixed-save">Two rows, 6 and 7 packs</option>
       </select></div>
     </div>
     <p id="coverage" class="hint"></p>
@@ -78,6 +83,8 @@
     <blockquote id="request"></blockquote>
     <p id="mutation" class="note" hidden>This attempt uses a control substitution. The save command was removed. The assistant’s reply is unchanged.</p>
     <p id="quantityEdit" class="note" hidden>Control substitution. After saving, we changed 7 to 6 in the new row. The commands, draft and reply are unchanged.</p>
+    <p id="duplicateEdit" class="note" hidden>We repeated the final save command during replay. The recorded model response contains just one save.</p>
+    <p id="mixedEdit" class="note" hidden>We repeated save and changed 7 to 6 in N1 only. N2 still holds 7.</p>
     <div id="details" class="grid"></div>
     <h3>Commands and state</h3>
     <ol id="commands"></ol>

@@ -19,10 +19,12 @@
     label { display:block; font-weight:650; }
     select { font:inherit; border:1px solid #879997; border-radius:.3rem; padding:.38rem .55rem; background:white; color:inherit; width:100%; min-width:0; margin:.25rem 0; cursor:pointer; }
     :focus-visible { outline:3px solid #195f91; outline-offset:3px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.9rem; margin:.75rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:.75rem 0; }
     .panel { min-width:0; padding:1rem 1.15rem; background:white; border:1px solid #bac8c5; border-top:4px solid #977039; overflow-wrap:anywhere; }
     .panel:nth-child(2) { border-top-color:#426889; }
-    .panel:nth-child(3) { border-top-color:#487765; }
+    .panel:nth-child(3) { border-top-color:#88642b; }
+    .panel:nth-child(4) { border-top-color:#487765; }
+    .panel:last-child { grid-column:1/-1; border-top-color:#294b50; }
     .hint { color:#425d60; font-size:.92rem; }
     .facts { margin:.65rem 0 .15rem; }
     .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
@@ -34,7 +36,8 @@
     li { padding:.12rem 0; }
     details { margin:.55rem 0; }
     summary { cursor:pointer; color:#215d65; }
-    .results { width:100%; max-width:44rem; border-collapse:collapse; margin:.55rem 0; font-size:.94rem; }
+    #matrix { overflow-x:auto; }
+    .results { width:100%; min-width:52rem; border-collapse:collapse; margin:.55rem 0; font-size:.94rem; }
     .results td,.results th { padding:.4rem; border-bottom:1px solid #c9d4cd; text-align:left; overflow-wrap:anywhere; }
     .results tbody th { white-space:nowrap; }
     .field { font:inherit; color:#425d60; font-weight:600; }
@@ -50,7 +53,7 @@
 <header>
   <a id="back" href="./">← Глава 17. Проверка результата и повторяемость</a>
   <h1>Можно ли верить ответу «Готово»?</h1>
-  <p>Сравните три проверки на одних и тех же попытках. Что ответил помощник? Появилась ли новая строка по поручению? Верно ли оформлен заказ?</p>
+  <p>Помощник ответил «Готово». Есть ли среди новых строк подходящая? Сколько всего заказов появилось по одному поручению?</p>
 </header>
 <noscript>Включите JavaScript или <a href="experiment.zip">скачайте пример для Python</a>.</noscript>
 <p id="loading" role="status">Загружаем заказы и сохранённые попытки…</p>
@@ -62,6 +65,8 @@
       <div><label for="control">Условия попытки O1 № 2</label><select id="control">
         <option value="">Сохранённые команды модели</option><option value="missed-save">Пропустить сохранение</option>
         <option value="stored-six">В реестре 6 вместо 7</option>
+        <option value="double-save">Два сохранения по 7</option>
+        <option value="mixed-save">Две строки, 6 и 7</option>
       </select></div>
     </div>
     <p id="coverage" class="hint"></p>
@@ -78,6 +83,8 @@
     <blockquote id="request"></blockquote>
     <p id="mutation" class="note" hidden>В этой попытке включена учебная подмена. Из команд удалено сохранение заказа. Реплика помощника осталась прежней.</p>
     <p id="quantityEdit" class="note" hidden>Учебная подмена. После сохранения в новой строке поставили 6 вместо 7. Команды, черновик и реплика остались прежними.</p>
+    <p id="duplicateEdit" class="note" hidden>В опыте повторили последнюю команду save. В исходном ответе модели она встречается один раз.</p>
+    <p id="mixedEdit" class="note" hidden>В опыте повторили save и заменили 7 на 6 только в N1. В N2 осталось 7.</p>
     <div id="details" class="grid"></div>
     <h3>Команды и состояние</h3>
     <ol id="commands"></ol>

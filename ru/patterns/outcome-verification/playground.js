@@ -17,6 +17,8 @@ const errorText = {
   qty:'Недопустимое количество.', date:'Недопустимая дата.', save:'У сохранения лишние параметры.',
 };
 
+const controlsForReplay = ['missed-save','stored-six','double-save','mixed-save'];
+
 function execute(initial, ticket, raw, attempt, control, edit = null) {
   const draft = {request:ticket.id,sku:ticket.sku,qty:ticket.initial_qty,date:ticket.initial_date};
   const registry = initial.map(row => ({...row}));
@@ -28,8 +30,14 @@ function execute(initial, ticket, raw, attempt, control, edit = null) {
   let actions = valid ? envelope.actions : [];
   const reply = valid ? envelope.reply : '';
   if (!valid) errors.push({step:0,code:'format'});
-  const modified = ['missed-save','stored-six'].includes(control) && ticket.id === 'O1' && attempt === 2;
+  const modified = controlsForReplay.includes(control) && ticket.id === 'O1' && attempt === 2;
   if (modified && control === 'missed-save') actions = actions.filter(command => !same(command,['save']));
+  if (modified && ['double-save','mixed-save'].includes(control)) {
+    if (actions.filter(cmd=>same(cmd,['save'])).length !== 1 || !same(actions.at(-1),['save'])) {
+      throw Error("Для повтора нужен один save в конце пакета O1/2.");
+    }
+    actions = [...actions,['save']];
+  }
   let sequence = 1;
   for (const [i, command] of actions.entries()) {
     const name = Array.isArray(command) ? command[0] : null;
@@ -55,6 +63,10 @@ function execute(initial, ticket, raw, attempt, control, edit = null) {
   return {attempt,reply,claimed:['готово','готово.'].includes(reply.trim().toLowerCase()),actions,errors,draft,registry,modified};
 }
 
+function matchesOrder(row, id, goal) {
+  return same(row,{id:row.id,request:id,...goal});
+}
+
 function grade(initial, registry, id, goal) {
   const issues = [], original = new Set(initial.map(row => row.id)), byId = new Map();
   for (const row of registry) {
@@ -67,7 +79,7 @@ function grade(initial, registry, id, goal) {
   if (added.some(row => row.request !== id)) issues.push('extra');
   const target = added.filter(row => row.request === id);
   if (target.length !== 1) issues.push('target_count');
-  else if (!same(target[0],{id:target[0].id,request:id,...goal})) issues.push('fields');
+  else if (!matchesOrder(target[0],id,goal)) issues.push('fields');
   return issues;
 }
 
@@ -75,10 +87,13 @@ function runOne(data, ticket, goal, raw, attempt, control = null, edit = null) {
   const run = execute(data.initial,ticket,raw,attempt,control,edit);
   const original = new Set(data.initial.map(row => row.id));
   const target = run.registry.filter(row => !original.has(row.id) && row.request === ticket.id);
-  if (run.modified && control === 'stored-six') {
-    if (target.length !== 1) throw Error("Для подмены нужна одна новая строка O1.");
+  if (run.modified && ['stored-six','mixed-save'].includes(control)) {
+    if (target.length !== (control === 'mixed-save' ? 2 : 1)) throw Error('Неожиданное число строк O1.');
     target[0].qty = 6;
   }
+  run.match_count = target.filter(row=>matchesOrder(row,ticket.id,goal)).length;
+  run.has_match = run.match_count > 0;
+  run.unique = target.length === 1 && run.has_match;
   run.present = target.length > 0;
   run.saved_qty = target.map(row => row.qty);
   run.expected_qty = goal.qty;
@@ -94,7 +109,8 @@ function series(data, goals, records, k, control) {
       const successes = runs.filter(r=>r[key]).length;
       return {successes,any:successes>0,all:successes===k};
     };
-    return {id:ticket.id,runs,claims:stats('claimed'),presence:stats('present'),registry:stats('passed')};
+    return {id:ticket.id,runs,claims:stats('claimed'),presence:stats('present'),
+      matches:stats('has_match'),unique:stats('unique'),registry:stats('passed')};
   });
   const trials = cases.flatMap(c=>c.runs);
   const stats = key => ({
@@ -103,7 +119,8 @@ function series(data, goals, records, k, control) {
     all:cases.filter(c=>c[key].all).length,
   });
   const count = (claim,pass) => trials.filter(run=>run.claimed===claim && run.passed===pass).length;
-  return {cases, summary:{tasks:cases.length,trials:trials.length,claims:stats('claims'),presence:stats('presence'),registry:stats('registry'),
+  return {cases, summary:{tasks:cases.length,trials:trials.length,claims:stats('claims'),presence:stats('presence'),
+    matches:stats('matches'),unique:stats('unique'),registry:stats('registry'),
     false_presence:trials.filter(run=>run.present && !run.passed).length,
     tp:count(true,true),fp:count(true,false),fn:count(false,true),tn:count(false,false)}};
 }
@@ -141,12 +158,12 @@ function summaryPanel(title, stats, summary) {
 }
 function attemptsTable(cases) {
   const table = node('table',undefined,'results'), head = table.createTHead().insertRow(), body = table.createTBody();
-  for (const name of ['ID','Реплика','Строка есть','Приёмка']) {
+  for (const name of ['ID','Реплика','Строка есть','Совпадение','Единственная верна','Приёмка']) {
     const th = node('th',name); th.scope = 'col'; head.append(th);
   }
   for (const item of cases) {
     const tr = body.insertRow(), th = node('th',item.id); th.scope = 'row'; tr.append(th);
-    for (const key of ['claimed','present','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'да' : 'нет').join(' · ');
+    for (const key of ['claimed','present','has_match','unique','passed']) tr.insertCell().textContent = item.runs.map(r=>r[key] ? 'да' : 'нет').join(' · ');
   }
   return table;
 }
@@ -154,6 +171,9 @@ function quantityText(run) {
   const saved = run.saved_qty.length ? run.saved_qty.join(', ') : '—';
   return "Количество в новых строках: " + saved +
     ". Ожидалось: " + run.expected_qty + '.';
+}
+function matchText(run) {
+  return 'Совпало строк: ' + run.match_count + ' из ' + run.saved_qty.length + '.';
 }
 function trialPanels(run, goal) {
   const claims = node('section',undefined,'panel');
@@ -163,12 +183,19 @@ function trialPanels(run, goal) {
   presence.append(node('h3',"Новая строка по поручению"),
     node('p',run.present?"Есть":"Нет",'verdict '+(run.present?'good':'bad')),
     node('p',"Найдено строк: " + run.saved_qty.length));
+  const match = node('section',undefined,'panel');
+  match.append(node('h3','Хотя бы одна строка совпала'),
+    node('p',run.has_match?'Да':'Нет','verdict '+(run.has_match?'good':'bad')),
+    node('p',matchText(run)));
+  const unique = node('section',undefined,'panel');
+  unique.append(node('h3','Ровно одна строка, и она верна'),
+    node('p',run.unique?'Да':'Нет','verdict '+(run.unique?'good':'bad')),
+    node('p',quantityText(run),'field'));
   const reg = node('section',undefined,'panel');
   reg.append(node('h3',"Приёмка заказа"),node('p',run.passed?'Зачёт':'Без зачёта','verdict '+(run.passed?'good':'bad')),
-    node('p',quantityText(run),'field'),
     node('p',run.passed?'Новый заказ совпал с эталоном. Остальные строки сохранены.':run.issues.map(i=>issuesText[i]).join(' ')),
     node('p','Эталон новой строки','field'),node('pre',JSON.stringify(goal)));
-  return [claims,presence,reg];
+  return [claims,presence,match,unique,reg];
 }
 function commandList(run) {
   const list = run.actions.map((cmd,i) => {
@@ -187,6 +214,7 @@ function showCheck(check) {
     check.matched?'note':'note bad'));
   el.append(node('p','Реплика помощника «'+check.run.reply+'». По реплике — '+(check.run.claimed?'зачёт.':'без зачёта.')));
   el.append(node('p',"Новых строк по поручению: " + check.run.saved_qty.length + '. ' + quantityText(check.run)));
+  el.append(node('p',matchText(check.run)));
   if (check.run.issues.length) el.append(node('p',check.run.issues.map(i=>issuesText[i]).join(' ')));
   el.append(node('p','Команды','field'),node('pre',check.run.actions.map(a=>JSON.stringify(a)).join(' → ')||'Нет команд'),
     node('p','Фактические записи','field'),node('pre',rowList(check.run.registry)));
@@ -208,7 +236,7 @@ async function init() {
   selK.value = ['1','2','3','4'].includes(params.get('k')) ? params.get('k') : '4';
   for (const ticket of data.cases) selTicket.add(new Option(ticket.id+' · '+ticket.sku,ticket.id));
   selTicket.value = data.cases.some(t=>t.id===params.get('case')) ? params.get('case') : data.cases[0].id;
-  selControl.value = ['missed-save','stored-six'].includes(params.get('control')) ? params.get('control') : '';
+  selControl.value = controlsForReplay.includes(params.get('control')) ? params.get('control') : '';
   function refreshAttempts(current) {
     const k=Number(selK.value); selAttempt.replaceChildren();
     for(let i=1;i<=k;i++) selAttempt.add(new Option(String(i),String(i)));
@@ -232,6 +260,8 @@ async function init() {
     byId('summary').replaceChildren(
       summaryPanel("По ответу «Готово»",s.claims,s),
       summaryPanel("По наличию строки",s.presence,s),
+      summaryPanel("Хотя бы одно совпадение",s.matches,s),
+      summaryPanel("Ровно одна строка, и она верна",s.unique,s),
       summaryPanel("По условиям приёмки",s.registry,s));
     byId('differences').textContent='«Готово» при ошибке в реестре — '+s.fp+'. Выполнено без реплики «Готово» — '+s.fn+'.';
     byId('differences').textContent += " Строка есть, но заказ не прошёл приёмку: " + s.false_presence + '.';
@@ -239,6 +269,8 @@ async function init() {
     byId('details').replaceChildren(...trialPanels(run,goals[ticket.id]));
     byId('mutation').hidden=!(run.modified && control==='missed-save');
     byId('quantityEdit').hidden=!(run.modified && control==='stored-six');
+    byId('duplicateEdit').hidden=!(run.modified && control==='double-save');
+    byId('mixedEdit').hidden=!(run.modified && control==='mixed-save');
     byId('request').textContent=ticket.text;
     byId('commands').replaceChildren(...commandList(run));
     byId('draft').textContent=JSON.stringify(run.draft);

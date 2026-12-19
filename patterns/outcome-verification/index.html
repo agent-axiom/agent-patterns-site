@@ -972,6 +972,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unique-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two orders for one request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two orders for one request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to count before comparing fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unique-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many attempts pass?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1152,6 +1191,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#unique-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two orders for one request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two orders for one request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to count before comparing fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unique-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many attempts pass?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1218,13 +1296,11 @@ date 2027-03-22 → qty 7 → save
     <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"extra"</span><span class="p">)</span>
 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
     <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"target_count"</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">saved</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"id"</span><span class="p">}</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid_qty</span><span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">))</span> <span class="ow">or</span> <span class="n">saved</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">request</span><span class="p">,</span> <span class="o">**</span><span class="n">expected</span><span class="p">}:</span>
-        <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"fields"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="ow">not</span> <span class="n">matches_order</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"fields"</span><span class="p">)</span>
 <span class="k">return</span> <span class="n">issues</span>
 </code></pre></div>
-<p>In the <code>early-save</code> control, <code>target</code> contains one row N1 for O1. The quantity is correct: seven packs. The saved row says <code>2027-03-18</code>, while the reference says <code>2027-03-22</code>. Comparing <code>saved</code> with the expected fields returns <code>['fields']</code>. The later date edit changed only the draft. <a href="playground.html?check=early-save#checks">Inspect the commands and the date in N1</a></p>
+<p>In the <code>early-save</code> control, <code>target</code> contains one row N1 for O1. The quantity is correct: seven packs. The saved row says <code>2027-03-18</code>, while the reference says <code>2027-03-22</code>. <code>matches_order</code> detects the discrepancy, so the evaluator returns <code>['fields']</code>. The later date edit changed only the draft. <a href="playground.html?check=early-save#checks">Inspect the commands and the date in N1</a></p>
 <p>Skip <code>save</code> altogether and the register contains only the old E1 row. With <code>target</code> empty, the check returns <code>['target_count']</code>. In both cases the reply “Done” passes the reply check while the order fails the register check. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Compare with a missed write</a></p>
 <figure class="book-diagram" id="sketch-registry-stamp">
 <div class="diagram-scroll">
@@ -1427,11 +1503,117 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </tbody>
 </table>
 <p>O3 accounts for all four discrepancies in the original series. Open <a href="playground.html?case=O3&amp;attempt=3&amp;k=4">attempt 3</a>. Four cartons have seven packs left in each. The warehouse should see an order for 28, but the register says 30. The row exists and the date is correct. The quantity is two packs too high. This is an unmodified run.</p>
-<p>Without <code>save</code>, both checks reject the second attempt on O1. With six packs saved, only the full check rejects it. The number of accepted orders stays the same, but support needs to take different actions.</p>
+<p>Without <code>save</code>, both checks reject the second attempt on O1. With six packs saved, the presence check passes and full acceptance fails. The number of accepted orders stays the same, but support needs to take different actions.</p>
 </details>
 <p>If no new row appears, first find out whether the write completed and whether it’s visible yet. If the quantities differ, give the employee the request ID, row ID and both quantities. Here that’s “O1, N1, ordered 7, saved 6.” Repeating the original <code>save</code> adds another row. The first one with six packs remains.</p>
+<h2 id="unique-order">Two orders for one request</h2>
+<p>A warehouse clerk opens N1. Seven packs of PK-04, shipping March 22. She checks the order against request O1 and marks it as verified. A colleague opens N2 and does the same. If the warehouse fills both orders, the customer will receive <strong>14 packs instead of seven</strong>. Which row contains the error?</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Request</th>
+<th>Item</th>
+<th style="text-align: right;">Packs</th>
+<th>Ship date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>OLD-11</td>
+<td>PK-04</td>
+<td style="text-align: right;">9</td>
+<td>March 17</td>
+</tr>
+<tr>
+<td>N1</td>
+<td>O1</td>
+<td>PK-04</td>
+<td style="text-align: right;">7</td>
+<td>March 22</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>O1</td>
+<td>PK-04</td>
+<td style="text-align: right;">7</td>
+<td>March 22</td>
+</tr>
+</tbody>
+</table>
+<p>Each new row is correct in isolation. They even have different IDs. The row IDs distinguish the two records. The request ID ties both records to a customer who asked for <strong>one</strong> order.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=double-save">Open the second O1 attempt</a>. Below the register, expand the original model response. It contains one <code>save</code>. We repeated that command during replay. Each call saves a separate snapshot of the draft. Both rows appeared in a single attempt. The next attempt starts over with just E1.</p>
+<h3 id="count-rows">What to count before comparing fields</h3>
+<p>The evaluator found N1 and stopped looking. How could we make it notice N2? Requiring exactly one match might seem sufficient. Try that rule on another pair. The first row still holds six packs from the previous experiment. Saving the draft again added a second row with seven.</p>
+<p>Write down two numbers for each pair. How many new rows belong to O1? How many match the reference order? Which count must equal one before you can check the fields of a single order?</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=double-save">Seven packs in both rows</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=mixed-save">Six packs, then seven</a></p>
+<details>
+<summary>Check your answer against four register states</summary>
+<table>
+<thead>
+<tr>
+<th>Packs</th>
+<th style="text-align: right;">O1 rows</th>
+<th style="text-align: right;">Matches</th>
+<th>Any match?</th>
+<th>Sole row correct?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7 and 7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6 and 7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The last pair has exactly one match. Filtering for seven packs first hides N1 from the evaluator. The warehouse can still see it. Filling both orders would ship 13 packs. Swap N1 and N2. The risk and the verdict stay the same.</p>
+</details>
+<p>How many rows do you need to read in a large register? Ask for up to two new rows for this request, without filtering by quantity or date. A second row proves the violation. If you get just one, check that you have reached the end of the results. A page boundary can hide a second row.</p>
+<p><code>target</code> includes every new row for this request. The <code>matches_order</code> function compares the request ID, item code, quantity and date. The register assigns the row ID, which we check separately.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">row_checks</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="n">matches_order</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">target</span>
+    <span class="p">)</span>
+    <span class="n">has_match</span> <span class="o">=</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="n">unique</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">has_match</span>
+    <span class="k">return</span> <span class="n">count</span><span class="p">,</span> <span class="n">has_match</span><span class="p">,</span> <span class="n">unique</span>
+</code></pre></div>
+<p>We count matches even when there are duplicates so we can compare the two rules. For acceptance, a second O1 row is enough for the <a href="#registry-check">evaluator</a> to return <code>target_count</code>. Even a single correct row tells us nothing about whether E1 survived intact. <a href="playground.html?check=old-row#checks">Try the control that changes an old record</a>.</p>
+<h3 id="unique-series">How many attempts pass?</h3>
+<p>Run both commands from the folder containing the <a href="experiment.zip">unpacked example</a>. Each run changes only the second O1 attempt.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>double-save
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>mixed-save
+</code></pre></div>
+<p>In both runs, looking for any match gives O1 four passes in four attempts. Requiring a single correct row gives it <strong>three out of four</strong>. The scores for O2 and O3 stay the same. Across all requests, <strong>8 of 12</strong> attempts have a match and <strong>7 of 12</strong> have exactly one row with the right fields. One false pass changes the conclusion about repeatability. Only O2 now passes every time.</p>
+<p>When you spot a duplicate, put shipments for O1 on hold and send both IDs, N1 and N2, for review. Row order cannot tell you which order the warehouse has started picking. If the customer agreed to split the shipment into two orders, specify the expected order count and the contents of each in the reference. The single-row rule comes from the terms of O1.</p>
 <h2 id="_4">Run the experiment</h2>
-<p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual saved row. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
+<p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual register entries. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
