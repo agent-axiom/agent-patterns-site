@@ -927,6 +927,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два исполнителя и право на A2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два исполнителя и право на A2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claim-before-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R11. Остановитесь перед отправкой
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R12. Когда уже поздно проверять владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R13. Если отказа не было
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1162,6 +1212,56 @@
     <span class="md-ellipsis">
       
         Квитанция опоздала на секунду
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два исполнителя и право на A2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два исполнителя и право на A2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claim-before-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R11. Остановитесь перед отправкой
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R12. Когда уже поздно проверять владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R13. Если отказа не было
       
     </span>
   </a>
@@ -1461,9 +1561,113 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>В R10 можно ответить так. «Запрос на добавление третьей редакции FLT-42 отправлен. За пять секунд каталог не подтвердил запись. Номер обращения — CAT-417». Для следующей сверки сохраните вместе с поручением параметры карточки и номер A1. Если отправить A2 по истечении пяти секунд, дубль появится на пять секунд позже.</p>
 </details>
 <p>Задайте <code>--lag 3</code>. Квитанция доступна с третьей секунды, но исполнитель увидит её на пятой. Стоят ли эти две секунды дополнительного чтения? В R9 за него тоже придётся заплатить, а закончить раньше не получится.</p>
+<h2 id="retry-claim">Два исполнителя и право на A2</h2>
+<p>«В контрольной точке один владелец, одна квитанция и отметка “готово”. Почему третья редакция FLT-42 попала в историю дважды?»</p>
+<p>В <a href="playground.html?case=R3&amp;step=3">R3</a> каталог окончательно отклонил A1. Теперь CAT-417 подхватили W1 и W2. Оба прочитали одну контрольную точку, сверили параметры с журналом и получили <code>rejected</code>. Кто из них отправит A2?</p>
+<p>W1 меняет номер попытки на A2 и вписывает себя в поле <code>owner</code>. W2 уже прочитал A1 и теперь записывает поверх правки W1 своё имя. <strong>Оба успешно обновили одну строку</strong>. Как W1 узнает, что уступил место W2?</p>
+<h3 id="claim-before-send">R11. Остановитесь перед отправкой</h3>
+<p>В <a href="claim.py">claim.py</a> два потока открывают отдельные соединения с одной базой SQLite. Первый <code>gate.wait()</code> ждёт, пока оба прочитают отказ по A1. Второй задерживает отправку до завершения обоих обновлений. Гонку можно воспроизвести без подбора задержек.</p>
+<p>Вариант <code>independent</code> ищет строку по поручению и параметрам. Вариант <code>atomic</code> дополнительно проверяет, что A1 ещё открыта <strong>в момент обновления</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">claim</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">worker</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">atomic</span><span class="p">):</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        UPDATE checkpoint</span>
+<span class="s2">        SET attempt='A2', phase='claimed', owner=?</span>
+<span class="s2">        WHERE operation=? AND payload=?</span>
+<span class="s2">    """</span>
+    <span class="k">if</span> <span class="n">atomic</span><span class="p">:</span>
+        <span class="n">sql</span> <span class="o">+=</span> <span class="s2">" AND attempt='A1' AND phase='pending'"</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">worker</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">payload</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">db</span><span class="p">:</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
+    <span class="k">return</span> <span class="n">changed</span>
+</code></pre></div>
+<p>Предскажите, сколько строк изменит каждый исполнитель. Распакуйте <a href="experiment.zip">архив главы</a> и выполните команду из этой папки. Достаточно Python 3.12 со стандартной библиотекой.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить результаты UPDATE и выбрать отправителя</summary>
+<p>Допустим, SQLite первым выполнил обновление W1.</p>
+<table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>W1</th>
+<th>W2</th>
+<th>Кто собирается отправить A2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Независимый повтор</td>
+<td>1</td>
+<td>1</td>
+<td>Оба, хотя в поле <code>owner</code> остался W2</td>
+</tr>
+<tr>
+<td>Атомарный захват</td>
+<td>1</td>
+<td>0</td>
+<td>Только W1</td>
+</tr>
+</tbody>
+</table>
+<p>Если первым успел W2, поменяйте имена местами. Программа печатает W1 первым при любом порядке выполнения. Смотрите на число после <code>UPDATE</code>.</p>
+<p>SQLite выполняет обновления по очереди. При атомарном захвате переход в <code>A2 claimed</code> делает условие второго обновления ложным. Один оператор проверяет прежнее состояние и меняет владельца. Между отдельными <code>SELECT</code> и <code>UPDATE</code> мог бы вмешаться другой исполнитель.</p>
+<p>Функция возвращает <code>changed</code> после фиксации транзакции при выходе из <code>with db</code>. Если изменено ноль строк, отправлять команду по старым данным нельзя. Чтобы узнать судьбу поручения, прочитайте контрольную точку заново.</p>
+</details>
+<h3 id="claim-receipt">R12. Когда уже поздно проверять владельца</h3>
+<p>Теперь разрешите отправку. В обоих вариантах сохранить квитанцию может только тот, чьё имя осталось в <code>owner</code>. Предскажите, сколько квитанций попадёт в контрольную точку и сколько строк появится в каталоге.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>claim.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Каждый запуск начинает новый опыт во временной папке. Победитель может смениться. Проследите обе отправки по одному отчёту JSON.</p>
+<details>
+<summary>Найти вторую квитанцию и объяснить конфликт в журнале</summary>
+<table>
+<thead>
+<tr>
+<th>Что проверяем</th>
+<th>Независимый повтор</th>
+<th>Атомарный захват</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Отправок A2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Сохранённых квитанций</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Строк в истории</td>
+<td>K1 и K2</td>
+<td>K1</td>
+</tr>
+<tr>
+<td>Результат сверки A2</td>
+<td><code>conflict</code></td>
+<td><code>applied</code></td>
+</tr>
+</tbody>
+</table>
+<p>В <code>independent.workers</code> найдите исполнителя с <code>saved: 0</code>. Его ответ есть в <code>reply</code>. Найдите эту квитанцию в <code>history</code>. Проверка владельца помешала сохранить ответ в контрольной точке, но каталог уже принял команду. Даже если переписать локальную квитанцию, вторая строка останется.</p>
+<p>После отправок проверяющий публикует квитанции и вызывает <a href="experiment.py">lookup</a>. Для одной пары CAT-417 и A2 нашлись два разных номера строк. Поэтому в <code>a2_status</code> стоит <code>conflict</code>. Повтор A3 добавил бы ещё одну строку.</p>
+<p>В <code>atomic.workers</code> найдите <code>changed: 0</code>. У этого исполнителя <code>sent</code> равно <code>false</code>, а <code>reply</code> и <code>saved</code> пусты. Он остановился до вызова каталога. Только один исполнитель отправил A2 и получил K1.</p>
+</details>
+<h3 id="claim-unknown">R13. Если отказа не было</h3>
+<p>Замените отказ <a href="#journal-lag">запоздавшей квитанцией</a>. В истории уже есть K1 по A1. Должен ли теперь хотя бы один исполнитель получить право на A2?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--json
+</code></pre></div>
+<p>Здесь у обоих стоит <code>UPDATE —</code>. Прочерк означает, что до захвата дело не дошло. Журнал вернул <code>unknown</code>, поэтому оба оставили A1 открытой. Сравните это с <code>UPDATE 0</code> в R11. Там основание для повтора было, но право на отправку уже получил другой исполнитель.</p>
+<p>Победитель может остановиться сразу после фиксации <code>A2 claimed</code>. А может успеть отправить A2 и потерять ответ. Локальная строка выглядит одинаково. Если новый владелец сразу отправит команду, во втором случае появится дубль. Начните восстановление со сверки <strong>A2</strong>.</p>
 <h2 id="_5">Как выбрать способ восстановления</h2>
 <p>Если API каталога поддерживает <strong>идемпотентную запись</strong>, клиент может повторно послать ту же команду с тем же ключом в пределах срока его действия. Каталог должен связать сохранение ключа и изменение данных одной атомарной операцией. Повтор тогда не создаст вторую строку. Чтобы ещё и восстановить квитанцию K1, нужно знать, что вернёт сервис. Одни слова «уже выполнено» не содержат номера записи. Подойдёт возврат исходного результата либо возможность получить его по ключу. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Как AWS проектирует идемпотентные API</a></p>
-<p>В нашем опыте такого обязательства у каталога нет. Для сверки достаточно, чтобы сервис мог подтвердить конкретную запись или засвидетельствовать окончательный отказ. Пока исход неизвестен, сохраняем поручение открытым. Для простоты одну операцию здесь восстанавливает один исполнитель за раз. Если несколько исполнителей одновременно прочтут окончательный отказ, каждый сможет отправить A2. Для такого случая потребуется согласовать право на следующую попытку.</p>
+<p>В нашем каталоге каждая принятая команда добавляет строку. Перед повтором нужно выяснить судьбу предыдущей попытки, а затем определить, кому поручена следующая. Отказ по A1 отвечает на первый вопрос. Успешный переход от A1 к A2 в общей контрольной точке отвечает на второй.</p>
 <p>Проверьте это рассуждение на своём инструменте. Остановите исполнителя сразу после внешней записи. Какие сохранённые сведения позволят следующему процессу предъявить пользователю квитанцию? Какое наблюдение даст ему право отправить команду ещё раз? Если ответ в обоих случаях «у нас в истории диалога шаг не завершён», контрольная точка пока отвечает лишь на вопрос, откуда продолжить разговор.</p>
 <p>Если повтор расходует бюджет задачи, в какой момент стоит оплатить ещё один вызов модели? <a href="../model-cascade/">Глава 16. Каскад моделей и бюджет задачи</a></p>
 

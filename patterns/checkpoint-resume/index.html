@@ -927,6 +927,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two workers and the right to send A2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two workers and the right to send A2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claim-before-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R11. Stop before sending
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R12. When is it too late to check ownership?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R13. What if there was no rejection?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1162,6 +1212,56 @@
     <span class="md-ellipsis">
       
         One second too late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two workers and the right to send A2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two workers and the right to send A2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claim-before-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R11. Stop before sending
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R12. When is it too late to check ownership?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R13. What if there was no rejection?
       
     </span>
   </a>
@@ -1461,9 +1561,113 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>Here is a possible reply for R10. “I sent the request to add revision three of FLT-42. The catalog hasn’t confirmed the write within five seconds. Your request ID is CAT-417.” Keep the item details and attempt ID A1 with the request for the next lookup. Sending A2 when the five seconds expire would simply create the duplicate five seconds later.</p>
 </details>
 <p>Try <code>--lag 3</code>. The receipt becomes available at three seconds, but the worker discovers it only at five. Would you add a read at three seconds to save those two seconds? In R9 you would pay for that extra read and still have to wait the full five seconds.</p>
+<h2 id="retry-claim">Two workers and the right to send A2</h2>
+<p>“The checkpoint shows one owner, one receipt and a completed step. Why does the catalog list revision three of FLT-42 twice?”</p>
+<p>Go back to <a href="playground.html?case=R3&amp;step=3">the definitive rejection of A1</a>. The catalog guarantees that A1 can no longer write a row. This time two workers, W1 and W2, pick up CAT-417. Both read the same checkpoint, match the request details against the journal and get <code>rejected</code>. Each has grounds to retry. Which one gets to send A2?</p>
+<p>Suppose W1 goes first. It changes the attempt ID to A2 and puts its own name in <code>owner</code>. W2 read A1 before that change. If W2 simply overwrites the owner with its own name, <strong>both workers will report that they updated one row</strong>. By the time they send, the database will show only W2. How will W1 know its decision is stale?</p>
+<h3 id="claim-before-send">R11. Stop before sending</h3>
+<p>Open <a href="claim.py">claim.py</a> from the <a href="experiment.zip">chapter archive</a>. Two threads use separate connections to the same SQLite database. The first <code>gate.wait()</code> ensures both read the rejection before either updates the checkpoint. The second holds off both sends until both updates finish. This makes the race reproducible without tuning delays.</p>
+<p>Under <code>independent</code>, the worker matches the request ID and payload. Under <code>atomic</code>, it also requires that A1 still be pending <strong>when the update runs</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">claim</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">worker</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">atomic</span><span class="p">):</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        UPDATE checkpoint</span>
+<span class="s2">        SET attempt='A2', phase='claimed', owner=?</span>
+<span class="s2">        WHERE operation=? AND payload=?</span>
+<span class="s2">    """</span>
+    <span class="k">if</span> <span class="n">atomic</span><span class="p">:</span>
+        <span class="n">sql</span> <span class="o">+=</span> <span class="s2">" AND attempt='A1' AND phase='pending'"</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">worker</span><span class="p">,</span> <span class="n">operation</span><span class="p">,</span> <span class="n">payload</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">db</span><span class="p">:</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
+    <span class="k">return</span> <span class="n">changed</span>
+</code></pre></div>
+<p>How many rows will each worker update? Predict the two pairs of numbers. Then run this command from the extracted directory. Python 3.12 and the standard library are enough.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send
+</code></pre></div>
+<details>
+<summary>Check the UPDATE counts and identify the sender</summary>
+<p>Suppose SQLite processes W1’s update first.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>W1</th>
+<th>W2</th>
+<th>Who intends to send A2?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent retries</td>
+<td>1</td>
+<td>1</td>
+<td>Both, although <code>owner</code> now holds W2</td>
+</tr>
+<tr>
+<td>Atomic claim</td>
+<td>1</td>
+<td>0</td>
+<td>Only W1</td>
+</tr>
+</tbody>
+</table>
+<p>If W2 went first, swap the names. The program always prints W1 first. Look at the number after <code>UPDATE</code>.</p>
+<p>SQLite processes the writes one at a time under both policies. With an atomic claim, the transition to <code>A2 claimed</code> makes the second update’s condition false. The same statement checks the previous state and assigns an owner. Move that check into a separate <code>SELECT</code> before the write and another worker can slip between the two statements.</p>
+<p>The function returns <code>changed</code> after leaving <code>with db</code>, once the transaction has committed. A worker that changed zero rows stops acting on its old snapshot of A1. To find out how the request is progressing, it must read the checkpoint again.</p>
+</details>
+<h3 id="claim-receipt">R12. When is it too late to check ownership?</h3>
+<p>Now let the workers send. Under both policies, only the worker named in <code>owner</code> can save a receipt. Predict how many receipts will reach the checkpoint and how many rows the catalog will contain.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py
+python3<span class="w"> </span>claim.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Each command starts a fresh run in a temporary directory. The winner may change. Trace both sends in a single JSON report.</p>
+<details>
+<summary>Find the other receipt and explain the journal conflict</summary>
+<table>
+<thead>
+<tr>
+<th>What to check</th>
+<th>Independent retries</th>
+<th>Atomic claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A2 sends</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Receipts saved</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Rows in the history</td>
+<td>K1 and K2</td>
+<td>K1</td>
+</tr>
+<tr>
+<td>A2 lookup</td>
+<td><code>conflict</code></td>
+<td><code>applied</code></td>
+</tr>
+</tbody>
+</table>
+<p>Under <code>independent.workers</code>, find the worker with <code>saved: 0</code>. Its receipt is in <code>reply</code>. Find that receipt in <code>history</code>. The ownership check kept the reply out of the checkpoint, but the catalog had already accepted the command. Replacing the local receipt would still leave the extra row in the catalog.</p>
+<p>After the sends, the evaluator publishes the receipts and calls <a href="experiment.py">lookup</a>. It finds two different row IDs for the same request CAT-417 and attempt A2. That explains <code>conflict</code> in <code>a2_status</code>. Sending A3 would add yet another row.</p>
+<p>Under <code>atomic.workers</code>, find <code>changed: 0</code>. This worker has <code>sent</code> set to <code>false</code> and empty <code>reply</code> and <code>saved</code> fields. It stopped before calling the catalog. Only one worker sent A2 and received K1.</p>
+</details>
+<h3 id="claim-unknown">R13. What if there was no rejection?</h3>
+<p>Replace the rejection with a <a href="#journal-lag">delayed receipt</a>. The history already holds K1 for A1. Should either worker be allowed to claim A2?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown
+python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--json
+</code></pre></div>
+<p>Both workers show <code>UPDATE —</code>. The dash means they skipped the claim entirely. The journal returned <code>unknown</code>, so both left A1 open. Compare this with <code>UPDATE 0</code> in R11. There the worker had grounds to retry, but another worker had already claimed the send.</p>
+<p>Consider two crashes. In the first, the winner stops immediately after committing <code>A2 claimed</code>. In the second, it sends A2 and loses the reply. The local row looks identical. Assigning a new owner and having it send immediately would create a duplicate in the second case. Start recovery by checking <strong>A2</strong>.</p>
 <h2 id="_5">Choosing a recovery strategy</h2>
 <p>If the catalog API supports <strong>idempotent writes</strong>, the client can send the same command using the same key within its validity window. The catalog must record the key and change the data in a single atomic operation. A retry then creates no second row. Recovering receipt K1 also depends on what the service returns. “Already done” contains no row ID. Returning the original result, or allowing a lookup by key, solves that problem. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">How AWS designs idempotent APIs</a></p>
-<p>The example catalog makes no such commitment. For reconciliation it is enough for the service to confirm a particular write or report a definitive rejection. Keep the request open while the outcome is unknown. To keep the example simple, one worker at a time recovers an operation. If two workers read the same definitive rejection concurrently, both can send A2. A concurrent version needs to coordinate who can initiate the next attempt.</p>
+<p>Our catalog adds a row for every accepted request. Before retrying, workers need to establish what happened to the previous attempt and who may send the next one. The rejection of A1 answers the first question. A successful transition from A1 to A2 in the shared checkpoint answers the second.</p>
 <p>Try this with your own tool. Stop a worker just after the external write. Which saved facts let the next process present a receipt to the user? What observation gives it grounds to send the command again? If both answers amount to “the conversation history shows an unfinished step,” the checkpoint currently tells you only where to resume the conversation.</p>
 <p>When retries consume task budget, at what point is another model call worth paying for? <a href="../model-cascade/">Chapter 16. Model cascades and task budgets</a></p>
 
