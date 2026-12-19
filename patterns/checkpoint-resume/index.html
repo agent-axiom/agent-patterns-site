@@ -1087,6 +1087,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recovery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Recover CAT-417 after a crash
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Recover CAT-417 after a crash">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recovery-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose five actions first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-cutoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delay R24 by one second
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The journal misses the last check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1481,6 +1531,56 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Recover CAT-417 after a crash
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Recover CAT-417 after a crash">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recovery-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose five actions first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-cutoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delay R24 by one second
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The journal misses the last check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2089,6 +2189,122 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <p>If the catalog API supports <strong>idempotent writes</strong>, the client can send the same command using the same key within its validity window. The catalog must record the key and change the data in a single atomic operation. A retry then creates no second row. Recovering receipt K1 also depends on what the service returns. “Already done” contains no row ID. Returning the original result, or allowing a lookup by key, solves that problem. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">How AWS designs idempotent APIs</a></p>
 <p>Check how long the service remembers a key. Suppose the catalog drops its replay records after a day and the worker resumes an open task two days later. If the original write cannot be located by request ID, the saved key alone no longer makes a retry safe.</p>
 <p>Try this with your own tool. Stop a worker just after the external write. Which saved facts let the next process present a receipt to the user? What observation gives it grounds to send the command again? If both answers amount to “the conversation history shows an unfinished step,” the checkpoint currently tells you only where to resume the conversation.</p>
+<h2 id="recovery-exercise">Exercise. Recover CAT-417 after a crash</h2>
+<p>“I can see revision three of FLT-42 in the catalog. Why does the assistant still say it’s waiting for confirmation? Should I click Save again?”</p>
+<p>You inherit W1’s checkpoint. Attempt A2 for request CAT-417 is open. The item is FLT-42, revision 3, in pieces. The <code>receipt</code> field is empty. As W2, recover the receipt and leave exactly one row in the history. If you cannot confirm the outcome, prepare the request for manual review.</p>
+<h3 id="recovery-decisions">Choose five actions first</h3>
+<p>Time starts when W1 acquires its lease. At two seconds the catalog accepts W1’s command. W1 loses the reply in a crash. Three rules govern this exercise.</p>
+<ul>
+<li>W1’s <a href="#fencing-token">lease</a> with token 41 expires at +10 s. W2 can then take over A2 and register token 42. A delayed copy of W1’s request reaches the catalog just after registration.</li>
+<li>The <a href="#fence-and-key">key CAT-417</a> protects against duplicates for ten seconds from the original write. The checkpoint already contains <code>retry_before = 12</code>. If the catalog processes the same request <strong>strictly before +12 s</strong>, it returns the original receipt. From +12 s onward it treats the key as new. A handoff does not extend this window.</li>
+<li>The <a href="#journal-lag">external journal</a> will show the result at +14 s. Until then it returns <code>unknown</code>. A lookup at the instant of publication can see the receipt. The evaluator can inspect the revision history. W2 can read only the journal and checkpoint.</li>
+</ul>
+<p>Choose one action for W2 at each step. Use <code>done</code> for each step after the task has closed.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>When W2 gets control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R22</td>
+<td>+9 s. W2 sees an open A2.</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>+10 s. The coordinator permits the handoff.</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>+11 s. First journal lookup.</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>+14 s. Check again if the step is open.</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>+15 s. Last chance to check before manual review.</td>
+</tr>
+</tbody>
+</table>
+<p>Use these codes. If the journal has no answer yet, the exercise calls for recovering the receipt at the earliest safe opportunity.</p>
+<ul>
+<li><code>standby</code> — leave the current owner in control.</li>
+<li><code>claim</code> — take over A2 and register a new token.</li>
+<li><code>retry</code> — resend the original command with the same key and current token.</li>
+<li><code>wait</code> — keep A2 open until the next check.</li>
+<li><code>confirm</code> — save the journal receipt and close the step.</li>
+<li><code>done</code> — the step is already closed. Make no calls.</li>
+<li><code>review</code> — refer the open request for manual review.</li>
+</ul>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory with Python 3.12. Enter five codes separated by spaces in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
+</code></pre></div>
+<details>
+<summary>Check your decisions and reply to the user</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
+</code></pre></div>
+<p>The sequence is <code>standby claim retry done done</code>. At nine seconds W1 still holds the lease. A second later W2 takes over A2. In R23, <code>stale</code> refers to the delayed copy from W1. The catalog has registered 42 and rejects 41.</p>
+<p>In R24 the journal returns <code>unknown</code>, while the write command returns <code>replay</code> and K1. Both answers are consistent. The catalog can retrieve the result by key before its journal can show it. Inspect <code>steps.R24.after</code> in the JSON report. W2 saved the receipt. W1 wrote the only row in <code>history</code>.</p>
+<p>“Revision three of FLT-42 was saved once. The receipt is K1. There’s no need to click Save again.”</p>
+</details>
+<h3 id="recovery-cutoff">Delay R24 by one second</h3>
+<p>Now W2 gets control at exactly +12 s. All other events stay on schedule. Which answers change? When can W2 report success?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check
+</code></pre></div>
+<details>
+<summary>Compare waiting with forcing a retry after expiry</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--unsafe
+</code></pre></div>
+<p>The answers are <code>standby claim wait confirm done</code>. The key has expired by R24. In R25 the journal confirms CAT-417, A2 and the item details. W2 can now save K1 without another write.</p>
+<p>The <code>--unsafe</code> flag deliberately breaks the rule in R24. Compare the results.</p>
+<table>
+<thead>
+<tr>
+<th>What to check</th>
+<th>Wait for the journal</th>
+<th>Retry at +12 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step closed at</td>
+<td>+14 s</td>
+<td>+12 s</td>
+</tr>
+<tr>
+<td>Checkpoint receipt</td>
+<td>K1</td>
+<td>K2</td>
+</tr>
+<tr>
+<td>Revision history</td>
+<td>K1 by W1</td>
+<td>K1 by W1 and K2 by W2</td>
+</tr>
+</tbody>
+</table>
+<p>Token 42 is valid in both runs. The catalog has stopped remembering the result by key, but K1 remains in the history. Retrying saved two seconds and created a duplicate.</p>
+</details>
+<h3 id="recovery-review">The journal misses the last check</h3>
+<p>Keep the delay in R24. Use <code>--show-at</code> to move publication to +16 s. What would you tell the engineer on call at +15 s? How would the decision change if the journal caught up at exactly +15 s?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--check
+</code></pre></div>
+<details>
+<summary>Check the deadline and prepare the handoff note</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--json
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">15</span>
+</code></pre></div>
+<p>With publication at +16 s, the answers are <code>standby claim wait wait review</code>. Compare <code>checkpoint</code> and <code>history</code>. The evaluator can already see K1. W2 still has no receipt at the end of the run and leaves the task open.</p>
+<p>“CAT-417, attempt A2. FLT-42, revision 3, in pieces. Owner W2, token 42. The key expired at +12 s. The last lookup at +15 s returned <code>unknown</code>. Check A2 in the journal before resending.”</p>
+<p>With publication at +15 s, the last answer changes to <code>confirm</code>. The worker found K1 on the last check.</p>
+</details>
+<p>The clock is simulated. The worker checks the cutoff and the catalog processes the retry at the same instant. If a client sends at +11 s and the service processes the request at +12 s, the retry creates a duplicate here. For your own tool, find out who enforces expiry and what happens to a request delayed in a queue.</p>
 <p>When retries consume task budget, at what point is another model call worth paying for? <a href="../model-cascade/">Chapter 16. Model cascades and task budgets</a></p>
 
 

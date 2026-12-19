@@ -1087,6 +1087,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recovery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Восстановите CAT-417 после сбоя
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Упражнение. Восстановите CAT-417 после сбоя">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recovery-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сначала выберите пять действий
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-cutoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенесите R24 на одну секунду
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Журнал опоздал к последней сверке
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1481,6 +1531,56 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Восстановите CAT-417 после сбоя
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Упражнение. Восстановите CAT-417 после сбоя">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recovery-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сначала выберите пять действий
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-cutoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенесите R24 на одну секунду
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recovery-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Журнал опоздал к последней сверке
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2089,6 +2189,122 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <p>Если API каталога поддерживает <strong>идемпотентную запись</strong>, клиент может повторно послать ту же команду с тем же ключом в пределах срока его действия. Каталог должен связать сохранение ключа и изменение данных одной атомарной операцией. Повтор тогда не создаст вторую строку. Чтобы ещё и восстановить квитанцию K1, нужно знать, что вернёт сервис. Одни слова «уже выполнено» не содержат номера записи. Подойдёт возврат исходного результата либо возможность получить его по ключу. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Как AWS проектирует идемпотентные API</a></p>
 <p>Уточните, как долго сервис помнит ключ. Допустим, каталог удаляет сведения о повторах через сутки, а исполнитель возвращается к открытой задаче через два дня. Если исходную запись нельзя найти по номеру поручения, одного сохранённого ключа уже недостаточно для безопасного повтора.</p>
 <p>Проверьте это рассуждение на своём инструменте. Остановите исполнителя сразу после внешней записи. Какие сохранённые сведения позволят следующему процессу предъявить пользователю квитанцию? Какое наблюдение даст ему право отправить команду ещё раз? Если ответ в обоих случаях «у нас в истории диалога шаг не завершён», контрольная точка пока отвечает лишь на вопрос, откуда продолжить разговор.</p>
+<h2 id="recovery-exercise">Упражнение. Восстановите CAT-417 после сбоя</h2>
+<p>«Третья редакция FLT-42 уже видна в каталоге. Почему помощник ждёт подтверждения? Нажать „Сохранить“ ещё раз?»</p>
+<p>В контрольной точке W1 открыта попытка A2 по поручению CAT-417. Артикул FLT-42, редакция 3, единица «шт.». Поле <code>receipt</code> пусто. В роли W2 восстановите квитанцию и оставьте в истории одну строку. Если подтверждения не будет, подготовьте задачу к ручной проверке.</p>
+<h3 id="recovery-decisions">Сначала выберите пять действий</h3>
+<p>Время считаем от начала аренды W1. В +2 с каталог принял команду W1. Из-за сбоя W1 потерял ответ.</p>
+<ul>
+<li><a href="#fencing-token">Аренда</a> W1 с токеном 41 истекает в +10 с. Тогда W2 может принять A2 и зарегистрировать токен 42. Следом до каталога дойдёт копия запроса W1.</li>
+<li><a href="#fence-and-key">Ключ CAT-417</a> действует десять секунд с момента записи. В контрольной точке сохранено <code>retry_before = 12</code>. При обработке <strong>строго до +12 с</strong> каталог вернёт прежнюю квитанцию на тот же запрос. С +12 с ключ считается новым. Смена владельца срок не продлевает.</li>
+<li><a href="#journal-lag">Журнал</a> отвечает <code>unknown</code> до +14 с. В +14 с квитанция уже видна. W2 читает журнал и контрольную точку. История редакций доступна только проверяющему.</li>
+</ul>
+<p>Выберите действие W2 на каждом шаге. Если задача уже закрыта, укажите <code>done</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Когда W2 получает управление</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R22</td>
+<td>+9 с. W2 видит открытую A2.</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>+10 с. Координатор разрешает передачу.</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>+11 с. Первое обращение к журналу.</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>+14 с. Время следующей сверки, если шаг открыт.</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>+15 с. Последняя возможность свериться до ручного разбора.</td>
+</tr>
+</tbody>
+</table>
+<p>Если журнал ещё пуст, восстановите квитанцию при первой безопасной возможности. Выберите один из семи кодов.</p>
+<ul>
+<li><code>standby</code> — оставить управление у текущего владельца.</li>
+<li><code>claim</code> — принять A2 и зарегистрировать новый токен.</li>
+<li><code>retry</code> — повторить исходную команду с тем же ключом и действующим токеном.</li>
+<li><code>wait</code> — оставить A2 открытой до следующей сверки.</li>
+<li><code>confirm</code> — сохранить квитанцию из журнала и закрыть шаг.</li>
+<li><code>done</code> — шаг уже закрыт, ничего не вызывать.</li>
+<li><code>review</code> — передать открытое поручение на ручную проверку.</li>
+</ul>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="exercise.py">упражнение</a> из этой папки на Python 3.12. Введите пять кодов через пробел в порядке R22–R26. Вместо пропущенного ответа поставьте <code>?</code>. Программа отметит верные решения и даст подсказки по остальным.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проверить решения и ответить пользователю</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Получается <code>standby claim retry done done</code>. На девятой секунде аренда W1 ещё действует. Через секунду W2 принимает A2. В R23 отметка <code>stale</code> относится к запоздавшей копии W1. Каталог уже зарегистрировал 42 и отклонил 41.</p>
+<p>В R24 журнал вернул <code>unknown</code>, а команда записи — <code>replay</code> и K1. Каталог помнит результат по ключу ещё до публикации в журнале. Сравните в JSON <code>steps.R24.after</code> и <code>history</code>. Квитанцию сохранил W2. Единственную строку записал W1.</p>
+<p>«Третья редакция FLT-42 сохранена один раз. Квитанция K1. Повторно нажимать „Сохранить“ не нужно».</p>
+</details>
+<h3 id="recovery-cutoff">Перенесите R24 на одну секунду</h3>
+<p>Теперь W2 получает управление ровно в +12 с. Остальные события идут по расписанию. Какие ответы изменятся? Когда у W2 появится основание сказать «готово»?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить ожидание и повтор в +12 с</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--unsafe<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>Верные действия — <code>standby claim wait confirm done</code>. В R24 срок ключа уже истёк. В R25 журнал подтверждает CAT-417, A2 и параметры карточки. Теперь W2 может сохранить K1 без новой записи.</p>
+<p>Флаг <code>--unsafe</code> намеренно нарушает правило в R24. Сравните результаты.</p>
+<table>
+<thead>
+<tr>
+<th>Что проверяем</th>
+<th>Дождались журнала</th>
+<th>Повторили в +12 с</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Когда шаг закрыт</td>
+<td>+14 с</td>
+<td>+12 с</td>
+</tr>
+<tr>
+<td>Квитанция в контрольной точке</td>
+<td>K1</td>
+<td>K2</td>
+</tr>
+<tr>
+<td>История редакций</td>
+<td>K1 от W1</td>
+<td>K1 от W1 и K2 от W2</td>
+</tr>
+</tbody>
+</table>
+<p>Токен 42 действителен в обоих случаях. Истёк срок хранения результата по ключу. Строка K1 осталась в истории. Повтор сэкономил две секунды и создал дубль.</p>
+</details>
+<h3 id="recovery-review">Журнал опоздал к последней сверке</h3>
+<p>Оставьте задержку R24. Параметром <code>--show-at</code> перенесите публикацию квитанции на +16 с. Что передать дежурному в +15 с? Как изменится решение, если журнал успеет ровно к +15 с?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проверить срок и составить запись для дежурного</summary>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--json
+python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<p>При публикации в +16 с ответы — <code>standby claim wait wait review</code>. Сравните <code>checkpoint</code> и <code>history</code>. Проверяющий уже видит K1. У W2 в конце опыта нет квитанции, поэтому он оставляет задачу открытой.</p>
+<p>«CAT-417, попытка A2. FLT-42, редакция 3, шт. Владелец W2, токен 42. Срок ключа истёк в +12 с. Последняя сверка в +15 с дала <code>unknown</code>. Проверьте A2 по журналу перед повторной отправкой».</p>
+<p>При публикации в +15 с последний ответ меняется на <code>confirm</code>. Исполнитель успел прочитать K1 на последней сверке.</p>
+</details>
+<p>Время в примере условное. Проверка срока и обработка повтора происходят в один момент. Если клиент отправит запрос в +11 с, а сервис обработает его в +12 с, получится исход с дублем. Для своего инструмента выясните, кто проверяет срок и что произойдёт с запросом, который задержался в очереди.</p>
 <p>Если повтор расходует бюджет задачи, в какой момент стоит оплатить ещё один вызов модели? <a href="../model-cascade/">Глава 16. Каскад моделей и бюджет задачи</a></p>
 
 
