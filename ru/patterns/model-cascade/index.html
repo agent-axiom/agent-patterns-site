@@ -937,6 +937,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Все поля заполнены. Можно отправлять?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Все поля заполнены. Можно отправлять?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что можно проверить по письму
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько стоит одно исправление
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что произойдёт, если проверка не поможет?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1128,6 +1178,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Все поля заполнены. Можно отправлять?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Все поля заполнены. Можно отправлять?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что можно проверить по письму
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько стоит одно исправление
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что произойдёт, если проверка не поможет?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1293,6 +1393,90 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
+<h2 id="consistency">Все поля заполнены. Можно отправлять?</h2>
+<p>Вернитесь к T2. Как по самому письму, ещё до второго вызова, отклонить команду <code>Z-2402 set 9</code>?</p>
+<blockquote>
+<p>Заказ Z-2402. Сейчас 6 упаковок. В первом письме я просил довести до 9. Уточняю окончательную цифру: оставьте всего 4 упаковки.</p>
+</blockquote>
+<p>Шесть упаковок уже в заказе. Девять клиент просил раньше. Четыре он хочет оставить. Любое из трёх чисел пройдёт и проверку формата, и буквальную сверку. Но у действия <code>set</code> поле <code>qty</code> означает <strong>итог после изменения</strong>. В письме его задают слова «оставьте всего». Если передать складу <code>set 9</code>, сотрудник добавит три упаковки туда, откуда клиент просил убрать две.</p>
+<p>Сравним два каскада на одних и тех же ответах. В первом (<code>schema</code>) проверяем полноту и формат по прежней схеме. Во втором (<code>consistency</code>) после той же проверки сверяем команду с письмом, если узнаём в нём форму поправки из T2. Оба каскада проверяют каждый полученный ответ, в том числе дорогой. Буквальную сверку <code>grounded</code> в этом сравнении отключим. Иначе на расход повлияет ещё и второй вызов из-за коробов в T3.</p>
+<h3 id="consistency-rule">Что можно проверить по письму</h3>
+<p>Представьте, что часть писем составляет форма на сайте. У неё есть места для номера заказа, текущего количества, прежней просьбы и нового итога. В примере <code>FORM</code> описывает такую форму целиком. Номер и итог берём из совпавшего текста. У фразы «оставьте всего» действие всегда одно — <code>set</code>. Вот фрагмент функции <code>check</code> после проверки схемы.</p>
+<div class="highlight"><pre><span></span><code><span class="n">match</span> <span class="o">=</span> <span class="n">FORM</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"unchecked"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">match</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"order_conflict"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"set"</span><span class="p">:</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"action_conflict"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"qty"</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]):</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"qty_conflict"</span>
+<span class="k">return</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"consistent"</span>
+</code></pre></div>
+<p>У проверки три исхода. При совпадении (<code>consistent</code>) отдаём команду сотруднику. При расхождении, например <code>qty_conflict</code>, удерживаем её. После первого отказа можно оплатить ещё один разбор. Если бюджета не хватает или второй ответ тоже отклонён, склад ничего не получает.</p>
+<p>Третий исход — <code>unchecked</code>. Схема пройдена, но письмо написано в другой форме. В этом опыте каскад пропускает такую команду. В отчёте стоит сохранить эту отметку. Иначе легко решить, что все шесть команд прошли содержательную проверку, хотя шаблон подошёл только к одной.</p>
+<p>Зачем вообще платить за второй разбор, если из формы можно извлечь все три поля? Для стабильной формы я бы сразу составил команду в коде. Здесь мы оставили маршрут через модель, чтобы измерить цену одного исправления. На практике часто доступна лишь часть сведений. Например, из карточки обращения известен номер заказа, а действие и количество нужно извлечь из свободного текста. Тогда сверить удастся только номер.</p>
+<h3 id="consistency-cost">Сколько стоит одно исправление</h3>
+<p><a href="experiment.zip">Скачайте архив</a> и распакуйте его. Запустите команды из папки с <a href="consistency.py">consistency.py</a>. Нужен только Python 3. Первая команда воспроизводит исходные ответы. В двух следующих меняем в памяти только <code>qty</code> компактной модели в T2 с 4 на 9. До запуска решите, что получит склад при каждом лимите и сколько обращений останется без команды.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>original
+python3<span class="w"> </span>consistency.py
+python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<details>
+<summary>Сверить решения для лимитов 6 и 5</summary>
+<p>На исходных ответах оба каскада верно разбирают шесть писем за шесть единиц. Ниже приведены результаты <strong>с подменой</strong> на тех же шести письмах. Лимит в первом столбце действует на одно письмо, расход указан за все шесть.</p>
+<table>
+<thead>
+<tr>
+<th>Проверка и лимит</th>
+<th style="text-align: right;">Верно</th>
+<th style="text-align: right;">Ошибок</th>
+<th style="text-align: right;">Без команды</th>
+<th style="text-align: right;">Расход</th>
+<th style="text-align: right;">За верный разбор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Схема, 6 или 5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,20</td>
+</tr>
+<tr>
+<td>Сверка, 6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1,83</td>
+</tr>
+<tr>
+<td>Сверка, 5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,20</td>
+</tr>
+</tbody>
+</table>
+<p>При лимите 6 найдите в строке T2 переход <code>compact/qty_conflict -&gt; large/consistent</code>. За первое чтение отдали единицу, за второе ещё пять. Дорогая модель вернула <code>set 4</code>. Остальные пять писем обошлись по единице каждое. Одно исправление стоило <strong>5 дополнительных единиц</strong>. Число 1,83 показывает среднюю цену верного разбора во всей очереди.</p>
+<p>При лимите 5 строка заканчивается на <code>budget held cost=1</code>. Остатка в четыре единицы мало для второго вызова. Посмотрите на первую и последнюю строки таблицы. За одинаковой ценой 1,20 скрываются две разные задачи для оператора. В первом случае ему придётся найти ошибку среди выданных команд. Во втором он уже знает, какое письмо разобрать вручную.</p>
+</details>
+<h3 id="consistency-limits">Что произойдёт, если проверка не поможет?</h3>
+<p>В первом прогоне ниже обе модели возвращают в T2 прежнее количество 9. Во втором восстановим исходный T2 и изменим только <code>qty</code> компактной модели в T5. Склад написал «16 подтверждаем, 19 пока под вопросом». Клиент попросил внести подтверждённое количество. Модель выбрала 19. В каком из этих двух случаев сотрудник получит ошибочную команду, даже если включить сверку?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>both-stale
+python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>unconfirmed
+</code></pre></div>
+<details>
+<summary>Сверить две строки отчёта</summary>
+<p>В T2 каскад со сверкой дважды получает <code>qty_conflict</code> и удерживает команду (<code>held</code>). На письмо потрачено 6 единиц. В предыдущем опыте со вторым ответом <code>set 9</code> каскад проверял у него только формат и пропускал ошибку. Здесь требование к итогу сохраняется и после смены модели.</p>
+<p>В T5 видим <code>compact/unchecked wrong</code>. При обоих правилах склад получит <code>set 19</code>, а разбор обойдётся в одну единицу. Число 19 даже стоит в переписке последним. Для сверки нужно установить, какое количество <strong>подтвердил склад</strong>. Простая замена шаблона на «взять последнее число» закрепила бы ошибку.</p>
+</details>
+<p>Мы подобрали форму уже после чтения T2. Это проверка поведения каскада на заданных ошибках. Исходные записи и правило из <code>policy.json</code> сохранены. Эталоны из <code>expected.json</code> новый скрипт читает после выбора команд. Чтобы оценить пользу правила на следующей партии писем, отдельно посчитайте, к скольким письмам оно применимо, сколько ошибок осталось в остальных письмах и сколько обращений оставило оператору.</p>
 <p>Для своей очереди сначала определите, какая ошибка меняет действие оператора. На разметке для настройки посчитайте, сколько таких ошибок исправляет второй вызов и сколько раз он лишь подтверждает первый. Зафиксируйте правило, затем измерьте на новых обращениях и долю верных, и цену одного верного разбора. В исследовании FrugalGPT выбор следующей модели тоже зависит от промежуточного результата. Здесь роль оценщика играет короткая проверка полей, поэтому каждую причину перехода читатель может проверить по письму. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
 <p>Разбор обращения можно сверить с эталоном ещё до передачи на склад. Когда помощник оформляет заказ сам, что считать выполнением? <a href="../outcome-verification/">Глава 17. Проверка результата и повторяемость</a></p>
 

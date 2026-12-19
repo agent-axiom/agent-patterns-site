@@ -937,6 +937,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All fields present. Ready to send?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="All fields present. Ready to send?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can the message establish?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does one correction cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the check can’t resolve the error?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1128,6 +1178,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All fields present. Ready to send?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="All fields present. Ready to send?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can the message establish?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does one correction cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consistency-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the check can’t resolve the error?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1293,6 +1393,90 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
+<h2 id="consistency">All fields present. Ready to send?</h2>
+<p>Go back to T2. Put the expensive model’s reply aside for a moment. What evidence in the message itself would let you reject <code>Z-2402 set 9</code>?</p>
+<blockquote>
+<p>Order Z-2402. There are 6 packs on the order now. In my first email I asked you to bring the total to 9. Here’s my final correction. Leave exactly 4 packs on the order.</p>
+</blockquote>
+<p>Six is the current quantity. Nine was the earlier request. Four is the quantity the customer wants to keep. All three numbers pass both the format check and a literal search. For <code>set</code>, though, <code>qty</code> means <strong>the total after the change</strong>. The words “leave exactly” identify that total. Send <code>set 9</code> and the warehouse will add three packs to an order the customer wanted to reduce by two.</p>
+<p>Compare two cascades on the same replies. The first (<code>schema</code>) checks completeness and format using the existing schema. The second (<code>consistency</code>) runs the same check and then compares the command with the message whenever it recognizes the correction form used in T2. Both cascades check every reply, including the expensive one. We leave out the literal check (<code>grounded</code>) here. Otherwise the extra call for the boxes in T3 would also affect the cost.</p>
+<h3 id="consistency-rule">What can the message establish?</h3>
+<p>Imagine that a web form generates some of the messages. It has slots for the order number, current quantity, previous request, and revised total. In the script, <code>FORM</code> matches the entire form in the original Russian. We extract the order number and the new total from the match. The wording “оставьте всего” (“leave exactly”) specifies <code>set</code>. Here is the part of <code>check</code> that runs after schema validation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">match</span> <span class="o">=</span> <span class="n">FORM</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"unchecked"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">match</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"order_conflict"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"set"</span><span class="p">:</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"action_conflict"</span>
+<span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"qty"</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]):</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"qty_conflict"</span>
+<span class="k">return</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"consistent"</span>
+</code></pre></div>
+<p>The check has three outcomes. A match (<code>consistent</code>) releases the command to the employee. A conflict such as <code>qty_conflict</code> blocks it. After the first rejection, the cascade can pay for another parse. If the remaining budget falls short or the second reply also fails, the warehouse gets no command.</p>
+<p>The third outcome is <code>unchecked</code>. The reply passes the schema check, but the message uses a different format. Our cascade lets that command through. Keep the label in your logs. Otherwise it’s easy to conclude that all six commands passed a consistency check when the pattern applied to just one.</p>
+<p>Why pay for another parse if the form already gives us all three fields? For a stable form, I’d construct the command directly in code. We keep the model in the loop here to measure the cost of one correction. In practice you often have only part of the evidence. A support ticket might identify the order while the action and quantity appear in free text. Then you can cross-check just the order number.</p>
+<h3 id="consistency-cost">What does one correction cost?</h3>
+<p><a href="experiment.zip">Download the archive</a> and unpack it. Run these commands from the folder containing <a href="consistency.py">consistency.py</a>. All you need is Python 3. The first run replays the original replies. The next two change just the compact model’s <code>qty</code> in T2 from 4 to 9 in memory. Before running them, predict what the warehouse will receive at each limit and how many requests will have no command.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>original
+python3<span class="w"> </span>consistency.py
+python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<details>
+<summary>Check your predictions for budgets of 6 and 5</summary>
+<p>With the original replies, both cascades get all six requests right for six units. The table shows results <strong>with the substitution</strong> on those same six messages. The limit applies to each message. Cost covers all six.</p>
+<table>
+<thead>
+<tr>
+<th>Check and limit</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Wrong</th>
+<th style="text-align: right;">Held</th>
+<th style="text-align: right;">Cost</th>
+<th style="text-align: right;">Per correct parse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema, 6 or 5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.20</td>
+</tr>
+<tr>
+<td>Consistency, 6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.83</td>
+</tr>
+<tr>
+<td>Consistency, 5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.20</td>
+</tr>
+</tbody>
+</table>
+<p>With a limit of 6, look for <code>compact/qty_conflict -&gt; large/consistent</code> in T2. The first read cost one unit and the second cost five more. The expensive model returned <code>set 4</code>. Each of the other five messages cost one unit. Fixing this one error cost <strong>5 extra units</strong>. The figure of 1.83 is the average cost per correct parse across the queue.</p>
+<p>With a limit of 5, the line ends in <code>budget held cost=1</code>. The four remaining units can’t buy the second call. Compare the first and last rows. The same price of 1.20 leaves the operator with two very different jobs. In the first row, someone has to find the error among the released commands. In the last, the operator already knows which message needs manual review.</p>
+</details>
+<h3 id="consistency-limits">What if the check can’t resolve the error?</h3>
+<p>In the first run below, both models return the old quantity of 9 in T2. The second run restores the original T2 and changes only the compact model’s <code>qty</code> in T5. The warehouse wrote, “We can confirm 16. We’re still checking on 19.” The customer asked for the confirmed quantity. The model picked 19. In which run will the wrong command reach the employee under the consistency check?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>both-stale
+python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>unconfirmed
+</code></pre></div>
+<details>
+<summary>Check the two traces</summary>
+<p>In T2 the consistency check reports <code>qty_conflict</code> twice and withholds the command (<code>held</code>). The request costs 6 units. In our earlier experiment with a second reply of <code>set 9</code>, the cascade checked only the format of that reply and let the error through. Here the same constraint applies after switching models.</p>
+<p>In T5 we see <code>compact/unchecked wrong</code>. Both rules send <code>set 19</code> to the warehouse for one unit. The last number in the thread is indeed 19. To check the command we need to know which quantity <strong>the warehouse confirmed</strong>. A shortcut that always takes the last number would reproduce the error.</p>
+</details>
+<p>We designed the pattern after reading T2. This experiment tests how the cascade responds to specific errors. The original recordings and the rule in <code>policy.json</code> remain intact. The new script reads the references in <code>expected.json</code> after selecting the commands. On a fresh batch, count how many messages the rule covers, how many errors slip through outside that group, and how many requests it leaves for an operator.</p>
 <p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it merely confirms the first. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
