@@ -987,6 +987,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the expensive model spoils a correct answer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When the expensive model spoils a correct answer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escalation-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two escalations, one error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escalation-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring the benefit of a second attempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1217,6 +1256,45 @@
     <span class="md-ellipsis">
       
         What if the check can’t resolve the error?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the expensive model spoils a correct answer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When the expensive model spoils a correct answer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escalation-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two escalations, one error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escalation-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring the benefit of a second attempt
       
     </span>
   </a>
@@ -1477,7 +1555,71 @@ python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<
 <p>In T5 we see <code>compact/unchecked wrong</code>. Both rules send <code>set 19</code> to the warehouse for one unit. The last number in the thread is indeed 19. To check the command we need to know which quantity <strong>the warehouse confirmed</strong>. A shortcut that always takes the last number would reproduce the error.</p>
 </details>
 <p>We designed the pattern after reading T2. This experiment tests how the cascade responds to specific errors. The original recordings and the rule in <code>policy.json</code> remain intact. The new script reads the references in <code>expected.json</code> after selecting the commands. On a fresh batch, count how many messages the rule covers, how many errors slip through outside that group, and how many requests it leaves for an operator.</p>
-<p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it merely confirms the first. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
+<h2 id="escalation">When the expensive model spoils a correct answer</h2>
+<p>In T3 the customer writes, “Take two boxes off order Z-2403. Each box holds 6 packs. Leave the other boxes on the order.” The compact model proposes <code>remove 12</code>. Imagine the cascade escalates the request to the expensive model and the warehouse receives <code>remove 6</code>. The employee will remove exactly one box. Which of the two numbers would be easier to verify with a literal search of the message?</p>
+<p>We’ll use the <code>grounded</code> rule saved in <code>policy.json</code> again. The message never mentions 12, so the cascade rejects a correct answer and pays five more units for an independent parse. It checks only the format of the second reply. The command <code>remove 6</code> passes. Even repeating the literal check would find 6 in the message. That number tells us <strong>how many packs fit in one box</strong>. The command needs <strong>the total number of packs to remove</strong>.</p>
+<p>In the recording, both models returned 12. To isolate the effect of a single error by the second model, we’ll substitute 6 only in its reply to T3. For comparison, take T1. The customer wants to add 3 packs of seals. Give the compact model’s answer an extra zero to make it <code>add 30</code>. The message never mentions 30. Here the same rule gives the expensive model a chance to fix the mistake.</p>
+<h3 id="escalation-pairs">Two escalations, one error</h3>
+<p><a href="experiment.zip">Download the archive</a> and unpack it. Run the example with Python 3 from the folder containing <a href="escalation.py">escalation.py</a>. The script changes replies in memory only. Each command starts from the original T1–T6 recordings. The budget is 6 units per request.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>original
+python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>one-box
+python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>extra-zero
+</code></pre></div>
+<p>In the first run, the second call confirms the correct command for T3 (<code>confirmed</code>). In the second run it spoils that command (<code>spoiled</code>). In the third, the cascade fixes T1 (<code>fixed</code>) and confirms T3. Each second call costs the same, whatever the outcome.</p>
+<p>Now combine both substitutions. Write down which order the compact model will get wrong and which one the cascade will get wrong. How many more correct commands will the two paid escalations buy? What will each strategy spend per correct parse?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed
+</code></pre></div>
+<details>
+<summary>Check the commands and the cost across the queue</summary>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>First reply</th>
+<th>After escalation</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-2401</td>
+<td><code>add 30</code></td>
+<td><code>add 3</code></td>
+<td>Dropped the extra zero</td>
+</tr>
+<tr>
+<td>Z-2403</td>
+<td><code>remove 12</code></td>
+<td><code>remove 6</code></td>
+<td>Missed one box</td>
+</tr>
+</tbody>
+</table>
+<p>The other four requests passed on the first try. The compact model delivered five correct commands for 6 units. The cascade delivered five for 16. Cost per correct parse rose from <strong>1.20 to 3.20</strong>. Looking at accuracy alone, you might conclude that nothing changed for the warehouse.</p>
+<p>If the employee follows the cascade’s commands, one order avoids 27 extra packs and the other ends up with 6 extra packs. The consequences depend on the cost of each mistake. Suppose the warehouse could still correct the first order before picking starts, while the second would ship as issued. Even comparing the number of excess packs could lead you astray.</p>
+</details>
+<h3 id="escalation-effect">Measuring the benefit of a second attempt</h3>
+<p>For each request, save the first command and the command the cascade decided to release. Only then open the references and score the pairs by request ID. This gives both strategies exactly the same first answer as a baseline. The <code>effect</code> function identifies what the second call changed.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">final</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">final</span><span class="p">[</span><span class="s2">"reason"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"fallback"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">final</span><span class="p">[</span><span class="s2">"reason"</span><span class="p">]</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">final</span><span class="p">[</span><span class="s2">"correct"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">first</span><span class="p">[</span><span class="s2">"correct"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">"confirmed"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"spoiled"</span>
+    <span class="k">return</span> <span class="s2">"fixed"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"still_wrong"</span>
+</code></pre></div>
+<p>If both commands are wrong (<code>still_wrong</code>), replacing one error with another adds no correct parses. Confirming a correct command also adds zero. The <strong>net gain from paid escalations</strong> (<code>paid_net</code>) is therefore the number of fixes minus the number of correct replies spoiled.</p>
+<p>In <code>extra-zero</code>, one escalation fixed an error and the other confirmed the answer. We gained one correct parse for 10 extra units. In <code>mixed</code>, the fraction of escalations that fixed an error stayed the same, one out of two. But the second call on T3 erased the gain. The cost per additional correct parse is now undefined.</p>
+<p>Can the total number of correct commands fall even with a <code>paid_net</code> of zero? Keep both substitutions and lower the budget per request to 5.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<details>
+<summary>Check the result with a budget of 5</summary>
+<p>The first call left four units. The cascade withheld both commands and never called the expensive model. For T1, the warehouse avoided a wrong command. For T3, it lost a correct one. That leaves the cascade with four correct commands and two unanswered requests. The compact model had five correct commands and one error. Each strategy spent six units.</p>
+<p>The report shows <code>paid_net=+0</code> and <code>queue_net=-1</code>. The label <code>budget_fallback</code> means the cascade couldn’t afford the second attempt. Blaming the expensive model for the loss on T3 would send us looking for an error in its handling of a message it never received. The <code>queue_net</code> count includes every request, even those that stopped here.</p>
+</details>
+<p>These substitutions let us check the arithmetic. They tell us little about how often these errors occur on new messages. When reviewing your own queue, start with the pairs where a correct first command became a wrong one. Trace what triggered each escalation. For T3, check whether the application can relate the number of boxes to the number of packs in each box. Simply requiring the digits 12 to appear in the message will reject the right answer again.</p>
+<p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it introduces one. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
 
