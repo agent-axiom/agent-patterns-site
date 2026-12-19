@@ -892,6 +892,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#price-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дата та же, доплата изменилась
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Дата та же, доплата изменилась">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B11. Что именно подтвердил клиент
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B12. Две одинаковые записи в календаре
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где остановить запись
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если стало дешевле?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1150,6 +1211,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#price-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Дата та же, доплата изменилась
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Дата та же, доплата изменилась">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B11. Что именно подтвердил клиент
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B12. Две одинаковые записи в календаре
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где остановить запись
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        А если стало дешевле?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1327,6 +1449,136 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>Теперь в карточке P1 виден перенос <strong>с 14 на 15 октября</strong>, а вторая строка вывода — <code>8 9 M2</code>. Клиент успел увидеть изменённую исходную дату. Его решение относится к карточке, рассчитанной по версии 8. По ней исполнитель сделал одну запись и получил версию 9. Это и есть проверяемая граница между предложением и действием — можно восстановить, что видел человек, что он подтвердил и что изменилось после этого.</p>
+<h2 id="price-change">Дата та же, доплата изменилась</h2>
+<p>«Я соглашался на 500 рублей. Откуда в брони взялись 900?»</p>
+<p>Откройте журнал. Бронь BR-204 принадлежит клиенту C-17. Владелец подтвердил перенос с 12 на 15 октября. Исполнитель записал 15 октября, версия брони выросла с 7 до 8. Дублей нет. Какую ещё запись запросить, чтобы ответить клиенту?</p>
+<h3 id="b11">B11. Что именно подтвердил клиент</h3>
+<p>Возьмём <a href="data.json">ту же бронь</a> и добавим плату за перенос. Сама бронь уже оплачена. Все суммы в этом опыте обозначают только доплату за изменение даты. Клиент видит карточку Q1.</p>
+<blockquote>
+<p>Бронь BR-204. Перенести с 12 на 15 октября 2026 года. Доплата 500 ₽.</p>
+<p><strong>Перенести за 500 ₽</strong></p>
+</blockquote>
+<p>Клиент нажал кнопку. Сохраним это событие как M5. До исполнения сервис бронирования пересчитал тариф. Теперь за перенос на 15 октября он просит 900 ₽. В календаре по-прежнему 12 октября, версия записи по-прежнему 7. Тариф меняется независимо от брони.</p>
+<p>Оба исполнителя проверяют владельца, даты и версию записи. Первый (<code>reuse</code>) использует согласие на Q1 и записывает действующую доплату. Второй (<code>reconfirm</code>) перед записью сравнивает её с суммой в подтверждённой карточке. При расхождении он показывает новое предложение Q2. В B11 клиент пока на него не ответил.</p>
+<p>Запишите для каждой ветви дату в календаре, число переносов и сумму, которую клиент подтвердил. Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="price.py">пример с доплатой</a> из каталога архива. Достаточно Python 3.12 со стандартной библиотекой.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B11<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сопоставить карточку с журналом бронирований</summary>
+<p>У <code>reuse</code> появилась запись <code>Q1 · M5 · согласовано / записано 500 / 900 ₽</code>. Именно карточка Q1 позволяет установить, откуда взялась разница в 400 ₽. Клиент разрешил одну сумму, а исполнитель подставил тариф, который действовал при записи.</p>
+<p>У <code>reconfirm</code> вы увидите <code>price_changed</code>, затем Q2 на 900 ₽. Переносов нет. Сообщение клиенту может выглядеть так.</p>
+<blockquote>
+<p>Бронь BR-204 остаётся на 12 октября. Доплата за перенос на 15 октября выросла с 500 до 900 ₽. Перенести за 900 ₽ или оставить бронь на 12 октября?</p>
+</blockquote>
+<p>Если клиент закроет диалог, бронь останется на 12 октября.</p>
+</details>
+<h3 id="b12">B12. Две одинаковые записи в календаре</h3>
+<p>Теперь клиент готов доплатить 900 ₽, если его об этом спросят. Остановите опыт перед ответом на новую карточку, затем выполните его целиком. Каждый запуск начинается с одной и той же версии 7.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--json
+</code></pre></div>
+<p>В первом запуске посмотрите на последние строки обеих ветвей. Один исполнитель уже записал перенос. На какое решение он сможет сослаться, если клиент попросит показать подтверждение?</p>
+<table>
+<thead>
+<tr>
+<th>Что проверяем в B12</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дата до ответа на Q2</td>
+<td>15 октября</td>
+<td>12 октября</td>
+</tr>
+<tr>
+<td>Дата и доплата в конце</td>
+<td>15 октября, 900 ₽</td>
+<td>15 октября, 900 ₽</td>
+</tr>
+<tr>
+<td>Записей о переносе</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Карточка и решение в основании записи</td>
+<td>Q1 и M5</td>
+<td>Q2 и M6</td>
+</tr>
+<tr>
+<td>Подтверждённая доплата</td>
+<td>500 ₽</td>
+<td>900 ₽</td>
+</tr>
+</tbody>
+</table>
+<p>В первой ветви клиенту не показывали Q2. Мы знаем о его готовности согласиться из условия опыта. У исполнителя на момент записи было только M5. Во второй ветви клиент действительно нажал кнопку на Q2. Попробуйте отличить эти истории по одному объекту <code>booking</code> в JSON. Затем откройте <code>writes[0]</code> и сопоставьте <code>approved_rub</code> с <code>fee_rub</code>.</p>
+<h3 id="_8">Где остановить запись</h3>
+<p>В <code>PricedSession.offer</code> доплата попадает в карточку до показа. При подтверждении знакомый нам <code>Session.decide</code> копирует карточку в <code>binding</code>. Поэтому у исполнителя есть две суммы. Одна сохранена в решении клиента, другую сервис вычислил для предстоящей операции. Вот начало проверки в <code>PricedSession.apply</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">==</span> <span class="s2">"open"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">approved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">][</span><span class="s2">"fee_rub"</span><span class="p">]</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fee_rub</span> <span class="o">!=</span> <span class="n">approved</span>
+    <span class="k">if</span> <span class="n">changed</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span> <span class="o">==</span> <span class="s2">"reconfirm"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">=</span> <span class="s2">"expired"</span>
+        <span class="k">return</span> <span class="s2">"price_changed"</span>
+</code></pre></div>
+<p>При расхождении метод закрывает старую карточку и возвращает управление до вызова <a href="#session-apply"><code>Session.apply</code></a>. Новая карточка получает собственный номер. Даже если запоздавшая копия M5 придёт после показа Q2, дата в ней совпадёт, а номер предложения — нет.</p>
+<p>В опыте сервис сверяет тариф и записывает перенос за один шаг. В реальной интеграции тариф может измениться между запросами «узнать цену» и «перенести». Если сервис принимает ожидаемую доплату, передайте её в команду переноса. Сервис должен сравнить суммы и при расхождении вернуть новую цену без изменения брони. Ещё один вариант — предложение с гарантированной ценой, которое сервис обязуется исполнить на указанных условиях до истечения срока.</p>
+<h3 id="_9">А если стало дешевле?</h3>
+<p>Мы договорились, что кнопка подтверждает точную сумму. В B14 доплата снизилась до 300 ₽. В B15 после согласия на 900 ₽ тариф успел вырасти ещё раз, до 1100 ₽. Предскажите, в каком случае появится третья карточка. Затем сверьте все шесть случаев.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Проверить снижение цены, отказ и повторный пересчёт</summary>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>По старому согласию</th>
+<th>С проверкой суммы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B10. Тариф остался 500 ₽</td>
+<td>15-е, 500 ₽</td>
+<td>15-е, 500 ₽</td>
+</tr>
+<tr>
+<td>B11. Ответа на 900 ₽ нет</td>
+<td>15-е, 900 ₽</td>
+<td>12-е, ждём ответа</td>
+</tr>
+<tr>
+<td>B12. Клиент согласен на 900 ₽</td>
+<td>15-е, 900 ₽ по M5</td>
+<td>15-е, 900 ₽ по M6</td>
+</tr>
+<tr>
+<td>B13. Клиент отказывается от 900 ₽</td>
+<td>15-е, 900 ₽</td>
+<td>12-е, отказ</td>
+</tr>
+<tr>
+<td>B14. Тариф снизился до 300 ₽</td>
+<td>15-е, 300 ₽</td>
+<td>12-е, ждём ответа</td>
+</tr>
+<tr>
+<td>B15. После 900 ₽ тариф вырос до 1100 ₽</td>
+<td>15-е, 900 ₽</td>
+<td>12-е, показана Q3</td>
+</tr>
+</tbody>
+</table>
+<p>В B13 клиент может отказаться только там, где ему задали вопрос. В B15 первая ветвь заканчивает работу при первом пересчёте. До второго доходит только <code>reconfirm</code>. Согласие на Q2 не покрывает 1100 ₽, поэтому исполнитель показывает Q3 и ждёт.</p>
+<p>Для B14 можно было бы предложить кнопку «Перенести на 15 октября с доплатой до 500 ₽ включительно». Тогда клиент задаёт верхнюю границу и 300 ₽ укладываются в неё. Чтобы так поступить, нужно заранее показать это условие и сохранить лимит вместе с решением. Заменив в коде <code>!=</code> на <code>&gt;</code> при прежнем тексте кнопки, мы молча изменили бы смысл согласия.</p>
+</details>
+<p>Программа меняет только локальную копию брони. Деньги не списываются. В журнале можно проверить, какую доплату записал исполнитель и на какое решение он сослался.</p>
 <p>Что увидит помощник, если сервис выполнил подтверждённое действие, а сам помощник перезапустился до сохранения квитанции? <a href="../checkpoint-resume/">Глава 15. Контрольная точка и возобновление работы</a></p>
 
 

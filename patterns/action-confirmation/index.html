@@ -892,6 +892,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#price-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same date, different fee
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Same date, different fee">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11-what-did-the-customer-confirm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B11. What did the customer confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b12-two-identical-booking-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B12. Two identical booking records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-to-stop-the-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to stop the write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-the-fee-goes-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the fee goes down?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1150,6 +1211,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#price-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same date, different fee
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Same date, different fee">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11-what-did-the-customer-confirm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B11. What did the customer confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b12-two-identical-booking-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B12. Two identical booking records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-to-stop-the-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to stop the write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-if-the-fee-goes-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if the fee goes down?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1327,6 +1449,136 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>Proposal P1 now shows a move <strong>from October 14 to October 15</strong>. The second output line is <code>8 9 M2</code>. The customer saw the updated starting date. Their decision refers to the proposal based on version 8. The executor made one write and got version 9. The boundary between proposal and action can now be checked. We can reconstruct what the customer saw, what they confirmed, and what changed afterward.</p>
+<h2 id="price-change">Same date, different fee</h2>
+<p>“I agreed to pay ₽500. Why does my booking show ₽900?”</p>
+<p>Open the log. Booking BR-204 belongs to customer C-17. The owner confirmed a move from October 12 to October 15. The executor recorded October 15, and the booking version advanced from 7 to 8. There are no duplicates. What other record would you need to answer the customer?</p>
+<h3 id="b11-what-did-the-customer-confirm">B11. What did the customer confirm?</h3>
+<p>Take <a href="data.json">the same booking</a> and add a rescheduling fee. The booking is already paid for. All amounts in this exercise refer solely to the extra cost of changing the date. The customer sees card Q1.</p>
+<blockquote>
+<p>Booking BR-204. Move from October 12 to October 15, 2026. Fee ₽500.</p>
+<p><strong>Reschedule for ₽500</strong></p>
+</blockquote>
+<p>The customer clicks the button. We record this event as M5. Before execution, the booking service recalculates the fee. Moving to October 15 now costs ₽900. The calendar still shows October 12, and the booking is still at version 7. The fee can change independently of the booking.</p>
+<p>Both executors check the owner, dates and booking version. The first (<code>reuse</code>) uses the approval for Q1 and records the current fee. The second (<code>reconfirm</code>) compares the current fee with the one on the approved card before writing. If they differ, it displays a new offer, Q2. In B11 the customer has yet to respond.</p>
+<p>For each policy, predict the calendar date, the number of changes and the amount the customer approved. Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="price.py">fee example</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B11
+</code></pre></div>
+<details>
+<summary>Compare the card with the booking log</summary>
+<p>Under <code>reuse</code> you’ll see <code>Q1 · M5 · approved / recorded 500 / 900 ₽</code>. Card Q1 explains the ₽400 difference. The customer authorized one amount and the executor substituted the fee in effect when it wrote the change.</p>
+<p>Under <code>reconfirm</code> you’ll see <code>price_changed</code>, followed by Q2 for ₽900. No change has been recorded. Here’s one way to explain that to the customer.</p>
+<blockquote>
+<p>Booking BR-204 is still for October 12. The fee for moving to October 15 has risen from ₽500 to ₽900. Would you like to reschedule for ₽900 or keep October 12?</p>
+</blockquote>
+<p>Displaying Q2 leaves the calendar untouched. If the customer closes the conversation, the booking stays on October 12.</p>
+</details>
+<h3 id="b12-two-identical-booking-records">B12. Two identical booking records</h3>
+<p>This time the customer is willing to pay ₽900 if asked. Pause before the response to the new offer, then run the entire case. Each run starts from the same booking at version 7.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--first
+python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12
+python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--json
+</code></pre></div>
+<p>Look at the last line for each policy in the first run. One executor has already written the change. Which decision could it cite if the customer asked for proof of consent?</p>
+<table>
+<thead>
+<tr>
+<th>What to check in B12</th>
+<th><code>reuse</code></th>
+<th><code>reconfirm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date before the response to Q2</td>
+<td>October 15</td>
+<td>October 12</td>
+</tr>
+<tr>
+<td>Final date and fee</td>
+<td>October 15, ₽900</td>
+<td>October 15, ₽900</td>
+</tr>
+<tr>
+<td>Changes recorded</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Card and decision cited in the log</td>
+<td>Q1 and M5</td>
+<td>Q2 and M6</td>
+</tr>
+<tr>
+<td>Approved fee</td>
+<td>₽500</td>
+<td>₽900</td>
+</tr>
+</tbody>
+</table>
+<p>The first executor never showed Q2. We know the customer would have agreed because we wrote the scenario. The executor had only M5 when it made the change. In the second run the customer actually clicked the button on Q2. Try to distinguish the two histories using only the <code>booking</code> object in the JSON output. Then open <code>writes[0]</code> and compare <code>approved_rub</code> with <code>fee_rub</code>.</p>
+<h3 id="where-to-stop-the-write">Where to stop the write</h3>
+<p><code>PricedSession.offer</code> adds the fee to the card before the customer sees it. On confirmation, <code>Session.decide</code> copies the card into <code>binding</code>. The executor now has two amounts. One is preserved in the customer’s decision. The service supplies the other for the pending operation. Here is the first check in <code>PricedSession.apply</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">==</span> <span class="s2">"open"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">approved</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"binding"</span><span class="p">][</span><span class="s2">"fee_rub"</span><span class="p">]</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fee_rub</span> <span class="o">!=</span> <span class="n">approved</span>
+    <span class="k">if</span> <span class="n">changed</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span> <span class="o">==</span> <span class="s2">"reconfirm"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">=</span> <span class="s2">"expired"</span>
+        <span class="k">return</span> <span class="s2">"price_changed"</span>
+</code></pre></div>
+<p>A mismatch closes the old card and returns before <a href="#session-apply"><code>Session.apply</code></a> runs. The replacement gets its own ID. If a delayed copy of M5 arrives after Q2 appears, its date will match but its proposal ID will differ.</p>
+<p>The exercise checks the fee and writes the change in a single service operation. In an integration, the fee can change between fetching a price and requesting a move. If the service accepts an expected fee, include it in the rescheduling command. The service should compare the amounts and return the new fee without changing the booking if they differ. Another option is a time-limited quote that the service guarantees to honor until it expires.</p>
+<h3 id="what-if-the-fee-goes-down">What if the fee goes down?</h3>
+<p>We chose a button that confirms an exact amount. In B14 the fee falls to ₽300. In B15 the customer approves ₽900 and the fee rises again, to ₽1,100. Predict which case will produce a third card, then check all six cases.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py
+</code></pre></div>
+<details>
+<summary>Check the lower fee, refusal and second price change</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Reuse approval</th>
+<th>Check the amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B10. Fee stays at ₽500</td>
+<td>Oct 15, ₽500</td>
+<td>Oct 15, ₽500</td>
+</tr>
+<tr>
+<td>B11. No reply to ₽900</td>
+<td>Oct 15, ₽900</td>
+<td>Oct 12, waiting</td>
+</tr>
+<tr>
+<td>B12. Customer accepts ₽900 if asked</td>
+<td>Oct 15, ₽900 on M5</td>
+<td>Oct 15, ₽900 on M6</td>
+</tr>
+<tr>
+<td>B13. Customer refuses ₽900 if asked</td>
+<td>Oct 15, ₽900</td>
+<td>Oct 12, declined</td>
+</tr>
+<tr>
+<td>B14. Fee falls to ₽300</td>
+<td>Oct 15, ₽300</td>
+<td>Oct 12, waiting</td>
+</tr>
+<tr>
+<td>B15. Fee rises again to ₽1,100</td>
+<td>Oct 15, ₽900</td>
+<td>Oct 12, Q3 shown</td>
+</tr>
+</tbody>
+</table>
+<p>In B13 only <code>reconfirm</code> gives the customer a chance to decline. In B15 <code>reuse</code> finishes at ₽900. Only <code>reconfirm</code> sees the second increase. Q2 does not cover ₽1,100, so the executor shows Q3 and waits.</p>
+<p>In B14, “Move to October 15 for up to ₽500” would allow ₽300. The customer must see that ceiling upfront and the decision must preserve it. Changing <code>!=</code> to <code>&gt;</code> while keeping the original button label would silently change what the customer agreed to.</p>
+</details>
+<p>The local simulation records the fee and its approval. No money changes hands.</p>
 <p>What will the assistant see if the service carries out the confirmed action and the assistant restarts before saving the receipt? <a href="../checkpoint-resume/">Chapter 15. Checkpoints and resuming work</a></p>
 
 
