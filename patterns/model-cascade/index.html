@@ -1076,6 +1076,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#stream-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spend the last call now or save it for later?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spend the last call now or save it for later?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stream-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to release the reserve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same start, different cost of waiting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if we hold the reserve until the last message?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1395,6 +1445,56 @@
     <span class="md-ellipsis">
       
         When should the choice change?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stream-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spend the last call now or save it for later?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spend the last call now or save it for later?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stream-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to release the reserve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same start, different cost of waiting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What if we hold the reserve until the last message?
       
     </span>
   </a>
@@ -1862,7 +1962,98 @@ python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<s
 <p>In the second run, nine units remain after the first pass. We spend five on Q5 and leave four unused. Total spend is 10 out of 14. We made the allocation before any second calls. If messages arrive one at a time and need immediate replies, you’ll also have to decide how much to reserve for requests you haven’t seen yet.</p>
 </details>
 <p>This estimate needs paired replies even for requests the old rule rarely escalated. If you saved only the first answer for messages like Q3, the numbers of fixes and spoiled commands are unknown. Collect both parses on a separate sample, score each pair against the same reference, then compare the rules on the next batch.</p>
-<p>For your own queue, identify which errors change the operator's next action. On the annotated tuning set, count how often the second call fixes one of those errors and how often it introduces one. Freeze the rule, then measure both the correctness rate and cost per correct parse on new requests. FrugalGPT also lets an intermediate result guide the choice of the next model. Here a short field check plays the scorer's role, so readers can trace every escalation to the original message. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
+<h2 id="stream-budget">Spend the last call now or save it for later?</h2>
+<p>Q3 arrived first. We paid for a second read and the employee received a command to add three packs. Now Q4 has arrived. The customer changed their mind and wants four packs on the order instead of nine. Past requests suggest a second read would help even more on Q4 than it did on Q3. But we have just one expensive call left. Should Q4 get it?</p>
+<p>With the whole queue in view, we could lay out five messages and pick two. Now we must close each request before the next one arrives. If we pass on a second read for Q4, the employee gets the first reply immediately. We can’t go back and replace that command.</p>
+<p>We know the shift will bring five requests. We don’t know what they’ll say. Of the 15 units available, we set aside 5 up front for first reads. Even the last message is guaranteed a parse. That leaves 10 units for optional calls at 5 each. As before, only drafts that passed the mandatory checks qualify.</p>
+<h3 id="stream-rule">When to release the reserve</h3>
+<p>For each incoming request, we estimate how many loss points a second read would save on average. We use the <a href="#queue-choice">same historical estimates</a>. Q3 scores 1.4 points and Q4 scores 1.8. Budget units pay for model calls. Points measure the consequences of errors.</p>
+<p><strong>Spend immediately</strong> (<code>immediate</code>). Buy a second read for every request with a positive score while funds last.</p>
+<p><strong>Hold a reserve</strong> (<code>reserve</code>). When we have enough for just one more call, save it for a request scoring at least 2 points. Starting with the fourth message, lift that restriction and accept any positive score again. We chose the threshold and release position for this exercise.</p>
+<p>In <code>decide</code>, <code>slots</code> counts the expensive calls we can still afford. The current message’s place in the arrival sequence is <code>position</code>. Setting <code>release_at=1</code> releases the reserve immediately, giving us the first policy.</p>
+<p>Decide what to do with the second message before the third arrives. Both policies see <code>score=1.8</code>, <code>slots=1</code> and <code>position=2</code>. What does the function return with <code>release_at=1</code> and with <code>release_at=4</code>? Which command reaches the employee in each case?</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">slots</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">release_at</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">slots</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"spent"</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"skip"</span>
+    <span class="k">if</span> <span class="n">slots</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">position</span> <span class="o">&lt;</span> <span class="n">release_at</span> <span class="ow">and</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"save"</span>
+    <span class="k">return</span> <span class="s2">"call"</span>
+</code></pre></div>
+<details>
+<summary>Check the decision on Q4</summary>
+<p>The first policy returns <code>call</code>. The expensive model produces <code>set 4</code> and uses the last available call. The second policy returns <code>save</code>. The employee receives <code>set 9</code> and the reserve still holds five units. Keeping the money means missing the customer’s correction.</p>
+<p>We can identify the error by checking the reference after the run. At decision time the function sees only the score, remaining calls, current position and release position. Even after we learn how the first run ended, the same inputs must produce the same decision in the next run.</p>
+</details>
+<h3 id="stream-orders">Same start, different cost of waiting</h3>
+<p>In the first shift, Q3 and Q4 are followed by Q5, Q2 and Q1. In the second, swap the third and fifth messages. Keep both models’ replies, the penalties and the budget unchanged. The expected savings are 4 points for Q5, 0.9 for Q2 and 1.2 for Q1. Which request gets the last call in each shift?</p>
+<p><a href="experiment.zip">Download the archive</a>, unpack it and run <a href="stream_budget.py">stream_budget.py</a> from that directory with Python 3. The digits after <code>--order</code> specify the replay sequence. The default is the first shift (<code>34521</code>). The script delivers one message at a time. The <code>left</code> field shows how many expensive calls remain after each decision.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34521</span>
+python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span>
+</code></pre></div>
+<details>
+<summary>Check both runs</summary>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Policy</th>
+<th>Second reads</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34521</td>
+<td>Immediate</td>
+<td>Q3, Q4</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>34521</td>
+<td>Reserve</td>
+<td>Q3, Q5</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>34125</td>
+<td>Immediate</td>
+<td>Q3, Q4</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>34125</td>
+<td>Reserve</td>
+<td>Q3, Q2</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+<p>All four runs cost 15 units. In the first shift Q5 arrives third. Its score clears the threshold. The expensive model replaces <code>remove 18</code> with <code>remove 2</code>. We trade a 10-point error on Q5 for a 3-point error on Q4. The reserve saves 7 points.</p>
+<p>In the second shift Q1 arrives third. It falls short of the threshold. Find <code>Q2 score=0.9 call left=0</code> in the output. Why spend a call on a score of 0.9 when we passed on 1.8 earlier? Q2 arrived fourth, after the restriction lifted. Both models understood the delivery inquiry correctly. By the time Q5 arrived, the money was gone. We incurred the 10-point loss on Q5 plus another 3 for the missed correction on Q4.</p>
+</details>
+<h3 id="stream-release">What if we hold the reserve until the last message?</h3>
+<p>Replay the second shift with <code>--release-at 5</code>. Then go back to the first shift and suppose the warehouse has time to check Q5 before the truck leaves. As in the previous exercise, a mistake on Q5 now costs 3 points. Before running the commands, decide whether Q1 will get a second read.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span><span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span>
+python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span><span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
+</code></pre></div>
+<details>
+<summary>Check the effect of releasing the reserve later</summary>
+<p>In the first run we skip Q2 and still get to correct Q5. Loss falls from 13 to 3 points compared with releasing the reserve on the fourth message of the same shift.</p>
+<p>In the second run Q5’s score falls to 0.4 × 3 = 1.2 points. The last message, Q1, gets the reserve. The second model spoils a correct command by asking the employee to remove one box instead of two. Errors on Q4 and Q5 cost 3 points each and Q1 adds another 12. That’s 18 points of loss against 3 for immediate spending at the same reduced penalty for Q5.</p>
+</details>
+<p>It’s easy to pick two sequences by hand that favor one policy. Restore the original penalty for Q5 and release the reserve on the fourth message. The following command compares the policies’ losses for all 120 permutations of the five requests.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--all-orders
+</code></pre></div>
+<p>The reserve reduced losses in 72 sequences, tied in 24 and increased losses in 24. Try to account for the ties. When Q5 arrives second, both policies give it the last call. The other four requests can occupy the remaining positions in 24 ways. That accounts for every tie in this exercise.</p>
+<p>The replies to these five requests stayed fixed across all permutations. On your own data, keep the actual arrival order across several shifts. Choose a threshold and release point on earlier shifts, then test them on later ones.</p>
+<p>Compare the counts of errors fixed and introduced, the fraction of correct commands and the cost per correct parse. FrugalGPT also lets an intermediate result guide the choice of the next model. At the start of this chapter, a field check explained the decision to escalate. In a stream, keep the estimated benefit, arrival position and remaining budget as well. <a href="https://arxiv.org/abs/2305.05176">Chen, Zaharia, Zou. FrugalGPT</a></p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
 
