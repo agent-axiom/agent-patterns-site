@@ -977,6 +977,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fencing-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The former owner of A2 resumes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The former owner of A2 resumes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fence-new-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R14. The new owner’s request arrives first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fence-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R15 and R16. When does the catalog learn about the handoff?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fence-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R17. The same request arrives twice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1262,6 +1312,56 @@
     <span class="md-ellipsis">
       
         R13. What if there was no rejection?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fencing-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The former owner of A2 resumes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The former owner of A2 resumes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fence-new-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R14. The new owner’s request arrives first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fence-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R15 and R16. When does the catalog learn about the handoff?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fence-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R17. The same request arrives twice
       
     </span>
   </a>
@@ -1665,6 +1765,109 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span cl
 </code></pre></div>
 <p>Both workers show <code>UPDATE —</code>. The dash means they skipped the claim entirely. The journal returned <code>unknown</code>, so both left A1 open. Compare this with <code>UPDATE 0</code> in R11. There the worker had grounds to retry, but another worker had already claimed the send.</p>
 <p>Consider two crashes. In the first, the winner stops immediately after committing <code>A2 claimed</code>. In the second, it sends A2 and loses the reply. The local row looks identical. Assigning a new owner and having it send immediately would create a duplicate in the second case. Start recovery by checking <strong>A2</strong>.</p>
+<h2 id="fencing-token">The former owner of A2 resumes</h2>
+<p>At 10:00:09 W1 checked its right to send A2. Its lease had one second left. The process paused just before calling the catalog. At 10:00:10 the coordinator handed A2 to W2. When W1 resumed, its next instruction was the tool call.</p>
+<p>In the <a href="#retry-claim">previous experiment</a> the second worker lost the race for A2 and stopped. Here <strong>each worker held A2 legitimately at a different time</strong>. A lease limits how long a worker can hold a claim. Once it expires, the coordinator can name a successor even if the previous owner has gone silent. W1 still has a prepared request in memory. A pause can occur after the last local check. A request already on the network can also arrive late.</p>
+<p>Keep request CAT-417 and attempt A2 fixed. Each time the coordinator grants a lease on item FLT-42, it issues a higher number. W1 got 41 and W2 got 42. This number is a <em>fencing token</em>. It lets the catalog recognize a request from a former owner once the catalog has seen a higher number. <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann illustrates this mechanism with a storage service</a>.</p>
+<h3 id="fence-new-first">R14. The new owner’s request arrives first</h3>
+<p>In both runs, W2 acquires A2 at ten seconds and its lease expires at twenty seconds. Under <code>lease</code>, the trace shows the token but the catalog ignores it. Under <code>fenced</code>, the catalog remembers the highest token it has accepted for each item (<code>floor</code>). For FLT-42 that value starts at 41.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+9 s</td>
+<td>W1 checks its lease and pauses before sending.</td>
+</tr>
+<tr>
+<td>+10 s</td>
+<td>W2 receives token 42. The catalog has yet to learn about it.</td>
+</tr>
+<tr>
+<td>+11 s</td>
+<td>W2’s request arrives with token 42.</td>
+</tr>
+<tr>
+<td>+12 s</td>
+<td>W1’s request arrives with token 41.</td>
+</tr>
+</tbody>
+</table>
+<p>Only the current owner can save the first receipt in the checkpoint. What would a user learn if the assistant checked only the checkpoint? What would an evaluator see in the revision history?</p>
+<p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="fence.py">fence.py</a> from that directory with Python 3.12. The scenario specifies the timing and delivery order. Each policy runs against its own in-memory SQLite database.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14
+python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>See how the same receipt can hide two different outcomes</summary>
+<p>Both <code>R14.lease.checkpoint</code> and <code>R14.fenced.checkpoint</code> hold K1 from W2. In the first history, K2 from W1 follows it. The second history ends at K1. Compare the last entries in <code>events</code>.</p>
+<div class="highlight"><pre><span></span><code>+12s W1 · 41 · — → — · K2
++12s W1 · 41 · 42 → 42 · stale
+</code></pre></div>
+<p>After the worker ID comes the request token, then the value of <code>floor</code> before and after processing. Dashes mean the catalog skips this check. The second line shows where the duplicate was prevented. The catalog rejected 41 before appending a row, regardless of what W1 believed about its lease.</p>
+</details>
+<p>The catalog performs the check. The <code>advance</code> function tries to update the floor for one item. If the request carries a lower token, no row matches.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">sku</span><span class="p">,</span> <span class="n">token</span><span class="p">):</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        UPDATE fence SET floor=?</span>
+<span class="s2">        WHERE sku=? AND floor&lt;=?</span>
+<span class="s2">    """</span>
+    <span class="n">cursor</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">sku</span><span class="p">,</span> <span class="n">token</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">==</span> <span class="mi">1</span>
+</code></pre></div>
+<p>Open <code>append</code> in the script. It runs <code>advance</code> and the insert into <code>history</code> in a single transaction. Suppose the catalog read the floor, released the lock and appended the row later. W2 could raise the floor in between. The catalog itself would then act on a stale check for W1.</p>
+<h3 id="fence-register">R15 and R16. When does the catalog learn about the handoff?</h3>
+<p>Swap only the last two events. W1’s lease has expired, but its request arrives at 10:00:11. Which two numbers will the catalog compare? Can it tell that the coordinator has already issued 42?</p>
+<p>R16 keeps this arrival order and adds one step. W2 first registers 42 with the catalog and waits for acknowledgment. In this run registration completes before W1’s request arrives. Registration raises the floor without appending a revision.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R15
+python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R16
+</code></pre></div>
+<details>
+<summary>Compare issuing a token with registering it</summary>
+<table>
+<thead>
+<tr>
+<th>What the fenced catalog sees</th>
+<th>R15</th>
+<th>R16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor when W1 arrives</td>
+<td>41</td>
+<td>42</td>
+</tr>
+<tr>
+<td>W1 with token 41</td>
+<td>Accepted, K1</td>
+<td>Rejected, <code>stale</code></td>
+</tr>
+<tr>
+<td>W2 with token 42</td>
+<td>Accepted, K2</td>
+<td>Accepted, K1</td>
+</tr>
+</tbody>
+</table>
+<p>In R15 the test <code>41 &lt;= 41</code> passes. The catalog accepts 42 later, but K1 stays in the history. In R16 find the <code>register</code> event. Once registration commits, W2 knows the catalog will reject 41 from then on. Under <code>lease</code>, both runs produce two rows.</p>
+<p>Registration cannot undo an earlier write. If the outcome is unknown, <a href="#journal-lag">check A2 in the journal</a> before sending again. Here we deliberately deliver both requests to test the catalog’s behavior.</p>
+</details>
+<h3 id="fence-replay">R17. The same request arrives twice</h3>
+<p>Return to the order in R14. At thirteen seconds the catalog receives another copy of W2’s request with the same token 42. Predict the duplicate count under each policy. Would changing <code>&lt;=</code> to <code>&lt;</code> help? Before answering, consider W2’s first write after registration in R16.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R17
+python3<span class="w"> </span>fence.py<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Distinguish a former owner from a redelivered request</summary>
+<p>Under <code>lease</code> there are three rows, two of them extra. Under <code>fenced</code> both rows belong to W2. The catalog rejected W1 and accepted the repeated request with token 42. The checkpoint still holds K1.</p>
+<p>A strict comparison would also reject W2’s first write in R16. Registration already set the floor to 42. One owner may issue several distinct commands during a lease. To handle redelivery, the catalog can separately store the result under request key CAT-417 and return the original receipt when the parameters match.</p>
+</details>
+<p>The example has one coordinator issuing tokens in order, and workers pass them through unchanged. In a deployed system, check that a coordinator restart cannot reissue an old token and that every write path for FLT-42 consults the same persisted floor. If the external tool ignores the token, passing the number as an argument still leaves you with the <code>lease</code> policy.</p>
 <h2 id="_5">Choosing a recovery strategy</h2>
 <p>If the catalog API supports <strong>idempotent writes</strong>, the client can send the same command using the same key within its validity window. The catalog must record the key and change the data in a single atomic operation. A retry then creates no second row. Recovering receipt K1 also depends on what the service returns. “Already done” contains no row ID. Returning the original result, or allowing a lookup by key, solves that problem. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">How AWS designs idempotent APIs</a></p>
 <p>Our catalog adds a row for every accepted request. Before retrying, workers need to establish what happened to the previous attempt and who may send the next one. The rejection of A1 answers the first question. A successful transition from A1 to A2 in the shared checkpoint answers the second.</p>
