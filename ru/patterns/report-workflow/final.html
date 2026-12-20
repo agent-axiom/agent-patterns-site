@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Итоговое упражнение. Передача смены · 18</title>
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+<main>
+  <nav><a href="./#final">← Глава 18</a><a href="experiment.zip" download>Скачать пример · Python</a></nav>
+  <header>
+    <div>
+      <p class="eyebrow">Итоговое упражнение</p>
+      <h1>Передача смены</h1>
+    </div>
+    <label>Поручение
+      <select id="caseId" disabled><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select>
+    </label>
+  </header>
+  <noscript>Включите JavaScript или запустите final.py из архива.</noscript>
+  <p id="brief"></p>
+  <div id="exercise" hidden>
+    <section class="budget">
+      <strong>Остаток <span id="balance"></span></strong>
+      <div id="units" aria-hidden="true"></div>
+      <button type="button" id="reset">Сначала</button>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <div id="step" aria-live="polite" tabindex="-1"></div>
+        <div id="choices"></div>
+        <div id="end" hidden>
+          <button type="button" id="back">Изменить последний выбор</button>
+          <a href="./#final-solution">Свериться с разбором →</a>
+        </div>
+      </section>
+      <section class="ledger">
+        <h2>На что ушёл бюджет</h2>
+        <ol id="log"></ol>
+      </section>
+    </div>
+    <p class="note">Каждый вызов стоит одну единицу. В реестр можно записать только версию, одобренную руководителем. После сбоя нужно подтвердить результат.</p>
+  </div>
+  <p id="error" hidden>Не удалось загрузить опыт. Запустите final.py из архива.</p>
+</main>
+<script type="module" src="final.js"></script>
+</body></html>

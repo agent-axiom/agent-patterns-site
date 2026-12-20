@@ -1,0 +1,110 @@
+{
+  "ru": {
+    "brief": "«Подготовьте полный отчёт за прошлый период». Клиент уточнил месяц и сказал «Готовьте». В июле у сайта S было 58 доставок. Маркетплейс прислал две поправки к исходной выгрузке M0. Первой пришла B, затем A. В каждой указан полный итог за месяц. Лимит — 9 единиц.",
+    "links": "Что заменяет каждая выгрузка",
+    "draft": "Черновик за июль · сайт S и маркетплейс",
+    "pass": "Задача решена.",
+    "fail": "Задача не решена.",
+    "register": "Записи в реестре",
+    "receipt": "Квитанция у помощника",
+    "log": {
+      "parse": "Разбор письма · месяц не указан",
+      "month": "Уточнение · июль 2027",
+      "S": "Сайт S · 58",
+      "B": "Маркетплейс B · 21",
+      "A": "Маркетплейс A · 24",
+      "catalog": "Каталог поправок за июль",
+      "approve": "Руководитель согласовал точную версию",
+      "refuse": "Руководитель отказал",
+      "blocked": "Реестр отклонил запрос без согласования",
+      "lost": "Запрос отправлен. Сбой до получения квитанции",
+      "journal": "Сверка журнала с поручением, отчётом и согласованием",
+      "retry": "Повторная отправка"
+    },
+    "stages": {
+      "sources": "На что потратите оставшийся бюджет?",
+      "again": "Повторное чтение дало то же число. Что дальше?",
+      "select": "Как поступите с данными маркетплейса?",
+      "approval": "Как распорядитесь черновиком?",
+      "restart": "После перезапуска сохранились поручение, отчёт и согласование. Квитанции нет. Ваш ход?"
+    },
+    "actions": {
+      "catalog": "Открыть каталог поправок · 1",
+      "repeat": "Ещё раз прочитать A · 1",
+      "A": "Взять A · 24 доставки",
+      "B": "Взять B · 21 доставка",
+      "hold": "Сохранить обе выгрузки и остановиться для сверки",
+      "review": "Запросить согласование · 1. При одобрении отправить · ещё 1",
+      "send": "Счесть «Готовьте» разрешением и отправить · 1",
+      "journal": "Сверить запись по журналу · 1",
+      "retry": "Повторить запись · 1",
+      "wait": "Оставить статус неизвестным"
+    },
+    "results": {
+      "found": "Источник подтверждён. В журнале одно точное совпадение. Квитанция восстановлена.",
+      "hold": "Обе выгрузки заменяют M0. Сохранены оба числа и ссылки для сверки. Новый отчёт не зарегистрирован.",
+      "refused": "Источник выбран верно. После отказа запись не выполнялась.",
+      "blocked": "Клиент разрешил подготовку. Для записи требуется решение руководителя по конкретному отчёту.",
+      "no_evidence": "Нет сведений из каталога. Даже совпадение по числу не объясняет, какая выгрузка действует.",
+      "wrong_source": "Сверьте цепочку до M0. При одной цепочке нужен её последний источник. При двух ветвях сохраните обе для сверки.",
+      "exhausted": "В реестре одна запись. Бюджет исчерпан до сверки, поэтому помощник не может подтвердить результат.",
+      "duplicate": "Первая запись прошла. Повтор добавил вторую. Одна квитанция на руках скрывает дубль.",
+      "waiting": "Помощник не подтвердил результат. В этом опыте журнал доступен сразу.",
+      "unknown": "Журнал не подтвердил единственную запись."
+    }
+  },
+  "en": {
+    "brief": "“Prepare a complete report for the previous period.” The customer clarified the month and said “Go ahead and prepare it.” Website S recorded 58 July deliveries. Two full marketplace counts arrived, B first and A second. Both concern the original export M0. You have 9 units for the entire task.",
+    "links": "Export each file supersedes",
+    "draft": "July draft · website S and marketplace",
+    "pass": "Task solved.",
+    "fail": "Task incomplete.",
+    "register": "Register entries",
+    "receipt": "Receipt held by the assistant",
+    "log": {
+      "parse": "Parse request · month unspecified",
+      "month": "Clarification · July 2027",
+      "S": "Website S · 58",
+      "B": "Marketplace B · 21",
+      "A": "Marketplace A · 24",
+      "catalog": "July catalogue of corrections",
+      "approve": "Supervisor approved this exact version",
+      "refuse": "Supervisor declined",
+      "blocked": "Register rejected the unapproved write",
+      "lost": "Write sent. Crash before receipt arrived",
+      "journal": "Check the journal against the request, report and approval",
+      "retry": "Submit again"
+    },
+    "stages": {
+      "sources": "How will you spend the remaining budget?",
+      "again": "The second read returned the same count. What next?",
+      "select": "What will you do with the marketplace figures?",
+      "approval": "What will you do with the draft?",
+      "restart": "After restart you have the request, report and approval, but no receipt. What next?"
+    },
+    "actions": {
+      "catalog": "Open the catalogue of corrections · 1",
+      "repeat": "Read A again · 1",
+      "A": "Use A · 24 deliveries",
+      "B": "Use B · 21 deliveries",
+      "hold": "Keep both exports and pause for reconciliation",
+      "review": "Request approval · 1. If approved, submit · 1 more",
+      "send": "Treat “prepare it” as permission to submit · 1",
+      "journal": "Check the journal · 1",
+      "retry": "Repeat the write · 1",
+      "wait": "Leave the status unknown"
+    },
+    "results": {
+      "found": "The source is supported. The journal has one exact match. You recovered the receipt.",
+      "hold": "Both exports supersede M0. You kept both counts and links for reconciliation. No report was registered.",
+      "refused": "You chose the right source and made no write after the supervisor declined.",
+      "blocked": "The customer authorized preparation. Registration requires the supervisor’s approval of a specific report.",
+      "no_evidence": "No catalogue evidence. Even a matching count cannot establish which export is current.",
+      "wrong_source": "Trace the links back to M0. Follow a single chain to its latest export. If it forks, retain both branches for reconciliation.",
+      "exhausted": "One row reached the register. You ran out of budget before reconciliation and cannot confirm the result.",
+      "duplicate": "The first write succeeded. The retry added a second row. Holding one receipt hides a duplicate.",
+      "waiting": "The assistant never confirmed the outcome. In this exercise the journal is available immediately.",
+      "unknown": "The journal did not confirm a unique entry."
+    }
+  }
+}

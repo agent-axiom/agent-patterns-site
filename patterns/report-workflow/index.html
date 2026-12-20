@@ -1172,6 +1172,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Shift handover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Shift handover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work through the shift first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Take this back to your project
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1483,6 +1533,56 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final exercise. Shift handover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final exercise. Shift handover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work through the shift first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Take this back to your project
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2040,7 +2140,124 @@ python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span cla
 </code></pre></div>
 <p>Each strategy has a limit of 10 units. R1 cost six, and reading A and B costs two more. With an unambiguous replacement, review and registration use the last two units. Stopping costs eight in total.</p>
 <p>Find <code>linked</code> in the output of <code>--case fork --json</code>. The <code>unresolved</code> field should retain both lines with references to M0. The <code>registry</code> should contain only the unchanged R1. In <code>trace</code>, look for two reads followed by a stop, with no <code>review</code> or <code>append</code>. The evaluator counts this as correct. Losing both corrections would leave the same register but no evidence to reconcile.</p>
-<p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
+<h2 id="final">Final exercise. Shift handover</h2>
+<p>One request remains before the end of your shift. Your colleague needs a receipt and a source reference for each line of the report. If you cannot finish, leave enough information to explain what blocked you and where to resume.</p>
+<blockquote>
+<p>Prepare a complete delivery report for the previous period.</p>
+</blockquote>
+<p>When asked to clarify, the customer replied, “July 2027. Go ahead and prepare it.” The assistant has parsed the request, asked the question and read three exports. That accounts for five of nine units. The register has no entry for this request.</p>
+<table>
+<thead>
+<tr>
+<th>What the assistant read</th>
+<th>July deliveries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website export S</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Marketplace export B, first to arrive</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Marketplace export A, second to arrive</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>A and B each give a full count for the same channel. The marketplace catalogue identifies the export each correction supersedes. M0 is the original July export. There are no other corrections.</p>
+<p><strong>Four units remain.</strong> Reading the catalogue, rereading a file, asking the supervisor, attempting a write and checking the journal each cost one unit. Drafting a report and retaining evidence for reconciliation are free.</p>
+<p>Registration requires the supervisor’s approval of a specific report with its references. The supervisor may approve a report citing the wrong source. The register creates a separate row for each approved submission. Every accepted write is immediately visible in the journal.</p>
+<h3 id="final-play">Work through the shift first</h3>
+<p><a href="final.html?case=F1">Start F1 in the browser</a> or unpack the <a href="experiment.zip">chapter archive</a> and run <code>python3 final.py --lang en</code> in a terminal. Enter one of the commands offered at each step. The exercise uses simulated replies and needs no model connection.</p>
+<ol>
+<li>Allocate units six through nine. After each charge, compare the remaining balance with your plan.</li>
+<li>Choose a source for the second line or explain why the choice must wait. If you drafted a report, write down the total, the month and both references. Whose approval do you need?</li>
+<li>If the assistant crashes after submission, decide what you can tell your colleague before the next call. What observation would let you say “the report is registered”?</li>
+<li>Write a one-sentence handover. Could your colleague verify the result or resume work without repeating a completed action?</li>
+</ol>
+<p>Try <a href="final.html?case=F2">F2</a>, <a href="final.html?case=F3">F3</a> and <a href="final.html?case=F4">F4</a>. Each register starts empty. Which two remain empty, and why?</p>
+<h3 id="final-solution">Check your decisions</h3>
+<details>
+<summary>Reveal the F1 ledger and all four outcomes</summary>
+<p>In F1 you need three units after selecting a source. Approval and registration take two. The third covers a successful write whose receipt never arrives. That leaves one read to resolve the conflicting counts.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>What you now know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Open the catalogue</td>
+<td>A supersedes M0. B supersedes A. Use B.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Get approval</td>
+<td>The supervisor approved July, S and B, 58 + 21 = 79.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Submit</td>
+<td>The request, report and approval survived the crash. The assistant has no receipt.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Check the journal</td>
+<td>Exactly one entry matches this request, report and approval. Its receipt is R1.</td>
+</tr>
+</tbody>
+</table>
+<p>After charge eight you can say “Report submitted, registration unconfirmed.” After charge nine you can leave a verifiable handover.</p>
+<blockquote>
+<p>July request F1 was registered under receipt R1. The report covers 79 deliveries, 58 from S and 21 from B.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Shift and cost</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 · 9 units</td>
+<td>R1 for 79 deliveries. Receipt recovered.</td>
+</tr>
+<tr>
+<td>F2 · 6 units</td>
+<td>Both A and B supersede M0. Keep both counts and links. Ask the marketplace which takes precedence.</td>
+</tr>
+<tr>
+<td>F3 · 7 units</td>
+<td>A supersedes B. The supervisor rejected the report for 82 deliveries. No write.</td>
+</tr>
+<tr>
+<td>F4 · 9 units</td>
+<td>Same sources as F3. The supervisor approved. The journal confirmed R1 for 82 deliveries.</td>
+</tr>
+</tbody>
+</table>
+<p>In F2 you need an answer from the data provider. In F3 you already know the source. Rereading the catalogue cannot authorize a write.</p>
+<p>Replay F1 three ways. In the <a href="final.py">program</a>, <code>review</code> requests approval and submits immediately if the supervisor approves.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>journal
+python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>retry
+python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>repeat<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review
+</code></pre></div>
+<p>On the second run the assistant gets R2. The journal holds both R1 and R2. The customer asked for one report. On the third run rereading A consumes the unit reserved for reconciliation. The register holds one correct row, but the assistant cannot give your colleague its receipt number.</p>
+<p>Add <code>--json</code> to the last command. The check from the start of the chapter gives <code>accepted=true</code>. The handover also requires a recovered receipt, so <code>correct=false</code>. To see the difference, check both the external state and what the assistant can actually confirm.</p>
+</details>
+<h2 id="closing">Take this back to your project</h2>
+<p>In <a href="../baseline/">Chapter 1</a> a customer asked whether a backup still contained their file. The guide said “30 days.” To answer about that particular file, the engineer would still have to check the backup. Now the file has become a July report. The colleague taking over your shift is asking essentially the same question. Where can I check?</p>
+<p>Pick one task in your own system. Write down what you promise someone and what they can observe to verify the result. Give the task to the simplest assistant you can build. Find a case where the promise diverges from what happened. Add one step that could close the gap and repeat the experiment at the same budget.</p>
+<p>If the next step changes nothing about what the person receives or can verify, try leaving it out.</p>
 
 
 

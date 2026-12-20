@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final exercise. Shift handover · 18</title>
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+<main>
+  <nav><a href="./#final">← Chapter 18</a><a href="experiment.zip" download>Download example · Python</a></nav>
+  <header>
+    <div>
+      <p class="eyebrow">Final exercise</p>
+      <h1>Shift handover</h1>
+    </div>
+    <label>Request
+      <select id="caseId" disabled><option>F1</option><option>F2</option><option>F3</option><option>F4</option></select>
+    </label>
+  </header>
+  <noscript>Enable JavaScript or run final.py from the archive.</noscript>
+  <p id="brief"></p>
+  <div id="exercise" hidden>
+    <section class="budget">
+      <strong>Remaining <span id="balance"></span></strong>
+      <div id="units" aria-hidden="true"></div>
+      <button type="button" id="reset">Start over</button>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <div id="step" aria-live="polite" tabindex="-1"></div>
+        <div id="choices"></div>
+        <div id="end" hidden>
+          <button type="button" id="back">Change last choice</button>
+          <a href="./#final-solution">Read the walkthrough →</a>
+        </div>
+      </section>
+      <section class="ledger">
+        <h2>Budget ledger</h2>
+        <ol id="log"></ol>
+      </section>
+    </div>
+    <p class="note">Each call costs one unit. Only a report approved by the supervisor can be registered. After a crash, confirm the outcome.</p>
+  </div>
+  <p id="error" hidden>Could not load the exercise. Run final.py from the archive.</p>
+</main>
+<script type="module" src="final.js"></script>
+</body></html>
