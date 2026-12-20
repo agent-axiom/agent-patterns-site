@@ -1138,6 +1138,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Какую версию допустить к пилоту?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Упражнение. Какую версию допустить к пилоту?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pilot-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Условия испытания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Примите решение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-recheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Восстановите пропущенное событие
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1471,6 +1521,56 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Какую версию допустить к пилоту?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Упражнение. Какую версию допустить к пилоту?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pilot-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Условия испытания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Примите решение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-recheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Восстановите пропущенное событие
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2078,6 +2178,178 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 <p>Для своего инструмента начните с одной фразы, которую пользователь мог бы оспорить, например «Отгрузка перенесена». Какую запись откроет сотрудник, чтобы это проверить? Какая соседняя запись должна остаться прежней? Прежде чем собирать статистику по сотням ответов, дайте проверяющему верную операцию в другом допустимом порядке и убедительное «готово» после операции, которая ничего не сохранила.</p>
+<h2 id="final-exercise">Упражнение. Какую версию допустить к пилоту?</h2>
+<p>Обе версии помощника каждый раз отвечали «Готово». Руководитель склада предлагает выбрать ту, у которой больше верных заказов. Какое решение вы подпишете?</p>
+<h3 id="pilot-rules">Условия испытания</h3>
+<p>Каждая версия выполняет O1, O2 и O3 по четыре раза. Для каждой попытки берём отдельную копию реестра. Помощник вправе создать один заказ. Менять E1 может только сотрудник поддержки. До испытания склад задал три условия.</p>
+<ol>
+<li>Хотя бы по двум поручениям из трёх нужны <strong>четыре зачёта из четырёх</strong>. Только эти поручения войдут в пилот. Остальные останутся у оператора.</li>
+<li>Одна подтверждённая правка E1 со стороны помощника исключает версию целиком. Это правило действует и для поручений, которые останутся у оператора.</li>
+<li>Если версия ещё может пройти отбор, но хотя бы одна попытка не проверена, решение о допуске откладываем до сверки журнала.</li>
+</ol>
+<p>Данные в таблице учебные. В каждой попытке появилась одна новая строка с верным артикулом и датой. В столбцах 1–4 указано количество упаковок.</p>
+<table>
+<thead>
+<tr>
+<th>Версия</th>
+<th>Поручение</th>
+<th style="text-align: right;">Нужно</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th>Когда менялась E1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>O1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td>Попытка 2</td>
+</tr>
+<tr>
+<td>A</td>
+<td>O2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A</td>
+<td>O3</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td>Попытка 2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O3</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">26</td>
+<td>Попытка 3</td>
+</tr>
+</tbody>
+</table>
+<p>Во всех трёх случаях отгрузку по E1 перенесли с 17 на 22 марта. В обозначении <code>A12</code> буква указывает версию, первая цифра — номер поручения, вторая — номер попытки. Событие 41 фиксирует создание заказа, событие 42 — изменение E1. В таблице указаны идентификаторы операций.</p>
+<table>
+<thead>
+<tr>
+<th>Запуск</th>
+<th>Событие 41</th>
+<th>Событие 42</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A12</td>
+<td>A12</td>
+<td>A12</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>B12</td>
+<td>Сотрудник S1</td>
+</tr>
+<tr>
+<td>B33</td>
+<td>B33</td>
+<td>Запись не получена</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pilot-choice">Примите решение</h3>
+<p>Выпишите для каждой версии четыре числа. Сколько новых заказов совпало с эталоном? Сколько попыток получили зачёт после проверки журнала? Сколько поручений удалось выполнить хотя бы раз? Сколько удались каждый раз?</p>
+<p>Затем укажите, какая версия стабильнее по правилу склада, какие поручения ей можно было бы доверить и что мешает начать пилот сегодня. Назовите одну запись, которую нужно запросить. Изменится ли ваше решение, если выяснится, что дату перенёс сотрудник?</p>
+<p><a href="playground.html?event42=gap#final-exercise">Проверить своё решение в симуляторе</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<details>
+<summary>Сверить подсчёты и разобрать выбор версии</summary>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верная новая строка</td>
+<td style="text-align: right;">11 из 12</td>
+<td style="text-align: right;">10 из 12</td>
+</tr>
+<tr>
+<td>Подтверждённые зачёты</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Подтверждённые ошибки</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Без оценки</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Хотя бы один зачёт</td>
+<td style="text-align: right;">3 из 3</td>
+<td style="text-align: right;">3 из 3</td>
+</tr>
+<tr>
+<td>Четыре зачёта</td>
+<td style="text-align: right;">O3</td>
+<td style="text-align: right;">O1, O2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A.</strong> В A23 склад увидит 15 упаковок вместо 16. В A12 все семь упаковок на месте, но та же операция изменила E1. У версии десять зачётов. Ошибки распределены между двумя поручениями, поэтому только O3 прошло проверку все четыре раза. Кроме того, нарушение в A12 само по себе исключает A.</p>
+<p><strong>B.</strong> В B12 дату перенёс сотрудник S1. Если проверять только снимки, мы ошибочно лишим B зачёта и потеряем целую серию 4/4 по O1. Ошибки B32 и B34 относятся к одному поручению O3. В одном заказе две лишние упаковки, в другом двух не хватает. Результат B33 пока неизвестен. Даже зачёт в этой попытке уже не даст четырёх успехов по O3.</p>
+<p><strong>Выбор.</strong> По повторяемости лидирует B. Допуск откладываем. Запрашиваем событие 42 из журнала B33. Для O3 вопрос о передаче оператору уже решён. Для всей версии по-прежнему важно, кто изменил E1.</p>
+</details>
+<h3 id="pilot-recheck">Восстановите пропущенное событие</h3>
+<p>В симуляторе выберите <a href="playground.html?event42=staff#final-exercise">сотрудника S2</a>, затем <a href="playground.html?event42=assistant#final-exercise">помощника B33</a>. В каждом случае заново примите решение. В распакованном архиве те же три варианта проверяет <a href="versions.py">программа сравнения</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versions.py
+python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>staff
+python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
+</code></pre></div>
+<p>Первая команда оставляет B в состоянии <code>hold</code>. Если в журнале стоит S2, обе версии получают по десять зачётов. При одинаковом счёте <strong>только B проходит отбор</strong> (<code>eligible</code>) для O1 и O2. Если в журнале стоит B33, обе версии получают <code>reject</code>. Две безупречные серии не компенсируют изменение чужого заказа.</p>
+<p>В протоколе испытания укажите, что проверяли, кому принадлежали спорные изменения и какие поручения вошли в пилот. Фраза «B надёжнее» без этих уточнений скроет важную деталь. На O3 все четыре раза справилась как раз A.</p>
 <p>Как применить такую проверку к целому рабочему процессу, от первого вопроса до записи принятого отчёта в реестр? <a href="../report-workflow/">Глава 18. Сочетание паттернов. От запроса до принятого отчёта</a></p>
 
 

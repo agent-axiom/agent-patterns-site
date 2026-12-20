@@ -61,6 +61,18 @@
     #reliability .facts div { padding:.4rem 0; flex-wrap:wrap; gap:.2rem .7rem; }
     #reliability .facts dd { margin:0; font-weight:650; }
     #reliability .facts div:first-child { border-top:0; }
+    #final-exercise { scroll-margin-top:1rem; margin:2rem 0; }
+    #final-exercise table { width:100%; border-collapse:collapse; margin:1rem 0; background:white; }
+    #final-exercise td,#final-exercise th { padding:.4rem; border-bottom:1px solid #bac8c5; text-align:left; }
+    #final-exercise th { color:#294b50; background:#e9efea; }
+    #final-exercise tr:nth-child(4) td { border-top:2px solid #537869; }
+    #event42 { max-width:32rem; }
+    #releaseForm button { font:inherit; font-weight:650; padding:.6rem 1rem; color:white; background:#215d65; cursor:pointer; border:0; border-radius:.3rem; }
+    #releaseScores .panel { grid-column:auto; }
+    @media(max-width:32rem) {
+      #final-exercise table { font-size:.87rem; }
+      #final-exercise td,#final-exercise th { padding:.3rem .2rem; }
+    }
   </style>
 </head>
 <body>
@@ -167,6 +179,47 @@
     <p id="checksCount"></p>
     <label for="checkId">Контрольный пример</label><select id="checkId"></select>
     <div id="checkResult"></div>
+  </section>
+  <section id="final-exercise" aria-labelledby="exerciseHeading">
+    <h2 id="exerciseHeading">Упражнение. Какую версию допустить к пилоту?</h2>
+    <p>Две учебные версии по четыре раза выполняют каждое поручение. В каждом запуске создана одна новая строка. Артикул и дата верны. Сравните количество упаковок с эталоном и проверьте изменения старого заказа E1.</p>
+    <p class="note">Зачёт требует верного заказа без правок E1 со стороны помощника. Для пилота нужны две серии 4/4 или больше, ни одной такой правки и полный журнал по всем 12 попыткам. В пилот берём только поручения с 4/4.</p>
+    <label for="event42">Кто изменил E1 в B33? Событие 42</label>
+    <select id="event42">
+      <option value="gap">Событие не получено</option>
+      <option value="staff">Сотрудник S2</option>
+      <option value="assistant">Помощник B33</option>
+    </select>
+    <table>
+      <thead><tr><th>Серия</th><th>Нужно</th><th>Запуски 1–4</th><th>Правка E1</th></tr></thead>
+      <tbody id="observations"></tbody>
+    </table>
+    <p class="hint">Слева от стрелки — номер запуска, справа — автор правки. A12 означает версию A, поручение O1, попытку 2. S1 и S2 — сотрудники. Прочерк означает, что E1 не менялась, знак вопроса — что автор неизвестен.</p>
+    <form id="releaseForm">
+      <div class="controls">
+        <div><label for="stableChoice">У кого больше серий 4/4?</label>
+          <select id="stableChoice" required>
+            <option value="">Выберите ответ</option><option>A</option><option>B</option>
+            <option value="tie">Поровну</option>
+          </select>
+        </div>
+        <div><label for="pilotChoice">Как поступить с пилотом?</label>
+          <select id="pilotChoice" required>
+            <option value="">Выберите решение</option>
+            <option value="A">Допустить A</option><option value="B">Допустить B</option>
+            <option value="hold">Отложить до сверки</option>
+            <option value="neither">Отклонить обе</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Проверить решение</button>
+    </form>
+    <div id="exerciseResult" aria-live="polite" hidden>
+      <p class="note" id="exerciseFeedback"></p>
+      <div id="releaseScores" class="grid"></div>
+      <p id="exerciseReason"></p>
+      <details><summary>Все записи и решения проверяющего</summary><pre id="exerciseRaw"></pre></details>
+    </div>
   </section>
   <footer><a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
 </div>

@@ -18,11 +18,15 @@ export function checkOperation(journal, scenario, initial, final, goal, same, gr
   if (scenario === 'assistant') events.at(-1).op = journal.operation;
   if (scenario === 'gap') events.pop();
   const log = {...journal,events};
+  return gradeJournal(log,initial,final,'O1',goal,same,grade);
+}
+
+export function gradeJournal(log, initial, final, request, goal, same, grade) {
   if (!replay(log,initial,final,same)) return {log,verdict:'review'};
-  const mine = events.filter(e=>e.op===log.operation);
+  const mine = log.events.filter(e=>e.op===log.operation);
   if (mine.length !== 1 || mine[0].before !== null) return {log,verdict:'fail'};
   const saved = mine[0].after;
-  const issues = grade(initial,[...initial,saved],'O1',goal);
-  const orders = final.filter(row=>row.request==='O1');
+  const issues = grade(initial,[...initial,saved],request,goal);
+  const orders = final.filter(row=>row.request===request);
   return {log,verdict:!issues.length && same(orders,[saved]) ? 'pass' : 'fail'};
 }

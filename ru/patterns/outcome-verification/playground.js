@@ -1,3 +1,4 @@
+import {setupExercise} from './versions.js';
 import {setupReliability} from './reliability.js';
 import {checkOperation} from './attribution.js';
 
@@ -288,7 +289,7 @@ async function loadJSON(file) {
 }
 
 async function init() {
-  const [data,goals,records,controls,journal] = await Promise.all(['cases.json','expected.json','records.json','controls.json','journal.json'].map(loadJSON));
+  const [data,goals,records,controls,journal,versions] = await Promise.all(['cases.json','expected.json','records.json','controls.json','journal.json','versions.json'].map(loadJSON));
   if (!data.cases.length || data.cases.some(t=>!Array.isArray(records[t.id]) || records[t.id].length!==4 || records[t.id].some(r=>typeof r!=='string'))) throw Error('Для каждого заказа нужны четыре записи');
   const url = new URL(location.href), params = url.searchParams;
   const selK = byId('k'), selTicket = byId('caseId'), selAttempt = byId('attempt'), selControl = byId('control');
@@ -365,8 +366,10 @@ async function init() {
     render();
   };
   setupReliability(data,goals,records,journal,runOne,same,grade);
+  setupExercise(versions,data.initial,goals,same,grade);
   render(false);
   byId('experiment').hidden=false; byId('loading').hidden=true;
+  if(url.hash==='#final-exercise') byId('final-exercise').scrollIntoView();
   if(url.hash==='#reliability') byId('reliability').scrollIntoView();
   if(url.hash==='#checks') byId('checks').scrollIntoView();
   if(url.hash==='#attribution' && !byId('attribution').hidden) byId('attribution').scrollIntoView();

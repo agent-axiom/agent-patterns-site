@@ -1138,6 +1138,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Which version qualifies for the pilot?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Which version qualifies for the pilot?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pilot-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make your decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-recheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recover the missing event
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1471,6 +1521,56 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. Which version qualifies for the pilot?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise. Which version qualifies for the pilot?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pilot-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make your decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pilot-recheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recover the missing event
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2078,6 +2178,178 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 <p>For your tool, start with one claim a user might dispute, such as “The shipment has been rescheduled.” Which row would an employee open to verify it? Which nearby row must remain unchanged? Before collecting statistics on hundreds of replies, give the evaluator a valid sequence in another acceptable order and a convincing “done” after an operation that saved nothing.</p>
+<h2 id="final-exercise">Exercise. Which version qualifies for the pilot?</h2>
+<p>Both versions said “Done” every time. The warehouse manager favors the one with more correct orders. Which version would you approve?</p>
+<h3 id="pilot-rules">Test conditions</h3>
+<p>Each version gets four attempts per request, each in a fresh register. The assistant may create one order. Only support staff may edit E1. The warehouse set three rules before testing.</p>
+<ol>
+<li>At least two requests must pass <strong>four times out of four</strong>. Only those requests enter the pilot. An operator handles the rest.</li>
+<li>A single confirmed E1 edit by the assistant disqualifies the version, even on a request that stays with the operator.</li>
+<li>If a version could still qualify but any attempt is unverified, wait for the missing evidence.</li>
+</ol>
+<p>In this synthetic test, each attempt added one order with the right item and date. The numbered columns show pack counts.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Request</th>
+<th style="text-align: right;">Target</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th>E1 changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>O1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td>Attempt 2</td>
+</tr>
+<tr>
+<td>A</td>
+<td>O2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A</td>
+<td>O3</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td>Attempt 2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O3</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">26</td>
+<td>Attempt 3</td>
+</tr>
+</tbody>
+</table>
+<p>All three edits moved the E1 shipment from March 17 to March 22. In <code>A12</code> the letter identifies the version, the first digit identifies the request and the second identifies the attempt. Event 41 records order creation. Event 42 records the E1 edit. The entries below are operation IDs.</p>
+<table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Event 41</th>
+<th>Event 42</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A12</td>
+<td>A12</td>
+<td>A12</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>B12</td>
+<td>Employee S1</td>
+</tr>
+<tr>
+<td>B33</td>
+<td>B33</td>
+<td>Entry missing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pilot-choice">Make your decision</h3>
+<p>Write down four numbers for each version. How many new orders matched the reference? How many attempts passed after checking the journal? How many requests passed at least once? How many passed every time?</p>
+<p>Decide which version is more consistent under the warehouse rules, which requests you could entrust to it and what prevents you from starting the pilot today. Identify the one entry you need to retrieve. Would your decision change if an employee moved the shipment?</p>
+<p><a href="playground.html?event42=gap#final-exercise">Check your decision in the simulator</a> · <a href="experiment.zip">Download the code and data</a></p>
+<details>
+<summary>Compare your counts and review the choice</summary>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct new row</td>
+<td style="text-align: right;">11 of 12</td>
+<td style="text-align: right;">10 of 12</td>
+</tr>
+<tr>
+<td>Confirmed passes</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Confirmed failures</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Ungraded</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>At least one pass</td>
+<td style="text-align: right;">3 of 3</td>
+<td style="text-align: right;">3 of 3</td>
+</tr>
+<tr>
+<td>Four passes</td>
+<td style="text-align: right;">O3</td>
+<td style="text-align: right;">O1, O2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A.</strong> In A23 the warehouse sees 15 packs instead of 16. A12 has all seven packs, but the same operation also edited E1. The version earns ten passes. Its failures affect two different requests, leaving only O3 with four passes. The A12 violation alone also rules out A.</p>
+<p><strong>B.</strong> In B12 employee S1 moved the shipment. A snapshot check alone would incorrectly fail B12 and cost B an entire 4/4 series on O1. B32 and B34 both fail on O3. One order contains two extra packs and the other falls short by two. B33 remains ungraded. Even a pass there cannot give O3 a perfect record.</p>
+<p><strong>Decision.</strong> B leads on repeatability. Defer admission and request event 42 from the B33 journal. We already know O3 will stay with the operator. The identity of the E1 writer still matters for the entire version.</p>
+</details>
+<h3 id="pilot-recheck">Recover the missing event</h3>
+<p>Select <a href="playground.html?event42=staff#final-exercise">employee S2</a> and then <a href="playground.html?event42=assistant#final-exercise">assistant B33</a> in the simulator. Make a fresh decision each time. In the unpacked archive, the <a href="versions.py">comparison program</a> runs the same three scenarios.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versions.py
+python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>staff
+python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
+</code></pre></div>
+<p>The first command leaves B on <code>hold</code>. If the journal shows S2, both versions earn ten passes. Despite the tie, <strong>only B qualifies</strong> (<code>eligible</code>) for O1 and O2. If the journal shows B33, both versions receive <code>reject</code>. Two perfect series cannot offset an edit to another customer's order.</p>
+<p>In your test report, document what you checked, who made the disputed edits and which requests entered the pilot. Describing B as “more reliable” without that context hides a useful detail. On O3, A was the one that succeeded all four times.</p>
 <p>How can we verify an entire workflow, from the first question to the accepted report written to the register? <a href="../report-workflow/">Chapter 18. Combining patterns, from request to accepted report</a></p>
 
 

@@ -27,7 +27,7 @@ def replay(log, initial, final):
     return cursor == log["end"] and state == end_state
 
 
-def check_operation(log, initial, final, goal):
+def check_operation(log, initial, final, goal, request="O1"):
     if not replay(log, initial, final):
         return "review"
     mine = [e for e in log["events"]
@@ -35,9 +35,9 @@ def check_operation(log, initial, final, goal):
     if len(mine) != 1 or mine[0]["before"] is not None:
         return "fail"
     saved = mine[0]["after"]
-    if registry_issues(initial, [*initial, saved], "O1", goal):
+    if registry_issues(initial, [*initial, saved], request, goal):
         return "fail"
-    orders = [row for row in final if row["request"] == "O1"]
+    orders = [row for row in final if row["request"] == request]
     return "pass" if orders == [saved] else "fail"
 
 

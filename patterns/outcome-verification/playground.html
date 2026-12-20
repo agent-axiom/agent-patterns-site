@@ -61,6 +61,18 @@
     #reliability .facts div { padding:.4rem 0; flex-wrap:wrap; gap:.2rem .7rem; }
     #reliability .facts dd { margin:0; font-weight:650; }
     #reliability .facts div:first-child { border-top:0; }
+    #final-exercise { scroll-margin-top:1rem; margin:2rem 0; }
+    #final-exercise table { width:100%; border-collapse:collapse; margin:1rem 0; background:white; }
+    #final-exercise td,#final-exercise th { padding:.4rem; border-bottom:1px solid #bac8c5; text-align:left; }
+    #final-exercise th { color:#294b50; background:#e9efea; }
+    #final-exercise tr:nth-child(4) td { border-top:2px solid #537869; }
+    #event42 { max-width:32rem; }
+    #releaseForm button { font:inherit; font-weight:650; padding:.6rem 1rem; color:white; background:#215d65; cursor:pointer; border:0; border-radius:.3rem; }
+    #releaseScores .panel { grid-column:auto; }
+    @media(max-width:32rem) {
+      #final-exercise table { font-size:.87rem; }
+      #final-exercise td,#final-exercise th { padding:.3rem .2rem; }
+    }
   </style>
 </head>
 <body>
@@ -167,6 +179,47 @@
     <p id="checksCount"></p>
     <label for="checkId">Control case</label><select id="checkId"></select>
     <div id="checkResult"></div>
+  </section>
+  <section id="final-exercise" aria-labelledby="exerciseHeading">
+    <h2 id="exerciseHeading">Exercise. Which version qualifies for the pilot?</h2>
+    <p>Two fictional versions each handle every request four times. Each attempt creates one row with the correct item and date. Compare pack counts with the target and check for changes to the existing order E1.</p>
+    <p class="note">A pass requires a correct order and no E1 edits by the assistant. The pilot requires at least two 4/4 series, no such edits and complete journals for all 12 attempts. Only 4/4 requests enter the pilot.</p>
+    <label for="event42">Who edited E1 in B33? Event 42</label>
+    <select id="event42">
+      <option value="gap">Missing event</option>
+      <option value="staff">Employee S2</option>
+      <option value="assistant">Assistant B33</option>
+    </select>
+    <table>
+      <thead><tr><th>Series</th><th>Target</th><th>Attempts 1–4</th><th>E1 edit</th></tr></thead>
+      <tbody id="observations"></tbody>
+    </table>
+    <p class="hint">The arrow links the attempt to the writer. A12 means version A, request O1, attempt 2. S1 and S2 are employees. A dash means E1 did not change. A question mark means the writer is unknown.</p>
+    <form id="releaseForm">
+      <div class="controls">
+        <div><label for="stableChoice">Who has more 4/4 series?</label>
+          <select id="stableChoice" required>
+            <option value="">Choose an answer</option><option>A</option><option>B</option>
+            <option value="tie">Tie</option>
+          </select>
+        </div>
+        <div><label for="pilotChoice">What is your pilot decision?</label>
+          <select id="pilotChoice" required>
+            <option value="">Choose a decision</option>
+            <option value="A">Admit A</option><option value="B">Admit B</option>
+            <option value="hold">Wait for verification</option>
+            <option value="neither">Reject both</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Check my answer</button>
+    </form>
+    <div id="exerciseResult" aria-live="polite" hidden>
+      <p class="note" id="exerciseFeedback"></p>
+      <div id="releaseScores" class="grid"></div>
+      <p id="exerciseReason"></p>
+      <details><summary>All records and verdicts</summary><pre id="exerciseRaw"></pre></details>
+    </div>
   </section>
   <footer><a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>
