@@ -1066,6 +1066,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как исправить уже принятый отчёт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Как исправить уже принятый отчёт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correction-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Две строки за май. Какую взять в сводку?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1263,6 +1291,34 @@
     <span class="md-ellipsis">
       
         Что именно осталось прежним
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как исправить уже принятый отчёт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Как исправить уже принятый отчёт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correction-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Две строки за май. Какую взять в сводку?
       
     </span>
   </a>
@@ -1584,6 +1640,69 @@ python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span 
 python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span class="w"> </span>month<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <p>Сравните строки <code>restart</code> и <code>reuse</code>. В журнале слева стоит накопленный расход, в скобках — цена шага. Метка <code>limit</code> показывает, на какое действие не хватило средств. Итог ищите в строке <code>R1</code>. <a href="revision.py">Код опыта</a> использует сохранённый разбор T1 и две учебные выгрузки. Новых вызовов модели нет. Результаты этого опыта считаем отдельно от исходной серии.</p>
+<h2 id="correction">Как исправить уже принятый отчёт</h2>
+<p>Сдвинем поправку на один шаг. Первая смена уже зарегистрировала майский отчёт. В журнале передачи смены осталась запись «95 доставок, квитанция R1». Утром маркетплейс прислал исправленную выгрузку <code>v2</code>. В ней 29 доставок вместо 31. Сайт по-прежнему подтверждает 64.</p>
+<p>Руководитель первой смены S1 согласовал исходный отчёт. Обозначим это решение A1. Руководитель следующей смены S2 проверил исправление и согласовал <strong>93 доставки</strong>. Это решение A2. Теперь у помощника два способа закончить работу.</p>
+<ul>
+<li><strong>Перезаписать R1.</strong> Заменить в одной строке весь отчёт вместе со ссылками и согласованием.</li>
+<li><strong>Выпустить R2.</strong> Добавить исправленный отчёт с решением A2 и указать, какую запись он заменяет. Оставить R1 как есть.</li>
+</ul>
+<p>Представьте, что вы принимаете смену. Для утренней сводки вам нужен действующий итог за май. А коллега спрашивает, почему вечером в журнал попало число 95. <strong>Какие данные вы получите по вчерашней квитанции?</strong> Запишите ответ для каждого способа. Считайте, что у вас есть только реестр и запись в журнале передачи смены.</p>
+<details>
+<summary>Сверить утреннюю сводку и вчерашнюю квитанцию</summary>
+<table>
+<thead>
+<tr>
+<th>Что проверяем</th>
+<th>Перезапись</th>
+<th>Новая версия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Что взять в сводку</td>
+<td>R1, 93 доставки</td>
+<td>R2, 93 доставки</td>
+</tr>
+<tr>
+<td>Что откроется по R1</td>
+<td>64 + 29, решение A2 от S2</td>
+<td>64 + 31, решение A1 от S1</td>
+</tr>
+<tr>
+<td>Где найти источник числа 31</td>
+<td>В реестре его больше нет</td>
+<td>В строке маркетплейса в R1</td>
+</tr>
+</tbody>
+</table>
+<p>После перезаписи легко решить, что вечерняя смена ошиблась при переносе числа в журнал. По новой R1 установить это невозможно. При выпуске R2 видно, что вечером 95 совпадало с одобренным отчётом. Изменились данные маркетплейса, и утром их проверил другой человек.</p>
+<p>Оба способа стоят <strong>9 единиц</strong>. Первые шесть ушли на исходный T1, седьмая — на чтение <code>v2</code>, восьмая — на согласование, девятая — на запись. В учебном тарифе замена и добавление строки стоят одинаково. Хранение истории отдельно не оплачивается.</p>
+</details>
+<p><a href="playground.html?export=market&amp;review=approve#correction">Открыть оба реестра после исправления</a></p>
+<h3 id="correction-chain">Две строки за май. Какую взять в сводку?</h3>
+<p>В исходном T1 проверяющий требовал ровно одну запись. Применим это правило к исправлению и получим неожиданный результат. Перезапись пройдёт проверку числа строк, а сохранение истории покажется дублем. Попробуем сложить обе версии и получим ещё хуже — <strong>188 доставок</strong> за один месяц.</p>
+<p>Для исправлений проверим два свойства порознь. У поручения должна быть <strong>одна действующая версия</strong>. Каждая выданная квитанция должна по-прежнему открывать тот отчёт, его источники и то согласование, которые были записаны при её выдаче.</p>
+<p>В <code>history.py</code> у новой строки есть поле <code>replaces</code>. Из всех квитанций одного поручения исключим те, на которые ссылаются исправления.</p>
+<div class="highlight"><pre><span></span><code><span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+<span class="n">replaced</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"replaces"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"replaces"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+<span class="n">heads</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">replaced</span>
+</code></pre></div>
+<p>R2 заменяет R1, поэтому в <code>heads</code> остаётся только R2. Переверните порядок строк — результат тот же. А если забыть ссылку на R1, у поручения окажутся две действующие версии. Функция <code>current</code> остановится. Она также проходит по ссылкам назад и проверяет, что все строки составляют одну цепочку. Выбор последней строки скрыл бы разрыв.</p>
+<p>Проверьте ещё два случая в <a href="playground.html?export=same&amp;review=approve#correction">симуляторе</a>.</p>
+<ol>
+<li>В выгрузке <code>v3</code> снова 31 доставка. Найдите два отчёта на 95 с разными ссылками и согласованиями. Какой из них видел S1?</li>
+<li><a href="playground.html?export=market&amp;review=refuse#correction">Выберите отказ S2</a>. Расход остановится на восьми единицах. В обоих реестрах останется R1 с A1. Это последняя принятая версия. Клиенту важно сообщить, что исправление пока не согласовано. Оснований выдавать 93 за принятый итог нет.</li>
+</ol>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="history.py">пример</a> из его каталога.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>history.py
+python3<span class="w"> </span>history.py<span class="w"> </span>--change<span class="w"> </span>same
+python3<span class="w"> </span>history.py<span class="w"> </span>--decision<span class="w"> </span>refuse
+python3<span class="w"> </span>history.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Сравните <code>current</code> (действующая квитанция), <code>original_intact</code> (сохранился ли оригинал по R1) и <code>correction_applied</code> (внесено ли исправление с новым согласованием). В режиме <code>--json</code> можно сопоставить каждую строку с копией отчёта в её согласовании.</p>
+<p>В опыте один исполнитель вносит одну поправку. Отдельного архива у перезаписи нет. Если в вашей системе он есть, попробуйте по вчерашней квитанции восстановить обе ссылки и решение S1. Так вы проверите, достаточно ли имеющейся истории для разбора расхождений.</p>
 <p>В начале книги помощнику приходилось выбирать, куда потратить последнее обращение к инструменту. Теперь можно дать этому выбору проверяемое основание. Для T1 достаточно задать вопрос. Для T2 дополнительное чтение приносит недостающее число. Для T4 после перезапуска ценнее прочитать квитанцию, чем заново записать уже принятый отчёт. Каждое решение оставляет след — в источниках, расходах и конечной записи, которую получит другой человек.</p>
 
 

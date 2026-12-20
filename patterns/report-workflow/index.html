@@ -1066,6 +1066,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to correct a registered report
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to correct a registered report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correction-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two rows for May. Which one counts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1263,6 +1291,34 @@
     <span class="md-ellipsis">
       
         What exactly stayed the same?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to correct a registered report
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to correct a registered report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correction-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two rows for May. Which one counts?
       
     </span>
   </a>
@@ -1584,6 +1640,69 @@ python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span 
 python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span class="w"> </span>month<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <p>Compare <code>restart</code> and <code>reuse</code>. Each trace line shows cumulative spend on the left and the step cost in parentheses. The <code>limit</code> event identifies the action the assistant could no longer afford. Check the <code>R1</code> line for the stored report. The <a href="revision.py">experiment</a> uses the saved T1 parse and two synthetic exports. It makes no new model calls. These runs are separate from the original evaluation.</p>
+<h2 id="correction">How to correct a registered report</h2>
+<p>The first shift has just registered the May report. The handover log reads “95 deliveries, receipt R1.” The next morning, the marketplace sends export <code>v2</code> with 29 deliveries instead of 31. The website still confirms 64.</p>
+<p>Supervisor S1 approved 95 deliveries last night (A1). This morning, supervisor S2 approved the corrected total of <strong>93</strong> (A2). The assistant has two options.</p>
+<ul>
+<li><strong>Overwrite R1.</strong> Replace the entire report in the existing row, including its sources and approval.</li>
+<li><strong>Issue R2.</strong> Add the corrected report with approval A2 and a reference to the receipt it replaces. Leave R1 untouched.</li>
+</ul>
+<p>You’re taking over. Which total goes into the morning summary? A colleague wants to know why the log says 95. <strong>What will yesterday’s receipt show you?</strong> Answer for each strategy using only the register and the handover note.</p>
+<details>
+<summary>Check the morning summary and yesterday’s receipt</summary>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Overwrite</th>
+<th>New version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What goes into the summary?</td>
+<td>R1, 93 deliveries</td>
+<td>R2, 93 deliveries</td>
+</tr>
+<tr>
+<td>What opens under R1?</td>
+<td>64 + 29, approval A2 by S2</td>
+<td>64 + 31, approval A1 by S1</td>
+</tr>
+<tr>
+<td>Where is the source for 31?</td>
+<td>Gone from the register</td>
+<td>The marketplace line in R1</td>
+</tr>
+</tbody>
+</table>
+<p>Did the evening shift copy the wrong figure? The overwritten R1 cannot settle the question. With both versions, you can see that 95 matched the approved report last night. Another supervisor checked the revised figures this morning.</p>
+<p>Both cost <strong>9 units</strong>. The original T1 cost six. The seventh paid for reading <code>v2</code>, the eighth for review and the ninth for the write. Both writes cost the same. Storage is free in this exercise.</p>
+</details>
+<p><a href="playground.html?export=market&amp;review=approve#correction">Open both registers after the correction</a></p>
+<h3 id="correction-chain">Two rows for May. Which one counts?</h3>
+<p>The original T1 check counts rows. It would accept the overwrite and flag R2 as a duplicate. Summing both versions would give <strong>188 deliveries</strong> for May.</p>
+<p>Check two things. Each request must have <strong>one current version</strong>. Each receipt must still open the report, sources and approval it originally identified.</p>
+<p>In <code>history.py</code> the new row has a <code>replaces</code> field. Start with all receipts for one request and remove those superseded by corrections.</p>
+<div class="highlight"><pre><span></span><code><span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+<span class="n">replaced</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"replaces"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"replaces"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+<span class="n">heads</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">replaced</span>
+</code></pre></div>
+<p>Only R2 remains in <code>heads</code>, even if you reverse the rows. Without the link to R1, two versions would be current and <code>current</code> would stop. It also traces the entire chain to catch broken links that picking the last row would hide.</p>
+<p>Try two more cases in the <a href="playground.html?export=same&amp;review=approve#correction">simulator</a>.</p>
+<ol>
+<li>Export <code>v3</code> lists 31 deliveries again. Find the two reports for 95 with different sources and approvals. Which one did S1 see?</li>
+<li><a href="playground.html?export=market&amp;review=refuse#correction">Have S2 reject the correction</a>. Both runs stop at eight units and retain R1 with A1. Tell the customer that 93 still lacks approval.</li>
+</ol>
+<p>Unpack the <a href="experiment.zip">chapter archive</a> and run the <a href="history.py">example</a> from the extracted directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>history.py
+python3<span class="w"> </span>history.py<span class="w"> </span>--change<span class="w"> </span>same
+python3<span class="w"> </span>history.py<span class="w"> </span>--decision<span class="w"> </span>refuse
+python3<span class="w"> </span>history.py<span class="w"> </span>--json
+</code></pre></div>
+<p>Compare <code>current</code> (the current receipt), <code>original_intact</code> (whether R1 still opens the original) and <code>correction_applied</code> (whether the approved correction was recorded). With <code>--json</code> you can compare each stored report with the copy in its approval.</p>
+<p>One writer makes one correction here. The overwrite has no separate archive. If yours does, can you recover both sources and S1’s approval from yesterday’s receipt?</p>
 <p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
 
 

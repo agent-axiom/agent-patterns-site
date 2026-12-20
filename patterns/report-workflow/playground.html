@@ -99,6 +99,21 @@
     <div id="revisionResults" class="grid" aria-live="polite"></div>
     <a href="./#revision">Back to the walkthrough</a>
   </section>
+  <section aria-labelledby="correction">
+    <h2 id="correction">T1. A correction after registration</h2>
+    <p>The first shift received receipt R1 for May. Supervisor S1 approved 95 deliveries (A1). The assistant has spent 6 of 9 units. Choose a marketplace export and the next shift’s decision.</p>
+    <div class="controls">
+      <div><label for="correctionSource">Marketplace export</label>
+        <select id="correctionSource">
+          <option value="market">v2 · 29 deliveries</option>
+          <option value="same">v3 · 31 deliveries</option>
+        </select></div>
+      <div><label for="correctionDecision">Supervisor S2’s decision</label>
+        <select id="correctionDecision"><option value="approve">Approve</option><option value="refuse">Reject</option></select></div>
+    </div>
+    <div id="correctionResults" class="grid" aria-live="polite"></div>
+    <a href="./#correction">Back to the walkthrough</a>
+  </section>
   <footer><p>Python generated traces for each budget. The browser selects the available steps and recalculates the totals. Download the example to change the inputs or record new model replies.</p>
     <a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>

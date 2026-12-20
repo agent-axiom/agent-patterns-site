@@ -99,6 +99,21 @@
     <div id="revisionResults" class="grid" aria-live="polite"></div>
     <a href="./#revision">Вернуться к разбору в главе</a>
   </section>
+  <section aria-labelledby="correction">
+    <h2 id="correction">T1. Поправка после регистрации</h2>
+    <p>Первая смена получила квитанцию R1 за май. Руководитель S1 согласовал 95 доставок (A1). Уже потрачено 6 из 9 единиц. Выберите новую выгрузку маркетплейса и решение следующей смены.</p>
+    <div class="controls">
+      <div><label for="correctionSource">Выгрузка маркетплейса</label>
+        <select id="correctionSource">
+          <option value="market">v2 · 29 доставок</option>
+          <option value="same">v3 · 31 доставка</option>
+        </select></div>
+      <div><label for="correctionDecision">Решение руководителя S2</label>
+        <select id="correctionDecision"><option value="approve">Одобрить</option><option value="refuse">Отказать</option></select></div>
+    </div>
+    <div id="correctionResults" class="grid" aria-live="polite"></div>
+    <a href="./#correction">Вернуться к разбору в главе</a>
+  </section>
   <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
     <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
 </div>
