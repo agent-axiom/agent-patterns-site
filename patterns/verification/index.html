@@ -1030,6 +1030,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to give the editor another attempt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chapter-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1789,6 +1800,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retry-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to give the editor another attempt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chapter-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1837,7 +1859,8 @@
 <p>In the first month, customers returned 40 of 1,000 orders. In the second, they returned 60 of 1,200. The assistant's summary reads, “The return rate rose from 4% to 5%, an increase of 1%.” The figures look familiar and the direction is right. It would be easy to approve after a quick read. The difference is one <strong>percentage point</strong>, and the relative increase is <strong>25%</strong>.</p>
 <p>Add a verifier. Repeating the calculation can fix the error. Accepting a plausible explanation can leave one in place. A verifier may even turn a good answer into a bad one. Count both the corrections and the errors introduced during revision.</p>
 <p>In this chapter we process the same drafts in three ways. Leave them as written, recompute the figures in code, then allow one revision by an assistant with access to the original table. Start by defining the metric. Even a flawless calculator can otherwise verify the answer to a different question.</p>
-<p>Try acting as the editor. Check five statements against the returns table and mark the ones you would fix. After grading, compare your choices with the recomputation and the recorded revision. <a href="playground.html?case=D">Check draft D in the browser</a> · <a href="#evidence-for-explanation">Compare three evidence conditions</a> · <a href="#compound-explanation">Compare two revision policies</a> · <a href="#paired-revisions">Run the paired model comparison</a> · <a href="#recalculation-first">Recalculate before revision</a> · <a href="#reconcile-before-recalculation">Check totals before recalculating</a> · <a href="#chapter-exercise">Final exercise</a></p>
+<p><a href="playground.html?case=D">Check draft D</a> before reading the walkthrough. Mark the claims you would change, then compare your choices with the recalculation and recorded edit.</p>
+<p><a href="#evidence-for-explanation">Sources</a> · <a href="#compound-explanation">Scope</a> · <a href="#paired-revisions">Paired test</a> · <a href="#recalculation-first">Recalculation</a> · <a href="#reconcile-before-recalculation">Reconciliation</a> · <a href="#retry-feedback">Retry</a> · <a href="#chapter-exercise">Exercise</a></p>
 <h2 id="_1">What we are measuring</h2>
 <p>In the practice tables, each return belongs to the order cohort for its month. The observation window is the same length and has closed for both cohorts. That assumption matters. Dividing every return received in June by all June orders would give the wrong rate if some of those returns belonged to May orders.</p>
 <p>Let <code>p0</code> and <code>p1</code> be the return rates for the first and second months. They yield two different measures of change.</p>
@@ -1846,7 +1869,7 @@ p1 = second-month returns / second-month orders
 change in percentage points = (p1 − p0) × 100
 relative change as a percentage = (p1 − p0) / p0 × 100
 </code></pre></div>
-<p>In the first example, the rates are <code>0.04</code> and <code>0.05</code>. Subtraction gives <code>0.01</code>, or one percentage point. Dividing the difference by the initial <code>0.04</code> gives a relative increase of 25%. Keep the original denominator. For a decline from 8% to 6%, the decrease relative to the first month is 25%. Dividing by the final rate would give 33.33%, answering a different question.</p>
+<p>The difference between 0.05 and 0.04 is 0.01, or one percentage point. Relative growth is 0.01 / 0.04 = 25%. A fall from 8% to 6% is also a 25% change in magnitude. Dividing by the final rate would give 33.33%.</p>
 <h2 id="_2">Six drafts instead of one successful example</h2>
 <p>All data is fictional. <a href="inputs.json">inputs.json</a> contains the original tables and drafts. Two drafts are already correct. They show whether the verifier can preserve a good answer.</p>
 <table>
@@ -1920,8 +1943,8 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 <figcaption>After recalculation, four of five claims in D are correct. In the recorded revision, the fifth claim also checks out against the table. <span class="diagram-files"><a href="../../assets/figures/verification.svg">Enlarge diagram</a> · <a download="verification.excalidraw" href="../../assets/figures/verification.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
 <h2 id="_4">How we grade the answers</h2>
-<p>Each summary has five claims. Check both rates, the difference together with its unit, relative change, and whether the explanation is supported. That makes 30 claims overall. An incorrect value and unit in the same field count as one error. A summary is fully correct when all five claims pass.</p>
-<p>The author annotations for the book live separately in <a href="annotations.json">annotations.json</a>. The numerical references were independently verified. The evaluator compares the answers against those values without calling the verifier's recalculation function. The final sentence has its exact text, a support assessment, and an explanation of the assessment. The verifier never receives the annotations.</p>
+<p>Six summaries with five claims each give 30 checks. We check both rates, the difference with its unit, the relative change and the explanation. A wrong number and unit in one field count as one error. All five claims must pass.</p>
+<p>Only the evaluator sees <a href="annotations.json">the annotations</a>. The reference numbers were checked independently of the recalculation function. Each explanation has a recorded text, verdict and rationale.</p>
 <p>Comparing the same fields before and after processing gives three metrics.</p>
 <ul>
 <li><strong>Fixed errors.</strong> An incorrect field became correct.</li>
@@ -1930,20 +1953,12 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 </ul>
 <p>Initial errors equal fixed plus missed, and final errors equal missed plus introduced. The program checks both identities. The explanation's label applies to the recorded text. Revised wording needs a fresh assessment. A synonym alone does not count as an error.</p>
 <h2 id="_5">Run and inspect the results</h2>
-<p><a href="experiment.zip">Download the chapter archive</a> once and unpack it. Run all commands from that folder with Python 3.10 or later. Replaying the examples uses recorded responses and the standard library. No network or keys are needed.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
-</code></pre></div>
-<p>The <a href="experiment.py">first script</a> prints the comparison. Use <code>--json</code> for details and <code>--check</code> to test calculations and parsing. Later scripts take <code>--case</code> to select a case. Edit copies of the fixtures for the <code>--dataset</code> exercises.</p>
+<p>Unpack the <a href="experiment.zip">chapter archive</a>. Replays run in that folder with Python 3.10+ and its standard library, offline without keys.</p>
+<p>Run <a href="experiment.py">the comparison</a> with <code>python3 experiment.py</code>. Add <code>--json</code> for details or <code>--check</code> to test calculations and parsing. Later, <code>--case</code> selects a case and <code>--dataset</code> selects your copy of the data.</p>
 <p>In A–F, two drafts started out correct. Recalculation brought the count to five. In D, recalculation left the packaging claim untouched. The editor explained that the figures could not establish a cause. See the <a href="#recalculation-results">comparison across all three sets</a> for the error counts.</p>
-<p>The Codex response was recorded on December 3, 2026. A separate assistant received the six inputs in a single message without the manuscript context, tools, annotations, or follow-up calls. The <a href="codex-prompt.txt">prompt</a> and <a href="codex-response.json">response</a> are preserved. The run record does not specify the model version or generation settings.</p>
-<p>The response fixed all seven errors. Six teaching cases cannot establish reliability on production data.</p>
-<p>In F the assistant explained that “The return rate stayed the same because both orders and returns doubled.” The table supports this arithmetic explanation. The annotation marks it correct even though it differs from the original sentence.</p>
+<p>On December 3, 2026, Codex received <a href="codex-prompt.txt">all six drafts in one message</a> without manuscript context, tools or annotations. Its <a href="codex-response.json">single reply</a> fixed all seven errors. In F the editor correctly explained that both counts doubled. The record omits the model version and settings. Six cases cannot establish reliability on new drafts.</p>
 <h2 id="_6">Can checking make an answer worse?</h2>
-<p>That did not happen in the recorded run. To check whether the evaluator would catch it, we prepared <a href="editorial_revisions.json">control revisions</a>. They form a separate <code>control</code> branch with intentional mistakes. These texts demonstrate the mechanism and test the grading. <strong>They are authored controls, not model results.</strong></p>
-<p>In C the correct −25% is intentionally replaced with −33.33%. In F a new quality-control system is credited for the unchanged rate without evidence in the data. In E the wrong sign remains. The program counts six corrections, one missed error, and two introduced errors. Three of the six summaries are fully correct. The count of fixes alone hides those regressions.</p>
-<p>The right check depends on the task. Recalculation in code helps when applying a known formula to known fields. Checking an explanation calls for assessing how the claim relates to the source. An extra editor can help or damage a correct text. A single revision bounds the work. The result still needs checking.</p>
+<p>We deliberately introduced errors in <a href="editorial_revisions.json">handwritten controls</a>. In C we replaced −25% with −33.33%. In F we credited a new quality control system without evidence. E kept the wrong sign. Like recalculation, <code>control</code> fixed six errors, but the two new errors left only three correct summaries instead of five.</p>
 <h2 id="_7">Exercise</h2>
 <p>No orders were returned out of 100 in month one. In month two, there were 5 returns out of 100. The draft says the rate increased by 5% relative to the original and blames packaging. Write down what you expect, then save the following as <code>exercise.py</code> next to <code>experiment.py</code> and run <code>python3 exercise.py</code>. The string literals stay in Russian because the parser expects exactly those field names.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
@@ -2021,7 +2036,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py
 python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S3<span class="w"> </span>--json
 </code></pre></div>
-<p>The first command shows the common draft, numeric fields after recomputation, and three decisions about the concluding statement. The second keeps just S3 and returns the result with its source ID as JSON. <code>numeric_fields_changed</code> is empty and <code>arithmetic_claim_unchanged</code> is <code>true</code>. These fields separate recalculation from checking the explanation.</p>
+<p>In S3 check the source ID. An empty <code>numeric_fields_changed</code> and <code>arithmetic_claim_unchanged: true</code> mean only the explanation changed.</p>
 <table>
 <thead>
 <tr>
@@ -2052,8 +2067,7 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 </tr>
 </tbody>
 </table>
-<p>S1 provides no way to confirm or contradict the claim. S3 does. Its source tells us which category contributed the increase, but provides no breakdown inside “other.” The revision stops at the known category without guessing what happened within it.</p>
-<p>Deterministic code produced the results in this table. The recorded Codex revision that scored 6 of 6 belongs to the earlier experiment. Here we test how the conclusion depends on available evidence with the numerical facts held constant.</p>
+<p>In S3 the code locates the increase in “other.” The source provides no further breakdown, so the explanation stops there. These decisions come from code, separate from the earlier Codex run.</p>
 <h3 id="explanation-evidence-exercise">Is one record enough?</h3>
 <p>Suppose that S2 has a report on one return with damaged packaging in place of the complete breakdown. That report establishes that a package was damaged. Does it justify leaving “all” in the claim? Write down your answer before running the example.</p>
 <p>Copy <code>source_cases.json</code> to <code>my_source_cases.json</code>. In <code>registry-s2</code>, set <code>complete</code> to <code>false</code> and replace <code>before</code> and <code>after</code> with the values below. Keep the main summary unchanged.</p>
@@ -2193,9 +2207,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </code></pre></div>
 <p>Compare the <code>applied</code> flag, final <code>response</code> and three error lists with the <a href="paired_records.json">raw replies and CLI telemetry</a> and the assessment rationale.</p>
 <h3 id="paired-results">Results across all six pairs</h3>
-<p>Both M rows in the <a href="#recalculation-results">comparison table</a> show six correct summaries. Look at the decisions behind the scores.</p>
-<p>In M3 both edits cite <code>reasons-approved</code> and attribute the increase to picking errors. The two exports give the same overall rates, so a check of the calculations alone would miss the error. In M4 both edits keep the observations about the two inspected returns and withdraw the claim about all of them. The explanation ends where the evidence runs out.</p>
-<p>Full revision preserved the verified fields on all six attempts. The scoped editor preserves them by construction.</p>
+<p><a href="#recalculation-results">Both M policies</a> got all six summaries right. In M3 both cite <code>reasons-approved</code> and attribute the increase to picking errors. The exports have identical rates. In M4 both limit the observation to two inspected returns. Full revision preserved the figures in all six cases. The scoped editor preserves them by construction.</p>
 <h3 id="paired-exercise">Exercise. How many errors survive a cautious edit?</h3>
 <p>Imagine the M3 editor kept the figures and wrote, “The preliminary export attributed the whole increase to items failing to match their descriptions. That export was withdrawn, so we cannot determine the reasons from it.” It cites <code>reasons-preliminary</code>. Which original error is fixed, and which one remains? Grade the hypothetical edit first. Then run M3 to see what the model did.</p>
 <details>
@@ -2252,11 +2264,11 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <h3 id="recalculation-stage">What changes in the recalculation step</h3>
 <p>Take N2. In month one there were 12 returns on 200 orders. In month two there were 25 on 500. The rates are 6% and 5%. The rate fell by 1 percentage point, a relative change of −16.67%. The draft gets the first rate right. Its denominator error produces three incorrect fields, each counted separately in the score.</p>
 <p>The seal figures illustrate the same distinction. Damaged seals account for 4 returns out of 200 orders and 10 out of 500. Both are 2% of orders. The count went up while the rate held steady. Dividing 4 by 12 and 10 by 25 gives the share of returns assigned to this reason. That calculation answers a different question.</p>
-<p>The script recomputes from the original counts. It reports the intermediate result as <code>after_recalculation</code>, before editing the explanation.</p>
+<p>The <code>after_recalculation</code> field shows the intermediate summary before editing the explanation.</p>
 <div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">arithmetic_correction</span><span class="p">({</span><span class="s2">"draft"</span><span class="p">:</span> <span class="n">draft</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="s2">"table"</span><span class="p">:</span> <span class="n">table</span><span class="p">})</span>
 <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">case</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">draft</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}}</span>
 </code></pre></div>
-<p>The <code>arithmetic_correction</code> function preserves the old explanation and replaces the numeric prefix. It calculates the rates, the difference, and the relative change from exact fractions, rounding to two decimal places for display. If the explanation contains its own figures, such as “10 additional returns,” the numeric prefix does not cover them. Those claims still need to be read and checked against the source.</p>
+<p>Only the four leading figures change. A number in the explanation, such as “10 additional returns,” still needs checking against the log.</p>
 <h3 id="recalculation-exercise">Run the example and check N3</h3>
 <p>Before running the example, decide what you would change in N3. Returns went from 12 on 360 orders to 18 on 480 orders. What is the relative change from the exact rates? How much of the explanation about labeling defects can you keep if the log covers two of eight pickup points?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>recalculation.py<span class="w"> </span>--case<span class="w"> </span>N3<span class="w"> </span>--json
@@ -2336,7 +2348,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </tbody>
 </table>
 <p>How could eight fixes yield zero correct summaries? In N, code fixed all eight numerical errors. Every draft still had a flawed explanation, with eight errors across the six drafts. In the last row, code had already fixed half the errors before the model saw the text.</p>
-<p>In N6 both revisions distinguished the rise from 7 to 17 tags from the rise from 6 to 13 distinct tagged returns. The scoped edit explicitly said that one return could have both tags. In the full edit this follows from the reported counts, since there are more tags than tagged returns. The reference gives both replies credit for the distinction, even though one spells it out.</p>
+<p>In N6 both edits distinguish tags (7 → 17) from tagged returns (6 → 13). Only the scoped edit explicitly mentions two tags on one return. Both meet the reference criteria.</p>
 <p>Each model branch in M and N made one call per draft and applied all six replies. Tokens are the total output tokens for those six calls. A dash means no comparable measurement. Input lengths and cache hits varied. These totals cannot establish cost or predict reliability on new drafts.</p>
 <p>Both editions use the same Russian inputs and replies. To collect new replies with a configured Codex CLI, run <a href="record_paired.py"><code>python3 record_paired.py &gt; new_paired.json</code></a> for M or <code>python3 recalculation.py --record &gt; new_recalculation.json</code> for N. Review the new explanations and citations separately.</p>
 <h2 id="reconcile-before-recalculation">When to postpone the recalculation</h2>
@@ -2395,6 +2407,25 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <p>The evaluator compares the displayed figures with the <a href="reconciliation_reference.json">reference</a> after the policy has made its decision. V1 and V3 produce wrong estimates. In V1, the review finds 500 orders, changing the second month's rate from 5% to 4%. In V3, the register had five duplicate return entries. The estimates in V2 and V4 match the figures confirmed later. Their initial status remains <code>provisional</code>. The match is visible in hindsight.</p>
 <p>V6 passes without assumptions. Zero returns on 250 orders gives an initial rate of 0%. We can report an increase of 2 percentage points, and the relative change is undefined. The JSON expresses this as <code>"relative": null</code> inside <code>figures</code>. A stop sets the whole <code>figures</code> field to <code>null</code>. The next step can distinguish a missing report from a report with one undefined statistic.</p>
 <p>Keep those outcomes distinct in the report itself. A provisional estimate can show how sensitive a conclusion is to a disputed denominator. To use the rate in the summary, trace the count to evidence the reader can check, such as a log that identifies the unique orders in the relevant month.</p>
+<h2 id="retry-feedback">When to give the editor another attempt</h2>
+<p>Recall <a href="#run-revision-comparison">R4</a>. The editor explained the increase correctly but included a forbidden field, <code>relative</code>. The program rejected the entire edit. In <a href="#reconciliation-policies">V1</a> we also had to stop. The register lacked an order count. <strong>Which problem could a retry solve without new data?</strong> Write one sentence to the editor before opening the answer.</p>
+<p><a href="feedback.html">Compare three decisions in the browser</a> · <a href="feedback.py">Code</a> · <a href="experiment.zip">Chapter archive</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py
+python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span class="w"> </span>R4<span class="w"> </span>--general<span class="w"> </span>R1<span class="w"> </span>--specific<span class="w"> </span>R3
+</code></pre></div>
+<p>All three policies start with the same R4 edit. Stop or allow exactly one retry. Both retries include the same draft, sources and first edit. Only the feedback changes. You choose how the editor responds. The program checks your selections from <a href="revision_cases.json">the authored R1–R5 cases</a> again. It makes no model calls.</p>
+<details>
+<summary>Check your decision and change the replies</summary>
+<p>Stopping leaves the edit rejected. Hold the original draft too. It still blames the supplier.</p>
+<p>In the first run, “Correct the answer” gets R4 again. The extra field remains and there are no retries left. Compare this with “Remove the <code>relative</code> field. Return only <code>explanation</code> and <code>source_ids</code>. Keep the explanation and citations.” The preset reply is R1. It keeps the explanation and citation, drops the extra field and passes both checks.</p>
+<p>The second command assigns R1 to the general request and R3 to the specific note. Now the general request works. R3 has the right fields but blames the supplier again. <strong>After a retry, recheck even the parts you didn't ask the editor to change.</strong></p>
+<p>In the R1 control the first edit already passes. In V1 obtain the second month's order count first. All three policies report <code>retries=0</code> in both cases.</p>
+</details>
+<p>These choices cannot tell you which prompt works more often with a model. For your own comparison, run <code>python3 feedback.py --prompts</code>. Send the two Russian prompts to the same model in separate sessions with identical limits. The first command below creates a sample file. Replace the values under <code>general</code> and <code>specific</code> with the JSON objects you received before running the second command.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py<span class="w"> </span>--example<span class="w"> </span>&gt;<span class="w"> </span>pair.json
+python3<span class="w"> </span>feedback.py<span class="w"> </span>--replies<span class="w"> </span>pair.json<span class="w"> </span>--json
+</code></pre></div>
+<p>New wording yields <code>needs_review</code>. Check it against the sources. One pair illustrates how to diagnose a failure. To compare success rates, repeat the experiment across new drafts and multiple runs.</p>
 <h2 id="chapter-exercise">Final exercise. Which parts of the report can you accept?</h2>
 <p>You receive a new draft, K1. Prepare an overall returns summary and a line for the North warehouse. Start by marking up the draft yourself.</p>
 <blockquote>

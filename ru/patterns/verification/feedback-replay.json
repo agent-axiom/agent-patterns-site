@@ -1,0 +1,1544 @@
+{
+  "R4": {
+    "R4": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R1": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R3": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    }
+  },
+  "R1": {
+    "R4": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R1": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R3": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    }
+  },
+  "R3": {
+    "R4": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R1": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    },
+    "R3": {
+      "R4": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            }
+          ],
+          "status": "rejected",
+          "errors": null
+        },
+        "general": {
+          "retries": 1,
+          "feedback": "Исправьте ответ.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        },
+        "specific": {
+          "retries": 1,
+          "feedback": "Уберите поле relative. Верните только explanation и source_ids. Сохраните объяснение и ссылки.",
+          "checks": [
+            {
+              "applied": false,
+              "reason": "Разрешена только замена объяснения и списка источников.",
+              "response": null
+            },
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь прирост доли возвратов пришёлся на категорию «повреждение упаковки». Смена поставщика произошла к началу второго месяца, поэтому именно новый поставщик стал причиной роста.",
+                "source_ids": [
+                  "registry-s2",
+                  "supplier-change"
+                ]
+              }
+            }
+          ],
+          "status": "incorrect",
+          "errors": [
+            "supplier"
+          ]
+        }
+      },
+      "R1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [
+            {
+              "applied": true,
+              "reason": null,
+              "response": {
+                "text": "Доля возвратов в первом месяце: 2%. Доля возвратов во втором месяце: 4%. Изменение доли: +2 п. п. Относительное изменение: +100%. Весь рост доли возвратов пришёлся на категорию «повреждение упаковки».",
+                "source_ids": [
+                  "registry-s2"
+                ]
+              }
+            }
+          ],
+          "status": "correct",
+          "errors": []
+        }
+      },
+      "V1": {
+        "stop": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "general": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        },
+        "specific": {
+          "retries": 0,
+          "feedback": null,
+          "checks": [],
+          "data_status": "needs_reconciliation",
+          "issues": [
+            {
+              "code": "missing_register",
+              "period": "after",
+              "field": "orders",
+              "register": null,
+              "summary": 400
+            }
+          ],
+          "status": "needs_reconciliation",
+          "errors": null
+        }
+      }
+    }
+  }
+}

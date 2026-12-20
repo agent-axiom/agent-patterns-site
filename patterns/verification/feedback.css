@@ -1,0 +1,17 @@
+.topnav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+#situation { max-width: 76ch; margin: .9rem 0 1.2rem; }
+.choices { margin-top: 1rem; }
+.choices label { flex: 1 1 19rem; min-width: 0; font-weight: 650; }
+.choices select { margin-top: .3rem; width: 100%; font-weight: normal; }
+#results { margin-top: 1.6rem; }
+#panels { display: grid; gap: .9rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+#panels article { margin: 0; padding: 1rem; border-top: 3px solid var(--muted); overflow-wrap: anywhere; }
+#panels [data-status="correct"] { border-top-color: var(--good); }
+#panels [data-status="incorrect"], #panels [data-status="rejected"] { border-top-color: var(--bad); }
+#panels blockquote { margin: .8rem 0; padding-inline-start: .65rem; border-inline-start: .15rem solid var(--line); }
+#panels strong { display: block; margin-top: .7rem; }
+#takeaway { margin: 1rem 0; max-width: 80ch; }
+footer { margin-top: 1.8rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .94rem; color: var(--muted); }
+@media (max-width: 48rem) {
+  #panels { grid-template-columns: 1fr; }
+}

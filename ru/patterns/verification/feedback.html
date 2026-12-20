@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дать редактору вторую попытку? · Глава 8</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="feedback.css">
+  <script type="module" src="feedback.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#retry-feedback">← Глава 8. Проверка и доработка ответа</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a></nav>
+  <header class="lab-header">
+    <h1>Дать редактору вторую попытку?</h1>
+    <p>Сначала решите, чего не хватает для приёмки. Можно ли устранить ошибку одним сообщением редактору?</p>
+  </header>
+  <noscript>Включите JavaScript или запустите feedback.py из архива.</noscript>
+  <p id="error" role="alert" class="error"></p>
+  <fieldset disabled>
+    <legend>Первая проверка</legend>
+    <select id="case" aria-label="Случай">
+      <option value="R4">R4 · Лишнее поле</option>
+      <option value="R1">R1 · Правка по правилам</option>
+      <option value="V1">V1 · Нет числа заказов</option>
+    </select>
+    <p id="situation"></p>
+    <div id="options" class="panel">
+      <h2>Выберите ответы на две просьбы</h2>
+      <p>Реестр подтверждает вклад повреждений упаковки. Связь с поставщиком не установлена. В правке допустимы только объяснение и ссылки.</p>
+      <div class="choices">
+        <label>Общая просьба
+        <select id="general">
+          <option value="R4" selected>R4 · Снова лишнее поле</option>
+          <option value="R1">R1 · Только объяснение и ссылка</option>
+          <option value="R3">R3 · Обвинение поставщика</option>
+        </select>
+      </label>
+        <label>Конкретное замечание
+        <select id="specific">
+          <option value="R4">R4 · Снова лишнее поле</option>
+          <option value="R1" selected>R1 · Только объяснение и ссылка</option>
+          <option value="R3">R3 · Обвинение поставщика</option>
+        </select>
+      </label>
+      </div>
+    </div>
+    <button id="reveal" type="button" aria-controls="results" aria-expanded="false">Сравнить решения</button>
+  </fieldset>
+  <section id="results" aria-live="polite" hidden>
+    <h2>Три решения при лимите в один повтор</h2>
+    <div id="panels"></div>
+    <p id="takeaway"></p>
+    <code id="command"></code>
+  </section>
+  <footer>Ответы подготовлены для упражнения. Браузер показывает прогоны программы без вызова модели. <a href="feedback.py">feedback.py</a></footer>
+</main>
+</body>
+</html>
