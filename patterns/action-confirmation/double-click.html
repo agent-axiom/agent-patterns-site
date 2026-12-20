@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two clicks on the same button · BR-204</title>
+  <link rel="stylesheet" href="double-click.css">
+  <script type="module" src="double-click.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#double-click">← Chapter 14. Confirming an action</a>
+  <a href="experiment.zip">Python example ↓</a></nav>
+  <header>
+    <h1>Two clicks on the same button</h1>
+    <p>Click twice at your own pace. Both workers will read version 7 before either writes. This is a simulated booking.</p>
+  </header>
+  <div class="card">
+    <div><b>Booking BR-204</b> · P1 · v7
+      <div class="date">October 12 → 15</div>
+    </div>
+    <div>
+      <button id="confirm" type="button" disabled>Move to October 15</button>
+      <div id="clicks" role="status">Clicks · 0/2</div>
+    </div>
+  </div>
+  <form>
+    <div class="grid">
+      <label>Administrator action
+        <select id="scenario">
+          <option value="B36">B36 · Booking unchanged</option>
+          <option value="B37">B37 · Set the 15th before both</option>
+          <option value="B38">B38 · Restore the 12th between writes</option>
+        </select>
+      </label>
+      <label>First worker to write
+        <select id="first">
+          <option value="M16">M16 · First click</option>
+          <option value="M17">M17 · Second click</option>
+        </select>
+      </label>
+    </div>
+    <p>How many moves will the assistant log if the database checks the version at write time?</p>
+    <div class="controls">
+      <select id="guess" required aria-label="Prediction">
+        <option value="">Your prediction</option>
+        <option>0</option><option>1</option><option>2</option>
+      </select>
+      <button id="check" disabled>Check the log</button>
+      <button id="reset" type="reset">Start over</button>
+    </div>
+  </form>
+  <noscript>Enable JavaScript or download the archive.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>

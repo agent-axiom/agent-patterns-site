@@ -1,0 +1,36 @@
+:root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#213740; background:#f6f5f0 }
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:56rem; margin:auto; padding:1.5rem clamp(1rem,4vw,3rem) 4rem }
+nav,.controls,.card { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem }
+nav,.card { justify-content:space-between }
+a { color:#205774; text-underline-offset:.18em }
+h1,h2,.date { font:normal clamp(2rem,4vw,3rem)/1.15 Georgia,serif; margin:.75em 0 .4em }
+h2,.date { font-size:1.55rem; margin:0 0 .5rem }
+.date { margin:.35rem 0 0 }
+p { margin:.8rem 0 }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.2rem 0 }
+.card,section { background:white; border-top:3px solid #55777b; padding:1rem 1.25rem }
+section:first-child { border-color:#ac7540 }
+label { font-weight:600 }
+select,button { font:inherit; padding:.6rem .75rem; border-radius:.3rem; cursor:pointer }
+select { border:1px solid #87999c; background:white; color:inherit; font-weight:400; max-width:100% }
+.grid select { display:block; margin-top:.35rem; width:100% }
+button { color:white; background:#23565c; border:1px solid #23565c; font-weight:600 }
+button:disabled { opacity:.62; cursor:default }
+#reset { background:transparent; color:#23565c }
+#confirm { touch-action:manipulation }
+#clicks { margin-top:.45rem; text-align:center; font-variant-numeric:tabular-nums }
+#out:not(:empty) { border-top:1px solid #b7c6c5; margin-top:1.25rem }
+#out p { margin:.45rem 0 }
+#out .grid { margin-top:.7rem }
+#out ol { padding-left:1.4rem; margin:.5rem 0 }
+#out li { margin:.3rem 0 }
+#out b { color:#205860 }
+@media(max-width:43rem) {
+  .grid { grid-template-columns:1fr; gap:.7rem }
+  .card > div, #confirm { width:100% }
+  .card,section { padding:.9rem }
+  select { padding:.65rem .35rem }
+  #scenario { font-size:.92rem }
+}

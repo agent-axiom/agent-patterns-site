@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Два нажатия на одну кнопку · BR-204</title>
+  <link rel="stylesheet" href="double-click.css">
+  <script type="module" src="double-click.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#double-click">← Глава 14. Подтверждение действия</a>
+  <a href="experiment.zip">Пример на Python ↓</a></nav>
+  <header>
+    <h1>Два нажатия на одну кнопку</h1>
+    <p>Нажмите дважды в любом темпе. Оба исполнителя прочитают версию 7 до первой записи. Это учебная бронь.</p>
+  </header>
+  <div class="card">
+    <div><b>Бронь BR-204</b> · P1 · v7
+      <div class="date">12 → 15 октября</div>
+    </div>
+    <div>
+      <button id="confirm" type="button" disabled>Перенести на 15 октября</button>
+      <div id="clicks" role="status">Нажатий · 0/2</div>
+    </div>
+  </div>
+  <form>
+    <div class="grid">
+      <label>Действия администратора
+        <select id="scenario">
+          <option value="B36">B36 · Бронь без изменений</option>
+          <option value="B37">B37 · До обеих попыток на 15-е</option>
+          <option value="B38">B38 · Между попытками на 12-е</option>
+        </select>
+      </label>
+      <label>Кто пишет первым
+        <select id="first">
+          <option value="M16">M16 · Первое нажатие</option>
+          <option value="M17">M17 · Второе нажатие</option>
+        </select>
+      </label>
+    </div>
+    <p>Сколько переносов запишет помощник, если база проверяет версию при записи?</p>
+    <div class="controls">
+      <select id="guess" required aria-label="Прогноз">
+        <option value="">Ваш прогноз</option>
+        <option>0</option><option>1</option><option>2</option>
+      </select>
+      <button id="check" disabled>Сверить журнал</button>
+      <button id="reset" type="reset">Сначала</button>
+    </div>
+  </form>
+  <noscript>Включите JavaScript или скачайте архив.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>
