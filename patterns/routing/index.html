@@ -31,7 +31,7 @@
     
     
       
-        <title>3. Request Routing - AI Agent Design Patterns</title>
+        <title>3. Request routing - AI Agent Design Patterns</title>
       
     
     
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Request Routing
+              3. Request routing
             
           </span>
         </div>
@@ -399,7 +399,7 @@
   <span class="md-ellipsis">
     
   
-    1. One Call as a Baseline
+    1. A single call as a baseline
   
 
     
@@ -427,7 +427,7 @@
   <span class="md-ellipsis">
     
   
-    2. Chaining Steps
+    2. A chain of steps
   
 
     
@@ -464,7 +464,7 @@
   <span class="md-ellipsis">
     
   
-    3. Request Routing
+    3. Request routing
   
 
     
@@ -482,7 +482,7 @@
   <span class="md-ellipsis">
     
   
-    3. Request Routing
+    3. Request routing
   
 
     
@@ -874,7 +874,7 @@
   <span class="md-ellipsis">
     
   
-    4. Asking a Clarifying Question
+    4. Asking a clarifying question
   
 
     
@@ -902,7 +902,7 @@
   <span class="md-ellipsis">
     
   
-    5. Composite Tools
+    5. A composite tool
   
 
     
@@ -930,7 +930,7 @@
   <span class="md-ellipsis">
     
   
-    6. Planning and Execution
+    6. Planning and execution
   
 
     
@@ -958,7 +958,7 @@
   <span class="md-ellipsis">
     
   
-    7. Delegation and Parallel Work
+    7. Delegation and parallel work
   
 
     
@@ -986,7 +986,7 @@
   <span class="md-ellipsis">
     
   
-    8. Checking and Revising an Answer
+    8. Checking and revising an answer
   
 
     
@@ -1014,7 +1014,7 @@
   <span class="md-ellipsis">
     
   
-    9. The Agent Loop and Stop Conditions
+    9. The agent loop and stopping conditions
   
 
     
@@ -1042,7 +1042,7 @@
   <span class="md-ellipsis">
     
   
-    10. Finding Evidence and Citing Sources
+    10. Finding evidence and answering with citations
   
 
     
@@ -1070,7 +1070,7 @@
   <span class="md-ellipsis">
     
   
-    11. Working Context and History Compression
+    11. Working context and history compression
   
 
     
@@ -1098,7 +1098,7 @@
   <span class="md-ellipsis">
     
   
-    12. Memory Across Tasks
+    12. Memory across tasks
   
 
     
@@ -1126,7 +1126,7 @@
   <span class="md-ellipsis">
     
   
-    13. Consultation and Handoff
+    13. Consultation and task handoff
   
 
     
@@ -1154,7 +1154,7 @@
   <span class="md-ellipsis">
     
   
-    14. Proposing and Confirming an Action
+    14. Proposing and confirming an action
   
 
     
@@ -1182,7 +1182,7 @@
   <span class="md-ellipsis">
     
   
-    15. Checkpoints and Recovery
+    15. Checkpointing and resuming work
   
 
     
@@ -1210,7 +1210,7 @@
   <span class="md-ellipsis">
     
   
-    16. Model Cascades and Task Budgets
+    16. Model cascades and task budgets
   
 
     
@@ -1238,7 +1238,7 @@
   <span class="md-ellipsis">
     
   
-    17. Outcome Verification and Repeatability
+    17. Outcome verification and repeatability
   
 
     
@@ -1266,7 +1266,7 @@
   <span class="md-ellipsis">
     
   
-    18. Combining Patterns: From a Request to an Accepted Report
+    18. Combining patterns: from request to accepted report
   
 
     
@@ -1301,7 +1301,7 @@
   <span class="md-ellipsis">
     
   
-    Book Proposal
+    About the book
   
 
     
@@ -1701,7 +1701,7 @@
 
 
 
-<h1 id="3">Chapter 3. Request Routing</h1>
+<h1 id="3">Chapter 3. Request routing</h1>
 <p>“Login works. I need to pay my invoice,” a user tells the help assistant. The assistant notices “login,” picks Access, and offers instructions on signing in. The payment article is in the help center. Search never gets to consider it.</p>
 <p>That is the cost of a decision made before retrieval. A router narrows the source set or chooses the handler for a request. In an agent system it may direct work to a collection, a specialized tool, or another agent. A good choice saves work downstream. A bad one gives a capable worker the wrong job.</p>
 <p>The router here sits before search. Retrieved material would then enter the context of a model that writes an answer. Our experiment ends at article selection. It measures retrieval rather than the accuracy or completeness of a later model response.</p>

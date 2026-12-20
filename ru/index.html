@@ -421,6 +421,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#print-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как запустить примеры из печатной книги
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1038,7 +1049,7 @@
   <span class="md-ellipsis">
     
   
-    Концепция книги
+    О книге
   
 
     
@@ -1143,6 +1154,17 @@
     <span class="md-ellipsis">
       
         Пять исследований об ИИ-агентах
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#print-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как запустить примеры из печатной книги
       
     </span>
   </a>
@@ -1317,16 +1339,26 @@
 </ol>
 
 <p>Идею хронологии предложили Джуньцзе Ли и соавторы в обзоре <em>Agent Harness Engineering: A Survey</em>. Инженерные вопросы и опыты подобраны для этой книги. <a href="https://picrew.github.io/LLM-Harness/main.pdf#page=4">Рисунок 2 в авторской версии обзора</a> · <a href="assets/figures/patterns-research-timeline.pdf">Скачать шкалу для печати (PDF, A5)</a> · <a href="assets/figures/research-timeline.svg">Открыть шкалу со ссылками (SVG)</a> · <a download="research-timeline.excalidraw" href="assets/figures/research-timeline.excalidraw">Скачать исходник Excalidraw</a></p>
+<h2 id="print-examples">Как запустить примеры из печатной книги</h2>
+<ol>
+<li>Откройте <a href="contents/">оглавление</a> по адресу <code>agent-patterns.kosarevsky.dev/ru/contents/</code>.</li>
+<li>Найдите номер главы. Название ведёт к тексту, а ссылка <strong>ZIP</strong> рядом с ним скачивает код и данные. Распакуйте каждый архив в отдельную папку, чтобы файлы разных глав с одинаковыми именами не заменили друг друга.</li>
+<li>Откройте терминал в этой папке и выполните команду из книги. Если команда не под рукой, раскройте в оглавлении «Примеры и упражнения» под нужной частью и выберите разбор.</li>
+</ol>
+<p>Начните с <a href="patterns/baseline/">главы 1</a>. Скачайте <a href="patterns/baseline/experiment.zip">архив с примерами</a> и в папке с файлом <code>baseline.py</code> выполните команду для Python 3.12.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
+</code></pre></div>
+<p>В Windows с программой запуска <code>py</code> используйте <code>py -3.12 baseline.py</code>. В последней строке найдите <code>Пройдено 5/5</code>. Это значит, что все пять сохранённых ответов прошли проверку. Программа работает без сети и ключа API.</p>
 <h2 id="_2">С какой главы начать</h2>
-<p>Начните с <a href="patterns/baseline/">одного вызова модели в главе 1</a>. Пять вопросов о резервных копиях покажут, где хватит страницы справки, а где понадобится новый источник. Дальше можно идти по порядку или выбрать знакомую задачу.</p>
-<p><strong>Разобрать запрос.</strong> Если в письме клиенту теряется поправка к тиражу, проследите её путь <a href="patterns/chain/">по цепочке шагов в главе 2</a>. Если поиск пропускает нужную статью, проверьте <a href="patterns/routing/">выбор раздела в главе 3</a>. В <a href="patterns/clarification/">главе 4</a> решите, стоит ли уточнить даты для отчёта «за прошлый период».</p>
-<p><strong>Собрать данные.</strong> В <a href="patterns/composite-tool/">главе 5</a> соберём расчёт доли возвратов в одном инструменте и проверим знаменатель. В <a href="patterns/planning/">главе 6</a> потратим последнее чтение на повтор запроса или архив. В <a href="patterns/delegation/">главе 7</a> сравним параллельное чтение трёх журналов одним агентом с работой трёх исполнителей.</p>
-<p><strong>Обосновать вывод.</strong> В <a href="patterns/verification/">главе 8</a> посчитаем, сколько ошибок редактор исправил и сколько внёс. Если отчёт ссылается на старое имя таблицы, <a href="patterns/agent-loop/">глава 9</a> поможет решить, где остановить поиск. В <a href="patterns/evidence-search/">главе 10</a> выясним, когда к ссылке на регламент нужно добавить ссылку на исключение в приложении.</p>
-<p><strong>Сохранить оговорку клиента.</strong> В <a href="patterns/context-management/">главе 11</a> проверим, переживёт ли исключение сжатие переписки. В <a href="patterns/cross-task-memory/">главе 12</a> выясним, не применит ли помощник разовую просьбу к следующему заказу. В <a href="patterns/case-handoff/">главе 13</a> проследим, кому достанется поправка в момент передачи обращения специалисту.</p>
-<p><strong>Выполнить действие один раз.</strong> Если клиент изменил дату брони, сверьте подтверждение с записью о переносе <a href="patterns/action-confirmation/">в главе 14</a>. Если после сбоя неизвестно, сохранилась ли запись, <a href="patterns/checkpoint-resume/">в главе 15</a> восстановите ход работы и проверьте дубли.</p>
-<p><strong>Сравнить две версии помощника.</strong> В <a href="patterns/model-cascade/">главе 16</a> посчитаем стоимость верного разбора обращения, а <a href="patterns/outcome-verification/">в главе 17</a> проверим заказ в реестре после каждого из четырёх запусков. В <a href="patterns/report-workflow/">главе 18</a> пройдём от выбора периода до регистрации согласованной версии отчёта и сравним расходы при равном бюджете.</p>
-<p>У каждой главы есть данные и код для локального запуска. <a href="foreword/">Предисловие</a> связывает задачи книги, <a href="contents/">оглавление</a> ведёт к отдельным опытам, а <a href="concept/#choice-map">сопоставление близких паттернов</a> помогает выбрать, например, между уточнением запроса и подтверждением действия.</p>
-<p>Для маршрутизации и доработки ответа в англоязычной литературе встречаются термины <em>routing</em> и <em>evaluator–optimizer</em>. Схемы обоих разобраны в <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</p>
+<p>На пяти вопросах о резервных копиях <a href="patterns/baseline/" title="Глава 1">в главе 1</a> решите, когда достаточно справки. Дальше выберите знакомую задачу.</p>
+<p><strong>Разобрать запрос (главы 2–4).</strong> Где потерялась поправка к тиражу <a href="patterns/chain/" title="Глава 2">в цепочке шагов</a>? Почему <a href="patterns/routing/" title="Глава 3">поиск пропустил статью</a>? Стоит ли <a href="patterns/clarification/" title="Глава 4">уточнить даты</a> для отчёта «за прошлый период»?</p>
+<p><strong>Собрать данные (главы 5–7).</strong> Проверьте <a href="patterns/composite-tool/" title="Глава 5">знаменатель доли возвратов</a>, решите, <a href="patterns/planning/" title="Глава 6">на что потратить последнее чтение</a>, и сравните <a href="patterns/delegation/" title="Глава 7">одного агента с тремя исполнителями</a> на трёх журналах.</p>
+<p><strong>Обосновать вывод (главы 8–10).</strong> Посчитайте <a href="patterns/verification/" title="Глава 8">ошибки, внесённые при правке</a>. Найдите <a href="patterns/agent-loop/" title="Глава 9">таблицу после переименований</a> и подберите <a href="patterns/evidence-search/" title="Глава 10">ссылки на регламент и исключение</a>.</p>
+<p><strong>Сохранить оговорку клиента (главы 11–13).</strong> Проверьте, переживёт ли исключение <a href="patterns/context-management/" title="Глава 11">сжатие переписки</a>, не перейдёт ли разовая просьба <a href="patterns/cross-task-memory/" title="Глава 12">на следующий заказ</a> и кто получит поправку <a href="patterns/case-handoff/" title="Глава 13">при передаче обращения</a>.</p>
+<p><strong>Выполнить действие один раз (главы 14–15).</strong> Сверьте <a href="patterns/action-confirmation/" title="Глава 14">перенос брони с подтверждением</a>. После сбоя <a href="patterns/checkpoint-resume/" title="Глава 15">восстановите ход записи в каталог</a> и проверьте дубли.</p>
+<p><strong>Сравнить версии помощника (главы 16–18).</strong> Рассчитайте <a href="patterns/model-cascade/" title="Глава 16">стоимость верного разбора</a>, проверьте <a href="patterns/outcome-verification/" title="Глава 17">запись о заказе после каждого из четырёх запусков</a> и сравните <a href="patterns/report-workflow/" title="Глава 18">два способа подготовить отчёт при равном бюджете</a>.</p>
+<p><a href="foreword/">Предисловие</a> связывает задачи книги. <a href="concept/#choice-map">Сопоставление паттернов</a> поможет отличить, например, уточнение запроса от подтверждения действия.</p>
+<p>Схемы маршрутизации (<em>routing</em>) и доработки ответа (<em>evaluator–optimizer</em>) разобраны в <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</p>
 
 
 

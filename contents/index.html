@@ -430,17 +430,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sample Chapters
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -510,7 +499,7 @@
   <span class="md-ellipsis">
     
   
-    1. One Call as a Baseline
+    1. A single call as a baseline
   
 
     
@@ -538,7 +527,7 @@
   <span class="md-ellipsis">
     
   
-    2. Chaining Steps
+    2. A chain of steps
   
 
     
@@ -566,7 +555,7 @@
   <span class="md-ellipsis">
     
   
-    3. Request Routing
+    3. Request routing
   
 
     
@@ -594,7 +583,7 @@
   <span class="md-ellipsis">
     
   
-    4. Asking a Clarifying Question
+    4. Asking a clarifying question
   
 
     
@@ -622,7 +611,7 @@
   <span class="md-ellipsis">
     
   
-    5. Composite Tools
+    5. A composite tool
   
 
     
@@ -650,7 +639,7 @@
   <span class="md-ellipsis">
     
   
-    6. Planning and Execution
+    6. Planning and execution
   
 
     
@@ -678,7 +667,7 @@
   <span class="md-ellipsis">
     
   
-    7. Delegation and Parallel Work
+    7. Delegation and parallel work
   
 
     
@@ -706,7 +695,7 @@
   <span class="md-ellipsis">
     
   
-    8. Checking and Revising an Answer
+    8. Checking and revising an answer
   
 
     
@@ -734,7 +723,7 @@
   <span class="md-ellipsis">
     
   
-    9. The Agent Loop and Stop Conditions
+    9. The agent loop and stopping conditions
   
 
     
@@ -762,7 +751,7 @@
   <span class="md-ellipsis">
     
   
-    10. Finding Evidence and Citing Sources
+    10. Finding evidence and answering with citations
   
 
     
@@ -790,7 +779,7 @@
   <span class="md-ellipsis">
     
   
-    11. Working Context and History Compression
+    11. Working context and history compression
   
 
     
@@ -818,7 +807,7 @@
   <span class="md-ellipsis">
     
   
-    12. Memory Across Tasks
+    12. Memory across tasks
   
 
     
@@ -846,7 +835,7 @@
   <span class="md-ellipsis">
     
   
-    13. Consultation and Handoff
+    13. Consultation and task handoff
   
 
     
@@ -874,7 +863,7 @@
   <span class="md-ellipsis">
     
   
-    14. Proposing and Confirming an Action
+    14. Proposing and confirming an action
   
 
     
@@ -902,7 +891,7 @@
   <span class="md-ellipsis">
     
   
-    15. Checkpoints and Recovery
+    15. Checkpointing and resuming work
   
 
     
@@ -930,7 +919,7 @@
   <span class="md-ellipsis">
     
   
-    16. Model Cascades and Task Budgets
+    16. Model cascades and task budgets
   
 
     
@@ -958,7 +947,7 @@
   <span class="md-ellipsis">
     
   
-    17. Outcome Verification and Repeatability
+    17. Outcome verification and repeatability
   
 
     
@@ -986,7 +975,7 @@
   <span class="md-ellipsis">
     
   
-    18. Combining Patterns: From a Request to an Accepted Report
+    18. Combining patterns: from request to accepted report
   
 
     
@@ -1021,7 +1010,7 @@
   <span class="md-ellipsis">
     
   
-    Book Proposal
+    About the book
   
 
     
@@ -1115,17 +1104,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sample Chapters
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1143,47 +1121,68 @@
 
 
 
-<h1 id="_1">Preliminary Table of Contents</h1>
+<h1 id="_1">Table of contents</h1>
 <p><strong>AI Agent Design Patterns</strong></p>
-<p><a href="../foreword/">Foreword. From Architecture to the Next Decision</a>. The agent's permissions are known. Where should it spend its final attempt?</p>
-<p><a href="../">Introduction. Where Did That Answer Come From?</a> The assistant knows the backup retention policy. What else does it need before promising to restore a particular file? We use that question to define success in advance. <a href="../#one-page">One page of the backup log</a></p>
+<p><a href="../foreword/">Foreword. From Architecture to the Next Decision</a></p>
+<p><a href="../">Introduction. Where Did That Answer Come From?</a> · <a href="../#one-page">One page of the backup log</a></p>
+<p><a href="../#print-examples">How to run the examples from the print edition</a></p>
 <h2 id="i">I. From a Question to a Workflow</h2>
-<ol>
-<li><strong><a href="../patterns/baseline/">One Call as a Baseline</a>.</strong> Give a model a reference note and five backup questions. Mark which answers follow from the text and where information is missing. This provides a baseline for deciding whether to add search or another call. <a href="../patterns/baseline/#build-a-set">Build your own test set</a> · <a href="../patterns/baseline/#evidence-test">Check the evidence</a></li>
-<li><strong><a href="../patterns/chain/">Chaining Steps</a>.</strong> Compare a single model call with a chain that extracts fields, validates them, and drafts a reply to a print order. Follow the customer's corrections, return to an earlier version, and process a reply to a clarification. In the <a href="../patterns/chain/#chapter-exercise">final exercise</a>, decide which fields to recheck when the rules change while the order is waiting for a reply.</li>
-<li><strong><a href="../patterns/routing/">Request Routing</a>.</strong> A payment request contains the word “login.” Compare searching the entire help center, choosing one section, and falling back to full search when routing is ambiguous. Count the articles scored and trace where the instruction disappears. Compare <a href="../patterns/routing/#two-equal-tasks">one section, up to two, and the full help center</a> for two equally important tasks, then <a href="../patterns/routing/#whole-or-split-query">split the query within the same budget</a> and trace what happens to a shared constraint. Finally, <a href="../patterns/routing/#task-coverage">grade coverage by task</a>, including interchangeable articles. Given an incomplete result, <a href="../patterns/routing/#bounded-follow-up">decide whether to search again</a>. In the <a href="../patterns/routing/#routing-exercise">final exercise</a>, choose a route for a new compound request and check coverage for each task.</li>
-<li><strong><a href="../patterns/clarification/">Asking a Clarifying Question</a>.</strong> What does “the previous period” mean? Compare asking for dates with calculating under an explicit assumption. Count additional turns and recalculations, including what happens if the user never replies. Check how to proceed after a <a href="../patterns/clarification/#delayed-reply">late reply</a>, a <a href="../patterns/clarification/#explicit-dates">new date range</a>, a <a href="../patterns/clarification/#partial-dates">reply with one date</a>, or <a href="../patterns/clarification/#reversed-dates">conflicting dates</a>. In the <a href="../patterns/clarification/#chapter-exercise">final exercise</a>, compare what counts as an acceptable date range for a draft and for a report prepared for distribution.</li>
-</ol>
+<p><strong><a href="../patterns/baseline/">1. A single call as a baseline</a></strong> · <a aria-label="Chapter 1 examples (ZIP)" href="../patterns/baseline/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/chain/">2. A chain of steps</a></strong> · <a aria-label="Chapter 2 examples (ZIP)" href="../patterns/chain/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/routing/">3. Request routing</a></strong> · <a aria-label="Chapter 3 examples (ZIP)" href="../patterns/routing/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/clarification/">4. Asking a clarifying question</a></strong> · <a aria-label="Chapter 4 examples (ZIP)" href="../patterns/clarification/experiment.zip">ZIP</a></p>
+<details>
+<summary>Examples and exercises (1–4)</summary>
+<p><strong>Chapter 1</strong> · <a href="../patterns/baseline/#evidence-test">Checking the evidence</a> · <a href="../patterns/baseline/#build-a-set">Your own test set</a> · <a href="../patterns/baseline/#baseline-exercise">Exercise</a></p>
+<p><strong>Chapter 2</strong> · <a href="../patterns/chain/#late-correction">Late correction</a> · <a href="../patterns/chain/#previous-version">Restoring a version</a> · <a href="../patterns/chain/#restore-with-correction">New print run size</a> · <a href="../patterns/chain/#resume-after-clarification">Reply to a clarification</a> · <a href="../patterns/chain/#chapter-exercise">Exercise</a></p>
+<p><strong>Chapter 3</strong> · <a href="../patterns/routing/#two-equal-tasks">Two tasks</a> · <a href="../patterns/routing/#whole-or-split-query">Splitting the query</a> · <a href="../patterns/routing/#task-coverage">Task coverage</a> · <a href="../patterns/routing/#bounded-follow-up">Follow-up search</a> · <a href="../patterns/routing/#routing-exercise">Exercise</a></p>
+<p><strong>Chapter 4</strong> · <a href="../patterns/clarification/#delayed-reply">Late reply</a> · <a href="../patterns/clarification/#explicit-dates">Custom range</a> · <a href="../patterns/clarification/#partial-dates">One date</a> · <a href="../patterns/clarification/#reversed-dates">Conflicting dates</a> · <a href="../patterns/clarification/#chapter-exercise">Exercise</a></p>
+</details>
 <h2 id="ii">II. Dividing Work Between Code and Workers</h2>
-<ol start="5">
-<li><strong><a href="../patterns/composite-tool/">Composite Tools</a>.</strong> Calculate the return rate using separate calls or one function that brings together the definition, data, and units. Both yield 10% for February. A request for a channel breakdown tests the tool's contract. In the <a href="../patterns/composite-tool/#channel-aggregation">channel aggregation example</a>, compare the mean of the channel rates with the share of returns across all deliveries. Then check whether <a href="../patterns/composite-tool/#channel-coverage">the available channels</a> cover the total you want to report and whether rows from separate exports use the requested <a href="../patterns/composite-tool/#snapshot-alignment">snapshot date</a> and <a href="../patterns/composite-tool/#definition-versions">definition version</a>. Check how to <a href="../patterns/composite-tool/#duplicate-channel-rows">handle a repeated row</a> before adding the counts. In the <a href="../patterns/composite-tool/#chapter-exercise">final exercise</a>, apply all these checks to one batch of exports.</li>
-<li><strong><a href="../patterns/planning/">Planning and Execution</a>.</strong> Compare a fixed plan with one that changes after a source fails. <a href="../patterns/planning/#last-read">Decide whether to spend the last read</a> and how to <a href="../patterns/planning/#time-budget">use the time that remains</a>. <a href="../patterns/planning/#plan-update">Replan when the recovery estimate changes</a>. <a href="../patterns/planning/#sent-read">Count reads as soon as the requests are sent</a>. <a href="../patterns/planning/#planning-exercise">Choose what to do when a request is already in flight</a>. <a href="../patterns/planning/#old-reply">Reconcile a reply to the old request with a new export</a>.</li>
-<li><strong><a href="../patterns/delegation/">Delegation and Parallel Work</a>.</strong> Summarize three release logs. One worker reads them sequentially or in parallel. A third option assigns one worker to each log. At the same total budget, compare time and completeness, including a correction one log makes to another. <a href="../patterns/delegation/#late-correction">Compare an early digest with one that waits for the correction</a>. <a href="../patterns/delegation/#correction-priority">Resolve two corrections to the same entry by source priority</a>. <a href="../patterns/delegation/#explicit-correction">Follow a correction to the original recipients</a>. <a href="../patterns/delegation/#retry-delivery">Retry a failed delivery without duplicating it elsewhere</a>. <a href="../patterns/delegation/#delivery-status">Check delivery status when a receipt is missing</a>. <a href="../patterns/delegation/#same-key">Compare reusing a key with sending under a new key</a>. <a href="../patterns/delegation/#delivery-exercise">Try the final delivery exercise</a>.</li>
-<li><strong><a href="../patterns/verification/">Checking and Revising an Answer</a>.</strong> A summary confuses percentages with percentage points. Compare the draft, a deterministic recalculation, and one model revision. Use deliberately flawed revisions to check whether the grader catches a new unsupported explanation even when the numbers are correct. Then <a href="../patterns/verification/#evidence-for-explanation">test one conclusion under three evidence conditions</a> and <a href="../patterns/verification/#compound-explanation">compare full revisions with explanation-only edits</a> on a claim about a supplier. A <a href="../patterns/verification/#paired-revisions">paired run on six new drafts</a> counts the errors one model fixes, misses, and introduces under each policy. For drafts with errors in both figures and explanations, <a href="../patterns/verification/#recalculation-first">compare full revision with recalculation followed by a scoped edit</a>. When counts are missing or sources disagree, <a href="../patterns/verification/#reconcile-before-recalculation">compare recalculation under an assumption with a stop for reconciliation</a>. In the <a href="../patterns/verification/#chapter-exercise">final exercise</a>, choose what to recompute, what to send to the model, and which field to reconcile. <a href="../patterns/verification/#recalculation-results">Revision comparison table</a></li>
-</ol>
+<p><strong><a href="../patterns/composite-tool/">5. A composite tool</a></strong> · <a aria-label="Chapter 5 examples (ZIP)" href="../patterns/composite-tool/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/planning/">6. Planning and execution</a></strong> · <a aria-label="Chapter 6 examples (ZIP)" href="../patterns/planning/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/delegation/">7. Delegation and parallel work</a></strong> · <a aria-label="Chapter 7 examples (ZIP)" href="../patterns/delegation/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/verification/">8. Checking and revising an answer</a></strong> · <a aria-label="Chapter 8 examples (ZIP)" href="../patterns/verification/experiment.zip">ZIP</a></p>
+<details>
+<summary>Examples and exercises (5–8)</summary>
+<p><strong>Chapter 5</strong> · <a href="../patterns/composite-tool/#channel-aggregation">Rates by channel</a> · <a href="../patterns/composite-tool/#channel-coverage">Missing data</a> · <a href="../patterns/composite-tool/#snapshot-alignment">Snapshot dates</a> · <a href="../patterns/composite-tool/#definition-versions">Definition versions</a> · <a href="../patterns/composite-tool/#duplicate-channel-rows">Duplicate rows</a> · <a href="../patterns/composite-tool/#chapter-exercise">Exercise</a></p>
+<p><strong>Chapter 6</strong> · <a href="../patterns/planning/#last-read">Last read</a> · <a href="../patterns/planning/#time-budget">Time limit</a> · <a href="../patterns/planning/#plan-update">Revised deadline</a> · <a href="../patterns/planning/#sent-read">Request already sent</a> · <a href="../patterns/planning/#planning-exercise">Exercise</a> · <a href="../patterns/planning/#old-reply">Late response</a></p>
+<p><strong>Chapter 7</strong> · <a href="../patterns/delegation/#late-correction">Late correction</a> · <a href="../patterns/delegation/#correction-priority">Precedence</a> · <a href="../patterns/delegation/#explicit-correction">Sending a correction</a> · <a href="../patterns/delegation/#retry-delivery">Retrying delivery</a> · <a href="../patterns/delegation/#delivery-status">Lost receipt</a> · <a href="../patterns/delegation/#same-key">Idempotency key</a> · <a href="../patterns/delegation/#delivery-exercise">Exercise</a></p>
+<p><strong>Chapter 8</strong> · <a href="../patterns/verification/#evidence-for-explanation">Checking an explanation</a> · <a href="../patterns/verification/#compound-explanation">Two causes</a> · <a href="../patterns/verification/#paired-revisions">Paired revisions</a> · <a href="../patterns/verification/#recalculation-first">Recalculating before editing</a> · <a href="../patterns/verification/#recalculation-results">Revision results</a> · <a href="../patterns/verification/#reconcile-before-recalculation">Reconciling data</a> · <a href="../patterns/verification/#chapter-exercise">Exercise</a></p>
+</details>
 <h2 id="iii">III. Finding Information and Deciding What to Remember</h2>
-<ol start="9">
-<li><strong><a href="../patterns/agent-loop/">The Agent Loop and Stop Conditions</a>.</strong> A report cites a table that has been renamed several times. Compare fixed reads with an agent that uses the latest observation to choose a catalog lookup, a history read, or a stop. Add a cycle and check the source, repeated reads, and reason for stopping. <a href="../patterns/agent-loop/#versioned-catalog">Check repeated names across catalog versions</a>. <a href="../patterns/agent-loop/#missing-version">Compare stopping at an unversioned link with assuming the latest snapshot</a>. <a href="../patterns/agent-loop/#migration-version">Recover a missing version from the migration log</a>. <a href="../patterns/agent-loop/#superseded-migration">Check whether a later migration supersedes the earlier one</a>. <a href="../patterns/agent-loop/#paged-migration">Check whether the first page of the journal is enough</a>. <a href="../patterns/agent-loop/#progress">Compare a read limit with stopping when progress stalls</a>.</li>
-<li><strong><a href="../patterns/evidence-search/">Finding Evidence and Citing Sources</a>.</strong> Compare one-shot and follow-up search for a policy exception on the same read budget. <a href="../patterns/evidence-search/#effective-date">Choose the applicable version</a>, <a href="../patterns/evidence-search/#source-conflict">resolve conflicting sources</a>, <a href="../patterns/evidence-search/#claim-check">check each claim</a>, and <a href="../patterns/evidence-search/#last-read">choose how to spend the last read</a>. <a href="../patterns/evidence-search/#evidence-exercise">Exercise. Four reads for one reply</a>.</li>
-<li><strong><a href="../patterns/context-management/">Working Context and History Compression</a>.</strong> Compare the full conversation with a summary and selected excerpts. Give both compact versions <a href="../patterns/context-management/#char-budget">the same character budget</a>. <a href="../patterns/context-management/#c4-budget">Compare 256 and 264 characters in C4</a>. Then <a href="../patterns/context-management/#refresh-summary">update the summary when the customer withdraws an exception</a> and <a href="../patterns/context-management/#message-versions">detect an edit to an earlier message</a>. <a href="../patterns/context-management/#change-log">When is one reread enough?</a> <a href="../patterns/context-management/#item-history">How much memory does a per-item decision history cost?</a> <a href="../patterns/context-management/#context-exercise">Exercise. What should you save for the next edit?</a></li>
-<li><strong><a href="../patterns/cross-task-memory/">Memory Across Tasks</a>.</strong> Compare a standing preference with a one-order exception. <a href="../patterns/cross-task-memory/#preference-update">When should the customer cache be refreshed?</a> <a href="../patterns/cross-task-memory/#retroactive">Which file went out for N-131?</a> <a href="../patterns/cross-task-memory/#concurrent-updates">Two assistants update one profile</a>. <a href="../patterns/cross-task-memory/#forget-preference">Why did a forgotten default come back?</a> <a href="../patterns/cross-task-memory/#preference-scope">Whose format applies after a handoff?</a> <a href="../patterns/cross-task-memory/#memory-exercise">Exercise. Which setting should you forget?</a></li>
-</ol>
+<p><strong><a href="../patterns/agent-loop/">9. The agent loop and stopping conditions</a></strong> · <a aria-label="Chapter 9 examples (ZIP)" href="../patterns/agent-loop/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/evidence-search/">10. Finding evidence and answering with citations</a></strong> · <a aria-label="Chapter 10 examples (ZIP)" href="../patterns/evidence-search/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/context-management/">11. Working context and history compression</a></strong> · <a aria-label="Chapter 11 examples (ZIP)" href="../patterns/context-management/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/cross-task-memory/">12. Memory across tasks</a></strong> · <a aria-label="Chapter 12 examples (ZIP)" href="../patterns/cross-task-memory/experiment.zip">ZIP</a></p>
+<details>
+<summary>Examples and exercises (9–12)</summary>
+<p><strong>Chapter 9</strong> · <a href="../patterns/agent-loop/#versioned-catalog">Name and version</a> · <a href="../patterns/agent-loop/#missing-version">Missing version</a> · <a href="../patterns/agent-loop/#migration-version">Migration log</a> · <a href="../patterns/agent-loop/#superseded-migration">Superseded events</a> · <a href="../patterns/agent-loop/#paged-migration">Log pages</a> · <a href="../patterns/agent-loop/#loop-exercise">Exercise</a> · <a href="../patterns/agent-loop/#progress">Checking progress</a></p>
+<p><strong>Chapter 10</strong> · <a href="../patterns/evidence-search/#effective-date">Policy version</a> · <a href="../patterns/evidence-search/#source-conflict">Conflicting sources</a> · <a href="../patterns/evidence-search/#claim-check">Checking claims</a> · <a href="../patterns/evidence-search/#last-read">Last read</a> · <a href="../patterns/evidence-search/#evidence-exercise">Exercise</a></p>
+<p><strong>Chapter 11</strong> · <a href="../patterns/context-management/#char-budget">Character budget</a> · <a href="../patterns/context-management/#c4-budget">256 vs. 264 characters</a> · <a href="../patterns/context-management/#refresh-summary">Revoked exception</a> · <a href="../patterns/context-management/#message-versions">Message versions</a> · <a href="../patterns/context-management/#change-log">Change log</a> · <a href="../patterns/context-management/#item-history">Decision history</a> · <a href="../patterns/context-management/#context-exercise">Exercise</a></p>
+<p><strong>Chapter 12</strong> · <a href="../patterns/cross-task-memory/#preference-update">Preference change</a> · <a href="../patterns/cross-task-memory/#retroactive">Order N-131</a> · <a href="../patterns/cross-task-memory/#concurrent-updates">Concurrent edits</a> · <a href="../patterns/cross-task-memory/#forget-preference">Forgetting a rule</a> · <a href="../patterns/cross-task-memory/#preference-scope">Scope</a> · <a href="../patterns/cross-task-memory/#memory-exercise">Exercise</a></p>
+</details>
 <h2 id="iv">IV. Ownership, Approval, and Recovery</h2>
-<ol start="13">
-<li><strong><a href="../patterns/case-handoff/">Consultation and Handoff</a>.</strong> Compare consulting a specialist with handing over a disputed invoice. Track who receives the correction and who replies. <a href="../patterns/case-handoff/#reconsult">Stale findings</a> · <a href="../patterns/case-handoff/#ticket-journal">Event log for ОБ-73</a> · <a href="../patterns/case-handoff/#handoff-timeout">Handoff timeout</a> · <a href="../patterns/case-handoff/#return-to-support">Back to support</a> · <a href="../patterns/case-handoff/#attachment-access">Attachment access</a> · <a href="../patterns/case-handoff/#handoff-exercise">Final exercise</a></li>
-<li><strong><a href="../patterns/action-confirmation/">Proposing and Confirming an Action</a>.</strong> When may an assistant reschedule a booking? Compare “go ahead” with approval of a specific date. Check the log for consent, refusal and changed terms. <a href="../patterns/action-confirmation/#price-change">Fee changes</a> · <a href="../patterns/action-confirmation/#offer-expiry">Offer expiry</a> · <a href="../patterns/action-confirmation/#delegated-approval">A colleague’s authority</a> · <a href="../patterns/action-confirmation/#confirmation-exercise">Final exercise</a> · <a href="../patterns/action-confirmation/#double-click">Two clicks on one button</a></li>
-<li><strong><a href="../patterns/checkpoint-resume/">Checkpoints and Recovery</a>.</strong> A catalog write succeeds before the local completion marker is saved. Interrupt the worker there. Compare retrying from the local checkpoint with checking the operation ID in an external journal. Include a lagging journal and count duplicates and omissions after recovery. <a href="../patterns/checkpoint-resume/#journal-lag">When the journal lags</a> · <a href="../patterns/checkpoint-resume/#retry-claim">Who can send A2?</a> · <a href="../patterns/checkpoint-resume/#fencing-token">A late write from a former owner</a> · <a href="../patterns/checkpoint-resume/#fence-and-key">Fencing and idempotency</a> · <a href="../patterns/checkpoint-resume/#recovery-exercise">Final exercise</a></li>
-</ol>
+<p><strong><a href="../patterns/case-handoff/">13. Consultation and task handoff</a></strong> · <a aria-label="Chapter 13 examples (ZIP)" href="../patterns/case-handoff/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/action-confirmation/">14. Proposing and confirming an action</a></strong> · <a aria-label="Chapter 14 examples (ZIP)" href="../patterns/action-confirmation/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/checkpoint-resume/">15. Checkpointing and resuming work</a></strong> · <a aria-label="Chapter 15 examples (ZIP)" href="../patterns/checkpoint-resume/experiment.zip">ZIP</a></p>
+<details>
+<summary>Examples and exercises (13–15)</summary>
+<p><strong>Chapter 13</strong> · <a href="../patterns/case-handoff/#reconsult">Second consultation</a> · <a href="../patterns/case-handoff/#ticket-journal">Case log</a> · <a href="../patterns/case-handoff/#handoff-timeout">Handoff timeout</a> · <a href="../patterns/case-handoff/#return-to-support">Return to support</a> · <a href="../patterns/case-handoff/#attachment-access">Missing attachment</a> · <a href="../patterns/case-handoff/#handoff-exercise">Exercise</a></p>
+<p><strong>Chapter 14</strong> · <a href="../patterns/action-confirmation/#price-change">Price change</a> · <a href="../patterns/action-confirmation/#offer-expiry">Offer expiry</a> · <a href="../patterns/action-confirmation/#delegated-approval">Delegated authority</a> · <a href="../patterns/action-confirmation/#confirmation-exercise">Exercise</a> · <a href="../patterns/action-confirmation/#double-click">Double click</a></p>
+<p><strong>Chapter 15</strong> · <a href="../patterns/checkpoint-resume/#journal-lag">Log lag</a> · <a href="../patterns/checkpoint-resume/#retry-claim">Claiming a retry</a> · <a href="../patterns/checkpoint-resume/#fencing-token">Leases and fencing tokens</a> · <a href="../patterns/checkpoint-resume/#fence-and-key">Token and key</a> · <a href="../patterns/checkpoint-resume/#recovery-exercise">Exercise</a></p>
+</details>
 <h2 id="v">V. Choosing a Design That Pays Off</h2>
-<ol start="16">
-<li><strong><a href="../patterns/model-cascade/">Model Cascades and Task Budgets</a>.</strong> Compare a compact model, a more expensive model, and a cascade that escalates after a field check. Tune the rule on one set and test it on another. Identify a substantive error in a formally valid answer and calculate cost per correctly parsed request. <a href="../patterns/model-cascade/#consistency">Completeness and consistency</a> · <a href="../patterns/model-cascade/#escalation">Gains and losses from escalation</a> · <a href="../patterns/model-cascade/#request-mix">Changing the request mix</a> · <a href="../patterns/model-cascade/#queue-budget">Two escalations for five requests</a> · <a href="../patterns/model-cascade/#stream-budget">Reserving a call for later</a> · <a href="../patterns/model-cascade/#cascade-exercise">Final exercise</a></li>
-<li><strong><a href="../patterns/outcome-verification/">Outcome Verification and Repeatability</a>.</strong> The assistant says “Done.” Does the registry contain an order with the right quantity and date? Compare the reply, the presence of a new row and its contents across 12 attempts. Remove one save command and distinguish tasks that succeed at least once from those that succeed every time. <a href="../patterns/outcome-verification/#quantity">Row presence and quantity</a> · <a href="../patterns/outcome-verification/#unique-order">Two orders for one request</a> · <a href="../patterns/outcome-verification/#registry-changes">Changes to another customer’s order</a> · <a href="../patterns/outcome-verification/#operation-log">Who changed the row?</a> · <a href="../patterns/outcome-verification/#reliability">Scoring with an incomplete journal</a> · <a href="../patterns/outcome-verification/#final-exercise">Exercise. Choosing a version</a></li>
-<li><strong><a href="../patterns/report-workflow/">Combining Patterns: From a Request to an Accepted Report</a>.</strong> Build an assistant that clarifies the period, collects data, prepares a report, and saves the accepted version after a reviewer decides. Remove steps one at a time on development tasks, freeze the selected configuration, and compare it with a baseline on new tasks at the same budget. Verify numbers, evidence, acceptable partial results, and registry entries after a restart. <a href="../patterns/report-workflow/#revision">What to recompute after an amendment</a> · <a href="../patterns/report-workflow/#correction">How to correct a registered report</a> · <a href="../patterns/report-workflow/#writers">Two workers correct one report</a> · <a href="../patterns/report-workflow/#exports">Which export supersedes the other?</a> · <a href="../patterns/report-workflow/#final">Exercise. Shift handover</a> · <a href="../patterns/report-workflow/#receiving">Check a delivery against an order</a> · <a href="../patterns/report-workflow/#receiving-exercise">Two lots and one receipt</a></li>
-</ol>
-<h2 id="_2">Sample Chapters</h2>
-<p><strong><a href="../patterns/routing/">Chapter 3. Request Routing</a></strong> demonstrates the format through a missing search result. Trace what work the router saves and why the required article disappears.</p>
-<p><strong><a href="../patterns/verification/">Chapter 8. Checking and Revising an Answer</a></strong> shows the depth of the treatment. Recalculate a number, then determine which explanations the source table supports.</p>
-<p>All 18 draft chapters are available with code, datasets, and reproducible experiments.</p>
+<p><strong><a href="../patterns/model-cascade/">16. Model cascades and task budgets</a></strong> · <a aria-label="Chapter 16 examples (ZIP)" href="../patterns/model-cascade/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/outcome-verification/">17. Outcome verification and repeatability</a></strong> · <a aria-label="Chapter 17 examples (ZIP)" href="../patterns/outcome-verification/experiment.zip">ZIP</a></p>
+<p><strong><a href="../patterns/report-workflow/">18. Combining patterns: from request to accepted report</a></strong> · <a aria-label="Chapter 18 examples (ZIP)" href="../patterns/report-workflow/experiment.zip">ZIP</a></p>
+<details>
+<summary>Examples and exercises (16–18)</summary>
+<p><strong>Chapter 16</strong> · <a href="../patterns/model-cascade/#consistency">Field consistency</a> · <a href="../patterns/model-cascade/#escalation">Escalation trade-offs</a> · <a href="../patterns/model-cascade/#request-mix">Request mix</a> · <a href="../patterns/model-cascade/#queue-budget">Queue</a> · <a href="../patterns/model-cascade/#stream-budget">Budget reserve</a> · <a href="../patterns/model-cascade/#cascade-exercise">Exercise</a></p>
+<p><strong>Chapter 17</strong> · <a href="../patterns/outcome-verification/#quantity">Item quantity</a> · <a href="../patterns/outcome-verification/#unique-order">Duplicate orders</a> · <a href="../patterns/outcome-verification/#registry-changes">Side effects</a> · <a href="../patterns/outcome-verification/#operation-log">Operation log</a> · <a href="../patterns/outcome-verification/#reliability">Reliability</a> · <a href="../patterns/outcome-verification/#final-exercise">Exercise</a></p>
+<p><strong>Chapter 18</strong> · <a href="../patterns/report-workflow/#revision">Customer correction</a> · <a href="../patterns/report-workflow/#correction">Revised report</a> · <a href="../patterns/report-workflow/#writers">Concurrent updates</a> · <a href="../patterns/report-workflow/#exports">Conflicting exports</a> · <a href="../patterns/report-workflow/#final">Shift handoff exercise</a> · <a href="../patterns/report-workflow/#receiving">Delivery reconciliation</a> · <a href="../patterns/report-workflow/#receiving-exercise">Two shipments exercise</a></p>
+</details>
+<p><a href="../concept/#choice-map">Choosing between related patterns</a></p>
 
 
 

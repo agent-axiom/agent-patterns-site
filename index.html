@@ -421,6 +421,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#print-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to run the examples from the print edition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -527,7 +538,7 @@
   <span class="md-ellipsis">
     
   
-    1. One Call as a Baseline
+    1. A single call as a baseline
   
 
     
@@ -555,7 +566,7 @@
   <span class="md-ellipsis">
     
   
-    2. Chaining Steps
+    2. A chain of steps
   
 
     
@@ -583,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    3. Request Routing
+    3. Request routing
   
 
     
@@ -611,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    4. Asking a Clarifying Question
+    4. Asking a clarifying question
   
 
     
@@ -639,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    5. Composite Tools
+    5. A composite tool
   
 
     
@@ -667,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    6. Planning and Execution
+    6. Planning and execution
   
 
     
@@ -695,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    7. Delegation and Parallel Work
+    7. Delegation and parallel work
   
 
     
@@ -723,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    8. Checking and Revising an Answer
+    8. Checking and revising an answer
   
 
     
@@ -751,7 +762,7 @@
   <span class="md-ellipsis">
     
   
-    9. The Agent Loop and Stop Conditions
+    9. The agent loop and stopping conditions
   
 
     
@@ -779,7 +790,7 @@
   <span class="md-ellipsis">
     
   
-    10. Finding Evidence and Citing Sources
+    10. Finding evidence and answering with citations
   
 
     
@@ -807,7 +818,7 @@
   <span class="md-ellipsis">
     
   
-    11. Working Context and History Compression
+    11. Working context and history compression
   
 
     
@@ -835,7 +846,7 @@
   <span class="md-ellipsis">
     
   
-    12. Memory Across Tasks
+    12. Memory across tasks
   
 
     
@@ -863,7 +874,7 @@
   <span class="md-ellipsis">
     
   
-    13. Consultation and Handoff
+    13. Consultation and task handoff
   
 
     
@@ -891,7 +902,7 @@
   <span class="md-ellipsis">
     
   
-    14. Proposing and Confirming an Action
+    14. Proposing and confirming an action
   
 
     
@@ -919,7 +930,7 @@
   <span class="md-ellipsis">
     
   
-    15. Checkpoints and Recovery
+    15. Checkpointing and resuming work
   
 
     
@@ -947,7 +958,7 @@
   <span class="md-ellipsis">
     
   
-    16. Model Cascades and Task Budgets
+    16. Model cascades and task budgets
   
 
     
@@ -975,7 +986,7 @@
   <span class="md-ellipsis">
     
   
-    17. Outcome Verification and Repeatability
+    17. Outcome verification and repeatability
   
 
     
@@ -1003,7 +1014,7 @@
   <span class="md-ellipsis">
     
   
-    18. Combining Patterns: From a Request to an Accepted Report
+    18. Combining patterns: from request to accepted report
   
 
     
@@ -1038,7 +1049,7 @@
   <span class="md-ellipsis">
     
   
-    Book Proposal
+    About the book
   
 
     
@@ -1143,6 +1154,17 @@
     <span class="md-ellipsis">
       
         Five Studies on AI Agents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#print-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to run the examples from the print edition
       
     </span>
   </a>
@@ -1317,17 +1339,27 @@
 </ol>
 
 <p>The survey <em>Agent Harness Engineering: A Survey</em> by Junjie Li and colleagues suggested the timeline format. The questions and experiments were chosen for this book. <a href="https://picrew.github.io/LLM-Harness/main.pdf#page=4">Figure 2 from the survey</a> · <a href="assets/figures/patterns-research-timeline.pdf">Printable timeline (PDF, A5)</a> · <a href="assets/figures/research-timeline.svg">Timeline with links (SVG)</a> · <a download="research-timeline.excalidraw" href="assets/figures/research-timeline.excalidraw">Download the Excalidraw source</a></p>
+<h2 id="print-examples">How to run the examples from the print edition</h2>
+<ol>
+<li>Open the <a href="contents/">table of contents</a> at <code>agent-patterns.kosarevsky.dev/contents/</code>.</li>
+<li>Find the chapter number. The title opens the chapter. The <strong>ZIP</strong> link next to it downloads the code and data. Extract each archive into its own folder so files with the same name from different chapters stay separate.</li>
+<li>Open a terminal in that folder and run the command in the book. To look up a command, expand “Examples and exercises” at the end of the relevant part in the table of contents and select the example.</li>
+</ol>
+<p>For a quick check, download the <a href="patterns/baseline/experiment.zip">Chapter 1 archive</a>. In the folder containing <code>baseline.py</code>, run this command with Python 3.12.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
+</code></pre></div>
+<p>On Windows with the <code>py</code> launcher, use <code>py -3.12 baseline.py</code>. Look for <code>Пройдено 5/5</code> (“5/5 passed”) on the last line. All five saved responses passed the check. The script runs offline without an API key.</p>
 <h2 id="_2">Where to Start</h2>
-<p>Start with <a href="patterns/baseline/">a single model call in Chapter 1</a>. Five questions about backups show when one help page is enough and when you need another source. From there, read in order or choose a task you recognize.</p>
-<p><strong>Understand a request.</strong> If a change to a print run gets lost in a customer email, follow the quantity <a href="patterns/chain/">through the steps in Chapter 2</a>. If search misses the right article, check <a href="patterns/routing/">how Chapter 3 routes the query</a>. For a report covering “the previous period,” <a href="patterns/clarification/">Chapter 4</a> explores when to ask for dates.</p>
-<p><strong>Collect data.</strong> In <a href="patterns/composite-tool/">Chapter 5</a> we'll put the return rate calculation in one tool and check its denominator. In <a href="patterns/planning/">Chapter 6</a> we'll spend the last read on a retry or an archive lookup. In <a href="patterns/delegation/">Chapter 7</a> we'll compare one agent reading three logs in parallel with three workers sharing the task.</p>
-<p><strong>Support a conclusion.</strong> In <a href="patterns/verification/">Chapter 8</a> we'll count the errors an editor fixes and those it introduces. If a report uses an old table name, <a href="patterns/agent-loop/">Chapter 9</a> helps you decide when to stop following renames. When an exception in an appendix changes a rule, <a href="patterns/evidence-search/">Chapter 10</a> shows which citations the answer needs.</p>
-<p><strong>Preserve a customer's instructions.</strong> In <a href="patterns/context-management/">Chapter 11</a> we'll see whether an exception survives a conversation summary. <a href="patterns/cross-task-memory/">Chapter 12</a> tests whether a one-time request carries over to the next order. In <a href="patterns/case-handoff/">Chapter 13</a> we'll trace a correction that arrives during a handoff to a specialist.</p>
-<p><strong>Carry out an action once.</strong> If a customer changes a booking date, compare the confirmation with the recorded change in <a href="patterns/action-confirmation/">Chapter 14</a>. If a crash leaves a write uncertain, reconstruct the operation and check for duplicates in <a href="patterns/checkpoint-resume/">Chapter 15</a>.</p>
-<p><strong>Compare two versions of an assistant.</strong> In <a href="patterns/model-cascade/">Chapter 16</a> we'll calculate the cost per correctly parsed request. In <a href="patterns/outcome-verification/">Chapter 17</a> we'll check the order registry after each of four attempts. <a href="patterns/report-workflow/">Chapter 18</a> follows a report from choosing a date range to registering the approved version and compares costs under equal budgets.</p>
-<p>Each chapter includes data and code you can run locally. The <a href="foreword/">foreword</a> connects the tasks, the <a href="contents/">table of contents</a> links to individual experiments, and the <a href="concept/#choice-map">pattern comparison</a> helps you choose between similar decisions, such as clarifying a request and confirming an action.</p>
-<p>The two patterns for routing and revising answers are commonly described as <em>routing</em> and <em>evaluator–optimizer</em>. Both are illustrated in <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</p>
-<p>The English edition retains the historical inputs and outputs in the runnable archives so the same comparisons can be reproduced. Some archive fixtures, source excerpts, and replay traces remain in their original Russian. The chapters explain their data and results in English.</p>
+<p>Use <a href="patterns/baseline/" title="Chapter 1">five backup questions in Chapter 1</a> to decide when a help page is enough. Then pick a task you recognize.</p>
+<p><strong>Understand a request (Chapters 2–4).</strong> Where did the revised print run size get lost <a href="patterns/chain/" title="Chapter 2">in the chain</a>? Why did <a href="patterns/routing/" title="Chapter 3">search miss an article</a>? Should you <a href="patterns/clarification/" title="Chapter 4">ask for dates</a> for a report covering “the previous period”?</p>
+<p><strong>Collect data (Chapters 5–7).</strong> Check <a href="patterns/composite-tool/" title="Chapter 5">the denominator of a return rate</a>, decide <a href="patterns/planning/" title="Chapter 6">how to spend the last read</a>, and compare <a href="patterns/delegation/" title="Chapter 7">one agent with three workers</a> reading three release logs.</p>
+<p><strong>Support a conclusion (Chapters 8–10).</strong> Count <a href="patterns/verification/" title="Chapter 8">errors introduced during editing</a>. Trace <a href="patterns/agent-loop/" title="Chapter 9">a table through a series of renames</a> and choose <a href="patterns/evidence-search/" title="Chapter 10">citations for a policy and its exception</a>.</p>
+<p><strong>Preserve a customer's instructions (Chapters 11–13).</strong> Does an exception survive <a href="patterns/context-management/" title="Chapter 11">a conversation summary</a>? Does a one-time request carry over to <a href="patterns/cross-task-memory/" title="Chapter 12">the next order</a>? Who receives a correction <a href="patterns/case-handoff/" title="Chapter 13">during a handoff</a>?</p>
+<p><strong>Carry out an action once (Chapters 14–15).</strong> Match <a href="patterns/action-confirmation/" title="Chapter 14">a booking change to its confirmation</a>. After a crash, <a href="patterns/checkpoint-resume/" title="Chapter 15">reconstruct a catalog write</a> and check for duplicates.</p>
+<p><strong>Compare versions of an assistant (Chapters 16–18).</strong> Calculate <a href="patterns/model-cascade/" title="Chapter 16">the cost per correctly parsed request</a>, check <a href="patterns/outcome-verification/" title="Chapter 17">the order registry after each of four runs</a>, and compare <a href="patterns/report-workflow/" title="Chapter 18">two ways of producing a report on equal budgets</a>.</p>
+<p>The <a href="foreword/">foreword</a> connects the tasks. The <a href="concept/#choice-map">pattern comparison</a> shows, for instance, how clarifying a request differs from confirming an action.</p>
+<p><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> illustrates the <em>routing</em> and <em>evaluator–optimizer</em> patterns used for search and revision.</p>
+<p>Some inputs and recorded responses in the archives are in Russian. Both editions use the same data so you can reproduce the results. The English chapters explain the inputs and outputs.</p>
 
 
 
