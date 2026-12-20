@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which tools can the agent see? · K1–K5</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script type="module" src="catalog.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#tool-catalog">← Chapter 5. A composite tool</a>
+    <a href="experiment.zip">Download the example (ZIP)</a></nav>
+  <h1>Which tools can the agent see?</h1>
+  <p>Of the orders delivered in February, 10 of 100 were returned. Of those placed in February, 5 of 125 were returned. The report defaults to delivery month.</p>
+  <noscript>Enable JavaScript or run catalog.py from the archive.</noscript>
+  <fieldset disabled>
+    <legend>Settings</legend>
+    <label>Request
+      <select id="case">
+        <option value="K1">K1 · Rate by delivery</option>
+        <option value="K2">K2 · Rate for orders</option>
+        <option value="K3">K3 · Rate by placement</option>
+        <option value="K4" selected>K4 · Delivered orders</option>
+        <option value="K5">K5 · Return count</option>
+      </select>
+    </label>
+    <label>Search limit
+      <select id="k"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label class="rule"><input type="checkbox" id="rule">Apply delivery default when the basis is missing</label>
+  </fieldset>
+  <blockquote id="question"></blockquote>
+  <p>Query tags · <code id="terms"></code></p>
+  <p>Search awards one point per matching tag. Ties follow catalog order. The agent takes the first card matching the requested output and any specified date basis. If none qualifies, it stops.</p>
+  <details>
+    <summary>Inspect catalog tags</summary>
+    <dl id="catalog"></dl>
+  </details>
+  <button id="reveal" type="button" aria-controls="results" aria-expanded="false" disabled>Compare all three</button>
+  <p id="error" role="alert"></p>
+  <section id="results" aria-live="polite" hidden>
+    <h2 id="reference"></h2>
+    <div class="grid" id="panels"></div>
+    <h2>All five requests</h2>
+    <div id="totals" class="grid"></div>
+    <p>Each request allows two calls. Search costs one call and calculation costs one. A stop skips calculation. Cards count each time they appear.</p>
+    <p>Run the comparison · <code id="command"></code></p>
+  </section>
+  <footer>These results come from the program using pre-parsed queries. No model calls. <a href="catalog.py">catalog.py</a></footer>
+</main>
+</body>
+</html>

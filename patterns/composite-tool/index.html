@@ -619,6 +619,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which tools can the agent see?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-aggregation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1190,6 +1201,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which tools can the agent see?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-aggregation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1419,6 +1441,78 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
+<h2 id="tool-catalog">Which tools can the agent see?</h2>
+<p>“What if we group orders by the month they were placed?” In M1, customers returned 10 of the 100 orders delivered in February. The export doesn't tell us how many of those orders were placed in January. For this experiment, add a separate summary. Of 125 orders placed in February, five had been returned by the same May 15 cutoff. That's <strong>4%</strong>. Dividing the original 10 by 125 would still mix two populations.</p>
+<p>Each function has a card with a name and tags. The first two functions return a percentage (<code>rate</code>), the next two return the number of orders with a return (<code>count</code>). In each pair, the first groups orders by placement month (<code>placed</code>), the second by delivery month (<code>delivered</code>). The report defaults to delivery month. First, see what happens if the code omits that rule.</p>
+<p><strong>Try K4 first.</strong> “What share of orders delivered in February were returned?” Search receives the tags <code>returns</code>, <code>rate</code>, <code>delivered</code> and <code>orders</code>. Each matching tag earns one point. Ties preserve catalog order.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Catalog tags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placed_rate</code></td>
+<td>returns, rate, placed, orders</td>
+</tr>
+<tr>
+<td><code>delivered_rate</code></td>
+<td>returns, rate, delivered</td>
+</tr>
+</tbody>
+</table>
+<p>The two counters use <code>count</code> in place of <code>rate</code>. If search can return just one card, which will it show? Can you answer the question with it?</p>
+<p><a href="catalog.html">Try the comparison in your browser</a> · <a href="catalog.py">Code</a> · <a href="experiment.zip">Chapter archive</a></p>
+<p>Run the first command in the extracted folder. Increase the search limit to two cards for K4. Consider K2 before running the third command.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py
+python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K4<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>catalog.py<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span><span class="w"> </span>--default-delivery
+</code></pre></div>
+<p>Compare three menus. The full catalog shows all four functions. Dynamic search shows the top <code>k</code> cards ranked by tag matches. The specialized set always shows the two delivery tools. The inputs are parsed in advance. A single rule stands in for a model. Take the first visible function of the right kind that respects the user's choice of placement or delivery month, if specified. Stop if none qualifies. Each request allows two external calls. Search costs one call and the calculation costs one. Showing a fixed menu costs no calls. We exclude reads inside a composite tool.</p>
+<details>
+<summary>Check K4 and the first run</summary>
+<p>In K4 both rate functions score three points. Only the placement tools carry the <code>orders</code> tag. Search returns <code>placed_rate</code> first. It cannot answer a delivery question. With <code>--k 2</code> the agent sees the second card as well, selects <code>delivered_rate</code> and gets 10%.</p>
+<p>K1 asks for the return rate by delivery month. K5 asks how many orders from those deliveries were returned. Both answers contain the number 10. That's why we check the function, value and unit. K3 needs the 4% rate by placement month. The specialized set leaves that request unanswered.</p>
+<table>
+<thead>
+<tr>
+<th>Five requests</th>
+<th style="text-align: right;">Required tool visible</th>
+<th style="text-align: right;">Correct answers</th>
+<th style="text-align: right;">Cards shown</th>
+<th style="text-align: right;">Calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full catalog</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Search for one card</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Delivery only</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>What would you fix in K2?</strong> “What's the return rate for February orders?” The tags are <code>returns</code>, <code>rate</code> and <code>orders</code>. Both rate functions are visible in the full catalog. The agent picks the first and reports 4%. Search with one card never shows <code>delivered_rate</code>. With two cards it does, but the agent still picks the first. The <code>--default-delivery</code> flag supplies the missing basis while preserving the customer's explicit choice in K3.</p>
+<p>In the third run the full catalog and search both answer all five questions correctly. The specialized set still scores four because it lacks the tool for K3. Search cuts the number of cards shown from 20 to 10 but doubles the calls from 5 to 10. We count each card once per appearance regardless of length. For your own model, measure the token cost of the descriptions and the latency of search.</p>
+<p><strong>Try it.</strong> Drop <code>--k 2</code> but keep the delivery default. Why does search now stop in K2 instead of returning 4%? If the required tool never appeared, check its tags and the search limit. If it was visible, start with the selection rule.</p>
 <h2 id="channel-aggregation">Calculating the overall rate from a channel breakdown</h2>
 <p>The manager asks for the return rate by channel and wants an “All channels” row in the same report. Use the February breakdown from M2. Customers returned 4 of 80 delivered website orders and 6 of 20 delivered marketplace orders. Both rows use the same delivery month, cutoff date, and metric definition.</p>
 <ol>

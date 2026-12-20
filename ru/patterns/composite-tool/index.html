@@ -619,6 +619,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие инструменты увидит агент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-aggregation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1190,6 +1201,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие инструменты увидит агент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#channel-aggregation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1419,6 +1441,78 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
+<h2 id="tool-catalog">Какие инструменты увидит агент</h2>
+<p>«А если считать по месяцу оформления?» В M1 мы знаем, что из 100 февральских доставок вернули 10. Сколько из этих заказов оформили ещё в январе, в выгрузке не сказано. Для нового опыта добавим отдельную сводку. Из 125 заказов, оформленных в феврале, к тому же 15 мая вернули 5. Получаем <strong>4 %</strong>. Делить прежние 10 на 125 по-прежнему нельзя.</p>
+<p>У каждой функции есть карточка с именем и метками. Первые две функции возвращают долю (<code>rate</code>), следующие две — число заказов с возвратом (<code>count</code>). В каждой паре первой идёт функция по месяцу оформления (<code>placed</code>), второй — по месяцу доставки (<code>delivered</code>). В отчёте по умолчанию принят месяц доставки. Сначала проверим, что случится, если забыть это правило в коде.</p>
+<p><strong>Сначала решите K4.</strong> «Какую долю заказов, доставленных в феврале, вернули?» Поиск получил метки <code>returns</code>, <code>rate</code>, <code>delivered</code> и <code>orders</code>. Он начисляет балл за каждое совпадение, при равенстве сохраняет порядок каталога.</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Метки в каталоге</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placed_rate</code></td>
+<td>returns, rate, placed, orders</td>
+</tr>
+<tr>
+<td><code>delivered_rate</code></td>
+<td>returns, rate, delivered</td>
+</tr>
+</tbody>
+</table>
+<p>У двух счётчиков вместо <code>rate</code> стоит <code>count</code>. Какую карточку вернёт поиск, если показать можно только одну? Хватит ли её для ответа?</p>
+<p><a href="catalog.html">Проверить выбор в браузере</a> · <a href="catalog.py">Код</a> · <a href="experiment.zip">Архив главы</a></p>
+<p>В распакованной папке выполните первую команду. Для K4 увеличьте число карточек до двух. Перед третьим запуском разберите K2.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py
+python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K4<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>catalog.py<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span><span class="w"> </span>--default-delivery
+</code></pre></div>
+<p>Сравним три варианта. В полном каталоге видны все четыре функции. Динамический поиск показывает первые <code>k</code> карточек по числу совпадений. В специализированном наборе всегда две функции по месяцу доставки. Запросы разобраны заранее. Вместо модели работает одно правило. Берём первую видимую функцию нужного вида, учитывая месяц оформления или доставки, если пользователь указал, по какой дате считать. Нет подходящей функции — останавливаемся. Лимит — два вызова на запрос. Поиск и расчёт стоят по одному вызову, показ готового набора бесплатен. Внутренние чтения составной функции не считаем.</p>
+<details>
+<summary>Сверить K4 и результаты первого запуска</summary>
+<p>В K4 обе функции расчёта доли набрали по три балла. Кроме <code>returns</code> и <code>rate</code>, у первой совпала метка <code>orders</code>, у второй — <code>delivered</code>. При одной карточке агент остановился, так как клиент явно указал доставку. При <code>--k 2</code> выбрал <code>delivered_rate</code> и получил 10 %.</p>
+<p>«Цель видна» означает, что нужная функция была в списке. В K1 спросили долю по доставкам, в K5 — число возвращённых заказов из тех же доставок. В обоих ответах стоит 10. Поэтому проверяем функцию, значение и единицу. В K3 нужны 4 % по оформлению. Узкий набор оставил этот запрос без ответа.</p>
+<table>
+<thead>
+<tr>
+<th>За пять запросов</th>
+<th style="text-align: right;">Цель видна</th>
+<th style="text-align: right;">Верно</th>
+<th style="text-align: right;">Карточки</th>
+<th style="text-align: right;">Вызовы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Полный каталог</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Поиск одной карточки</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Только доставки</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>Что исправить в K2?</strong> «Какова доля возвратов по заказам за февраль?» Метки — <code>returns</code>, <code>rate</code>, <code>orders</code>. В полном каталоге обе функции видны. Агент берёт первую и сообщает 4 %. При одной карточке поиск вообще не показал <code>delivered_rate</code>. При двух показал, но агент снова взял первую. С флагом <code>--default-delivery</code> агент считает по месяцу доставки, если клиент не указал, какую дату взять. Явный выбор в K3 сохраняется.</p>
+<p>В третьем запуске полный каталог и поиск дают пять верных ответов. У набора для доставок остаются четыре — функции для K3 в нём нет. Поиск сократил число показанных карточек с 20 до 10, но увеличил число вызовов с 5 до 10. Карточки здесь одинаково учитываются независимо от длины. Для оценки затрат на своей модели измерьте объём описаний в токенах и задержку поиска.</p>
+<p><strong>Проверьте себя.</strong> Уберите <code>--k 2</code>, оставив правило по умолчанию. Почему в K2 вместо 4 % теперь остановка? Если нужная функция не попала в список, проверьте метки и глубину поиска. Если попала, начните с правила выбора.</p>
 <h2 id="channel-aggregation">Как получить общий итог из разбивки по каналам</h2>
 <p>Руководитель просит показать долю возвратов по каждому каналу и добавить строку «Все каналы» в тот же отчёт. Возьмём февральскую разбивку из M2. На сайте вернули 4 из 80 доставленных заказов, на маркетплейсе — 6 из 20. Месяц доставки, дата среза и определение показателя у обеих строк одинаковы.</p>
 <ol>

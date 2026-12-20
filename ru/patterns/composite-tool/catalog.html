@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Какие инструменты увидит агент? · K1–K5</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script type="module" src="catalog.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#tool-catalog">← Глава 5. Составной инструмент</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a></nav>
+  <h1>Какие инструменты увидит агент?</h1>
+  <p>Из февральских доставок вернули 10 заказов из 100. Из февральских оформлений — 5 из 125. Если дата не уточнена, в отчёте принято считать по месяцу доставки.</p>
+  <noscript>Включите JavaScript или запустите catalog.py из архива.</noscript>
+  <fieldset disabled>
+    <legend>Условия опыта</legend>
+    <label>Запрос
+      <select id="case">
+        <option value="K1">K1 · Доля по доставкам</option>
+        <option value="K2">K2 · Доля по заказам</option>
+        <option value="K3">K3 · Доля по оформлению</option>
+        <option value="K4" selected>K4 · Доставленные заказы</option>
+        <option value="K5">K5 · Число возвратов</option>
+      </select>
+    </label>
+    <label>Карточек в поиске
+      <select id="k"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label class="rule"><input type="checkbox" id="rule">Если дата не уточнена, выбирать месяц доставки</label>
+  </fieldset>
+  <blockquote id="question"></blockquote>
+  <p>Метки запроса · <code id="terms"></code></p>
+  <p>Поиск даёт балл за каждое совпадение. При равенстве побеждает та карточка, которая выше в каталоге. Агент берёт первую подходящую по виду ответа и указанной дате. Если такой нет, он останавливается.</p>
+  <details>
+    <summary>Проверить метки каталога</summary>
+    <dl id="catalog"></dl>
+  </details>
+  <button id="reveal" type="button" aria-controls="results" aria-expanded="false" disabled>Сравнить три варианта</button>
+  <p id="error" role="alert"></p>
+  <section id="results" aria-live="polite" hidden>
+    <h2 id="reference"></h2>
+    <div class="grid" id="panels"></div>
+    <h2>Итог по пяти запросам</h2>
+    <div id="totals" class="grid"></div>
+    <p>Лимит — два вызова на запрос. Один поиск и один расчёт стоят по вызову. При остановке расчёт не выполняется. Карточки считаются при каждом показе.</p>
+    <p>Сравнение в терминале · <code id="command"></code></p>
+  </section>
+  <footer>Здесь показаны результаты программы на заранее разобранных запросах. Вызовов модели нет. <a href="catalog.py">catalog.py</a></footer>
+</main>
+</body>
+</html>
