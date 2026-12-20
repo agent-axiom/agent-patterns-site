@@ -580,6 +580,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reference-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Write the reference answers in expected.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#step-4-test-an-answer-youre-tempted-to-accept" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1291,6 +1302,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reference-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Write the reference answers in expected.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#step-4-test-an-answer-youre-tempted-to-accept" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1423,7 +1445,7 @@
 <p><a href="experiment.zip">Download the example archive</a>, extract it, and open a terminal in the resulting directory. The first run uses Python 3.12 and its standard library.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
-<p>The script loads five recorded answers and checks each against its reference. The answers were collected in Codex on December 4, 2026. Each question and guide was a separate task in a fresh context. The assistant received no references, other questions' history, or evaluation results. We kept the first response to each task. The record doesn't specify the model version or generation settings. <a href="recorded.json">Recorded answers</a> · <a href="baseline.py">Example code</a></p>
+<p>This command checks five saved answers against their references. <strong>It makes no model calls.</strong> On December 4, 2026, we gave Codex five separate tasks, each with one question and the same guide. We started each task with a fresh context and kept the first reply. The model saw neither the reference answers nor the scores. The recording omits the model version and generation settings. <a href="recorded.json">Recorded answers</a> · <a href="baseline.py">Example code</a></p>
 <table>
 <thead>
 <tr>
@@ -1448,14 +1470,14 @@
 </table>
 <p>Why look at the first two rows? An assistant that says “not enough information” to every question would pass Q4 and Q5. If we tested only those requests, it would get a perfect score without being able to state a retention period. On these five cases, the value of the direct call comes from doing two things well. It answers where the guide provides a basis and stops where the basis is missing.</p>
 <h2 id="_4">Get a new answer</h2>
-<p>Inspect the message the model receives for the fifth case.</p>
+<p>Inspect the text the model would receive for Q5. The <code>--prompt</code> option only prints the prompt.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--prompt<span class="w"> </span>Q5
 </code></pre></div>
 <p>You can paste the complete text into a new chat and see whether the model promises recovery. To generate all five answers again, the example supports a local Ollama instance. If the service is running and a model is already installed, replace <code>MODEL_NAME</code> with its name from the first column of <code>ollama list</code>.</p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
 python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>my-run.json
 </code></pre></div>
-<p>This makes five independent requests. Only the question changes between them. The outgoing data is visible in the code. The POST body includes the model name, the populated prompt, and the format settings.</p>
+<p>With <code>--model</code>, the script sends <strong>five requests to Ollama, one per question</strong>. Only the question in the prompt changes between POST requests.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
     <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
@@ -1463,7 +1485,7 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
     <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"json"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The reference value and paragraph numbers stay with the evaluator. The model has one attempt. An unmatched bracket counts as a miss even if the answer contains the right number. The report shows which questions produce different answers. An unavailable service is recorded as a request error. To compare two models, keep the guide, the questions, and the acceptance criteria the same. <a href="https://docs.ollama.com/api/generate">Ollama's local generation endpoint</a></p>
+<p>The model gets one attempt per question. The evaluator keeps the reference answers. An unmatched bracket in a reply costs a point even if the number is right. If the request fails in transit or the API returns an error, the report records <code>transport_error</code> or <code>service_error</code>. Either failure takes precedence over incorrect answers and gives exit code <code>3</code>. To compare models, keep the guide, questions and scoring rules fixed. <a href="https://docs.ollama.com/api/generate">Ollama's local generation endpoint</a></p>
 <h2 id="_5">Check that the evaluator catches an unsupported promise</h2>
 <p>Let's introduce one deliberate error. Save this short script as <code>make_candidate.py</code> in the same directory. It copies the answers from the archive and replaces one with a confident claim that the file was backed up. For evidence it cites the paragraph containing the correct retention period. The string <code>"да"</code> means “yes.”</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -1476,7 +1498,8 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>make_candidate.py
 python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<span class="w"> </span>candidate.json
 </code></pre></div>
-<p>Now <strong>4 out of 5</strong> pass. Open both versions of Q5. The second version has an answer and a citation, and both look plausible. Paragraph 2 really exists. The error appears when you check it against the question. A rule about the plan's retention period doesn't establish that the specific file is available.</p>
+<p>Now <strong>4 out of 5</strong> pass. The new answer to Q5 cites paragraph 2. That paragraph gives the Pro retention period. It cannot tell us whether a backup of this particular file still exists.</p>
+<p>When checking saved replies, <code>baseline.py</code> returns <code>0</code> if all pass and <code>1</code> if any fail. <strong>Expect exit code <code>1</code> here.</strong> In Bash or Zsh, run <code>echo $?</code> immediately after the command to check the code. If <code>candidate.json</code> were missing the Q5 key entirely, <code>baseline.py</code> would stop before scoring with code <code>2</code>.</p>
 <h2 id="evidence-test">The number is right. Would you send the answer?</h2>
 <p>You're on support duty. A colleague has left two replies for review.</p>
 <blockquote>
@@ -1667,10 +1690,12 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="w">  </span><span class="nt">"D2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"How many days longer does a standard workspace retain a backup than a test workspace on Pro?"</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Before opening the solution, write an expression with two numbers for each question. Label each number with its source paragraph. Which paragraph should stay the same? Which must change? If you have a colleague available, ask them to solve both questions using only the guide, without seeing your notes.</p>
+<h3 id="reference-answers">Step 3. Write the reference answers in expected.json</h3>
+<p>Write out the subtraction for D1 and D2. Identify the paragraph behind each number. Which paragraph applies to both questions? Which one changes with the plan?</p>
+<p>Add two entries to <code>my-cases/expected.json</code> following the first six. Set <code>status</code>, write the result as a string in <code>value</code>, list the paragraph IDs in <code>evidence</code> and show the calculation in <code>why</code>. Save the file before looking at the replies in step 4.</p>
 <details>
-<summary>Step 3. Compare your reference answers and add them to expected.json</summary>
-<p>On Basic the difference is 7 − 2 = 5 days. On Pro it's 30 − 2 = 28 days. Both calculations take the 2 from paragraph 3. The wording of that paragraph tells you why it stays the same on both plans.</p>
+<summary>Check the calculations and citations for D1 and D2</summary>
+<p>The difference is 7 − 2 = 5 days on Basic and 30 − 2 = 28 days on Pro. Both calculations take the two days from paragraph 3. Test workspaces have the same retention period on every plan.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"D1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"known"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span>
@@ -1684,7 +1709,7 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The <code>why</code> field is for the person who will reopen the test in a month after the guide changes. It documents how to reconstruct the calculation. The evaluator requires a nonempty explanation but cannot check the reasoning behind it. If two authors cite different sources, settle the disagreement before viewing any replies.</p>
+<p>The evaluator requires a nonempty <code>why</code> field but cannot check the subtraction. If you and a colleague cited different paragraphs, settle the disagreement using the guide before looking at the replies.</p>
 </details>
 <h3 id="step-4-test-an-answer-youre-tempted-to-accept">Step 4. Test an answer you're tempted to accept</h3>
 <p>Keep the first six entries in <code>answers.json</code>. Add two more. Suppose a support engineer has already checked both numbers on a calculator.</p>
@@ -1697,11 +1722,11 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
 </code></pre></div>
+<p>Here exit code <code>0</code> means that <code>casebook.py</code> finished the comparison. Check <code>strict</code> to see how many replies passed the full check. For code <code>2</code>, check the input files. For example, <code>answers.json: missing=['D2']</code> means that the D2 entry is absent. An explicit <code>insufficient</code> reply counts toward the total.</p>
 <details>
 <summary>Review D1 and D2 and correct one mistake at a time</summary>
 <p>The program prints <code>value=8/8  strict=5/8</code>. D1 lists the paragraphs in reverse order. All the information for the subtraction is present, so it passes. D2 copied D1's citations. Those paragraphs give 5 even though the reply says 28. In <code>result.json</code> compare <code>results.D2.answer</code> with <code>results.D2.expected</code>.</p>
 <p>Change only the first citation for D2 from <code>"1"</code> to <code>"2"</code>. Run the first command again. Expect 8/8 and 6/8. If you already have 8/8 in both columns, see whether you fixed A2 and B1 earlier. Now fix them too. Both checks should accept all eight replies.</p>
-<p>If the diagnostic says <code>missing=['D2']</code>, check which file it names before the list. A missing reply and an explicit abstention have different meanings. A missing reply stops the comparison with exit code 2. An abstention counts toward the denominator. A completed comparison exits with code 0 even when it finds deliberate mistakes. The <code>strict</code> field gives the number that passed.</p>
 </details>
 <h2 id="baseline-exercise">Exercise. What will your next question test?</h2>
 <p>Another ticket arrives.</p>
@@ -1718,7 +1743,7 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <p>Hold back a few more tickets for your next model run. The ten cases you've worked through are useful for catching old mistakes. The person writing the instructions now knows every trap in them. For the new comparison, write reference answers to the held-out questions in advance and give both versions the same questions. If one version fixes D2, check whether it also starts abstaining more often on questions like D1.</p>
 <p>When I review a comparison, I write down one example of each change. Where did the new assistant give a supported answer for the first time? Where did it drop a previously correct answer? Where did it keep the number but lose the evidence? Those examples help explain why the total changed and which experiment is worth paying for next.</p>
 <h2 id="_6">When to change the assistant's design</h2>
-<p>If support only needs to explain this guide, one call handled all five questions in our small experiment. Before adding complexity, test the same approach on new phrasings from support requests. For comparison, record where customers need an explanation of a rule and where they need an action or a state check.</p>
+<p>One call per question was enough in this experiment. All five recorded answers passed. Before adding complexity, test the same approach on fresh support requests. Identify where customers need a rule explained and where they need an action or a check on the current state.</p>
 <p>Suppose support is now expected to find out whether the customer's file still exists. Our cautious answer to Q5 no longer completes the task. The system needs authorized access to the relevant workspace's backup log. For Q4, even access to that log won't reveal a general rule for extending retention. That calls for the terms governing plan changes. Two identical statuses in the report point to two different design decisions. This is why the simplest initial run is worth keeping.</p>
 
 
