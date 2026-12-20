@@ -686,6 +686,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#correction-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Две поправки к одному изменению
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Две поправки к одному изменению">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно оспаривают два журнала
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один выпуск, два расписания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому принадлежит решение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как отличить верный результат от удачного порядка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что исправить в передаче
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-correction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -741,7 +813,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         Когда я бы делегировал
@@ -1195,6 +1267,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#correction-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Две поправки к одному изменению
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Две поправки к одному изменению">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно оспаривают два журнала
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Один выпуск, два расписания
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кому принадлежит решение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как отличить верный результат от удачного порядка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что исправить в передаче
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-correction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1250,7 +1394,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         Когда я бы делегировал
@@ -1314,7 +1458,7 @@
 </tr>
 </tbody>
 </table>
-<p>Сборщик во всех режимах одинаков. Сначала он заводит строку для каждого изменения. Затем применяет поправки, у которых поле <code>target</code> указывает на исходную запись. В наших данных у каждого изменения не больше одной поправки. Если поправка первой пришла из быстрого журнала, её всё равно можно связать с записью из медленного.</p>
+<p>Сборщик во всех режимах одинаков. Сначала он заводит строку для каждого изменения. Затем применяет поправки, у которых поле <code>target</code> указывает на исходную запись. В исходных примерах R1–R3 у каждого изменения не больше одной поправки. Если поправка первой пришла из быстрого журнала, её всё равно можно связать с записью из медленного.</p>
 <p id="collect-r2">В Python один агент может передать в <code>asyncio.gather</code> три чтения, а при делегировании — три вызова <code>worker</code>. В обеих ветках функция <code>collect</code> передаёт полученные записи одному сборщику <code>assemble</code>. <a href="experiment.py">Код чтения журналов и сборки сводки</a></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">assemble</span><span class="p">,</span> <span class="n">worker</span>
@@ -1486,6 +1630,209 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 </details>
 <p>При отборе «только свои поправки» редактор получил все три сообщения. В выдержке эксплуатации была OPS-18, а OPS-19 потерялась при передаче. Здесь к 120 мс нет даже OPS-18: журнал ещё не пришёл. Прежде чем менять инструкцию исполнителю, проверьте, какие источники сборщик успел учесть к моменту публикации.</p>
 <p>Для итогового выпуска я бы сверял список обязательных журналов со списком полученных и применял поправки ко всей сводке. Получить пустой журнал и не дождаться ответа — разные исходы. Если срок истёк, а журнал ещё в пути, можно показать черновик с явными пропусками. Когда журнал придёт, пересоберите и замените черновик. Если прежний текст уже разослан, отправьте исправление тем же читателям.</p>
+<h2 id="correction-priority">Две поправки к одному изменению</h2>
+<p>После выпуска в поддержку звонит директор магазина из Северного региона. Вчера в дайджесте было написано, что экспорт доступен пилотной группе. Сегодня директор видит в той же строке «всем магазинам Северного региона». Его магазин в пилот не входит. Кто разрешил подключить его к экспорту?</p>
+<p>Редактор отвечает, что ночью только пересобрал сводку. Открываем журналы за обе даты. Ни одна запись не изменилась. Все три исполнителя передали всё, что их просили передать. Изменилось время ответа одного из них.</p>
+<h3 id="_6">Что именно оспаривают два журнала</h3>
+<p>Возьмём из R2 одну строку API-41 и добавим в веб-журнал поправку WEB-13. Обе команды уточняют, <strong>каким магазинам доступен экспорт</strong> в этом выпуске. В пилот входят магазины нескольких регионов. Часть северных магазинов в пилот не входит. Так что у нас две разные группы, и ни одна не включает другую целиком.</p>
+<table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>К чему относится</th>
+<th>Что предлагает написать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-41</td>
+<td>Исходное изменение</td>
+<td>Экспорт доступен всем магазинам</td>
+</tr>
+<tr>
+<td>WEB-13</td>
+<td>API-41</td>
+<td>Всем магазинам Северного региона (<code>north</code>)</td>
+</tr>
+<tr>
+<td>OPS-19</td>
+<td>API-41</td>
+<td>Только участникам пилота (<code>pilot</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Пусть веб-команда видит, где появилась кнопка, а эксплуатация ведёт список магазинов, для которых сервер разрешает выгрузку. В редакционном задании D1 сказано, что при споре о <strong>доступе к экспорту</strong> решающий голос у эксплуатации. Для ответа на вопрос «Где появилась кнопка?» понадобилось бы другое правило. Проверить его по этим данным нельзя.</p>
+<p>У каждого исполнителя есть соблазн сразу вернуть готовое предложение. «Экспорт доступен на Севере» звучит вполне законченно. Но из этой фразы редактору пришлось бы восстанавливать, о каком выпуске идёт речь, какую запись исправили и кто предложил замену. Здесь исполнитель передаёт идентификатор. Сборщик поднимает по нему запись из уже прочитанного журнала и получает источник, <code>target</code> и значение поля <code>audience</code>. В опыте выпуск и поле фиксированы. Если сводка охватывает несколько выпусков и полей, группируйте поправки по тройке «выпуск, изменение, поле». Уточнение срока хранения не должно вытеснять ограничение доступа.</p>
+<h3 id="_7">Один выпуск, два расписания</h3>
+<p>Исходный <code>assemble</code> из <code>experiment.py</code> при второй поправке к одной строке выдаст ошибку. В <a href="priority.py">priority.py</a> мы можем посмотреть, чем обернутся два способа продолжить работу. Оба сборщика сначала дожидаются трёх журналов. Оба видят исходную строку и те же две поправки. Один берёт последнюю <strong>полученную поправку</strong> (<code>last</code>). Другой сравнивает ранги журналов из редакционного задания (<code>rank</code>). В D1 у WEB ранг 1, у OPS ранг 2. Большее число означает больший приоритет.</p>
+<p>Запишите, что оба сборщика обещают директору при каждом расписании. В первом случае журнал API приходит последним. Может ли исходная фраза «всем магазинам» вернуться в сводку?</p>
+<table>
+<thead>
+<tr>
+<th>Прогон</th>
+<th>Первый ответ</th>
+<th>Второй</th>
+<th>Третий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>А</td>
+<td>WEB</td>
+<td>OPS</td>
+<td>API</td>
+</tr>
+<tr>
+<td>Б</td>
+<td>OPS</td>
+<td>WEB</td>
+<td>API</td>
+</tr>
+</tbody>
+</table>
+<p><a href="priority.html?case=D1&amp;order=web-ops-api">Откройте D1 в браузере</a>, выберите свой прогноз для <code>rank</code> и сравните решения. Поменяйте WEB и OPS местами. Или распакуйте <a href="experiment.zip">архив главы</a> и выполните команды в каталоге с примерами.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>web-ops-api
+python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>ops-web-api
+</code></pre></div>
+<details>
+<summary>Сверить обещания директору</summary>
+<p>В прогоне А оба варианта вернут <code>pilot [API-41, OPS-19]</code>. В прогоне Б <code>last</code> выберет <code>north [API-41, WEB-13]</code>. Директор решит, что может выгружать заказы. У <code>rank</code> останется <code>pilot [API-41, OPS-19]</code>. В каждом прогоне на экране будет <code>reads=3</code>.</p>
+<p>Запись API-41 задаёт строку, к которой относятся поправки. В соревновании поправок она не участвует. Сборщик может получить её последней и всё же применить к ней обе ранее поступившие записи. Если обновлять один словарь по мере получения любых сообщений, в прогоне А исходная строка способна затереть сразу обе поправки. Получился бы третий вариант ответа.</p>
+</details>
+<p>В этом опыте «последняя» означает, что сообщение последним попало к сборщику. Время создания поправки мы не сравнивали. Более того, <code>asyncio.gather</code> в первом примере возвращает результаты в порядке переданных ему задач. Если просто пройти по этому списку и взять последнюю поправку, победителя определит порядок аргументов. Ускорение веб-журнала ничего не изменит. Чтобы воспроизвести именно порядок поступления, <code>collect</code> в новом примере передаёт пакеты по расписанию <code>--order</code>. Часы и сеть для этого не нужны.</p>
+<h3 id="_8">Кому принадлежит решение</h3>
+<p>Ранги задаёт редактор выпуска до запуска исполнителей. Сборщик узнаёт источник по каналу, из которого получил запись. Надпись «срочно, приоритет 100» в тексте WEB-13 не добавляет журналу полномочий. В примере эту границу видно в аргументах функции. Пары «источник, поправка» приходят в <code>items</code>, таблица приоритетов — отдельно в <code>ranks</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">by_priority</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">ranks</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ranks</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">items</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"unranked"</span><span class="p">,</span> <span class="n">conflict</span><span class="o">=</span><span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">items</span><span class="p">])</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ranks</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">items</span><span class="p">)</span>
+    <span class="n">leaders</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">ranks</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="o">==</span> <span class="n">top</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="n">a</span><span class="o">.</span><span class="n">audience</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">})</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"conflict"</span><span class="p">,</span> <span class="n">conflict</span><span class="o">=</span><span class="n">leaders</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"priority"</span><span class="p">,</span> <span class="n">selected</span><span class="o">=</span><span class="n">leaders</span><span class="p">)</span>
+</code></pre></div>
+<p>Почему не взять одну запись через <code>max</code>? При одинаковом ранге он выбрал бы первую из встретившихся записей. Порядок поступления снова определял бы ответ, хотя в коде теперь есть таблица приоритетов. Поэтому сначала находим высший ранг, затем собираем <strong>все</strong> поправки этого ранга и сравниваем их значения.</p>
+<p>Если равноправные источники согласны, выпускаем одну строку с обеими ссылками. Если спорят, возвращаем <code>hold</code> и передаём редактору обе записи в <code>review</code>. Остальные строки сводки можно готовить дальше. Для нашего выпуска редактор также запретил считать неизвестный ранг низшим. Если у WEB нет ранга, то даже известная двойка у OPS не даёт права публиковать ответ. Сначала нужно дополнить задание.</p>
+<h3 id="_9">Как отличить верный результат от удачного порядка</h3>
+<p>Будем менять условия опыта. Перед запуском попробуйте найти случай, в котором оба сборщика при всех порядках дадут правильный текст, но только один сохранит все основания. В каком случае даже безупречное применение таблицы не спасёт от неверного обещания?</p>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Что получил сборщик</th>
+<th>Правило</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>WEB предлагает Север, OPS — пилот</td>
+<td>OPS выше WEB</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Те же поправки</td>
+<td>WEB выше OPS</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Те же поправки</td>
+<td>Ранги равны</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Оба предлагают пилот</td>
+<td>Ранги равны</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Как в D1</td>
+<td>У WEB ранг не указан</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Из двух поправок передали только WEB-13</td>
+<td>Как в D1</td>
+</tr>
+</tbody>
+</table>
+<p>D2 описывает другой выпуск, где список доступа ведёт веб-команда. D6 воспроизводит потерю при делегировании. Исполнитель эксплуатации прочитал OPS-19, но пропустил её в выдержке. В полных журналах D6 по-прежнему действует ограничение пилота.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D4
+python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D6<span class="w"> </span>--order<span class="w"> </span>ops-api-web<span class="w"> </span>--json
+python3<span class="w"> </span>priority.py
+</code></pre></div>
+<details>
+<summary>Сравнить шесть порядков для каждого задания</summary>
+<p>У первого ответа есть три варианта, у второго остаются два, у третьего один. Получаем шесть расписаний. В таблице каждая ячейка показывает число успешных прогонов из шести. <code>value</code> проверяет группу магазинов или решение остановиться. <code>full</code> требует ещё и точного набора ссылок либо записей для сверки.</p>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th style="text-align: right;"><code>last</code>, решение</th>
+<th style="text-align: right;"><code>last</code>, полностью</th>
+<th style="text-align: right;"><code>rank</code>, решение</th>
+<th style="text-align: right;"><code>rank</code>, полностью</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>В D1 последнее слово у OPS в половине расписаний. Есть три места для API, а относительный порядок WEB и OPS при этом один и тот же. В D2 выигрывают три других расписания. Так мы заодно проверяем сборщик, который всегда верит эксплуатации. На D1 он получил бы шесть баллов из шести, на D2 потерял бы все шесть.</p>
+<p>В D3 и D5 редактор получит одну и ту же пару записей, но вопросы к нему разные. Для <code>conflict</code> нужно выяснить, кому действительно открыли экспорт. Для <code>unranked</code> сначала стоит спросить, кому поручено вести список. В D4 можно выпускать строку сразу. Проверьте ссылки. Только <code>rank</code> укажет все три идентификатора — API-41, OPS-19 и WEB-13.</p>
+<p>В D6 найдите в <code>trace</code> сообщение от <code>ops</code> с пустым списком <code>forwarded</code>. В <code>received</code> будет лишь WEB-13. Обе стратегии уверенно выбирают Север при любом расписании. Только проверяющий, у которого есть эталон по полным журналам, замечает ошибку. Если считать успехом одинаковый ответ на всех повторах, D6 покажется образцовым.</p>
+</details>
+<h3 id="_10">Что исправить в передаче</h3>
+<p>Представьте два выпуска. В первом эксплуатация прочитала журнал и не нашла поправок к API-41. Во втором нашла OPS-19, но не передала её. В обоих сообщениях <code>forwarded</code> пуст. Как по такой выдержке сборщик отличит два выпуска?</p>
+<p><a href="priority.html?case=D6&amp;order=ops-api-web">Проверьте свой прогноз на D6</a>. Затем выберите D1, сохранив порядок ответов. Так можно повторить опыт, вернув пропущенную запись. Посмотрите, какой из двух алгоритмов теперь изменил решение.</p>
+<details>
+<summary>Что вернулось вместе с OPS-19</summary>
+<p>При порядке OPS → API → WEB последней поправкой остаётся WEB-13. В D1 только <code>rank</code> изменит ответ с Севера на пилот. Если вместо этого выбрать WEB → API → OPS, восстановление OPS-19 исправит оба ответа. На одном таком прогоне легко приписать весь выигрыш качеству отбора и пропустить ошибку сборки.</p>
+</details>
+<p>По пустой выдержке различить эти выпуски невозможно. Если журнал хранит <code>target</code> как отдельное поле, я бы при чтении выписывал пары «идентификатор поправки, цель» до того, как исполнитель сократит материал. Для D1 достаточно двух пар — <code>WEB-13 → API-41</code> и <code>OPS-19 → API-41</code>. Перед выпуском сравнил бы их с тем, что дошло до сборщика. В D6 пришлось бы достать OPS-19 из сохранённого ответа. Если исходный ответ уже удалён, а бюджет трёх чтений исчерпан, строку придётся отложить. Эта дополнительная проверка в баллы <code>rank</code> не входит.</p>
+<p>Для своей системы сохраните один спорный выпуск и проиграйте его дважды. Сначала переставьте только ответы исполнителей. Затем при тех же ответах поменяйте ответственного за поле. В первом опыте решение и ссылки должны сохраниться. Во втором для двух разных предложений должен смениться победитель. Вместе эти проверки выявят и зависимость от скорости, и жёстко зашитое предпочтение одного журнала.</p>
+<p>Вернёмся к исходному R2 с одной поправкой. Теперь редактор знает, что именно нужно исправить. Осталось понять, кто успел прочитать прежнюю версию.</p>
 <h2 id="explicit-correction">Кто увидит исправление?</h2>
 <p>Допустим, редактор всё же разослал первую версию дайджеста R2 (<code>v1</code>), собранную на отметке 120 мс. Четыре читателя, A, B, C и D, прочитали, что экспорт доступен всем магазинам. На отметке 200 мс поправка OPS-19 уточнила, что экспорт включён только для пилотной группы.</p>
 <p>В обоих вариантах редактор заменяет текст на общей странице версией <code>v2</code>. Вариант <code>silent</code> на этом заканчивается. Вариант <code>explicit</code> дополнительно отправляет каждому получателю <code>v1</code> одно сообщение с исправлением.</p>
@@ -1727,7 +2074,7 @@ python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--sto
 </code></pre></div>
 <p>В обоих случаях появляется вторая копия. У C мы сами заменили действующий ключ. У D мы сохранили ключ, но канал уже забыл первую отправку.</p>
 </details>
-<h2 id="_6">Когда я бы делегировал</h2>
+<h2 id="_11">Когда я бы делегировал</h2>
 <p>Для трёх коротких журналов я бы оставил одного редактора с параллельным чтением. Он видит ограничения запуска, никому не пересылает материал и ждёт столько же, сколько три исполнителя. Делегирование становится интереснее, если в каждом журнале сотни строк и для отбора требуется знание своего компонента. Тогда я бы отдельно измерил, сколько пришлось прочитать редактору после отбора и сколько межкомандных поправок дошло до дайджеста. Проверку начал бы с пары вроде API-41 и OPS-19: у потерянной связи здесь есть имя.</p>
 <p>В этой главе мы заранее знали, какую строку признать верной. Что делать с готовой сводкой, когда нужно проверить и число, и объяснение его изменения, разберём на примере возвратов. <a href="../verification/">Глава 8. Проверка и доработка ответа</a></p>
 

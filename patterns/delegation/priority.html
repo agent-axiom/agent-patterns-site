@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two corrections to API-41 · 7</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:100%/1.5 system-ui,sans-serif; background:#f7f7f2; color:#183733 }
+main { max-width:63rem; margin:auto; padding:1.4rem clamp(1rem,4vw,3rem) 3rem }
+nav, .row { display:flex; flex-wrap:wrap; align-items:end; gap:.85rem }
+nav { justify-content:space-between }
+a { color:#215849; text-underline-offset:.2em }
+h1,h2 { font:500 clamp(2rem,5vw,3rem)/1.14 Georgia,serif; margin:.65em 0 .35em }
+h2 { font-size:1.45rem; margin:0 0 .45rem }
+p { margin:.45rem 0 }
+.row { margin:1.25rem 0 }
+label { display:grid; gap:.3rem; font-weight:600 }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #768e83; border-radius:.35rem; padding:.55rem; cursor:pointer }
+button { background:#20554b; color:white; padding-inline:1rem }
+button:hover { background:#123e38 }
+:focus-visible { outline:3px solid #1364a3; outline-offset:3px }
+ol,#results { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); padding:0; list-style:none }
+li,section { background:white; border:1px solid #c3d0c8; border-top:4px solid #bc8a38; padding:1rem }
+li { white-space:pre-line }
+li::first-line { font-weight:bold; line-height:2 }
+.good { color:#216043; font-weight:650 }
+.bad,#error { color:#953e25; font-weight:650 }
+section:has(.bad) { border-top-color:#b25c3e }
+section:has(.good) { border-top-color:#216043 }
+</style>
+<script defer src="priority.js"></script>
+</head>
+<body><main>
+<nav><a href="./#correction-priority">← Chapter 7</a><a href="experiment.zip">Download example · Python</a></nav>
+<h1>Two corrections to API-41</h1>
+<p>Who can export orders? All three logs have been read. The cards show what each worker forwarded.</p>
+<p id="error" role="alert">The replay requires JavaScript and a connection to the book site.</p>
+<div id="lab" hidden>
+<div class="row">
+<label>Case<select id="caseId"></select></label>
+<label>Arrival order<select id="order"></select></label>
+<button type="button" id="swap">Swap WEB and OPS</button>
+</div>
+<p>Higher ranks take precedence. Refer a tie with conflicting values or a missing rank to the editor. Cite every top-ranked correction.</p>
+<ol id="logs"></ol>
+<form class="row">
+<label>Your prediction for the priority rule
+<select required id="guess">
+<option value="">Pick an outcome</option>
+<option value="north">North</option>
+<option value="pilot">Pilot stores</option>
+<option value="hold">Refer to editor</option>
+</select></label>
+<button>Compare decisions</button>
+</form>
+<div aria-live="polite"><p id="verdict"></p><div id="results"></div><p id="reference"></p></div>
+</div>
+</main></body>
+</html>

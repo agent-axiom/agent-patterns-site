@@ -686,6 +686,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#correction-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two corrections to the same change
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two corrections to the same change">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-two-logs-disagree-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the two logs disagree about
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-release-two-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One release, two schedules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-gets-to-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who gets to decide?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-good-decision-or-a-lucky-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A good decision or a lucky schedule?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-change-in-the-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to change in the handoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-correction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1195,6 +1267,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#correction-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two corrections to the same change
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two corrections to the same change">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-two-logs-disagree-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the two logs disagree about
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-release-two-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One release, two schedules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-gets-to-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who gets to decide?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-good-decision-or-a-lucky-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A good decision or a lucky schedule?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-change-in-the-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to change in the handoff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-correction" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1314,7 +1458,7 @@
 </tr>
 </tbody>
 </table>
-<p>All three modes use the same assembler. It first creates a line for each change. Then it applies corrections whose <code>target</code> field identifies the original entry. In our data, each change has at most one correction. A correction that arrives first from a fast log can still be linked to an entry from a slow one.</p>
+<p>All three modes use the same assembler. It first creates a line for each change. Then it applies corrections whose <code>target</code> field identifies the original entry. In the original R1–R3 cases, each change has at most one correction. A correction that arrives first from a fast log can still be linked to an entry from a slow one.</p>
 <p id="collect-r2">With Python's <code>asyncio.gather</code>, one agent can dispatch three reads. With delegation, it dispatches three calls to <code>worker</code>. In both branches, <code>collect</code> sends the resulting entries to the same <code>assemble</code> function. <a href="experiment.py">Code for reading logs and assembling the digest</a></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">assemble</span><span class="p">,</span> <span class="n">worker</span>
@@ -1486,6 +1630,209 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 </details>
 <p>Under the “own corrections only” rule, the editor received all three messages. The operations extract included OPS-18 but lost OPS-19 in the handoff. Here even OPS-18 is absent at 120 ms because the log hasn't arrived. Before changing the worker's instructions, check which sources the assembler had at publication time.</p>
 <p>For a final digest, I'd match the required logs against the ones received and apply corrections across the whole digest. An empty log and a missing response are different outcomes. If the deadline passes with a log still pending, you can show a draft that spells out the gaps. Once the log arrives, rebuild and replace the draft. If the earlier text has gone out, send a correction to the same readers.</p>
+<h2 id="correction-priority">Two corrections to the same change</h2>
+<p>A store manager in the North region calls support the morning after a release. Yesterday the digest said that pilot stores could export orders. Today the same line says “all stores in the North region.” His store isn't in the pilot. Who cleared it to start exporting?</p>
+<p>The editor says she simply rebuilt the digest overnight. We pull up the logs from both days. Every entry is identical. Each of the three workers forwarded everything the editor asked for. Only one thing changed. One worker took longer to respond.</p>
+<h3 id="what-the-two-logs-disagree-about">What the two logs disagree about</h3>
+<p>Take a single line from R2, API-41, and add a correction called WEB-13 to the web log. Both teams want to specify <strong>which stores can export orders</strong> in this release. The pilot includes stores across several regions. Some stores in the North are outside the pilot. Neither group contains the other.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Target</th>
+<th>Proposed wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-41</td>
+<td>Original change</td>
+<td>All stores can export orders</td>
+</tr>
+<tr>
+<td>WEB-13</td>
+<td>API-41</td>
+<td>All stores in the North region (<code>north</code>)</td>
+</tr>
+<tr>
+<td>OPS-19</td>
+<td>API-41</td>
+<td>Pilot stores only (<code>pilot</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the web team can see where the export button appears. Operations maintains the list of stores that the server actually lets through. For release D1 the editor has given operations the final say on <strong>access to exports</strong>. To answer “Where does the button appear?” we'd need a different rule. We can't test that rule with these records.</p>
+<p>It's tempting for each worker to send a polished sentence. “Stores in the North can export orders” reads well on its own. It leaves the editor to reconstruct which release the worker meant, which entry the sentence replaces and who proposed the change. Here the worker forwards an ID. The assembler looks up that ID in the log it has already read. It has the source, the <code>target</code> and the value of the <code>audience</code> field. Our example covers one release and one field. If your digest spans several releases and fields, group corrections by release, change ID and field. A correction to the retention period shouldn't displace a limit on access.</p>
+<h3 id="one-release-two-schedules">One release, two schedules</h3>
+<p>The original <code>assemble</code> in <code>experiment.py</code> raises an error when it sees a second correction to the same line. <a href="priority.py">priority.py</a> lets us try two ways to proceed. Both assemblers wait for all three logs. They have the same original line and the same two corrections. The first takes the <strong>last correction received</strong> (<code>last</code>). The second compares the ranks the editor assigned to the logs (<code>rank</code>). In D1, WEB has rank 1 and OPS has rank 2. Higher numbers take precedence.</p>
+<p>Write down what each assembler will promise the manager on each schedule. The API log arrives last in the first run. Could the original promise to “all stores” make it back into the digest?</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>First reply</th>
+<th>Second</th>
+<th>Third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>WEB</td>
+<td>OPS</td>
+<td>API</td>
+</tr>
+<tr>
+<td>B</td>
+<td>OPS</td>
+<td>WEB</td>
+<td>API</td>
+</tr>
+</tbody>
+</table>
+<p><a href="priority.html?case=D1&amp;order=web-ops-api">Open D1 in the browser</a>, predict what <code>rank</code> will do and compare the decisions. Swap WEB and OPS. Alternatively, extract the <a href="experiment.zip">chapter archive</a> and run these commands in the directory you unpacked.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>web-ops-api
+python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>ops-web-api
+</code></pre></div>
+<details>
+<summary>Check the promises the manager would see</summary>
+<p>In A both methods return <code>pilot [API-41, OPS-19]</code>. In B, <code>last</code> picks <code>north [API-41, WEB-13]</code>. The manager now has reason to believe his store can export orders. The result from <code>rank</code> remains <code>pilot [API-41, OPS-19]</code>. Both runs show <code>reads=3</code>.</p>
+<p>API-41 identifies the line to edit. Only the corrections compete to supply its new value. The assembler can receive API-41 last and still consider both earlier corrections. Imagine updating a single dictionary on receipt of every message, including the original change. On schedule A, API-41 could overwrite both corrections. That would give us a third, different outcome.</p>
+</details>
+<p>“Last” here means the last correction to reach the assembler. We never compared the dates the authors wrote them. There's another subtlety in the first example. <code>asyncio.gather</code> returns results in the order of the tasks it received. If we just walked that list and picked the last correction, argument order would determine the winner. Making the web log faster would have no effect. To model arrival order, <code>collect</code> in this example delivers batches according to the schedule you specify with <code>--order</code>. It needs neither a clock nor a network connection.</p>
+<h3 id="who-gets-to-decide">Who gets to decide?</h3>
+<p>The release editor sets the ranks before the workers start. The assembler identifies the source by the channel that delivered the entry. Writing “urgent, priority 100” inside WEB-13 gives the web team no extra authority. Look at the function arguments. The source and correction pairs arrive in <code>items</code>. The priority table arrives separately in <code>ranks</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">by_priority</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">ranks</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ranks</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">items</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"unranked"</span><span class="p">,</span> <span class="n">conflict</span><span class="o">=</span><span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">items</span><span class="p">])</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ranks</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">items</span><span class="p">)</span>
+    <span class="n">leaders</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">ranks</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="o">==</span> <span class="n">top</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="n">a</span><span class="o">.</span><span class="n">audience</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">})</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"conflict"</span><span class="p">,</span> <span class="n">conflict</span><span class="o">=</span><span class="n">leaders</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">decision</span><span class="p">(</span><span class="s2">"priority"</span><span class="p">,</span> <span class="n">selected</span><span class="o">=</span><span class="n">leaders</span><span class="p">)</span>
+</code></pre></div>
+<p>Why not use <code>max</code> to pick one record? When two records tie for the highest rank, it would return the first one it saw. We'd be back to deciding by arrival order, even with a priority table in the code. So we find the highest rank first, collect <strong>every correction at that rank</strong>, then compare their values.</p>
+<p>When the sources tie and agree, publish one line citing both. If they disagree, return <code>hold</code> and send both entries to the editor in <code>review</code>. Work on the other digest lines can continue. The editor for this release also ruled out treating an unknown rank as the lowest one. If WEB has no rank, knowing that OPS has rank 2 still leaves the assembler short of permission to publish. Ask the editor to complete the table.</p>
+<h3 id="a-good-decision-or-a-lucky-schedule">A good decision or a lucky schedule?</h3>
+<p>Change one condition at a time. Before running the experiment, find the case where both assemblers will produce the right wording on every schedule but only one will retain all the evidence. In which case could an assembler apply the ranks perfectly and still make a false promise?</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What reaches the assembler</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>WEB says North, OPS says pilot</td>
+<td>OPS outranks WEB</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Same corrections</td>
+<td>WEB outranks OPS</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Same corrections</td>
+<td>Equal ranks</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Both say pilot</td>
+<td>Equal ranks</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Same as D1</td>
+<td>WEB has no rank</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Only WEB-13 makes it through</td>
+<td>Same as D1</td>
+</tr>
+</tbody>
+</table>
+<p>D2 represents a different release where the web team owns the access list. D6 reproduces a loss during delegation. The operations worker read OPS-19 but left it out of the handoff. The full logs for D6 still restrict exports to pilot stores.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D4
+python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D6<span class="w"> </span>--order<span class="w"> </span>ops-api-web<span class="w"> </span>--json
+python3<span class="w"> </span>priority.py
+</code></pre></div>
+<details>
+<summary>Compare the six possible orders for each case</summary>
+<p>There are three choices for the first reply, two for the second and one for the last. That gives us six schedules. Each cell counts successful runs out of six. The <code>value</code> check tests the choice of stores or the decision to hold the line. The <code>full</code> check also requires the exact set of citations or entries for review.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align: right;"><code>last</code> value</th>
+<th style="text-align: right;"><code>last</code> full</th>
+<th style="text-align: right;"><code>rank</code> value</th>
+<th style="text-align: right;"><code>rank</code> full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>D6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>In D1, OPS gets the last word on half the schedules. There are three slots for API while keeping WEB ahead of OPS. In D2 the other three schedules win. That's also a test for an assembler that always trusts operations. It would pass all six runs in D1 and fail all six in D2.</p>
+<p>In D3 and D5, the editor gets the same pair of records but has two different questions to answer. For <code>conflict</code>, find out which stores actually got access. For <code>unranked</code>, first establish who owns the list. D4 can go straight to publication. Check the citations. Only <code>rank</code> lists all three IDs, API-41, OPS-19 and WEB-13.</p>
+<p>For D6, look in <code>trace</code> for the message from <code>ops</code> with an empty <code>forwarded</code> list. In <code>received</code> you'll find just WEB-13. Both strategies confidently pick North on every schedule. Only the evaluator, with an answer key based on the full logs, catches the mistake. If success meant returning the same result every time, D6 would look perfect.</p>
+</details>
+<h3 id="what-to-change-in-the-handoff">What to change in the handoff</h3>
+<p>Imagine two releases. In one the operations worker reads the log and finds no corrections to API-41. In the other it finds OPS-19 but fails to pass it on. Both messages have an empty <code>forwarded</code> list. How could the assembler tell the two releases apart from those messages?</p>
+<p><a href="priority.html?case=D6&amp;order=ops-api-web">Try predicting D6</a>. Then switch to D1 without changing the arrival order. You've just restored the missing entry. Which of the two algorithms changes its decision?</p>
+<details>
+<summary>What changes when OPS-19 comes back?</summary>
+<p>With OPS → API → WEB, the last correction remains WEB-13. In D1 only <code>rank</code> changes its answer from North to pilot stores. If you choose WEB → API → OPS instead, restoring OPS-19 fixes both answers. A single run on that schedule could lead you to credit the entire improvement to better selection and miss a defect in assembly.</p>
+</details>
+<p>The empty messages alone are indistinguishable. If the log stores <code>target</code> as a separate field, I'd capture each correction ID and its target at read time, before a worker shortens the material. D1 needs just two pairs, <code>WEB-13 → API-41</code> and <code>OPS-19 → API-41</code>. Before publication I'd compare that list with what reached the assembler. For D6 I'd retrieve OPS-19 from the saved response. If the original response is gone and the three reads are spent, the line has to wait. The scores for <code>rank</code> don't include this extra check.</p>
+<p>Try keeping a disputed release from your own system and replaying it twice. First change only the order of the workers' replies. Then keep the replies fixed and change which team owns the field. On the first test the decision and citations should stay the same. On the second, with two distinct proposals, the winner should switch. Together the tests catch both a dependence on speed and a hard-coded preference for a particular log.</p>
+<p>Let's return to the original R2 with a single correction. The editor now knows what to fix. Who has already read the earlier version?</p>
 <h2 id="explicit-correction">Who sees the correction?</h2>
 <p>Suppose the editor did send out the first version of the R2 digest (<code>v1</code>), assembled at 120 ms. Four readers, A, B, C, and D, read that all stores could export orders. At 200 ms, OPS-19 narrowed access to stores in the pilot group.</p>
 <p>Under both policies, the editor updates the shared page to <code>v2</code>. The <code>silent</code> policy stops there. The <code>explicit</code> policy also sends one correction notice to each recipient of <code>v1</code>.</p>

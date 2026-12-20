@@ -1,0 +1,2258 @@
+[
+  {
+    "case": "D1",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D1",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D1",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D1",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D1",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D1",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D2",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 2,
+      "ops": 1
+    },
+    "expected": [
+      "north",
+      [
+        "API-41",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D3",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "conflict",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "pilot",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "pilot",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "pilot",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D4",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "pilot"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 1
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north",
+      "OPS-19": "pilot"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "pilot",
+      "evidence": [
+        "API-41",
+        "OPS-19"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D5",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": [
+          "OPS-19"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "OPS-19": "pilot",
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "ops": 2
+    },
+    "expected": [
+      "hold",
+      [],
+      [
+        "OPS-19",
+        "WEB-13"
+      ]
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "unranked",
+      "audience": "hold",
+      "evidence": [],
+      "review": [
+        "OPS-19",
+        "WEB-13"
+      ],
+      "value_ok": true,
+      "ok": true
+    }
+  },
+  {
+    "case": "D6",
+    "order": "api-web-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": []
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  },
+  {
+    "case": "D6",
+    "order": "api-ops-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": []
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  },
+  {
+    "case": "D6",
+    "order": "web-api-ops",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": []
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  },
+  {
+    "case": "D6",
+    "order": "web-ops-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "ops",
+        "forwarded": []
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  },
+  {
+    "case": "D6",
+    "order": "ops-api-web",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": []
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  },
+  {
+    "case": "D6",
+    "order": "ops-web-api",
+    "reads": 3,
+    "trace": [
+      {
+        "source": "ops",
+        "forwarded": []
+      },
+      {
+        "source": "web",
+        "forwarded": [
+          "WEB-13"
+        ]
+      },
+      {
+        "source": "api",
+        "forwarded": [
+          "API-41"
+        ]
+      }
+    ],
+    "received": {
+      "WEB-13": "north"
+    },
+    "ranks": {
+      "web": 1,
+      "ops": 2
+    },
+    "expected": [
+      "pilot",
+      [
+        "API-41",
+        "OPS-19"
+      ],
+      []
+    ],
+    "last": {
+      "reason": "last",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    },
+    "rank": {
+      "reason": "priority",
+      "audience": "north",
+      "evidence": [
+        "API-41",
+        "WEB-13"
+      ],
+      "review": [],
+      "value_ok": false,
+      "ok": false
+    }
+  }
+]

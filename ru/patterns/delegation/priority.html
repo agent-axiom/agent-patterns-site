@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Две поправки к API-41 · 7</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:100%/1.5 system-ui,sans-serif; background:#f7f7f2; color:#183733 }
+main { max-width:63rem; margin:auto; padding:1.4rem clamp(1rem,4vw,3rem) 3rem }
+nav, .row { display:flex; flex-wrap:wrap; align-items:end; gap:.85rem }
+nav { justify-content:space-between }
+a { color:#215849; text-underline-offset:.2em }
+h1,h2 { font:500 clamp(2rem,5vw,3rem)/1.14 Georgia,serif; margin:.65em 0 .35em }
+h2 { font-size:1.45rem; margin:0 0 .45rem }
+p { margin:.45rem 0 }
+.row { margin:1.25rem 0 }
+label { display:grid; gap:.3rem; font-weight:600 }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #768e83; border-radius:.35rem; padding:.55rem; cursor:pointer }
+button { background:#20554b; color:white; padding-inline:1rem }
+button:hover { background:#123e38 }
+:focus-visible { outline:3px solid #1364a3; outline-offset:3px }
+ol,#results { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); padding:0; list-style:none }
+li,section { background:white; border:1px solid #c3d0c8; border-top:4px solid #bc8a38; padding:1rem }
+li { white-space:pre-line }
+li::first-line { font-weight:bold; line-height:2 }
+.good { color:#216043; font-weight:650 }
+.bad,#error { color:#953e25; font-weight:650 }
+section:has(.bad) { border-top-color:#b25c3e }
+section:has(.good) { border-top-color:#216043 }
+</style>
+<script defer src="priority.js"></script>
+</head>
+<body><main>
+<nav><a href="./#correction-priority">← Глава 7</a><a href="experiment.zip">Скачать пример · Python</a></nav>
+<h1>Две поправки к API-41</h1>
+<p>Кому доступен экспорт заказов? Все три журнала прочитаны. Ниже показано, что передали исполнители.</p>
+<p id="error" role="alert">Для повтора нужен браузер с JavaScript и доступ к сайту книги.</p>
+<div id="lab" hidden>
+<div class="row">
+<label>Случай<select id="caseId"></select></label>
+<label>Порядок поступления<select id="order"></select></label>
+<button type="button" id="swap">Поменять WEB и OPS местами</button>
+</div>
+<p>Большее число даёт поправке приоритет. При споре равных или пропуске в правилах передайте вопрос редактору. Сохраните все основания высшего ранга.</p>
+<ol id="logs"></ol>
+<form class="row">
+<label>Ваш прогноз для правила приоритета
+<select required id="guess">
+<option value="">Выберите ответ</option>
+<option value="north">Север</option>
+<option value="pilot">Пилотная группа</option>
+<option value="hold">Передать редактору</option>
+</select></label>
+<button>Сравнить решения</button>
+</form>
+<div aria-live="polite"><p id="verdict"></p><div id="results"></div><p id="reference"></p></div>
+</div>
+</main></body>
+</html>
