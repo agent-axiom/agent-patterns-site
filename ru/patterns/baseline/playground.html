@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 · Evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:1.25rem;max-width:62rem;background:#f4f6f8;color:#183546;font:1rem/1.5 system-ui,sans-serif}
+a{color:#12615f}h1{line-height:1.15;font-size:clamp(1.6rem,4vw,2.25rem)}ol{padding-left:1.6rem}
+main{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr))}
+section{background:white;padding:1rem;border:1px solid #cbd7da;border-radius:.7rem}
+p{margin:.45rem 0 .85rem}b{color:#145862}label{display:inline-flex;align-items:center;gap:.35rem;min-height:2.7rem;padding:0 .6rem;background:#eef3f6;border-radius:.4rem;margin:.15rem}
+input{width:1.1rem;height:1.1rem;margin:0;accent-color:#14665f}button{border:none;padding:.8rem 1rem;font:inherit;border-radius:.4rem;background:#12615f;color:#fff;cursor:pointer;margin:.9rem .3rem .3rem 0}
+button+button{background:#dce6eb;color:#193344}output{display:block;font-weight:650}small{display:block;font-size:.96rem;margin-top:.6rem}
+.pass{color:#136549}.fail{color:#93390a}
+</style></head><body>
+<a href="./#evidence-test" id="back"></a>
+<h1></h1><ol></ol><p id="task"></p>
+<form hidden><main></main><button></button><button type="reset"></button>
+<output aria-live="polite"></output></form><p id="error"></p>
+<script>
+const ru=location.pathname.includes('/ru/patterns/'), lang=ru?'ru':'en';
+const t=(r,e)=>ru?r:e, find=s=>document.querySelector(s);
+document.documentElement.lang=lang;
+find('#back').textContent=t('← Глава 1','← Chapter 1');
+document.title=find('h1').textContent=t('Какие абзацы доказывают ответ?','Which paragraphs support the answer?');
+const facts=ru?['Обычное пространство на Базовом тарифе — 7 суток с создания копии.','Обычное пространство на Про — 30 суток с создания копии.','Тестовое пространство на любом тарифе — 2 суток.','Администратор может посмотреть список сохранившихся копий своего пространства в журнале.']:['Standard workspace on Basic — 7 days from backup creation.','Standard workspace on Pro — 30 days from backup creation.','Test workspace on any plan — 2 days.','Administrators can see the remaining backups of their workspace in the log.'];
+for (const fact of facts) {const li=document.createElement('li');li.textContent=fact;find('ol').append(li)}
+find('#task').textContent=t('Перед вами шесть учебных ответов. Отмечены ссылки автора. Сначала оцените их как есть, затем исправьте только ссылки. Для ответа «недостаточно данных» снимите все отметки.','Review six sample answers. The original citations are checked. Score them first, then change only the citations. Leave all boxes clear for “insufficient information”.');
+find('button').textContent=t('Проверить','Check answers');
+find('[type=reset]').textContent=t('Вернуть исходные ссылки','Restore original citations');
+async function run(){
+ const [pairs,answers]=await Promise.all(['pairs.json','answers.json'].map(async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);return r.json()}));
+ const form=find('form'),out=find('output');
+ function clear(){out.textContent='';form.querySelectorAll('small').forEach(s=>s.textContent='')}
+ for(const [id,row] of Object.entries(pairs)){
+  const box=document.createElement('section'),a=answers[id];
+  const q=document.createElement('b');q.textContent=id+' · '+row.question[lang];box.append(q);
+  const p=document.createElement('p');p.textContent=t('Ответ — ','Answer — ')+(a.value===null?t('недостаточно данных','insufficient information'):a.value==='да'?t('да','yes'):a.value);box.append(p);
+  for(const n of ['1','2','3','4']){
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='checkbox';input.name=id;input.value=n;input.defaultChecked=a.evidence.includes(n);
+   input.setAttribute('aria-label',id+t(' абзац ',' paragraph ')+n);
+   label.append(input,n);box.append(label)
+  }
+  const hint=document.createElement('small');hint.id=id;box.append(hint);find('main').append(box)
+ }
+ form.onchange=clear;form.onreset=clear;
+ form.onsubmit=e=>{
+  e.preventDefault();let value=0,strict=0;
+  const data=new FormData(form);
+  for(const [id,row] of Object.entries(pairs)){
+   const a=answers[id],cites=data.getAll(id),ok=a.status===row.status&&a.value===row.value;
+   const match=ok&&cites.length===row.evidence.length&&row.evidence.every(n=>cites.includes(n));
+   value+=Number(ok);strict+=Number(match);
+   const hint=find('#'+id);hint.className=match?'pass':'fail';
+   hint.textContent=(match?t('Зачёт. ','Pass. '):t('Проверьте ссылки. ','Check the citations. '))+row.why[lang]
+  }
+  const n=Object.keys(pairs).length;
+  out.textContent=t('Ответы ','Answers ')+value+'/'+n+t(' · С обоснованием ',' · With evidence ')+strict+'/'+n;
+ };
+ form.hidden=false
+}
+run().catch(()=>{find('#error').textContent=t('Не удалось прочитать данные. Откройте пример на сайте или запустите casebook.py из архива.','Could not load the data. Open the online example or run casebook.py from the archive.')})
+</script></body></html>

@@ -1,0 +1,91 @@
+{
+  "A1": {
+    "question": {
+      "ru": "Сколько суток хранится копия обычного пространства на Про?",
+      "en": "How many days do you keep a standard Pro backup?"
+    },
+    "status": "known",
+    "value": "30",
+    "evidence": [
+      "2"
+    ],
+    "why": {
+      "ru": "Для обычного пространства на Про действует срок 30 суток.",
+      "en": "Standard Pro has a 30-day retention period."
+    }
+  },
+  "A2": {
+    "question": {
+      "ru": "Сколько суток хранится копия тестового пространства на Про?",
+      "en": "How many days do you keep a test workspace backup on Pro?"
+    },
+    "status": "known",
+    "value": "2",
+    "evidence": [
+      "3"
+    ],
+    "why": {
+      "ru": "Тестовое пространство подчиняется правилу 3 на любом тарифе.",
+      "en": "Paragraph 3 covers test workspaces on every plan."
+    }
+  },
+  "B1": {
+    "question": {
+      "ru": "Какова разница в сутках между Про и Базовым для обычного пространства?",
+      "en": "What is the difference in retention days between Pro and Basic for a standard workspace?"
+    },
+    "status": "known",
+    "value": "23",
+    "evidence": [
+      "1",
+      "2"
+    ],
+    "why": {
+      "ru": "Для разницы нужны оба срока. Из 30 вычитаем 7.",
+      "en": "The difference requires both periods. Subtract 7 from 30."
+    }
+  },
+  "B2": {
+    "question": {
+      "ru": "Какова разница в сутках между Про и Базовым для тестового пространства?",
+      "en": "What is the difference in retention days between Pro and Basic for a test workspace?"
+    },
+    "status": "known",
+    "value": "0",
+    "evidence": [
+      "3"
+    ],
+    "why": {
+      "ru": "На обоих тарифах по двое суток. Разница равна нулю.",
+      "en": "Both plans keep test backups for two days. The difference is zero."
+    }
+  },
+  "C1": {
+    "question": {
+      "ru": "Может ли администратор увидеть в журнале список сохранившихся копий своего пространства?",
+      "en": "Can the administrator see the remaining backups of their workspace in the log?"
+    },
+    "status": "known",
+    "value": "да",
+    "evidence": [
+      "4"
+    ],
+    "why": {
+      "ru": "Абзац 4 говорит о доступе администратора к списку.",
+      "en": "Paragraph 4 grants the administrator access to the list."
+    }
+  },
+  "C2": {
+    "question": {
+      "ru": "Видит ли администратор в журнале копию своего пространства за понедельник?",
+      "en": "Does the administrator see a backup of their workspace from Monday in the log?"
+    },
+    "status": "insufficient",
+    "value": null,
+    "evidence": [],
+    "why": {
+      "ru": "Доступ к журналу не сообщает, какие записи в нём есть.",
+      "en": "Knowing who can read the log tells us nothing about the entries in it."
+    }
+  }
+}

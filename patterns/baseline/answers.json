@@ -1,0 +1,42 @@
+{
+  "A1": {
+    "status": "known",
+    "value": "30",
+    "evidence": [
+      "2"
+    ]
+  },
+  "A2": {
+    "status": "known",
+    "value": "2",
+    "evidence": [
+      "2"
+    ]
+  },
+  "B1": {
+    "status": "known",
+    "value": "23",
+    "evidence": [
+      "2"
+    ]
+  },
+  "B2": {
+    "status": "known",
+    "value": "0",
+    "evidence": [
+      "3"
+    ]
+  },
+  "C1": {
+    "status": "known",
+    "value": "да",
+    "evidence": [
+      "4"
+    ]
+  },
+  "C2": {
+    "status": "insufficient",
+    "value": null,
+    "evidence": []
+  }
+}
