@@ -1133,6 +1133,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какая выгрузка отменяет другую?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какая выгрузка отменяет другую?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exports-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если обе выгрузки исправляют M0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exports-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как проверить остановку
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1397,6 +1436,45 @@
     <span class="md-ellipsis">
       
         Сколько стоит разрешить конфликт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какая выгрузка отменяет другую?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Какая выгрузка отменяет другую?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exports-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Если обе выгрузки исправляют M0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exports-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как проверить остановку
       
     </span>
   </a>
@@ -1871,6 +1949,97 @@ python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span cl
 </code></pre></div>
 <p>Скрипт воспроизводит заданный порядок записи после подготовки обоих отчётов. В <code>heads</code> перечислены квитанции, которые никто не заменил. При остановке после конфликта такая квитанция одна, но <code>complete</code> остаётся ложным. Проверяющий ждёт обе исправленные строки с их источниками и согласование именно этой версии.</p>
 <p>Здесь правки относятся к разным каналам. Если при чтении R2 окажется, что кто-то уже изменил ту же строку, функция <code>replace_line</code> остановится. Прежде чем собирать новый отчёт, придётся выяснить, какая выгрузка исправляет какую.</p>
+<h2 id="exports">Какая выгрузка отменяет другую?</h2>
+<p>Теперь обе поправки касаются маркетплейса. В реестре пока только майская R1 на 95 доставок. Сайт подтверждает 64, маркетплейс — 31. Для краткости назовём исходную выгрузку маркетплейса M0. До нового согласования помощник получил два файла.</p>
+<table>
+<thead>
+<tr>
+<th>Когда получили</th>
+<th>Файл</th>
+<th>Доставок за май</th>
+<th>Какую выгрузку заменяет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Первым</td>
+<td>B</td>
+<td>27</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Вторым</td>
+<td>A</td>
+<td>29</td>
+<td>M0</td>
+</tr>
+</tbody>
+</table>
+<p>В каждом файле приведён полный итог маркетплейса за май. Последний столбец поступил вместе с данными из каталога маркетплейса. По условиям опыта источник подтвердил, что список поправок полный. У помощника есть возможность проверить обе ссылки.</p>
+<p><strong>Какой отчёт вы отправите руководителю — на 91 или на 93 доставки?</strong> Какую ссылку приложите к строке маркетплейса? Запишите решение. Теперь представьте, что файлы пришли в обратном порядке. Изменится ли ваш ответ?</p>
+<details>
+<summary>Проследить путь от M0 до записи в реестре</summary>
+<p>A исправляет M0, а B исправляет A. Хотя B пришла первой, в отчёт берём её 27 доставок и ссылку на B. Итого <strong>64 + 27 = 91</strong>.</p>
+<p>Выбор последнего файла даст R2 на 93 доставки с согласованием <code>OK-A</code>. Поменяйте порядок доставки. Теперь обе стратегии дадут 91, хотя каталог остался прежним. Одного удачного запуска хватило бы, чтобы пропустить ошибку.</p>
+</details>
+<p><a href="playground.html?links=chain&amp;order=BA#exports">Сначала B, затем A</a> · <a href="playground.html?links=chain&amp;order=AB#exports">Сначала A, затем B</a></p>
+<p>Пусть руководитель одобрит любой из двух отчётов. Реестр в обоих случаях подтвердит, что R1 ещё действует. Но поле <code>replaces</code> связывает только версии отчёта. Чтобы проверить источник строки, нужна ещё одна связь — <code>supersedes</code> между выгрузками в каталоге маркетплейса.</p>
+<h3 id="exports-fork">Если обе выгрузки исправляют M0</h3>
+<p>Измените одну ячейку в таблице. Пусть B заменяет M0. Теперь каталог подтверждает две поправки к исходному числу 31, но ничего не говорит о приоритете A и B. В <a href="../agent-loop/#superseded-migration">главе 9</a> от такой связи зависело следующее чтение. Здесь от неё зависит, можно ли передать отчёт на согласование.</p>
+<p>В <a href="exports.py">коде опыта</a> <code>parent</code> хранит для каждой выгрузки ссылку на предыдущую. Проверим обе возможные цепочки до M0.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="n">parent</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">}:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">newer</span><span class="p">,</span> <span class="n">older</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">parent</span><span class="p">[</span><span class="n">newer</span><span class="p">]</span> <span class="o">==</span> <span class="n">older</span>
+                <span class="ow">and</span> <span class="n">parent</span><span class="p">[</span><span class="n">older</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"M0"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">newer</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Почему важно второе условие? Пусть B ссылается на A, а A — на B. Первое сравнение пройдёт. Второе обнаружит, что до M0 мы так и не дошли. Код остановит подготовку отчёта. Для произвольного числа выгрузок понадобятся проверка всей цепочки и защита от циклов.</p>
+<p>Проверьте три случая. В каждом сначала приходит B, затем A.</p>
+<table>
+<thead>
+<tr>
+<th>Что сообщает каталог</th>
+<th>Взяли последнюю</th>
+<th>Проверили связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="playground.html?links=fork&amp;order=BA#exports">Обе заменяют M0</a></td>
+<td>R2 на 93</td>
+<td>Уточнить, какая поправка действует</td>
+</tr>
+<tr>
+<td><a href="playground.html?links=equal&amp;order=BA#exports">Обе заменяют M0 и дают 29</a></td>
+<td>R2 на 93</td>
+<td>Уточнить, на какой файл ссылаться</td>
+</tr>
+<tr>
+<td><a href="playground.html?links=cycle&amp;order=BA#exports">A и B заменяют друг друга</a></td>
+<td>R2 на 93</td>
+<td>Запросить исправленную цепочку</td>
+</tr>
+</tbody>
+</table>
+<p>Во второй строке итог бесспорен. Если бы клиенту требовалась только предварительная оценка, можно было бы сообщить, что обе выгрузки дают 93 доставки вместе с сайтом. Для принятого отчёта нужна ещё и ссылка на действующий источник. Случайный выбор между одинаковыми числами эту задачу не решает.</p>
+<p>В первом случае сообщите клиенту, что удалось установить и чего не хватает для исправления.</p>
+<blockquote>
+<p>В реестре остался майский отчёт R1 на 95 доставок. Маркетплейс прислал две поправки к одной выгрузке. По A получается 93 доставки, по B — 91. Чтобы выпустить исправление, нужно подтверждение маркетплейса, какая выгрузка действует.</p>
+</blockquote>
+<p>Такое различие между спорными данными и явной заменой источника разбирает <a href="https://github.com/undefined-ui/second-brain-os/blob/main/docs/04-structuring/contradictions-and-supersession.md">Second Brain OS</a>. Для сверки сохраните обе выгрузки и их ссылки. В ответе укажите, какое свидетельство позволит продолжить работу.</p>
+<h3 id="exports-check">Как проверить остановку</h3>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и выполните команды из его каталога.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exports.py
+python3<span class="w"> </span>exports.py<span class="w"> </span>--order<span class="w"> </span>AB
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>fork<span class="w"> </span>--json
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>equal
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>cycle
+</code></pre></div>
+<p>Общий лимит каждой стратегии — 10 единиц. Шесть уже ушли на R1, ещё две — на чтение A и B. При однозначной замене последняя пара единиц идёт на согласование и запись. При остановке расход равен восьми.</p>
+<p>В выводе <code>--case fork --json</code> найдите <code>linked</code>. В <code>unresolved</code> должны остаться обе строки со ссылками на M0, в <code>registry</code> — неизменная R1. В <code>trace</code> после двух чтений должна быть остановка без вызовов <code>review</code> и <code>append</code>. Именно такой исход проверяющий отметит как верный. Если помощник просто потеряет обе поправки, реестр будет выглядеть так же, но продолжить сверку будет не с чем.</p>
 <p>В начале книги помощнику приходилось выбирать, куда потратить последнее обращение к инструменту. Теперь можно дать этому выбору проверяемое основание. Для T1 достаточно задать вопрос. Для T2 дополнительное чтение приносит недостающее число. Для T4 после перезапуска ценнее прочитать квитанцию, чем заново записать уже принятый отчёт. Каждое решение оставляет след — в источниках, расходах и конечной записи, которую получит другой человек.</p>
 
 

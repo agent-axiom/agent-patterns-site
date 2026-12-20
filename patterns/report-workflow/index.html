@@ -1133,6 +1133,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which export supersedes the other?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which export supersedes the other?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exports-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When both exports correct M0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exports-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to verify a stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1397,6 +1436,45 @@
     <span class="md-ellipsis">
       
         What does resolving the conflict cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which export supersedes the other?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which export supersedes the other?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exports-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When both exports correct M0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exports-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to verify a stop
       
     </span>
   </a>
@@ -1871,6 +1949,97 @@ python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span cl
 </code></pre></div>
 <p>The script replays the selected write order after both reports are ready. The <code>heads</code> list contains receipts that no later row has replaced. Stopping at the conflict leaves a single receipt in that list, but <code>complete</code> remains false. The evaluator requires both corrected lines with their sources and approval for that exact version.</p>
 <p>Here the workers changed different channels. If the same line has already changed in R2, <code>replace_line</code> stops. Before assembling another report, find out which export supersedes the other.</p>
+<h2 id="exports">Which export supersedes the other?</h2>
+<p>This time both corrections concern the marketplace. The register contains only R1, the May report for 95 deliveries. The website accounts for 64 and the marketplace for 31. Call the original marketplace export M0. Before submitting a new report for review, the assistant receives two files.</p>
+<table>
+<thead>
+<tr>
+<th>Arrival</th>
+<th>File</th>
+<th>May deliveries</th>
+<th>Export it supersedes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>B</td>
+<td>27</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>A</td>
+<td>29</td>
+<td>M0</td>
+</tr>
+</tbody>
+</table>
+<p>Each file contains the full May count for the marketplace. The last column comes with the data from the marketplace catalogue. For this exercise the source has confirmed that the list of corrections is complete. The assistant can check both links.</p>
+<p><strong>Which total will you submit for review, 91 or 93?</strong> Which file will you cite for the marketplace line? Write down your decision. Would you change it if the files arrived in reverse order?</p>
+<details>
+<summary>Follow the links from M0 to the register</summary>
+<p>A corrects M0 and B corrects A. Though B arrived first, use its 27 deliveries and cite B. The total is <strong>64 + 27 = 91</strong>.</p>
+<p>Taking the last arrival gives R2 for 93 with approval <code>OK-A</code>. Reverse the order and both strategies return 91. The catalogue is unchanged. A single successful run could have hidden the error.</p>
+</details>
+<p><a href="playground.html?links=chain&amp;order=BA#exports">B first, then A</a> · <a href="playground.html?links=chain&amp;order=AB#exports">A first, then B</a></p>
+<p>Suppose the supervisor approves either report. Both pass the check that R1 is current. The <code>replaces</code> field links report versions in the register. Checking the source requires a different link, <code>supersedes</code>, between exports in the marketplace catalogue.</p>
+<h3 id="exports-fork">When both exports correct M0</h3>
+<p>Change one cell in the table. Let B supersede M0. The catalogue now confirms two corrections to the original 31 but gives neither A nor B priority. In <a href="../agent-loop/#superseded-migration">Chapter 9</a> this relationship determined the next read. Here it determines whether the assistant can submit the report for review.</p>
+<p>In the <a href="exports.py">example</a>, <code>parent</code> maps each export to its predecessor. Check both possible chains back to M0.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="n">parent</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">}:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">newer</span><span class="p">,</span> <span class="n">older</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">parent</span><span class="p">[</span><span class="n">newer</span><span class="p">]</span> <span class="o">==</span> <span class="n">older</span>
+                <span class="ow">and</span> <span class="n">parent</span><span class="p">[</span><span class="n">older</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"M0"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">newer</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Why check the second condition? Suppose B points to A and A points back to B. The first comparison succeeds. The second reveals that we never reached M0. The assistant stops preparing the report. For an arbitrary number of exports we would need to check the entire chain and detect cycles.</p>
+<p>Try three cases. B arrives first in each.</p>
+<table>
+<thead>
+<tr>
+<th>Catalogue</th>
+<th>Take the last arrival</th>
+<th>Check the links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="playground.html?links=fork&amp;order=BA#exports">Both supersede M0</a></td>
+<td>R2 for 93</td>
+<td>Ask which correction applies</td>
+</tr>
+<tr>
+<td><a href="playground.html?links=equal&amp;order=BA#exports">Both supersede M0 and give 29</a></td>
+<td>R2 for 93</td>
+<td>Ask which file to cite</td>
+</tr>
+<tr>
+<td><a href="playground.html?links=cycle&amp;order=BA#exports">A and B supersede each other</a></td>
+<td>R2 for 93</td>
+<td>Request a corrected chain</td>
+</tr>
+</tbody>
+</table>
+<p>In the second case the total is clear. For a preliminary estimate, the assistant could say that both exports give 93 deliveries including the website. An accepted report also needs a reference to the current source. Choosing arbitrarily between equal counts leaves that question open.</p>
+<p>For the first case, the assistant could reply as follows.</p>
+<blockquote>
+<p>The May register still shows 95 deliveries under R1. The marketplace sent two corrections to the same export. A gives 93 deliveries in total and B gives 91. To issue a correction we need the marketplace to confirm which export applies.</p>
+</blockquote>
+<p><a href="https://github.com/undefined-ui/second-brain-os/blob/main/docs/04-structuring/contradictions-and-supersession.md">Second Brain OS</a> discusses this distinction between conflicting evidence and explicit supersession. Keep both exports and their references for reconciliation. Tell the customer what evidence would let you proceed.</p>
+<h3 id="exports-check">How to verify a stop</h3>
+<p>Unpack the <a href="experiment.zip">chapter archive</a> and run these commands from the extracted directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exports.py
+python3<span class="w"> </span>exports.py<span class="w"> </span>--order<span class="w"> </span>AB
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>fork<span class="w"> </span>--json
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>equal
+python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>cycle
+</code></pre></div>
+<p>Each strategy has a limit of 10 units. R1 cost six, and reading A and B costs two more. With an unambiguous replacement, review and registration use the last two units. Stopping costs eight in total.</p>
+<p>Find <code>linked</code> in the output of <code>--case fork --json</code>. The <code>unresolved</code> field should retain both lines with references to M0. The <code>registry</code> should contain only the unchanged R1. In <code>trace</code>, look for two reads followed by a stop, with no <code>review</code> or <code>append</code>. The evaluator counts this as correct. Losing both corrections would leave the same register but no evidence to reconcile.</p>
 <p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
 
 

@@ -134,6 +134,29 @@
     <div id="writerResults" class="grid" aria-live="polite"></div>
     <a href="./#writers">Back to the walkthrough</a>
   </section>
+  <section aria-labelledby="exports">
+    <h2 id="exports">T1. Two marketplace corrections</h2>
+    <p>May receipt R1 lists 64 website deliveries and 31 marketplace deliveries from export M0. Two marketplace corrections arrived before review. Each export gives the entire channel count.</p>
+    <div class="controls">
+      <div><label for="exportCase">Links in the source catalogue</label>
+        <select id="exportCase">
+          <option value="chain">B supersedes A</option>
+          <option value="fork">Both supersede M0</option>
+          <option value="equal">Both supersede M0, equal counts</option>
+          <option value="cycle">Cycle between A and B</option>
+        </select></div>
+      <div><label for="exportOrder">Arrival order</label>
+        <select id="exportOrder">
+          <option value="BA">B first, then A</option>
+          <option value="AB">A first, then B</option>
+        </select></div>
+    </div>
+    <div aria-live="polite">
+      <blockquote id="exportInputs"></blockquote>
+      <div id="exportResults" class="grid"></div>
+    </div>
+    <a href="./#exports">Back to the walkthrough</a>
+  </section>
   <footer><p>Python generated traces for each budget. The browser selects the available steps and recalculates the totals. Download the example to change the inputs or record new model replies.</p>
     <a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>

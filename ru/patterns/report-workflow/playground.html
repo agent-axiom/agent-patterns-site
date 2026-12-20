@@ -134,6 +134,29 @@
     <div id="writerResults" class="grid" aria-live="polite"></div>
     <a href="./#writers">Вернуться к разбору в главе</a>
   </section>
+  <section aria-labelledby="exports">
+    <h2 id="exports">T1. Две поправки маркетплейса</h2>
+    <p>В R1 за май 64 доставки сайта и 31 доставка маркетплейса по выгрузке M0. Две поправки маркетплейса пришли до согласования. В каждой выгрузке указан полный итог канала.</p>
+    <div class="controls">
+      <div><label for="exportCase">Связи в каталоге источника</label>
+        <select id="exportCase">
+          <option value="chain">B заменяет A</option>
+          <option value="fork">Обе заменяют M0</option>
+          <option value="equal">Обе заменяют M0, числа равны</option>
+          <option value="cycle">Цикл между A и B</option>
+        </select></div>
+      <div><label for="exportOrder">Порядок получения</label>
+        <select id="exportOrder">
+          <option value="BA">Сначала B, затем A</option>
+          <option value="AB">Сначала A, затем B</option>
+        </select></div>
+    </div>
+    <div aria-live="polite">
+      <blockquote id="exportInputs"></blockquote>
+      <div id="exportResults" class="grid"></div>
+    </div>
+    <a href="./#exports">Вернуться к разбору в главе</a>
+  </section>
   <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
     <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
 </div>
