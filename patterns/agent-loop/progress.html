@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is another read worth it? · 9</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:100%/1.5 system-ui,sans-serif; background:#f7f7f2; color:#183733 }
+main { max-width:63rem; margin:auto; padding:1.4rem clamp(1rem,4vw,3rem) 3rem }
+nav, .row { display:flex; flex-wrap:wrap; align-items:end; gap:.85rem }
+nav { justify-content:space-between }
+a { color:#215849; text-underline-offset:.2em }
+h1,h2 { font:500 clamp(2rem,5vw,3rem)/1.14 Georgia,serif; margin:.65em 0 .35em }
+h2 { font-size:1.45rem; margin:0 0 .45rem }
+p { margin:.45rem 0 }
+.row { margin:1.25rem 0 }
+label { display:grid; gap:.3rem; font-weight:600 }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #768e83; border-radius:.35rem; padding:.55rem; cursor:pointer }
+button { background:#20554b; color:white; padding-inline:1rem }
+button:hover { background:#123e38 }
+:focus-visible { outline:3px solid #1364a3; outline-offset:3px }
+#results { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); padding:0; list-style:none }
+section { background:white; border:1px solid #c3d0c8; border-top:4px solid #bc8a38; padding:1rem }
+
+#schedule { background:#e6eee8; border-left:4px solid #215849; padding:.8rem 1rem; white-space:pre-line }
+#verdict { font-weight:bold }
+section p { font-size:.95rem }
+section { min-width:0; overflow-wrap:anywhere; border-top-color:#215849 }
+section[data-outcome="stalled"] { border-top-color:#bc8a38 }
+section[data-outcome="budget"] { border-top-color:#708594 }
+#guess { max-width:100% }
+
+#schedule { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+#results ol { padding-left:1.6rem; font-size:.93rem }
+#results li { padding:.45rem 0; border-top:1px solid #d5ded7 }
+small { color:#45605a; display:block; font-size:.91em }
+#guess { width:100% }
+label { max-width:100% }
+</style>
+<script defer src="progress.js"></script>
+</head>
+<body><main>
+<nav><a href="./#progress">← Chapter 9</a><a href="experiment.zip">Download example · Python</a></nav>
+<h1>Is another read worth it?</h1>
+<p>Both executors remember each name and version they read. The second also counts consecutive familiar moves between names. A new move resets the count.</p>
+<p id="error" role="alert">The replay requires JavaScript and a connection to the book site.</p>
+<div id="lab" hidden>
+<div class="row">
+<label>Catalog<select id="caseId"></select></label>
+<label>Read limit<select id="budget"></select></label>
+<label>Repeat threshold<select id="patience"></select></label>
+</div>
+<p>The first four reads without a threshold, or fewer if the route ends sooner. Each arrow points to the next address.</p>
+<p id="schedule"></p>
+<p>An active entry ends the search. Before another read, check for a repeated address, then the read limit, then the threshold.</p>
+<form class="row">
+<label>How will the threshold policy stop?
+<select required id="guess">
+<option value="">Choose an outcome</option>
+<option value="stalled">No new moves</option>
+<option value="found">Table found</option>
+<option value="cycle">Cycle proven</option>
+<option value="budget">Out of reads</option>
+</select></label>
+<button>Compare routes</button>
+</form>
+<div aria-live="polite"><p id="verdict"></p><p id="difference"></p><div id="results"></div></div>
+</div>
+</main></body>
+</html>

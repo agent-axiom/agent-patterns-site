@@ -807,6 +807,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A loop without repeated states
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A loop without repeated states">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#progress-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as progress?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four identical replies, two ways the path can end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where should we set the threshold?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. When should the counter reset?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1257,6 +1318,67 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A loop without repeated states
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A loop without repeated states">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#progress-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as progress?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four identical replies, two ways the path can end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where should we set the threshold?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise. When should the counter reset?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1799,6 +1921,116 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p><strong>T24.</strong> Even on the last page we found no grounds to discard M-71. Two versions remain, so the stop reason is <code>ambiguous</code>. We could open either entry with a fifth read, but even a matching ID would leave the conflict unresolved. I'd ask the journal owner which event applies to C-60.</p>
 <p>Compare the <code>first</code> results across all three cases. This policy spends the fourth read on C-70 and sees the same <code>tbl_820</code> every time. Its trace gives us no way to tell these cases apart.</p>
 </details>
+<h2 id="progress">A loop without repeated states</h2>
+<p>“It's going in circles. Should I stop it?” the analyst asks. Two names keep flashing across the screen, <code>sales_daily</code> and <code>orders_day</code>. Yet every address in the call log is different. How can both observations be true?</p>
+<p>Go back to the catalog with explicit versions from T9. Let's use A for <code>sales_daily</code> and B for <code>orders_day</code>. The search has a budget of eight reads. Here's everything the analyst and the executor know after the first four.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Read</th>
+<th>Opened</th>
+<th>Next address</th>
+<th>Move between names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>A in v1</td>
+<td>B in v1</td>
+<td>First A → B</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>B in v1</td>
+<td>A in v2</td>
+<td>First B → A</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A in v2</td>
+<td>B in v2</td>
+<td>A → B again</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>B in v2</td>
+<td>A in v3</td>
+<td>B → A again</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Would you spend the fifth read on A in v3?</strong> Write down your decision and the sentence you'd use to explain it to the analyst. If you'd stop here, what can you already say about the table?</p>
+<p>Look at the names alone and you'll see a loop from A to B and back to A. Put the versions back in the addresses and we haven't seen the same catalog state twice. We haven't even opened A in v3. We can't report a closed path the way we did in T23.</p>
+<h3 id="progress-rule">What counts as progress?</h3>
+<p>Both executors check for an exact repeat of a name and version. Both enforce a hard read limit. The first (<code>limit</code>) follows links as long as it has a read left and the next address is new. The second (<code>progress</code>) can stop early. Let's take a move between names we haven't seen on this route as a sign of progress. Two familiar moves in a row will put the search on hold.</p>
+<p>The executor keeps two sets. The first contains the complete addresses of entries it has read. A return to one of these proves a cycle. The second contains ordered pairs of names without versions. We use it to estimate whether another read is worthwhile. Direction matters. After A → B, the move B → A still counts as new.</p>
+<p>Here's how the <a href="versioned_catalog.py">executor</a> updates the number of consecutive familiar moves.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">update_streak</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">streak</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
+    <span class="n">edge</span> <span class="o">=</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">streak</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">edges</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">edge</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span>
+</code></pre></div>
+<p>For the four rows above, <code>streak</code> takes the values 0, 0, 1, 2. The last two moves are different from one another. What matters is that we've seen each of them before. When the executor gets an active entry it returns the name and ID immediately. There's no move to count.</p>
+<h3 id="progress-prefix">Four identical replies, two ways the path can end</h3>
+<p><a href="progress.html?case=T25&amp;budget=8&amp;patience=2">Open T25 in the browser</a> and predict why the second executor will stop. Compare the two routes. Then change just the catalog to T9. To run locally, extract the <a href="experiment.zip">chapter archive</a> and execute both commands in the directory you unpacked. <a href="progress.py">Experiment code</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9
+</code></pre></div>
+<details>
+<summary>Check what we gained and what we lost</summary>
+<table>
+<thead>
+<tr>
+<th>Catalog</th>
+<th>Read limit and exact repeats</th>
+<th>Also stop at a threshold of 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T25</td>
+<td>8 reads, <code>budget</code></td>
+<td>4 reads, <code>stalled</code></td>
+</tr>
+<tr>
+<td>T9</td>
+<td>5 reads, <code>found</code></td>
+<td>4 reads, <code>stalled</code></td>
+</tr>
+</tbody>
+</table>
+<p>In T25 the entry for A in v3 points to B in v3. The names keep alternating. After eight reads the first executor stops just before A in v5. The four additional reads didn't turn up an active table. This run tells us nothing about what's inside A in v5.</p>
+<p>In T9 the fifth read confirms <code>sales_daily</code> in v3 with ID <code>tbl_742</code>. The second executor saved a single read at the cost of a verified answer. Judged only by spending, both early stops look good.</p>
+<p>Compare the first four reads in the two traces. Even the entry IDs C-10, C-20, C-30 and C-40 match. So do the links they contain. A rule that sees only these observations has no grounds for stopping in T25 while continuing in T9. We have to pay for at least one new observation to tell the two catalogs apart.</p>
+<p>I'd save the next address in <code>pending</code> and tell the analyst, “The last two moves both appeared earlier in the route. I stopped after four of eight reads. The next entry is <code>sales_daily</code> in v3. I've left the report link unchanged.” If the caller retains the trace and the remaining budget, the analyst can authorize the next step without making the assistant start over.</p>
+</details>
+<h3 id="progress-threshold">Where should we set the threshold?</h3>
+<p>Try raising <code>--patience</code> from two to three. How many reads will you save in T25? Can the executor now confirm the table in T9? Then reset the threshold to two and cut the budget to four.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<details>
+<summary>Check what happens at the boundary</summary>
+<p>With a threshold of three, the progress check lets us reach the fifth read in both catalogs. In T25 we see the third familiar move in a row. Three reads go unused. In T9 that fifth read returns an active entry. The search succeeds.</p>
+<p>With four reads and a threshold of two, both limits take effect on the same step. We chose to report <code>budget</code> when there's no longer a read to spend. We reserve <code>stalled</code> for a decision to stop while another read is still available. If the next address exactly matches a previous one, <code>cycle</code> takes precedence even on the last read. Try T8 with a budget of two to check that distinction.</p>
+</details>
+<h3 id="progress-exercise">Exercise. When should the counter reset?</h3>
+<p>T26 introduces a third name C, <code>daily_feed</code>. Here are the first six moves.</p>
+<p><strong>A → B → A → B → C → A → B</strong></p>
+<p>The six starting addresses are distinct. The seventh entry, B in v3, is active. Allow seven reads and work out the count after each arrow. Will the assistant reach the table with a threshold of one? What about two? What changes if you count every familiar move since the start of the search?</p>
+<p><a href="progress.html?case=T26&amp;budget=7&amp;patience=2">Check your prediction in the browser</a> or run both commands.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">1</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<details>
+<summary>Check the six moves</summary>
+<p>The counts are 0, 0, 1, 0, 0, 1. A threshold of one ends the search after the third read. At two, the executor reaches the new move B → C and resets the counter. It still remembers A → B, so the count goes back up to one on read six. The seventh read confirms <code>orders_day</code> in v3 with ID <code>tbl_815</code>. A running total of all familiar moves would hit two at read six. Once again we'd miss the answer by a single step.</p>
+</details>
+<p>To choose a threshold for your catalog, save the traces from searches run with the full read budget. Replay those same responses at several thresholds. For each threshold, count the reads you saved on unsuccessful routes and the verified tables you stopped finding. Include long routes that did succeed. On a test set made up entirely of dead ends, the most impatient executor will always look economical.</p>
 <p>For a catalog with one entry format and a known depth, I would start with a fixed route. If entries of different ages provide different hints and the chain length is unknown, it is easier to choose the next call from the observation. In either case I would update the report link once two conditions hold. An active catalog entry confirms the final name, and every transition to it follows from the preceding record.</p>
 <p>The next chapter applies this choice after each observation to a search through a policy. The first section gives the address of an appendix, and the answer needs citations to both. <a href="../evidence-search/">Chapter 10. Finding evidence and answering with citations</a></p>
 

@@ -34,9 +34,21 @@ CASES = {
 }
 
 
-def execute(read_catalog, mode, budget=3):
+def update_streak(edges, streak, source, destination):
+    edge = (source, destination)
+    if edge in edges:
+        return streak + 1
+    edges.add(edge)
+    return 0
+
+
+def execute(read_catalog, mode, budget=3, *, patience=None):
     if mode not in MODES or type(budget) is not int or not 1 <= budget <= 9:
         raise ValueError("Expected a known mode and a budget of 1–9 reads")
+    if patience is not None and (type(patience) is not int or patience < 1):
+        raise ValueError("Expected a positive threshold")
+    edges = set()
+    streak = 0
     name, version = START
     visited = set()
     trace = []
@@ -49,6 +61,11 @@ def execute(read_catalog, mode, budget=3):
             break
         if len(trace) == budget:
             reason = "budget"
+            pending = {"name": name, "version": version}
+            break
+
+        if patience is not None and streak >= patience:
+            reason = "stalled"
             pending = {"name": name, "version": version}
             break
 
@@ -69,6 +86,9 @@ def execute(read_catalog, mode, budget=3):
         if not nonempty(record.get("next")) or not nonempty(record.get("next_version")):
             reason = "invalid"
             break
+        if patience is not None:
+            streak = update_streak(edges, streak, name, record["next"])
+            trace[-1]["streak"] = streak
         name, version = record["next"], record["next_version"]
     return {
         "calls": len(trace), "reason": reason, "target": target,

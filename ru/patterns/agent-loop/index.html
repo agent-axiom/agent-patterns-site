@@ -807,6 +807,67 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цикл без повторяющихся состояний
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Цикл без повторяющихся состояний">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#progress-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие изменения считать прогрессом
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Четыре одинаковых ответа, два разных продолжения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где поставить порог
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Когда обнулить счётчик
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1257,6 +1318,67 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цикл без повторяющихся состояний
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Цикл без повторяющихся состояний">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#progress-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какие изменения считать прогрессом
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Четыре одинаковых ответа, два разных продолжения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где поставить порог
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#progress-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Упражнение. Когда обнулить счётчик
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1799,6 +1921,116 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p><strong>T24.</strong> На последней странице так и не нашлось основания снять M-71 с рассмотрения. Остаются две версии, причина остановки — <code>ambiguous</code>. Открыть любую одну карточку за пятое чтение можно, но даже совпадение идентификатора не разрешит спор между двумя событиями. Я бы попросил владельца журнала уточнить, какое из них действует для C-60.</p>
 <p>Сравните ответы <code>first</code> во всех трёх случаях. Исполнитель тратит четвёртое чтение на C-70 и каждый раз видит одну и ту же <code>tbl_820</code>. По его трассировке эти три ситуации неразличимы.</p>
 </details>
+<h2 id="progress">Цикл без повторяющихся состояний</h2>
+<p>«Он ходит по кругу. Остановить?» — спрашивает аналитик. На экране чередуются два имени, <code>sales_daily</code> и <code>orders_day</code>. В журнале вызовов все адреса разные. Как такое возможно?</p>
+<p>Вернёмся к опыту с версиями каталога. Обозначим <code>sales_daily</code> буквой A, а <code>orders_day</code> буквой B. Вот первые четыре чтения из восьми разрешённых.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Чтение</th>
+<th>Открыли</th>
+<th>Куда ведёт ссылка</th>
+<th>Переход между именами</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>A в v1</td>
+<td>B в v1</td>
+<td>A → B впервые</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>B в v1</td>
+<td>A в v2</td>
+<td>B → A впервые</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A в v2</td>
+<td>B в v2</td>
+<td>A → B повторно</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>B в v2</td>
+<td>A в v3</td>
+<td>B → A повторно</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Потратили бы вы пятое чтение на A в v3?</strong> Запишите, как объясните своё решение аналитику.</p>
+<p>По именам виден цикл A → B → A. С учётом версии ни один адрес ещё не повторился. Мы даже не открывали A в v3. Объявлять цикл, как в T23, рано.</p>
+<h3 id="progress-rule">Какие изменения считать прогрессом</h3>
+<p>У обоих исполнителей есть жёсткий лимит чтений и проверка точного повтора пары «имя, версия». Первый (<code>limit</code>) идёт по ссылкам, пока есть чтения и следующий адрес ещё не посещён. Второй (<code>progress</code>) остановится раньше, если дважды подряд встретит знакомый переход между именами.</p>
+<p>В одном множестве храним полные адреса для доказательства цикла. В другом — пары имён без версий для оценки прогресса. Направление важно. После A → B переход B → A для нас новый.</p>
+<p>Вот как <a href="versioned_catalog.py">исполнитель</a> обновляет число знакомых переходов подряд.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">update_streak</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">streak</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">):</span>
+    <span class="n">edge</span> <span class="o">=</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">streak</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">edges</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">edge</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span>
+</code></pre></div>
+<p>В таблице выше <code>streak</code> равен 0, 0, 1, 2. Последние два перехода разные, но оба уже встречались. Если карточка действующая, исполнитель сразу возвращает имя и идентификатор.</p>
+<h3 id="progress-prefix">Четыре одинаковых ответа, два разных продолжения</h3>
+<p><a href="progress.html?case=T25&amp;budget=8&amp;patience=2">Откройте T25</a>, предскажите причину остановки и сравните маршруты. Смените только каталог на T9. Или запустите <a href="progress.py">пример</a> из распакованного <a href="experiment.zip">архива главы</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9
+</code></pre></div>
+<details>
+<summary>Проверить, что мы выиграли и что потеряли</summary>
+<table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Только лимит и точный повтор</th>
+<th>Дополнительно порог 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T25</td>
+<td>8 чтений, <code>budget</code></td>
+<td>4 чтения, <code>stalled</code></td>
+</tr>
+<tr>
+<td>T9</td>
+<td>5 чтений, <code>found</code></td>
+<td>4 чтения, <code>stalled</code></td>
+</tr>
+</tbody>
+</table>
+<p>В T25 карточка A в v3 ведёт к B в v3. И дальше имена чередуются. После восьми чтений первый исполнитель остановился перед A в v5. За четыре дополнительных чтения он не нашёл действующую таблицу. Что находится в A в v5, из этого прогона неизвестно.</p>
+<p>В T9 пятое чтение подтверждает <code>sales_daily</code> в v3 с идентификатором <code>tbl_742</code>. Второй исполнитель сэкономил одно чтение ценой готового ответа. Если мы считаем только расходы, обе остановки выглядят удачными.</p>
+<p>Сравните первые четыре чтения. Совпадают и номера карточек C-10, C-20, C-30, C-40, и ссылки в них. Как до пятого чтения решить, что в T25 надо остановиться, а в T9 продолжить? Из полученных данных этого узнать нельзя.</p>
+<p>«Два знакомых перехода подряд. Потратил четыре чтения из восьми. Следующая карточка — <code>sales_daily</code> в v3. Ссылку в отчёте оставил прежней». Так можно ответить аналитику. Для продолжения сохраните маршрут, остаток бюджета и адрес из <code>pending</code>.</p>
+</details>
+<h3 id="progress-threshold">Где поставить порог</h3>
+<p>Попробуйте увеличить <code>--patience</code> с двух до трёх. Сколько чтений удастся сохранить в T25? Успеет ли исполнитель подтвердить таблицу в T9? Затем верните порог два и уменьшите бюджет до четырёх.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<details>
+<summary>Сверить границы остановки</summary>
+<p>Порог три позволяет дойти до пятого чтения. В T25 это третий знакомый переход подряд. Остаются три чтения. В T9 это действующая карточка.</p>
+<p>Если порог достигнут на последнем чтении, вернём <code>budget</code>. Причину <code>stalled</code> оставим для случая, когда могли читать дальше, но воздержались. Доказанный цикл (<code>cycle</code>) имеет приоритет даже при нулевом остатке. Проверьте T8 с лимитом два.</p>
+</details>
+<h3 id="progress-exercise">Упражнение. Когда обнулить счётчик</h3>
+<p>В T26 появилось третье имя C — <code>daily_feed</code>. Первые шесть переходов идут так.</p>
+<p><strong>A → B → A → B → C → A → B</strong></p>
+<p>Все шесть исходных адресов различны. Седьмая карточка B в v3 действующая. При лимите семь вычислите счётчик после каждой стрелки. Дойдёт ли помощник до таблицы при пороге один? А при двух? Что изменится, если считать все знакомые переходы с начала работы?</p>
+<p><a href="progress.html?case=T26&amp;budget=7&amp;patience=2">Проверьте прогноз в браузере</a> или выполните обе команды.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">1</span>
+python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<details>
+<summary>Проверить шесть переходов</summary>
+<p>Получится 0, 0, 1, 0, 0, 1. При пороге один поиск остановится уже после третьего чтения. При двух новый переход B → C сбросит счётчик. Пара A → B останется в памяти, и на шестом чтении счётчик снова станет равен единице. Седьмое чтение подтвердит <code>orders_day</code> в v3 и <code>tbl_815</code>. Если сложить повторы за весь путь, на шестом чтении получится два. Мы снова пропустим ответ за один шаг до цели.</p>
+</details>
+<p>На записях прогонов с полным лимитом сравните несколько порогов. Посчитайте сэкономленные чтения на безрезультатных маршрутах и потерянные ответы на успешных. Обязательно включите длинные пути к цели. На одних тупиках самый нетерпеливый исполнитель всегда выглядит экономным.</p>
 <p>Для каталога с одним форматом карточек и известной глубиной я бы начал с фиксированного маршрута. Если разные поколения карточек дают разные подсказки, а длина цепочки заранее неизвестна, удобнее выбирать следующий запрос по наблюдению. В обоих случаях ссылку в отчёте я бы заменил после двух проверок. Последнее имя подтверждено действующей карточкой, и каждый переход к ней можно объяснить по предыдущей записи.</p>
 <p>В следующей главе применим выбор по наблюдению к поиску по регламенту. Первый прочитанный пункт подскажет адрес приложения, а для вывода понадобятся ссылки на оба фрагмента. <a href="../evidence-search/">Глава 10. Поиск доказательств и ответ со ссылками</a></p>
 
