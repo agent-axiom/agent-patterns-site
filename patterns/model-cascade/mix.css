@@ -1,0 +1,41 @@
+:root { color-scheme:light; font:100%/1.45 system-ui,sans-serif; color:#203842; background:#f6f5f0 }
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:58rem; margin:auto; padding:1.5rem clamp(1rem,4vw,3rem) 3rem }
+nav,.controls,li { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center }
+nav,li { justify-content:space-between }
+a { color:#215975; text-underline-offset:.2em }
+h1,h2 { font:normal clamp(2rem,4vw,3rem)/1.1 Georgia,serif; margin:.8em 0 .45em }
+h2 { font-size:1.4rem }
+fieldset { min-width:0; border:1px solid #b3c6c2; padding:1rem; margin:1.25rem 0 }
+legend { font-weight:700; padding:0 .5rem }
+button,select { border:1px solid #547276; background:white; color:#214952; font:inherit; padding:.46rem .7rem; border-radius:.3rem; cursor:pointer }
+#check { background:#18545a; color:white; font-weight:bold }
+#pairs,.cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:1rem 0 }
+#pairs label { display:flex; gap:.35rem; align-items:center; padding:.7rem; background:white; cursor:pointer }
+#pairs label:has(:checked) { background:#d7eae6 }
+input { accent-color:#18545a; width:1.1rem; height:1.1rem; margin:0 }
+code { margin-left:auto }
+section { background:white; border-top:3px solid #648285; padding:1rem; font-variant-numeric:tabular-nums }
+section:last-child { border-color:#a46724 }
+section h2,dl { margin:0 }
+b { font-size:2rem }
+small { display:block; margin-bottom:.5rem }
+dl { display:grid; grid-template-columns:1fr auto }
+dd { margin:0; font-weight:600 }
+ul { list-style:none; padding:0 }
+li { padding:.6rem 0; border-bottom:1px solid #b3c6c2 }
+@media(max-width:43rem) {
+  #pairs {grid-template-columns:repeat(2,minmax(0,1fr)); font-size:.9rem }
+  #pairs label { padding:.55rem .3rem; gap:.25rem }
+  .cards { grid-template-columns:1fr }
+  section {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:.2rem; padding:.75rem }
+  dl { grid-area:1/2/4/3; font-size:.93rem }
+  section h2 { font-size:1.17rem }
+  small { margin:0 }
+  code { margin-left:0 }
+}
+@media(max-width:365px) {
+  #pairs,section {grid-template-columns:1fr}
+  dl { grid-area:auto }
+}

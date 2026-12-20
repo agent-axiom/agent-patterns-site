@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does a correct parse cost? · K1–K6</title>
+  <link rel="stylesheet" href="mix.css">
+  <script type="module" src="mix.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#request-mix">← Chapter 16. Model cascades</a>
+    <a href="experiment.zip">Python example ↓</a></nav>
+  <h1>What does a correct parse cost?</h1>
+  <p>Tick the orders expressed in boxes. Other requests give the total in packs. The replies are scripted. Compact calls cost 1 and expensive calls cost 5.</p>
+  <form>
+    <fieldset disabled>
+      <legend>Request mix</legend>
+      <div class="controls">
+        <button type="button" data-mask="100000">Only K1</button>
+        <button type="button" data-mask="111110">K1–K5</button>
+        <button type="button" data-mask="111111">All six</button>
+      </div>
+      <div id="pairs"></div>
+      <div class="controls">
+        <label>Per request
+          <select id="budget"><option>6</option><option>5</option></select>
+        </label>
+        <code id="mask"></code>
+      </div>
+      <p>How many correct commands will the cascade return?</p>
+      <div class="controls">
+        <select id="guess" required aria-label="Prediction">
+          <option value="">Predict</option>
+          <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+        </select>
+        <button id="check">Compare policies</button>
+      </div>
+    </fieldset>
+  </form>
+  <noscript>Enable JavaScript or download the archive.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>

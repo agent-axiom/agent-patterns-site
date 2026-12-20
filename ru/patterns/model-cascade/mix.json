@@ -1,0 +1,8 @@
+[
+  {"id":"K1","order":"Z-5101","boxes":2,"size":6,"packs":12,"plain":[12,12],"boxed":[18,12]},
+  {"id":"K2","order":"Z-5102","boxes":3,"size":4,"packs":12,"plain":[12,12],"boxed":[12,12]},
+  {"id":"K3","order":"Z-5103","boxes":4,"size":5,"packs":20,"plain":[20,20],"boxed":[20,5]},
+  {"id":"K4","order":"Z-5104","boxes":2,"size":8,"packs":16,"plain":[16,16],"boxed":[24,16]},
+  {"id":"K5","order":"Z-5105","boxes":3,"size":6,"packs":18,"plain":[18,18],"boxed":[18,18]},
+  {"id":"K6","order":"Z-5106","boxes":5,"size":4,"packs":20,"plain":[20,20],"boxed":[16,20]}
+]

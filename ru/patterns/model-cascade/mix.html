@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сколько стоит верный разбор? · K1–K6</title>
+  <link rel="stylesheet" href="mix.css">
+  <script type="module" src="mix.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#request-mix">← Глава 16. Каскад моделей</a>
+    <a href="experiment.zip">Архив с Python ↓</a></nav>
+  <h1>Сколько стоит верный разбор?</h1>
+  <p>Отметьте заказы в коробах. В остальных письмах указано готовое количество упаковок. Ответы моделей заданы вручную. Первый разбор стоит 1, дорогой — 5.</p>
+  <form>
+    <fieldset disabled>
+      <legend>Состав очереди</legend>
+      <div class="controls">
+        <button type="button" data-mask="100000">Только K1</button>
+        <button type="button" data-mask="111110">K1–K5</button>
+        <button type="button" data-mask="111111">Все шесть</button>
+      </div>
+      <div id="pairs"></div>
+      <div class="controls">
+        <label>Лимит на письмо
+          <select id="budget"><option>6</option><option>5</option></select>
+        </label>
+        <code id="mask"></code>
+      </div>
+      <p>Сколько верных команд выдаст каскад?</p>
+      <div class="controls">
+        <select id="guess" required aria-label="Прогноз">
+          <option value="">Ваш прогноз</option>
+          <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+        </select>
+        <button id="check">Сравнить три способа</button>
+      </div>
+    </fieldset>
+  </form>
+  <noscript>Включите JavaScript или скачайте архив.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>
