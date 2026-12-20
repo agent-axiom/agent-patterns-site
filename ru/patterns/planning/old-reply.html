@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ответ на старый запрос · 6</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:100%/1.5 system-ui,sans-serif; background:#f7f7f2; color:#183733 }
+main { max-width:63rem; margin:auto; padding:1.4rem clamp(1rem,4vw,3rem) 3rem }
+nav, .row { display:flex; flex-wrap:wrap; align-items:end; gap:.85rem }
+nav { justify-content:space-between }
+a { color:#215849; text-underline-offset:.2em }
+h1,h2 { font:500 clamp(2rem,5vw,3rem)/1.14 Georgia,serif; margin:.65em 0 .35em }
+h2 { font-size:1.45rem; margin:0 0 .45rem }
+p { margin:.45rem 0 }
+.row { margin:1.25rem 0 }
+label { display:grid; gap:.3rem; font-weight:600 }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #768e83; border-radius:.35rem; padding:.55rem; cursor:pointer }
+button { background:#20554b; color:white; padding-inline:1rem }
+button:hover { background:#123e38 }
+:focus-visible { outline:3px solid #1364a3; outline-offset:3px }
+#results { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); padding:0; list-style:none }
+section { background:white; border:1px solid #c3d0c8; border-top:4px solid #bc8a38; padding:1rem }
+
+#schedule { background:#e6eee8; border-left:4px solid #215849; padding:.8rem 1rem; white-space:pre-line }
+#verdict { font-weight:bold }
+section p, summary { font-size:.95rem }
+section { min-width:0; overflow-wrap:anywhere; border-top-color:#215849 }
+section[data-outcome="review"] { border-top-color:#bc8a38 }
+section[data-outcome="partial"] { border-top-color:#708594 }
+summary { margin-top:.75rem; cursor:pointer; color:#215849 }
+details p { padding-top:.4rem; border-top:1px solid #d5ded7 }
+#guess { max-width:100% }
+</style>
+<script defer src="old-reply.js"></script>
+</head>
+<body><main>
+<nav><a href="./#old-reply">← Глава 6</a><a href="experiment.zip">Скачать пример · Python</a></nav>
+<h1>Ответ на старый запрос</h1>
+<p>Сайт подтвердил 64 доставки в июне. В 12:03 ушёл повтор Q4. В 12:04 восстановление отложили до 12:08. На выгрузку Q5 нужно ещё одно чтение.</p>
+<p id="error" role="alert">Для повтора нужен JavaScript и доступ к сайту книги.</p>
+<div id="lab" hidden>
+<div class="row">
+<label>Случай<select id="caseId"></select></label>
+<label>Первым отвечает<select id="order">
+<option value="log-first">Журнал · Q4</option>
+<option value="export-first">Выгрузка · Q5</option>
+</select></label>
+<label>Лимит чтений<select id="budget"><option>5</option><option>4</option></select></label>
+</div>
+<p id="schedule"></p>
+<p>Выпуск в 12:06. Учитывайте все пригодные ответы, полученные к этому моменту. При расхождении двух июньских чисел оставьте общий итог открытым.</p>
+<form class="row">
+<label>Ваш прогноз при сверке
+<select required id="guess">
+<option value="">Выберите исход</option>
+<option value="100">Всего 100</option>
+<option value="98">Всего 98</option>
+<option value="review">Сверить расхождение</option>
+<option value="partial">Нет данных за июнь по каналу</option>
+</select></label>
+<button>Сравнить три плана</button>
+</form>
+<div aria-live="polite"><p id="verdict"></p><div id="results"></div></div>
+</div>
+</main></body>
+</html>

@@ -1,0 +1,5670 @@
+[
+  {
+    "case": "P17",
+    "order": "log-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P17",
+    "order": "log-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 34
+            }
+          },
+          "missing": [],
+          "subtotal": 98,
+          "total": 98
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 34
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 34
+            },
+            "status": "full",
+            "total": 98
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "review",
+        "basis": [
+          "Q4",
+          "Q5"
+        ],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "review",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 34
+            },
+            "status": "review",
+            "total": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P17",
+    "order": "export-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P17",
+    "order": "export-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 34
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34,
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34,
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "review",
+        "basis": [
+          "Q4",
+          "Q5"
+        ],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 34
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34,
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "review",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34,
+              "Q4": 36
+            },
+            "status": "review",
+            "total": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P18",
+    "order": "log-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P18",
+    "order": "log-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-05",
+              "closed": true,
+              "delivered": 31
+            },
+            "reason": "wrong_period",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-05",
+              "closed": true,
+              "delivered": 31
+            },
+            "reason": "wrong_period",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P18",
+    "order": "export-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P18",
+    "order": "export-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-05",
+              "closed": true,
+              "delivered": 31
+            },
+            "reason": "wrong_period",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-05",
+              "closed": true,
+              "delivered": 31
+            },
+            "reason": "wrong_period",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P19",
+    "order": "log-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P19",
+    "order": "log-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P19",
+    "order": "export-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P19",
+    "order": "export-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "partial",
+            "market": null
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "log",
+            "response": {
+              "error": "maintenance"
+            },
+            "reason": "maintenance",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P20",
+    "order": "log-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P20",
+    "order": "log-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4",
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4+Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36,
+              "Q5": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P20",
+    "order": "export-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P20",
+    "order": "export-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36,
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36,
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4",
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4+Q5",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36,
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 36,
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P21",
+    "order": "log-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P21",
+    "order": "log-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            }
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q4"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q4",
+              "delivered": 36
+            }
+          },
+          "missing": [],
+          "subtotal": 100,
+          "total": 100
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 36
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [
+              "Q5"
+            ],
+            "valid": {
+              "Q4": 36
+            },
+            "status": "full",
+            "total": 100
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q4": 36
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P21",
+    "order": "export-first",
+    "budget": 4,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "denied",
+            "request": "Q5",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P21",
+    "order": "export-first",
+    "budget": 5,
+    "period": "2026-06",
+    "shop": 64,
+    "cutoff": 6,
+    "runs": [
+      {
+        "policy": "fixed",
+        "calls": 4,
+        "decision": "partial",
+        "basis": [],
+        "report": {
+          "status": "partial",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            }
+          },
+          "missing": [
+            "market"
+          ],
+          "subtotal": 64,
+          "total": null
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "status": "partial",
+            "total": null
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [],
+            "valid": {},
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      },
+      {
+        "policy": "latest",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 34
+            }
+          },
+          "missing": [],
+          "subtotal": 98,
+          "total": 98
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 34
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "status": "full",
+            "total": 98
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      },
+      {
+        "policy": "reconcile",
+        "calls": 5,
+        "decision": "full",
+        "basis": [
+          "Q5"
+        ],
+        "report": {
+          "status": "full",
+          "accepted": {
+            "shop": {
+              "source": "shop",
+              "delivered": 64
+            },
+            "market": {
+              "source": "Q5",
+              "delivered": 34
+            }
+          },
+          "missing": [],
+          "subtotal": 98,
+          "total": 98
+        },
+        "trace": [
+          {
+            "at": 3,
+            "event": "dispatch",
+            "request": "Q4",
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 4,
+            "event": "notice",
+            "request": null,
+            "calls": 4,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {},
+            "retry_at": 8
+          },
+          {
+            "at": 4,
+            "event": "dispatch",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4",
+              "Q5"
+            ],
+            "valid": {}
+          },
+          {
+            "at": 5,
+            "event": "response",
+            "request": "Q5",
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "export",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 34
+            },
+            "reason": "accepted",
+            "draft": "full",
+            "market": 34
+          },
+          {
+            "at": 6,
+            "event": "publish",
+            "request": null,
+            "calls": 5,
+            "pending": [
+              "Q4"
+            ],
+            "valid": {
+              "Q5": 34
+            },
+            "status": "full",
+            "total": 98
+          },
+          {
+            "at": 7,
+            "event": "late",
+            "request": "Q4",
+            "calls": 5,
+            "pending": [],
+            "valid": {
+              "Q5": 34
+            },
+            "source": "log",
+            "response": {
+              "channel": "market",
+              "period": "2026-06",
+              "closed": true,
+              "delivered": 36
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -719,6 +719,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#old-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на старый запрос
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ответ на старый запрос">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что изменилось в 12:04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поменяйте ответы местами
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как восстановить решение по событиям
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда окупилось пятое чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на минуту позже
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1262,6 +1334,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#old-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на старый запрос
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ответ на старый запрос">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что изменилось в 12:04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поменяйте ответы местами
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как восстановить решение по событиям
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда окупилось пятое чтение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ответ на минуту позже
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1712,6 +1856,203 @@ python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--cas
 <p>В выводе второй команды сравните поля <code>report</code> всех трёх вариантов. У <code>wait</code> и <code>export</code> действие отклонено из-за срока (<code>deadline</code>), поэтому самого отчёта нет (<code>report: null</code>). У <code>partial</code> отчёт есть. В нём <code>subtotal: 64</code> и <code>total: null</code>.</p>
 <p>Оператору я бы отправил частичный отчёт в 12:04 во всех трёх случаях. Для сверки сайта он уже получил всё необходимое. Чтобы перенести этот выбор на другую задачу, уточните у получателя, какое решение он может принять по известным данным и ради каких сведений готов ждать.</p>
 </details>
+<h2 id="old-reply">Ответ на старый запрос</h2>
+<p>В 12:05 редактор видит в черновике 100 доставок. Через минуту открывает тот же отчёт и видит 98. «А какие два заказа мы потеряли?» — спрашивает он. Исполнитель показывает журнал работы. Ни одного заказа из отчёта не удаляли. В 12:05 помощник прибавил к 64 доставкам сайта число из журнала маркетплейса. В 12:06 заменил его числом из выгрузки.</p>
+<p>Почему у помощника вообще оказалось два ответа на один вопрос? Вспомните решение для P15. В 12:04 ещё не известно, что вернёт уже отправленный запрос. Отдельную выгрузку надо заказывать сейчас, иначе она опоздает. Когда приходят оба ответа, планировщик уже успел сменить план. Какой ответ теперь имеет силу?</p>
+<h3 id="old-reply-plan">Что изменилось в 12:04</h3>
+<p>Назовём повторный запрос к журналу <strong>Q4</strong>, а запрос выгрузки <strong>Q5</strong>. Число в имени напоминает, каким по счёту было чтение. В 12:03 у исполнителя в плане только Q4. В 12:04 приходит уведомление о переносе восстановления на 12:08. На сбор данных осталось две минуты. Лимит на всю задачу — пять чтений.</p>
+<p>В P13 мы могли закончить работу, как только получили первое пригодное число. Здесь у редактора другое условие. Он выпускает один отчёт <strong>ровно в 12:06</strong>. До этой отметки можно править черновик. Ответы, пришедшие ровно в 12:06, надо учесть до выпуска. Если к сроку есть два разных числа за один и тот же закрытый июнь, редактор просит показать расхождение и не публиковать общий итог до сверки. Ни одному источнику он не дал преимущество.</p>
+<p>Пусть обе службы считают доставки по одним правилам и за один срез. Показатель в выгрузке охватывает весь маркетплейс. Если журнал сообщает о 36 доставках, а выгрузка о 34, разность равна двум. У нас нет номеров заказов. Нельзя установить, что из одного списка исчезли ровно два заказа. В одном списке могут оказаться три заказа, которых нет в другом, а в другом — один, которого нет в первом.</p>
+<p>Сравним три способа вести черновик. У всех один срок и одинаковый предел расходов. Разрешено оставить часть бюджета неиспользованной.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Вариант</span></th>
+<th>Решение в 12:04</th>
+<th>Что делать с ответами</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixed</code></td>
+<td>Оставить прежний план</td>
+<td>Ждать только Q4</td>
+</tr>
+<tr>
+<td><code>latest</code></td>
+<td>Если хватает чтений, отправить Q5</td>
+<td>После каждого пригодного ответа заменять число маркетплейса</td>
+</tr>
+<tr>
+<td><code>reconcile</code></td>
+<td>При том же условии отправить Q5</td>
+<td>Сохранять пригодные ответы по отдельности и сверять их перед выпуском</td>
+</tr>
+</tbody>
+</table>
+<p>В двух последних вариантах меняется только обработка результатов. Если сравнить сразу <code>fixed</code> и <code>reconcile</code>, будет трудно объяснить разницу. Помогла возможность открыть второй источник или способ объединить ответы? Для этого и нужен промежуточный вариант <code>latest</code>.</p>
+<h3 id="old-reply-order">Поменяйте ответы местами</h3>
+<p>На столе у редактора две записи за закрытый июнь. Q4 сообщает о 36 доставках маркетплейса, Q5 — о 34. В первом расписании Q4 приходит в 12:05, Q5 в 12:06. Во втором они меняются местами. Моменты отправки те же. Меняется только время в пути. Если исполнитель не отправил Q5, никакого сообщения от выгрузки он не получит.</p>
+<p><strong>Как будут выглядеть три отчёта в каждом расписании?</strong> Запишите общий итог или причину, по которой его нельзя назвать. Рядом укажите число потраченных чтений. Отдельно попробуйте ответить редактору, какой источник сообщил более свежие сведения.</p>
+<p><a href="old-reply.html?case=P17&amp;order=log-first&amp;budget=5">Откройте P17 в браузере</a>. Сначала сделайте прогноз для варианта со сверкой, затем сравните все три решения и раскройте ход работы. Выберите выгрузку первым источником. Для запуска без сети возьмите <a href="experiment.zip">архив главы</a> и выполните в распакованном каталоге обе команды. <a href="old_reply.py">Код опыта</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>export-first
+</code></pre></div>
+<details>
+<summary>Сверить шесть отчётов</summary>
+<table>
+<thead>
+<tr>
+<th>Порядок ответов</th>
+<th style="text-align: right;"><code>fixed</code>, 4 чтения</th>
+<th style="text-align: right;"><code>latest</code>, 5 чтений</th>
+<th><code>reconcile</code>, 5 чтений</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4, затем Q5</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td>На сверку, 36 и 34</td>
+</tr>
+<tr>
+<td>Q5, затем Q4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td>На сверку, 36 и 34</td>
+</tr>
+</tbody>
+</table>
+<p>Фиксированный план выглядит устойчивым. При обоих расписаниях он вернул 100 и сэкономил чтение. Проверить вторую цифру по его журналу невозможно. Он её не получал. Для такого отчёта я бы указал основание «по данным журнала маркетплейса». Представлять его как итог, подтверждённый двумя источниками, нельзя.</p>
+<p>Во второй строке <code>latest</code> тоже вернул 100. Посмотрите на разницу. В этот раз помощник уже видел 34 и без объяснения снял это число с рассмотрения. Время получения ответа говорит о скорости доставки сообщения. Ни в Q4, ни в Q5 нет указания, что одна запись заменяет другую.</p>
+<p>Редактору я бы написал так. «Сайт подтвердил 64 доставки. За июнь в журнале маркетплейса 36 доставок, в выгрузке 34. Общий итог пока не публикуем. Для сверки нужны списки заказов из обоих источников». Все пять чтений израсходованы. Получение списков потребует отдельного решения.</p>
+</details>
+<h3 id="old-reply-state">Как восстановить решение по событиям</h3>
+<p>Возьмём первое расписание P17 и пройдём его ещё раз. Закройте правую часть таблицы листом бумаги. На каждой строке попробуйте восстановить, каких ответов ждёт исполнитель и сколько ещё запросов может отправить. Вспомните, в какой момент он теряет право на следующее чтение.</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Время</span></th>
+<th>Событие</th>
+<th>В пути</th>
+<th style="text-align: right;">Осталось чтений</th>
+<th>Что известно о маркетплейсе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span style="white-space:nowrap">12:03</span></td>
+<td>Отправлен Q4</td>
+<td>Q4</td>
+<td style="text-align: right;">1</td>
+<td>За июнь данных нет</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:04</span></td>
+<td>Перенос восстановления</td>
+<td>Q4</td>
+<td style="text-align: right;">1</td>
+<td>Изменился прогноз</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:04</span></td>
+<td>Отправлен Q5</td>
+<td>Q4, Q5</td>
+<td style="text-align: right;">0</td>
+<td>Ждём оба ответа</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:05</span></td>
+<td>Получен Q4</td>
+<td>Q5</td>
+<td style="text-align: right;">0</td>
+<td>36, в черновике всего 100</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:06</span></td>
+<td>Получен Q5</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td>36 и 34, итог снят</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:06</span></td>
+<td>Выпуск</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td>Две записи переданы на сверку</td>
+</tr>
+</tbody>
+</table>
+<p>На третьей строке уже нельзя начать новое чтение. На четвёртой и пятой всё ещё можно узнать что-то полезное. Если завершать цикл сразу при нулевом остатке, оба оплаченных ответа пропадут.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first<span class="w"> </span>--json
+</code></pre></div>
+<p>В третьем элементе <code>runs</code> найдите массив <code>trace</code>. Поле <code>calls</code> считает отправки, <code>pending</code> хранит номера запросов в пути, <code>valid</code> — проверенные значения по номерам запросов. В записи <code>response</code> для Q4 должно остаться <code>pending: ["Q5"]</code>. В записи для Q5 список опустеет, а в <code>valid</code> будут оба числа. Из последней строки видно, что именно ушло редактору.</p>
+<p>Программа восстанавливает состояние после трёх чтений из P4 с помощью <code>common_prefix</code>. Новый журнал событий начинается с отправки Q4. Уведомление меняет решение о следующей отправке. Удалять Q4 из списка ожидаемых ответов пока нет оснований. По его номеру исполнитель всё ещё может связать ответ с запросом за июнь.</p>
+<p>Получив сообщение, исполнитель проверяет через <code>check_response</code> канал, месяц, признак закрытия и число доставок. В <code>valid</code> попадают только пригодные ответы. Теперь решение о черновике занимает несколько строк.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">valid</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"partial"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"latest"</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">valid</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s2">"full"</span><span class="p">,</span> <span class="n">valid</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"review"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="s2">"full"</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span>
+</code></pre></div>
+<p>Словарь пополняется в порядке получения ответов. Один номер обрабатывается один раз. Поэтому <code>next(reversed(valid))</code> даёт номер последнего принятого ответа. Если применить <code>max(valid)</code>, в нашем примере всегда победит Q5, когда есть обе записи. Так можно незаметно заменить порядок получения порядком отправки.</p>
+<p>Для сверки считаем число <strong>различных значений</strong>. Когда оба источника вернули 36, в словаре две записи, но прибавить 36 к числу доставок сайта нужно один раз. Сохранить стоит оба номера. Если же значения различаются, <code>review</code> объясняет, почему у отчёта с подтверждённой частью 64 всё ещё пустует поле <code>total</code>. У <code>partial</code> поле тоже пустое, но в этом случае ни одного пригодного числа для маркетплейса нет.</p>
+<h3 id="old-reply-cost">Когда окупилось пятое чтение</h3>
+<p>Попробуйте подобрать для каждого случая самую дешёвую стратегию, которая выполнит требование редактора. Ответы приходят в 12:05 и 12:06. В каком случае читатель получит больше сведений за те же пять чтений, хотя все три варианта покажут одинаковую сумму?</p>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Q4, журнал</th>
+<th>Q5, выгрузка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P18</td>
+<td>36 за июнь</td>
+<td>31 за май</td>
+</tr>
+<tr>
+<td>P19</td>
+<td>Техработы</td>
+<td>36 за июнь</td>
+</tr>
+<tr>
+<td>P20</td>
+<td>36 за июнь</td>
+<td>36 за июнь</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P18
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P19
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P20
+</code></pre></div>
+<details>
+<summary>Сравнить суммы, расход и основания</summary>
+<p>В P18 для итога 100 достаточно четырёх чтений. В обоих вариантах с пересмотром плана майская запись отклонена. Если бы мы при смене плана перестали принимать старые ответы, то потеряли бы единственное пригодное число. Посмотрите на <code>basis=Q4</code> даже при позднем приходе Q5.</p>
+<p>В P19 пятое чтение позволило дать общий итог. В фиксированном плане останутся только 64 доставки сайта. Обе стратегии с пересмотром получают 100 по Q5. Сообщение о техработах не опровергает число из выгрузки, даже если пришло последним.</p>
+<p>В P20 все три стратегии возвращают 100. Если редактору достаточно одного подтверждения, дешевле обойтись журналом. Если важно узнать, совпали ли ответы, только <code>reconcile</code> вернёт <code>basis=Q4,Q5</code>. При этом мы не знаем, независимо ли службы получили число 36. Они могли прочитать одну и ту же исходную таблицу.</p>
+</details>
+<h3 id="old-reply-late">Ответ на минуту позже</h3>
+<p>В P21 оставим числа из P17, но второй ответ придёт в 12:07. <a href="old-reply.html?case=P21&amp;order=export-first&amp;budget=5">Выберите сначала выгрузку</a>. В 12:05 в ней 34 доставки за июнь. Что получит редактор в 12:06? Какой след оставит ответ журнала в 12:07? Затем сократите лимит до четырёх чтений. Сохранится ли вообще число 34 в этом запуске?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<details>
+<summary>Проверить отчёт на момент выпуска</summary>
+<p>При лимите пять фиксированный план всё ещё ждёт Q4 и выпускает частичный отчёт. Оба других варианта успели получить Q5 и выпускают 98. Через минуту в журнале работы появится событие <code>late</code> с числом 36. В отправленном отчёте останется 98. Если нужен пересмотр, у редактора есть основание открыть отдельную сверку и сохранить обе версии.</p>
+<p>При лимите четыре в двух вариантах с пересмотром вместо отправки Q5 появится <code>denied</code>. Во всех трёх отчётах подтверждены только 64 доставки сайта. Расписание показывает, когда могла бы ответить выгрузка, если бы мы её запросили. В журнале исполнителя такого ответа нет.</p>
+</details>
+<p>Для проверки своего планировщика сохраните два прогона с одинаковыми сообщениями до 12:05. Подойдут P17 и P21 с первым ответом от журнала. В этот момент совпадают и черновик, и расход, и запрос в пути. Если уже в 12:04 помощник принимает разные решения, проверьте, не подсмотрел ли он в сценарии время будущего ответа. Разойтись эти прогоны должны в 12:06, когда в одном появится вторая запись, а в другом наступит срок выпуска.</p>
 <h2 id="_6">Когда пересматривать план</h2>
 <p>Я бы начал с фиксированной очереди, если сбои похожи и один повтор обычно укладывается в срок. Её легко объяснить по журналу. Добавлять пересмотр стоит там, где конкретный сигнал действительно помогает выбрать между действиями. Для нашего отчёта я бы проверил по журналам, как часто после тайм-аута помогал повтор и как часто во время техработ в архиве уже лежал закрытый отчёт за нужный месяц. Сценарии P1–P5 подсказывают, какие случаи различать. Частоту каждого случая можно оценить по рабочим журналам.</p>
 <p>Полезная граница полномочий планировщика видна в P4. Он вправе поменять источник и порядок действий. Подменить месяц, увеличить себе бюджет или объявить общий итог по одному каналу он не может. Даже если следующий шаг выбирает языковая модель, эти три решения остаются у исполнителя и сборщика отчёта.</p>

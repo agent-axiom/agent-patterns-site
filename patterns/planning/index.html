@@ -719,6 +719,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#old-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A reply to the old request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A reply to the old request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed at 12:04?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swap the replies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruct the decision from events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When did the fifth read pay off?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One minute too late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1262,6 +1334,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#old-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A reply to the old request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A reply to the old request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed at 12:04?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swap the replies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruct the decision from events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When did the fifth read pay off?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#old-reply-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One minute too late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1712,6 +1856,203 @@ python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--cas
 <p>In the output of the second command, compare the <code>report</code> fields for all three choices. The executor blocked <code>wait</code> and <code>export</code> because of the deadline (<code>deadline</code>), so neither produced a report (<code>report: null</code>). With <code>partial</code> there's a report. It contains <code>subtotal: 64</code> and <code>total: null</code>.</p>
 <p>For the operator, I'd send the partial report at 12:04 in all three cases. It already contains everything needed to reconcile website orders. To apply this choice to another task, ask the recipient what decision they can make with the data in hand and which missing facts are worth waiting for.</p>
 </details>
+<h2 id="old-reply">A reply to the old request</h2>
+<p>At 12:05 the editor sees 100 deliveries in the draft. A minute later she opens the same report and sees 98. “Which two orders did we lose?” she asks. The executor shows her the event log. Nobody removed an order from the report. At 12:05 the assistant added the marketplace log's count to the 64 deliveries from the website. At 12:06 it replaced that count with the figure from the export.</p>
+<p>Why did the assistant get two answers to one question? Think back to P15. At 12:04 we still don't know what the request in flight will return. If we want a separate export, we have to order it now or it will arrive too late. By the time both replies reach the assistant, the planner has already changed the plan. Which reply counts?</p>
+<h3 id="old-reply-plan">What changed at 12:04?</h3>
+<p>Call the retry to the marketplace log <strong>Q4</strong> and the request for an export <strong>Q5</strong>. The number tells us which read each request used. At 12:03 the executor plans to rely on Q4 alone. At 12:04 a notice pushes the expected recovery time back to 12:08. We have two minutes left to collect data and a limit of five reads for the entire task.</p>
+<p>In P13 we could finish as soon as we had a usable count. This editor has a different requirement. She publishes a single report <strong>at exactly 12:06</strong>. We can revise the draft until then. Process any replies that arrive at 12:06 before publishing. If we have conflicting counts for the same closed June period at the deadline, the editor wants to see the discrepancy and withhold the combined total pending review. Neither source has priority.</p>
+<p>Assume both services use the same counting rules and the same cutoff for deliveries. The export covers the entire marketplace. If the log lists 36 deliveries and the export lists 34, the difference is two. We don't have the order IDs. There's no way to establish that exactly two orders disappeared from one list. Three orders might appear only on the first list and one only on the second.</p>
+<p>Let's compare three ways of maintaining the draft. All three have the same deadline and spending limit. They're free to leave some of the budget unused.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Decision at 12:04</th>
+<th>Handling replies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixed</code></td>
+<td>Keep the original plan</td>
+<td>Wait for Q4 alone</td>
+</tr>
+<tr>
+<td><code>latest</code></td>
+<td>Send Q5 if a read is available</td>
+<td>Replace the marketplace count on each valid reply</td>
+</tr>
+<tr>
+<td><code>reconcile</code></td>
+<td>Send Q5 under the same condition</td>
+<td>Keep valid replies separately and compare them before publication</td>
+</tr>
+</tbody>
+</table>
+<p>Only the handling of results changes between the last two policies. If we went straight from <code>fixed</code> to <code>reconcile</code>, it would be hard to explain a difference. Did the extra source help, or did the way we combined the replies help? That's why we include <code>latest</code> as an intermediate step.</p>
+<h3 id="old-reply-order">Swap the replies</h3>
+<p>The editor has two records for a closed June period. Q4 reports 36 marketplace deliveries and Q5 reports 34. On the first schedule Q4 arrives at 12:05 and Q5 at 12:06. On the second they trade places. We send the requests at the same times as before. Only the time each spends in transit changes. An executor that never sent Q5 will hear nothing from the export service.</p>
+<p><strong>What will the three reports say on each schedule?</strong> Write down the combined total or the reason for withholding it. Next to each outcome, record how many reads the executor spent. As a separate question, can you tell the editor which source has fresher data?</p>
+<p><a href="old-reply.html?case=P17&amp;order=log-first&amp;budget=5">Open P17 in the browser</a>. First predict the outcome of reconciliation, then compare the three decisions and expand their event logs. Switch the first reply from the log to the export. To run offline, extract the <a href="experiment.zip">chapter archive</a> and run both commands in that directory. <a href="old_reply.py">Experiment code</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>export-first
+</code></pre></div>
+<details>
+<summary>Check all six reports</summary>
+<table>
+<thead>
+<tr>
+<th>Arrival order</th>
+<th style="text-align: right;"><code>fixed</code>, 4 reads</th>
+<th style="text-align: right;"><code>latest</code>, 5 reads</th>
+<th><code>reconcile</code>, 5 reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4 then Q5</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98</td>
+<td>Review 36 and 34</td>
+</tr>
+<tr>
+<td>Q5 then Q4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td>Review 36 and 34</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed plan looks consistent. It returns 100 on either schedule and saves a read. There's no way to check the second figure from its event log. The executor never received it. I'd qualify this report with “according to the marketplace log.” We can't claim that two sources corroborated the count.</p>
+<p>On the second schedule <code>latest</code> also returns 100. Look at the difference. This time the assistant saw 34 and discarded it without explanation. The time a reply reaches us tells us about delivery speed. Neither Q4 nor Q5 says that one record supersedes the other.</p>
+<p>Here's what I'd tell the editor. “The website confirmed 64 deliveries. For June, the marketplace log shows 36 deliveries and the export shows 34. We're holding the combined total until we can compare the order lists from both sources.” We've spent all five reads. Getting those lists requires a separate decision.</p>
+</details>
+<h3 id="old-reply-state">Reconstruct the decision from events</h3>
+<p>Walk through the first P17 schedule again. Cover the right side of the table. At each step try to work out which replies the executor is waiting for and how many more requests it can send. At what point does it lose the option of making another call?</p>
+<table>
+<thead>
+<tr>
+<th><span style="white-space:nowrap">Time</span></th>
+<th>Event</th>
+<th>In flight</th>
+<th style="text-align: right;">Reads left</th>
+<th>What we know about the marketplace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span style="white-space:nowrap">12:03</span></td>
+<td>Send Q4</td>
+<td>Q4</td>
+<td style="text-align: right;">1</td>
+<td>No June count yet</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:04</span></td>
+<td>Recovery delayed</td>
+<td>Q4</td>
+<td style="text-align: right;">1</td>
+<td>The estimate has changed</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:04</span></td>
+<td>Send Q5</td>
+<td>Q4, Q5</td>
+<td style="text-align: right;">0</td>
+<td>Waiting for both replies</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:05</span></td>
+<td>Receive Q4</td>
+<td>Q5</td>
+<td style="text-align: right;">0</td>
+<td>36, draft total 100</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:06</span></td>
+<td>Receive Q5</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td>36 and 34, total withdrawn</td>
+</tr>
+<tr>
+<td><span style="white-space:nowrap">12:06</span></td>
+<td>Publish</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+<td>Send both records for review</td>
+</tr>
+</tbody>
+</table>
+<p>By the third row we can't start another read. Rows four and five can still teach us something. A loop that exits as soon as the balance hits zero will miss both replies we've already paid for.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first<span class="w"> </span>--json
+</code></pre></div>
+<p>Find the <code>trace</code> array in the third element of <code>runs</code>. The <code>calls</code> field counts requests sent. The <code>pending</code> list holds IDs of requests in flight. The <code>valid</code> dictionary holds checked values by request ID. The <code>response</code> event for Q4 should still show <code>pending: ["Q5"]</code>. At the Q5 event the list empties and <code>valid</code> contains both counts. The last row tells you what went to the editor.</p>
+<p>The program uses <code>common_prefix</code> to reconstruct the state after the three reads from P4. The new event log starts when Q4 goes out. The notice changes the decision about the next request. We have no reason to remove Q4 from the list of replies we expect. Its ID still lets the executor connect the response to a request for June data.</p>
+<p>On each reply the executor calls <code>check_response</code> to verify the channel, month, closing status and delivery count. Only usable replies make it into <code>valid</code>. Now it takes just a few lines to decide what goes into the draft.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">valid</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"partial"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">policy</span> <span class="o">==</span> <span class="s2">"latest"</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">valid</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s2">"full"</span><span class="p">,</span> <span class="n">valid</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"review"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="s2">"full"</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span>
+</code></pre></div>
+<p>Entries go into the dictionary in arrival order. We process each request ID once, so <code>next(reversed(valid))</code> gives us the ID of the last accepted reply. If we used <code>max(valid)</code> in this example, Q5 would always win when both records are present. We'd have silently switched from arrival order to dispatch order.</p>
+<p>To reconcile the replies, count <strong>distinct values</strong>. When both sources return 36, the dictionary has two entries, but we should add 36 to the website count only once. Keep both IDs. When the values differ, <code>review</code> explains why a report with a confirmed subtotal of 64 still has an empty <code>total</code> field. A <code>partial</code> report also has an empty total, but in that case we have no usable marketplace count at all.</p>
+<h3 id="old-reply-cost">When did the fifth read pay off?</h3>
+<p>For each case, try to pick the cheapest policy that meets the editor's requirement. Replies arrive at 12:05 and 12:06. In which case can a reader learn more for the same five reads even though all three policies show the same sum?</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Q4, marketplace log</th>
+<th>Q5, export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P18</td>
+<td>36 in June</td>
+<td>31 in May</td>
+</tr>
+<tr>
+<td>P19</td>
+<td>Maintenance</td>
+<td>36 in June</td>
+</tr>
+<tr>
+<td>P20</td>
+<td>36 in June</td>
+<td>36 in June</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P18
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P19
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P20
+</code></pre></div>
+<details>
+<summary>Compare totals, costs and supporting records</summary>
+<p>In P18 four reads suffice to get the total of 100. Both policies that revise the plan reject the May record. If we stopped accepting replies to old requests whenever we changed the plan, we'd lose the only usable count. Look for <code>basis=Q4</code> even when Q5 arrives last.</p>
+<p>In P19 the fifth read makes a combined total possible. The fixed plan has only the website's 64 deliveries. Both policies that revise the plan get 100 using Q5. A maintenance message doesn't contradict the number in the export, even if that message comes last.</p>
+<p>In P20 all three policies return 100. If the editor needs a single source, using the log alone costs less. If she needs to know whether the two replies agree, only <code>reconcile</code> returns <code>basis=Q4,Q5</code>. We still don't know whether the services arrived at 36 independently. They might have read the same underlying table.</p>
+</details>
+<h3 id="old-reply-late">One minute too late</h3>
+<p>In P21 keep the counts from P17 but let the second reply arrive at 12:07. <a href="old-reply.html?case=P21&amp;order=export-first&amp;budget=5">Start with the export</a>. It shows 34 June deliveries at 12:05. What will the editor get at 12:06? What trace will the marketplace log's reply leave at 12:07? Then reduce the limit to four reads. Will the number 34 even appear in this run?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first
+python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<details>
+<summary>Check the report as published</summary>
+<p>With a limit of five, the fixed plan is still waiting for Q4 at publication time and issues a partial report. Both other policies have Q5 in hand and publish 98. One minute later a <code>late</code> event with the number 36 appears in the execution log. The published total remains 98. If the editor needs a revision, the late reply gives her grounds to open a separate review and retain both versions.</p>
+<p>With a limit of four, both policies that revise the plan show <code>denied</code> in place of a dispatch for Q5. All three reports have only the 64 confirmed website deliveries. The schedule shows when the export would have come back if we'd requested it. The executor's log has no such reply.</p>
+</details>
+<p>To test your own planner, keep two runs with identical messages through 12:05. P17 and P21 with the marketplace log arriving first will do. At that point the draft, spending and outstanding request all match. If the assistant makes different decisions as early as 12:04, check whether it has peeked at the future reply time in the scenario. The runs should diverge at 12:06, when one gets a second record and the other reaches publication time without it.</p>
 <h2 id="_6">When to revise a plan</h2>
 <p>Start with a fixed queue if failures are similar and a single retry usually finishes in time. Its behavior is easy to explain from the log. Add revision where an observable signal helps choose among actions. For this report, I would review logs for how often a retry worked after a timeout and how often the archive already held the right closed report during maintenance. Scenarios P1–P5 suggest what distinctions to look for. Production logs can tell us how often each occurs.</p>
 <p>P4 illustrates a useful boundary on the planner's authority. It can change the source or action order. It can't switch the month, raise its own budget, or report a combined total based on a single channel. Even when a language model chooses the next action, those three decisions stay with the executor and the report assembler.</p>
