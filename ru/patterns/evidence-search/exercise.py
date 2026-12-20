@@ -7,6 +7,7 @@ from pathlib import Path
 
 from conflict import choose
 from effective_date import covers
+from experiment import source_page
 
 DATA = Path(__file__).with_name("exercise.json")
 
@@ -116,8 +117,7 @@ def main():
     else:
         show(report, lang)
         if args.play:
-            base = "https://agent-axiom.github.io/agent-patterns-site/"
-            page = base + ("ru/" if ru else "") + "patterns/evidence-search/sources.html"
+            page = source_page(lang)
             for key in dict.fromkeys(["calendar", *reads]):
                 print(f"[{key}] {page}#e18-{key.lower()}")
 

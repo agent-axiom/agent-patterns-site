@@ -68,9 +68,6 @@
   </div>
 </main>
 <script type="module">
-const scenarioTitles = {"E1": "Store under the general terms", "E2": "Pilot store on day eight", "E3": "Exact reference supplied", "E4": "Request under an earlier version", "E5": "Appendix unavailable"};
-const sourceTitles = {"base-v2": "Version 2 · § 4. Repeat export", "app-v1": "Version 1 · Appendix A, section 2. Pilot deadline", "app-v2": "Version 2 · Appendix A, section 2. Pilot deadline", "base-v1": "Version 1 · § 4. Repeat export", "note-v2": "Version 2 · Application instructions"};
-const questionLabels = {"E1": "Our store uses the general terms. Today is day 8 after the report closed. Can we request another export under version 2?", "E2": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?", "E3": "We are in the pilot. Under version 2 (§ 4 and Appendix A, section 2), can we request an export on day 10?", "E4": "We are checking an earlier request under version 1. The pilot store applied on day 8. Was it in time under § 4 and Appendix A, section 2?", "E5": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?"};
 const get = id => document.getElementById(id);
 const unique = items => [...new Set(items)];
 function node(tag, text, cls) {
@@ -168,7 +165,7 @@ function render(panel, run, score, scenario, budget) {
   heading.dataset.correct = String(score.correct);
   heading.dataset.grounded = String(grounded);
   box.append(node('p','Index queries: ' + run.queries + '. Reads: ' + run.reads + ' of ' + budget + '.','usage'),heading);
-  const titles = new Map(run.trace.filter(step => step.doc).map(step => [step.id,sourceTitles[step.id] ?? step.doc.title]));
+  const titles = new Map(run.trace.filter(step => step.doc).map(step => [step.id,step.doc.title]));
   const claims = node('ul',undefined,'claims');
   for (const claim of run.claims) {
     const li = node('li',claimText(claim,scenario.day));
@@ -208,7 +205,7 @@ function render(panel, run, score, scenario, budget) {
       if (!step.doc) li.append(node('p','Section unavailable.','read-note'));
       else {
         const note = step.doc.edition !== scenario.edition ? ' Different version (' + step.doc.edition + ').' : '';
-        li.append(node('p',(sourceTitles[step.id] ?? step.doc.title) + '.' + note,'read-note'));
+        li.append(node('p',step.doc.title + '.' + note,'read-note'));
       }
     }
     list.append(li);
@@ -223,12 +220,16 @@ async function start() {
   const response = await fetch('data.json');
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const data = await response.json();
-  for (const item of data.cases) get('caseId').add(new Option(item.id+' · '+(scenarioTitles[item.id] ?? item.title),item.id));
+  for (const item of data.cases) {
+    const title = data.english.cases[item.id].title;
+    get('caseId').add(new Option(item.id+' · '+title,item.id));
+  }
+  for (const doc of data.docs) doc.title = data.english.docs[doc.id].title;
   get('caseId').value = 'E2';
   function refresh() {
     const scenario = data.cases.find(item => item.id === get('caseId').value);
     const budget = Number(get('budget').value);
-    get('question').textContent = questionLabels[scenario.id] ?? scenario.question;
+    get('question').textContent = data.english.cases[scenario.id].question;
     const catalog = library(data.docs,scenario.unavailable);
     for (const mode of ['once','repeat']) {
       const run = execute(catalog,scenario,mode,budget,get('wrongCite').checked);

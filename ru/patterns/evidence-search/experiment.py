@@ -5,13 +5,28 @@ import json
 from pathlib import Path
 
 DEFAULT_DATA = Path(__file__).with_name("data.json")
-SOURCE_URL = "https://agent-axiom.github.io/agent-patterns-site/patterns/evidence-search/sources.html"
-MODES = {"once": "Однократный поиск", "repeat": "Повторный поиск"}
-STOPS = {
-    "complete": "найдены основания для всех трёх утверждений",
-    "budget": "исчерпан лимит чтений",
-    "exhausted": "закончились результаты поиска",
+SITE = "https://agent-axiom.github.io/agent-patterns-site/"
+MODE_LABELS = {
+    "ru": {"once": "Однократный поиск", "repeat": "Повторный поиск"},
+    "en": {"once": "Single search", "repeat": "Follow-up search"},
 }
+STOPS = {
+    "ru": {
+        "complete": "найдены основания для всех трёх утверждений",
+        "budget": "исчерпан лимит чтений",
+        "exhausted": "закончились результаты поиска",
+    },
+    "en": {
+        "complete": "all three claims have evidence",
+        "budget": "read budget exhausted",
+        "exhausted": "no more search results",
+    },
+}
+
+
+def source_page(lang):
+    prefix = "ru/" if lang == "ru" else ""
+    return f"{SITE}{prefix}patterns/evidence-search/sources.html"
 
 
 class Library:
@@ -158,7 +173,7 @@ def compare(data, case_id=None, budget=2, wrong_cite=False):
             continue
         library = Library(data["docs"], case["unavailable"])
         result = {"id": case["id"]}
-        for mode in MODES:
+        for mode in ("once", "repeat"):
             run = execute(
                 library,
                 query=case["query"],
@@ -177,52 +192,71 @@ def compare(data, case_id=None, budget=2, wrong_cite=False):
     return {"budget": budget, "wrong_cite": wrong_cite, "results": results}
 
 
-def describe(claim):
+def describe(claim, lang="ru"):
     key, value = claim["key"], claim["value"]
+    ru = lang == "ru"
     if key == "clock":
-        label = "день закрытия отчёта (день 0)" if value == "close" else value
-        return f"Начало отсчёта — {label}"
+        if value == "close":
+            value = "день закрытия отчёта (день 0)" if ru else "report closing day (day 0)"
+        return f"Начало отсчёта — {value}" if ru else f"Counting starts on the {value}"
     if key == "limit":
-        return f"Срок в днях — {value}"
-    return "Срок соблюдён" if value else "Срок пропущен"
+        return f"Срок в днях — {value}" if ru else f"Deadline in days — {value}"
+    if ru:
+        return "Срок соблюдён" if value else "Срок пропущен"
+    return "Within the deadline" if value else "Deadline missed"
 
 
-def print_comparison(report, cases):
-    print(f"Лимит на стратегию: {report['budget']} чт.")
+def print_comparison(report, cases, lang="ru"):
+    ru = lang == "ru"
+    page = source_page(lang)
+    yes, no = ("да", "нет") if ru else ("yes", "no")
+    unavailable = "недоступен" if ru else "unavailable"
+    budget = report["budget"]
+    print(f"Лимит на стратегию: {budget} чт." if ru else f"Read budget per strategy: {budget}")
     for case_result in report["results"]:
-        case = cases[case_result["id"]]
-        print(f"\n{case['id']}. {case['title']}\n{case['question']}")
-        for mode, name in MODES.items():
+        case_id = case_result["id"]
+        case = cases[case_id]
+        print(f"\n{case_id}. {case['title']}\n{case['question']}")
+        for mode, label in MODE_LABELS[lang].items():
             run = case_result[mode]
-            print(f"  {name}")
+            print(f"  {label}")
             for query in run["queries"]:
-                print(
-                    f"    Поиск «{' '.join(query['terms'])}» → {', '.join(query['hits']) or 'нет результатов'}"
-                )
+                terms = " ".join(query["terms"])
+                hits = ", ".join(query["hits"]) or ("нет результатов" if ru else "no matches")
+                label = f"Поиск «{terms}»" if ru else f"Query “{terms}”"
+                print(f"    {label} → {hits}")
             opened = [
-                r["id"] if r["available"] else f"{r['id']} (недоступен)"
+                r["id"] if r["available"] else f"{r['id']} ({unavailable})"
                 for r in run["reads"]
             ]
-            print(f"    Чтения: {' → '.join(opened) or 'нет'}")
+            reads = " → ".join(opened) or ("нет" if ru else "none")
+            print(f"    Чтения: {reads}" if ru else f"    Reads: {reads}")
             for claim in run["claims"]:
-                refs = " ".join(f"{SOURCE_URL}#{key}" for key in claim["refs"])
-                print(f"    {describe(claim)} {refs}")
+                refs = " ".join(f"{page}#{key}" for key in claim["refs"])
+                print(f"    {describe(claim, lang)} {refs}")
             if run["stop"] != "complete":
-                print("    Для ответа о соблюдении срока недостаточно оснований.")
+                print("    Для ответа о соблюдении срока недостаточно оснований." if ru else
+                      "    Insufficient evidence to determine whether the request was in time.")
             metrics = run["score"]
-            print(f"    Остановка: {STOPS[run['stop']]}.")
-            print(
-                f"    Обязательные источники: {metrics['found']}/{metrics['total_sources']}. "
-                f"Подтверждённые утверждения: {metrics['supported']}/{metrics['total_claims']}."
-            )
-            print(
-                f"    Полный ответ верен: {'да' if metrics['answer_correct'] else 'нет'}. "
-                f"Все утверждения обоснованы в полном ответе: {'да' if metrics['fully_grounded'] else 'нет'}."
-            )
+            stop = STOPS[lang][run["stop"]]
+            sources = f"{metrics['found']}/{metrics['total_sources']}"
+            claims = f"{metrics['supported']}/{metrics['total_claims']}"
+            correct = yes if metrics["answer_correct"] else no
+            grounded = yes if metrics["fully_grounded"] else no
+            if ru:
+                print(f"    Остановка: {stop}.")
+                print(f"    Обязательные источники: {sources}. Подтверждённые утверждения: {claims}.")
+                print(f"    Полный ответ верен: {correct}. Все утверждения обоснованы в полном ответе: {grounded}.")
+            else:
+                print(f"    Stopped: {stop}.")
+                print(f"    Required sources: {sources}. Supported claims: {claims}.")
+                print(f"    Complete answer correct: {correct}. Complete answer fully supported: {grounded}.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=("ru", "en"), default="ru",
+                        help="язык вывода и ссылок / output and citation language (default: ru)")
     view = parser.add_mutually_exclusive_group()
     view.add_argument(
         "--source", metavar="ID", help="прочитать один фрагмент из локального корпуса"
@@ -251,6 +285,7 @@ def main():
     args = parser.parse_args()
     try:
         data = json.loads(args.data.read_text(encoding="utf-8"))
+        english = data.get("english", {}) if args.lang == "en" else {}
         if args.source is not None:
             source = next(
                 (doc for doc in data["docs"] if doc["id"] == args.source), None
@@ -260,8 +295,9 @@ def main():
             if args.json:
                 print(json.dumps(source, indent=2, ensure_ascii=False))
             else:
-                print(f"{source['id']} · {source['title']} ({source['edition']})")
-                print(source["text"])
+                passage = english.get("docs", {}).get(args.source, source)
+                print(f"{source['id']} · {passage['title']} ({source['edition']})")
+                print(passage["text"])
             return
         report = compare(data, args.case, args.budget, args.wrong_cite)
     except (OSError, KeyError, ValueError) as error:
@@ -269,7 +305,9 @@ def main():
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
-        print_comparison(report, {case["id"]: case for case in data["cases"]})
+        cases = {case["id"]: case for case in data["cases"]}
+        cases.update(english.get("cases", {}))
+        print_comparison(report, cases, args.lang)
 
 
 if __name__ == "__main__":

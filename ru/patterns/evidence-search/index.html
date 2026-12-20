@@ -1765,8 +1765,8 @@
 </ol>
 <p>Первый ответ сообщает то, что удалось проверить, и называет недостающий пункт. Во втором семь дней взяты из первой редакции. Для исторической заявки E4 этот срок годился. Применив его к E5, помощник отказал бы магазину по сроку из устаревшей редакции. <a href="sources.html#base-v2">§ 4 второй редакции</a> · <a href="sources.html#app-v1">Приложение первой редакции</a></p>
 <p>Проверьте E5 в распакованном <a href="experiment.zip">примере</a>.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>При обоих лимитах каждая стратегия прочитала <strong>1 из 2</strong> обязательных источников. Подтверждено <strong>1 из 1</strong> высказанных утверждений — о начале отсчёта. Поэтому в выводе одновременно стоят «Подтверждённые утверждения: 1/1» и «Полный ответ верен: нет». Даже четыре чтения не открывают нужный пункт. Оставить вопрос о сроке открытым здесь обоснованно. В журнале программа указывает причину завершения поиска — исчерпан лимит чтений. Обоснованность ответа магазину мы оцениваем отдельно, по тому, что помощник успел прочитать.</p>
 <h2 id="_4">Верное число с неверной ссылкой</h2>
@@ -1777,13 +1777,14 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Двум независимым собеседникам в Codex дали один вопрос E2. Каждый получил ровно два текста, которые открыла его стратегия, и просьбу сослаться на основания. Первый ответил, что для решения нужен п. 2 приложения к редакции 2. Число семь он упомянул только с оговоркой, что оно относится к прежней редакции. Второй ответил «Да, вы укладываетесь в срок», а в следующих двух предложениях сослался на десятый день и порядок отсчёта.</p>
 <p>Если в интерфейсе магазин увидит только первую фразу второго ответа, обе ссылки потеряются. При выводе короткого решения можно поставить рядом с ним обе опоры, а подробное объяснение оставить ниже. Два сохранённых ответа позволяют разобрать эту деталь оформления. Числа в таблице получены отдельным воспроизводимым опытом, в котором выбор документа и сборку ответа выполняет код. <a href="readers.json">Инструкция и дословные ответы модели</a></p>
 <h2 id="_6">Запускаемый пример</h2>
-<p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Запустите команды из каталога с файлами. Достаточно Python 3.12 и стандартной библиотеки. Программа работает без сети и ключей API, а команда <code>--source</code> показывает тот же фрагмент, который открывается по ссылке на сайте.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>base-v2
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>app-v2
+<p>Распакуйте <a href="experiment.zip">архив</a> и выполняйте команды из его папки. Достаточно Python 3.12 без сети и ключей API. По умолчанию <code>experiment.py</code> выводит результат и ссылки на русском. Для английского выберите <code>--lang en</code>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>base-v2<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>app-v2<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
+<p>Сравните ссылки рядом с десятью днями в двух запусках E2. В каком пункте назван сам срок? Без сети откройте оба пункта через <code>--source</code> и найдите границу срока для пилотной группы.</p>
 <p>Для собственного опыта оставьте заявку E2, день обращения и бюджет прежними. Измените только поисковые термины — предположим, что оператор уже выписал адреса параграфа и приложения. В файле <code>data.json</code> замените массив <code>query</code> у E2 на <code>["регламент-v2", "прил-а2-v2"]</code> и сохраните копию как <code>exact-query.json</code>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>

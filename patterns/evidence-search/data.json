@@ -172,5 +172,67 @@
       "query": ["повтор", "выгрузка", "срок", "пилот"], "edition": "v2", "group": "pilot", "day": 8, "unavailable": ["app-v2"],
       "expected": {"clock": "close", "limit": 10, "allowed": true, "base": "base-v2", "rule": "app-v2"}
     }
-  ]
+  ],
+  "english": {
+    "docs": {
+      "fee-a": {
+        "title": "Plan A · Re-export via the portal",
+        "text": "Under Version 2, pilot stores pay RUB 0 for a re-export via the portal."
+      },
+      "fee-b": {
+        "title": "Plan B · Re-export via the portal",
+        "text": "Under Version 2, pilot stores pay RUB 300 for a re-export via the portal."
+      },
+      "fee-c": {
+        "title": "Plan C · Re-export via the portal",
+        "text": "Under Version 2, stores on standard terms pay RUB 0 for a re-export via the portal."
+      },
+      "support-v2": {
+        "title": "Support manual · § 6. Pilot store requests",
+        "text": "Pilot stores may request a report re-export through day 7 inclusive. Count days as specified in § 4 of Version 2 of the policy. This manual takes effect on April 1, 2026."
+      },
+      "base-v2": {
+        "title": "Version 2 · § 4. Re-exporting a report",
+        "text": "The re-export window is measured in calendar days. The report closing day is day 0. Stores on standard terms may submit a request through day 5 inclusive. For pilot stores, the deadline is given in Appendix A, item 2 of this version (прил-а2-v2)."
+      },
+      "app-v1": {
+        "title": "Version 1 · Appendix A, item 2. Pilot deadline",
+        "text": "A pilot store may request a re-export through day 7 inclusive. Count days as specified in § 4 of Version 1. This clause applies to requests considered under Version 1."
+      },
+      "app-v2": {
+        "title": "Version 2 · Appendix A, item 2. Pilot deadline",
+        "text": "A pilot store may request a re-export through day 10 inclusive. Count days as specified in § 4 of Version 2. This clause applies to requests considered under Version 2."
+      },
+      "base-v1": {
+        "title": "Version 1 · § 4. Re-exporting a report",
+        "text": "The report closing day is day 0 and the window is measured in calendar days. Under standard terms, submit through day 5 inclusive. For pilot stores, use Appendix A, item 2 of Version 1 (прил-а2-v1)."
+      },
+      "note-v2": {
+        "title": "Version 2 · Filling out the form",
+        "text": "Enter the store ID and report number in the re-export form. This note describes how to fill out the form."
+      }
+    },
+    "cases": {
+      "E1": {
+        "title": "Store under the general terms",
+        "question": "Our store uses the general terms. Today is day 8 after the report closed. Can we request another export under version 2?"
+      },
+      "E2": {
+        "title": "Pilot store on day eight",
+        "question": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?"
+      },
+      "E3": {
+        "title": "Exact reference supplied",
+        "question": "We are in the pilot. Under version 2 (§ 4 and Appendix A, section 2), can we request an export on day 10?"
+      },
+      "E4": {
+        "title": "Request under an earlier version",
+        "question": "We are checking an earlier request under version 1. The pilot store applied on day 8. Was it in time under § 4 and Appendix A, section 2?"
+      },
+      "E5": {
+        "title": "Appendix unavailable",
+        "question": "Our store is in the pilot group. Today is day 8 after the report closed. Can we request another export under version 2?"
+      }
+    }
+  }
 }

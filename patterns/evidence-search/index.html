@@ -1765,8 +1765,8 @@
 </ol>
 <p>The first answer tells the store what we have verified and names the missing section. The seven days in the second answer come from version 1. That deadline was valid for the historical request E4. Applying it to E5 would reject the store’s request under an outdated version. <a href="sources.html#base-v2">§ 4 of version 2</a> · <a href="sources.html#app-v1">Version 1 appendix</a></p>
 <p>Run E5 from the extracted <a href="experiment.zip">example</a>.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
 <p>With either limit, each strategy reads <strong>1 of 2</strong> required sources. It supports <strong>1 of 1</strong> claims made, the one about when counting starts. So the output reports both “Supported claims: 1/1” and “Complete answer correct: no.” Even four reads fail to open the needed section. The incomplete answer is justified here. The program logs the reason the search ended, which is that the read limit was exhausted. We assess whether the answer is justified separately, based on the documents the assistant was able to read.</p>
 <h2 id="_4">The right number with the wrong citation</h2>
@@ -1777,13 +1777,14 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Two independent assistants in Codex received the same E2 question. Each received the exact two excerpts opened by its strategy and a request to cite its evidence. The first said a decision required section 2 of the version 2 appendix. It mentioned seven days only to identify the earlier version. The second answered “Yes, you are within the deadline,” and used the next two sentences to cite the tenth day and the counting rule.</p>
 <p>If the interface shows the store only the opening sentence, both citations disappear. Put both references with the short decision and keep the fuller explanation below it. The two recorded answers illustrate this presentation issue. The numerical results in the table come from the separate reproducible experiment, where code chooses the documents and assembles the answer. <a href="readers.json">Instructions and verbatim model answers</a></p>
 <h2 id="_6">Runnable example</h2>
-<p>Download and extract the <a href="experiment.zip">Python example</a>, then run these commands from its directory. Python 3.12 and the standard library are enough. The program runs without network access or API keys. The <code>--source</code> command displays the same excerpt as the corresponding link on the site.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>base-v2
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>app-v2
+<p>Extract the <a href="experiment.zip">archive</a> and run the commands in that directory with Python 3.12. No network access or API keys are required. Use <code>--lang en</code> for English output, citations and excerpts. Both editions use the same Russian search terms.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>base-v2<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--source<span class="w"> </span>app-v2<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
+<p>Compare the citations next to the ten-day limit in the two E2 runs. Which passage gives the actual deadline for pilot stores? Use <code>--source</code> to check both passages offline.</p>
 <p>For your own comparison, leave the E2 request, its date, and its budget unchanged. Change only the search terms. Suppose the operator already noted the IDs for the main section and the appendix. In <code>data.json</code>, replace E2’s <code>query</code> array with <code>["регламент-v2", "прил-а2-v2"]</code> and save a copy as <code>exact-query.json</code>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
