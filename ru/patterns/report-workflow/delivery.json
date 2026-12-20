@@ -1,0 +1,192 @@
+{
+  "P1": {
+    "partial": true,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 100
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P2": {
+    "partial": true,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 96
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P3": {
+    "partial": false,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 96
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P4": {
+    "partial": true,
+    "slips": {
+      "A": 96,
+      "B": 4
+    },
+    "relation": "B_replaces_A",
+    "counts": {
+      "B": {
+        "id": "W-B",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 4
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P5": {
+    "partial": true,
+    "slips": {
+      "A": 96,
+      "B": 4
+    },
+    "relation": "separate",
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 96
+      },
+      "B": {
+        "id": "W-B",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 4
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P6": {
+    "partial": true,
+    "slips": {
+      "A": 96,
+      "B": 4
+    },
+    "relation": "unknown",
+    "counts": {},
+    "decision": "approve",
+    "lost": false
+  },
+  "P7": {
+    "partial": true,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-71",
+        "unit": "pcs",
+        "qty": 100
+      }
+    },
+    "decision": "approve",
+    "lost": false
+  },
+  "P8": {
+    "partial": true,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 100
+      }
+    },
+    "decision": "approve",
+    "lost": true
+  },
+  "P9": {
+    "partial": true,
+    "slips": {
+      "A": 100
+    },
+    "relation": null,
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 100
+      }
+    },
+    "decision": "refuse",
+    "lost": false
+  },
+  "P10": {
+    "partial": true,
+    "slips": {
+      "A": 60,
+      "B": 40
+    },
+    "relation": "separate",
+    "counts": {
+      "A": {
+        "id": "W-A",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 60
+      },
+      "B": {
+        "id": "W-B",
+        "order": "Z-81",
+        "sku": "L-17",
+        "unit": "pcs",
+        "qty": 36
+      }
+    },
+    "decision": "approve",
+    "lost": true
+  }
+}

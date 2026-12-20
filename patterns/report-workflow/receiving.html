@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking a delivery against an order · 18</title>
+<link rel="stylesheet" href="final.css">
+<style>
+header, .controls, form { display:flex; flex-wrap:wrap; gap:1rem; align-items:end }
+.controls { margin:1.2rem 0 }
+#facts { white-space:pre-line; line-height:1.65; margin-bottom:1rem }
+input { padding:.55rem; font:inherit; width:8em; border:1px solid #819996; border-radius:.35rem }
+button { background:#205e63; color:white }
+button:hover { background:#163f43 }
+#outcomes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.75rem }
+#outcomes p, #message { margin:.65rem 0; overflow-wrap:anywhere }
+summary { cursor:pointer; color:#205e63; margin-block:.85rem }
+</style>
+</head>
+<body><main>
+<nav><a href="./#receiving">← Chapter 18</a><a href="experiment.zip" download>Chapter archive · Python</a></nav>
+<header>
+<div><p class="eyebrow">Receiving · Order Z-81</p>
+<h1>How many units will post?</h1></div>
+</header>
+<p id="brief">The order is for 100 units. Each assistant has the same budget. Looking up the relationship between slips, reading one count, requesting approval, posting and looking up a receipt each cost one unit.</p>
+<noscript>Enable JavaScript or run receiving.py from the archive.</noscript>
+<div id="lab" hidden>
+<div class="controls">
+<label>Delivery<select id="caseId"></select></label>
+<label>Budget<select id="budget"></select></label>
+<label>Slip arrival order<select id="order"><option value="AB">A → B</option><option value="BA">B → A</option></select></label>
+</div>
+<section class="panel">
+<h2>Scenario</h2>
+<p id="facts"></p>
+<p>Predict how many units the checked strategy will post when it uses the journal for recovery. Enter 0 for no posting. In crash scenarios the failure occurs after the write.</p>
+<details><summary>Checking rules</summary><p>With two slips, look up their relationship first. Read one count per effective slip. Match the order, item and unit. Stop on an unknown relationship, a mismatch or a prohibited shortage. Posting requires approval and a write.</p></details>
+<form><label>Units<input id="guess" type="number" min="0" max="100" required></label>
+<button>Compare strategies</button></form>
+</section>
+<p id="message" role="status"></p>
+<div id="outcomes"></div>
+<p class="note">Each run starts with an empty register.</p>
+</div>
+<p id="error" hidden>Data unavailable. Run receiving.py from the archive.</p>
+</main>
+<script type="module" src="receiving.js"></script>
+</body></html>

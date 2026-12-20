@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверка поставки с заказом · 18</title>
+<link rel="stylesheet" href="final.css">
+<style>
+header, .controls, form { display:flex; flex-wrap:wrap; gap:1rem; align-items:end }
+.controls { margin:1.2rem 0 }
+#facts { white-space:pre-line; line-height:1.65; margin-bottom:1rem }
+input { padding:.55rem; font:inherit; width:8em; border:1px solid #819996; border-radius:.35rem }
+button { background:#205e63; color:white }
+button:hover { background:#163f43 }
+#outcomes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.75rem }
+#outcomes p, #message { margin:.65rem 0; overflow-wrap:anywhere }
+summary { cursor:pointer; color:#205e63; margin-block:.85rem }
+</style>
+</head>
+<body><main>
+<nav><a href="./#receiving">← Глава 18</a><a href="experiment.zip" download>Архив главы · Python</a></nav>
+<header>
+<div><p class="eyebrow">Приёмка · Заказ Z-81</p>
+<h1>Сколько поступит на склад?</h1></div>
+</header>
+<p id="brief">Заказано 100 шт. Лимит одинаков для всех трёх помощников. Запрос связи накладных, один акт пересчёта, согласование, запись и поиск квитанции стоят по единице.</p>
+<noscript>Включите JavaScript или запустите receiving.py из архива.</noscript>
+<div id="lab" hidden>
+<div class="controls">
+<label>Поставка<select id="caseId"></select></label>
+<label>Лимит<select id="budget"></select></label>
+<label>Порядок накладных<select id="order"><option value="AB">A → B</option><option value="BA">B → A</option></select></label>
+</div>
+<section class="panel">
+<h2>Условия опыта</h2>
+<p id="facts"></p>
+<p>Предскажите приход в реестре для варианта со сверкой и поиском квитанции. Если записи не будет, укажите 0. Если в условии есть сбой, он происходит после записи.</p>
+<details><summary>Правило сверки</summary><p>Если накладных две, сначала выясните их связь. Прочитайте по акту на каждую действующую накладную. Сверьте заказ, артикул и единицы. При неясной связи, чужом акте или запрещённой недостаче остановитесь. Для прихода нужны согласование и запись.</p></details>
+<form><label>Штук<input id="guess" type="number" min="0" max="100" required></label>
+<button>Сравнить решения</button></form>
+</section>
+<p id="message" role="status"></p>
+<div id="outcomes"></div>
+<p class="note">Следующий опыт начинается с пустого реестра.</p>
+</div>
+<p id="error" hidden>Не удалось загрузить данные. Запустите receiving.py из архива.</p>
+</main>
+<script type="module" src="receiving.js"></script>
+</body></html>

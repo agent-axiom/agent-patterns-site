@@ -57,6 +57,8 @@ class Halt(Exception):
 
 
 class Meter:
+    prices = PRICE
+
     def __init__(self, budget):
         self.budget = budget
         self.spent = 0
@@ -66,7 +68,7 @@ class Meter:
         self.trace.append({"op": op, "cost": cost, "spent": self.spent, "detail": detail})
 
     def call(self, op, action, describe):
-        cost = PRICE[op]
+        cost = self.prices[op]
         if self.spent + cost > self.budget:
             self.note("limit", f"На {op} нужно {cost} ед., осталось {self.budget - self.spent}.")
             raise Halt("budget")
