@@ -1,3 +1,5 @@
+import {setupRevision} from './revision.js';
+
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2});
 const channels = {site: 'сайт', market: 'маркетплейс'};
@@ -198,8 +200,10 @@ async function start() {
   changeCases(requested);
   split.onchange = () => {variant.value='0';changeCases();render();};
   choose.onchange = budget.onchange = variant.onchange = () => render();
+  setupRevision(bundle.revisions, url, node, reportText, ops);
   render(false);
   byId('experiment').hidden=false; byId('loading').hidden=true;
+  if (url.hash === '#revision') byId('revision').scrollIntoView();
   if (url.hash === '#ablations') byId('ablations').scrollIntoView();
 }
 start().catch(error=>{

@@ -1038,6 +1038,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to recompute after the client changes the request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to recompute after the client changes the request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revision-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exactly stayed the same?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1215,6 +1243,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to recompute after the client changes the request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What to recompute after the client changes the request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revision-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exactly stayed the same?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1460,6 +1516,74 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p>Restore the limit of 9 for the original T3. Both versions now register the same partial report. The one reading the archive spends 6 units, the one skipping it spends 5. The May export costs one unit regardless of the limit. <a href="playground.html?case=T3&amp;budget=9">Compare T3 with a limit of 9</a></p>
 </details>
 <p>To reproduce all four rows, unpack the chapter archive and run <code>python3 t3_budget.py</code>. The script prints each charge, the reason for stopping, and the receipt. For the “complete only” case it changes the letter's wording and sets <code>partial=false</code> in an in-memory copy of the parse. This is a controlled variation of T3. It needs no new model call. <a href="experiment.zip">Download the example</a> · <a href="t3_budget.py">Read the exercise code</a></p>
+<h2 id="revision">What to recompute after the client changes the request</h2>
+<p>Return to T1 just before the write. The shift supervisor has approved the May report for 95 deliveries. The assistant is about to send it to the register when a message arrives.</p>
+<blockquote>
+<p>Keep May. Use the corrected export for the marketplace. The website data hasn’t changed.</p>
+</blockquote>
+<p>The assistant has spent five units so far. It parsed the request, clarified the month, read two exports and obtained approval. The entire task has a budget of <strong>8 units</strong>. Each new read, review and write costs one unit. Adding the figures is free.</p>
+<p>Both assistants receive the amendment as a completed form specifying the month and two export IDs. The IDs tell them whether a file has changed. To find out how many deliveries a new version contains, they must read it. The amendment immediately voids the first approval.</p>
+<p>One assistant starts preparing the report again and reads both channels. The other checks which lines it can keep. Allocate the <strong>three remaining units</strong> for each assistant. Who will get a receipt? What will the second assistant leave in the register if the supervisor rejects the revised report?</p>
+<details>
+<summary>Check the charges and the register</summary>
+<p>The corrected marketplace export <code>v2</code> lists 29 deliveries instead of 31. Both assistants calculate <strong>64 + 29 = 93</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Restart preparation</th>
+<th>Keep the website line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6th</td>
+<td>Read website, 64 again</td>
+<td>Read marketplace, 29</td>
+</tr>
+<tr>
+<td>7th</td>
+<td>Read marketplace, 29</td>
+<td>Get approval for 93</td>
+</tr>
+<tr>
+<td>8th</td>
+<td>Get approval for 93</td>
+<td>Write and receive R1</td>
+</tr>
+<tr>
+<td>Register</td>
+<td>Empty</td>
+<td>One May entry for 93 deliveries</td>
+</tr>
+</tbody>
+</table>
+<p>If the supervisor rejects the revision, the second assistant stops after the seventh charge. It can still afford the write, but it has no permission to make it. It cannot fall back to the approved 95 either. The client has already replaced one of the sources.</p>
+<p>With a limit of 9 and a positive review, both assistants get R1. Saving a read now affects only the cost. At 8 units it determined whether the next shift would find a report.</p>
+</details>
+<p><a href="playground.html?change=market&amp;limit=8&amp;decision=approve#revision">Compare both paths at 8 units</a> · <a href="playground.html?change=market&amp;limit=8&amp;decision=refuse#revision">Try a rejection</a></p>
+<h3 id="revision-key">What exactly stayed the same?</h3>
+<p>In <code>revision.py</code> the assistant checks each line separately. Here is the entire test.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reusable</span><span class="p">(</span><span class="n">old_period</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="n">channel</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">old_period</span> <span class="o">==</span> <span class="n">period</span>
+            <span class="ow">and</span> <span class="n">line</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">==</span> <span class="n">channel</span>
+            <span class="ow">and</span> <span class="n">line</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">==</span> <span class="n">source</span><span class="p">)</span>
+</code></pre></div>
+<p>For the website, May, the channel <code>site</code> and the version <code>T1.site.2027-05</code> all match. The assistant can carry over 64. The marketplace ID changed. Both the total and the report the supervisor sees depend on that line. The assistant adds up the figures again and submits both lines with their source references.</p>
+<p>Each ID in this example identifies an immutable export. Imagine the website overwrites <code>may.csv</code> every night. Yesterday it listed 64 deliveries. Today two more came in. If <code>source</code> holds only the filename, all three comparisons still pass. This storage system needs a separate version ID. If the assistant cannot obtain one, it must read the file again.</p>
+<p>Try two cases. Each starts from the original 95 deliveries.</p>
+<ul>
+<li><a href="playground.html?change=same&amp;limit=8&amp;decision=approve#revision">Different export, same figures</a>. Version <code>v3</code> also lists 31 deliveries. Find the reference in R1 that the supervisor never saw in the first review. Comparing totals alone would miss the change in evidence.</li>
+<li><a href="playground.html?change=month&amp;limit=8&amp;decision=approve#revision">The client switches to June</a>. Start at 8 units, then raise the limit to 9. The month changed for both lines. Neither read can be saved. The <strong>103 deliveries</strong> from the opening of the chapter are now correct. What changed in the request that lets the evaluator accept this result?</li>
+</ul>
+<p>Unpack the <a href="experiment.zip">chapter archive</a> and run these commands from the extracted directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revision.py
+python3<span class="w"> </span>revision.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
+python3<span class="w"> </span>revision.py<span class="w"> </span>--decision<span class="w"> </span>refuse
+python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span class="w"> </span>same
+python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span class="w"> </span>month<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
+</code></pre></div>
+<p>Compare <code>restart</code> and <code>reuse</code>. Each trace line shows cumulative spend on the left and the step cost in parentheses. The <code>limit</code> event identifies the action the assistant could no longer afford. Check the <code>R1</code> line for the stored report. The <a href="revision.py">experiment</a> uses the saved T1 parse and two synthetic exports. It makes no new model calls. These runs are separate from the original evaluation.</p>
 <p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
 
 

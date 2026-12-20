@@ -80,6 +80,25 @@
       <table><thead><tr><th scope="col">Шаги и порог</th><th scope="col">Верных исходов</th><th scope="col">Принято отчётов</th><th scope="col">Расход, ед.</th></tr></thead><tbody id="ablationRows"></tbody></table>
     </div>
   </section>
+  <section aria-labelledby="revision">
+    <h2 id="revision">T1. Клиент изменил задание до записи</h2>
+    <p>В этом опыте свой лимит. Из него уже ушло 5 единиц на разбор, уточнение месяца, два чтения и согласование. В реестре пока пусто. Поправка отменяет первое согласование.</p>
+    <p id="original" class="hint"></p>
+    <div class="controls">
+      <div><label for="amendment">Поправка клиента</label>
+        <select id="amendment">
+          <option value="market">Май · выгрузка v2</option>
+          <option value="same">Май · выгрузка v3</option>
+          <option value="month">Вместо мая — июнь</option>
+        </select></div>
+      <div><label for="revisionBudget">Общий лимит, ед.</label>
+        <select id="revisionBudget"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select></div>
+      <div><label for="revisionDecision">При повторном согласовании</label>
+        <select id="revisionDecision"><option value="approve">Одобрить</option><option value="refuse">Отказать</option></select></div>
+    </div>
+    <div id="revisionResults" class="grid" aria-live="polite"></div>
+    <a href="./#revision">Вернуться к разбору в главе</a>
+  </section>
   <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
     <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
 </div>

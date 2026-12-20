@@ -80,6 +80,25 @@
       <table><thead><tr><th scope="col">Steps and threshold</th><th scope="col">Correct outcomes</th><th scope="col">Accepted reports</th><th scope="col">Spend, units</th></tr></thead><tbody id="ablationRows"></tbody></table>
     </div>
   </section>
+  <section aria-labelledby="revision">
+    <h2 id="revision">T1. The request changes before registration</h2>
+    <p>This experiment has its own limit. Parsing, clarification, two reads and approval have already cost 5 units. The register is still empty. The amendment voids the first approval.</p>
+    <p id="original" class="hint"></p>
+    <div class="controls">
+      <div><label for="amendment">Amendment</label>
+        <select id="amendment">
+          <option value="market">May · export v2</option>
+          <option value="same">May · export v3</option>
+          <option value="month">Switch to June</option>
+        </select></div>
+      <div><label for="revisionBudget">Total limit, units</label>
+        <select id="revisionBudget"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select></div>
+      <div><label for="revisionDecision">If asked to review again</label>
+        <select id="revisionDecision"><option value="approve">Approve</option><option value="refuse">Reject</option></select></div>
+    </div>
+    <div id="revisionResults" class="grid" aria-live="polite"></div>
+    <a href="./#revision">Back to the walkthrough</a>
+  </section>
   <footer><p>Python generated traces for each budget. The browser selects the available steps and recalculates the totals. Download the example to change the inputs or record new model replies.</p>
     <a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>
