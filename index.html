@@ -360,6 +360,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When One Page of the Backup Log Is Enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When One Page of the Backup Log Is Enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Replies from the Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-one-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to Record for Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#research-timeline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1039,6 +1089,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When One Page of the Backup Log Is Enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When One Page of the Backup Log Is Enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Replies from the Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-one-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to Record for Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#research-timeline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1089,6 +1189,98 @@
 </div>
 <figcaption>Answering the customer requires an entry in their workspace's backup log. <span class="diagram-files"><a href="assets/figures/sketch-backup-journal.svg">Enlarge illustration</a> · <a download="sketch-backup-journal.excalidraw" href="assets/figures/sketch-backup-journal.excalidraw">Download the Excalidraw source</a></span></figcaption>
 </figure>
+<h2 id="one-page">When One Page of the Backup Log Is Enough</h2>
+<p>The administrator has clarified what the customer needs. It's version <code>v7</code> of <code>estimate.xlsx</code>, the one with the prices the customer approved. The previous version, <code>v6</code>, still lists the old prices. “We have a backup of the estimate” sounds reassuring, but the accountant needs to know which prices will go on the invoice.</p>
+<p>Let's agree on the task. The administrator has signed in to their workspace and requested a list of surviving backups by file ID. The assistant may read one page of the list. Its job is to say whether the log lists version <code>v7</code> at the time of the request. The customer hasn't asked for a restore yet. Even if we find an entry, we haven't tested whether the backup will open.</p>
+<p>The service returns version numbers and a flag indicating whether the list is complete. A complete list includes every surviving version of this file. Otherwise, more pages are available. The entries can appear in any order. In particular, the first version number tells us nothing about which numbers might appear on the next page.</p>
+<h3 id="four-replies">Four Replies from the Service</h3>
+<p>These are four independent cases. Cover the “Complete list?” column and decide which questions you can answer already. Uncover it and write one answer for each row. Choose “found,” “absent from the log,” or “still unknown.” Next to each answer, write down the fact that would let a colleague check your decision.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Versions on the first page</th>
+<th>Complete list?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>v7</code>, <code>v6</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>v6</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>v6</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>v7</code>, <code>v6</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>We'll compare two rules. The first looks for <code>v7</code> among the entries it received and immediately answers yes or no. The second checks for unread pages if it fails to find a match. Both rules get the same page. Each spends one read per case.</p>
+<details>
+<summary>Walkthrough. Which row changes the answer?</summary>
+<p>In <strong>A</strong> and <strong>D</strong>, we can see <code>v7</code>. Dozens of other entries might follow in D. None of them can undo the fact that the version we need appears in this list. If we had been asked for the latest version, we would have to keep looking in D.</p>
+<p>In <strong>B</strong> only <code>v6</code> survives. We can write, “The complete list of backups for this estimate contains no entry for v7.” In <strong>C</strong> the same entry for <code>v6</code> supports a narrower answer. “The first page lists v6. I need to read the rest to check for v7.” If the customer hears “There's no backup,” they may end up entering every approved price all over again.</p>
+<p>Checking completeness changed exactly one answer. Had we tested only A, B, and D, both rules would have passed. That's why it pays to keep B and C together. The pair isolates the field in the service response that changes the decision.</p>
+</details>
+<h3 id="replay-one-page">Run the Comparison</h3>
+<p>Save this snippet as <code>copies.py</code> and run <code>python3 copies.py</code>. Python 3.12 and its standard library are sufficient. Each output line gives the case letter, the answer based on visible entries alone, and the answer that accounts for completeness. The value <code>unknown</code> means that one read wasn't enough.</p>
+<div class="highlight"><pre><span></span><code><span class="n">CASES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"A"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v7"</span><span class="p">,</span> <span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="s2">"B"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="s2">"C"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v6"</span><span class="p">],</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="s2">"D"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v7"</span><span class="p">,</span> <span class="s2">"v6"</span><span class="p">],</span> <span class="kc">False</span><span class="p">),</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">versions</span><span class="p">,</span> <span class="n">complete</span><span class="p">):</span>
+    <span class="k">if</span> <span class="s2">"v7"</span> <span class="ow">in</span> <span class="n">versions</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"found"</span>
+    <span class="k">return</span> <span class="s2">"absent"</span> <span class="k">if</span> <span class="n">complete</span> <span class="k">else</span> <span class="s2">"unknown"</span>
+
+
+<span class="k">for</span> <span class="n">case</span><span class="p">,</span> <span class="p">(</span><span class="n">versions</span><span class="p">,</span> <span class="n">complete</span><span class="p">)</span> <span class="ow">in</span> <span class="n">CASES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">direct</span> <span class="o">=</span> <span class="s2">"found"</span> <span class="k">if</span> <span class="s2">"v7"</span> <span class="ow">in</span> <span class="n">versions</span> <span class="k">else</span> <span class="s2">"absent"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">case</span><span class="p">,</span> <span class="n">direct</span><span class="p">,</span> <span class="n">check</span><span class="p">(</span><span class="n">versions</span><span class="p">,</span> <span class="n">complete</span><span class="p">))</span>
+</code></pre></div>
+<p>Check the last two lines. C gives <code>absent unknown</code> and D gives <code>found found</code>. Try reversing the order of the checks in the function. If you always return <code>unknown</code> as soon as you see an incomplete list, which answer breaks? Try the change before reading on.</p>
+<details>
+<summary>Check the result of reversing the tests</summary>
+<p>The error moves to D. The function returns <code>unknown</code> even though <code>v7</code> is on the first page. Both shortcuts get three out of four cases right. One incorrectly tells the customer the backup is missing in C. The other keeps the customer waiting in D. The score of three out of four hides the difference.</p>
+</details>
+<h3 id="decision-record">What to Record for Comparison</h3>
+<p>Imagine that an hour later the administrator finishes reading the list in C and finds <code>v7</code>. When you review the conversation, you now have two questions. Did the backup exist? Could the assistant confirm its existence when it answered? Keep the two events separate.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What we learned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:00, assistant's reply</td>
+<td>The first page lists <code>v6</code>. The list is incomplete. The assistant has spent its one read. Checking for <code>v7</code> requires the next page.</td>
+</tr>
+<tr>
+<td>11:00, administrator's check</td>
+<td>Page two of the same log snapshot lists <code>v7</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>If your evaluation set retains only the final “yes,” an assistant that always promises a backup on Pro will earn a point for C. An assistant that accurately described the limits of its evidence will lose a point. To grade the decision at 10:00, give the evaluator the first page, the completeness flag, and the read limit. Save the second page for a separate experiment with a larger budget.</p>
+<p>Now change one detail. At 11:00 the administrator opened the log afresh, and the set of backups could have changed during that hour. Compare the snapshot IDs for the two reads. If the IDs differ, the later entry establishes the state at 11:00. What was available an hour earlier remains an open question.</p>
+<p>In this experiment we supplied the service responses ourselves and ran two rules in Python. That tests the decision logic. In <a href="patterns/baseline/">Chapter 1</a> we'll take away the log and give the assistant a single page of documentation. The program will then grade recorded responses from a language model. Running that check twice tells us whether the grading is reproducible. To learn whether the model will make the same decision again, we need another call.</p>
 <h2 id="research-timeline">Five Studies on AI Agents</h2>
 <p>Researchers have approached the question of when to trust an assistant in different ways. Some changed what the model saw in context. Others observed how information was lost during delegation. The timeline connects five papers to experiments in this book. Dates indicate publication of the first preprint.</p>
 <style>
@@ -1126,27 +1318,14 @@
 
 <p>The survey <em>Agent Harness Engineering: A Survey</em> by Junjie Li and colleagues suggested the timeline format. The questions and experiments were chosen for this book. <a href="https://picrew.github.io/LLM-Harness/main.pdf#page=4">Figure 2 from the survey</a> · <a href="assets/figures/patterns-research-timeline.pdf">Printable timeline (PDF, A5)</a> · <a href="assets/figures/research-timeline.svg">Timeline with links (SVG)</a> · <a download="research-timeline.excalidraw" href="assets/figures/research-timeline.excalidraw">Download the Excalidraw source</a></p>
 <h2 id="_2">Where to Start</h2>
-<p>Start with a single model call. Five questions about backups show which answers we can get from a help-center page and when we need another source. <a href="patterns/baseline/">Chapter 1. One Call as a Baseline</a></p>
-<ul>
-<li><strong>If your assistant processes requests</strong>, compare a direct answer with extracting and validating fields. Change one number and follow it into the final email. <a href="patterns/chain/">Chapter 2. Chaining Steps</a></li>
-<li><strong>If your assistant looks in the wrong place</strong>, send a request through three routes. See where the right article disappears and what it costs to recover it. <a href="patterns/routing/">Chapter 3. Request Routing</a></li>
-<li><strong>If the user asks for a report “for the previous period,”</strong> choose dates explicitly or ask for them. See when asking avoids rework and when it adds an unnecessary turn. <a href="patterns/clarification/">Chapter 4. Asking a Clarifying Question</a></li>
-<li><strong>If your assistant calculates a metric</strong>, trace who chooses the denominator. Compare a dedicated function against processing orders by channel. <a href="patterns/composite-tool/">Chapter 5. Composite Tools</a></li>
-<li><strong>If a report source stops responding</strong>, check when retrying is more useful than reading the archive. <a href="patterns/planning/">Chapter 6. Planning and Execution</a></li>
-<li><strong>If several release logs need one digest</strong>, compare parallel reads by one agent with separate workers. Trace the correction that limits a release to the pilot group. <a href="patterns/delegation/">Chapter 7. Delegation and Parallel Work</a></li>
-<li><strong>If your assistant finds the right data but reaches the wrong conclusion</strong>, count the mistakes a reviewer corrects and the mistakes it introduces in a returns report. <a href="patterns/verification/">Chapter 8. Checking and Revising an Answer</a></li>
-<li><strong>If a report cites the old name of a table</strong>, follow the renames and work out which read verifies the source. <a href="patterns/agent-loop/">Chapter 9. The Agent Loop and Stop Conditions</a></li>
-<li><strong>If a policy has an exception</strong>, use two reads to decide whether a store filed in time. Check where the answer needs a citation to the appendix. <a href="patterns/evidence-search/">Chapter 10. Finding Evidence and Citing Sources</a></li>
-<li><strong>If a customer added a condition halfway through a long conversation</strong>, prepare context for the warehouse three ways and check whether the cable makes it onto the replacement list. <a href="patterns/context-management/">Chapter 11. Working Context and History Compression</a></li>
-<li><strong>If a customer asks for one order under the old rules</strong>, check the rule the assistant will remember for the next order. <a href="patterns/cross-task-memory/">Chapter 12. Memory Across Tasks</a></li>
-<li><strong>If a specialist checks a disputed invoice</strong>, follow a customer correction before and after the specialist takes ownership. <a href="patterns/case-handoff/">Chapter 13. Consultation and Handoff</a></li>
-<li><strong>If an assistant can reschedule a booking</strong>, compare the date the customer confirmed with the date recorded in the log. <a href="patterns/action-confirmation/">Chapter 14. Proposing and Confirming an Action</a></li>
-<li><strong>If a crash leaves a write uncertain</strong>, recover in two ways. Count the catalog rows and compare them with what the assistant proposes to tell the customer. <a href="patterns/checkpoint-resume/">Chapter 15. Checkpoints and Recovery</a></li>
-<li><strong>If you pay for a second pass over a request</strong>, calculate cost per correct result. Change the field checks and the per-request budget. <a href="patterns/model-cascade/">Chapter 16. Model Cascades and Task Budgets</a></li>
-<li><strong>If the assistant replied “Done,”</strong> verify which order the warehouse will actually receive. Compare the first attempt with a series of four on the same request. <a href="patterns/outcome-verification/">Chapter 17. Outcome Verification and Repeatability</a></li>
-<li><strong>If a report must reach a registry</strong>, follow the period, sources, and version accepted by the reviewer. Compare cost per correctly accepted report at the same budget. <a href="patterns/report-workflow/">Chapter 18. Combining Patterns: From a Request to an Accepted Report</a></li>
-</ul>
-<p>You can read the chapters independently. The <a href="foreword/">foreword</a> explains how the tasks connect. Each chapter provides data and code you can run locally. Browse all 18 chapters in the <a href="contents/">table of contents</a>. If you are choosing between a clarification and a confirmation, or between revising a plan and selecting each action as you go, start with the <a href="concept/#choice-map">pattern comparison</a>.</p>
+<p>Start with <a href="patterns/baseline/">a single model call in Chapter 1</a>. Five questions about backups show when one help page is enough and when you need another source. From there, read in order or choose a task you recognize.</p>
+<p><strong>Understand a request.</strong> If a change to a print run gets lost in a customer email, follow the quantity <a href="patterns/chain/">through the steps in Chapter 2</a>. If search misses the right article, check <a href="patterns/routing/">how Chapter 3 routes the query</a>. For a report covering “the previous period,” <a href="patterns/clarification/">Chapter 4</a> explores when to ask for dates.</p>
+<p><strong>Collect data.</strong> In <a href="patterns/composite-tool/">Chapter 5</a> we'll put the return rate calculation in one tool and check its denominator. In <a href="patterns/planning/">Chapter 6</a> we'll spend the last read on a retry or an archive lookup. In <a href="patterns/delegation/">Chapter 7</a> we'll compare one agent reading three logs in parallel with three workers sharing the task.</p>
+<p><strong>Support a conclusion.</strong> In <a href="patterns/verification/">Chapter 8</a> we'll count the errors an editor fixes and those it introduces. If a report uses an old table name, <a href="patterns/agent-loop/">Chapter 9</a> helps you decide when to stop following renames. When an exception in an appendix changes a rule, <a href="patterns/evidence-search/">Chapter 10</a> shows which citations the answer needs.</p>
+<p><strong>Preserve a customer's instructions.</strong> In <a href="patterns/context-management/">Chapter 11</a> we'll see whether an exception survives a conversation summary. <a href="patterns/cross-task-memory/">Chapter 12</a> tests whether a one-time request carries over to the next order. In <a href="patterns/case-handoff/">Chapter 13</a> we'll trace a correction that arrives during a handoff to a specialist.</p>
+<p><strong>Carry out an action once.</strong> If a customer changes a booking date, compare the confirmation with the recorded change in <a href="patterns/action-confirmation/">Chapter 14</a>. If a crash leaves a write uncertain, reconstruct the operation and check for duplicates in <a href="patterns/checkpoint-resume/">Chapter 15</a>.</p>
+<p><strong>Compare two versions of an assistant.</strong> In <a href="patterns/model-cascade/">Chapter 16</a> we'll calculate the cost per correctly parsed request. In <a href="patterns/outcome-verification/">Chapter 17</a> we'll check the order registry after each of four attempts. <a href="patterns/report-workflow/">Chapter 18</a> follows a report from choosing a date range to registering the approved version and compares costs under equal budgets.</p>
+<p>Each chapter includes data and code you can run locally. The <a href="foreword/">foreword</a> connects the tasks, the <a href="contents/">table of contents</a> links to individual experiments, and the <a href="concept/#choice-map">pattern comparison</a> helps you choose between similar decisions, such as clarifying a request and confirming an action.</p>
 <p>The two patterns for routing and revising answers are commonly described as <em>routing</em> and <em>evaluator–optimizer</em>. Both are illustrated in <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</p>
 <p>The English edition retains the historical inputs and outputs in the runnable archives so the same comparisons can be reproduced. Some archive fixtures, source excerpts, and replay traces remain in their original Russian. The chapters explain their data and results in English.</p>
 
