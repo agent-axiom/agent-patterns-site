@@ -25,6 +25,12 @@
     .panel:nth-child(3) { border-top-color:#88642b; }
     .panel:nth-child(4) { border-top-color:#487765; }
     .panel:last-child { grid-column:1/-1; border-top-color:#294b50; }
+    #attribution { scroll-margin-top:1rem; margin:1.25rem 0; padding:1rem; background:#e9efea; }
+    #attribution .panel { grid-column:auto; }
+    #attribution h3 { font-size:1.25rem; }
+    #attribution select { max-width:30rem; }
+    #events { padding-left:1.4rem; overflow-wrap:anywhere; }
+    .review { color:#775217; }
     .hint { color:#425d60; font-size:.92rem; }
     .facts { margin:.65rem 0 .15rem; }
     .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
@@ -90,6 +96,25 @@
     <p id="mixedEdit" class="note" hidden>We repeated save and changed 7 to 6 in N1 only. N2 still holds 7.</p>
     <p id="priorEdit" class="note" hidden>During replay we changed one field in E1 after saving the order. The model issued no such command. Compare N1 with the request and find the other change in the register.</p>
     <div id="details" class="grid"></div>
+    <section id="attribution" aria-labelledby="logHeading" hidden>
+      <h3 id="logHeading">Who moved the E1 shipment?</h3>
+      <p>The assistant’s operation A7 should only create the order for O1. The employee uses B9. Both snapshots stay fixed.</p>
+      <label for="writer">Journal between snapshots 40 and 42</label>
+      <select id="writer">
+        <option value="staff">42 · employee edit B9</option>
+        <option value="assistant">42 · assistant edit A7</option>
+        <option value="gap">Event 42 missing</option>
+      </select>
+      <ul id="events"></ul>
+      <div class="grid" aria-live="polite">
+        <div class="panel"><strong>Snapshot comparison</strong><p id="snapshotVerdict" class="verdict"></p>
+          <p>N1 was added and the date in E1 changed.</p>
+        </div>
+        <div class="panel"><strong>Operation A7</strong><p id="operationVerdict" class="verdict"></p><p id="operationReason"></p></div>
+      </div>
+      <p class="hint">This comparison covers O1 attempt 2 only. The series above still uses snapshots.</p>
+      <details><summary>Snapshots and journal events</summary><pre id="journalRaw"></pre></details>
+    </section>
     <h3>Commands and state</h3>
     <ol id="commands"></ol>
     <p class="field">Final draft</p><pre id="draft"></pre>

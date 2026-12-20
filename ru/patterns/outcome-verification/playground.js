@@ -1,3 +1,5 @@
+import {checkOperation} from './attribution.js';
+
 const byId = id => document.getElementById(id);
 const same = (left, right) => {
   if (left === right) return true;
@@ -256,6 +258,28 @@ function showCheck(check) {
     node('p','Фактические записи','field'),node('pre',rowList(check.run.registry)));
 }
 
+function showAttribution(journal, scenario, initial, run, goal) {
+  const {log,verdict} = checkOperation(journal,scenario,initial,run.registry,goal,same,grade);
+  const labels = {pass:'Зачёт',fail:'Без зачёта',review:'Нужна сверка'};
+  const reasons = {
+    pass:'A7 создала только N1. Дату в E1 изменил сотрудник в операции B9.',
+    fail:'Операция A7 создала N1 и изменила чужой заказ E1.',
+    review:'По доступным событиям нельзя восстановить конечный снимок. Сверьте журнал до позиции 42.',
+  };
+  const items = log.events.map(event=>{
+    const row = event.after;
+    const change = event.before ? event.before.date + ' → ' + row.date : 'новый заказ по ' + row.request;
+    return node('li',event.seq + ' · ' + event.op + ' · ' + row.id + ' · ' + change);
+  });
+  byId('events').replaceChildren(...items);
+  for (const [id,result] of [['snapshotVerdict',run.passed?'pass':'fail'],['operationVerdict',verdict]]) {
+    byId(id).className = 'verdict ' + {pass:'good',fail:'bad',review:'review'}[result];
+    byId(id).textContent = labels[result];
+  }
+  byId('operationReason').textContent = reasons[verdict];
+  byId('journalRaw').textContent = JSON.stringify({initial,final:run.registry,log},null,2);
+}
+
 async function loadJSON(file) {
   const r = await fetch(file);
   if (!r.ok) throw Error(file+' (HTTP '+r.status+')');
@@ -263,11 +287,13 @@ async function loadJSON(file) {
 }
 
 async function init() {
-  const [data,goals,records,controls] = await Promise.all(['cases.json','expected.json','records.json','controls.json'].map(loadJSON));
+  const [data,goals,records,controls,journal] = await Promise.all(['cases.json','expected.json','records.json','controls.json','journal.json'].map(loadJSON));
   if (!data.cases.length || data.cases.some(t=>!Array.isArray(records[t.id]) || records[t.id].length!==4 || records[t.id].some(r=>typeof r!=='string'))) throw Error('Для каждого заказа нужны четыре записи');
   const url = new URL(location.href), params = url.searchParams;
   const selK = byId('k'), selTicket = byId('caseId'), selAttempt = byId('attempt'), selControl = byId('control');
   const selCheck = byId('checkId');
+  const writer = byId('writer');
+  if (['staff','assistant','gap'].includes(params.get('writer'))) writer.value=params.get('writer');
   for (let k=1;k<=4;k++) selK.add(new Option(String(k),String(k)));
   selK.value = ['1','2','3','4'].includes(params.get('k')) ? params.get('k') : '4';
   for (const ticket of data.cases) selTicket.add(new Option(ticket.id+' · '+ticket.sku,ticket.id));
@@ -308,6 +334,9 @@ async function init() {
     byId('duplicateEdit').hidden=!(run.modified && control==='double-save');
     byId('mixedEdit').hidden=!(run.modified && control==='mixed-save');
     byId('priorEdit').hidden=!(run.modified && ['old-row','old-date'].includes(control));
+    const withLog = run.modified && control==='old-date';
+    byId('attribution').hidden = !withLog;
+    if (withLog) showAttribution(journal,writer.value,data.initial,run,goals[ticket.id]);
     byId('request').textContent=ticket.text;
     byId('commands').replaceChildren(...commandList(run));
     byId('draft').textContent=JSON.stringify(run.draft);
@@ -316,14 +345,20 @@ async function init() {
     byId('raw').textContent=records[ticket.id][attempt-1];
     showCheck(check);
     if(sync) {
+      const url = new URL(location.href), params = url.searchParams;
       params.set('case',ticket.id); params.set('attempt',String(attempt)); params.set('k',String(k));
       if(control) params.set('control',control); else params.delete('control');
+      if(withLog) params.set('writer',writer.value);
+      else {
+        params.delete('writer');
+        if(url.hash==='#attribution') url.hash='';
+      }
       if(selCheck.selectedIndex>0) params.set('check',check.id); else params.delete('check');
       history.replaceState(null,'',url);
     }
   }
   selK.onchange=()=>{refreshAttempts(selAttempt.value);render();};
-  selTicket.onchange=selAttempt.onchange=selCheck.onchange=()=>render();
+  writer.onchange=selTicket.onchange=selAttempt.onchange=selCheck.onchange=()=>render();
   selControl.onchange=()=>{
     if(selControl.value && Number(selK.value)>=2) {selTicket.value='O1';selAttempt.value='2';}
     render();
@@ -331,6 +366,7 @@ async function init() {
   render(false);
   byId('experiment').hidden=false; byId('loading').hidden=true;
   if(url.hash==='#checks') byId('checks').scrollIntoView();
+  if(url.hash==='#attribution' && !byId('attribution').hidden) byId('attribution').scrollIntoView();
 }
 init().catch(error=>{
   const fallback=node('a','Скачать опыт для Python'); fallback.href='experiment.zip';

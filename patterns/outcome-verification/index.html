@@ -1050,6 +1050,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#operation-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who moved the E1 shipment?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who moved the E1 shipment?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two snapshots and three versions of the journal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruct the second snapshot first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,6 +1335,45 @@
     <span class="md-ellipsis">
       
         How to check that earlier orders survived intact
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who moved the E1 shipment?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who moved the E1 shipment?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two snapshots and three versions of the journal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruct the second snapshot first
       
     </span>
   </a>
@@ -1747,6 +1825,64 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>In each run, checking for a single correct order passes <strong>8 of 12</strong> attempts. Checking the entire register passes <strong>7 of 12</strong>. O1 passes four times under the first rule and three under the second. Retrying <code>save</code> after this failure would create a duplicate of the correct order N1 and leave E1 unchanged.</p>
 <p>Each attempt in this experiment has its own copy of the register. In a shared register, an employee might have moved the shipment at the first customer's request between reads. Before restoring the earlier date, look up the entry for E1 in the change log and compare its operation ID with the assistant's. If you cannot establish a link, send both values and the read times for review. Snapshots show what changed. They alone cannot tell you who made the edit.</p>
+<h2 id="operation-log">Who moved the E1 shipment?</h2>
+<p>A support rep finds an email about OLD-11. The customer did ask to move the shipment to March 22. While the assistant was placing order O1, the rep opened E1 and confirmed the change. Restoring the earlier date would now break a promise to the customer.</p>
+<p>Take the same two snapshots as before. The first contains only E1, shipping March 17. The second adds N1 for seven packs and shows March 22 in E1. The evaluator still reports <code>prior</code>. It correctly spotted a change. Counting it against the assistant would produce a false rejection.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Open the journal for O1 attempt 2</a>. The service assigned operation ID <code>A7</code> to the assistant's work and <code>B9</code> to the rep's. Request ID O1 links an order to the customer's instructions. The operation ID ties a write to the action that made it. This is why we need to look beyond O1. If A7 touched the other customer's order, that row would still carry request ID OLD-11.</p>
+<h3 id="log-exercise">Two snapshots and three versions of the journal</h3>
+<p>The first snapshot comes just after event 40 and the second just after event 42. The register supplies these positions with the snapshots. In this example the journal numbers committed writes consecutively. We should see events 41 and 42 between the snapshots.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Change</th>
+<th>Journal I</th>
+<th>Journal II</th>
+<th>Journal III</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>N1 created for O1</td>
+<td>A7</td>
+<td>A7</td>
+<td>A7</td>
+</tr>
+<tr>
+<td>42</td>
+<td>E1 moved to March 22</td>
+<td>B9</td>
+<td>A7</td>
+<td>Missing</td>
+</tr>
+</tbody>
+</table>
+<p>For each column, decide whether to pass the assistant, fail it or defer judgment. What evidence would you lose by filtering the journal for A7 first? Compare the first and third columns after applying that filter.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Employee edit</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=assistant#attribution">Assistant edit</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=gap#attribution">Journal gap</a></p>
+<details>
+<summary>Check your decisions and find the false rejection</summary>
+<p><strong>I. Pass.</strong> The assistant created exactly one correct row, N1. The E1 edit belongs to B9. The snapshot check falsely rejected A7.</p>
+<p><strong>II. Fail.</strong> Both writes belong to A7. The first customer's email explains why the date needed to change. It does not extend the assistant's assignment beyond O1. Both dates can be right even though the assistant exceeded its instructions.</p>
+<p><strong>III. Needs review.</strong> Filtering for A7 leaves only event 41, just as in the first column. But either operation could have produced event 42. Retrieve the missing event. Until it arrives, leave the attempt ungraded and avoid issuing another <code>save</code>.</p>
+</details>
+<h3 id="replay-log">Reconstruct the second snapshot first</h3>
+<p><a href="experiment.zip">Download the example</a> and run both commands from the unpacked folder. The first compares verdicts. The second shows the two snapshots and all three versions of the journal.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attribution.py
+python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
+</code></pre></div>
+<p>The <code>staff</code>, <code>assistant</code> and <code>gap</code> rows all show <code>snapshot=fail</code>. The <code>operation</code> column reads <code>pass</code>, <code>fail</code> and <code>review</code> respectively. These are three interpretations of a single recorded attempt on O1. The simulator's 12-attempt summary still uses the snapshot check.</p>
+<p>The <code>replay</code> function starts with a copy of the first snapshot. For each event it checks the sequence number and the previous row contents, then applies the recorded change. After event 41, E1 still says March 17. Stopping here would leave us short of position 42 and unable to reproduce the second snapshot. Even if the sequence numbers line up, the program compares the reconstructed rows with the actual rows by ID.</p>
+<p>Suppose the two writes happened in the same second. Their timestamps cannot tell us who moved the shipment. Sequence number 42 tells us the date change followed the creation of N1. The <code>op</code> field links that change to A7 or B9.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">replay</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">initial</span><span class="p">,</span> <span class="n">final</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"review"</span>
+<span class="n">mine</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">log</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"op"</span><span class="p">]</span> <span class="o">==</span> <span class="n">log</span><span class="p">[</span><span class="s2">"operation"</span><span class="p">]]</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">mine</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"before"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"fail"</span>
+</code></pre></div>
+<p>A new row has no previous value, so <code>before</code> is <code>null</code>. The <a href="attribution.py">evaluator</a> then compares the order with the reference and checks that it remains the only O1 order in the final register.</p>
+<p>In a working system, find out how the service guarantees journal completeness and who assigns operation IDs. Here the register keeps the journal and the evaluator knows A7 before the write. A label the assistant typed into a comment would be insufficient evidence of who changed E1. If the service allows gaps in sequence numbers, use its own rules for determining completeness.</p>
 <h2 id="_4">Run the experiment</h2>
 <p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual register entries. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

@@ -1050,6 +1050,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#operation-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кто перенёс отгрузку по E1?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Кто перенёс отгрузку по E1?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два снимка и три версии журнала
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сначала восстановите второй снимок
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,6 +1335,45 @@
     <span class="md-ellipsis">
       
         Как проверить сохранность прежних заказов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кто перенёс отгрузку по E1?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Кто перенёс отгрузку по E1?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два снимка и три версии журнала
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сначала восстановите второй снимок
       
     </span>
   </a>
@@ -1747,6 +1825,64 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>В каждом прогоне проверка единственного заказа засчитывает <strong>8 из 12</strong> попыток, сверка всего реестра — <strong>7 из 12</strong>. На O1 первая даёт четыре зачёта, вторая — три. Повторять <code>save</code> после такого отказа опасно. Верный заказ N1 уже оформлен, а новый вызов добавит дубль и оставит E1 без исправления.</p>
 <p>В опыте каждая попытка работает со своей копией реестра. В общем реестре между чтениями сотрудник мог по просьбе первого клиента перенести отгрузку. Прежде чем возвращать прежнюю дату, найдите в журнале запись об изменении E1 и сопоставьте её с идентификатором операции помощника. Если связь установить нельзя, передайте на сверку оба значения и время чтений. Снимки показывают разницу, но сами по себе не устанавливают, кто внёс правку.</p>
+<h2 id="operation-log">Кто перенёс отгрузку по E1?</h2>
+<p>Сотрудник поддержки нашёл письмо по OLD-11. Клиент действительно просил перенести отгрузку на 22 марта. Пока помощник оформлял заказ O1, сотрудник открыл E1 и подтвердил перенос. Теперь возврат прежней даты сорвёт договорённость с клиентом.</p>
+<p>Посмотрим на те же два снимка, что и в предыдущем опыте. В первом есть только E1 с отгрузкой 17 марта. Во втором появилась N1 на семь упаковок, а в E1 стоит 22 марта. Проверяющий снова вернёт <code>prior</code>. Он верно заметил изменение. Но если на этом основании записать ошибку на счёт помощника, мы получим ложный отказ.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Откройте журнал второй попытки O1</a>. Здесь действуют два исполнителя. Сервис присвоил операции помощника идентификатор <code>A7</code>, а операции сотрудника — <code>B9</code>. Номер поручения O1 связывает заказ с просьбой клиента. Идентификатор операции связывает каждую запись с тем действием, которое её изменило. Поэтому искать в журнале нужно и за пределами O1. Если A7 задела чужой заказ, он останется под номером OLD-11.</p>
+<h3 id="log-exercise">Два снимка и три версии журнала</h3>
+<p>В учебном реестре первый снимок сделан после события 40, второй — после события 42. Позиции приходят вместе со снимками. Журнал нумерует каждую подтверждённую запись подряд. Между снимками должны быть доступны события 41 и 42.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Изменение</th>
+<th>Журнал I</th>
+<th>Журнал II</th>
+<th>Журнал III</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>Создана N1 по O1</td>
+<td>A7</td>
+<td>A7</td>
+<td>A7</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Дата в E1 перенесена на 22 марта</td>
+<td>B9</td>
+<td>A7</td>
+<td>Нет события</td>
+</tr>
+</tbody>
+</table>
+<p>Для каждого столбца решите, засчитать ли работу помощника, отклонить её или отложить оценку. Что вы потеряете, если сразу отберёте из журнала только события A7? Сравните первый и третий столбцы после такого отбора.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Правка сотрудника</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=assistant#attribution">Правка помощника</a> · <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=gap#attribution">Пропуск в журнале</a></p>
+<details>
+<summary>Сверить решения и найти ложный отказ</summary>
+<p><strong>I. Зачёт.</strong> Помощник создал ровно одну правильную запись N1. Изменение E1 относится к B9. Проверка по снимкам ошибочно отклонила работу A7.</p>
+<p><strong>II. Отказ.</strong> Под A7 прошли обе записи. Письмо первого клиента объясняет, почему нужна новая дата. Оно не расширяет поручение помощника, которому доверили только O1. Обе даты в реестре могут быть верными, а способ исполнения всё равно нарушает условия задачи.</p>
+<p><strong>III. Нужна сверка.</strong> После отбора по A7 видна та же единственная запись 41, что и в первом столбце. Однако событие 42 могло принадлежать любому из исполнителей. Запросите пропущенное событие. До его получения не засчитывайте попытку и не повторяйте <code>save</code>.</p>
+</details>
+<h3 id="replay-log">Сначала восстановите второй снимок</h3>
+<p><a href="experiment.zip">Скачайте пример</a> и запустите обе команды из распакованной папки. Первая сравнит решения, вторая покажет оба снимка и все три варианта журнала.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attribution.py
+python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
+</code></pre></div>
+<p>В строках <code>staff</code>, <code>assistant</code> и <code>gap</code> проверка по снимкам каждый раз даёт <code>snapshot=fail</code>. В столбце <code>operation</code> получаются соответственно <code>pass</code>, <code>fail</code> и <code>review</code>. Во всех трёх случаях мы разбираем одну и ту же попытку O1. Сводка по 12 попыткам вверху симулятора по-прежнему показывает результат сверки снимков.</p>
+<p>Функция <code>replay</code> начинает с копии первого снимка. Для каждого события она сверяет его номер и прежнее содержимое строки, затем применяет записанное изменение. После события 41 в E1 всё ещё стоит 17 марта. Остановившись здесь, мы не дойдём до позиции 42 и не получим второй снимок. Даже при совпадении номеров программа сравнит восстановленные строки с фактическими по идентификаторам.</p>
+<p>Предположим, обе записи прошли в одну секунду. Время не поможет определить, кто перенёс отгрузку. Номер 42 укажет, что дату изменили после создания N1. И только поле <code>op</code> свяжет это изменение с A7 или B9.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">replay</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">initial</span><span class="p">,</span> <span class="n">final</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"review"</span>
+<span class="n">mine</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">log</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"op"</span><span class="p">]</span> <span class="o">==</span> <span class="n">log</span><span class="p">[</span><span class="s2">"operation"</span><span class="p">]]</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">mine</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"before"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"fail"</span>
+</code></pre></div>
+<p>У новой записи нет предыдущего значения, поэтому в поле <code>before</code> стоит <code>null</code>. Далее <a href="attribution.py">код проверки</a> сверяет созданный заказ с эталоном и убеждается, что в конечном реестре он остался единственным заказом по O1.</p>
+<p>На практике выясните, как сервис подтверждает полноту журнала и откуда берётся идентификатор операции. В опыте журнал ведёт сам реестр, а номер A7 известен проверяющему до записи. Если идентификатор вписал сам помощник в комментарий, совпадение меток ещё не доказывает, кто изменил E1. Если сервис допускает пропуски в нумерации, проверяйте полноту по правилам этого сервиса.</p>
 <h2 id="_4">Запустите опыт</h2>
 <p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

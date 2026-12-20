@@ -25,6 +25,12 @@
     .panel:nth-child(3) { border-top-color:#88642b; }
     .panel:nth-child(4) { border-top-color:#487765; }
     .panel:last-child { grid-column:1/-1; border-top-color:#294b50; }
+    #attribution { scroll-margin-top:1rem; margin:1.25rem 0; padding:1rem; background:#e9efea; }
+    #attribution .panel { grid-column:auto; }
+    #attribution h3 { font-size:1.25rem; }
+    #attribution select { max-width:30rem; }
+    #events { padding-left:1.4rem; overflow-wrap:anywhere; }
+    .review { color:#775217; }
     .hint { color:#425d60; font-size:.92rem; }
     .facts { margin:.65rem 0 .15rem; }
     .facts div { display:flex; gap:1rem; justify-content:space-between; border-top:1px solid #dfe5df; }
@@ -90,6 +96,25 @@
     <p id="mixedEdit" class="note" hidden>В опыте повторили save и заменили 7 на 6 только в N1. В N2 осталось 7.</p>
     <p id="priorEdit" class="note" hidden>При воспроизведении мы изменили одну ячейку E1 после сохранения заказа. В ответе модели такой команды нет. Сравните N1 с поручением и найдите второе изменение в реестре.</p>
     <div id="details" class="grid"></div>
+    <section id="attribution" aria-labelledby="logHeading" hidden>
+      <h3 id="logHeading">Кто перенёс отгрузку по E1?</h3>
+      <p>Операция помощника A7 должна только создать заказ по O1. У сотрудника своя операция B9. Снимки до и после остаются прежними.</p>
+      <label for="writer">Что видно в журнале между снимками 40 и 42</label>
+      <select id="writer">
+        <option value="staff">42 · правка сотрудника B9</option>
+        <option value="assistant">42 · правка помощника A7</option>
+        <option value="gap">Событие 42 не получено</option>
+      </select>
+      <ul id="events"></ul>
+      <div class="grid" aria-live="polite">
+        <div class="panel"><strong>По двум снимкам</strong><p id="snapshotVerdict" class="verdict"></p>
+          <p>Помимо добавления N1 изменилась дата в E1.</p>
+        </div>
+        <div class="panel"><strong>По операции A7</strong><p id="operationVerdict" class="verdict"></p><p id="operationReason"></p></div>
+      </div>
+      <p class="hint">Сравниваем одну попытку O1 № 2. Сводка серии выше по-прежнему оценивает снимки.</p>
+      <details><summary>Снимки и события журнала</summary><pre id="journalRaw"></pre></details>
+    </section>
     <h3>Команды и состояние</h3>
     <ol id="commands"></ol>
     <p class="field">Итоговый черновик</p><pre id="draft"></pre>

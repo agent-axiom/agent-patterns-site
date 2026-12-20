@@ -1,0 +1,19 @@
+{
+  "start": 40,
+  "end": 42,
+  "operation": "A7",
+  "events": [
+    {
+      "seq": 41,
+      "op": "A7",
+      "before": null,
+      "after": {"id":"N1","request":"O1","sku":"PK-04","qty":7,"date":"2027-03-22"}
+    },
+    {
+      "seq": 42,
+      "op": "B9",
+      "before": {"id":"E1","request":"OLD-11","sku":"PK-04","qty":9,"date":"2027-03-17"},
+      "after": {"id":"E1","request":"OLD-11","sku":"PK-04","qty":9,"date":"2027-03-22"}
+    }
+  ]
+}
