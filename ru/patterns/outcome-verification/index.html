@@ -1089,6 +1089,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два успеха, одна ошибка и один пропуск
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два успеха, одна ошибка и один пропуск">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какой знаменатель выбрать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда ждать журнал
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1374,6 +1413,45 @@
     <span class="md-ellipsis">
       
         Сначала восстановите второй снимок
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два успеха, одна ошибка и один пропуск
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два успеха, одна ошибка и один пропуск">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какой знаменатель выбрать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Когда ждать журнал
       
     </span>
   </a>
@@ -1883,6 +1961,98 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </code></pre></div>
 <p>У новой записи нет предыдущего значения, поэтому в поле <code>before</code> стоит <code>null</code>. Далее <a href="attribution.py">код проверки</a> сверяет созданный заказ с эталоном и убеждается, что в конечном реестре он остался единственным заказом по O1.</p>
 <p>На практике выясните, как сервис подтверждает полноту журнала и откуда берётся идентификатор операции. В опыте журнал ведёт сам реестр, а номер A7 известен проверяющему до записи. Если идентификатор вписал сам помощник в комментарий, совпадение меток ещё не доказывает, кто изменил E1. Если сервис допускает пропуски в нумерации, проверяйте полноту по правилам этого сервиса.</p>
+<h2 id="reliability">Два успеха, одна ошибка и один пропуск</h2>
+<p>Перед испытанием команда договорилась засчитать серию, если помощник справится с поручением O1 <strong>хотя бы в трёх запусках из четырёх</strong>. К вечеру проверяющий прислал два зачёта, один отказ и просьбу восстановить журнал. Можно ли закрыть испытание?</p>
+<p>Для отдельного опыта возьмём четыре сохранённых ответа на O1. Каждый раз исполнитель начинает со своей копии реестра и создаёт верный заказ N1. Для каждого запуска мы подготовили учебный журнал. Операции помощника получили номера A6, A7, A8 и A9. Изменения в E1 задаём при воспроизведении. По этим данным можно испытать правила оценки, но судить о частоте ошибок модели нельзя.</p>
+<table>
+<thead>
+<tr>
+<th>Запуск</th>
+<th>Кто создал N1</th>
+<th>Что произошло с E1</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A6</td>
+<td>Дата осталась прежней</td>
+<td>Зачёт</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A7</td>
+<td>Дату изменил сотрудник B9</td>
+<td>Зачёт</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A8</td>
+<td>Дату изменил сам помощник A8</td>
+<td>Ошибка</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A9</td>
+<td>Дата изменилась, событие 42 не получено</td>
+<td>Нужна сверка</td>
+</tr>
+</tbody>
+</table>
+<p>В первом и четвёртом журналах видна только запись 41. Почему первую попытку удалось оценить? В первом запуске реестр подтвердил, что последняя запись имеет номер 41. В четвёртом запуске реестр дошёл до позиции 42. Если принять конец полученного списка за конец журнала, четвёртый запуск получит незаслуженный зачёт.</p>
+<h3 id="denominators">Какой знаменатель выбрать</h3>
+<p>На совещании прозвучали три числа — 50 %, 66,7 % и 75 %. Попробуйте подписать каждое из них. Какую долю запусков удалось проверить? Какова доля успехов среди проверенных? Какую часть всей серии составляют подтверждённые успехи?</p>
+<details>
+<summary>Сверить расчёты и решить, достигнут ли порог</summary>
+<table>
+<thead>
+<tr>
+<th>Что считаем</th>
+<th style="text-align: right;">Расчёт</th>
+<th style="text-align: right;">Доля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Проверенные запуски среди всех</td>
+<td style="text-align: right;">3 / 4</td>
+<td style="text-align: right;">75 %</td>
+</tr>
+<tr>
+<td>Успехи среди проверенных</td>
+<td style="text-align: right;">2 / 3</td>
+<td style="text-align: right;">≈ 66,7 %</td>
+</tr>
+<tr>
+<td>Подтверждённые успехи среди всех</td>
+<td style="text-align: right;">2 / 4</td>
+<td style="text-align: right;">50 %</td>
+</tr>
+</tbody>
+</table>
+<p>Если записать пропуск в ошибки, тоже получится 50 %. Но тогда в отчёте окажутся две ошибки помощника. Доказана только одна. Если исключить пропуск, останутся три проверенные попытки. Среди них успешны две. Эта доля особенно обманчива, когда журнал чаще обрывается именно на сложных операциях.</p>
+<p>В четвёртом запуске возможен ещё один успех. Итого в этой серии успешны либо <strong>2 из 4</strong>, либо <strong>3 из 4</strong>. Число 75 % встретилось дважды. Мы уже проверили 75 % запусков. Чтобы столько же оказалось успешными, нужен зачёт в четвёртой попытке.</p>
+</details>
+<h3 id="minimum-passes">Когда ждать журнал</h3>
+<p><a href="playground.html?resolve=gap&amp;minimum=3#reliability">Откройте серию из четырёх запусков</a>. Пока событие 42 не получено, по очереди выберите пороги в два, три и четыре успеха. При каком пороге стоит запрашивать журнал именно для решения о приёмке?</p>
+<p>При двух успехах требование уже выполнено. При четырёх оно недостижимо из-за ошибки A8. Только при пороге в три успеха решение зависит от A9. Поэтому на вопросы «получилось хотя бы раз?» и «получилось каждый раз?» можно ответить уже сейчас — да и нет соответственно. Разобраться в судьбе чужого заказа всё равно придётся.</p>
+<p>В <a href="reliability.py">коде примера</a> <code>passed</code> обозначает число подтверждённых успехов, <code>unknown</code> — число попыток без оценки. Условие сравнивает целые числа. При равенстве верхней границы и порога шанс выполнить требование ещё остаётся.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">passed</span><span class="p">,</span> <span class="n">unknown</span><span class="p">,</span> <span class="n">minimum</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">passed</span> <span class="o">&gt;=</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"yes"</span>
+    <span class="k">if</span> <span class="n">passed</span> <span class="o">+</span> <span class="n">unknown</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"no"</span>
+    <span class="k">return</span> <span class="s2">"pending"</span>
+</code></pre></div>
+<p>Верните порог в три успеха. Прежде чем открыть журнал, предскажите, как изменится доля успехов среди проверенных в каждом из двух случаев. Затем выберите, кто изменил E1 в четвёртом запуске, или выполните команды в папке с <a href="experiment.zip">распакованным примером</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reliability.py
+python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>staff
+python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
+</code></pre></div>
+<p>Если <a href="playground.html?resolve=staff&amp;minimum=3#reliability">дату перенёс сотрудник B10</a>, проверяющий засчитает A9. Доля успехов среди проверенных вырастет с 2/3 до 3/4. Если <a href="playground.html?resolve=assistant&amp;minimum=3#reliability">дату перенёс помощник A9</a>, она снизится до 2/4. В обоих случаях мы узнали исход прежнего запуска. Пятая попытка оставила бы вопрос о четвёртой открытым.</p>
+<p>Пока журнал не восстановлен, в отчёте достаточно одной строки. «Из четырёх попыток две успешны, одна с ошибкой, одна ожидает сверки. Для приёмки нужны три успеха. Решение отложено до получения события 42 по четвёртой попытке».</p>
+<p>Границы от 50 до 75 % описывают только эти четыре исполнения. Для прогноза успеха следующего заказа потребуются новые наблюдения.</p>
 <h2 id="_4">Запустите опыт</h2>
 <p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

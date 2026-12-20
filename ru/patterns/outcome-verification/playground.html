@@ -53,6 +53,14 @@
     footer { margin-top:1.4rem; }
     [hidden] { display:none !important; }
     @media(max-width:46rem) { .controls,.grid { grid-template-columns:1fr; } }
+    #reliability { scroll-margin-top:1rem; margin:2rem 0; }
+    #replays { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.65rem; }
+    #replays li { border-top:3px solid; padding:.7rem; background:white; }
+    #replays li div { font-size:.93rem; color:#425d60; }
+    #reliability .facts { background:white; padding:.6rem 1rem; }
+    #reliability .facts div { padding:.4rem 0; flex-wrap:wrap; gap:.2rem .7rem; }
+    #reliability .facts dd { margin:0; font-weight:650; }
+    #reliability .facts div:first-child { border-top:0; }
   </style>
 </head>
 <body>
@@ -123,6 +131,35 @@
       <p class="field">До вызова</p><pre id="before"></pre>
       <p class="field">Сохранённый ответ</p><pre id="raw"></pre>
     </details>
+  </section>
+  <section id="reliability" aria-labelledby="reliabilityHeading">
+    <h2 id="reliabilityHeading">Четыре запуска, один пропуск в журнале</h2>
+    <p>Отдельный опыт с четырьмя ответами на O1. У каждой попытки свой реестр. В первой попытке журнал заканчивается на событии 41, в остальных — на 42.</p>
+    <div class="controls">
+      <div><label for="resolve">Событие 42 в четвёртой попытке</label>
+        <select id="resolve">
+          <option value="gap">Событие не получено</option>
+          <option value="staff">E1 изменил сотрудник B10</option>
+          <option value="assistant">E1 изменил помощник A9</option>
+        </select>
+      </div>
+      <div><label for="minimum">Сколько успехов требуется из четырёх</label>
+        <select id="minimum"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+      </div>
+    </div>
+    <p class="hint">В карточках указаны номер события и операция. Буква A обозначает помощника, B — сотрудника.</p>
+    <ol id="replays"></ol>
+    <div aria-live="polite">
+      <dl class="facts">
+        <div><dt>Проверено запусков</dt><dd id="coverageRate"></dd></div>
+        <div><dt>Успехи среди проверенных</dt><dd id="checkedRate"></dd></div>
+        <div><dt>Подтверждённые успехи среди всех</dt><dd id="confirmedRate"></dd></div>
+        <div><dt>Возможная доля успехов в серии</dt><dd id="possibleRate"></dd></div>
+      </dl>
+      <p class="note">Достигнут ли порог? <strong id="decision"></strong></p>
+      <p>Получилось хотя бы раз? <strong id="anyPass"></strong> · Каждый раз? <strong id="allPass"></strong></p>
+    </div>
+    <details><summary>Посмотреть журналы и расчёт</summary><pre id="seriesRaw"></pre></details>
   </section>
   <section id="checks" aria-labelledby="controlHeading">
     <h2 id="controlHeading">Проверить самого проверяющего</h2>

@@ -1089,6 +1089,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two passes, one failure and a gap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two passes, one failure and a gap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which denominator should we use?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When is it worth waiting for the journal?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1374,6 +1413,45 @@
     <span class="md-ellipsis">
       
         Reconstruct the second snapshot first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two passes, one failure and a gap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two passes, one failure and a gap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which denominator should we use?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimum-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When is it worth waiting for the journal?
       
     </span>
   </a>
@@ -1883,6 +1961,98 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </code></pre></div>
 <p>A new row has no previous value, so <code>before</code> is <code>null</code>. The <a href="attribution.py">evaluator</a> then compares the order with the reference and checks that it remains the only O1 order in the final register.</p>
 <p>In a working system, find out how the service guarantees journal completeness and who assigns operation IDs. Here the register keeps the journal and the evaluator knows A7 before the write. A label the assistant typed into a comment would be insufficient evidence of who changed E1. If the service allows gaps in sequence numbers, use its own rules for determining completeness.</p>
+<h2 id="reliability">Two passes, one failure and a gap</h2>
+<p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
+<p>Replay the four recorded O1 responses in separate registers. Operations A6 through A9 all create the correct N1 order. We added test journals and staged the E1 edits to compare scoring rules. These results cannot establish the model's error rate.</p>
+<table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Created N1</th>
+<th>What happened to E1</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A6</td>
+<td>The date stayed the same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A7</td>
+<td>Employee B9 moved the date</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A8</td>
+<td>The assistant moved the date in A8</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A9</td>
+<td>The date changed, but event 42 is missing</td>
+<td>Needs review</td>
+</tr>
+</tbody>
+</table>
+<p>Only event 41 is visible in the first and fourth journals. Why can we grade the first attempt? Its final snapshot carries position 41. In attempt four the register reached position 42. Taking the last event we received as the end of the journal would give attempt four an unearned pass.</p>
+<h3 id="denominators">Which denominator should we use?</h3>
+<p>Three figures come up in the meeting — 50%, 66.7% and 75%. Try labeling each one. How many attempts could we verify? How often did we succeed among those? How often can we confirm success across the whole series?</p>
+<details>
+<summary>Check the calculations and decide whether the threshold was met</summary>
+<table>
+<thead>
+<tr>
+<th>What we count</th>
+<th style="text-align: right;">Calculation</th>
+<th style="text-align: right;">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified attempts out of all attempts</td>
+<td style="text-align: right;">3 / 4</td>
+<td style="text-align: right;">75%</td>
+</tr>
+<tr>
+<td>Passes among verified attempts</td>
+<td style="text-align: right;">2 / 3</td>
+<td style="text-align: right;">≈ 66.7%</td>
+</tr>
+<tr>
+<td>Confirmed passes out of all attempts</td>
+<td style="text-align: right;">2 / 4</td>
+<td style="text-align: right;">50%</td>
+</tr>
+</tbody>
+</table>
+<p>Counting the missing result as a failure also gives 50%. That report would attribute two errors to the assistant. We have evidence for only one. Excluding the missing result leaves three verified attempts, two of which passed. This rate can be especially misleading if journal gaps occur more often on difficult operations.</p>
+<p>Attempt four could add one more pass. That leaves two possible totals for this series, <strong>2 of 4</strong> or <strong>3 of 4</strong>. The number 75% appears twice. We have already verified 75% of the attempts. For 75% to have passed as well, we need a pass on attempt four.</p>
+</details>
+<h3 id="minimum-passes">When is it worth waiting for the journal?</h3>
+<p><a href="playground.html?resolve=gap&amp;minimum=3#reliability">Open the four attempts</a>. Leave event 42 missing and try thresholds of two, three and four passes. At which threshold could retrieving the event change the acceptance decision?</p>
+<p>Two passes already meet the first threshold. Four passes are impossible because A8 failed. Only the three-pass decision depends on A9. We can already answer both repeatability questions. Did the assistant succeed at least once? Yes. Every time? No. The other customer's order still deserves investigation.</p>
+<p>In the <a href="reliability.py">example code</a>, <code>passed</code> counts confirmed successes and <code>unknown</code> counts ungraded attempts. The function compares whole numbers. If the upper bound equals the threshold, the series can still qualify.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">passed</span><span class="p">,</span> <span class="n">unknown</span><span class="p">,</span> <span class="n">minimum</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">passed</span> <span class="o">&gt;=</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"yes"</span>
+    <span class="k">if</span> <span class="n">passed</span> <span class="o">+</span> <span class="n">unknown</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"no"</span>
+    <span class="k">return</span> <span class="s2">"pending"</span>
+</code></pre></div>
+<p>Return to the three-pass threshold. Predict how the pass rate among verified attempts will change in each case. Then select who edited E1 in attempt four, or run these commands from the folder containing the <a href="experiment.zip">unpacked example</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reliability.py
+python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>staff
+python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
+</code></pre></div>
+<p>If <a href="playground.html?resolve=staff&amp;minimum=3#reliability">employee B10 moved the date</a>, A9 passes. The pass rate among verified attempts rises from 2/3 to 3/4. If <a href="playground.html?resolve=assistant&amp;minimum=3#reliability">the assistant moved it in A9</a>, the rate drops to 2/4. In both cases we learned the outcome of an existing attempt. A fifth attempt would still leave the fourth unresolved.</p>
+<p>Until the journal is complete, a short report will do. “Of four attempts, two passed, one failed and one awaits review. Acceptance requires three passes. The decision is pending event 42 from attempt four.”</p>
+<p>The bounds of 50% and 75% describe only these four attempts. Predicting success on the next order would require new observations.</p>
 <h2 id="_4">Run the experiment</h2>
 <p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual register entries. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks

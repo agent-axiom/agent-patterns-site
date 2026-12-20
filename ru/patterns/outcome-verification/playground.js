@@ -1,3 +1,4 @@
+import {setupReliability} from './reliability.js';
 import {checkOperation} from './attribution.js';
 
 const byId = id => document.getElementById(id);
@@ -363,8 +364,10 @@ async function init() {
     if(selControl.value && Number(selK.value)>=2) {selTicket.value='O1';selAttempt.value='2';}
     render();
   };
+  setupReliability(data,goals,records,journal,runOne,same,grade);
   render(false);
   byId('experiment').hidden=false; byId('loading').hidden=true;
+  if(url.hash==='#reliability') byId('reliability').scrollIntoView();
   if(url.hash==='#checks') byId('checks').scrollIntoView();
   if(url.hash==='#attribution' && !byId('attribution').hidden) byId('attribution').scrollIntoView();
 }
