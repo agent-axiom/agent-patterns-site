@@ -776,6 +776,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#c4-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4. Eight characters change what ships
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1362,6 +1373,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#c4-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4. Eight characters change what ships
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1852,6 +1874,67 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </table>
 <p>The summary fit M02 and all three short item decisions at the first limit. In the excerpts, M02 and E07 need exactly <strong>156 + 1 + 107 = 264</strong> characters. At 256, the selection skips E07 and fits M22 about the stand. At 264 it passes M02 and E07. All the actions are now right, but the lamp and stand cite the general agreement M02. A picker investigating a complaint still would not see their most recent confirmations, M18 and M22.</p>
 </details>
+<h2 id="c4-budget">C4. Eight characters change what ships</h2>
+<p>In C2 the customer asked to keep cable К-42. In C4 they appended one <a href="playground.html#C4-R12">final message, R12</a>, to the same conversation.</p>
+<blockquote>
+<p>Replace К-42. We got a new label maker and approved a different cable. This is my final decision on this item.</p>
+</blockquote>
+<p>Give the summary and excerpts the same cap, first 256 characters and then 264, with rechecking off. Both editions count the original Russian text. After M02 the excerpt selector tries E07 first. It matches three words from the question. R12 matches one and comes first among the one-word matches because it's the most recent. R12 needs 118 characters plus a newline. Next in line is M22, which needs 89 plus a newline.</p>
+<p><strong>Which cable ships, and which message will the assistant cite?</strong> Write down all four action and source pairs. Then <a href="playground.html?case=C4&amp;chars=256">compare both limits</a> or run <a href="c4.py">c4.py</a> from the <a href="experiment.zip">chapter archive</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check the cable and the entire order</summary>
+<p>The last two columns count items out of three. The final column requires both the correct action and the latest instruction for that item.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Used / limit</th>
+<th>К-42</th>
+<th style="text-align: right;">Action</th>
+<th style="text-align: right;">With evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summary</td>
+<td style="text-align: right;">88 / 256</td>
+<td>Replace per R12</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>Excerpts</td>
+<td style="text-align: right;">246 / 256</td>
+<td>Replace per M02</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">1/3</td>
+</tr>
+<tr>
+<td>Summary</td>
+<td style="text-align: right;">88 / 264</td>
+<td>Replace per R12</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>Excerpts</td>
+<td style="text-align: right;">264 / 264</td>
+<td>Keep per E07</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+</tbody>
+</table>
+<p>At 256, M02 leaves 100 characters. Neither E07 nor R12 fits. M22 fits and confirms the stand replacement. The general rule M02 happens to give the right action for the cable. It can't tell the picker who authorized the replacement after E07.</p>
+<p>At 264, M02 and E07 consume the entire budget. The selection brings back a withdrawn exception and displaces M22. The assistant still replaces the lamp and stand, citing M02 for both. The summary finds the latest instruction for each item before it compresses the text, so it retains R12 in place of E07 at either limit.</p>
+</details>
+<p>At what limit will R12 first fit after M02 and E07? Count all three messages and the two newlines.</p>
+<details>
+<summary>Check your calculation</summary>
+<p><strong>156 + 1 + 107 + 1 + 118 = 383</strong>. Compare <a href="playground.html?case=C4&amp;chars=382">382</a> with <a href="playground.html?case=C4&amp;chars=383">383 characters</a>. At 383 the reader sees both the exception and its withdrawal. The cable now ships with the correct action and supporting message.</p>
+</details>
 <h2 id="_3">What changes when the exception moves or gets overturned?</h2>
 <p>In <strong>C1</strong>, <strong>C2</strong>, and <strong>C3</strong>, the conversation has exactly the same wording. Only the position of E07 changes. It is the third, sixteenth, or twenty-ninth message. In <strong>C4</strong>, the middle version gains another customer message. In <strong>C5</strong>, there is no exception. The table shows what happens to <strong>the cable</strong> with one slot and no recheck.</p>
 <table>
@@ -1903,7 +1986,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </tbody>
 </table>
 <p>In C3 one summary slot is enough. Moving E07 closer to the end makes it the latest item-specific instruction. In C2, M18 and M22 push it out even with two slots. Set three slots and the summary returns the correct answer for every item in 99 characters. The message position here affects <strong>which text gets selected before reading</strong>. In <em>Lost in the Middle</em>, the researchers moved the relevant excerpt within long context that had already been supplied. A language model could behave differently even when the relevant text was still present. Our programmatic reader cannot tell us where a particular model would miss an instruction. <a href="https://aclanthology.org/2024.tacl-1.9/">Study by Nelson Liu and coauthors</a></p>
-<p>Now open C4. The customer got a new labeling device and explicitly allowed К-42 to be replaced. The earlier exception matches three question words and the new instruction matches one. E07 still takes the first slot in excerpt selection. The wrong decision comes with a precise quote that genuinely supported it earlier. Set two slots. The excerpt list gains R12, and with chronological reading the latest instruction changes the result. <a href="playground.html#C4-R12">Latest customer instruction</a></p>
+<p>In C4 a single excerpt slot goes to E07. Add a second slot and R12 fits too. The reader sees both in order and applies the withdrawal. <a href="playground.html?case=C4&amp;slots=2">Try two slots</a></p>
 <h2 id="_4">What does it cost to recheck one item?</h2>
 <p>Return to C2, leave one slot, and select К-42 in <strong>Recheck item</strong>. The program finds every customer message with that item ID and gives the reader its full text. One of the two, M12, asks for the equipment room number in the packing list. It counts as a read even though it contains no replacement decision. The other message, E07, restores the missing exception to the summary. The context grows from <strong>54 to 277 characters</strong>, and the cable decision is corrected.</p>
 <p>The same operation costs <strong>three reads</strong> for C4, namely M12, E07, and R12. Excerpt selection now also ends with replacement under R12. The interface lets you expand the initial context, the list of reread messages, and the final context. A reread costs a read, and a message appears just once in the final context. The full history already includes all these messages, so its text size stays the same. The code scans a snapshot in memory. The counter measures the messages passed to the reader during the recheck rather than database calls.</p>
@@ -1919,7 +2002,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--history<span class="w"> </span>C2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<span class="w"> </span>C2<span class="w"> </span>--mode<span class="w"> </span>summary
 </code></pre></div>
-<p>Use <code>--history</code> for the original messages in order and <code>--prompt</code> for the input that would go to the model. Substitute <code>full</code> or <code>select</code> for <code>summary</code> in your own comparison. Add <code>--json</code> to a comparison command for machine-readable output. It includes the messages before and after the recheck, the decision for each item, and its source.</p>
+<p>Use <code>--history</code> for the conversation and <code>--prompt</code> for the model input in <code>summary</code>, <code>full</code> or <code>select</code> mode. Add <code>--json</code> to a comparison to inspect decisions and sources.</p>
 <p>For this order we can select summary entries by something more meaningful than recency. The picker needs items whose latest instruction differs from the general rule. Extract those from the already parsed history. Run this snippet in Python from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1937,18 +2020,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
 </code></pre></div>
 <p>C2 retains one item, К-42, with reference E07. The list is empty for C4 because R12 brought the cable back under the general rule. The current state is enough for picking the order. If the customer asks who eventually authorized replacing the cable, we also need the message that revoked the exception. Keep the complete history separate from the compact record handed to the next assistant.</p>
 <h2 id="refresh-summary">The customer withdrew an exception. How do we update the summary?</h2>
-<p>The picker printed the dispatch sheet. The line for К-42 says “keep the original” and cites E07. A minute later the customer sent another message.</p>
-<blockquote>
-<p>Replace К-42. We got a new labeling device and approved a different cable. This is my final decision on this item.</p>
-</blockquote>
-<p>That’s <a href="playground.html#C4-R12">R12</a>, the last message in C4. The first 31 messages in C4 match C2 exactly. We can save the summary when the sheet goes to print, wait for R12, and see what the next shift gets.</p>
-<p>Earlier in the chapter the summary ran out of room for E07. This time it has space for the general rule and one line per item. It reflects every replacement decision in effect at print time. Read <a href="playground.html#C4-E07">E07</a> and R12 separately. Why would a check that each line cites a genuine customer instruction miss the error?</p>
+<p>The picker printed the sheet after the 31 messages in C2. The summary contains all three decisions and the general rule. The cable line reads “Keep per E07.” A minute later R12 arrives, turning C2 into C4. How do we correct a sheet prepared from the saved summary?</p>
 <h3 id="one-order-two-dispatch-sheets">One order, two dispatch sheets</h3>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="refresh_summary.py">example</a> from that directory. The default case is C4. The option <code>--through 31</code> means the saved summary covers the first 31 messages. We evaluate both sheets at dispatch time, when the conversation contains 32 messages.</p>
+<p>In <a href="refresh_summary.py">refresh_summary.py</a>, 31 marks the point where we saved the summary. Check both sheets against the order after message 32.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span>
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--json
 </code></pre></div>
-<p>In the first run, compare the К-42 line in <code>saved</code> and <code>updated</code>. In the second, find the new message IDs under <code>new</code> and the two summaries under <code>context</code>. Which lines carried over unchanged? Is E07 still in the updated summary? The JSON retains the original Russian messages so that both editions measure the same text.</p>
+<p>Compare <code>saved</code> and <code>updated</code>. What remains of E07 in <code>context</code> after the assistant processes <code>new</code>?</p>
 <details>
 <summary>Compare the two sheets after R12</summary>
 <table>
@@ -1977,13 +2055,10 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 </tr>
 </tbody>
 </table>
-<p>Both summaries also retain the general instruction M02. The update took one new message. Rewriting the cable line actually shortened the summary to <strong>88 characters from 99</strong>. R12 itself contains 118 characters. The summary keeps just “К-42 — заменить.” (“Replace К-42”) and a reference to R12. As before, the character count excludes the ID.</p>
-<p>The saved summary gets two of three actions right. The updated one gets all three. The link to E07 still works. It explains why the picker initially set the original cable aside. R12 changes what should go on the truck now.</p>
-<p>Could we just delete E07? The reader would replace the cable under M02. The right items would ship, but the sheet couldn’t answer “Who approved the substitution after asking us to keep the cable?” That’s why we kept R12 even though it agrees with the general rule.</p>
+<p>One new message changes one line. M02 stays in place. The summary shrinks from 99 to 88 characters because the 118 characters of R12 become a brief instruction to replace К-42, with a citation. IDs don't count toward the text limit. Simply deleting E07 would reproduce the error at 256 characters. The picker would replace the cable under M02 and lose the customer's subsequent approval.</p>
 </details>
 <h3 id="where-to-resume-reading">Where to resume reading</h3>
-<p>The last line of the saved summary cites M22. Eight more messages came in before R12, covering parking, paperwork, and a gate pass. How can we tell we’ve already read them if none appears in the summary?</p>
-<p>Alongside the <code>rows</code>, store the number of messages processed as <code>through</code>. In this experiment messages can only be appended to one conversation. The count 31 also gives us the Python list index of the next message.</p>
+<p>Between M22 and R12, eight messages covered parking, paperwork and a gate pass. The assistant read them all but kept none in the summary. Save the number of processed messages, <code>through</code>, alongside <code>rows</code>. As long as messages are only appended, that number is the Python index of the next message.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
     <span class="n">end</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"through"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">:</span>
@@ -1992,17 +2067,15 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
     <span class="n">rows</span> <span class="o">=</span> <span class="n">compact</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">+</span> <span class="n">new</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
 </code></pre></div>
-<p>The <code>compact</code> function receives four saved lines and one new message. It keeps the latest instruction for each item. Conversation order determines which came last. There’s no need to sort IDs such as E07 and R12. <a href="playground.html?case=C4&amp;slots=3">Compare with a rebuild from all of C4</a></p>
-<p>Test this boundary with another message. Save C2 after 30 messages (<code>-n</code> is short for <code>--through</code>). In <a href="playground.html#C2-M30">M30</a> the customer asks the picker to include item codes on the sheet. What will change in the summary rows (shown as <code>context</code> in the report) and in <code>through</code>?</p>
+<p><code>compact</code> gets four saved lines and R12 in conversation order. <a href="playground.html?case=C4&amp;slots=3">Compare with a full rebuild</a>. Now save C2 after 30 messages. How will <a href="playground.html#C2-M30">M30</a>, a request to list item IDs, affect <code>context</code> and <code>through</code>?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
 </code></pre></div>
 <details>
 <summary>Why save the summary again?</summary>
-<p>The text stays at 99 characters. E07 still applies. Yet <code>through</code> advances from 30 to 31. If we save our position only when the text changes, the next run will read M30 again. The reverse mistake is worse. In C4, save position 32 with the rows from position 31 and the next run will skip R12. Save the rows and their position together.</p>
-<p>If a customer can edit an earlier message in place, the history length won’t change. In that setting we need a way to detect edits, such as a change log. We can then start with a summary saved before the edited message and replay the conversation from there.</p>
+<p>The text still takes 99 characters, but <code>through</code> goes from 30 to 31. Leave it at 30 and the next run rereads M30. Save position 32 in C4 with the lines from position 31 and the next run skips R12. Save the lines and the position together.</p>
 </details>
 <h3 id="does-a-newer-summary-always-get-more-actions-right">Does a newer summary always get more actions right?</h3>
-<p>Return to C4. Save the summary at two points, just <strong>before</strong> E07 and just <strong>after</strong> it. Before opening the walkthrough, predict the cable decision and the number of matches with the final sheet for each saved summary. Then check which messages each one cites.</p>
+<p>Save C4 just before and just after E07. Which summary predicts the final sheet more accurately? Check the citations too.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">15</span>
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">16</span>
 </code></pre></div>
@@ -2046,7 +2119,7 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 </table>
 <p>At message 15 the assistant has seen neither the exception nor its withdrawal. The general rule happens to predict the entire final shipment. One step later the assistant correctly records the customer’s request and the match with the future sheet gets worse. After the update, both runs give the last row of the table.</p>
 </details>
-<p>Decide when the answer needs to be correct. A sheet can be accurate when printed and stale by loading time. Before loading, compare the saved position with the end of the conversation and process any new messages.</p>
+<p>Before loading the truck, check that the assistant has caught up. What if the customer edited an earlier message?</p>
 <h2 id="message-versions">Still 31 messages. Can we trust the summary?</h2>
 <p>After the picker printed the C2 sheet, the customer edited <a href="playground.html#C2-E07">E07</a> in place. The chat marked it as edited.</p>
 <p><strong>E07@1.</strong> “Keep the original К-42. Our cable is already labeled for the equipment room. The installation team can find the ends by their tags.”</p>
@@ -2150,34 +2223,25 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <p>In C8 all four cited revisions are still current. The original M24 said nothing about which items to ship, so the summary never cited it. After the edit, M24 contains a cable instruction and comes later in the conversation than E07. Detecting that change requires visibility into edits to messages the summary omitted.</p>
 </details>
 <h2 id="change-log">When is one reread enough?</h2>
-<p>In C8 we reread 31 messages even though the customer edited only <a href="playground.html#C2-M24">M24</a>. Suppose the chat keeps a change log. The first entry says that M24 has a second version. The assistant opens it and finds two new sentences at the end of the familiar message about parking.</p>
-<blockquote>
-<p>Replace К-42. We approved a different cable.</p>
-</blockquote>
-<p>The summary still says “keep per E07.” To decide which cable to ship, we need to know which message comes later in the conversation. Do we need the other 30 message bodies to find out?</p>
+<p>In C8 only <a href="playground.html#C2-M24">M24</a> changed. The edit log records a second version. The customer added “Replace К-42. We approved a different cable” to the parking message. Can we tell whether M24 comes after E07 without opening 30 other messages?</p>
 <h3 id="how-many-messages-will-the-assistant-open">How many messages will the assistant open?</h3>
-<p>Save the message IDs in conversation order and the last processed edit number alongside the summary. It holds the general rule and the latest instruction for each item that has one. Only in-place edits are allowed.</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="change_log.py">comparison</a> there. Both methods see the same edited conversation. The <code>full</code> method rebuilds from scratch. The <code>journal</code> method uses the log to fetch edited messages.</p>
+<p>Save the message order and the last processed edit number. The chat allows edits in place but no moves or deletions. <a href="change_log.py">Compare</a> a full rebuild (<code>full</code>) with an update from the edit log (<code>journal</code>).</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--json
 </code></pre></div>
-<p>Start with <code>saved</code>. Which message determined the cable choice? Compare <code>full.opened</code> with <code>journal.opened</code>. The <code>same</code> field reports whether all the summary rows match, including text, IDs, and versions. What if the customer edits a message that comes before E07?</p>
+<p>Compare the <code>opened</code> lists. The <code>same</code> check covers text, IDs and versions.</p>
 <details>
 <summary>Check the result for C8</summary>
-<p>In C8 <a href="playground.html#C2-E07">E07</a> is message 16 and M24 is message 25. M24@2 therefore takes the place of E07@1 on the cable line. The saved order was enough to compare positions. Both methods chose the substitute based on M24@2. The full rebuild read 31 messages. The partial update read one.</p>
-<p>The <code>reads</code> counter tracks message bodies fetched since the last save. The saved rows, ID list, and log are already in memory. Processing the position list still costs time and memory.</p>
+<p>M24 at position 25 follows <a href="playground.html#C2-E07">E07</a> at position 16. Both methods choose the replacement per M24@2. Rebuilding opens 31 messages, patching just one. The <code>reads</code> count covers message bodies fetched after saving the summary. Positions and the log are already in memory.</p>
 </details>
 <h3 id="an-instruction-disappears">An instruction disappears</h3>
-<p><strong>C9</strong> picks up where C8 ended. The customer opens M24 again and removes the two sentences about the cable. M24@3 now covers only parking. The four lines in the saved C8 summary cite M02, M18, M22, and M24@2.</p>
-<p>Cross out the last line and try to fill the order from the remaining three. Which cable would you ship? Now look back at E07. Why did reading M24 suffice for the first edit? What information is missing after the second?</p>
+<p>In C9 the customer deletes the cable instruction from M24. M24@3 covers only parking. Cross M24@2 off the C8 summary. That leaves M02, M18 and M22. Which cable would you send? What did E07 require?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--json
 </code></pre></div>
 <details>
 <summary>Find the decision missing from the summary</summary>
-<p>Without an individual cable instruction, the reader falls back to M02 and ships the substitute. But E07 is still in the conversation. Once M24 loses its replacement instruction, the latest cable decision is once again “keep per E07@1.”</p>
-<p>Consider two conversations. In one, E07 said to keep the cable. In the other, it only mentioned the tags. After the customer adds the instruction to M24, the two summaries match. After the customer removes it, the correct answers differ. Neither the four saved lines nor M24@3 can tell us which conversation we have.</p>
-<p>The program rebuilds with reason <code>lost_source</code>. M24 comes first in <code>journal.opened</code>. Its text is already in memory, leaving 30 more reads, or 31 in total. With a decision history per item we could look up the previous К-42 instruction separately.</p>
+<p>M02 would send a substitute. In the conversation E07@1 applies again, so we need the original cable. Imagine a second conversation where E07 only discussed labels. Adding the instruction to M24 would produce identical summaries, yet deleting it would require different answers. The program rebuilds (<code>lost_source</code>). It already has M24 and opens the other 30 messages, for 31 reads in all.</p>
 </details>
 <h3 id="how-the-code-chooses-between-an-update-and-a-rebuild">How the code chooses between an update and a rebuild</h3>
 <p>The <code>patch</code> function takes the saved rows, revised messages, conversation positions, and item IDs. If a cited message loses its instruction or switches to a different item, the function returns <code>None</code> to request a rebuild.</p>
@@ -2264,8 +2328,7 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 </details>
 <p>Save the summary and cursor together. Even in C10, where the sheet stays the same, the cursor must advance.</p>
 <h2 id="item-history">How much memory does one earlier decision cost?</h2>
-<p>In C9 the assistant opened 30 more messages after checking M24, all to find a single line asking the picker to keep the original cable. The assistant had already read that line when it first built the summary. What if we kept it until dispatch?</p>
-<p>Go back one step. In <a href="playground.html#C2-E07">E07</a> the customer asked to keep К-42. Later, in M24, the customer approved a substitute. Both assistants show the picker the same latest decision, “replace per M24@2.” Only the information they retain for the next update differs.</p>
+<p>In C9 we had to reread 30 other messages to recover a line we'd seen before. Compare two ways to store the cable decisions before the edit to M24.</p>
 <table>
 <thead>
 <tr>
@@ -2286,16 +2349,13 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 </table>
 <p>Each entry holds a message ID, version, and action. Entries are grouped by item and ordered by position in the conversation. The general rule uses the key <code>*</code>. The history keeps only instructions in the current versions of messages. A new instruction in M24 replaces any previous entry with the same ID.</p>
 <h3 id="the-customer-removes-the-instruction-from-m24">The customer removes the instruction from M24</h3>
-<p>Version 3 of M24 now covers only parking. Cover M24@2 in both rows of the table. Which row still gives you a reason to choose a cable? Can you immediately apply the general rule M02 in the second row?</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="item_history.py">example</a> from that directory. In the <code>--json</code> output, find <code>cable_before</code>, <code>cable_after</code>, and the list of messages each method read, <code>opened</code>.</p>
+<p>Cover M24@2 in both rows. Can you now apply M02? Compare <code>cable_before</code>, <code>cable_after</code> and <code>opened</code> in <a href="item_history.py">item_history.py</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
 </code></pre></div>
 <details>
 <summary>Check how E07 came back</summary>
-<p>Both assistants opened M24@3. The <code>last</code> method lost its only entry for К-42. That entry tells us nothing about what came before M24. Rebuilding the summary took 31 reads in total, including M24.</p>
-<p>With <code>history</code>, removing M24@2 leaves E07@1 as the latest cable instruction. M02 would apply only if the cable had no individual instruction. There’s no need to reopen E07. The log shows only an edit to M24 since the last save.</p>
-<p>Both methods now return “keep per E07@1.” The <code>correct</code> field checks the actions and versioned citations for all three items against the full conversation. Reads for grading are separate from the assistants’ work.</p>
+<p>Both open M24@3. With <code>last</code> the only source for К-42 disappears. Rebuilding takes 31 reads including M24. With <code>history</code> we still have E07@1 and the log shows no edit to it. One read suffices. Both keep the original cable. The separate <code>correct</code> check compares actions and source versions against the full history outside the read count.</p>
 </details>
 <p>In <code>revise</code>, the variable <code>key</code> holds the edited message ID. The variable <code>current</code> holds the instruction in the new version or <code>None</code>. Here’s how the function removes the old instruction.</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">sku</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

@@ -45,6 +45,12 @@
     [hidden] { display:none !important; }
     @media (max-width:62rem) { .grid { grid-template-columns:1fr; } }
     @media (max-width:43rem) { .controls { grid-template-columns:1fr; } }
+    #caps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:.85rem; margin-bottom:1.2rem }
+    .cap { background:white; padding:.8rem 1rem; border:1px solid #bdcbc9; border-radius:.35rem; }
+    .cap p { margin:.65rem 0 0; }
+    .cap button { font:inherit; font-weight:600; background:#fff; color:#203945; border:1px solid #285764; padding:.45rem .8rem; border-radius:.3rem; cursor:pointer }
+    .cap button[aria-pressed="true"] { color:#fff; background:#285764 }
+    #c4 h2 { margin:1.2rem 0 .4rem }
   </style>
 </head>
 <body>
@@ -67,6 +73,11 @@
     <p id="scope" class="scope"></p>
     <p class="question" id="question"></p>
     <p id="update" class="sr" role="status"></p>
+    <section id="c4" hidden>
+      <h2>К-42 · What difference do eight characters make?</h2>
+      <p class="scope">Choose a limit to inspect the full order below. The customer’s final instruction is to replace the cable. <a class="source" href="#C4-R12">[R12]</a></p>
+      <div id="caps"></div>
+    </section>
     <div id="results" class="grid">
       <section id="full" class="card" aria-labelledby="fullTitle"><h2 id="fullTitle">Full history</h2><div class="result"></div></section>
       <section id="summary" class="card" aria-labelledby="summaryTitle"><h2 id="summaryTitle">Short summary</h2><div class="result"></div></section>
@@ -76,6 +87,7 @@
   </div>
 </main>
 <script type="module">
+import { renderC4 } from './c4.js';
 const scenarioTitles = {"C1": "Exception at the beginning", "C2": "Exception in the middle", "C3": "Exception at the end", "C4": "The customer changed their mind", "C5": "Only general agreement and confirmations"};
 const roleLabels = {"клиент":"customer","помощник":"assistant","оператор":"operator"};
 const get = id => document.getElementById(id);
@@ -247,6 +259,10 @@ function render(panel, run, score, scenario, items, check) {
       const note = node('span','From the full conversation: '+actions[expected.decisions[id]]+'.','note problem');
       note.append(ref(scenario.id,expected.basis[id]));
       row.append(note);
+    } else if (run.basis[id] !== expected.basis[id]) {
+      const note = node('span','Correct action. Latest instruction','note problem');
+      note.append(ref(scenario.id,expected.basis[id]));
+      row.append(note);
     }
     list.append(row);
   }
@@ -315,6 +331,11 @@ async function start() {
     get('charsControl').hidden = !limited;
     const invalid = limited && (!charInput.validity.valid || !Number.isInteger(charLimit));
     get('results').hidden = invalid;
+    get('c4').hidden = invalid || !limited || caseID !== 'C4';
+    if (!get('c4').hidden) {
+      renderC4(get('caps'), charLimit, scenario,
+        (mode, cap) => run(mode, history, data, slots, null, cap), ref, actions);
+    }
     get('scope').textContent = limited
       ? 'The summary and excerpts use the same limit. We count message text and one newline between messages. Full history is shown for comparison outside the limit. Rechecking is off.'
       : 'The slot limit applies to the summary and excerpts. Rechecking opens all original customer messages containing the chosen item ID, including any already in view.';
@@ -349,6 +370,13 @@ async function start() {
   for (const field of ['caseId','slots','checkSku','budgetMode']) get(field).addEventListener('change',() => {
     if(field === 'caseId' && location.hash) history.replaceState(null,'',location.pathname+location.search);
     refresh(true);
+  });
+  get('caps').addEventListener('click', event => {
+    const button = event.target.closest('button[data-limit]');
+    if (!button) return;
+    charInput.value = button.dataset.limit;
+    refresh(true);
+    get('caps').querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
   });
   charInput.addEventListener('input',() => refresh(true));
   function focusSource() {
