@@ -44,22 +44,27 @@ def publish(rows, mode, base, report, approval):
         raise ValueError("Unknown strategy")
 
 
-def compare(change="market", decision="approve"):
-    if change not in ("market", "same") or decision not in ("approve", "refuse"):
-        raise ValueError("Unknown amendment or decision")
+def registered_t1():
     case = next(c for c in read(ROOT / "test.json")["cases"] if c["id"] == "T1")
     first = run(case, read(ROOT / "records-test.json"), read(ROOT / "policy.json")["selected"], 9)
     [original] = first["registry"]
     # Add fictional shift supervisor IDs to the role in the original exercise.
     original["replaces"] = None
     original["approval"].update(id="A1", supervisor="S1", base=None)
+    return original, first["spent"]
+
+
+def compare(change="market", decision="approve"):
+    if change not in ("market", "same") or decision not in ("approve", "refuse"):
+        raise ValueError("Unknown amendment or decision")
+    original, spent = registered_t1()
     period, site, market = CHANGES[change]
     docs = {market: dict(EXTRA[market], id=market)}
     results = []
     for mode in ("overwrite", "version"):
         rows = [deepcopy(original)]
         meter = Meter(9)
-        meter.spent = first["spent"]
+        meter.spent = spent
         report = prepare(meter, docs, period, [site, market], original["report"])
 
         def review():

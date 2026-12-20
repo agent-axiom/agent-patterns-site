@@ -114,6 +114,26 @@
     <div id="correctionResults" class="grid" aria-live="polite"></div>
     <a href="./#correction">Back to the walkthrough</a>
   </section>
+  <section aria-labelledby="writers">
+    <h2 id="writers">T1. Two workers correct R1</h2>
+    <p>Both workers started from May receipt R1 (64 + 31 = 95). One corrected the marketplace count to 29, the other the website count to 66. Each obtained approval before the first write.</p>
+    <p class="hint">R1 cost 6 units. Two reads and two reviews cost another 4, leaving 5 of 15. The second control applies only if a write conflicts.</p>
+    <div class="controls">
+      <div><label for="writerFirst">First write</label>
+        <select id="writerFirst">
+          <option value="market">Marketplace · 64 + 29</option>
+          <option value="site">Website · 66 + 31</option>
+        </select></div>
+      <div><label for="writerAfter">After a conflict</label>
+        <select id="writerAfter">
+          <option value="stop">Stop</option>
+          <option value="approve" selected>Reconcile and approve</option>
+          <option value="refuse">Reconcile and reject</option>
+        </select></div>
+    </div>
+    <div id="writerResults" class="grid" aria-live="polite"></div>
+    <a href="./#writers">Back to the walkthrough</a>
+  </section>
   <footer><p>Python generated traces for each budget. The browser selects the available steps and recalculates the totals. Download the example to change the inputs or record new model replies.</p>
     <a href="experiment.zip" download>Download Python code and data (.zip)</a></footer>
 </div>

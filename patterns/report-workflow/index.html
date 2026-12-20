@@ -1094,6 +1094,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two workers correct one report
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two workers correct one report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writers-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to check the base version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writers-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does resolving the conflict cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1319,6 +1358,45 @@
     <span class="md-ellipsis">
       
         Two rows for May. Which one counts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two workers correct one report
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two workers correct one report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writers-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to check the base version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writers-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does resolving the conflict cost?
       
     </span>
   </a>
@@ -1703,6 +1781,96 @@ python3<span class="w"> </span>history.py<span class="w"> </span>--json
 </code></pre></div>
 <p>Compare <code>current</code> (the current receipt), <code>original_intact</code> (whether R1 still opens the original) and <code>correction_applied</code> (whether the approved correction was recorded). With <code>--json</code> you can compare each stored report with the copy in its approval.</p>
 <p>One writer makes one correction here. The overwrite has no separate archive. If yours does, can you recover both sources and S1’s approval from yesterday’s receipt?</p>
+<h2 id="writers">Two workers correct one report</h2>
+<p>Both workers started the shift with a copy of R1. It listed 64 website deliveries and 31 marketplace deliveries. Then <strong>two</strong> corrected May exports arrived. Each worker saw only one of them.</p>
+<table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Change</th>
+<th>What supervisor S2 saw</th>
+<th>Approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketplace</td>
+<td>31 → 29</td>
+<td>64 + 29 = 93</td>
+<td>AM</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>64 → 66</td>
+<td>66 + 31 = 97</td>
+<td>AS</td>
+</tr>
+</tbody>
+</table>
+<p>Both approvals arrived before the first write. Each identifies the base receipt R1 and the entire proposed report. The marketplace worker wrote first and received R2.</p>
+<p>You handle the website. Your export is correct and the supervisor approved 97 deliveries. <strong>Can you register this report as a replacement for R1?</strong> What will the morning shift miss if it simply takes the highest receipt number? Write down the two counts that should appear in the final summary.</p>
+<details>
+<summary>Trace the receipts back to their sources</summary>
+<p>With independent writes, you get R3. The <code>replaces</code> field in both R2 and R3 points to R1. Both reports have approval and neither supersedes the other. Taking the latest row gives the shift 66 website deliveries but brings back the old marketplace count of 31. The correction survives in the history and disappears from the summary.</p>
+<p>If the register checks the base version, it detects that R2 has replaced R1. Your write returns a conflict. There is no R3 yet. R2 contains only the first correction.</p>
+<p>Read R2. It still lists 64 website deliveries from the same source as R1. You can apply your website line to R2 and keep the marketplace count of 29. The result is <strong>66 + 29 = 95</strong>. The total matches the original exactly, though both lines and both references have changed.</p>
+<p>The supervisor saw 93 and 97. Nobody has reviewed 95 with the two new exports. Request a separate approval, AMS, for this report based on R2. Once approved, the write produces R3, which replaces R2.</p>
+</details>
+<p><a href="playground.html?first=market&amp;after=stop#writers">Stop at the conflict</a> · <a href="playground.html?first=market&amp;after=approve#writers">Register both corrections</a></p>
+<h3 id="writers-check">Where to check the base version</h3>
+<p>Suppose each worker asks the register whether R1 is current just before submitting a report. Both checks could arrive before the first write. Both workers would hear “yes.” Even if they submit immediately, the second write will reach a changed register.</p>
+<p>In <code>Register.append</code> the register checks the base and appends the row under the same lock. Another writer cannot slip in between those steps. Here is the start of the critical section.</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">lock</span><span class="p">:</span>
+    <span class="n">approval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approvals</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">approval</span><span class="p">[</span><span class="s2">"base"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">guarded</span> <span class="ow">and</span> <span class="n">current</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">base</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"conflict"</span>
+    <span class="n">receipt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"R</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>Before leaving the <code>with</code> block, the method copies the approved report into the register. Changing the base in AS to R2 would attribute a decision to the supervisor that they never made.</p>
+<p>Both workers share one object in memory. The Python lock protects that object within a single process. For workers in separate processes, make the check and write atomic in the shared store. For example, a transaction can conditionally update the current receipt if it still matches the expected one and insert the new version. Roll back the transaction if the condition fails.</p>
+<h3 id="writers-cost">What does resolving the conflict cost?</h3>
+<p>Give each strategy <strong>15 units</strong> for this experiment. R1 cost six. Both workers already have a copy. Two reads and two reviews bring the spend to ten. Each attempted write costs one unit, including a rejected write.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Cost</th>
+<th>What the next shift sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent writes</td>
+<td>12</td>
+<td>Two branches. No single report.</td>
+</tr>
+<tr>
+<td>Stop on conflict</td>
+<td>12</td>
+<td>R2 without the website change.</td>
+</tr>
+<tr>
+<td>Read R2, rejection</td>
+<td>14</td>
+<td>R2. The new report was rejected.</td>
+</tr>
+<tr>
+<td>Read R2, AMS, write</td>
+<td>15</td>
+<td>R3 with both corrections.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="playground.html?first=site&amp;after=approve#writers">Reverse the write order</a>. What total does R2 show now? Check whether the final report after AMS changes. Then <a href="playground.html?first=site&amp;after=refuse#writers">try a rejection</a> and identify the outstanding correction.</p>
+<p>Unpack the <a href="experiment.zip">chapter archive</a> and run the <a href="writers.py">example</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>writers.py<span class="w"> </span>--after<span class="w"> </span>stop
+python3<span class="w"> </span>writers.py
+python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site
+python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site<span class="w"> </span>--after<span class="w"> </span>refuse
+</code></pre></div>
+<p>The script replays the selected write order after both reports are ready. The <code>heads</code> list contains receipts that no later row has replaced. Stopping at the conflict leaves a single receipt in that list, but <code>complete</code> remains false. The evaluator requires both corrected lines with their sources and approval for that exact version.</p>
+<p>Here the workers changed different channels. If the same line has already changed in R2, <code>replace_line</code> stops. Before assembling another report, find out which export supersedes the other.</p>
 <p>At the beginning of the book, the assistant had to choose where to spend its last tool call. We can now give that choice a checkable basis. In T1 one question is enough. An additional read provides the missing figure in T2. After restarting T4, reading the receipt is more valuable than writing an already accepted report again. Each decision leaves evidence in the sources, the spend, and the final record another person receives.</p>
 
 

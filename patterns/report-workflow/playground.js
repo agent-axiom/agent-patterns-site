@@ -1,3 +1,4 @@
+import {setupWriters} from './writers.js';
 import {setupCorrection} from './history.js';
 import {setupRevision} from './revision.js';
 
@@ -203,8 +204,10 @@ async function start() {
   choose.onchange = budget.onchange = variant.onchange = () => render();
   setupRevision(bundle.revisions, url, node, reportText, ops);
   setupCorrection(bundle.corrections, url, node, reportText);
+  setupWriters(bundle.writers, url, node, reportText);
   render(false);
   byId('experiment').hidden=false; byId('loading').hidden=true;
+  if (url.hash === '#writers') byId('writers').scrollIntoView();
   if (url.hash === '#correction') byId('correction').scrollIntoView();
   if (url.hash === '#revision') byId('revision').scrollIntoView();
   if (url.hash === '#ablations') byId('ablations').scrollIntoView();

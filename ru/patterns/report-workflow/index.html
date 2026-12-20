@@ -1094,6 +1094,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два исполнителя исправляют один отчёт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два исполнителя исправляют один отчёт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writers-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где проверить исходную версию
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writers-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько стоит разрешить конфликт
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1319,6 +1358,45 @@
     <span class="md-ellipsis">
       
         Две строки за май. Какую взять в сводку?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два исполнителя исправляют один отчёт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Два исполнителя исправляют один отчёт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#writers-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Где проверить исходную версию
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writers-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сколько стоит разрешить конфликт
       
     </span>
   </a>
@@ -1703,6 +1781,96 @@ python3<span class="w"> </span>history.py<span class="w"> </span>--json
 </code></pre></div>
 <p>Сравните <code>current</code> (действующая квитанция), <code>original_intact</code> (сохранился ли оригинал по R1) и <code>correction_applied</code> (внесено ли исправление с новым согласованием). В режиме <code>--json</code> можно сопоставить каждую строку с копией отчёта в её согласовании.</p>
 <p>В опыте один исполнитель вносит одну поправку. Отдельного архива у перезаписи нет. Если в вашей системе он есть, попробуйте по вчерашней квитанции восстановить обе ссылки и решение S1. Так вы проверите, достаточно ли имеющейся истории для разбора расхождений.</p>
+<h2 id="writers">Два исполнителя исправляют один отчёт</h2>
+<p>В начале смены оба исполнителя получили копию R1. В ней 64 доставки сайта и 31 доставка маркетплейса. Вскоре пришли <strong>две</strong> исправленные выгрузки за май. Каждый исполнитель увидел только свою.</p>
+<table>
+<thead>
+<tr>
+<th>Канал</th>
+<th>Поправка</th>
+<th>Что одобрил S2</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Маркетплейс</td>
+<td>31 → 29</td>
+<td>64 + 29 = 93</td>
+<td>AM</td>
+</tr>
+<tr>
+<td>Сайт</td>
+<td>64 → 66</td>
+<td>66 + 31 = 97</td>
+<td>AS</td>
+</tr>
+</tbody>
+</table>
+<p>Руководитель S2 согласовал оба отчёта до первой записи. В каждом указаны исходная квитанция R1 и полный состав отчёта. Первым успел исполнитель по маркетплейсу. Реестр выдал ему R2.</p>
+<p>Вы отвечаете за сайт. Ваша выгрузка верна, руководитель одобрил 97 доставок. <strong>Можно ли отправить этот отчёт на регистрацию как замену R1?</strong> Что потеряет утренняя смена, если просто возьмёт запись с наибольшим номером? Запишите оба числа по каналам, которые должны попасть в итоговую сводку.</p>
+<details>
+<summary>Проверить, куда указывают квитанции</summary>
+<p>При независимой регистрации реестр выдаст вам R3. В R2 и R3 поле <code>replaces</code> указывает на R1. Обе записи прошли согласование, и ни одна не заменяет другую. Взяв последнюю, смена учтёт 66 доставок сайта, но вернёт старое число маркетплейса — 31. Поправка останется в истории и исчезнет из сводки.</p>
+<p>При проверке исходной версии реестр обнаружит, что вместо R1 уже действует R2. Попытка записи завершится конфликтом. Квитанции R3 пока нет. В R2 учтено только первое исправление.</p>
+<p>Прочитайте R2. Там по-прежнему 64 доставки сайта из того же источника, что и в R1. Можно перенести в R2 свою строку на 66 доставок, сохранив 29 у маркетплейса. Получится <strong>66 + 29 = 95</strong>. Сумма совпала с исходной, хотя изменились обе строки и обе ссылки.</p>
+<p>Руководитель видел 93 и 97. Отчёт на 95 с двумя новыми выгрузками он ещё не видел. Запросите для него отдельное согласование AMS с основанием R2. После одобрения реестр выдаст R3, которая заменяет R2.</p>
+</details>
+<p><a href="playground.html?first=market&amp;after=stop#writers">Остановиться в момент конфликта</a> · <a href="playground.html?first=market&amp;after=approve#writers">Довести обе поправки до реестра</a></p>
+<h3 id="writers-check">Где проверить исходную версию</h3>
+<p>Представьте, что каждый исполнитель перед отправкой спрашивает реестр, действует ли ещё R1. Оба запроса могут прийти до первой записи, и оба получат ответ «да». Даже если исполнители сразу отправят отчёты, второй придёт к уже изменившемуся реестру.</p>
+<p>В <code>Register.append</code> реестр сам сверяет основание и добавляет строку под одной блокировкой. Между этими действиями другой исполнитель записать свою версию не может. Вот начало критической секции.</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">lock</span><span class="p">:</span>
+    <span class="n">approval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approvals</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">approval</span><span class="p">[</span><span class="s2">"base"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">guarded</span> <span class="ow">and</span> <span class="n">current</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">base</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"conflict"</span>
+    <span class="n">receipt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"R</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>Дальше, до выхода из <code>with</code>, метод копирует в реестр отчёт из согласования. Заменить в старом решении AS основание на R2 означало бы приписать руководителю решение, которого он не принимал.</p>
+<p>Блокировка Python здесь защищает общий объект в одном процессе. Для разных процессов объедините проверку и запись в самом хранилище. Например, в одной транзакции смените действующую квитанцию при совпадении с ожидаемой и добавьте версию. При несовпадении откатите транзакцию.</p>
+<h3 id="writers-cost">Сколько стоит разрешить конфликт</h3>
+<p>На этот опыт выделим по <strong>15 единиц</strong> каждой стратегии. Шесть уже ушли на R1. Копии R1 есть у обоих исполнителей. Два чтения и два согласования доводят расход до десяти. Каждая попытка записи стоит единицу, включая отклонённую.</p>
+<table>
+<thead>
+<tr>
+<th>Завершение работы</th>
+<th>Ед.</th>
+<th>Что увидит следующая смена</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Независимая запись</td>
+<td>12</td>
+<td>Две ветви без общего итога.</td>
+</tr>
+<tr>
+<td>Остановка</td>
+<td>12</td>
+<td>R2 без поправки сайта.</td>
+</tr>
+<tr>
+<td>Чтение R2 и отказ</td>
+<td>14</td>
+<td>R2. Новый отчёт отклонён.</td>
+</tr>
+<tr>
+<td>Чтение R2, AMS и запись</td>
+<td>15</td>
+<td>R3 с обеими поправками.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="playground.html?first=site&amp;after=approve#writers">Поменяйте порядок записи</a>. Какой итог теперь у R2? Проверьте, меняется ли состав последней версии после согласования AMS. Затем <a href="playground.html?first=site&amp;after=refuse#writers">выберите отказ</a> и назовите поправку, которая ещё ждёт решения.</p>
+<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="writers.py">пример</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>writers.py<span class="w"> </span>--after<span class="w"> </span>stop
+python3<span class="w"> </span>writers.py
+python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site
+python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site<span class="w"> </span>--after<span class="w"> </span>refuse
+</code></pre></div>
+<p>Скрипт воспроизводит заданный порядок записи после подготовки обоих отчётов. В <code>heads</code> перечислены квитанции, которые никто не заменил. При остановке после конфликта такая квитанция одна, но <code>complete</code> остаётся ложным. Проверяющий ждёт обе исправленные строки с их источниками и согласование именно этой версии.</p>
+<p>Здесь правки относятся к разным каналам. Если при чтении R2 окажется, что кто-то уже изменил ту же строку, функция <code>replace_line</code> остановится. Прежде чем собирать новый отчёт, придётся выяснить, какая выгрузка исправляет какую.</p>
 <p>В начале книги помощнику приходилось выбирать, куда потратить последнее обращение к инструменту. Теперь можно дать этому выбору проверяемое основание. Для T1 достаточно задать вопрос. Для T2 дополнительное чтение приносит недостающее число. Для T4 после перезапуска ценнее прочитать квитанцию, чем заново записать уже принятый отчёт. Каждое решение оставляет след — в источниках, расходах и конечной записи, которую получит другой человек.</p>
 
 

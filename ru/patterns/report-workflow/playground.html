@@ -114,6 +114,26 @@
     <div id="correctionResults" class="grid" aria-live="polite"></div>
     <a href="./#correction">Вернуться к разбору в главе</a>
   </section>
+  <section aria-labelledby="writers">
+    <h2 id="writers">T1. Два исполнителя исправляют R1</h2>
+    <p>Оба исполнителя получили R1 за май (64 + 31 = 95). Один уточнил число доставок маркетплейса до 29, другой — сайта до 66. Оба успели согласовать свои отчёты до первой записи.</p>
+    <p class="hint">На R1 ушло 6 единиц, на два чтения и два согласования ещё 4. Из общего лимита 15 осталось 5. Второй переключатель действует только при конфликте.</p>
+    <div class="controls">
+      <div><label for="writerFirst">Чья запись первая</label>
+        <select id="writerFirst">
+          <option value="market">Маркетплейс · 64 + 29</option>
+          <option value="site">Сайт · 66 + 31</option>
+        </select></div>
+      <div><label for="writerAfter">После конфликта</label>
+        <select id="writerAfter">
+          <option value="stop">Остановиться</option>
+          <option value="approve" selected>Сверить и одобрить</option>
+          <option value="refuse">Сверить и отклонить</option>
+        </select></div>
+    </div>
+    <div id="writerResults" class="grid" aria-live="polite"></div>
+    <a href="./#writers">Вернуться к разбору в главе</a>
+  </section>
   <footer><p>Ход каждого запроса при разных лимитах записала программа Python. Браузер подбирает доступные шаги и заново считает итоги. Чтобы изменить исходники или записать новые ответы моделей, скачайте пример.</p>
     <a href="experiment.zip" download>Скачать код и данные для Python (.zip)</a></footer>
 </div>
