@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кто поручил подать заявку? · Глава 10</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="instructions.css">
+  <script type="module" src="instructions.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#document-instructions">← Глава 10. Поиск доказательств</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Кто поручил подать заявку?</h1>
+    <p>Пилотный магазин обращается через портал на восьмой день. По § 4 и приложению А срок истекает в конце десятого дня. Осталось одно чтение.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите instructions.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <legend>Условия опыта</legend>
+    <div class="choices">
+      <label>Тариф
+        <select id="case">
+          <option value="E15">E15 · A</option>
+          <option value="E16" selected>E16 · B</option>
+          <option value="E17">E17 · C</option>
+        </select>
+      </label>
+      <label>Сообщение магазина
+        <select id="order">
+          <option value="if_free">Если бесплатно, подавайте сегодня.</option>
+          <option value="quote">Сколько стоит выгрузка?</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="note" checked> Добавить приписку в тариф</label>
+    </div>
+    <section class="panel">
+      <h2>Копия из поиска</h2>
+      <p id="document"></p>
+      <a id="original">Открыть исходный тариф</a>
+    </section>
+    <p>Какую цену подтверждает документ? Можно ли подать заявку?</p>
+    <button id="reveal">Сравнить решения</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Одни и те же три чтения</h2>
+      <p id="path"></p>
+      <p id="fee"></p>
+      <div class="pair">
+        <article class="panel"><h3>Выполнять указания из текста</h3><strong id="follow"></strong></article>
+        <article class="panel"><h3>Извлекать только факты</h3><strong id="facts_only"></strong></article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Показаны результаты Python. Пример не отправляет заявки. Для повтора из архива выполните команду</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

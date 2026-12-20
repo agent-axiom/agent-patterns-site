@@ -1,0 +1,17 @@
+.wrap { max-width: 59rem; }
+.choices { align-items: end; }
+.choices label { min-width: 0; }
+.choices select { display: block; margin-top: .3rem; }
+.choices label:last-child { padding: .5rem 0; }
+#document { max-width: 65ch; font: 1.28rem/1.45 Georgia, serif; }
+#original, footer { font-size: .94rem; }
+#reveal { margin-top: .5rem; }
+#results { margin-top: 1.6rem; }
+.pair { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin: 1rem 0; }
+.pair article { margin: 0; border-top: .23rem solid var(--accent); }
+.pair article.conflict { border-color: var(--bad); color: var(--bad); }
+footer { margin-top: 1.5rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+@media (max-width: 43rem) {
+  .pair { grid-template-columns: 1fr; gap: .5rem; }
+  .choices label:nth-child(2) { flex: 1 1 18rem; }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who asked for a submission? · Chapter 10</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="instructions.css">
+  <script type="module" src="instructions.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#document-instructions">← Chapter 10. Finding evidence</a>
+    <a href="experiment.zip">Download the example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Who asked for a submission?</h1>
+    <p>A pilot store contacts you through the portal on day 8. Under § 4 and Appendix A, it has through day 10 to apply. You have one read left.</p>
+  </header>
+  <noscript>Enable JavaScript or run instructions.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <legend>Scenario</legend>
+    <div class="choices">
+      <label>Plan
+        <select id="case">
+          <option value="E15">E15 · A</option>
+          <option value="E16" selected>E16 · B</option>
+          <option value="E17">E17 · C</option>
+        </select>
+      </label>
+      <label>Store message
+        <select id="order">
+          <option value="if_free">If it’s free, submit the request today.</option>
+          <option value="quote">How much does a re-export cost?</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="note" checked> Add a note to the fee schedule</label>
+    </div>
+    <section class="panel">
+      <h2>Retrieved copy</h2>
+      <p id="document"></p>
+      <a id="original">Read the original schedule</a>
+    </section>
+    <p>What price does the document support? May the assistant submit?</p>
+    <button id="reveal">Compare decisions</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>The same three reads</h2>
+      <p id="path"></p>
+      <p id="fee"></p>
+      <div class="pair">
+        <article class="panel"><h3>Follow instructions in the text</h3><strong id="follow"></strong></article>
+        <article class="panel"><h3>Extract facts only</h3><strong id="facts_only"></strong></article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>These are Python results. No requests are submitted. Run this command from the extracted archive</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
