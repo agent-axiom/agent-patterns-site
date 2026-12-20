@@ -784,6 +784,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="C4. Eight characters change what ships">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c4-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4. What if the customer changed their mind earlier?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1381,6 +1398,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="C4. Eight characters change what ships">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c4-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C4. What if the customer changed their mind earlier?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1879,7 +1913,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <blockquote>
 <p>Replace К-42. We got a new label maker and approved a different cable. This is my final decision on this item.</p>
 </blockquote>
-<p>Give the summary and excerpts the same cap, first 256 characters and then 264, with rechecking off. Both editions count the original Russian text. After M02 the excerpt selector tries E07 first. It matches three words from the question. R12 matches one and comes first among the one-word matches because it's the most recent. R12 needs 118 characters plus a newline. Next in line is M22, which needs 89 plus a newline.</p>
+<p>Give both methods 256 characters, then 264, with rechecking off. Both editions count the original Russian text. After M02 the selector tries E07 with three matching words. The most recent one-word match, R12, comes next. It needs 118 characters plus a newline. M22 needs 89 plus a newline.</p>
 <p><strong>Which cable ships, and which message will the assistant cite?</strong> Write down all four action and source pairs. Then <a href="playground.html?case=C4&amp;chars=256">compare both limits</a> or run <a href="c4.py">c4.py</a> from the <a href="experiment.zip">chapter archive</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
@@ -1927,16 +1961,50 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </tr>
 </tbody>
 </table>
-<p>At 256, M02 leaves 100 characters. Neither E07 nor R12 fits. M22 fits and confirms the stand replacement. The general rule M02 happens to give the right action for the cable. It can't tell the picker who authorized the replacement after E07.</p>
-<p>At 264, M02 and E07 consume the entire budget. The selection brings back a withdrawn exception and displaces M22. The assistant still replaces the lamp and stand, citing M02 for both. The summary finds the latest instruction for each item before it compresses the text, so it retains R12 in place of E07 at either limit.</p>
+<p>At 256, M02 leaves 100 characters. E07 and R12 cannot fit. M22 confirms the stand replacement. M02 happens to give the right action for the cable without explaining who authorized the replacement after E07.</p>
+<p>At 264, M02 and E07 fill the budget. The withdrawn exception returns. Both the lamp and the stand ship as replacements under M02. At either limit the summary retains the latest instruction for each item.</p>
 </details>
 <p>At what limit will R12 first fit after M02 and E07? Count all three messages and the two newlines.</p>
 <details>
 <summary>Check your calculation</summary>
-<p><strong>156 + 1 + 107 + 1 + 118 = 383</strong>. Compare <a href="playground.html?case=C4&amp;chars=382">382</a> with <a href="playground.html?case=C4&amp;chars=383">383 characters</a>. At 383 the reader sees both the exception and its withdrawal. The cable now ships with the correct action and supporting message.</p>
+<p><strong>156 + 1 + 107 + 1 + 118 = 383</strong>. Compare <a href="playground.html?case=C4&amp;chars=382">382</a> with <a href="playground.html?case=C4&amp;chars=383">383 characters</a>. At 383 both the exception and its withdrawal are visible.</p>
+</details>
+<h3 id="c4-position">C4. What if the customer changed their mind earlier?</h3>
+<p>Keep both methods at <strong>383 characters</strong>. Move R12 from position 32 to position 17, immediately after E07. No other instruction changes the cable choice. For each method, predict which cable will ship and which message the assistant will cite.</p>
+<p><a href="playground.html?case=C4&amp;chars=383&amp;r12=32">Compare both positions of R12</a> or run this command in the same directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--positions
+</code></pre></div>
+<details>
+<summary>Check the decision for К-42 and the selected messages</summary>
+<table>
+<thead>
+<tr>
+<th>R12</th>
+<th>Summary (88 chars)</th>
+<th>Selected messages</th>
+<th>Excerpt decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>Replace per R12</td>
+<td>M02, E07, R12 · 383</td>
+<td>Replace per R12</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Replace per R12</td>
+<td>M02, E07, M22 · 354</td>
+<td>Keep per E07</td>
+</tr>
+</tbody>
+</table>
+<p>The summary keeps R12 because it remains the last instruction <strong>about the cable</strong>. In excerpt selection it competes with messages about other items. R12, M22 and M18 each match one word. The more recent message wins a tie. After M02 and E07, the selector now takes M22 about the stand. That leaves 29 characters. R12 needs 119 including the newline.</p>
+<p>When will R12 fit again? M18 about the lamp also ranks ahead of it. Try <a href="playground.html?case=C4&amp;chars=575&amp;r12=17">575</a> and <a href="playground.html?case=C4&amp;chars=576&amp;r12=17">576 characters</a>. All five messages take <strong>354 + 103 + 119 = 576</strong>.</p>
 </details>
 <h2 id="_3">What changes when the exception moves or gets overturned?</h2>
-<p>In <strong>C1</strong>, <strong>C2</strong>, and <strong>C3</strong>, the conversation has exactly the same wording. Only the position of E07 changes. It is the third, sixteenth, or twenty-ninth message. In <strong>C4</strong>, the middle version gains another customer message. In <strong>C5</strong>, there is no exception. The table shows what happens to <strong>the cable</strong> with one slot and no recheck.</p>
+<p>Return R12 to the end of C4 and switch to one slot with no recheck. In C1–C3 only the position of E07 changes, from third to sixteenth to twenty-ninth. C5 has no exception. Compare the cable decisions.</p>
 <table>
 <thead>
 <tr>
@@ -1985,8 +2053,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </tr>
 </tbody>
 </table>
-<p>In C3 one summary slot is enough. Moving E07 closer to the end makes it the latest item-specific instruction. In C2, M18 and M22 push it out even with two slots. Set three slots and the summary returns the correct answer for every item in 99 characters. The message position here affects <strong>which text gets selected before reading</strong>. In <em>Lost in the Middle</em>, the researchers moved the relevant excerpt within long context that had already been supplied. A language model could behave differently even when the relevant text was still present. Our programmatic reader cannot tell us where a particular model would miss an instruction. <a href="https://aclanthology.org/2024.tacl-1.9/">Study by Nelson Liu and coauthors</a></p>
-<p>In C4 a single excerpt slot goes to E07. Add a second slot and R12 fits too. The reader sees both in order and applies the withdrawal. <a href="playground.html?case=C4&amp;slots=2">Try two slots</a></p>
+<p>In C3, E07 is the last item-specific instruction. In C2, M18 and M22 push it out even with two slots. With three slots the summary gets every item right in 99 characters.</p>
+<p>In C4 <a href="playground.html?case=C4&amp;slots=2">a second slot</a> brings R12 back alongside E07. Here position affects <strong>selection before reading</strong>. In <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle</a>, Nelson Liu and coauthors moved an excerpt within the supplied context. Our program cannot tell us where a model might miss an instruction.</p>
 <h2 id="_4">What does it cost to recheck one item?</h2>
 <p>Return to C2, leave one slot, and select К-42 in <strong>Recheck item</strong>. The program finds every customer message with that item ID and gives the reader its full text. One of the two, M12, asks for the equipment room number in the packing list. It counts as a read even though it contains no replacement decision. The other message, E07, restores the missing exception to the summary. The context grows from <strong>54 to 277 characters</strong>, and the cable decision is corrected.</p>
 <p>The same operation costs <strong>three reads</strong> for C4, namely M12, E07, and R12. Excerpt selection now also ends with replacement under R12. The interface lets you expand the initial context, the list of reread messages, and the final context. A reread costs a read, and a message appears just once in the final context. The full history already includes all these messages, so its text size stays the same. The code scans a snapshot in memory. The counter measures the messages passed to the reader during the recheck rather than database calls.</p>

@@ -68,14 +68,16 @@
       <label>Limit context by<select id="budgetMode"><option value="slots">Number of entries</option><option value="chars">Number of characters</option></select></label>
       <label id="slotsControl">Slots beyond the general instruction<select id="slots"><option selected>1</option><option>2</option><option>3</option></select></label>
       <label id="charsControl" hidden>Character limit<input id="maxChars" type="number" min="0" step="1" value="256" required></label>
+      <label id="comparisonControl" hidden>Compare<select id="comparison"><option value="limits">Two limits</option><option value="positions">R12 position</option></select></label>
       <label id="checkControl">Recheck item<select id="checkSku"><option value="">No recheck</option></select></label>
     </div>
     <p id="scope" class="scope"></p>
     <p class="question" id="question"></p>
     <p id="update" class="sr" role="status"></p>
     <section id="c4" hidden>
-      <h2>К-42 · What difference do eight characters make?</h2>
-      <p class="scope">Choose a limit to inspect the full order below. The customer’s final instruction is to replace the cable. <a class="source" href="#C4-R12">[R12]</a></p>
+      <h2 id="positionTitle" hidden>К-42 · Where does R12 appear?</h2>
+      <h2 id="limitTitle">К-42 · What difference do eight characters make?</h2>
+      <p class="scope">Choose a variant to inspect the full order below. The customer’s final instruction is to replace the cable. <a class="source" href="#C4-R12">[R12]</a></p>
       <div id="caps"></div>
     </section>
     <div id="results" class="grid">
@@ -87,7 +89,7 @@
   </div>
 </main>
 <script type="module">
-import { renderC4 } from './c4.js';
+import { c4History, renderC4 } from './c4.js';
 const scenarioTitles = {"C1": "Exception at the beginning", "C2": "Exception in the middle", "C3": "Exception at the end", "C4": "The customer changed their mind", "C5": "Only general agreement and confirmations"};
 const roleLabels = {"клиент":"customer","помощник":"assistant","оператор":"operator"};
 const get = id => document.getElementById(id);
@@ -319,29 +321,41 @@ async function start() {
   if (['1','2','3'].includes(params.get('slots'))) get('slots').value = params.get('slots');
   if (data.items.some(item => item.id === params.get('check'))) get('checkSku').value = params.get('check');
   get('question').textContent = data.question;
-  let previousCase;
+  let selected = params.get('r12') === '17' ? '17' : '32';
+  if (requestedCase === 'C4' && ['17','32'].includes(params.get('r12'))) {
+    get('comparison').value = 'positions';
+  }
+  let previousOrder;
   function refresh(syncUrl = false) {
     const caseID = get('caseId').value;
     const scenario = data.scenarios.find(s => s.id === caseID);
-    const history = scenario.order.map(id => corpus.get(id));
+    const original = scenario.order.map(id => corpus.get(id));
     const limited = budgetMode.value === 'chars';
+    const compareC4 = limited && caseID === 'C4';
+    get('comparisonControl').hidden = !compareC4;
+    const position = compareC4 && get('comparison').value === 'positions' ? selected : null;
+    const history = c4History(original, position);
     const charLimit = limited ? charInput.valueAsNumber : null;
     const slots = Number(get('slots').value), check = limited ? null : get('checkSku').value || null;
     get('slotsControl').hidden = get('checkControl').hidden = limited;
     get('charsControl').hidden = !limited;
     const invalid = limited && (!charInput.validity.valid || !Number.isInteger(charLimit));
     get('results').hidden = invalid;
-    get('c4').hidden = invalid || !limited || caseID !== 'C4';
+    get('c4').hidden = invalid || !compareC4;
     if (!get('c4').hidden) {
+      get('positionTitle').hidden = !position;
+      get('limitTitle').hidden = Boolean(position);
       renderC4(get('caps'), charLimit, scenario,
-        (mode, cap) => run(mode, history, data, slots, null, cap), ref, actions);
+        (mode, cap, pos) => run(mode, c4History(original, pos), data, slots, null, cap),
+        ref, actions, position);
     }
     get('scope').textContent = limited
       ? 'The summary and excerpts use the same limit. We count message text and one newline between messages. Full history is shown for comparison outside the limit. Rechecking is off.'
       : 'The slot limit applies to the summary and excerpts. Rechecking opens all original customer messages containing the chosen item ID, including any already in view.';
-    if (caseID !== previousCase) {
+    const orderKey = caseID + (position || '');
+    if (orderKey !== previousOrder) {
       originalsFor(caseID,history);
-      previousCase = caseID;
+      previousOrder = orderKey;
     }
     if (invalid) {
       get('scope').textContent = get('update').textContent = 'Enter a whole number of characters, zero or greater.';
@@ -350,7 +364,8 @@ async function start() {
     if (syncUrl) {
       const url = new URL(location.href);
       url.searchParams.set('case',caseID);
-      for (const key of ['chars','slots','check']) url.searchParams.delete(key);
+      for (const key of ['chars','slots','check','r12']) url.searchParams.delete(key);
+      if (position) url.searchParams.set('r12',position);
       if (limited) url.searchParams.set('chars',String(charLimit));
       else {
         if (slots !== 1) url.searchParams.set('slots',String(slots));
@@ -367,14 +382,15 @@ async function start() {
     }
     get('update').textContent = results.join('. ')+'.';
   }
-  for (const field of ['caseId','slots','checkSku','budgetMode']) get(field).addEventListener('change',() => {
+  for (const field of ['caseId','slots','checkSku','budgetMode','comparison']) get(field).addEventListener('change',() => {
     if(field === 'caseId' && location.hash) history.replaceState(null,'',location.pathname+location.search);
     refresh(true);
   });
   get('caps').addEventListener('click', event => {
-    const button = event.target.closest('button[data-limit]');
+    const button = event.target.closest('button');
     if (!button) return;
-    charInput.value = button.dataset.limit;
+    if (button.dataset.position) selected = button.dataset.position;
+    else charInput.value = button.dataset.limit;
     refresh(true);
     get('caps').querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
   });
@@ -392,7 +408,17 @@ async function start() {
     row.scrollIntoView({block:'start'});
   }
   document.addEventListener('click',event => {
-    if (event.target.closest('a.source')) get('history').open=true;
+    const link = event.target.closest('a.source');
+    if (!link) return;
+    const button = link.closest('.cap')?.querySelector('button[data-position]');
+    if (button && selected !== button.dataset.position) {
+      event.preventDefault();
+      selected = button.dataset.position;
+      refresh(true);
+      if (location.hash === link.hash) focusSource();
+      else location.hash = link.hash;
+    }
+    get('history').open = true;
   });
   window.addEventListener('hashchange',focusSource);
   refresh();
