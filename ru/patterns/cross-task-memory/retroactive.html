@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N-131 · Какой файл отправили?</title>
+  <link rel="stylesheet" href="retroactive.css">
+  <script type="module" src="retroactive.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#retroactive">← Глава 12. Память между задачами</a>
+  <a href="experiment.zip">Пример на Python ↓</a></nav>
+  <header>
+    <p>Север  /  Заказ N-131  /  1 июня</p>
+    <h1>Какой файл отправили?</h1>
+  </header>
+  <ol>
+    <li><b>26 марта · S2</b>С 1 апреля — XLSX.</li>
+    <li><b>25 мая · S5</b>С 1 июня — PDF.</li>
+    <li><b>12 июня · S5a</b>Поправка к S5. PDF с 3 июня, до этого XLSX.</li>
+  </ol>
+  <h2>Журнал отправки</h2>
+  <label>Вариант журнала
+    <select id="sample" disabled>
+      <option value="receipt">Исходные данные</option>
+      <option value="missing">Без D42</option>
+      <option value="alternate">D44 вместо D42</option>
+    </select>
+  </label>
+  <table>
+    <thead><tr><th>ID</th><th>Клиент</th><th>Заказ</th><th>Файл</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p>Выберите три ответа для N-131. Меняется только журнал. Сведения о предпочтениях остаются прежними.</p>
+  <form>
+    <div class="grid">
+      <label>Правило на 1 июня
+        <select id="then" required>
+          <option value="">Выберите</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Неизвестно</option>
+        </select>
+      </label>
+      <label>После поправки
+        <select id="now" required>
+          <option value="">Выберите</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Неизвестно</option>
+        </select>
+      </label>
+      <label>Отправили
+        <select id="sent" required>
+          <option value="">Выберите</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Неизвестно</option>
+        </select>
+      </label>
+    </div>
+    <button disabled>Сверить ответы</button>
+  </form>
+  <noscript>Включите JavaScript или скачайте архив.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>

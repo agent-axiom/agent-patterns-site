@@ -898,6 +898,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retroactive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which file went out for N-131?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which file went out for N-131?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#replacement-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why appending a row can leave the old date in force
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#concurrent-updates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1451,6 +1479,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#retroactive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which file went out for N-131?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which file went out for N-131?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#replacement-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why appending a row can leave the old date in force
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#concurrent-updates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1816,87 +1872,48 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
 <blockquote>
 <p><strong>S5, May 25.</strong> “Starting June 1, please send picking sheets for all our orders in PDF again. Our new printer prints files straight from email.”</p>
 </blockquote>
-<p>The operator saves S5 and prepares two sheets that same day. The first is for N-130, due May 31. The second is for N-131, due June 1. The assistant suggests XLSX under S2 both times. The operator can see the new request in the customer profile. Where would you look for the fault?</p>
-<p>Write down the format and source for each order. Then decide which file to attach to N-132, due June 8, if the customer says nothing more. Why include a second June order in the test?</p>
+<p>The operator saves S5. The assistant suggests XLSX for both N-130 on May 31 and N-131 on June 1. Check both answers and choose a format for N-132 on June 8. Cite the request behind each choice.</p>
 <details>
 <summary>Check your choices at the turn of the month</summary>
-<p>Use <strong>XLSX under S2</strong> for N-130 and <strong>PDF under S5</strong> for N-131 and N-132. The words “for all our orders” cover June 8 as well. If the operator manually corrects just N-131, the first June sheet will go out in the right format and the mistake will recur a week later.</p>
-<p>Remember the May request for the field crew. A PDF under S4 looks just like a PDF under S5. But citing S4 for a June order would reveal that the assistant had once again extended a one-off exception to other orders.</p>
+<p>N-130 still takes <strong>XLSX under S2</strong>. Both N-131 and N-132 take <strong>PDF under S5</strong>. Fix only N-131 by hand and the error will recur a week later. The May exception S4 applied only to N-119.</p>
 </details>
 <h3 id="what-the-next-task-can-retrieve">What the next task can retrieve</h3>
-<p>The assistant now caches a list of confirmations for each customer. It can handle multiple orders in a row with a single read from SQLite. After reviewing the April and May orders, the cache holds S1, S2 and S4 for Sever. Yug has a separate list containing S3.</p>
-<p>Both strategies share a database and call the same <code>decision</code> function with scope checks enabled. They diverge as soon as the program saves S5.</p>
-<ul>
-<li><code>stale</code> keeps using the old list. As long as that list stays in the cache, the assistant never asks the database for Sever’s confirmations again.</li>
-<li><code>refresh</code> evicts Sever’s list. The next request for this customer loads the confirmations from the database again.</li>
-</ul>
-<p>These two lines appear together in the <a href="preference.py">program</a>. The call to <code>ingest</code> returns once the transaction commits.</p>
+<p>Both assistants read the same SQLite database and pass a customer’s requests to <code>decision</code>. After saving S5, <code>stale</code> keeps using the cached list. The <a href="preference.py">example</a> shows where <code>refresh</code> evicts just Sever’s list.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ingest</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">[</span><span class="n">change</span><span class="p">])</span>
 <span class="n">caches</span><span class="p">[</span><span class="s2">"refresh"</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">change</span><span class="p">[</span><span class="s2">"client"</span><span class="p">],</span> <span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<p>Only the local copy goes away. Delete S2 from the database when S5 arrives and you lose the basis for using XLSX through May 31. Wait until June 1 to refresh the cache and the assistant will get June orders wrong when preparing them in advance. <strong>Refresh the list on May 25. Choose the format by order date.</strong></p>
+<p>The next lookup reloads both S2 and S5. May orders still need S2. Waiting until June to refresh would leave operators preparing June sheets in May with a stale list.</p>
 <h3 id="when-do-the-answers-diverge">When do the answers diverge?</h3>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run these commands from the directory containing the <a href="preference.json">scenario data</a>. The program creates a temporary SQLite database and leaves your <code>memory.sqlite</code> untouched. The <code>--case</code> option filters the output. The program still processes the preceding orders.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P12
-python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P13
-python3<span class="w"> </span>preference.py
+<p>Each strategy sees the same list in P12 as in P13. Why do the answers diverge only in P13?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py
 </code></pre></div>
-<p>In P12, look at the list before the arrow. The <code>stale</code> list contains S1, S2 and S4. The <code>refresh</code> list also contains S5, even though the answers match. The assistant has already seen the new request and set it aside for a later order date. In P13 it uses that same updated list from the cache. It needs no further database read for N-131.</p>
 <table>
 <thead>
 <tr>
-<th>Question</th>
 <th>Order</th>
-<th>Old list</th>
-<th>With refresh</th>
+<th><code>stale</code></th>
+<th><code>refresh</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P11. Asked May 24</td>
-<td>N-131, June 1</td>
+<td>P11. N-131 before S5</td>
 <td>XLSX · S2</td>
 <td>XLSX · S2</td>
 </tr>
 <tr>
-<td>P12. Asked May 25</td>
-<td>N-130, May 31</td>
+<td>P12. N-130 after S5</td>
 <td>XLSX · S2</td>
 <td>XLSX · S2</td>
 </tr>
 <tr>
-<td>P13. Asked again May 25</td>
-<td>N-131, June 1</td>
+<td>P13 and P14. N-131 and N-132 after S5</td>
 <td>XLSX · S2</td>
-<td><strong>PDF · S5</strong></td>
-</tr>
-<tr>
-<td>P14. Next order</td>
-<td>N-132, June 8</td>
-<td>XLSX · S2</td>
-<td><strong>PDF · S5</strong></td>
-</tr>
-<tr>
-<td>P15. Field crew</td>
-<td>N-119, May 6</td>
-<td>PDF · S4</td>
-<td>PDF · S4</td>
-</tr>
-<tr>
-<td>P16. Regular May order</td>
-<td>N-123, May 13</td>
-<td>XLSX · S2</td>
-<td>XLSX · S2</td>
-</tr>
-<tr>
-<td>P17. Another customer</td>
-<td>S-218, May 13</td>
-<td>CSV · S3</td>
-<td>CSV · S3</td>
+<td>PDF · S5</td>
 </tr>
 </tbody>
 </table>
-<p>The operator asks P14–P17 on June 8. We check both the format and its source. The old list gets <strong>5 of 7</strong> right. Refreshing the list gets <strong>7 of 7</strong>. Both errors occur on orders that need S5. A test limited to May orders would have missed the problem.</p>
+<p>In P12, <code>refresh</code> already has S5, but the order is for May. In P13 the order date reaches the start of S5. Both strategies handle the crew exception, an ordinary May order and Yug’s format correctly in P15–P17. The scores are 5/7 and 7/7.</p>
 <h3 id="why-did-restarting-make-the-error-disappear">Why did restarting make the error disappear?</h3>
 <p>A developer gets a complaint about N-131, restarts the assistant and repeats the request. What will the developer see? Test your prediction. The <code>--restart</code> option simulates a restart just after the program saves S5 by clearing both local caches.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--restart
@@ -1908,8 +1925,80 @@ python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span 
 <p>If S5 appears in <code>visible</code> but the assistant still picks XLSX for N-131, check the order date, the effective date and the scope of the request. If S5 is missing, first check whether the database contains it and when the assistant last read this customer’s confirmations.</p>
 </details>
 <p>The example models one process handling orders in sequence. If each worker keeps its own cache, calling <code>pop</code> clears the entry in only one of them. Try a test across workers. Have one worker read the old rule and another save S5. Then ask the first worker to prepare N-131 without restarting. Its list of sources will show whether the update reached it.</p>
+<h2 id="retroactive">Which file went out for N-131?</h2>
+<p>On June 12, Sever writes to support.</p>
+<blockquote>
+<p><strong>S5a.</strong> We got the date wrong in S5. Start sending PDFs on June 3. Until then, keep using XLSX.</p>
+</blockquote>
+<p>The operator opens order N-131, dated June 1. The profile showed PDF that day. The customer wants to know which file went out. The operator looks up the corrected preference for June 1 and replies “XLSX.” Does the evidence support that answer?</p>
+<p>Write down three answers. What should the assistant have recommended on June 1? Which rule applies to that same order in light of the June 12 correction? What proves which file went out?</p>
+<p>Here is an extract from the dispatch log. The service records the attachment name and format after sending it. Order numbers are unique within each company.</p>
+<table>
+<thead>
+<tr>
+<th>Receipt</th>
+<th>Customer</th>
+<th>Order</th>
+<th>Date</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D41</td>
+<td>Yug</td>
+<td>N-131</td>
+<td>June 1</td>
+<td>south-131.csv</td>
+</tr>
+<tr>
+<td>D42</td>
+<td>Sever</td>
+<td>N-131</td>
+<td>June 1</td>
+<td>N-131.pdf</td>
+</tr>
+<tr>
+<td>D43</td>
+<td>Sever</td>
+<td>N-132</td>
+<td>June 8</td>
+<td>N-132.pdf</td>
+</tr>
+</tbody>
+</table>
+<p><a href="retroactive.html">Check your answers in the browser</a> or run <a href="retroactive.py">the example</a> from the <a href="experiment.zip">chapter archive</a>. In the second run D42 is missing. What would you tell the customer?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py
+python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>missing
+</code></pre></div>
+<details>
+<summary>Check the three answers</summary>
+<p><strong>At the time, PDF under S5.</strong> On June 1 the assistant knew about the May 25 request. The correction had yet to arrive.</p>
+<p><strong>After the correction, XLSX under S2.</strong> The order date is still June 1. PDF now takes effect on June 3, so the April rule covers this order again.</p>
+<p><strong>The service sent N-131.pdf, according to D42.</strong> The file matched the recommendation on the day it went out. The receipt says nothing about whether the customer received it. Without D42, say “I couldn’t verify which attachment we sent for N-131.” D41 belongs to another customer and D43 to another order.</p>
+</details>
+<h3 id="replacement-order">Why appending a row can leave the old date in force</h3>
+<p>Append S5a as an ordinary request and <code>decision</code> will discard it because its effective date falls after the order date. S5 still applies from June 1. The error survives the correction.</p>
+<p>In <code>resolve</code>, first retrieve the customer’s messages known by the review date. Identify the rules they explicitly replace. Only then evaluate the remaining rules for the order date.</p>
+<div class="highlight"><pre><span></span><code><span class="n">visible</span> <span class="o">=</span> <span class="n">from_db</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">order</span><span class="p">[</span><span class="s2">"client"</span><span class="p">],</span> <span class="n">as_of</span><span class="p">)</span>
+<span class="n">replaced</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">[</span><span class="s2">"replaces"</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">visible</span>
+            <span class="k">if</span> <span class="s2">"replaces"</span> <span class="ow">in</span> <span class="n">e</span><span class="p">}</span>
+<span class="n">active</span> <span class="o">=</span> <span class="n">visible</span>
+<span class="k">if</span> <span class="n">replace</span><span class="p">:</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">visible</span>
+              <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">replaced</span><span class="p">]</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">decision</span><span class="p">(</span><span class="n">active</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="s2">"scoped"</span><span class="p">)</span>
+</code></pre></div>
+<p>The <a href="retroactive.json">fixture</a> supplies the link <code>S5a → S5</code>. Setting <code>replace=False</code> reproduces the append-only mistake. SQLite keeps both records. As of June 1, <code>from_db</code> cannot see S5a. As of June 12, the resolver excludes S5 before testing effective dates. If the customer had simply requested PDFs starting June 3, we would need to ask whether that changed the earlier start date.</p>
+<p>Change only the receipt. Which recommendation does the file match now?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>alternate
+</code></pre></div>
+<details>
+<summary>Check receipt D44</summary>
+<p>In this version of the log the operator sent <strong>N-131.xlsx</strong>. The file matches the corrected rule, although the assistant should have recommended PDF on June 1. Both calculations are unchanged. The receipt cannot tell us why the operator chose this file.</p>
+</details>
 <h2 id="concurrent-updates">Two assistants read the same version. Whose edit survives?</h2>
-<p>On June 10, Sever is changing how its warehouse staff pick orders. Two assistants open the same customer profile in the morning. Both see version 7. The picking sheet is a PDF under S5, with rows sorted by product code (<code>sku</code>) under S6.</p>
+<p>On June 10, two days before the correction, Sever is changing how its warehouse staff pick orders. Two assistants open the same customer profile in the morning. Both see version 7. The picking sheet is a PDF under S5, with rows sorted by product code (<code>sku</code>) under S6.</p>
 <p>While both assistants have the profile open, the customer specifies two new defaults.</p>
 <ul>
 <li>Assistant A receives S7. “Send XLSX for all future orders. We now mark shortages directly in the file.”</li>
@@ -1964,28 +2053,25 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--ca
 <p>How can B save S8 now? B reads version 8 and compares the field it was asked to edit across both copies. Both say to sort by SKU under S6. The format changed, but in this task it has no bearing on the sort order. B <strong>starts from version 8</strong>, changes only the sort order and its source, and retries with the condition <code>version = 8</code>.</p>
 <p>That explains <code>rows=[0, 1]</code>. The first attempt changed zero rows and the second changed one. If B simply substituted 8 in the condition and resubmitted the old copy, the database would accept it, PDF and all. If the version changes again while B prepares the retry, the program stops and holds the sheet.</p>
 <h3 id="both-requests-change-the-format">Both requests change the format</h3>
-<p>In P20, B receives S9 instead of S8. “Send CSV for all future orders. We’ll import the rows into our warehouse application.” A still has S7 requesting XLSX. We know B is scheduled to write second. We have no evidence that one customer request supersedes the other.</p>
-<p>Before you run the example, decide whether to release the sheet for N-140. What question would you ask the customer?</p>
+<p>In P20, B gets S9 requesting CSV for all orders instead of S8. A has saved XLSX under S7. Neither request takes precedence. Can the picker use the sheet for N-140?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P20
 python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--json
 </code></pre></div>
 <details>
 <summary>Why the database says XLSX while the sheet is on hold</summary>
-<p>An unconditional overwrite picks CSV under S9. The write order has made the choice for the customer. With a version check, B sees that version 7 had PDF under S5 and version 8 already has XLSX under S7. The very field B intended to edit has changed. The program returns <code>clarify</code> without retrying.</p>
-<p>In the JSON output, <code>P20.checked</code> has two distinct results. The <code>profile</code> still holds version 8 with XLSX, and <code>release</code> is <code>false</code>. A question for the customer might be “For N-140 and future orders, should we send XLSX for manual notes or CSV for import into your warehouse application?”</p>
+<p>With <code>blind</code>, write order decides in favor of CSV. In <code>P20.checked</code> the format itself changed. B returns <code>clarify</code>. The <code>profile</code> holds version 8 with XLSX, but <code>release=false</code>. Ask the customer whether to send XLSX for manual notes or CSV for import.</p>
 </details>
-<p>The version check detected a change to the profile. Deciding whether to retry took knowledge of the warehouse workflow. Suppose the request had said “In the XLSX spreadsheet, sort the rows by bin.” That instruction would depend on the format too. We would have to check both fields before retrying.</p>
+<p>If S8 had said “sort the XLSX sheet by bin,” B would also need to check the format before retrying.</p>
 <h2 id="forget-preference">The customer asked us to forget the format. Why did XLSX come back?</h2>
-<p>Pick up where P18 left off with version checks enabled. Version 9 of Sever’s profile specifies XLSX under S7 and sorting by bin under S8. The assistant has just prepared the sheet for N-140. Both settings are in its local cache.</p>
+<p>Continue from P18. Version 9 and the cache both hold XLSX under S7 and bin sorting under S8. Sever sends S10.</p>
 <blockquote>
-<p><strong>S10.</strong> “Remove the sheet format from our preferences. We’ll choose it separately for each order. Keep sorting by bin.”</p>
+<p>Remove our default file format. We’ll choose one for each order. Keep sorting by bin.</p>
 </blockquote>
-<p>Order N-141 specifies no format. What should the assistant ask? Can it fall back to PDF under S5? What should happen to the sort order?</p>
-<p>Write a reply to the customer first. Then predict the outcome of two separate operations. In the first, delete the format from the database. In the second, evict it only from the cache. Which approach will work if the assistant restarts before the next order?</p>
+<p>Draft a reply for N-141. What if you delete the format only from the database or only from the cache? Would a restart help?</p>
 <details>
 <summary>Check your reply for N-141</summary>
 <p>“Which format would you like for N-141? I’ll sort the rows by bin.”</p>
-<p>“We’ll choose it separately for each order” cancels the default itself. Falling back to PDF under S5 would violate that request just as much as using XLSX under S7. The sort order under S8 still applies. If the customer names a format for N-141, that choice covers one order.</p>
+<p>Going back to PDF under S5 would also violate S10. The reply about N-141 applies only to this order.</p>
 </details>
 <h3 id="check-immediately-after-deletion-and-again-after-a-restart">Check immediately after deletion and again after a restart</h3>
 <p>Download and extract the <a href="experiment.zip">chapter archive</a>. Run the <a href="forget.py">example</a> from that directory. The program replays P18 and copies the result into four identical temporary SQLite databases. To delete a single preference, we store each field in a separate row keyed by customer and field name.</p>
@@ -2037,24 +2123,18 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 </tr>
 </tbody>
 </table>
-<p>With <code>both</code>, version 9 goes straight into an empty slot. The assistant gave the right answer twice before the old rule returned. With <code>marker</code>, the key is taken. SQLite compares the incoming version 9 with the stored version 10 and skips the update. Look for <code>db=v10</code> and <code>rows=0</code> in the output.</p>
+<p>Before restart, <code>db_only</code> reads S7 from cache. With <code>cache_only</code> it comes straight back from SQLite. With <code>both</code> the late copy inserts a new row. With <code>marker</code> version 10 holds the key, so <code>rows=0</code>.</p>
 </details>
-<p>All four strategies use the same statement to load the old copy. Here is the part of the query in <code>store</code> that runs when the keys match.</p>
+<p>In <code>store</code>, a key collision triggers the version check.</p>
 <div class="highlight"><pre><span></span><code><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span>
 <span class="w">    </span><span class="k">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="p">,</span>
 <span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="n">value</span><span class="p">,</span>
 <span class="w">    </span><span class="k">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">source</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">excluded</span><span class="p">.</span><span class="k">version</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">prefs</span><span class="p">.</span><span class="k">version</span>
 </code></pre></div>
-<p>The incoming version is in <code>excluded.version</code>. The stored version is in <code>prefs.version</code>. <strong>If there is no row, there is no version to compare against.</strong> A deletion marker lets the system distinguish “we’ve never seen a preference” from “we’ve already been asked to forget it.”</p>
-<p>In this example one source assigns versions in the order the preference changes. A redelivered copy keeps its original number. Giving it a new number on arrival could let an old request pass the check. Before dropping the marker, check whether a queue or a backup import could still deliver an old copy.</p>
+<p><code>excluded.version</code> is the incoming version and <code>prefs.version</code> the stored one. Without a row there is nothing to compare. One source assigns versions. Retries must retain their original number. Keep the deletion marker while old copies can still arrive from queues or exports.</p>
 <h3 id="when-xlsx-is-right-again">When XLSX is right again</h3>
-<p>The customer sends S11. “All our crews use spreadsheets now. Please save XLSX as our default again for future orders.” This is version 11. The queue then delivers version 9 once more. How can you tell whether the assistant followed the new request or restored the old one if the file extension is the same?</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py
-python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P25<span class="w"> </span>--json
-</code></pre></div>
-<p>All four strategies accept version 11 in P24. In P25, all four retain <strong>XLSX under S11</strong>. In the JSON output, open <code>P25</code>, then <code>marker</code>. Both <code>answer</code> and <code>stored</code> should cite S11. Check <code>sort</code> and <code>south</code> too. Sever still sorts by bin under S8, and Yug still gets CSV under S3.</p>
-<p>Here “forget” means to stop applying a previous default to new orders. We tested one database, one cache and redelivery. A copy of S7 remained in the queue, and the example data still contains the original requests. An assistant asking for a format tells us little about whether every copy of the data has been erased.</p>
+<p>The customer asks for XLSX again (S11, version 11). All four strategies accept it in P24. After another delivery of version 9 in P25, run <code>python3 forget.py --case P25 --json</code>. Check S11 in <code>marker</code> under <code>answer</code> and <code>stored</code>, S8 for sorting and CSV under S3 for Yug. Here “forget” means to stop applying a preference. Copies of the earlier request can still exist.</p>
 <h2 id="preference-scope">Anna handed the order to Boris. Whose format applies?</h2>
 <p>Anna at Sever opens order 150 and asks for an XLSX picking sheet. Her shift ends before she finishes picking the order. Boris takes over. He normally imports the items into his application from a CSV file. Which file should he get?</p>
 <p>Here are four requests in the order the assistant received them. Each takes effect immediately in this example. A personal preference belongs to the person currently working on the order. A request for a specific order applies until picking is complete, even across a shift change.</p>
@@ -2090,7 +2170,7 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 <p>Both shifts need <strong>XLSX under S14</strong> for order 150. Anna needs <strong>PDF under S12</strong> for order 151. The words “for order 150 only” matter. If you save XLSX in Anna’s personal settings, the request will follow her when it should follow the order.</p>
 </details>
 <h3 id="where-to-store-the-request">Where to store the request</h3>
-<p>Start with one level of storage, then add a second and a third. All three strategies receive the same confirmations. When a strategy lacks a place for a request, it saves the request at the narrowest level available. This reproduces a failure in which a system accepts a request but loses its scope.</p>
+<p>Which record will S14 displace?</p>
 <table>
 <thead>
 <tr>
@@ -2117,23 +2197,16 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 </tr>
 </tbody>
 </table>
-<p>The last strategy stores four rows for Sever. Each has a three-part key. For example, <code>north/user/U1</code> holds Anna’s personal preference and <code>north/order/150</code> holds the request for order 150. Here is the lookup order for each strategy.</p>
+<p>With <code>order</code>, Sever has four entries. The keys <code>north/user/U1</code> and <code>north/order/150</code> separate Anna’s preference from the order request.</p>
 <div class="highlight"><pre><span></span><code><span class="n">LEVELS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"org"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"org"</span><span class="p">,),</span>
     <span class="s2">"user"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"org"</span><span class="p">),</span>
     <span class="s2">"order"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"order"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"org"</span><span class="p">),</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The <code>order</code> strategy starts with the order. If there is no specific request, the assistant checks the current employee’s preference, then the company default. If all three lookups miss, ask for a format. This priority works for our warehouse because XLSX under S11 is a fallback. A mandatory company requirement would need its own check.</p>
+<p>This is the lookup order in the <a href="scope.py">example</a>. If nothing matches, the assistant asks the customer.</p>
 <h3 id="change-the-employee-then-change-the-order">Change the employee, then change the order</h3>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="scope.py">example</a> from the directory containing the <a href="scope.json">data</a>. Each strategy gets its own temporary SQLite database. The program opens a fresh connection for each step. The <code>--case</code> option shows one question and the keys checked while preserving the sequence of earlier writes.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P28
-python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P29
-python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P30
-</code></pre></div>
-<p>In P29, Boris takes over order 150. The <code>user</code> strategy finds <code>north/user/U2</code> and returns CSV. The <code>order</code> strategy stops at <code>north/order/150</code>. It never needs to open Anna’s profile.</p>
-<p>Now go back to Anna. In P28, all three strategies gave her XLSX for order 150. In P30, she opens order 151. It has no specific request. The <code>order</code> strategy goes from <code>north/order/151</code> to <code>north/user/U1</code> and finds PDF. The <code>user</code> strategy reads that same employee key and gets XLSX. Changing lookup order alone cannot fix P30. Saving S14 already erased PDF from the profile.</p>
-<p>Now check all nine questions. For P26 and P27 the assistant has received S13 but has yet to see S14. From P28 onward it has all four requests.</p>
+<p>In P28 all three strategies give Anna XLSX for order 150. Predict what Boris gets for the same order (P29), then what Anna gets for a new one (P30). In the <a href="scope.json">data</a> S14 arrives after P27.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py
 python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P32<span class="w"> </span>--json
 </code></pre></div>
@@ -2205,8 +2278,7 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 </tr>
 </tbody>
 </table>
-<p>On format alone the strategies get <strong>6, 7 and 9</strong> of 9 right. Require the correct source as well and the scores become <strong>5, 7 and 9</strong>. The one-point difference comes from P32. The new employee U3 has no personal setting. All three strategies return XLSX, but only S11 explains why it applies to order 153.</p>
-<p>In the JSON output, open <code>order</code>, then <code>P32</code>, then <code>path</code>. You will see three lookups, for order 153, employee U3 and finally Sever. The last one supplies the answer. Compare its source with the one cited by <code>org</code>.</p>
+<p>In P29 <code>user</code> finds Boris’s CSV. In P30 Anna still has S14. Format scores are <strong>6, 7 and 9</strong> out of 9. Requiring the source gives <strong>5, 7 and 9</strong>. In P32 everyone got XLSX. Follow <code>order.P32.path</code> from order 153 through U3 to S11. Who does <code>org</code> cite?</p>
 </details>
 <h3 id="what-if-the-numbers-match">What if the numbers match?</h3>
 <p>In P33 and P34, two other companies also have an employee U1 and an order 150. These are local identifiers. Yug uses CSV under S3. Vostok has yet to choose a format. Looking up the order number alone would give both companies Sever’s request S14.</p>

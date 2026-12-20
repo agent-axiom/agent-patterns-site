@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N-131 · Which file went out?</title>
+  <link rel="stylesheet" href="retroactive.css">
+  <script type="module" src="retroactive.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#retroactive">← Chapter 12. Memory across tasks</a>
+  <a href="experiment.zip">Python example ↓</a></nav>
+  <header>
+    <p>Sever  /  Order N-131  /  June 1</p>
+    <h1>Which file went out?</h1>
+  </header>
+  <ol>
+    <li><b>Mar 26 · S2</b>Use XLSX from April 1.</li>
+    <li><b>May 25 · S5</b>Use PDF from June 1.</li>
+    <li><b>Jun 12 · S5a</b>Correction to S5. PDF from June 3, XLSX until then.</li>
+  </ol>
+  <h2>Dispatch log</h2>
+  <label>Log sample
+    <select id="sample" disabled>
+      <option value="receipt">Original</option>
+      <option value="missing">D42 missing</option>
+      <option value="alternate">D44 replaces D42</option>
+    </select>
+  </label>
+  <table>
+    <thead><tr><th>ID</th><th>Customer</th><th>Order</th><th>File</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p>Pick three answers for N-131. Only the log changes. Customer preferences stay the same.</p>
+  <form>
+    <div class="grid">
+      <label>Rule on June 1
+        <select id="then" required>
+          <option value="">Choose</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <label>After correction
+        <select id="now" required>
+          <option value="">Choose</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <label>Sent
+        <select id="sent" required>
+          <option value="">Choose</option>
+          <option>PDF</option><option>XLSX</option><option>CSV</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+    </div>
+    <button disabled>Check answers</button>
+  </form>
+  <noscript>Enable JavaScript or download the archive.</noscript>
+  <div id="out" role="status"></div>
+</main>
+</body>
+</html>

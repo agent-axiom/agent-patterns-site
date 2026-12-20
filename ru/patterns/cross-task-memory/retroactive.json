@@ -1,0 +1,14 @@
+{
+  "correction": {
+    "id": "S5a", "client": "north", "replaces": "S5",
+    "recorded_at": "2026-06-12", "valid_from": "2026-06-03",
+    "scope": "default", "order": null, "format": "PDF",
+    "text": "В просьбе S5 ошиблись датой. PDF нужен с 3 июня. До этого оставьте XLSX."
+  },
+  "journal": [
+    {"id":"D41","client":"south","order":"N-131","sent_at":"2026-06-01","file":"south-131.csv","format":"CSV"},
+    {"id":"D42","client":"north","order":"N-131","sent_at":"2026-06-01","file":"N-131.pdf","format":"PDF"},
+    {"id":"D43","client":"north","order":"N-132","sent_at":"2026-06-08","file":"N-132.pdf","format":"PDF"}
+  ],
+  "alternative": {"id":"D44","client":"north","order":"N-131","sent_at":"2026-06-01","file":"N-131.xlsx","format":"XLSX"}
+}
