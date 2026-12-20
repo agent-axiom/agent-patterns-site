@@ -967,7 +967,7 @@
   <a href="#recalculation-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Results across all six pairs
+        Comparing revisions across three sets
       
     </span>
   </a>
@@ -1726,7 +1726,7 @@
   <a href="#recalculation-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Results across all six pairs
+        Comparing revisions across three sets
       
     </span>
   </a>
@@ -1930,52 +1930,15 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 </ul>
 <p>Initial errors equal fixed plus missed, and final errors equal missed plus introduced. The program checks both identities. The explanation's label applies to the recorded text. Revised wording needs a fresh assessment. A synonym alone does not count as an error.</p>
 <h2 id="_5">Run and inspect the results</h2>
-<p><a href="experiment.zip">Download the experiment</a>, unpack it, and run these commands from its directory.</p>
+<p><a href="experiment.zip">Download the chapter archive</a> once and unpack it. Run all commands from that folder with Python 3.10 or later. Replaying the examples uses recorded responses and the standard library. No network or keys are needed.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 </code></pre></div>
-<p>Use Python 3.10 or later. No third-party libraries, API keys, or network access are required. The first command prints a comparison, the second gives detailed JSON, and the third checks calculation and parsing edge cases. You can read the <a href="experiment.py">complete code</a> before running it.</p>
-<table>
-<thead>
-<tr>
-<th>Mode</th>
-<th style="text-align: right;">Fully correct summaries</th>
-<th style="text-align: right;">Fixed</th>
-<th style="text-align: right;">Missed</th>
-<th style="text-align: right;">Introduced</th>
-<th style="text-align: right;">Errors after processing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Original drafts</td>
-<td style="text-align: right;">2 of 6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7</td>
-</tr>
-<tr>
-<td>Recalculation in code</td>
-<td style="text-align: right;">5 of 6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr>
-<td>Codex, one recorded response covering six drafts</td>
-<td style="text-align: right;">6 of 6</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-</tbody>
-</table>
+<p>The <a href="experiment.py">first script</a> prints the comparison. Use <code>--json</code> for details and <code>--check</code> to test calculations and parsing. Later scripts take <code>--case</code> to select a case. Edit copies of the fixtures for the <code>--dataset</code> exercises.</p>
+<p>In A–F, two drafts started out correct. Recalculation brought the count to five. In D, recalculation left the packaging claim untouched. The editor explained that the figures could not establish a cause. See the <a href="#recalculation-results">comparison across all three sets</a> for the error counts.</p>
 <p>The Codex response was recorded on December 3, 2026. A separate assistant received the six inputs in a single message without the manuscript context, tools, annotations, or follow-up calls. The <a href="codex-prompt.txt">prompt</a> and <a href="codex-response.json">response</a> are preserved. The run record does not specify the model version or generation settings.</p>
-<p>The local command <strong>recomputes the score of the recorded response</strong>. It needs no new generation. That one response fixed all seven errors. Six teaching cases cannot establish the editor's reliability on production data.</p>
+<p>The response fixed all seven errors. Six teaching cases cannot establish reliability on production data.</p>
 <p>In F the assistant explained that “The return rate stayed the same because both orders and returns doubled.” The table supports this arithmetic explanation. The annotation marks it correct even though it differs from the original sentence.</p>
 <h2 id="_6">Can checking make an answer worse?</h2>
 <p>That did not happen in the recorded run. To check whether the evaluator would catch it, we prepared <a href="editorial_revisions.json">control revisions</a>. They form a separate <code>control</code> branch with intentional mistakes. These texts demonstrate the mechanism and test the grading. <strong>They are authored controls, not model results.</strong></p>
@@ -2055,7 +2018,6 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--check
 </code></pre></div>
 <p><code>change</code> is the overall rate change. The categories exhaust the summary. If <code>packaging_pp</code> equals that change, the other category contributes zero. Even if packaging explains part of the increase, the word “all” calls for correction unless it explains all of it. Exact fractions are compared and only the displayed values are rounded. The example verifies one predetermined claim. For arbitrary text, first decide exactly which claim to check and which data could support it.</p>
 <h3 id="run-explanation-check">Reproduce the three decisions</h3>
-<p><a href="experiment.zip">Download the chapter archive</a>, unpack it in a separate directory, and run these commands there. Use Python 3.10 or later. No network or API keys are needed.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py
 python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S3<span class="w"> </span>--json
 </code></pre></div>
@@ -2139,13 +2101,7 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <h3 id="revision-scope">Who can change the verified figures?</h3>
 <p>Give both branches the same recalculated summary and sources. The four numerical statements are correct: rates of 2% and 4%, a two-point difference, and a 100% relative increase. The editor's job is to bring the explanation in line with the evidence.</p>
 <p><strong>Full revision.</strong> The editor returns complete replacement text and a source list. The program checks that the teaching template can parse the text and that all referenced source IDs exist. The replacement can rephrase the calculations and alter the figures. If it confuses the rate difference with the relative increase, the format check alone will accept that error.</p>
-<p><strong>Explanation-only revision.</strong> The editor returns the final explanation and the source list. The four numerical fields are outside the edit's scope. R1 uses the following patch, with the original Russian wording retained in the runnable data.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"explanation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Весь рост доли возвратов пришёлся на категорию «повреждение упаковки»."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"registry-s2"</span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>The <a href="compare_revisions.py">script</a> validates the patch fields, keeps the numeric prefix from the verified draft, and substitutes the new explanation.</p>
+<p><strong>Explanation-only revision.</strong> The <a href="compare_revisions.py">script</a> accepts only <code>explanation</code> and <code>source_ids</code>. It removes the original explanation and appends its replacement. Notice where <code>numeric_prefix</code> comes from.</p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edit</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">edit</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"explanation"</span><span class="p">,</span> <span class="s2">"source_ids"</span><span class="p">}:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Разрешена только замена объяснения и списка источников."</span><span class="p">)</span>
 <span class="n">explanation</span> <span class="o">=</span> <span class="n">edit</span><span class="p">[</span><span class="s2">"explanation"</span><span class="p">]</span>
@@ -2162,48 +2118,12 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <p>First apply patches from the <a href="revision_cases.json">case set</a>. The program then loads the <a href="revision_annotations.json">author annotations</a>. The evaluator checks the four figures, preservation of the supported packaging contribution, and any unsupported attribution of responsibility to the supplier. It compares the specific prepared phrases with their annotations. New wording requires another assessment.</p>
 <p>This gives the same three counts as earlier. Removing the accusation fixes an error. Leaving it after revision misses an error. Altering a number or losing a supported claim introduces an error. “All risky statements were removed” tells only part of the story. What remains in the summary matters too.</p>
 <h3 id="run-revision-comparison">Reproduce the two-policy comparison</h3>
-<p><a href="experiment.zip">Download the chapter archive</a>, unpack it in a separate directory, and run the commands there. Use Python 3.10 or later. We wrote both replies for each revision in advance. The program applies them and checks the result against the reference. It makes no model calls or network requests.</p>
+<p>We wrote both edits for each case by hand. Predict where limiting the scope will help and where it might block a correction.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py
 python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--json
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Case</th>
-<th>Full revision</th>
-<th>Explanation only</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>R1</td>
-<td>Removes the accusation and changes +100% to +2%.</td>
-<td>Removes the accusation and preserves the numbers.</td>
-</tr>
-<tr>
-<td>R2</td>
-<td>Correctly rephrases the packaging contribution.</td>
-<td>Uses the same correct rephrasing.</td>
-</tr>
-<tr>
-<td>R3</td>
-<td>Cites both sources and retains the accusation.</td>
-<td>The patch applies, but the accusation remains.</td>
-</tr>
-<tr>
-<td>R4</td>
-<td>Removes the accusation and preserves the numbers.</td>
-<td>An extra field causes rejection. The accusation remains in the draft.</td>
-</tr>
-<tr>
-<td>R5</td>
-<td>Removes the accusation and the supported contribution.</td>
-<td>Also loses the supported fact.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>R1 and R4</strong> show two effects of the scope rule. In R1 both branches remove the unsupported conclusion, but only full revision can replace the verified relative increase field. In R4 the right explanation arrives together with an extra <code>relative</code> field. The limited branch rejects it. The old explanation error remains, which the report records.</p>
-<p><strong>R3 and R5</strong> check the meaning. In R3 both source IDs exist, but the documents still do not tie the supplier to the damage. In R5 a cautious explanation loses a fact we already knew. In both cases the scope rule protects the numbers, and the explanation still needs a separate check.</p>
+<p>In <strong>R1</strong> both edits remove the accusation, but full revision also changes +100% to +2%. In <strong>R4</strong> full revision succeeds. The scoped edit includes an extra <code>relative</code> field alongside a correct explanation. The program rejects the entire patch, leaving the accusation in place.</p>
+<p>In <strong>R2</strong> both edits preserve the finding about packaging. In <strong>R3</strong> both cite two real documents and still blame the supplier without evidence. In <strong>R5</strong> both remove the supported finding along with the accusation. The evaluator counts one fix and one new error.</p>
 <h3 id="revision-source-exercise">The source opens. Does it support the claim?</h3>
 <p>Take the correct R1 patch. What happens if you cite the supplier change record in place of the return log? Predict whether the program will apply the patch and what the evaluator will find.</p>
 <p>Copy <code>revision_cases.json</code> to <code>my_revision_cases.json</code>. In R1, replace <code>source_ids</code> in the <code>scoped</code> object with <code>["supplier-change"]</code>. Keep the wording and numerical fields unchanged.</p>
@@ -2268,50 +2188,14 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <span class="n">missed</span> <span class="o">=</span> <span class="n">before</span> <span class="o">&amp;</span> <span class="n">after</span>      <span class="c1"># The error remained</span>
 <span class="n">introduced</span> <span class="o">=</span> <span class="n">after</span> <span class="o">-</span> <span class="n">before</span>  <span class="c1"># The edit added an error</span>
 </code></pre></div>
-<p><a href="experiment.zip">Download the chapter archive</a> and unpack it in a separate directory. Run these commands from that directory with Python 3.10 or later. The script applies the recorded replies and recomputes the scores offline.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paired_revisions.py
 python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--json
 </code></pre></div>
-<p>The JSON report includes each branch's <code>applied</code> flag, final <code>response</code>, three error lists, and the assessment rationale. The <a href="paired_records.json">run log</a> contains the raw replies and CLI telemetry. The experiment retains the original Russian inputs and outputs in both editions. To collect fresh replies with a configured Codex CLI, run <code>python3 record_paired.py &gt; new_run.json</code> using the <a href="record_paired.py">recording script</a>. New wording and citations need a fresh assessment.</p>
+<p>Compare the <code>applied</code> flag, final <code>response</code> and three error lists with the <a href="paired_records.json">raw replies and CLI telemetry</a> and the assessment rationale.</p>
 <h3 id="paired-results">Results across all six pairs</h3>
-<table>
-<thead>
-<tr>
-<th>Revision scope</th>
-<th style="text-align: right;">Calls</th>
-<th style="text-align: right;">Applied</th>
-<th style="text-align: right;">Error-free answers</th>
-<th style="text-align: right;">Fixed</th>
-<th style="text-align: right;">Missed</th>
-<th style="text-align: right;">Introduced</th>
-<th style="text-align: right;">Output tokens reported by the CLI</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Full summary</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">642</td>
-</tr>
-<tr>
-<td>Explanation and sources</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">431</td>
-</tr>
-</tbody>
-</table>
+<p>Both M rows in the <a href="#recalculation-results">comparison table</a> show six correct summaries. Look at the decisions behind the scores.</p>
 <p>In M3 both edits cite <code>reasons-approved</code> and attribute the increase to picking errors. The two exports give the same overall rates, so a check of the calculations alone would miss the error. In M4 both edits keep the observations about the two inspected returns and withdraw the claim about all of them. The explanation ends where the evidence runs out.</p>
-<p>Full revision preserved the checked fields in all six attempts. Explanation-only revision preserves them by contract. Both handled the evidence correctly in this batch, and explanation-only revision returned fewer output tokens. Six drafts and one attempt per policy tell us how those particular replies behaved. Estimating how often edits corrupt figures requires new pairs and repeated trials. Input token counts and cache hit rates varied. This run measures output tokens and leaves the cost of each invocation undetermined.</p>
+<p>Full revision preserved the verified fields on all six attempts. The scoped editor preserves them by construction.</p>
 <h3 id="paired-exercise">Exercise. How many errors survive a cautious edit?</h3>
 <p>Imagine the M3 editor kept the figures and wrote, “The preliminary export attributed the whole increase to items failing to match their descriptions. That export was withdrawn, so we cannot determine the reasons from it.” It cites <code>reasons-preliminary</code>. Which original error is fixed, and which one remains? Grade the hypothetical edit first. Then run M3 to see what the model did.</p>
 <details>
@@ -2374,7 +2258,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </code></pre></div>
 <p>The <code>arithmetic_correction</code> function preserves the old explanation and replaces the numeric prefix. It calculates the rates, the difference, and the relative change from exact fractions, rounding to two decimal places for display. If the explanation contains its own figures, such as “10 additional returns,” the numeric prefix does not cover them. Those claims still need to be read and checked against the source.</p>
 <h3 id="recalculation-exercise">Run the example and check N3</h3>
-<p><a href="experiment.zip">Download the archive</a> and unpack it in a separate directory. Before running the example, decide what you would change in N3. Returns went from 12 on 360 orders to 18 on 480 orders. What is the relative change from the exact rates? How much of the explanation about labeling defects can you keep if the log covers two of eight pickup points?</p>
+<p>Before running the example, decide what you would change in N3. Returns went from 12 on 360 orders to 18 on 480 orders. What is the relative change from the exact rates? How much of the explanation about labeling defects can you keep if the log covers two of eight pickup points?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>recalculation.py<span class="w"> </span>--case<span class="w"> </span>N3<span class="w"> </span>--json
 </code></pre></div>
 <p>Compare <code>draft</code>, <code>after_recalculation.response</code>, and the two entries in <code>results</code>. Within <code>fixed</code>, <code>missed</code>, and <code>introduced</code>, error IDs for the calculated fields start with <code>number:</code>. Check the calculation against the original counts and check the explanation against the log.</p>
@@ -2382,47 +2266,79 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <summary>Answer. Rounding and the limits of the log</summary>
 <p>The ratio of the exact rates is (18/480) / (12/360) = 1.125. The relative change is +12.5%. The first rate displays as 3.33% after rounding. Using that displayed value as the denominator yields about +12.61%. You can retain the three confirmed labeling-related returns and cite the log covering two pickup points. The log cannot establish the cause of the increase across the network.</p>
 </details>
-<h3 id="recalculation-results">Results across all six pairs</h3>
-<p>Run <code>python3 recalculation.py</code> in the same directory. The offline replay needs Python 3.10 or later. The script applies the <a href="recalculation_records.json">recorded model replies</a> and checks the figures against the <a href="recalculation_reference.json">reference</a> frozen before the calls. The explanations were <a href="recalculation_review.json">assessed against their sources</a> with branch labels hidden. The program also checks the citation to the register containing the overall counts. All three results are scored against the errors in the same original draft.</p>
-<p>The original drafts contain eight numerical errors and eight errors in the explanations. Each error column shows three counts in the order “fixed / missed / introduced.”</p>
+<h3 id="recalculation-results">Comparing revisions across three sets</h3>
+<p>Run <code>python3 recalculation.py</code>. For N, the program checks <a href="recalculation_records.json">recorded replies</a> against a <a href="recalculation_reference.json">reference</a> frozen before the calls and verifies the citation for the register totals. The <a href="recalculation_review.json">review of explanations and citations</a> hid the branch labels.</p>
+<p>Choose a set first. In A–F a single response covers six drafts. In M the numbers are already correct. In N they need fixing. Compare methods within a set. “Correct” counts error-free summaries out of six. Read the error counts as <strong>fixed / missed / introduced</strong> relative to the original drafts.</p>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th style="text-align: right;">Figures</th>
-<th style="text-align: right;">Explanation and citations</th>
-<th style="text-align: right;">Error-free drafts</th>
-<th style="text-align: right;">Output tokens</th>
+<th>Set and method</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Errors</th>
+<th style="text-align: right;">Tokens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>After recalculation alone</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">0 / 8 / 0</td>
-<td style="text-align: right;">0 of 6</td>
+<td>A–F · Original drafts</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">0 / 7 / 0</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td>After full revision</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">6 of 6</td>
+<td>A–F · Recalculation</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">6 / 1 / 0</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>A–F · Codex, one response for six drafts</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">7 / 0 / 0</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>A–F · Handwritten control with errors</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">6 / 1 / 2</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>M · Full revision</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">6 / 0 / 0</td>
+<td style="text-align: right;">642</td>
+</tr>
+<tr>
+<td>M · Explanation and citations only</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">6 / 0 / 0</td>
+<td style="text-align: right;">431</td>
+</tr>
+<tr>
+<td>N · Recalculation alone</td>
+<td style="text-align: right;">0/6</td>
+<td style="text-align: right;">8 / 8 / 0</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>N · Full revision</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">16 / 0 / 0</td>
 <td style="text-align: right;">825</td>
 </tr>
 <tr>
-<td>After recalculation and scoped revision</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">6 of 6</td>
+<td>N · Recalculation and scoped edit</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">16 / 0 / 0</td>
 <td style="text-align: right;">667</td>
 </tr>
 </tbody>
 </table>
-<p>Both branches applied all six replies. Full revision fixed the figures and the explanations. In the scoped branch, all eight numerical errors disappeared before the model call, and the reply changed the explanation score. Keeping the two checks separate makes it possible to see which step did the work, even when the report is delivered as one piece of text.</p>
+<p>How could eight fixes yield zero correct summaries? In N, code fixed all eight numerical errors. Every draft still had a flawed explanation, with eight errors across the six drafts. In the last row, code had already fixed half the errors before the model saw the text.</p>
 <p>In N6 both revisions distinguished the rise from 7 to 17 tags from the rise from 6 to 13 distinct tagged returns. The scoped edit explicitly said that one return could have both tags. In the full edit this follows from the reported counts, since there are more tags than tagged returns. The reference gives both replies credit for the distinction, even though one spells it out.</p>
-<p>The scoped branch reported fewer output tokens. With one attempt per draft, the results describe this recorded run. The scoped workflow's guarantee comes from code that preserves the recomputed fields. It depends on the accuracy of the raw counts. The explanation still depends on the evidence and how the editor uses it.</p>
-<p>With Codex CLI configured, you can collect a new run with <code>python3 recalculation.py --record &gt; new_run.json</code>. New replies need their own review of explanations and citations. The archived run reproduces this exact count offline. Both editions use the same Russian source data and replies.</p>
+<p>Each model branch in M and N made one call per draft and applied all six replies. Tokens are the total output tokens for those six calls. A dash means no comparable measurement. Input lengths and cache hits varied. These totals cannot establish cost or predict reliability on new drafts.</p>
+<p>Both editions use the same Russian inputs and replies. To collect new replies with a configured Codex CLI, run <a href="record_paired.py"><code>python3 record_paired.py &gt; new_paired.json</code></a> for M or <code>python3 recalculation.py --record &gt; new_recalculation.json</code> for N. Review the new explanations and citations separately.</p>
 <h2 id="reconcile-before-recalculation">When to postpone the recalculation</h2>
 <p>In N1–N6, the program received counts that had already been checked against the register. Now suppose the register lists 20 returns but omits the order count. The summary lists 400 orders. We can plug in 400 and calculate a rate, or we can verify which orders and which snapshot that row represents. The same choice arises when the register and the summary disagree.</p>
 <p>We compare two policies. Both start with the <a href="reconciliation_cases.json">same initial data</a> and use the formulas from earlier in the chapter. In this example the sources describe the same metric, order months, and completed observation windows. We compare order and return counts separately for each month. Even equal rates, such as 1 in 100 and 2 in 200, can come from different underlying totals.</p>
@@ -2465,7 +2381,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </tbody>
 </table>
 <h3 id="reconciliation-exercise">Exercise. Where should V4 stop?</h3>
-<p>Look at V4. What rate would you get from the register? What rate would you get from the summary? Identify the field you need to check and decide whether the reader can accept the register figure now. Then <a href="experiment.zip">download the chapter archive</a>, unpack it in a separate directory, and run the example with Python 3.10 or later.</p>
+<p>Look at V4. What rate would you get from the register? What rate would you get from the summary? Identify the field you need to check and decide whether the reader can accept the register figure now.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--json
 python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--after-check<span class="w"> </span>--json
 </code></pre></div>
@@ -2475,34 +2391,7 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <p>18 out of 600 is 3%. 18 out of 500 is 3.6%. The disputed denominator is the second month's order count. Before reconciliation, 3% is a provisional estimate with the reason <code>prefer_register</code>. The period closing log then confirms 600 orders. The summary was missing the final batch of 100. On the new data, both policies return 3% with status <code>verified</code>.</p>
 </details>
 <h3 id="reconciliation-results">Compare both policies across all cases</h3>
-<p>Run <code>python3 reconcile_counts.py</code> to compare the policies on the initial data. With <code>--after-check</code>, the script applies the same checks to the new snapshots. The example runs offline and makes no model calls.</p>
-<table>
-<thead>
-<tr>
-<th>Policy</th>
-<th style="text-align: right;">Verified before reconciliation</th>
-<th style="text-align: right;">Provisional estimates</th>
-<th style="text-align: right;">Stops</th>
-<th style="text-align: right;">Verified after reconciliation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Recalculate under an assumption</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr>
-<td>Stop for reconciliation</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">6</td>
-</tr>
-</tbody>
-</table>
+<p>Run <code>python3 reconcile_counts.py</code> and then add <code>--after-check</code>. Both policies verify V5 and V6 immediately. On the other four cases one policy returns estimates and the other stops. After reconciliation both verify all six results.</p>
 <p>The evaluator compares the displayed figures with the <a href="reconciliation_reference.json">reference</a> after the policy has made its decision. V1 and V3 produce wrong estimates. In V1, the review finds 500 orders, changing the second month's rate from 5% to 4%. In V3, the register had five duplicate return entries. The estimates in V2 and V4 match the figures confirmed later. Their initial status remains <code>provisional</code>. The match is visible in hindsight.</p>
 <p>V6 passes without assumptions. Zero returns on 250 orders gives an initial rate of 0%. We can report an increase of 2 percentage points, and the relative change is undefined. The JSON expresses this as <code>"relative": null</code> inside <code>figures</code>. A stop sets the whole <code>figures</code> field to <code>null</code>. The next step can distinguish a missing report from a report with one undefined statistic.</p>
 <p>Keep those outcomes distinct in the report itself. A provisional estimate can show how sensitive a conclusion is to a disputed denominator. To use the rate in the summary, trace the count to evidence the reader can check, such as a log that identifies the unique orders in the relevant month.</p>
@@ -2549,7 +2438,7 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <li>Decide what to do with the North line. Which field and records need checking? Can the overall summary proceed while you wait for that check?</li>
 </ol>
 <h3 id="run-chapter-exercise">Run your decisions</h3>
-<p><a href="experiment.zip">Download the archive</a> and unpack it in a separate directory. Run the command with Python 3.10 or later, replacing <code>FIGURES</code>, <code>EXPLANATION</code>, and <code>NORTH</code> with your choices from the table.</p>
+<p>Replace <code>FIGURES</code>, <code>EXPLANATION</code> and <code>NORTH</code> with your choices from the table.</p>
 <table>
 <thead>
 <tr>
