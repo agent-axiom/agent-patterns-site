@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event log for ticket ОБ-73</title>
+  <link rel="stylesheet" href="journal.css">
+  <script type="module" src="journal.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#ticket-journal">← Chapter 13</a>
+    <a href="experiment.zip">Python example ↓</a></nav>
+  <h1>Event log for ticket ОБ-73</h1>
+  <p>The customer disputes a second charge for carrying goods upstairs on invoice Б-204. A specialist checks the charge. Only support can file an adjustment request.</p>
+  <div class="controls">
+    <label>Case
+      <select id="scenario" disabled>
+        <option>H20</option><option>H18</option><option>H21</option><option>H22</option>
+      </select>
+    </label>
+    <button type="button" id="start" disabled>Start over</button>
+    <button type="button" id="previous" disabled>← Back</button>
+  </div>
+  <div id="current" aria-live="polite"></div>
+  <div class="controls">
+    <button id="reveal" disabled>Check decision</button>
+    <button id="next" disabled>Next →</button>
+  </div>
+  <noscript>Enable JavaScript or download the archive.</noscript>
+  <h2>Evidence so far</h2>
+  <ol id="log"></ol>
+</main>
+</body>
+</html>

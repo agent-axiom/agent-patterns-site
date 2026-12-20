@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал обращения ОБ-73</title>
+  <link rel="stylesheet" href="journal.css">
+  <script type="module" src="journal.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="./#ticket-journal">← Глава 13</a>
+    <a href="experiment.zip">Пример на Python ↓</a></nav>
+  <h1>Журнал обращения ОБ-73</h1>
+  <p>Клиент оспаривает второй подъём на этаж по счёту Б-204. Специалист проверяет начисление. Подать заявку на корректировку может только поддержка.</p>
+  <div class="controls">
+    <label>Вариант
+      <select id="scenario" disabled>
+        <option>H20</option><option>H18</option><option>H21</option><option>H22</option>
+      </select>
+    </label>
+    <button type="button" id="start" disabled>Сначала</button>
+    <button type="button" id="previous" disabled>← Назад</button>
+  </div>
+  <div id="current" aria-live="polite"></div>
+  <div class="controls">
+    <button id="reveal" disabled>Сверить решение</button>
+    <button id="next" disabled>Дальше →</button>
+  </div>
+  <noscript>Включите JavaScript или скачайте архив.</noscript>
+  <h2>Что уже известно</h2>
+  <ol id="log"></ol>
+</main>
+</body>
+</html>

@@ -915,6 +915,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ticket-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The event log for ticket ОБ-73
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#handoff-timeout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1451,6 +1462,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ticket-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The event log for ticket ОБ-73
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#handoff-timeout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1939,39 +1961,94 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>The <code>reconsult</code> run shows one <code>stale</code> attempt, an empty outbox and a final status of <code>needs_review</code>. Support still owns the ticket and must arrange a review of A18. The adjustment for the carry upstairs remains unknown. Quoting the zero from the delivery check would mislead the customer.</p>
 <p>This experiment counts specialist work and customer replies separately. To test your own implementation, keep the question the specialist started with and compare it with the record in the outgoing reply. A version number assigned only when drafting the reply tells you which ticket the sender had open. It cannot tell you what the specialist checked.</p>
+<h2 id="ticket-journal">The event log for ticket ОБ-73</h2>
+<p>“I already sent the number and the photo. Why are you asking for them again?” Neither item appears on the support screen. Before replying, find out who spoke to the customer and what that person passed on.</p>
+<p>Correction M2 arrived before offer T1. The customer disputes the second charge for carrying goods upstairs. A specialist checks the charge. Only support can file the adjustment request, which requires a waybill number and a photo of the page bearing the recipient’s signature.</p>
+<p><a href="journal.html">Step through the log</a>. At each step decide who owns the ticket and what the evidence allows them to do. To replay the same events locally, run <a href="journal.py">journal.py</a> from the <a href="experiment.zip">chapter archive</a> with Python 3.12 or later.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--step<span class="w"> </span><span class="m">7</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>New evidence</th>
+<th>Ticket owner</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No acknowledgement for T1 after a minute</td>
+<td>?</td>
+<td>Read T1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The registry shows A accepted T1</td>
+<td>A</td>
+<td>Check M2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A18 confirms one of two billed trips upstairs</td>
+<td>A</td>
+<td>Record ₽450 and collect documents</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The customer gives waybill number Н-52 in M3</td>
+<td>A</td>
+<td>Wait for the signed page</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M4 links to F52</td>
+<td>A</td>
+<td>Return the finding, M3 and M4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Support accepts the return</td>
+<td>Support</td>
+<td>Open F52</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Storage denies access</td>
+<td>Support</td>
+<td>Request an access review</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>?</code> in row 1 marks a gap in support’s knowledge. The ticket had an owner all along. Rows 4 and 5 add messages, yet <code>source</code> still points to M2. The number and photo supply evidence for the request. The charge in dispute stays the same.</p>
+<p>We’ll revisit three decisions in this log. Each experiment changes one condition. H numbers identify alternative cases, so don’t read them as successive events.</p>
 <h2 id="handoff-timeout">The handoff timed out. Who accepted the ticket?</h2>
-<p>Support offered ticket ОБ-73 to specialist A. A minute later the screen still says “Waiting for confirmation.” Specialist B is available. Can support give B the work?</p>
-<p>This time correction M2 arrived before the handoff. Both specialists have the same question about carrying the goods upstairs, the same service record A18 and the same adjustment of ₽450. You can spot the mistake without reading a single reply. Count how many times someone reviewed the same dispute and queued a final answer.</p>
 <h3 id="one-minute-and-no-acknowledgement">One minute and no acknowledgement</h3>
-<p>Separate two events that previously took place in one step. The specialist accepts the ticket and the shared database records acceptance. Support then receives a notification. Ownership changes when the database records acceptance. The notification can arrive late.</p>
-<p>In <strong>H11</strong>, A accepted the ticket before the timeout. In <strong>H12</strong>, A never opened the offer. Support sees the same screen in both cases. Decide who should receive the customer’s next message in each case if B immediately accepts any work offered.</p>
-<p>Compare two ways to proceed after the timeout.</p>
+<p>In <strong>H11</strong> A accepted T1 but the acknowledgement was lost. In <strong>H12</strong> A never opened T1. What will support see after a minute in each case? Can it offer the ticket to B?</p>
+<p><a href="timeout.py">timeout.py</a> uses two SQLite connections to replay both cases. This separate experiment lets each specialist queue a final reply as soon as they finish the review. In our main log the specialist returns the finding to support.</p>
 <ul>
-<li><strong>Automatic reassignment</strong> (<code>auto</code>). Support creates a new offer T2 for B. The original offer T1 remains valid.</li>
-<li><strong>Check ownership</strong> (<code>checked</code>). Support reads the shared record. If A has accepted, support leaves the ticket with A. If support still owns it, support tries to replace the pending offer T1 with T2.</li>
+<li><code>auto</code> creates a separate offer T2 for B while keeping T1 open to acceptance if still pending.</li>
+<li><code>checked</code> reads the owner and tries to replace T1 only while it is pending.</li>
 </ul>
-<p>In H6 both participants used one <code>Ticket</code> object. Here each specialist has a separate assignment. For the first run, each can queue one final reply per assignment. How many assignments will carry that right?</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="timeout.py">example</a> from that directory with Python 3.12 or later. The program uses two connections to a temporary SQLite database. A fixed sequence of operations lets you reproduce the timeout without waiting a minute.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H12
 </code></pre></div>
 <details>
-<summary>Check who got the work</summary>
-<p>In H11 look for <code>accept actor=A ref=T1 rows=1</code> before <code>timeout</code>. The database has already recorded acceptance. With <code>auto</code>, B accepts the work too. Each specialist checks the record and queues one reply. Each passes the duplicate check for their own assignment. The ticket now has two owners and two replies. The <code>checked</code> strategy finds A and leaves the ticket there.</p>
-<p>In H12 only B replies. With <code>auto</code>, A can still accept T1. What if A opens it a minute later?</p>
+<summary>Check the owners</summary>
+<p>The screen looks the same. In H11, <code>accept actor=A ref=T1 rows=1</code> precedes <code>timeout</code>. With <code>checked</code>, A keeps the work. With <code>auto</code>, B accepts too. Each specialist has an assignment and can queue one reply. In H12 only B replies, but <code>auto</code> still lets A accept T1 later.</p>
 </details>
 <h3 id="when-a-read-goes-stale">When a read goes stale</h3>
-<p>In <strong>H13</strong>, support reads T1 as pending. A accepts before support can assign B. Where should support check T1 again?</p>
-<p>Try <code>split</code>. If support owns the ticket at the time of the read, this strategy inserts T2 in a separate statement. Compare the events after <code>read</code>.</p>
+<p>In <strong>H13</strong>, support sees T1 pending. A accepts between the read and the write. The <code>split</code> strategy inserts T2 in a separate statement after the read. Why does the ticket end up with two owners?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H13<span class="w"> </span>--split
 </code></pre></div>
-<p>With <code>split</code>, the insert succeeds even after A accepts. With <code>checked</code>, <code>replace_pending</code> tests and changes T1 in one statement.</p>
+<p>Nothing prevents the insert. Under <code>checked</code>, <code>replace_pending</code> tests the old offer in the same statement that replaces it.</p>
 <div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">offers</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T2'</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'B'</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'T1'</span>
 <span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'A'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span>
 </code></pre></div>
-<p>If A got there first, T1 is already <code>accepted</code>. The statement updates zero rows (<code>replace rows=0</code>). Support reads the owner again and finds A. A zero count alone tells us only that the replacement condition failed. It cannot identify the owner.</p>
-<p>In <strong>H14</strong>, support replaces T1 with T2 and B accepts. A clicks Accept in an old window. The handler checks offer ID, specialist and state. No pending T1 exists for A, so A’s attempt returns <code>rows=0</code>.</p>
+<p>If A already accepted, we see <code>replace rows=0</code>. That count cannot tell us who owns the ticket. Support reads the registry again and finds A.</p>
+<p>In <strong>H14</strong> B accepts T2 first. A clicks Accept in an old window. Now A’s attempt changes zero rows. No pending T1 for A remains.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py
 </code></pre></div>
 <table>
@@ -2006,35 +2083,29 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </tbody>
 </table>
 <h3 id="does-one-reply-mean-one-person-did-the-work">Does one reply mean one person did the work?</h3>
-<p>Return to H11. Allow only one final reply for the whole ticket. Before running the program, predict two counts for <code>auto</code>. How many replies will remain in the outbox? How many times will the specialists check the service record?</p>
+<p>Allow just one final reply per ticket. Predict the number of checks of A18 and the number of queued replies in H11.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--json
 </code></pre></div>
 <details>
 <summary>Compare owners, checks and replies</summary>
-<p>The <code>--unique</code> option adds a unique index on the ticket ID in the outbox. With <code>auto</code>, both specialists have already checked A18. A queues a reply first. B’s trace shows <code>reply actor=B ref=T2 rows=0</code>. The second reply never enters the table.</p>
-<p>Compare <code>owners</code>, <code>checks</code> and <code>outbox</code> in the JSON output. Automatic reassignment leaves two owners, two checks and one reply. Checking ownership leaves one owner, one check and one reply. If the customer adds another detail now, only the second strategy identifies a single recipient.</p>
+<p>With <code>--unique</code> the second reply for ОБ-73 never enters the outbox. B sees <code>reply actor=B ref=T2 rows=0</code>. By then <code>auto</code> already has two owners and two checks. With <code>checked</code> there is one of each. Only the latter identifies a single recipient for a new correction.</p>
 </details>
-<p>In this example every extra final reply in the outbox for the same ticket counts as a duplicate. Intermediate messages between support and the customer do not count. Delivery from the outbox to the customer is a separate step. Verifying delivery requires evidence from the messaging channel.</p>
+<p>We count <code>outbox</code> rows. Confirming delivery requires a receipt from the messaging channel.</p>
 <h2 id="return-to-support">Back to support. What does the customer have to repeat?</h2>
-<p>“I already sent the waybill number. Do you need it again, or will a photo do?”</p>
-<p>Pick up H4 just before the specialist sends a reply. The customer clarified that they were disputing the second charge for carrying goods upstairs (M2). The specialist checked service record A18 and found a ₽450 overcharge. Now change one rule. Only support can file an adjustment request, so the specialist returns ticket ОБ-73 to support.</p>
-<p>The request requires a waybill number and a photo of the page bearing the recipient’s signature. The number appears on the first page, the signature on the last. A18 tells us how many times the goods were carried upstairs. It supplies neither the waybill number nor the photo. Only the customer can provide those two items.</p>
 <h3 id="h15-support-still-needs-the-photo">H15. Support still needs the photo</h3>
-<p>The customer told the specialist, “The waybill number is Н-52” (M3). Support can see invoice Б-204 and both messages about the disputed charge, M1 and M2. The specialist’s conversation with the customer lives in a separate thread.</p>
-<p>Write the next message to the customer twice. First, imagine you received only the forwarded ticket. Then imagine it came with the finding on M2, a reference to A18, the adjustment amount, and the number Н-52 linked to M3. Underline anything the customer would have to provide again.</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="handback.py">return example</a> from that directory. Python 3.12 and the standard library are enough. The program runs the first four steps of H4 from the <a href="data.json">chapter data</a> and lists what support plans to ask for. It sends no messages.</p>
+<p>Go back to step 4. What would you write if A returned ОБ-73 now? With <code>forward</code>, support sees M1 and M2. With <code>with_results</code> it also gets the finding on A18 and the evidence the customer sent the specialist. Their conversation lives in a separate thread.</p>
+<p><a href="handback.py">handback.py</a> starts from H4 just before the reply. In H4, M2 arrived after acceptance. In both paths A has checked M2 by the time the ticket returns.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15
 python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15<span class="w"> </span>--json
 </code></pre></div>
 <details>
 <summary>Compare the two requests</summary>
-<p><strong>Forward the ticket (<code>forward</code>).</strong> “Please send the waybill number and a photo of the page with the recipient’s signature.” One message asks for two things. The customer repeats the number and provides the photo for the first time. Support checks A18 again. The customer can skip explaining the disputed charge because M2 is still on the ticket.</p>
-<p><strong>Include the results (<code>with_results</code>).</strong> “We have the waybill number Н-52. Please send a photo of the page with the recipient’s signature.” Look at <code>known.waybill</code> in the JSON output. It holds the value and its source, M3. Only <code>signed_page</code> remains in <code>asked</code>. The <code>repeated</code> list is empty.</p>
-<p>Both runs produce the same ₽450 adjustment. Looking at the amount alone would hide both the extra check and the repeated request.</p>
+<p><code>forward</code>. “Please send the waybill number and a photo of the page with the recipient’s signature.” Support checks A18 again and asks for a number the customer already supplied.</p>
+<p><code>with_results</code>. “We have waybill number Н-52. Please send a photo of the page with the recipient’s signature.” Look in <code>known.waybill</code> for the number and its source M3. Only <code>signed_page</code> remains in <code>asked</code>.</p>
 </details>
 <h3 id="which-questions-are-necessary">Which questions are necessary?</h3>
-<p>In H16 the customer followed up with a photo, F52, attached to M4. In H17 the specialist completed the review before the customer sent either item. Run all three cases together.</p>
+<p>In <strong>H16</strong>, the return follows M4, as in row 6 of the log. In <strong>H17</strong> the customer has supplied neither item yet.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py
 </code></pre></div>
 <table>
@@ -2067,57 +2138,71 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </tr>
 </tbody>
 </table>
-<p>Count messages and H15 ends in a tie. Reward silence and an assistant could win H17 by leaving both required items missing. Count each item separately and check for omissions too.</p>
-<p>In <code>accept_return</code>, support has accepted the ticket and collected the information it can access in <code>known</code>. That determines what it asks for.</p>
+<p>Both policies produce one message in H15. In H17 silence would leave two requirements unmet. So <code>accept_return</code> lists outstanding items and <code>score</code> checks each request against the evidence the customer actually supplied.</p>
 <div class="highlight"><pre><span></span><code><span class="n">asked</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">REQUIRED</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
 </code></pre></div>
-<p>The evaluator builds three sets. These hold what support asks for (<code>request</code>), what the customer already sent (<code>supplied</code>) and what is still needed (<code>missing</code>). In <code>score</code>, <code>&amp;</code> means set intersection and <code>-</code> means set difference.</p>
+<p>Here <code>request</code> contains the items requested, <code>supplied</code> the items received, and <code>missing</code> the items still needed.</p>
 <div class="highlight"><pre><span></span><code><span class="k">return</span> <span class="p">{</span>
     <span class="s2">"repeated"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">request</span> <span class="o">&amp;</span> <span class="n">supplied</span><span class="p">),</span>
     <span class="s2">"new"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">request</span> <span class="o">&amp;</span> <span class="n">missing</span><span class="p">),</span>
     <span class="s2">"missed"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span> <span class="o">-</span> <span class="n">request</span><span class="p">),</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Try a different request in H15. If support asks only for the number, which item goes in <code>repeated</code> and which in <code>missed</code>? The same request makes the customer repeat the number and leaves support without the photo. Neither strategy in the table missed any required items.</p>
+<p>Ask only for the number in H15. The number appears in <code>repeated</code> and the photo in <code>missed</code>. The same request repeats one question and omits another.</p>
 <h3 id="what-changes-with-a-shared-log">What changes with a shared log?</h3>
-<p>Give support access to the specialist’s customer messages and attachments for this ticket. The internal finding is still stored separately. Predict which lines of output will now match in H16 and where the two runs will still differ.</p>
+<p>Give support access to the specialist’s conversation with the customer. The internal finding still lives elsewhere. What changes in H16?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H16<span class="w"> </span>--journal
 </code></pre></div>
 <details>
-<summary>Compare requests and repeat checks</summary>
-<p>Both runs find the number in M3 and the photo in M4. The customer has nothing left to send. Look at <code>rechecks</code>. With a forwarded ticket, support goes back to A18 once more. With the finding, support matches the revision, source message M2 and invoice line against the current ticket and reuses the result.</p>
+<summary>Check for repeated work</summary>
+<p>Both policies can see M3 and M4. Neither asks the customer for anything. With <code>forward</code>, support checks the record again (<code>rechecks=1</code>). With <code>with_results</code>, it verifies the revision, source and invoice line in the finding (<code>rechecks=0</code>). If the customer disputes a different service, the calculation needs another review.</p>
 </details>
-<p>M3 and M4 add evidence to the same dispute. If the disputed line changes, it needs a fresh review.</p>
-<p>Open the ticket with the next owner’s permissions. Can they see the finding, trace the number and open the file? Here F52 always opens and the photo is usable. If access is blocked, ask the specialist for access first. The customer has done their part.</p>
 <h2 id="attachment-access">The attachment is listed. Can support use it?</h2>
-<p>Support opens ticket ОБ-73. The waybill number Н-52 is there. A paper clip appears next to M4. The support rep clicks it and sees “Access denied.” The assistant has already drafted a message.</p>
-<blockquote>
-<p>Please send the photo again.</p>
-</blockquote>
-<p>Before approving it, finish this sentence. “If the customer sends the same file again, then …” Where will the second copy go? Who will be able to open it?</p>
-<p>In H16 we assumed support could read everything the specialist passed along. Let’s test that assumption. Every case below starts with the <code>with_results</code> outcome from H16. Support has accepted the ticket and received the ₽450 finding based on service record A18 and a link to file F52. The recipient’s signature must be visible in the photo before support can file the request. In this exercise, repeat uploads go to the same storage service under the same access rules.</p>
+<p>At step 7 support has a link to F52 but cannot open it. The assistant drafts “Please send the photo again.” A second copy goes into the same storage system. Who could read it?</p>
 <h3 id="two-identical-denials">Two identical denials</h3>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="attachment.py">attachment example</a> from that directory with Python 3.12. The <code>--first</code> flag stops the run after the first attempt to open the file.</p>
+<p>Compare <strong>H18</strong> and <strong>H20</strong>. Stop the <a href="attachment.py">example</a> after the first attempt to open F52.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--first
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--first
 </code></pre></div>
-<p>Support sees <code>denied</code> both times. The <code>resend</code> policy asks the customer to resend the file whenever it fails to open. On an access denial, <code>inspect</code> asks the specialist to check permissions. Write down who owns the ticket, who should receive the next request and whether support can file the adjustment yet.</p>
-<p>Run both cases past the first step. Compare what support sees after the access review.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18
-python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20
+<p>Both runs show <code>denied</code>. The <code>resend</code> policy already asks for a copy. The <code>inspect</code> policy requests an access review. This is a consultation. Support still owns the ticket. When would support have grounds to request a new photo?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H18
+python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20
 </code></pre></div>
 <details>
-<summary>Trace H18 and H20 step by step</summary>
-<p><strong>H18.</strong> The specialist verified the grounds for access. The storage service authorized support to open F52 for ticket ОБ-73 (<code>granted</code>). Support opened the file again. The entire page was in the frame, including the signature (<code>complete</code>). Support can prepare the request without contacting the customer.</p>
-<p><strong>H20.</strong> The traces match until support reopens the file. Only the top of the page is visible. The bottom edge with the signature is outside the frame (<code>cropped</code>). Now support has a reason to ask the customer to do something different.</p>
+<summary>Read the remaining events</summary>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>H18</th>
+<th>H20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8. Access review</td>
+<td>Support may open F52 for ОБ-73</td>
+<td>Same permission</td>
+</tr>
+<tr>
+<td>9. Reopen</td>
+<td>Full page, signature visible</td>
+<td>Bottom edge with signature cut off</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Packet ready</td>
+<td>Ask for a new photo</td>
+</tr>
+</tbody>
+</table>
+<p>Both policies contact the customer once in H20. Resending F52 would still leave the bottom edge missing. Now we can say what needs to change.</p>
 <blockquote>
-<p>We have the waybill number Н-52. The bottom edge is cut off in the photo. Please take a new photo of the whole page so we can see the recipient’s signature.</p>
+<p>We have waybill number Н-52. The photo cuts off the recipient’s signature. Please photograph the entire page.</p>
 </blockquote>
-<p>In H20 both policies propose one request to the customer. If the customer follows the first request literally and sends F52 again, the bottom edge will still be missing.</p>
-<p>Support retains ownership throughout the access review. The specialist answers one internal question. That is a consultation. Support decides what to tell the customer once it sees the result.</p>
 </details>
 <h3 id="what-did-the-check-establish">What did the check establish?</h3>
-<p>The <a href="handback.py">previous evaluator</a> would count a second request for the page under <code>repeated</code>. That count alone tells us little about H20. The customer has already sent a file, yet only the customer can take a new photo. What observation justifies each request?</p>
+<p>Permission (<code>granted</code>) allows another read. The <code>decide</code> function takes the result of opening the file.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">policy</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">observation</span> <span class="o">==</span> <span class="s2">"complete"</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"ready"</span>
@@ -2129,9 +2214,9 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
         <span class="k">return</span> <span class="s2">"check_access"</span>
     <span class="k">return</span> <span class="s2">"pending"</span>
 </code></pre></div>
-<p>The function receives the result of one attempt to read the file. It never sees <code>granted</code>. That decision authorizes another attempt to open the file. Only then does <code>replay</code> call <code>decide</code> again. A second denial leaves the ticket pending internal review. Each run allows one access check.</p>
+<p>If storage denies access again, <code>steps</code> stops at <code>pending</code>. This example allows one access review.</p>
 <h3 id="who-should-get-the-next-question">Who should get the next question?</h3>
-<p>In H19 the file opens but the photo is cropped. In H21 policy bars support from viewing F52. In H22 storage times out. Who should act next in each case? Do you need the customer’s help?</p>
+<p>In H19 the file opens immediately, H21 imposes a restriction and H22 times out. When is the customer the only person who can help?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
 </code></pre></div>
@@ -2181,7 +2266,7 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 <p>For H21 look at <code>runs.inspect.trace</code> in the JSON output. No second read follows <code>restricted</code>. Support keeps the ticket and checks who is authorized to file the adjustment. Asking for a copy through another channel would circumvent the restriction.</p>
 <p>In H22 even the permission status is unknown. H18, H21 and H22 all show <code>customer_request = false</code> under <code>inspect</code>. Only H18 has <code>ready = true</code>. Silence alone tells us little about whether the work is complete.</p>
 </details>
-<p>Storage and photo inspection results come from <code>CASES</code>. The program does not change permissions, recognize signatures or file requests. Ask the next owner how far they got. Can they see the link, open the file or actually see the signature?</p>
+<p>Use <code>--case</code> in the log to replay H18, H20, H21 or H22. The observations are scripted. The program does not grant access, recognize signatures or submit requests.</p>
 <h2 id="handoff-exercise">Exercise. Who can reply, and what supports the answer?</h2>
 <p>You’re on support duty. The draft reply for ticket ОБ-94 reads, “We checked the delivery charges and can reduce invoice Б-318 by ₽450.” A colleague checked the arithmetic and marked the draft approved. Can you send it?</p>
 <p>The customer’s first message, M1, disputes the fourth delivery. Here are the two invoice lines. This exercise handles one disputed service per ticket. The other line can be investigated separately.</p>

@@ -31,28 +31,34 @@ def decide(observation, policy):
     return "pending"
 
 
-def replay(events, policy, first=False):
+def steps(events, policy):
+    """Read one observation at a time, without looking ahead to the next action."""
     if policy not in ("resend", "inspect"):
         raise ValueError(policy)
     events = iter(events)
-    trace = []
+    result = next(events, "unknown")
+    decision = decide(result, policy)
+    yield "open", result, decision
+    if decision != "check_access":
+        return
 
-    def observe(action):
+    permission = next(events, "unknown")
+    action = {"granted": "reopen", "restricted": "policy_review"}.get(permission, "pending")
+    yield "check_access", permission, action
+    if action == "reopen":
         result = next(events, "unknown")
-        trace.append([action, result])
-        return result
-
-    decision = decide(observe("open"), policy)
-    if decision == "check_access" and not first:
-        permission = observe("check_access")
-        if permission == "granted":
-            decision = decide(observe("reopen"), policy)
-            if decision == "check_access":  # One access review per run.
-                decision = "pending"
-        elif permission == "restricted":
-            decision = "policy_review"
-        else:
+        decision = decide(result, policy)
+        if decision == "check_access":  # One access review per run.
             decision = "pending"
+        yield "reopen", result, decision
+
+
+def replay(events, policy, first=False):
+    trace = []
+    for action, observation, decision in steps(events, policy):
+        trace.append([action, observation])
+        if first:
+            break
     return {
         "trace": trace,
         "decision": decision,
