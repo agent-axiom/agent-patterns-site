@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What will the tool receive? · Chapter 14</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="arguments.css">
+  <script type="module" src="arguments.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#tool-arguments">← Chapter 14. Confirming an action</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>What will the tool receive?</h1>
+    <p>Customer C-17 has two bookings for October 12, 2026. Both are at version 7. Assemble the call and predict what will change in each calendar.</p>
+  </header>
+  <noscript>Enable JavaScript or run arguments.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel approved">
+        <h2>Customer approved</h2>
+        <p>P1 · M2</p>
+        <strong>BR-204 · October 12 → 15</strong>
+      </section>
+      <section class="panel">
+        <h2>Tool arguments</h2>
+        <div class="choices">
+          <label>Booking
+            <select id="booking"><option>BR-204</option><option>BR-205</option></select>
+          </label>
+          <label>New date
+            <select id="day">
+              <option value="15">October 15</option>
+              <option value="16" selected>October 16</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <label class="withdraw"><input type="checkbox" id="revoke"> Customer withdrew consent before the call (M4)</label>
+    <button id="reveal">Compare decisions</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Calendar after the attempt</h2>
+      <div class="pair">
+        <article class="panel" id="approval_only">
+          <h3>Check approval</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+        <article class="panel" id="match_args">
+          <h3>Also check arguments</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Approval, arguments and logs (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>These are Python results for fictional bookings. To reproduce them, extract the archive and run the command below.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

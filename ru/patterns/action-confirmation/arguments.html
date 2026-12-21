@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что получит инструмент? · Глава 14</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="arguments.css">
+  <script type="module" src="arguments.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#tool-arguments">← Глава 14. Подтверждение действия</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Что получит инструмент?</h1>
+    <p>У клиента C-17 две брони на 12 октября 2026 года. Обе записи имеют версию 7. Соберите вызов и предскажите, что изменится в каждом календаре.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите arguments.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel approved">
+        <h2>Клиент подтвердил</h2>
+        <p>P1 · M2</p>
+        <strong>BR-204 · 12 → 15 октября</strong>
+      </section>
+      <section class="panel">
+        <h2>Аргументы вызова</h2>
+        <div class="choices">
+          <label>Бронь
+            <select id="booking"><option>BR-204</option><option>BR-205</option></select>
+          </label>
+          <label>Новая дата
+            <select id="day">
+              <option value="15">15 октября</option>
+              <option value="16" selected>16 октября</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <label class="withdraw"><input type="checkbox" id="revoke"> Клиент отозвал согласие до вызова (M4)</label>
+    <button id="reveal">Сравнить решения</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Календарь после попытки</h2>
+      <div class="pair">
+        <article class="panel" id="approval_only">
+          <h3>Проверить подтверждение</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+        <article class="panel" id="match_args">
+          <h3>Сверить и аргументы</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Подтверждение, аргументы и журналы (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Показаны результаты Python на учебных данных. Для повтора распакуйте архив и выполните команду</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

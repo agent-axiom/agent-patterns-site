@@ -893,6 +893,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What reaches the tool after approval?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#price-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1384,6 +1395,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What reaches the tool after approval?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#price-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1637,7 +1659,7 @@
 <p>“I confirm moving booking BR-204 to October 15.” That sounds ready to execute. The customer, however, was replying to the first proposal. While they read it, the assistant showed a second proposal for October 16. The register still says October 12. Which date will the executor record?</p>
 <p>Open <strong>B4</strong> at step three. Both columns show the customer’s reply, and neither has attempted the change yet. Before choosing <strong>Next</strong>, compare the date in M2 with the date in the current proposal P2. <a href="playground.html?case=B4&amp;step=3">Open B4 before the write</a></p>
 <h2 id="_1">Three dates for one booking</h2>
-<p>This task has three sources of information. The register shows when the booking actually is. The proposal shows which date the assistant is prepared to write. The customer’s decision tells us which change they agreed to. If all of this is stored in one “selected date” field, replacing the proposal makes it impossible to reconstruct what the customer saw.</p>
+<p>One “selected date” field would hide the difference between the date on record, the proposed move and the change the customer approved.</p>
 <table>
 <thead>
 <tr>
@@ -1664,16 +1686,16 @@
 </tr>
 </tbody>
 </table>
-<p>The version in the register and the proposal ID serve different checks. P1 and P2 are based on the same booking version. Showing a new proposal leaves the calendar unchanged. If all we had was version 7, both proposals would look equally current.</p>
+<p>Both proposals use version 7. Only the proposal reference tells us which date the customer approved.</p>
 <h2 id="_2">What does “go ahead” authorize?</h2>
-<p><strong>Consent to continue.</strong> In the first approach, “Go ahead” or an explicit confirmation lets the executor proceed. When it writes the change, it uses the parameters of the current proposal. If the interface has shown another date in the meantime, the prior permission still applies. That carryover between proposals is the decision we want to test.</p>
-<p><strong>Confirmation of a specific proposal.</strong> In the second approach, the customer sees the booking number and the transition “October 12 → October 15.” The decision is tied to that proposal. When M2 arrives for the current P1, the executor saves the precise approved action: who confirmed it, which booking moves, both dates, and which version of the record the proposal used. The visible proposal is rendered from that same description. P2 needs its own confirmation when shown. An ordinary “go ahead” still allows the assistant to show options or ask the next question. The booking stays as it is.</p>
-<p>The customer might click a button labeled “Move BR-204 to October 15.” The teaching data represents that click as an event with <code>actor</code>, <code>proposal</code>, and <code>date</code> alongside the message text. The identity comes from the session and the proposal reference from the displayed card. We test how the executor uses the fields after receiving the answer. Interpreting unrestricted text is outside this experiment. <a href="data.json">Conversation events and original booking</a></p>
+<p><strong>Consent to continue.</strong> After “Go ahead” or explicit confirmation, the executor uses the current proposal at write time, even if a new one has appeared.</p>
+<p><strong>Confirmation of a specific proposal.</strong> The customer sees the booking ID and “October 12 → October 15.” The same description supplies the displayed card and the copy saved on confirmation, including the owner, booking ID, both dates and version. P2 needs fresh consent. “Go ahead” lets the assistant show options and leaves the booking intact.</p>
+<p>In the <a href="data.json">sample data</a>, clicking “Move BR-204 to October 15” produces an event with <code>actor</code>, <code>proposal</code> and <code>date</code>. Identity comes from the session and the proposal reference from the card. No free text parsing is needed.</p>
 <p>Google Cloud describes human approval as a point where work waits for a decision. OWASP guidance on transaction authorization also requires the user to be able to identify the significant details of the action being confirmed. For this change, inspect what the customer sees. Before clicking, can they name the booking and both dates? <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud Architecture Center</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#11-transaction-authorization-method-has-to-allow-a-user-to-identify-and-acknowledge-significant-transaction-data">OWASP transaction authorization guidance</a></p>
 <h2 id="_3">Did the proposal change, or did the booking itself change?</h2>
-<p>Return to <strong>B4</strong> and advance to step four. The first executor records <strong>October 16</strong> and gives M2 as the basis. That message from the owner explicitly says <strong>October 15</strong>. The second executor leaves the booking at <strong>October 12</strong> because M2 came in for P1 and the current proposal is P2. The assistant can explain that the booking remains on October 12 and ask the customer to confirm the new October 16 option.</p>
-<p>Now change the order of the events. In <strong>B5</strong>, the customer confirms P1 before P2 appears. The consent was valid when it arrived. The error happens later when that consent is used for another date. In <strong>B6</strong>, the customer separately confirms the 16th in M3. The executor now records one operation under P2. Repeating the execution step should leave the register with a single entry. <a href="playground.html?case=B5">Date change after consent</a> · <a href="playground.html?case=B6">Confirming the new date</a></p>
-<p>In <strong>B8</strong>, the proposal stays the same. The customer confirms the move from the 12th to the 15th, but before execution an administrator moves the same booking to the 14th through another channel. P1 still refers to version 7 and the booking is already at version 8. Both implementations retain <strong>October 14</strong>. The log shows one external edit and zero changes by the assistant. To move it from the 14th to the 15th, the assistant needs to show the revised terms to the customer. <a href="playground.html?case=B8">Open the external edit</a></p>
+<p>On step four of <strong>B4</strong> the first executor records <strong>October 16</strong>, citing M2, which says <strong>October 15</strong>. The second keeps <strong>October 12</strong> and can ask the customer to confirm the 16th under P2.</p>
+<p>In <a href="playground.html?case=B5">B5</a> the customer confirmed P1 before P2 appeared. The error occurs when the executor reuses that approval for another date. In <a href="playground.html?case=B6">B6</a> M3 confirms the 16th separately. Even after a retry the log shows one move under P2.</p>
+<p>In <a href="playground.html?case=B8">B8</a> an administrator moved the booking to <strong>October 14</strong> through another channel. Both strategies retain that date. The log shows one external edit and no assistant moves. The customer now needs to see a proposal to move from the 14th to the 15th.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/action-confirmation.svg"><img alt="In B5, the customer confirms moving the booking from October 12 to 15 under P1. After P2 appears for October 16, general permission results in a write for the 16th. Checking the specific proposal keeps the booking on the 12th until P2 receives its own confirmation." src="../../assets/figures/action-confirmation.svg" /></a></p>
@@ -1738,8 +1760,8 @@
 </tr>
 </tbody>
 </table>
-<p>In <strong>B3</strong>, the customer declines immediately. In <strong>B7</strong>, the customer had already consented when “No, I don’t want to move it” arrives. At execution time, the assistant’s change log is empty in both cases. If the change is already recorded when the customer asks to restore the previous date, restoring it is a new transaction with its own terms. <a href="playground.html?case=B7&amp;step=3">See consent revoked before the write</a></p>
-<p>In <strong>B9</strong>, both strategies have the same final date, booking version, and number of moves. Go to the third step. The customer has said only “Go ahead,” and the first executor has already moved the booking. Exact consent arrives on step four. It cannot retroactively authorize that earlier write. The test therefore checks the proposal and customer-message pair for each recorded change as well. Across all three criteria the first strategy passes five scenarios out of nine, and the second passes nine. <a href="playground.html?case=B9&amp;step=3">Open B9 immediately after the first attempt</a></p>
+<p>The customer declines immediately in B3 and withdraws consent before execution in <a href="playground.html?case=B7&amp;step=3">B7</a>. Neither produces a write. Restoring the old date after a completed move would require a new transaction.</p>
+<p>In <a href="playground.html?case=B9&amp;step=3">B9</a> the final date, version and move count match. But the first executor moves the booking after “Go ahead” on step three. Consent on step four cannot authorize a prior write. Check the proposal and message pair too. The first approach passes 5 of 9 scenarios, the second all 9.</p>
 <h2 id="_5">Where to check consent</h2>
 <p id="session-apply">In Chapter 13, a correction could arrive between preparing and sending the reply. For this booking, <code>Session.apply</code> performs the last check immediately before changing the date. In the excerpt, <code>proposal</code> is the current proposal and <code>binding</code> is the copy the customer confirmed. <a href="../case-handoff/#ticket-send">The before-send check in Chapter 13</a> · <a href="experiment.py">Full method in the code</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1755,8 +1777,8 @@
     <span class="k">return</span> <span class="s2">"stale_booking"</span>
 <span class="n">change</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_change_date</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="n">proposal</span><span class="p">[</span><span class="s2">"to_date"</span><span class="p">])</span>
 </code></pre></div>
-<p>Trace <strong>B4</strong> in the proposal-confirmation mode. On step three, <code>Session.decide</code> rejects M2 with <code>wrong_proposal</code> because the reply belongs to P1 and P2 is already on screen. P2 receives no confirmation. In B5, consent for P1 had arrived, but <code>offer</code> clears it when P2 is shown. In both scenarios, step four stops at the first check in the listing, <code>return "no_approval"</code>. Execution never reaches <code>_change_date</code>. The booking remains on October 12 and <code>writes</code> has no entries. <a href="playground.html?case=B4&amp;step=4">Check both steps in B4</a></p>
-<p>In <strong>B8</strong>, consent is present and the proposals match. The following check fails. The proposal says version 7 and October 12, but after the external edit the register says version 8 and October 14. The method returns <code>stale_booking</code>. When the check succeeds, <code>_change_date</code> changes the date and booking version. The next line of the method adds the consent source and change details to <code>writes</code>. <a href="playground.html?case=B8&amp;step=4">Inspect the booking version in B8</a></p>
+<p>On step three of <a href="playground.html?case=B4&amp;step=4">B4</a>, <code>Session.decide</code> rejects M2 with <code>wrong_proposal</code>. P2 is already on screen. In B5, <code>offer</code> cleared the approval of P1 when it displayed P2. Both runs return <code>no_approval</code> on step four. The date stays October 12 and <code>writes</code> is empty.</p>
+<p>In <a href="playground.html?case=B8&amp;step=4">B8</a> the proposals match, but the register shows version 8 and October 14 instead of version 7 and October 12. The result is <code>stale_booking</code>. On success, <code>_change_date</code> updates the date and version, then the method logs the change and source of consent in <code>writes</code>.</p>
 <p>This executor processes events in sequence. We’ll test <a href="#double-click">two clicks</a> in SQLite. Space is available on the proposed dates throughout.</p>
 <figure class="book-diagram" id="sketch-booking-date">
 <div class="diagram-scroll">
@@ -1775,7 +1797,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B7
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B9<span class="w"> </span>--json
 </code></pre></div>
-<p>The first command shows what each executor did after “go ahead.” The next two show the state immediately before and after the attempted move. In the last command, compare the dates in <code>booking</code> and the authorization sources in <code>writes</code>. The log exposes a difference that the calendar no longer shows.</p>
+<p>Compare B4 before and after the attempt. In B9 compare the date in <code>booking</code> with the source of consent in <code>writes</code>.</p>
 <p>For your own experiment, move the external edit to the very beginning of B8. The administrator sets October 14 first. Then the assistant reads the updated booking, prepares the first proposal for the 15th, and shows it to the customer. Run this in Python from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1792,6 +1814,26 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>P1 now proposes a move <strong>from October 14 to October 15</strong>. The second line reads <code>8 9 M2</code>. The customer saw and approved a move from version 8.</p>
+<h2 id="tool-arguments">What reaches the tool after approval?</h2>
+<p>Return to P1. The customer confirmed moving BR-204 to October 15 in M2. No new card appeared. But while assembling the <code>reschedule</code> call, the assistant picked October 16 from a neighboring option. Checking the approval still turns up M2 and P1. Where can you catch the mistake?</p>
+<p>The same customer has a second booking, BR-205. Both are for October 12, both at version 7. What if the date is right but the call names the second booking? Predict the call count and the state of <strong>both</strong> records.</p>
+<p><a href="arguments.html">Build a call in your browser</a> or run the <a href="arguments.py">example</a> from the <a href="experiment.zip">archive</a>. The first run changes the date, the second the booking ID. In the third the arguments match but the customer has withdrawn consent.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>arguments.py
+python3<span class="w"> </span>arguments.py<span class="w"> </span>--booking<span class="w"> </span>BR-205<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span>
+python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span><span class="w"> </span>--revoke
+</code></pre></div>
+<details>
+<summary>Check the calls against the calendar</summary>
+<p>In the first run <code>approval_only</code> moves BR-204 to the 16th. In the second it moves <strong>BR-205 to the 15th</strong>. The tool’s owner, date and version checks pass for the second booking too. Inspecting BR-204 alone might lead you to conclude that nothing happened.</p>
+<p>Repeat the second command with <code>--json</code>. The value of <code>approved.booking</code> is still BR-204, while <code>actual.booking</code> is BR-205. Inspect <code>approval_only.calls</code> to see which ID reached the tool.</p>
+<p>In both runs <code>match_args</code> returns <code>argument_mismatch</code>. Its <code>calls</code> and <code>writes</code> lists are empty. After withdrawal both executors stop with <code>no_approval</code>. Remove <code>--revoke</code> from the last command. Each executor now moves BR-204 to the 15th once in its own calendar.</p>
+</details>
+<p>In <code>Session.apply</code> the date comes directly from the proposal. Here the call is assembled separately. After checking consent the executor compares the actual call with the saved copy of P1.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">check_args</span> <span class="ow">and</span> <span class="n">actual</span> <span class="o">!=</span> <span class="n">Call</span><span class="o">.</span><span class="n">from_card</span><span class="p">(</span><span class="n">card</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"argument_mismatch"</span>
+<span class="k">return</span> <span class="n">calendar</span><span class="o">.</span><span class="n">reschedule</span><span class="p">(</span><span class="n">approval</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">],</span> <span class="n">actual</span><span class="p">)</span>
+</code></pre></div>
+<p>The <code>Call</code> object holds the operation, booking ID, both dates and starting version. The tool receives the same immutable object that passed the check. The calendar still checks ownership and the record version. If the terms really changed, show a new proposal. If the program assembled the call incorrectly, fix it and recheck consent before execution.</p>
 <h2 id="price-change">Same date, different fee</h2>
 <p>“I agreed to pay ₽500. Why does the booking say ₽900?” The log shows one move to October 15, from version 7 to 8. What else do you need to check?</p>
 <h3 id="b11-what-did-the-customer-confirm">B11. What did the customer confirm?</h3>
