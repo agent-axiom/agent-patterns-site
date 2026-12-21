@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What will the specialist receive? · Chapter 13</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="packet.css">
+  <script type="module" src="packet.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#handoff-data">← Chapter 13. Consultation and task handoff</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>What will the specialist receive?</h1>
+    <p>H3 · The specialist checks a second charge and replies in the ticket. The invoice number gives access to the service records. The support log is unavailable.</p>
+  </header>
+  <noscript>Enable JavaScript or run packet.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <section class="panel">
+    <h2>Conversation held by support</h2>
+    <div id="history"></div>
+  </section>
+  <fieldset disabled>
+    <legend>What would you add to these four fields?</legend>
+    <p id="header"></p>
+    <div class="choices">
+      <label><input type="checkbox" value="line" checked> Disputed line · carry</label>
+      <label><input type="checkbox" value="address"> Address</label>
+      <label><input type="checkbox" value="phone"> Phone</label>
+    </div>
+    <button id="reveal">Compare packets</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Invoice check</h2>
+      <div class="pair">
+        <article class="panel" id="full">
+          <h3>Full conversation</h3>
+          <strong></strong><p></p>
+          <details><summary>Packet contents</summary><pre></pre></details>
+        </article>
+        <article class="panel" id="selected">
+          <h3>Selected fields</h3>
+          <strong></strong><p></p>
+          <details><summary>Packet contents</summary><pre></pre></details>
+        </article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Results come from Python using fictional messages. To reproduce them, extract the archive and run the command below.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

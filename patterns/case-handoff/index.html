@@ -865,6 +865,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#handoff-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What should travel with the ticket?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reconsult" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1412,6 +1423,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#handoff-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What should travel with the ticket?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reconsult" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1691,11 +1713,11 @@
 
 <h1 id="13">Chapter 13. Consultation and task handoff</h1>
 <p>“Invoice Б-204 lists delivery twice. Please check the second charge.” Support opens ticket ОБ-73 and asks a specialist to reconcile the invoice with the service record. While the specialist is accepting the work, the customer sends another message. “Let me clarify. The delivery charges are right. I’m disputing the second carry upstairs. The team only carried the goods up once.”</p>
-<p>Pause here. Who owns the ticket now? Who got the correction? Which charge will the specialist check? Open <strong>H3</strong> just after the second step. In both columns, support has already created the specialist request and received the correction. Nobody has replied to the customer yet. Advance one step. The two approaches now diverge. <a href="playground.html?case=H3&amp;step=2">Open H3 during the handoff</a></p>
+<p><a href="playground.html?case=H3&amp;step=2">Open H3 after step two</a>. Support has sent the request and received the correction. Who owns the ticket? Which charge will the specialist check? Advance one step and compare.</p>
 <h2 id="_1">Specialist findings and the right to reply</h2>
 <p>In a <strong>consultation</strong>, support asks a narrow question about the charge. The specialist checks the documents and returns a finding to support. Support continues to receive customer messages and sends the reply. If a complaint covers both a charge and the delivery schedule, for example, the accountant’s finding helps answer one part of it.</p>
 <p>In a <strong>task handoff</strong>, the specialist takes ownership of the entire ticket. From that point, new messages go to the specialist, who investigates and replies directly to the customer. This makes sense when the next steps require the specialist’s authority or several direct follow-up questions.</p>
-<p>Microsoft Agent Framework describes this distinction in terms of who owns the task and where the result goes. Our implementation sets a precise point for the change in ownership: when the specialist acknowledges acceptance. Until then, support remains responsible, even if it has already sent the handoff packet. This lets us cover the case where the specialist declines the work. <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff">Handoff and agent-as-tool in Microsoft Agent Framework</a></p>
+<p><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff">Microsoft Agent Framework</a> distinguishes these arrangements by task ownership and who gets the result. In this example support remains responsible until the specialist accepts. The specialist can still decline.</p>
 <h2 id="_2">One invoice, two supported findings</h2>
 <p>The teaching invoice has two lines. Each is paired with a service record that shows how many times the service was actually provided.</p>
 <table>
@@ -1725,7 +1747,7 @@
 </tr>
 </tbody>
 </table>
-<p>If the specialist receives only the first message, <strong>M1</strong>, they check delivery. Both deliveries are confirmed. After the correction <strong>M2</strong>, they need the record for the trips upstairs. The invoice charges for two and the record confirms one, so the invoice is ₽450 too high. The original issue is version <strong>1</strong> in the log. After the clarification, the ticket is version <strong>2</strong>. The finding keeps the version, customer message, invoice line, and service record. Together these fields show exactly which question the specialist answered. The experiment ends with a reply that states the adjustment amount. No refund transaction takes place. <a href="data.json">Invoice, messages, and service records</a></p>
+<p>Message <strong>M1</strong> (version 1) calls for checking delivery against A17. Correction <strong>M2</strong> (version 2) calls for checking the carry upstairs against A18. The extra charge is ₽450. The finding links the version, message, invoice line and record. The example reports an adjustment without issuing a refund. <a href="data.json">Invoice, messages and service records</a></p>
 <h2 id="_3">What happens between request and acceptance?</h2>
 <p>In H3 both approaches receive the same events in the same order. Only the arrangement for who continues the conversation changes.</p>
 <table>
@@ -1764,8 +1786,8 @@
 </tr>
 </tbody>
 </table>
-<p>In both cases the original request packet remains available in <code>packet</code>. It shows what was passed along initially. On acceptance, the specialist can compare the packet version with the current ticket version and read missed messages. A correction that arrives in this interval is saved even if the second participant has yet to open the ticket.</p>
-<p>Switch to <strong>H4</strong>. The customer’s wording and the invoice lines are unchanged, but M2 arrives one step later. In the consultation, support receives it and the specialist sees it afterward. In the handoff, the specialist gets M2 directly. The final amounts are the same, so comparing only those would miss the difference. The log shows it through the first recipient of the correction and the sender of the reply. <a href="playground.html?case=H4&amp;step=3">Open H4 after acceptance</a></p>
+<p>The original <code>packet</code> still contains M1. On acceptance the specialist compares versions and reads subsequent entries in the log.</p>
+<p>In <a href="playground.html?case=H4&amp;step=3">H4</a> the correction arrives one step later. Support receives it in a consultation and the specialist receives it in a handoff. The amounts match. Compare who received M2 and who replied.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/case-handoff.svg"><img alt="In H3, support sends the specialist M1 about delivery and receives M2 about the upstairs carry before acceptance. The specialist catches up on M2. In consultation, the specialist returns the finding to support, which replies to the customer. In a handoff, the specialist becomes the owner and replies directly." src="../../assets/figures/case-handoff.svg" /></a></p>
@@ -1786,8 +1808,8 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">outbox</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"actor"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">finding</span><span class="p">})</span>
     <span class="k">return</span> <span class="s2">"sent"</span>
 </code></pre></div>
-<p>M2 adds a version 2 entry to the log. The method compares it with version 1 in the delivery finding. It returns <code>"stale"</code> before calling <code>append</code>. The trace shows why the attempt stopped, and the <code>outbox</code> remains empty. <a href="playground.html?case=H5&amp;step=5">See the sending attempt on step 5</a></p>
-<p>On step six, the specialist checks the upstairs carry against A18 and prepares a finding for version 2. On step seven, the versions match, and <code>self.outbox.append(...)</code> records one reply about a ₽450 adjustment. The sender is support in consultation and the specialist in a handoff. <a href="playground.html?case=H5&amp;step=7">Check the outbox on step 7</a></p>
+<p>After M2 the log is at version 2 and the finding at version 1. On <a href="playground.html?case=H5&amp;step=5">step 5</a> the method returns <code>"stale"</code> before <code>append</code>. The <code>outbox</code> stays empty.</p>
+<p>On step 6 the specialist checks A18. On <a href="playground.html?case=H5&amp;step=7">step 7</a> the versions match. The outbox holds one reply about ₽450 from support in a consultation or the specialist in a handoff.</p>
 <p>Return to H3 and switch the specialist to <strong>original packet only</strong>. The correction still arrived and is present in the log, but the calculation uses M1. The finding is ₽0 with record A17. That stale finding stays on the ticket, and the customer keeps waiting. To close the ticket, revise the finding using M2. Another attempt to send the same finding will still fail.</p>
 <h2 id="_5">Seven checks of the ownership arrangement</h2>
 <p>The table shows who first receives the correction. The last two columns contain replies that made it into the example’s sending log. Internal findings and blocked attempts are outside that log.</p>
@@ -1845,13 +1867,13 @@
 </tr>
 </tbody>
 </table>
-<p>In <strong>H6</strong>, support attempts to reply first, the specialist tries second, and the current owner tries once more. Send authority and duplicate prevention address different conditions. Under handoff, the first attempt comes from the previous owner and must be rejected even with an empty outbox. The second comes from the specialist and sends the message. The third comes from the same authorized sender after the customer already has the reply. <a href="playground.html?case=H6">Inspect all three sending attempts</a></p>
-<p>In <strong>H7</strong>, support remains the owner and can see the correction, but has no verified finding. The expected number of final replies is zero. Support’s next step is to choose another specialist or agree on a review date with the customer. The H7 schedule ends before either action. <a href="playground.html?case=H7">See the rejected handoff</a></p>
+<p>In <a href="playground.html?case=H6">H6</a> support tries to reply first after handoff. The outbox is empty but support no longer owns the ticket. The specialist replies successfully and tries again. This time the sender is authorized but the outbox check blocks the duplicate.</p>
+<p>In <a href="playground.html?case=H7">H7</a> the specialist declines. Support has the correction but no finding. Expect zero final replies. Support must find another specialist or agree on a review date with the customer.</p>
 <p>The experiment plays events sequentially in one process. With multiple workers, two attempts might overlap. Coordinate the ownership update with the ticket version, and make the check and reservation of the one final reply atomic. Delivery through an external channel also needs a stable reply identifier and a way to determine the outcome of a retry. A single record in the local log, by itself, cannot establish that the customer saw exactly one message.</p>
 <h2 id="_6">The same facts for two audiences</h2>
-<p>At step four in H3, the specialist already has the necessary facts. We gave two independent assistants in Codex identical invoice and service-record information. We asked the first for an internal finding for support. We told the second it had accepted ownership and asked it to draft the customer reply.</p>
-<p>The first recommended that support reduce the invoice by ₽450. The second addressed the customer and explained why the second charge should be removed. Both texts propose the adjustment and leave its execution unconfirmed. Neither text records that a reply was sent. <a href="readers.json">Verbatim model replies and commands to reproduce their inputs</a></p>
-<p>The customer-facing text revealed a small implementation detail. The model typed the Cyrillic <code>А</code> (U+0410) in the service-record identifier. The source <code>A18</code> uses Latin <code>A</code> (U+0041). A person can read the identifier correctly while an exact lookup misses the document. The example copies <code>record</code> into the outbox from the validated finding. If the interface links to the service record, it can build the address from that field. <a href="experiment.py">Validation and sending code</a></p>
+<p>At step 4 of H3 two independent assistants in Codex received the same invoice and service record. One drafted an internal finding, the other a reply after accepting the ticket.</p>
+<p>One recommended reducing the invoice by ₽450. The other explained to the customer why the second charge should be removed. Neither text proves that the adjustment went through or the reply went out. <a href="readers.json">Original replies and inputs</a></p>
+<p>In the customer reply the model used Cyrillic <code>А</code> (U+0410) in <code>A18</code> instead of Latin <code>A</code> (U+0041). An exact lookup would miss the record. The <a href="experiment.py">code</a> copies <code>record</code> from the verified finding so the interface can build a link from it.</p>
 <h2 id="_7">Runnable example</h2>
 <p>Download and extract the <a href="experiment.zip">Python example</a>. Run the commands from the archive directory. Python 3.12 and the standard library are enough. The documents and messages are teaching fixtures, and the example needs no network access or API keys.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3<span class="w"> </span>--step<span class="w"> </span><span class="m">2</span>
@@ -1862,8 +1884,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>brief.py<span class="w"> </span>consult
 python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 </code></pre></div>
-<p>The first command stops after the correction. The second runs the same dispute through to the reply. Detailed JSON output separates the packet, finding, and outbox. You can independently check who knew about M2 at the chosen step and whether the reply had been updated.</p>
-<p>For your own experiment, change only when the correction arrives. The snippet first reproduces H3, then swaps two adjacent events. It checks three things separately: who received M2, who sent the reply, and which record is cited in the sent message. Run it in Python from the same directory.</p>
+<p>The first command stops after M2. The second runs through to the reply. Compare the packet, finding and outbox in the JSON.</p>
+<p>Swap the correction and acceptance. Who received M2, who replied and which record did they cite? Run this snippet from the same directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ticket</span>
@@ -1877,7 +1899,26 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
     <span class="p">(</span><span class="n">reply</span><span class="p">,)</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"outbox"</span><span class="p">]</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"recipient"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">],</span> <span class="n">reply</span><span class="p">[</span><span class="s2">"record"</span><span class="p">])</span>
 </code></pre></div>
-<p>The first line is <code>support specialist A18</code>, and the second is <code>specialist specialist A18</code>. Moving the correction across the acceptance boundary preserves the amount and service record. It changes who should receive the next message. That is where I would start when choosing the pattern. If the task only needs expertise about the invoice, support can remain the customer’s sole point of contact. If the specialist should now conduct the investigation, give them the ticket, unread messages, and authority to reply.</p>
+<p>H3 prints <code>support specialist A18</code> and H4 prints <code>specialist specialist A18</code>. Only the recipient of M2 changes.</p>
+<h2 id="handoff-data">What should travel with the ticket?</h2>
+<p>Return to acceptance in H3. Add a delivery address to M1 and a phone number to M2. The specialist needs to check a charge, can look up the invoice and service records by invoice number and can reply in the ticket.</p>
+<p>What would you send besides the ticket ID, invoice number, revision and reference to M2? Would forwarding just the latest message avoid sharing contact details? Could the specialist choose the right record with only the four fields listed above?</p>
+<p><a href="packet.html">Build a packet in your browser</a> or run the <a href="packet.py">example</a> from the <a href="experiment.zip">archive</a>. The first command compares the whole conversation with a packet that adds the disputed line to the four fields. The second keeps just those four.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>packet.py
+python3<span class="w"> </span>packet.py<span class="w"> </span>--fields
+</code></pre></div>
+<details>
+<summary>Check the finding and the contents of each packet</summary>
+<p>The complete thread includes the address and phone number. Dropping M1 still leaves the phone number in M2. The selective packet takes just the service code <code>carry</code> from the body of M2. Both approaches reach the same finding. A18 shows an excess charge of <strong>₽450</strong>. The selective packet contains neither contact detail.</p>
+<p>Without <code>line</code> the specialist has a reference to M2 but no access to the conversation. The result <code>ask_support</code> means “ask support for the disputed line.” Support already knows the answer. The customer needn’t repeat it.</p>
+</details>
+<p>Here is the packet the specialist received when we selected just the disputed line.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"ticket"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ОБ-73"</span><span class="p">,</span><span class="w"> </span><span class="nt">"invoice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Б-204"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"rev"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"M2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"line"</span><span class="p">:</span><span class="w"> </span><span class="s2">"carry"</span><span class="p">}</span>
+</code></pre></div>
+<p>Repeat the first command with <code>--json</code>, then with <code>--fields line phone --json</code>. Compare <code>selected.finding</code> and <code>selected.exposed</code> before and after adding the phone number. The finding stays the same. A test that checked only the amount would miss the disclosure.</p>
+<p>The messages have preassigned service codes. The <code>project</code> function builds a fresh packet from an explicit list of fields. If someone adds a courier’s note to the thread tomorrow, it stays with support. The counter checks for just two known sample values. A zero count cannot establish that arbitrary text is free of personal information.</p>
+<p>For your own task, decide what the recipient needs to do and <a href="https://openai.github.io/openai-agents-python/handoffs/">select the fields before handoff</a>. If the specialist must call the customer back, reconsider whether to include the number.</p>
 <h2 id="reconsult">The customer changed the question while the specialist was working</h2>
 <p>“Record A17 confirms both charges for carrying the goods upstairs. No adjustment is due.” That is one way to read the outbox entry for ticket ОБ-73. The sender is support, the ticket version is 2 and the customer message is M2. The check in <code>Ticket.send</code> passed. What went wrong?</p>
 <p>Look at the <a href="data.json">invoice and service records</a>. Which record can establish whether the second carry upstairs was justified? What adjustment would you quote to the customer?</p>

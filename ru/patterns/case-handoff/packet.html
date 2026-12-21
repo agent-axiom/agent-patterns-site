@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что получит специалист? · Глава 13</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="packet.css">
+  <script type="module" src="packet.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#handoff-data">← Глава 13. Консультация и передача задачи</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Что получит специалист?</h1>
+    <p>H3 · Специалист проверяет второе начисление и отвечает в обращении. По номеру счёта он может открыть акты. Журнал поддержки ему недоступен.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите packet.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <section class="panel">
+    <h2>Переписка у поддержки</h2>
+    <div id="history"></div>
+  </section>
+  <fieldset disabled>
+    <legend>Что добавить к четырём полям?</legend>
+    <p id="header"></p>
+    <div class="choices">
+      <label><input type="checkbox" value="line" checked> Спорная строка · carry</label>
+      <label><input type="checkbox" value="address"> Адрес</label>
+      <label><input type="checkbox" value="phone"> Телефон</label>
+    </div>
+    <button id="reveal">Сравнить пакеты</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Результат сверки со счётом</h2>
+      <div class="pair">
+        <article class="panel" id="full">
+          <h3>Вся переписка</h3>
+          <strong></strong><p></p>
+          <details><summary>Содержимое пакета</summary><pre></pre></details>
+        </article>
+        <article class="panel" id="selected">
+          <h3>Выбранные поля</h3>
+          <strong></strong><p></p>
+          <details><summary>Содержимое пакета</summary><pre></pre></details>
+        </article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Показаны результаты Python на учебной переписке. Для повтора распакуйте архив и выполните команду</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
