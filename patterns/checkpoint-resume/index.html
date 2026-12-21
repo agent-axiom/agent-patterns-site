@@ -927,6 +927,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resume-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worker lost write access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#retry-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1374,6 +1385,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resume-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worker lost write access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#retry-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1611,7 +1633,7 @@
 <figcaption>In R2 both versions lose the same reply. Reconciliation closes attempt A1 using receipt K1. Resending creates two catalog rows for one request. <span class="diagram-files"><a href="../../assets/figures/sketch-journal-recovery.svg">Enlarge illustration</a> · <a download="sketch-journal-recovery.excalidraw" href="../../assets/figures/sketch-journal-recovery.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
 <h2 id="_1">What survived the process stopping</h2>
-<p>The catalog stores revision history. Each successful command adds a row. Submit the same item, revision, and unit twice and the history gains two rows. The current item view looks the same either way, so check the history. Request CAT-417 should produce <strong>exactly one</strong> row with revision 3 and the unit “pieces” (<code>шт.</code> in the fixture). A completed step should point to that row.</p>
+<p>Each successful call appends a row to the revision history. Two identical calls leave the current item looking the same. Check that CAT-417 has <strong>exactly one</strong> row for revision 3 in pieces and that the completed step points to it.</p>
 <table>
 <thead>
 <tr>
@@ -1638,10 +1660,10 @@
 </tr>
 </tbody>
 </table>
-<p>Before sending the command, the worker saves CAT-417, its parameters, and attempt number A1. If it needs to retry, it saves A2 before sending. The request keeps the same ID. This lets a worker identify the second send after another crash. Including CAT-417 in the request alone tells us nothing about whether the catalog will suppress duplicates. In this experiment, the catalog treats each call separately.</p>
+<p>Before sending, the worker saves CAT-417, its parameters and attempt A1. Before retrying it changes A1 to A2. The request ID stays the same. By itself it cannot prevent duplicates.</p>
 <h2 id="_2">When to send the request again</h2>
-<p>The first worker reads the checkpoint. If the step is still open and the prior process lost the reply, it sends the command again. That is a reasonable guess when the request actually got lost in transit. After a successful write, the same guess creates a duplicate.</p>
-<p>The second worker reconciles with the external journal using the request ID, the attempt number, and the saved parameters. The tool code implements the recovery policy. A language model can explain the result to the user. The decision to write again can be reproduced without calling a model.</p>
+<p>The first worker resends the command for an open step. This recovers a lost request but duplicates a successful write if the reply was lost.</p>
+<p>The second checks the request, attempt and parameters against the journal. Tool code makes the decision without a model call. For now both workers may read and write.</p>
 <table>
 <thead>
 <tr>
@@ -1675,10 +1697,10 @@
 <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
 </code></pre></div>
-<p>The journal already contains receipt K1 for request CAT-417 and attempt A1. <code>lookup</code> matches the entry's parameters against the request and returns <code>("applied", "K1")</code>. This makes <code>recovery_action</code> choose <code>confirm</code>. The worker saves K1 in the checkpoint and closes the step. The catalog still has one row. The simple retry takes the <code>retry</code> branch, assigns A2 to the new attempt, and adds K2 via <code>catalog.apply</code>. The revision history at step 4 shows the difference. <a href="playground.html?case=R2&amp;step=4">Compare K1 and K2 in R2</a></p>
-<p>The difference is especially clear when the journal lags. In R4 the request already succeeded, but the journal is empty at the first check. <code>lookup</code> returns <code>unknown</code>, so the worker chooses <code>wait</code>. Receipt K1 appears by the second check. Waiting costs one additional journal read and lets the worker complete the request with one row. Between checks, the assistant can truthfully say, “The request has been sent. I have yet to receive confirmation of the write.” <a href="playground.html?case=R4&amp;step=3">Open R4 at the first journal check</a></p>
-<p>In R5 the journal has an entry for the same item FLT-42. It belongs to request CAT-392 and revision 2. CAT-417 was lost before reaching the catalog. The evaluator knows this because it controls the scenario events. The worker sees only another request's receipt and cannot rely on it. Even ten empty replies in a row cannot establish that the original request will never arrive. If the wait expires, hand over the request ID, parameters, and latest attempt for manual investigation. <a href="playground.html?case=R5&amp;step=4">Check which request the R5 receipt belongs to</a></p>
-<p>Why keep an attempt number if we already have a request ID? In R6 the journal still has the definitive rejection for A1. The worker started A2, received K1, and stopped again before saving the receipt. Reading the old rejection after the second restart and retrying again would be a mistake. Check what the example function returns for <strong>the same journal</strong> once A2's receipt is visible. Run this snippet from the unpacked example folder.</p>
+<p>In R2, <code>lookup</code> matches CAT-417, A1 and the parameters. It returns <code>("applied", "K1")</code>. The <code>confirm</code> branch saves K1 locally. A simple retry takes the <code>retry</code> branch, starts A2 and calls <code>catalog.apply</code>, adding K2. <a href="playground.html?case=R2&amp;step=4">Compare the rows in R2</a></p>
+<p>In <a href="playground.html?case=R4&amp;step=3">R4</a> the write succeeded but the journal is still empty. The worker gets <code>unknown</code> and chooses <code>wait</code>. It can report “Request sent. Waiting for confirmation.” A second check finds K1.</p>
+<p>In <a href="playground.html?case=R5&amp;step=4">R5</a> the SKU matches FLT-42, but the receipt belongs to CAT-392 and revision 2. The evaluator knows CAT-417 was lost. Even ten empty replies cannot tell the worker whether it might still arrive. At the deadline, pass the request ID, parameters and latest attempt to a human reviewer.</p>
+<p>Why keep the attempt number? In R6 the catalog rejected A1. The worker started A2, received K1 and crashed again before saving it. Query the same journal twice from the <a href="experiment.zip">extracted example</a> directory.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">lookup</span>
@@ -1743,7 +1765,7 @@
 <p>The simple retry creates three duplicates across six scenarios. Reconciliation produces no duplicates, completes five requests, and leaves one open. These are six deliberately chosen failure stories. Measure their frequency separately in a real catalog.</p>
 <p>In R5, turn on the faulty rule that closes the step if the lookup comes back empty. The history still has no matching rows, while the local state now says “done.” That is one silent omission. Enable the same rule in R4. The row already exists, so the omission counter is zero. What receipt can the worker present to the user? <a href="playground.html?case=R5&amp;step=6&amp;trust_empty=1">Test the faulty rule in R5</a></p>
 <h2 id="_4">Stop the process on your own computer</h2>
-<p>The browser button replays a scenario event. The local experiment actually terminates a process and loses its memory. The worker stores checkpoints in one SQLite database. The example catalog stores its rows and journal in another. All you need is Python 3 and the unpacked archive. The data stays in the folders you choose. <a href="experiment.zip">Download the code and scenarios</a></p>
+<p>The browser replays a crash. Locally, the process actually exits. One SQLite database holds the checkpoint, another the catalog rows and journal. All chapter examples use Python 3.12 and its standard library. <a href="experiment.zip">Download the archive</a></p>
 <p>Start from the unpacked folder. Give each run a fresh directory name. <code>start</code> intentionally exits with code <strong>75</strong> right after writing to the external database. Run the next command separately to read the saved state from disk in a new process.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
@@ -1774,7 +1796,7 @@ Checkpoint A2 done K2
 <p>Each worker gets its own copy of the catalog. On an empty lookup, the first worker sends A2 immediately (<code>immediate</code>). The second keeps A1 in its checkpoint and checks A1 again (<code>recheck</code>). Allow five seconds for reconciliation. Read the journal at restart and again two and five seconds after restart. Stop as soon as a receipt arrives. The clock is simulated and A2 returns a receipt immediately.</p>
 <h3 id="journal-receipt">Which attempt does the receipt confirm?</h3>
 <p>Predict the attempt and receipt IDs in each checkpoint. How many rows will the history show after the first decision and at the end?</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="lag.py">lag.py</a> from that directory. Python 3.12 and the standard library are enough. The <code>--first</code> flag stops the simulation after the first decision. The second command replays the entire sequence from the start.</p>
+<p>In <a href="lag.py">lag.py</a>, <code>--first</code> stops after the first decision. The second command replays the whole sequence from the start.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first
 python3<span class="w"> </span>lag.py
 </code></pre></div>
@@ -1861,6 +1883,26 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>Here is a possible reply for R10. “I sent the request to add revision three of FLT-42. The catalog hasn’t confirmed the write within five seconds. Your request ID is CAT-417.” Keep the item details and attempt ID A1 with the request for the next lookup. Sending A2 when the five seconds expire would simply create the duplicate five seconds later.</p>
 </details>
 <p>Try <code>--lag 3</code>. The receipt becomes available at three seconds, but the worker discovers it only at five. Would you add a read at three seconds to save those two seconds? In R9 you would pay for that extra read and still have to wait the full five seconds.</p>
+<h2 id="resume-permissions">The worker lost write access</h2>
+<p>Before the crash, W1 could read the journal and update FLT-42. During the outage W1 lost write access to the catalog. W1 can still update the local checkpoint, which holds open attempt A1 and a snapshot of the old permissions.</p>
+<p>In R3 the catalog definitively rejected A1. In R2 it accepted A1 and published receipt K1. <strong>When can W1 finish the step alone?</strong> Predict what will appear in the revision history and in the checkpoint.</p>
+<p><a href="permissions.html">Compare the decisions in your browser</a> or run <a href="permissions.py">permissions.py</a> from the <a href="experiment.zip">archive</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span>none<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check W1’s actions</summary>
+<p>In R3 both versions see <code>rejected</code>. The <code>checkpoint</code> version trusts saved permissions and sends A2. The history contains exactly one correct row, K1. The duplicate check passes even though W1 wrote it without permission. The <code>recheck</code> version checks write access before starting A2 and stops with <code>write_denied</code>. The checkpoint still holds A1. A worker with the required permissions can take over.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">allows</span><span class="p">(</span><span class="s2">"write"</span><span class="p">,</span> <span class="n">intent</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"write_denied"</span><span class="p">,</span> <span class="n">status</span>
+<span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">attempt</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+<span class="n">receipt</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">])</span>
+</code></pre></div>
+<p>Imagine moving the assignment above the check. At the next restart W1 would look up A2 even though nobody sent it. Try the control case with <code>--access full</code> in R3. Both versions should write K1 on A2.</p>
+<p>In R2, W1 only needs to read the journal and save K1 locally. Both versions close the step without adding a row. Now revoke read access too (<code>none</code>). The first version still reads the journal without permission. The second returns <code>read_denied</code>. The label <code>not_read</code> means no lookup took place. In R4 with read access, the lookup ran but the receipt was still missing (<code>unknown</code>).</p>
+</details>
+<p>The simulation runs the check and the action in sequence. In a live system, have the catalog <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request">check permissions on every request</a> for the current worker, action and item. Access can change between a check in the assistant and the write.</p>
 <h2 id="retry-claim">Two workers and the right to send A2</h2>
 <p>“The checkpoint shows one owner, one receipt and a completed step. Why does the catalog list revision three of FLT-42 twice?”</p>
 <p>Go back to <a href="playground.html?case=R3&amp;step=3">the definitive rejection of A1</a>. The catalog guarantees that A1 can no longer write a row. This time two workers, W1 and W2, pick up CAT-417. Both read the same checkpoint, match the request details against the journal and get <code>rejected</code>. Each has grounds to retry. Which one gets to send A2?</p>
@@ -1881,7 +1923,7 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
         <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
     <span class="k">return</span> <span class="n">changed</span>
 </code></pre></div>
-<p>How many rows will each worker update? Predict the two pairs of numbers. Then run this command from the extracted directory. Python 3.12 and the standard library are enough.</p>
+<p>Predict how many rows each worker will update.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send
 </code></pre></div>
 <details>
@@ -1998,7 +2040,7 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span cl
 </tbody>
 </table>
 <p>Only the current owner can save the first receipt in the checkpoint. What would a user learn if the assistant checked only the checkpoint? What would an evaluator see in the revision history?</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="fence.py">fence.py</a> from that directory with Python 3.12. The scenario specifies the timing and delivery order. Each policy runs against its own in-memory SQLite database.</p>
+<p>In <a href="fence.py">fence.py</a> the scenario sets timing and delivery order. Each policy uses its own in-memory SQLite database.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--json
 </code></pre></div>
@@ -2080,7 +2122,7 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 <li>In R19, W2 sends revision 4 with the same key. Another copy of the original revision 3 follows.</li>
 </ul>
 <p>Compare three policies. The <code>fenced</code> catalog checks only the token. The <code>key</code> catalog checks the key and parameters. The <code>combined</code> catalog checks both. Predict the reply to W2’s request for revision 4. Can W2 still recover K1 afterward?</p>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the commands from that directory. Python 3.12 and the standard library are enough. The output labels item revisions as <code>v3</code> and <code>v4</code>. The arrow shows the token floor before and after each request.</p>
+<p>In the output, <code>v3</code> and <code>v4</code> are revisions. The arrow shows how the token floor changes.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19
 </code></pre></div>
@@ -2240,7 +2282,7 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <li><code>done</code> — the step is already closed. Make no calls.</li>
 <li><code>review</code> — refer the open request for manual review.</li>
 </ul>
-<p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory with Python 3.12. Enter five codes separated by spaces in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
+<p>In the <a href="exercise.py">exercise</a>, enter five space-separated codes in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
 <details>

@@ -1,0 +1,23 @@
+.wrap { max-width: 59rem; }
+.pair { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin: .5rem 0 1rem; }
+.panel { margin: 0; }
+.prior { background: var(--accent-soft); }
+.prior strong { font-size: 1.25rem; }
+.choices select { display: block; margin-top: .3rem; }
+.choices label { min-width: 0; }
+#results { margin-top: 1.6rem; }
+.pair article { border-top: .23rem solid var(--accent); }
+.pair article.warning { border-top-color: var(--bad); }
+.warning strong { color: var(--bad); }
+dl { display: grid; grid-template-columns: auto auto; margin: .5rem 0 0; }
+dt, dd { border-top: 1px solid var(--line); padding: .35rem 0; }
+dd { text-align: right; overflow-wrap: anywhere; margin-left: .5rem; font-variant-numeric: tabular-nums; }
+summary { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: .18rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
+footer { margin-top: 1.6rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .94rem; }
+@media (max-width: 43rem) {
+  .pair { grid-template-columns: 1fr; gap: .6rem; }
+  .lab-header { margin-bottom: .6rem; }
+}
+.choices select { width: 100%; }
+.choices label { width: 100%; }

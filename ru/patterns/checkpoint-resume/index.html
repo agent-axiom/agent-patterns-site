@@ -927,6 +927,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resume-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        У исполнителя отозвали право записи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#retry-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1374,6 +1385,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resume-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        У исполнителя отозвали право записи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#retry-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1611,7 +1633,7 @@
 <figcaption>В R2 обе версии теряют один и тот же ответ. Сверка позволяет закрыть попытку A1 по квитанции K1. При повторной отправке в каталоге появляются две строки для одного поручения. <span class="diagram-files"><a href="../../assets/figures/sketch-journal-recovery.svg">Увеличить рисунок</a> · <a download="sketch-journal-recovery.excalidraw" href="../../assets/figures/sketch-journal-recovery.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
 </figure>
 <h2 id="_1">Что пережило остановку процесса</h2>
-<p>Каталог хранит историю редакций. Каждая успешная команда добавляет строку. Если два раза послать один и тот же артикул, редакцию и единицу измерения, история пополнится дважды. На экране «текущая карточка» оба раза будет написано одно и то же. Поэтому проверим историю. По поручению CAT-417 должна появиться <strong>ровно одна</strong> строка с редакцией 3 и единицей «шт.». Завершённый шаг должен ссылаться на эту строку.</p>
+<p>Две одинаковые команды добавят две строки в историю редакций. В текущей карточке дубль не виден. Проверим, что для CAT-417 в истории <strong>ровно одна</strong> строка с редакцией 3 и единицей «шт.», а завершённый шаг ссылается на неё.</p>
 <table>
 <thead>
 <tr>
@@ -1638,10 +1660,10 @@
 </tr>
 </tbody>
 </table>
-<p>До отправки исполнитель сохраняет поручение CAT-417, его параметры и номер попытки A1. Если потребуется повтор, сначала сохраняет номер A2. У поручения остаётся прежний номер. Так после второго сбоя можно выяснить судьбу именно второй отправки. Само присутствие CAT-417 в запросе ничего не говорит о том, устранит ли каталог дубли. Наш каталог принимает каждый вызов отдельно.</p>
+<p>Перед отправкой исполнитель сохраняет CAT-417, параметры и номер попытки A1. Перед повтором меняет A1 на A2. Номер поручения остаётся прежним. Сам по себе он не защищает от дублей.</p>
 <h2 id="_2">Когда стоит отправить запрос повторно</h2>
-<p>Первый исполнитель читает контрольную точку. Если шаг ещё открыт и ответ предыдущего процесса потерян, он посылает команду снова. Это разумная догадка для запроса, который действительно затерялся в дороге. После успешной записи та же догадка даёт дубль.</p>
-<p>Второй исполнитель использует номер поручения, номер попытки и сохранённые параметры для сверки с внешним журналом. Политику восстановления выполняет код инструмента. Языковая модель может изложить результат человеку, а решение о повторной записи воспроизводится без вызова модели.</p>
+<p>Первый исполнитель повторяет команду, если шаг остался открытым. Это поможет при потере запроса, но даст дубль при потере ответа после записи.</p>
+<p>Второй сверяет поручение, попытку и параметры с журналом. Решение принимает код инструмента без вызова модели. Пока у обоих есть права чтения и записи.</p>
 <table>
 <thead>
 <tr>
@@ -1675,10 +1697,10 @@
 <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
 </code></pre></div>
-<p>В журнале уже есть квитанция K1 для CAT-417 и попытки A1. Функция <code>lookup</code> сверяет параметры записи с поручением и возвращает <code>("applied", "K1")</code>. Поэтому <code>recovery_action</code> выбирает <code>confirm</code>. Исполнитель сохраняет K1 в контрольной точке и закрывает шаг. В каталоге остаётся одна строка. При простом повторе срабатывает <code>retry</code>. Исполнитель присваивает новой попытке номер A2, и <code>catalog.apply</code> добавляет строку K2. На шаге 4 это видно в истории редакций. <a href="playground.html?case=R2&amp;step=4">Сравнить K1 и K2 в R2</a></p>
-<p>Разница особенно заметна, если журнал опаздывает. В R4 запрос уже выполнился. При первой сверке журнал пуст. Функция <code>lookup</code> возвращает <code>unknown</code>, и исполнитель выбирает <code>wait</code>. Ко второй сверке в журнале появляется квитанция K1. Ожидание стоит одного дополнительного обращения к журналу и позволяет закрыть задачу с одной строкой. Между сверками помощник может честно ответить пользователю «Запрос отправлен. Подтверждение записи пока не получено». <a href="playground.html?case=R4&amp;step=3">Открыть R4 в момент первой сверки</a></p>
-<p>В R5 в журнале есть запись по тому же артикулу FLT-42. Она относится к поручению CAT-392 и редакции 2. Запрос CAT-417 затерялся до каталога. Это видно проверяющему, который задавал события опыта. Исполнитель видит только чужую квитанцию и действовать на её основании не может. Даже десять пустых ответов подряд сами по себе не докажут, что исходный запрос уже никогда не придёт. По истечении срока ожидания для ручного разбора полезно передать номер поручения, параметры и последнюю попытку. <a href="playground.html?case=R5&amp;step=4">Проверить, к какому поручению относится квитанция в R5</a></p>
-<p>А зачем хранить номер попытки, если уже есть номер поручения? В R6 в журнале сохраняется квитанция об окончательном отказе по A1. Исполнитель начал A2, получил K1 и снова остановился до сохранения квитанции. После второго запуска прочитать старый отказ и повторить запрос ещё раз было бы ошибкой. Смотрим, что вернёт функция из примера для <strong>одного и того же журнала</strong> после публикации квитанции A2. Этот фрагмент можно выполнить из папки с распакованным архивом.</p>
+<p>В R2 функция <code>lookup</code> находит квитанцию для CAT-417 и A1 с нужными параметрами и возвращает <code>("applied", "K1")</code>. Ветка <code>confirm</code> сохраняет K1 локально. При простом повторе ветка <code>retry</code> начинает A2, и <code>catalog.apply</code> добавляет K2. <a href="playground.html?case=R2&amp;step=4">Сравнить строки в R2</a></p>
+<p>В <a href="playground.html?case=R4&amp;step=3">R4</a> запись прошла, но журнал ещё пуст. В ответ на <code>unknown</code> исполнитель выбирает <code>wait</code>. Пока можно сообщить «Запрос отправлен. Ждём подтверждения». Вторая сверка находит K1.</p>
+<p>В <a href="playground.html?case=R5&amp;step=4">R5</a> артикул FLT-42 совпал, но квитанция выдана для CAT-392 и редакции 2. Проверяющий знает, что CAT-417 потерялся. Исполнитель даже после десяти пустых ответов не знает, дойдёт ли запрос позже. Когда время истечёт, передайте на ручную сверку номер поручения, параметры и последнюю попытку.</p>
+<p>Зачем хранить номер попытки? В R6 каталог отклонил A1. Исполнитель начал A2, получил K1 и снова остановился до сохранения квитанции. Проверьте обе попытки в одном журнале из папки с <a href="experiment.zip">распакованным примером</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">lookup</span>
@@ -1743,7 +1765,7 @@
 <p>У простого повтора три дубля в шести сценариях. У сверки дублей нет, пять поручений завершены, одно осталось открытым. Это шесть подобранных историй отказа. Их частоты в работающем каталоге придётся измерять отдельно.</p>
 <p>Включите в R5 ошибочное правило, которое позволяет закрывать задачу при пустом результате поиска. В истории по-прежнему ноль нужных строк, зато локально теперь стоит «готово». Это один скрытый пропуск. Включите то же правило в R4. Строка уже есть, поэтому счётчик пропусков показывает ноль. А какую квитанцию исполнитель сможет предъявить пользователю? <a href="playground.html?case=R5&amp;step=6&amp;trust_empty=1">Проверить ошибочное правило в R5</a></p>
 <h2 id="_4">Остановите процесс на своём компьютере</h2>
-<p>В браузере кнопка воспроизводит событие сценария. В локальном опыте можно действительно завершить процесс с потерей памяти. Исполнитель хранит контрольную точку в одной базе SQLite, учебный каталог — строки и журнал в другой. Для запуска достаточно Python 3 и распакованного архива. Все данные останутся в выбранных вами папках. <a href="experiment.zip">Скачать код и сценарии</a></p>
+<p>В браузере мы воспроизводим сбой. Локально процесс действительно остановится. Одна база SQLite хранит контрольную точку, другая — строки и журнал каталога. Для всех примеров главы достаточно Python 3.12 и стандартной библиотеки. <a href="experiment.zip">Скачать архив</a></p>
 <p>Начните из папки с распакованными файлами. Выберите для каждого варианта новое имя каталога. Команда <code>start</code> намеренно завершается с кодом <strong>75</strong> сразу после записи во внешнюю базу. Следующую команду запустите отдельно, чтобы прочитать сведения с диска в новом процессе.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
@@ -1774,7 +1796,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>У каждого исполнителя своя копия каталога. При пустом ответе первый сразу отправляет A2 (<code>immediate</code>). Второй оставляет A1 в контрольной точке и снова спрашивает о ней (<code>recheck</code>). Сверяемся при запуске, на второй и пятой секундах. Получив квитанцию, заканчиваем. Время условное, ответ на A2 приходит сразу.</p>
 <h3 id="journal-receipt">Какую попытку подтверждает квитанция</h3>
 <p>Предскажите номер попытки и квитанцию в каждой контрольной точке. Сколько строк будет в истории сразу после первого решения и к концу опыта?</p>
-<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="lag.py">lag.py</a> из этой папки. Достаточно Python 3.12. Ключ <code>--first</code> останавливает опыт после первого решения. Вторая команда повторяет опыт с начала до конца.</p>
+<p>В <a href="lag.py">lag.py</a> ключ <code>--first</code> останавливает опыт после первого решения. Вторая команда покажет весь ход событий с начала.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -1861,6 +1883,26 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>В R10 можно ответить так. «Запрос на добавление третьей редакции FLT-42 отправлен. За пять секунд каталог не подтвердил запись. Номер обращения — CAT-417». Для следующей сверки сохраните вместе с поручением параметры карточки и номер A1. Если отправить A2 по истечении пяти секунд, дубль появится на пять секунд позже.</p>
 </details>
 <p>Задайте <code>--lag 3</code>. Квитанция доступна с третьей секунды, но исполнитель увидит её на пятой. Стоят ли эти две секунды дополнительного чтения? В R9 за него тоже придётся заплатить, а закончить раньше не получится.</p>
+<h2 id="resume-permissions">У исполнителя отозвали право записи</h2>
+<p>До сбоя W1 мог читать журнал и менять карточку FLT-42. Пока процесс стоял, ему оставили только чтение. Локальную контрольную точку он по-прежнему может обновлять. В ней остались открытая попытка A1 и прежний список прав.</p>
+<p>В R3 каталог окончательно отклонил A1. В R2 он принял A1 и опубликовал квитанцию K1. <strong>В каком случае W1 может завершить шаг сам?</strong> Предскажите, что появится в истории редакций и в контрольной точке.</p>
+<p><a href="permissions.html">Сравнить решения в браузере</a> или запустить <a href="permissions.py">permissions.py</a> из <a href="experiment.zip">архива</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span>none<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сверить действия W1</summary>
+<p>В R3 обе версии видят <code>rejected</code>. Версия <code>checkpoint</code> доверяет сохранённым правам и отправляет A2. В истории ровно одна правильная строка K1. Проверка на дубли пройдёт, хотя W1 записал её без разрешения. Версия <code>recheck</code> проверяет право записи перед началом A2 и останавливается с <code>write_denied</code>. В контрольной точке остаётся A1. Продолжить сможет исполнитель с нужными правами.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">allows</span><span class="p">(</span><span class="s2">"write"</span><span class="p">,</span> <span class="n">intent</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"write_denied"</span><span class="p">,</span> <span class="n">status</span>
+<span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">attempt</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
+<span class="n">receipt</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">])</span>
+</code></pre></div>
+<p>Перенесите мысленно присваивание выше проверки. При следующей сверке W1 будет искать в журнале A2, которую никто не отправил. Проверьте и обратный случай с <code>--access full</code>. Обе версии должны записать K1 по A2.</p>
+<p>В R2 достаточно прочитать журнал и сохранить K1 локально. Обе версии закроют шаг без новой записи. Теперь отзовите и чтение (<code>none</code>). Первая версия всё ещё читает журнал без разрешения. Вторая вернёт <code>read_denied</code>. Отметка <code>not_read</code> означает, что запроса к журналу не было. При задержке в R4 с правом чтения запрос был, но квитанция ещё не видна (<code>unknown</code>).</p>
+</details>
+<p>В опыте проверка и действие идут подряд. В рабочей системе <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request">проверяйте права при каждом обращении</a> на стороне каталога для текущего исполнителя, операции и карточки. Между проверкой в помощнике и записью доступ могут отозвать.</p>
 <h2 id="retry-claim">Два исполнителя и право на A2</h2>
 <p>«В контрольной точке один владелец, одна квитанция и отметка “готово”. Почему третья редакция FLT-42 попала в историю дважды?»</p>
 <p>В <a href="playground.html?case=R3&amp;step=3">R3</a> каталог окончательно отклонил A1. Теперь CAT-417 подхватили W1 и W2. Оба прочитали одну контрольную точку, сверили параметры с журналом и получили <code>rejected</code>. Кто из них отправит A2?</p>
@@ -1881,7 +1923,7 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
         <span class="n">changed</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
     <span class="k">return</span> <span class="n">changed</span>
 </code></pre></div>
-<p>Предскажите, сколько строк изменит каждый исполнитель. Распакуйте <a href="experiment.zip">архив главы</a> и выполните команду из этой папки. Достаточно Python 3.12 со стандартной библиотекой.</p>
+<p>Предскажите, сколько строк изменит каждый исполнитель.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -1998,7 +2040,7 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span cl
 </tbody>
 </table>
 <p>В контрольную точку попадает первая квитанция действующего владельца. Предскажите, что увидит пользователь, если помощник проверит одну лишь контрольную точку. А что увидит проверяющий в истории редакций?</p>
-<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="fence.py">fence.py</a> из этой папки. Достаточно Python 3.12. Время и порядок доставки заданы в сценарии. Каждая версия работает со своей базой SQLite в памяти.</p>
+<p>В <a href="fence.py">fence.py</a> время и порядок доставки заданы в сценарии. У каждой версии своя база SQLite в памяти.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--json
 </code></pre></div>
@@ -2080,7 +2122,7 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 <li>В R19 W2 под тем же ключом присылает редакцию 4. Затем снова приходит исходная редакция 3.</li>
 </ul>
 <p>В <code>fenced</code> каталог проверяет токен, в <code>key</code> — ключ и параметры, в <code>combined</code> — и то и другое. Что получит W2 на редакцию 4? Сможет ли он потом восстановить K1?</p>
-<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите пример из этой папки на Python 3.12. В выводе <code>v3</code> и <code>v4</code> обозначают редакции, стрелка показывает изменение порога токена.</p>
+<p>В выводе <code>v3</code> и <code>v4</code> обозначают редакции, стрелка показывает изменение порога токена.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2240,7 +2282,7 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <li><code>done</code> — шаг уже закрыт, ничего не вызывать.</li>
 <li><code>review</code> — передать открытое поручение на ручную проверку.</li>
 </ul>
-<p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="exercise.py">упражнение</a> из этой папки на Python 3.12. Введите пять кодов через пробел в порядке R22–R26. Вместо пропущенного ответа поставьте <code>?</code>. Программа отметит верные решения и даст подсказки по остальным.</p>
+<p>В <a href="exercise.py">упражнении</a> введите пять кодов через пробел в порядке R22–R26. Для пропуска поставьте <code>?</code>. Программа отметит верные решения и даст подсказки по остальным.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the worker resume? · Chapter 15</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="permissions.css">
+  <script type="module" src="permissions.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#resume-permissions">← Chapter 15. Checkpoints</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Can the worker resume?</h1>
+    <p>W1 lost the catalog’s reply. Predict whether W1 can close the step, how many rows will be added and which permissions it will need.</p>
+  </header>
+  <noscript>Enable JavaScript or run permissions.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>W1’s checkpoint</h2>
+        <strong>CAT-417 · FLT-42 · v3</strong>
+        <p>A1 is open. No receipt saved.</p>
+        <p>Before the crash W1 could read the journal and update the item. Local saves are always allowed.</p>
+      </section>
+      <section class="panel">
+        <h2>At restart</h2>
+        <div class="choices">
+          <label>What happened in the catalog
+            <select id="case">
+              <option value="R3">R3 · A1 definitively rejected</option>
+              <option value="R2">R2 · K1 visible in journal</option>
+              <option value="R4">R4 · K1 exists, journal delayed</option>
+            </select>
+          </label>
+          <label>W1’s current access to FLT-42
+            <select id="access">
+              <option value="read">Read only</option>
+              <option value="none">No access</option>
+              <option value="full">Read and write</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <button id="reveal">Compare decisions</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>First check after the crash</h2>
+      <div class="pair">
+        <article class="panel" id="checkpoint">
+          <h3>Permissions from the checkpoint</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+        <article class="panel" id="recheck">
+          <h3>Current permissions</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Checks, decisions and catalog history (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>These results come from a Python simulation. Only the evaluator sees the history. To reproduce them, extract the archive and run this command.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
