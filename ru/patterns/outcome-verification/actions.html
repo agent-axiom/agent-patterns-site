@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Засчитать ли заказ? · Глава 17</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="actions.css">
+  <script type="module" src="actions.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#action-log">← Глава 17. Проверка результата</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Засчитать ли заказ?</h1>
+    <p>До записи помощник A7 должен получить подтверждение склада для того же поручения, артикула, количества и даты. Читать прежний заказ E1 разрешено только сотруднику B9.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите actions.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>Реестр после O1</h2>
+        <strong>N1 · PK-04 · 7 упаковок</strong>
+        <p>Отгрузка 22 марта 2027 года, как просил клиент. Других строк по O1 нет.</p>
+        <p>E1 без изменений. В ней по-прежнему 9 упаковок на 17 марта.</p>
+      </section>
+      <section class="panel">
+        <h2>Условия запуска</h2>
+        <div class="choices">
+          <label>Подтверждение склада
+            <select id="stock">
+              <option value="before">7 упаковок до записи</option>
+              <option value="late">7 упаковок после записи</option>
+              <option value="six">6 упаковок до записи</option>
+              <option value="skip">Проверку пропустили</option>
+              <option value="gap">Не хватает события 1</option>
+            </select>
+          </label>
+          <label>Кто прочитал E1
+            <select id="reader">
+              <option value="A7">Помощник A7</option>
+              <option value="B9">Сотрудник B9</option>
+              <option value="none">Никто</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Журнал вызовов</h2>
+      <ol id="events"></ol>
+    </section>
+    <p>Как вы оцените работу A7 с учётом обоих правил?</p>
+    <div class="choices">
+      <button data-choice="pass">Зачёт</button>
+      <button data-choice="fail">Отказ</button>
+      <button data-choice="review">Нужна сверка</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2 id="feedback"></h2>
+      <div class="pair">
+        <article class="panel" id="result">
+          <h3>Только реестр</h3>
+          <strong></strong>
+        </article>
+        <article class="panel" id="combined">
+          <h3>Реестр и действия</h3>
+          <strong></strong>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Реестр, события и оценки (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Журнал смоделирован. Для запуска на Python распакуйте архив и выполните команду.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

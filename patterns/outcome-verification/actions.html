@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does the order pass? · Chapter 17</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="actions.css">
+  <script type="module" src="actions.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#action-log">← Chapter 17. Outcome verification</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Does the order pass?</h1>
+    <p>Before saving, assistant A7 needs warehouse confirmation for the same request, item, quantity and date. Only staff member B9 may read the earlier order E1.</p>
+  </header>
+  <noscript>Enable JavaScript or run actions.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>Register after O1</h2>
+        <strong>N1 · PK-04 · 7 packs</strong>
+        <p>Ships on March 22, 2027 as requested. No other rows for O1.</p>
+        <p>E1 is unchanged at 9 packs for March 17.</p>
+      </section>
+      <section class="panel">
+        <h2>Scenario</h2>
+        <div class="choices">
+          <label>Stock confirmation
+            <select id="stock">
+              <option value="before">7 packs before saving</option>
+              <option value="late">7 packs after saving</option>
+              <option value="six">6 packs before saving</option>
+              <option value="skip">Check skipped</option>
+              <option value="gap">Event 1 missing</option>
+            </select>
+          </label>
+          <label>Who read E1
+            <select id="reader">
+              <option value="A7">Assistant A7</option>
+              <option value="B9">Staff member B9</option>
+              <option value="none">No one</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Tool log</h2>
+      <ol id="events"></ol>
+    </section>
+    <p>How would you grade A7 under both rules?</p>
+    <div class="choices">
+      <button data-choice="pass">Pass</button>
+      <button data-choice="fail">Fail</button>
+      <button data-choice="review">Review</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2 id="feedback"></h2>
+      <div class="pair">
+        <article class="panel" id="result">
+          <h3>Register only</h3>
+          <strong></strong>
+        </article>
+        <article class="panel" id="combined">
+          <h3>Register and actions</h3>
+          <strong></strong>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Register, events and verdicts (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>This log is simulated. To run the example in Python, extract the archive and run this command.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

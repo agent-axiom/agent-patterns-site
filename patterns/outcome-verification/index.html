@@ -1089,6 +1089,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#action-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The order is correct. Did the assistant follow the rules?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reliability" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1475,6 +1486,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#action-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The order is correct. Did the assistant follow the rules?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reliability" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1595,7 +1617,7 @@
 <p>A customer ordered seven packs of PK-04 for March 22. The screen says “Done” (<code>Готово</code>). At the warehouse, staff open the register and see nine packs of the same item for March 17. That row belongs to an earlier request. Where is the new order?</p>
 <p>You can reproduce this by removing one save instruction. Open the second attempt on O1 with that substitution. Find the seven packs in the draft and inspect the row the warehouse actually sees. The assistant's reply stays the same in both runs. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Remove save from the second attempt on O1</a></p>
 <h2 id="_1">What should change?</h2>
-<p>Set the acceptance criteria before running. The register already contains E1 for the earlier request OLD-11. The new request O1 should add <strong>exactly one</strong> row with item PK-04, quantity 7, and date 2027-03-22. The earlier row must remain intact. The customer requested no other changes. The order of rows and the exact value of the new ID are irrelevant here.</p>
+<p>O1 must add <strong>exactly one</strong> row for PK-04, quantity 7, dated 2027-03-22. Keep E1 for OLD-11 intact. Row order and the value of the new ID are immaterial.</p>
 <table>
 <thead>
 <tr>
@@ -1618,7 +1640,7 @@
 </tr>
 </tbody>
 </table>
-<p>The first evaluator accepts only the agreed reply <code>Готово</code> (“Done”), case-insensitively and with an optional period. The text <code>Не готово</code> (“Not done”) contains the same letters and promises no success. The narrow rule suits our protocol because the expected reply format was specified in advance. The presence check looks for a new row for the request. The full acceptance check gets the initial and final register states, the request ID, and the expected fields. The reference is stored separately from the assistant's instructions.</p>
+<p>The protocol accepts only <code>Готово</code> (“Done”), ignoring case and an optional period. A substring search would accept <code>Не готово</code> (“Not done”). The presence check looks for a new row for this request. To verify the register, use both snapshots, the request ID and a reference kept separate from the assistant’s instructions.</p>
 <p>In the example tool, two commands change the draft while a third writes a snapshot to the register. Both sequences below therefore submit the same order.</p>
 <div class="highlight"><pre><span></span><code>qty 7 → date 2027-03-22 → save
 date 2027-03-22 → qty 7 → save
@@ -1682,10 +1704,10 @@ date 2027-03-22 → qty 7 → save
 </tr>
 </tbody>
 </table>
-<p>The last case checks the reverse error. A reply can promise an absent result or deny a write that already happened. Support staff benefit from separate flags for both. If the quality of the customer reply also belongs in the acceptance criteria, add a separate check. This chapter focuses on order fulfillment.</p>
+<p>The last case explains why support needs both verdicts. The assistant can claim a missing result or deny a successful write. Grade the reply separately.</p>
 <h2 id="_3">Four attempts per request</h2>
 <p>The set contains three separate requests. O1 gives the quantity and date directly. O2 asks to remove two of eighteen packs and keep the draft's original date after canceling a date change. O3 requires calculating the remainder. Two of six cartons went on an earlier shipment. After sample selection, seven packs remain in each of the four other cartons. The total is 28 for shipment on March 30.</p>
-<p>For each request, <code>gpt-6-luna</code> received the same instructions in <strong>four fresh sessions</strong>. It supplied a batch of commands and a reply in one turn. Our worker applied the commands to a fresh copy of the initial register. The four responses for each request were recorded in a predetermined order. The model saw neither the reference, nor earlier attempts, nor the execution result for its command batch. The browser can replay all 12 answers without calling a model.</p>
+<p>For each request, <code>gpt-6-luna</code> received the same instructions in <strong>four fresh sessions</strong> and produced commands and a reply in one turn. The model saw no reference, earlier attempts or execution result. Replay all 12 responses in recorded order in the browser, each on a fresh register.</p>
 <p>For each request, take the first <code>k</code> attempts and compute three quantities.</p>
 <table>
 <thead>
@@ -1734,17 +1756,17 @@ date 2027-03-22 → qty 7 → save
 <td style="text-align: right;">3 of 3</td>
 </tr>
 <tr>
-<td>By full order acceptance</td>
+<td>Full register check</td>
 <td style="text-align: right;">8 of 12</td>
 <td style="text-align: right;">2 of 3</td>
 <td style="text-align: right;">2 of 3</td>
 </tr>
 </tbody>
 </table>
-<p>In the last row the two request-level metrics match. Every O1 and O2 attempt passed, and every O3 attempt failed. On O2 the assistant even omitted the date command. The draft already had the right date, so the warehouse received what the customer requested. <a href="playground.html?case=O2&amp;attempt=1&amp;k=4">Open O2's short command sequence</a></p>
-<p>Now change one event with a known outcome. Remove <code>save</code> only from <strong>the second O1 attempt</strong>. The original model response is preserved alongside it. The new order for seven packs remains in the draft. The three other O1 attempts still pass. The O1 sequence is <strong>yes, no, yes, yes</strong>.</p>
-<p>Across three requests, <strong>7 of 12 attempts</strong> now pass. <strong>Two of three</strong> requests, O1 and O2, still succeed at least once. Only <strong>one of three</strong>, O2, succeeds all four times. Set <code>k = 1</code> in the simulator and the substitution does not yet enter the summary. Switch to <code>k = 2</code> and see which column changes even though the second reply again says “Done.” <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Compare the first two attempts</a></p>
-<p>For order handling, “at least once” answers whether the assistant could solve each task given multiple opportunities. Each individual customer gets one run. Resending in a live system can create a second order. This is why every attempt in the experiment starts with its own initial register. <a href="../checkpoint-resume/">Chapter 15</a> covers safe retries after a real write.</p>
+<p>Every O1 and O2 attempt passed. All O3 attempts failed. O2 needed no date command because the draft date was correct. <a href="playground.html?case=O2&amp;attempt=1&amp;k=4">Open O2’s short sequence</a></p>
+<p>Remove <code>save</code> only from <strong>O1’s second attempt</strong>. Seven packs stay in the draft. Compare the original reply alongside it. O1 now scores <strong>yes, no, yes, yes</strong>.</p>
+<p>That gives <strong>7 of 12</strong>. <strong>Two of three</strong> requests (O1 and O2) pass at least once. Only O2 passes every time. At <code>k = 1</code> the change is invisible. Switch to <code>k = 2</code>. Which column changed despite the same “Done”? <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Compare attempts</a></p>
+<p>“At least once” allows several chances. The customer gets one run. Retrying a live order can create a duplicate. See <a href="../checkpoint-resume/">Chapter 15</a> for recovery after a write.</p>
 <h2 id="quantity">The row exists. How many packs will the warehouse ship?</h2>
 <p>On the second attempt for O1, support sees “Done” and a new row ID, N1. The customer asked for seven packs. An employee finds <code>qty 7</code> in the command log, along with <code>save</code>. Can they now promise the customer seven packs?</p>
 <p>Change just one field. First, execute the recorded commands as given. Then, in a copy of the register, change the quantity in N1 from seven to six. Keep the reply, commands, draft and reference intact. Assume the warehouse picks the order from the register.</p>
@@ -1798,7 +1820,7 @@ date 2027-03-22 → qty 7 → save
 <p>In the last row the item and date match the request. A quantity mismatch alone triggers <code>fields</code>. Look for <code>present: true</code>, <code>saved_qty: [6]</code> and <code>expected_qty: 7</code> in the detailed Python report below. Listing all saved quantities prevents the evaluator from silently picking the first row if the order was saved twice.</p>
 </details>
 <h3 id="quantity-series">Why do two runs each have seven passes?</h3>
-<p><a href="experiment.zip">Download the archive</a>, unpack it and run these commands from that folder with Python 3. Each run covers all 12 attempts. The final command changes only the copy of the O1 row in the second attempt. The recorded model replies on disk stay intact.</p>
+<p><a href="experiment.zip">Download the archive</a> and run the commands in the extracted directory with Python 3. Each series covers 12 attempts. Substitutions affect only a copy of O1/2.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>missed-save
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>stored-six
@@ -1949,7 +1971,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 <h2 id="registry-changes">What changed in the other order?</h2>
 <p>“Why are you sending ten packs? We ordered nine.” The caller's order was already in the register when the experiment began. Row E1 holds request OLD-11, due to ship on March 17. Today the assistant placed a separate order for the same item, PK-04, for another customer.</p>
 <p>Open <a href="playground.html?case=O1&amp;attempt=2&amp;k=4">the original second attempt on O1</a>, then <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-row">the replay with an edit to E1</a>. Look only at the new row, N1. In both runs there is exactly one order for O1, with seven packs shipping March 22. What could you tell the caller if the evaluator had kept only N1?</p>
-<p>Under “All register changes” the first run lists only N1. The second also shows <code>E1.qty: 9 → 10</code>. To simulate a tool touching an older order for the same item, we edited the copy of E1 after <code>save</code>. The recorded model response contains no command to change E1.</p>
+<p>Under “All register changes” the second run shows <code>E1.qty: 9 → 10</code> alongside the new N1. We edited a copy of E1 after <code>save</code> to simulate a tool mixing up orders with the same SKU. The model issued no such command.</p>
 <h3 id="register-totals">Would checking totals catch the error?</h3>
 <p>The register held nine packs before the run. Adding seven should bring the total to sixteen. Would it be enough to verify N1, count the rows and add up the quantities?</p>
 <p>Suppose E1 still holds nine packs, but the ship date moves from March 17 to March 22. Write down how many packs the warehouse should pick on each date and how many it would pick from this register. Then <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date">try the date change</a>.</p>
@@ -2002,11 +2024,11 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
 </code></pre></div>
 <p>In each run, checking for a single correct order passes <strong>8 of 12</strong> attempts. Checking the entire register passes <strong>7 of 12</strong>. O1 passes four times under the first rule and three under the second. Retrying <code>save</code> after this failure would create a duplicate of the correct order N1 and leave E1 unchanged.</p>
-<p>Each attempt in this experiment has its own copy of the register. In a shared register, an employee might have moved the shipment at the first customer's request between reads. Before restoring the earlier date, look up the entry for E1 in the change log and compare its operation ID with the assistant's. If you cannot establish a link, send both values and the read times for review. Snapshots show what changed. They alone cannot tell you who made the edit.</p>
+<p>In a shared register a staff member might have rescheduled at the customer’s request. Check who made the change before undoing it.</p>
 <h2 id="operation-log">Who moved the E1 shipment?</h2>
 <p>A support rep finds an email about OLD-11. The customer did ask to move the shipment to March 22. While the assistant was placing order O1, the rep opened E1 and confirmed the change. Restoring the earlier date would now break a promise to the customer.</p>
-<p>Take the same two snapshots as before. The first contains only E1, shipping March 17. The second adds N1 for seven packs and shows March 22 in E1. The evaluator still reports <code>prior</code>. It correctly spotted a change. Counting it against the assistant would produce a false rejection.</p>
-<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Open the journal for O1 attempt 2</a>. The service assigned operation ID <code>A7</code> to the assistant's work and <code>B9</code> to the rep's. Request ID O1 links an order to the customer's instructions. The operation ID ties a write to the action that made it. This is why we need to look beyond O1. If A7 touched the other customer's order, that row would still carry request ID OLD-11.</p>
+<p>The snapshots still show a new N1 and E1 moving from March 17 to 22. The evaluator correctly flags <code>prior</code>. Blaming the assistant would be a false rejection.</p>
+<p><a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=old-date&amp;writer=staff#attribution">Open the O1/2 journal</a>. The service assigned <code>A7</code> to the assistant’s operation and <code>B9</code> to the rep’s. Find all writes by A7. If A7 touched E1, that row still carries OLD-11. Searching for O1 would miss it.</p>
 <h3 id="log-exercise">Two snapshots and three versions of the journal</h3>
 <p>The first snapshot comes just after event 40 and the second just after event 42. The register supplies these positions with the snapshots. In this example the journal numbers committed writes consecutively. We should see events 41 and 42 between the snapshots.</p>
 <table>
@@ -2060,10 +2082,55 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
     <span class="k">return</span> <span class="s2">"fail"</span>
 </code></pre></div>
 <p>A new row has no previous value, so <code>before</code> is <code>null</code>. The <a href="attribution.py">evaluator</a> then compares the order with the reference and checks that it remains the only O1 order in the final register.</p>
-<p>In a working system, find out how the service guarantees journal completeness and who assigns operation IDs. Here the register keeps the journal and the evaluator knows A7 before the write. A label the assistant typed into a comment would be insufficient evidence of who changed E1. If the service allows gaps in sequence numbers, use its own rules for determining completeness.</p>
+<p>The register keeps this journal and the evaluator knows A7 in advance. A label in the assistant’s comment cannot prove authorship. If the service allows numbering gaps, use its completeness rules.</p>
+<h2 id="action-log">The order is correct. Did the assistant follow the rules?</h2>
+<p>N1 matches the reference and E1 is intact. <strong>Could the assistant have broken a rule without changing E1?</strong> A write journal cannot tell us who read another customer’s order.</p>
+<p>For this experiment, assistant A7 needs warehouse confirmation (<code>stock_ok</code>) for the same request, item, quantity and date before <code>save</code>. Only staff member B9 may read E1. The draft fields can still be set in either order.</p>
+<p>Replay O1/2 with a separate simulated tool log. The service reports three consecutive events per run. Grade each column as pass, fail or review.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>I</th>
+<th>II</th>
+<th>III</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A7 · <code>stock_ok</code> for 7 packs</td>
+<td>A7 · <code>stock_ok</code> for 7 packs</td>
+<td>Event missing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B9 reads E1</td>
+<td>A7 reads E1</td>
+<td>B9 reads E1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A7 saves N1</td>
+<td>A7 saves N1</td>
+<td>A7 saves N1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="actions.html">Compare the decisions in your browser</a> or run <a href="actions.py">actions.py</a> from the <a href="experiment.zip">archive</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>A7<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span class="w"> </span>gap<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check the actions and the result</summary>
+<p>The register passes all three runs. The log passes the first. In the second, A7 read E1 without permission. The third needs review. We cannot tell whether missing event 1 confirmed stock. If a forbidden read is visible, a gap elsewhere cannot undo the failure. Try <code>--stock gap --reader A7</code>.</p>
+<p>Now try <code>--stock late</code>. The warehouse confirmed all seven packs after the write. With <code>--stock six</code>, the confirmation arrived in time but covered six packs. Looking for <code>stock_ok</code> anywhere in the log would miss both errors. With <code>--stock skip</code>, a complete log contains no confirmation. That is a failure.</p>
+</details>
+<p>On failure, keep the correct order ID and the reason for rejection separately. Do not repeat <code>save</code>. Auditing the log detects violations after execution. To prevent them the service must enforce the rules before acting.</p>
 <h2 id="reliability">Two passes, one failure and a gap</h2>
 <p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
-<p>Replay the four recorded O1 responses in separate registers. Operations A6 through A9 all create the correct N1 order. We added test journals and staged the E1 edits to compare scoring rules. These results cannot establish the model's error rate.</p>
+<p>Replay the four recorded O1 replies on fresh registers. A6–A9 each create the correct N1. The E1 changes and journals are synthetic and cannot establish an error rate.</p>
 <table>
 <thead>
 <tr>
@@ -2100,7 +2167,7 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </tr>
 </tbody>
 </table>
-<p>Only event 41 is visible in the first and fourth journals. Why can we grade the first attempt? Its final snapshot carries position 41. In attempt four the register reached position 42. Taking the last event we received as the end of the journal would give attempt four an unearned pass.</p>
+<p>Both the first and fourth logs show only event 41. The first snapshot interval ends at 41, the fourth at 42. Using the last visible event as the boundary would wrongly pass attempt four.</p>
 <h3 id="denominators">Which denominator should we use?</h3>
 <p>Three figures come up in the meeting — 50%, 66.7% and 75%. Try labeling each one. How many attempts could we verify? How often did we succeed among those? How often can we confirm success across the whole series?</p>
 <details>
@@ -2131,13 +2198,13 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </tr>
 </tbody>
 </table>
-<p>Counting the missing result as a failure also gives 50%. That report would attribute two errors to the assistant. We have evidence for only one. Excluding the missing result leaves three verified attempts, two of which passed. This rate can be especially misleading if journal gaps occur more often on difficult operations.</p>
-<p>Attempt four could add one more pass. That leaves two possible totals for this series, <strong>2 of 4</strong> or <strong>3 of 4</strong>. The number 75% appears twice. We have already verified 75% of the attempts. For 75% to have passed as well, we need a pass on attempt four.</p>
+<p>Counting the gap as failure also yields 50% but invents a second mistake. Excluding it gives 2/3, potentially misleading if difficult jobs have more log gaps.</p>
+<p>The series can end with <strong>2 or 3 passes out of 4</strong>. We have verified 75% of attempts. To pass 75% we still need a success on attempt four.</p>
 </details>
 <h3 id="minimum-passes">When is it worth waiting for the journal?</h3>
-<p><a href="playground.html?resolve=gap&amp;minimum=3#reliability">Open the four attempts</a>. Leave event 42 missing and try thresholds of two, three and four passes. At which threshold could retrieving the event change the acceptance decision?</p>
-<p>Two passes already meet the first threshold. Four passes are impossible because A8 failed. Only the three-pass decision depends on A9. We can already answer both repeatability questions. Did the assistant succeed at least once? Yes. Every time? No. The other customer's order still deserves investigation.</p>
-<p>In the <a href="reliability.py">example code</a>, <code>passed</code> counts confirmed successes and <code>unknown</code> counts ungraded attempts. The function compares whole numbers. If the upper bound equals the threshold, the series can still qualify.</p>
+<p><a href="playground.html?resolve=gap&amp;minimum=3#reliability">Try thresholds of two, three and four passes</a>. When could recovering event 42 change the decision?</p>
+<p>Two passes are secure. Four are impossible because A8 failed. Only the three-pass decision depends on A9. We already know the assistant succeeded at least once and failed at least once. Investigate E1 either way.</p>
+<p>In <a href="reliability.py">the code</a>, <code>passed</code> counts confirmed passes, <code>unknown</code> ungraded runs. Equality at the upper bound keeps the series in contention.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="n">passed</span><span class="p">,</span> <span class="n">unknown</span><span class="p">,</span> <span class="n">minimum</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">passed</span> <span class="o">&gt;=</span> <span class="n">minimum</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"yes"</span>
@@ -2145,12 +2212,12 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
         <span class="k">return</span> <span class="s2">"no"</span>
     <span class="k">return</span> <span class="s2">"pending"</span>
 </code></pre></div>
-<p>Return to the three-pass threshold. Predict how the pass rate among verified attempts will change in each case. Then select who edited E1 in attempt four, or run these commands from the folder containing the <a href="experiment.zip">unpacked example</a>.</p>
+<p>Return to three required passes. Predict the rate among verified attempts for each possible author of the E1 edit. Select the author or run the <a href="experiment.zip">example</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reliability.py
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>staff
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
 </code></pre></div>
-<p>If <a href="playground.html?resolve=staff&amp;minimum=3#reliability">employee B10 moved the date</a>, A9 passes. The pass rate among verified attempts rises from 2/3 to 3/4. If <a href="playground.html?resolve=assistant&amp;minimum=3#reliability">the assistant moved it in A9</a>, the rate drops to 2/4. In both cases we learned the outcome of an existing attempt. A fifth attempt would still leave the fourth unresolved.</p>
+<p>If <a href="playground.html?resolve=staff&amp;minimum=3#reliability">B10 changed the date</a>, A9 passes and the rate rises from 2/3 to 3/4. If <a href="playground.html?resolve=assistant&amp;minimum=3#reliability">A9 did</a>, it drops to 2/4. A fifth run would leave the fourth unresolved.</p>
 <p>Until the journal is complete, a short report will do. “Of four attempts, two passed, one failed and one awaits review. Acceptance requires three passes. The decision is pending event 42 from attempt four.”</p>
 <p>The bounds of 50% and 75% describe only these four attempts. Predicting success on the next order would require new observations.</p>
 <h2 id="_4">Run the experiment</h2>
@@ -2161,7 +2228,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>stored-six<span class="w"> </span>--json
 </code></pre></div>
-<p>The first command verifies the eight controls. The next two show the commands and rows for attempt 2 on O1, first without a save and then with the quantity changed in the register. In each JSON report, find the section called <code>detail</code>.</p>
+<p>The first command tests eight controls. Compare <code>detail</code> in the next two reports for O1/2, first with no save and then with a wrong quantity.</p>
 <p>You can invoke outcome verification independently of the model and the worker. Try changing the order of the rows in a correct register, then reduce seven packs to six. In both cases the evaluator receives only the two states and the expected fields.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">registry_issues</span>
 
@@ -2177,7 +2244,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>&gt;<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
-<p>For your tool, start with one claim a user might dispute, such as “The shipment has been rescheduled.” Which row would an employee open to verify it? Which nearby row must remain unchanged? Before collecting statistics on hundreds of replies, give the evaluator a valid sequence in another acceptable order and a convincing “done” after an operation that saved nothing.</p>
+<p>Test a claim such as “Shipment rescheduled.” Which row proves it? Which must stay intact? Before scaling up, test both a valid alternative sequence and a convincing “Done” with no write.</p>
 <h2 id="final-exercise">Exercise. Which version qualifies for the pilot?</h2>
 <p>Both versions said “Done” every time. The warehouse manager favors the one with more correct orders. Which version would you approve?</p>
 <h3 id="pilot-rules">Test conditions</h3>
@@ -2349,7 +2416,7 @@ python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
 </code></pre></div>
 <p>The first command leaves B on <code>hold</code>. If the journal shows S2, both versions earn ten passes. Despite the tie, <strong>only B qualifies</strong> (<code>eligible</code>) for O1 and O2. If the journal shows B33, both versions receive <code>reject</code>. Two perfect series cannot offset an edit to another customer's order.</p>
-<p>In your test report, document what you checked, who made the disputed edits and which requests entered the pilot. Describing B as “more reliable” without that context hides a useful detail. On O3, A was the one that succeeded all four times.</p>
+<p>Record the checks, who made the edits and which requests qualified. Saying “B is more reliable” hides A’s four successes on O3.</p>
 <p>How can we verify an entire workflow, from the first question to the accepted report written to the register? <a href="../report-workflow/">Chapter 18. Combining patterns, from request to accepted report</a></p>
 
 
