@@ -1039,6 +1039,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#source-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access to the archive changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1525,6 +1536,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#source-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access to the archive changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1874,7 +1896,7 @@
 </tr>
 </tbody>
 </table>
-<p>Where did May come from in T1? The original message says only “for the previous period.” The assistant learns the month after asking the customer and receiving <code>2027-05</code>. The evaluator has a separate source. The T1 reference specifies May and 95 deliveries before the run. The worker does not see that reference. The shift lead can approve the June report for 103 deliveries too. The register proves approval occurred, and comparison with the reference exposes the wrong period. In a live system, save the customer's clarification with the request so you can later verify the chosen month. <a href="test.json">T1 message and clarification</a> · <a href="test-goals.json">T1 evaluation reference</a></p>
+<p>In T1 the customer tells the assistant <code>2027-05</code>. The evaluator gets May and 95 deliveries from a reference set before the run and hidden from the worker. The lead could approve June’s 103 too. To verify the month later, keep the clarification with the request. <a href="test.json">Message and reply</a> · <a href="test-goals.json">T1 reference</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/report-workflow.svg"><img alt="Each version starts from an empty register. The default month is June, and a report for 103 deliveries is approved and saved. After clarification, the customer chooses May, and a report for 95 deliveries is approved and saved. The May record matches the T1 reference." src="../../assets/figures/report-workflow.svg" /></a></p>
@@ -1882,16 +1904,16 @@
 <figcaption>T1. Both registers issue receipt R1. To tell which report matches the request, check the period and underlying data. <span class="diagram-files"><a href="../../assets/figures/report-workflow.svg">Enlarge diagram</a> · <a download="report-workflow.excalidraw" href="../../assets/figures/report-workflow.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
 <h2 id="_2">What both assistants can do</h2>
-<p>The model extracts the selected month and whether the customer allows a partial report. It returns <code>null</code> if no month is specified. The program chooses the next step, reads sources, checks their month and channel, adds the totals, presents a report version to the reviewer, and writes the approved contents. Each row with a figure saves the ID of the source that confirms it. Zero deliveries is a valid number. An unavailable source leaves a gap.</p>
-<p><strong>The baseline takes a short route.</strong> The compact model parses the message. If the month is unknown, the assistant uses a default. It reads the primary sources for both channels, requests approval once it has enough data, and writes the approved version. After a crash that loses the receipt, it retries the last write. The baseline can also submit a permitted partial report and respects a reviewer rejection.</p>
-<p><strong>The second version can turn individual steps on and off.</strong> Ask the customer when the period is missing. Read the archive when primary marketplace data is unavailable or stale. On restart, find the journal receipt for the specific request, report, and approval. A questionable interpretation of the original message can also be sent to a more expensive model. These are four separate spending decisions. <a href="../clarification/">Clarification</a> · <a href="../evidence-search/">Evidence search</a> · <a href="../action-confirmation/">Action confirmation</a> · <a href="../checkpoint-resume/">Crash recovery</a></p>
+<p>The model extracts the month (<code>null</code> if omitted) and whether partial reporting is allowed. Code checks each export’s month and channel, keeps source IDs, totals the figures and handles approval and registration. Zero is valid. An unavailable source leaves a gap.</p>
+<p><strong>The baseline</strong> uses the compact model’s month or a default, reads both primary sources and submits a complete or permitted partial report. It stops on rejection and repeats the write if it loses the receipt.</p>
+<p><strong>The second version</strong> can <a href="../clarification/">ask about the period</a>, <a href="../evidence-search/">search the archive</a> for missing or stale marketplace data, <a href="../checkpoint-resume/">look up a receipt</a> by request, report and <a href="../action-confirmation/">approval</a> after a crash, or send a doubtful parse back for an independent reading by the expensive model.</p>
 <h3 id="_3">One budget for both versions</h3>
-<p>Each request gets <strong>9 illustrative units</strong>. Parsing with the compact model costs 1, and the more expensive model costs 3. Asking the customer, reading one source, requesting approval, adding a row, and looking up a receipt each cost 1. An unsuccessful read and an unanswered question still count. Local computation is free. Unused budget for one request cannot be spent on another. The program checks available funds before each paid action.</p>
-<p>These are fixed experiment rates. There are no provider invoices in the data. We recorded separate parses from <code>gpt-6-luna</code> and <code>gpt-6.2-astra</code>, both with reasoning effort <code>low</code>. Each saw an instruction and one message. The scenario supplies the customer's reply, export availability, the shift lead's decision, and the crash. Replay applies those events and adds rows to the example register in memory. Every request in each version starts from its own empty register. A strategy pays only for the model answer it uses.</p>
+<p>Allow <strong>9 units per request</strong>. A compact parse costs 1, an expensive one 3. A question, source read, review, write or receipt lookup costs 1 even without a reply. Local computation is free. Check funds before each call. Balances cannot transfer between requests.</p>
+<p>Rates are illustrative. Each model (<code>gpt-6-luna</code> and <code>gpt-6.2-astra</code>, both at <code>low</code>) saw instructions and one message. Only the parses used count toward replay costs. Scenarios supply replies, exports, review decisions and crashes. Each run starts with a fresh in-memory register.</p>
 <h2 id="_4">Choosing the combination</h2>
 <p>On D1–D7 we varied the threshold for reparsing. To compare the model's answer with the message, the code looks for <code>YYYY-MM</code> with a month from <code>01</code> to <code>12</code>. It finds <code>2027-05</code> in the date <code>2027-05-04</code>. The model should return the month itself in <code>period</code>, such as <code>"2027-05"</code>, or <code>null</code>. The risk is 2 when the answer violates the schema, names a month the code cannot find, or returns <code>null</code> when the code does find a month. When the model selects one of several months found, the risk is 1. Otherwise it is 0.</p>
 <p>Compare two messages whose model answers have <code>null</code> in <code>period</code>. For “for 2027-05” the risk is <strong>2</strong>. For “for May 2027” it is <strong>0</strong>, because the check looks for the numeric format. In T1, “for the previous period” also gives 0 with an empty field. The separate clarification step finds out the month from the customer. <a href="experiment.py">Month validation and risk calculation</a></p>
-<p>We tested two thresholds for the expensive model: risk at least 1, and risk exactly 2. A third option switched off the second model call altogether. For each, we evaluated the full set of steps and three more configurations with clarification, archive reading, and reconciliation disabled one at a time. That gave 12 candidates. We chose the largest number of correct outcomes, then lower total spend, then fewer enabled features.</p>
+<p>Call the expensive model at risk 1 or above, only at 2, or never. For each setting try all steps, then disable clarification, archive reading and reconciliation one at a time. Rank the 12 options by correct outcomes, then lower spend and fewer features.</p>
 <table>
 <thead>
 <tr>
@@ -1940,9 +1962,9 @@
 </tr>
 </tbody>
 </table>
-<p>In D3 a new write and a receipt lookup cost the same. The difference is the number of register rows. In D5 the expensive model confirmed a month that was already correct. We froze the version with clarification, archive reading, and reconciliation, without escalation to the expensive model. Only after saving the policy and references did we collect model answers for eight new requests, T1–T8. <a href="playground.html?case=D3&amp;budget=9#ablations">Compare the disabled steps on D3</a></p>
+<p>In D3 a retry costs as much as reconciliation but duplicates the report. In D5 reparsing confirmed the correct month. We kept clarification, archive and reconciliation without escalation. We collected T1–T8 replies only after freezing the policy and references. <a href="playground.html?case=D3&amp;budget=9#ablations">Compare D3</a></p>
 <h2 id="_5">Results on new requests</h2>
-<p>Both versions received the same eight requests and a limit of 9 for each. The available budget was 72 units per version. Actual spend differed because the assistant stops spending when it registers a report or stops the request.</p>
+<p>Each version has 72 units across eight requests, 9 each. Actual spend depends on when it stops.</p>
 <table>
 <thead>
 <tr>
@@ -1979,9 +2001,9 @@
 </tr>
 </tbody>
 </table>
-<p>The numerator includes all spend, including rejected versions, fruitless reads, and duplicates. The denominator counts requests that produced one correct and approved report in the register. A reviewer's refusal can be the correct outcome without producing a report. Cost per accepted report is undefined when none are accepted. This compares useful work and cost on new tasks without treating unfinished work as savings. <a href="https://arxiv.org/abs/2407.01502">Kapoor et al., AI Agents That Matter</a></p>
+<p>Divide <strong>all spending</strong>, including duplicates, rejections and fruitless reads, by requests with one correct approved report in the register. A justified stop produces no report. With none accepted, unit cost is undefined. <a href="https://arxiv.org/abs/2407.01502">Kapoor et al., AI Agents That Matter</a></p>
 <h3 id="_6">What the units paid for</h3>
-<p>The selected version spends six units on <strong>T1</strong>. It parses the letter, asks for the month, reads two exports, obtains approval, and adds a row. The accepted report credits <code>T1.site.2027-05</code> for 64 website deliveries and <code>T1.market.2027-05</code> for 31 marketplace deliveries. The extra unit for asking explains the difference between May's <strong>95</strong> and June's <strong>103</strong> better than recalculating the total.</p>
+<p><strong>T1</strong> costs six units for parsing, clarification, two reads, review and registration. May’s 95 deliveries come from <code>T1.site.2027-05</code> (64) and <code>T1.market.2027-05</code> (31). One unit for clarification prevented a June report.</p>
 <p>In <strong>T2</strong> the primary marketplace source is unavailable. The requested June archive confirms 27 deliveries. With 64 from the website, that yields a complete report for <strong>91</strong>. In T3 the customer allows a partial report if the marketplace data cannot be confirmed. Decide what to do with the archive on a smaller budget in the <a href="#t3-budget">T3 exercise</a>.</p>
 <figure class="book-diagram" id="sketch-report-to-registry">
 <div class="diagram-scroll">
@@ -1989,13 +2011,13 @@
 </div>
 <figcaption>R1 stores the approved June report with references to both exports. They show where the 64 and 27 deliveries came from. <span class="diagram-files"><a href="../../assets/figures/sketch-report-to-registry.svg">Enlarge illustration</a> · <a download="sketch-report-to-registry.excalidraw" href="../../assets/figures/sketch-report-to-registry.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<p>In <strong>T4</strong> the reviewer approves 50 deliveries, the register writes R1, and the process loses the receipt. After restart both assistants have kept the request, report, and approval. The first repeats the append and gets R2. The second reads the external journal and finds R1 for the same approved version. Both spend 6 units. The check accepts only the second version's single copy of the report. <a href="playground.html?case=T4&amp;budget=9">Compare register rows after the crash</a></p>
+<p><strong>T4</strong> loses the receipt after recording 50 approved deliveries. The first assistant writes again and gets R2. The second finds R1 for the same approved version in the journal. Both spend 6. Only the second leaves one row. <a href="playground.html?case=T4&amp;budget=9">Compare registers</a></p>
 <p>In <strong>T5</strong> the reviewer refuses approval. In <strong>T6</strong> the required full report lacks current marketplace figures. In <strong>T7</strong> the customer does not answer the month question. The selected version leaves the register empty in all three cases and records why it stopped. In T7 the baseline uses the default July and registers a report without the reply. In <strong>T8</strong> the marketplace source confirms exactly zero deliveries. Both versions include that channel in a complete report with a total of 60. <a href="playground.html?case=T8&amp;budget=9">Compare zero in T8 with missing data in T3</a></p>
 <h3 id="_7">What changes with a smaller limit?</h3>
 <p>Set the limit to <strong>5 units</strong>. Both versions now spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. In T4 the original R1 already exists, but after the crash neither version can afford its next call. The warehouse sees one correct row while both assistants remain locally <code>unconfirmed</code>. The baseline avoids a duplicate only because the limit prevents a retry. Give it a sixth unit and the duplicate comes back. <a href="playground.html?case=T4&amp;budget=5">Open T4 after budget exhaustion</a></p>
 <p>Nine and five are two budgets for the same example requests. For another queue, performance depends in part on how often the period is unclear and how often the archive actually contains the requested month.</p>
 <h2 id="_8">Run the experiment</h2>
-<p>In the simulator, you can change the limit for both versions, select a request, and follow the charges down to a specific register row. Python generates the traces for every limit. The browser recalculates the request summary when you switch settings. To change the letters, sources, prices, or rules, download the archive and run the same worker. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
+<p>In the <a href="playground.html">simulator</a>, set a common limit, select a request and trace charges to the register. Python generates traces. The browser recalculates totals. To change sources, rates or rules, <a href="experiment.zip">download the example</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -2071,7 +2093,21 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p><strong>For a complete report</strong> on a limit of 5, you can stop after the primary reads and explain that June marketplace figures remain unverified. A fourth unit makes sense if the customer separately wants to know whether the archive contains data. In T3 that read finds a May export. A complete report requires a current source and a budget for the remaining steps. <a href="playground.html?case=T3&amp;budget=5">Check the original T3 charges in the simulator</a></p>
 <p>Restore the limit of 9 for the original T3. Both versions now register the same partial report. The one reading the archive spends 6 units, the one skipping it spends 5. The May export costs one unit regardless of the limit. <a href="playground.html?case=T3&amp;budget=9">Compare T3 with a limit of 9</a></p>
 </details>
-<p>To reproduce all four rows, unpack the chapter archive and run <code>python3 t3_budget.py</code>. The script prints each charge, the reason for stopping, and the receipt. For the “complete only” case it changes the letter's wording and sets <code>partial=false</code> in an in-memory copy of the parse. This is a controlled variation of T3. It needs no new model call. <a href="experiment.zip">Download the example</a> · <a href="t3_budget.py">Read the exercise code</a></p>
+<p>Run <code>python3 t3_budget.py</code> from the <a href="experiment.zip">archive</a>. For “full only” the <a href="t3_budget.py">script</a> changes the message and sets <code>partial=false</code> in a copy of the T3 parse without another model call.</p>
+<h2 id="source-access">Access to the archive changed</h2>
+<p>In T2 the shift lead approved the June report. The website accounted for 64 deliveries and the marketplace archive for 27. We have spent 5 of 6 units. Just before registration the archive owner revokes worker W1’s permission to read the export and use its data in the report. <strong>Can W1 register the approved total of 91? What if we drop the marketplace line but keep the total?</strong></p>
+<p>In <code>plan</code>, the service relies on permissions recorded at planning time. In <code>recheck</code>, it checks W1’s current rights to the June export before reading it, submitting its data for review and registering the report. Checks are free in this exercise. A blocked read costs nothing because the call never starts.</p>
+<p>First require a complete report. Then suppose the customer allowed a partial one up front (<code>--partial</code>). Predict how many reports the shift lead will see and what will end up in R1. <a href="access.html">Compare in your browser</a> · <a href="access.py">Code</a> · <a href="experiment.zip">Archive</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check permissions, approvals and costs</summary>
+<p>In all three runs the old plan writes R1 for 91 deliveries at a cost of 6. The arithmetic checks out. The log shows an unauthorized write. The shift lead approved the report’s contents. The archive owner controls access.</p>
+<p>With current permissions, the first run stops at 5 units. In the second we can drop the marketplace line, but the total would reveal the missing figure (91 − 64 = 27). Remove the total too. The revised report needs fresh approval. One unit cannot cover both approval and registration, so the register stays empty. At a limit of 7 the lead sees a second version. R1 contains 64 website deliveries with their source, marks the marketplace as missing and leaves the total blank.</p>
+</details>
+<p>Move the revocation to just before the read (<code>--change read</code>). A permitted partial report now costs 5. If access changes just before review (<code>--change review</code>), the read has already cost one unit and the same partial report costs 6. What if the owner blocks <strong>only new reads</strong> just before registration (<code>--change read_only</code>)? This scenario explicitly allows continued use of previously retrieved data. Both versions can finish for 6 units. Find out what revocation means for copies already obtained from your own source.</p>
 <h2 id="revision">What to recompute after the client changes the request</h2>
 <p>Return to T1 just before the write. The shift supervisor has approved the May report for 95 deliveries. The assistant is about to send it to the register when a message arrives.</p>
 <blockquote>
@@ -2125,7 +2161,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
             <span class="ow">and</span> <span class="n">line</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">==</span> <span class="n">channel</span>
             <span class="ow">and</span> <span class="n">line</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">==</span> <span class="n">source</span><span class="p">)</span>
 </code></pre></div>
-<p>For the website, May, the channel <code>site</code> and the version <code>T1.site.2027-05</code> all match. The assistant can carry over 64. The marketplace ID changed. Both the total and the report the supervisor sees depend on that line. The assistant adds up the figures again and submits both lines with their source references.</p>
+<p>With unchanged permissions, May, <code>site</code> and version <code>T1.site.2027-05</code> still match. Keep 64. The marketplace version changed. Recompute the total and submit both lines with references.</p>
 <p>Each ID in this example identifies an immutable export. Imagine the website overwrites <code>may.csv</code> every night. Yesterday it listed 64 deliveries. Today two more came in. If <code>source</code> holds only the filename, all three comparisons still pass. This storage system needs a separate version ID. If the assistant cannot obtain one, it must read the file again.</p>
 <p>Try two cases. Each starts from the original 95 deliveries.</p>
 <ul>

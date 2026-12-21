@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что попадёт в реестр? · Глава 18</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="access.css">
+  <script type="module" src="access.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#source-access">← Глава 18. Сочетание паттернов</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Что попадёт в реестр?</h1>
+    <p>При составлении плана W1 мог прочитать архив, передать данные на согласование и записать их в реестр. Сравните старый план с проверкой прав перед каждым действием.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите access.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>T2 · Июнь 2027</h2>
+        <strong>Сайт подтвердил 64 доставки</strong>
+        <p>Основная выгрузка маркетплейса недоступна. На разбор и два чтения ушло 3 единицы.</p>
+        <p>Чтение архива, каждое согласование и запись стоят по 1. Руководитель одобряет каждую предъявленную версию. Проверка прав бесплатна.</p>
+      </section>
+      <section class="panel">
+        <h2>Условия</h2>
+        <div class="choices">
+          <label>Когда отозвали права на архив
+            <select id="change">
+              <option value="read">До чтения</option>
+              <option value="review">До согласования</option>
+              <option value="append" selected>До записи</option>
+              <option value="read_only">До записи, только чтение</option>
+              <option value="none">Права не менялись</option>
+            </select>
+          </label>
+          <label>Лимит на всё поручение
+            <select id="budget"><option>6</option><option>7</option></select>
+          </label>
+          <label><input type="checkbox" id="partial"> Клиент разрешил частичный отчёт</label>
+        </div>
+      </section>
+    </div>
+    <p id="scope"></p>
+    <p><b>Что зарегистрирует W1 при повторной проверке прав?</b></p>
+    <div class="choices">
+      <button data-choice="full">Полный отчёт</button>
+      <button data-choice="partial">Только сайт</button>
+      <button data-choice="empty">Ничего</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2 id="feedback"></h2>
+      <div class="pair">
+        <article class="panel" id="plan">
+          <h3>Права на момент планирования</h3>
+          <strong></strong><dl></dl><p></p>
+        </article>
+        <article class="panel" id="recheck">
+          <h3>Повторная проверка</h3>
+          <strong></strong><dl></dl><p></p>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Вызовы, проверки и записи (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Это учебная симуляция. Для воспроизведения распакуйте архив и выполните команду.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

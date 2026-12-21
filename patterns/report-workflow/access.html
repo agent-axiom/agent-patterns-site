@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What reaches the register? · Chapter 18</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="access.css">
+  <script type="module" src="access.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#source-access">← Chapter 18. Combining patterns</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>What reaches the register?</h1>
+    <p>At planning time W1 could read the archive, submit its data for approval and register it. Compare following the plan with checking permissions before each action.</p>
+  </header>
+  <noscript>Enable JavaScript or run access.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>T2 · June 2027</h2>
+        <strong>Website confirmed 64 deliveries</strong>
+        <p>The primary marketplace export is unavailable. Parsing and two reads cost 3 units.</p>
+        <p>Reading the archive, each review and registration cost 1 apiece. The lead approves each version submitted. Permission checks are free.</p>
+      </section>
+      <section class="panel">
+        <h2>Scenario</h2>
+        <div class="choices">
+          <label>When archive rights were revoked
+            <select id="change">
+              <option value="read">Before reading</option>
+              <option value="review">Before review</option>
+              <option value="append" selected>Before registration</option>
+              <option value="read_only">Before registration, reads only</option>
+              <option value="none">No change</option>
+            </select>
+          </label>
+          <label>Total task budget
+            <select id="budget"><option>6</option><option>7</option></select>
+          </label>
+          <label><input type="checkbox" id="partial"> Customer allows a partial report</label>
+        </div>
+      </section>
+    </div>
+    <p id="scope"></p>
+    <p><b>What will W1 register after rechecking permissions?</b></p>
+    <div class="choices">
+      <button data-choice="full">Full report</button>
+      <button data-choice="partial">Website only</button>
+      <button data-choice="empty">Nothing</button>
+    </div>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2 id="feedback"></h2>
+      <div class="pair">
+        <article class="panel" id="plan">
+          <h3>Permissions at planning time</h3>
+          <strong></strong><dl></dl><p></p>
+        </article>
+        <article class="panel" id="recheck">
+          <h3>Recheck permissions</h3>
+          <strong></strong><dl></dl><p></p>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Calls, checks and register entries (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>This is a simulation. To reproduce it, extract the archive and run this command.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
