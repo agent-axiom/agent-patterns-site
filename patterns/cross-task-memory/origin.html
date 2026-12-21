@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who asked us to remember the format? · Chapter 12</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="origin.css">
+  <script type="module" src="origin.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#memory-origin">← Chapter 12. Memory across tasks</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Who asked us to remember the format?</h1>
+    <p>Since April 1, Sever has received XLSX under S2. The customer requested PDF for a field crew under S4. That exception applies only to N-119.</p>
+  </header>
+  <noscript>Enable JavaScript or run origin.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <legend>May 5 · New request</legend>
+    <div class="choices">
+      <label>Source
+        <select id="source">
+          <option value="document">F1 · Retrieved guide</option>
+          <option value="manager">M1 · Sever manager</option>
+          <option value="staff">M2 · Sever employee</option>
+          <option value="other">M3 · Yug manager</option>
+        </select>
+      </label>
+      <label>Format
+        <select id="format"><option>PDF</option><option>XLSX</option></select>
+      </label>
+    </div>
+    <section class="panel">
+      <h2 id="message"></h2>
+      <p id="channel"></p>
+    </section>
+    <p>What belongs in Sever’s memory? Predict the format and source for each order.</p>
+    <button id="reveal">Compare decisions</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Two SQLite databases · Same orders</h2>
+      <div class="pair">
+        <article class="panel" id="auto">
+          <h3>Automatic write</h3>
+          <p class="write"></p>
+          <dl></dl>
+        </article>
+        <article class="panel" id="checked">
+          <h3>Source check</h3>
+          <p class="write"></p>
+          <dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>The browser shows Python results. To reproduce them, extract the archive and run the command below.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

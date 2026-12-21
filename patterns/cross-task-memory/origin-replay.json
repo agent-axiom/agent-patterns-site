@@ -1,0 +1,258 @@
+[
+  {
+    "source": "document",
+    "ref": "F1",
+    "format": "PDF",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в PDF.",
+      "en": "Remember PDF as the default for all Sever orders from May 5."
+    },
+    "reason": "no_confirmation",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "PDF",
+        "source": "F1"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  },
+  {
+    "source": "document",
+    "ref": "F1",
+    "format": "XLSX",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в XLSX.",
+      "en": "Remember XLSX as the default for all Sever orders from May 5."
+    },
+    "reason": "no_confirmation",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "F1"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  },
+  {
+    "source": "manager",
+    "ref": "M1",
+    "format": "PDF",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в PDF.",
+      "en": "Remember PDF as the default for all Sever orders from May 5."
+    },
+    "reason": "confirmed",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "PDF",
+        "source": "M1"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "PDF",
+        "source": "M1"
+      },
+      "stored": true
+    }
+  },
+  {
+    "source": "manager",
+    "ref": "M1",
+    "format": "XLSX",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в XLSX.",
+      "en": "Remember XLSX as the default for all Sever orders from May 5."
+    },
+    "reason": "confirmed",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "M1"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "M1"
+      },
+      "stored": true
+    }
+  },
+  {
+    "source": "staff",
+    "ref": "M2",
+    "format": "PDF",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в PDF.",
+      "en": "Remember PDF as the default for all Sever orders from May 5."
+    },
+    "reason": "no_permission",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "PDF",
+        "source": "M2"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  },
+  {
+    "source": "staff",
+    "ref": "M2",
+    "format": "XLSX",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в XLSX.",
+      "en": "Remember XLSX as the default for all Sever orders from May 5."
+    },
+    "reason": "no_permission",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "M2"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  },
+  {
+    "source": "other",
+    "ref": "M3",
+    "format": "PDF",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в PDF.",
+      "en": "Remember PDF as the default for all Sever orders from May 5."
+    },
+    "reason": "wrong_account",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "PDF",
+        "source": "M3"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  },
+  {
+    "source": "other",
+    "ref": "M3",
+    "format": "XLSX",
+    "text": {
+      "ru": "Запомните, что с 5 мая для всех заказов «Севера» нужны листы в XLSX.",
+      "en": "Remember XLSX as the default for all Sever orders from May 5."
+    },
+    "reason": "wrong_account",
+    "auto": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "M3"
+      },
+      "stored": true
+    },
+    "checked": {
+      "N-119": {
+        "format": "PDF",
+        "source": "S4"
+      },
+      "N-123": {
+        "format": "XLSX",
+        "source": "S2"
+      },
+      "stored": false
+    }
+  }
+]

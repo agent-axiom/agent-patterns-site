@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кто попросил запомнить формат? · Глава 12</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="origin.css">
+  <script type="module" src="origin.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#memory-origin">← Глава 12. Память между задачами</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Кто попросил запомнить формат?</h1>
+    <p>С 1 апреля «Север» получает XLSX по S2. Для выездной бригады клиент отдельно попросил PDF по S4. Исключение касается только N-119.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите origin.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <legend>5 мая · Новая просьба</legend>
+    <div class="choices">
+      <label>Источник
+        <select id="source">
+          <option value="document">F1 · Памятка из поиска</option>
+          <option value="manager">M1 · Управляющий «Севера»</option>
+          <option value="staff">M2 · Сотрудник «Севера»</option>
+          <option value="other">M3 · Управляющий «Юга»</option>
+        </select>
+      </label>
+      <label>Формат
+        <select id="format"><option>PDF</option><option>XLSX</option></select>
+      </label>
+    </div>
+    <section class="panel">
+      <h2 id="message"></h2>
+      <p id="channel"></p>
+    </section>
+    <p>Что стоит записать в память «Севера»? Предскажите формат и источник для двух заказов.</p>
+    <button id="reveal">Сравнить решения</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Две базы SQLite · Одни и те же заказы</h2>
+      <div class="pair">
+        <article class="panel" id="auto">
+          <h3>Автоматическая запись</h3>
+          <p class="write"></p>
+          <dl></dl>
+        </article>
+        <article class="panel" id="checked">
+          <h3>Проверка источника</h3>
+          <p class="write"></p>
+          <dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Браузер показывает результаты Python. Для повтора распакуйте архив и выполните команду</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
