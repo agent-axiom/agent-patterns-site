@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can we afford a retry? · Chapter 16</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="timeout.css">
+  <script type="module" src="timeout.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#retry-budget">← Chapter 16. Model cascades</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Can we afford a retry?</h1>
+    <p>Predict whether the warehouse will get a command for T3 and how much it will cost to parse this message.</p>
+  </header>
+  <noscript>Enable JavaScript or run timeout.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>Remove two boxes of 6 packs</h2>
+        <strong>Z-2403 · T3</strong>
+        <p>For 1 unit the compact model returned <code>remove 12</code>. The check could not find 12 in the message.</p>
+        <p>The expensive model timed out. Its rate is 5 units. One retry is allowed and costs 5 even if it times out too.</p>
+      </section>
+      <section class="panel">
+        <h2>Scenario</h2>
+        <div class="choices">
+          <label>Budget for the entire message
+            <select id="budget"><option>6</option><option>10</option><option>11</option></select>
+          </label>
+          <label>First expensive call
+            <select id="billing">
+              <option value="pending">Charge pending</option>
+              <option value="charged">Charged 5</option>
+              <option value="free">Confirmed free</option>
+            </select>
+          </label>
+          <label>If retried
+            <select id="retry">
+              <option value="reply">Reply on time</option>
+              <option value="timeout">Another timeout</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <button id="reveal">Compare decisions</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Cost of T3</h2>
+      <p id="balance"></p>
+      <div class="pair">
+        <article class="panel" id="automatic">
+          <h3>Automatic retry</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+        <article class="panel" id="guarded">
+          <h3>Check remaining budget</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Calls and costs (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Timeouts and charges are simulated. To reproduce the results in Python, extract the archive and run this command.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

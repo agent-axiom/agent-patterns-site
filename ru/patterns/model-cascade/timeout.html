@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хватит ли на повтор? · Глава 16</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="timeout.css">
+  <script type="module" src="timeout.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#retry-budget">← Глава 16. Каскад моделей</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Хватит ли на повтор?</h1>
+    <p>Предскажите, получит ли склад команду по T3 и во сколько обойдётся разбор одного письма.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите timeout.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel prior">
+        <h2>Снять два короба по 6 упаковок</h2>
+        <strong>Z-2403 · T3</strong>
+        <p>Компактная модель за 1 единицу вернула <code>remove 12</code>. Проверка не нашла в письме число 12.</p>
+        <p>Дорогая модель не ответила вовремя. Её тариф — 5 единиц. Допускается один повтор за 5, даже если ответ снова не придёт.</p>
+      </section>
+      <section class="panel">
+        <h2>Условия опыта</h2>
+        <div class="choices">
+          <label>Лимит на всё письмо
+            <select id="budget"><option>6</option><option>10</option><option>11</option></select>
+          </label>
+          <label>Первый дорогой вызов
+            <select id="billing">
+              <option value="pending">Списание пока неизвестно</option>
+              <option value="charged">Списано 5</option>
+              <option value="free">Списания точно не будет</option>
+            </select>
+          </label>
+          <label>Если повторить запрос
+            <select id="retry">
+              <option value="reply">Ответ придёт вовремя</option>
+              <option value="timeout">Снова тайм-аут</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <button id="reveal">Сравнить решения</button>
+  </fieldset>
+  <div aria-live="polite">
+    <section id="results" hidden>
+      <h2>Расходы по T3</h2>
+      <p id="balance"></p>
+      <div class="pair">
+        <article class="panel" id="automatic">
+          <h3>Автоматический повтор</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+        <article class="panel" id="guarded">
+          <h3>Проверка остатка</h3>
+          <strong></strong><p></p><dl></dl>
+        </article>
+      </div>
+      <p id="why"></p>
+      <details>
+        <summary>Вызовы и расходы (JSON)</summary>
+        <pre></pre>
+      </details>
+    </section>
+  </div>
+  <footer class="muted">
+    <p>Тайм-ауты и списания смоделированы. Чтобы воспроизвести опыт на Python, распакуйте архив и выполните команду.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>
