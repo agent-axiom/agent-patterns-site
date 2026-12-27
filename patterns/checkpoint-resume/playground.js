@@ -25,16 +25,16 @@ function lookup(journal, intent, attempt) {
   return {status: 'conflict'};
 }
 
-function simulate(data, scenario, mode, limit, trustEmpty) {
-  const {intent} = data;
+function simulate(data, scenario, mode, limit, trustEmpty, editLocal = false) {
+  const intent = structuredClone(data.intent);
   const catalog = [], queued = [], journal = [], history = [];
   let generation = 1, attempt = 'A1', phase = 'pending', receipt = null, ack = null;
 
   function append(command, whichAttempt) {
     const row = 'K' + (catalog.length + 1);
-    const record = {operation: command.operation, attempt: whichAttempt, payload: command.payload, row};
+    const record = {operation: command.operation, attempt: whichAttempt, payload: structuredClone(command.payload), row};
     catalog.push(record);
-    queued.push({...record, status: 'applied'});
+    queued.push({...structuredClone(record), status: 'applied'});
     return row;
   }
 
@@ -46,7 +46,7 @@ function simulate(data, scenario, mode, limit, trustEmpty) {
   }
 
   function resume() {
-    if (phase === 'done') return 'done';
+    if (phase === 'done' || phase === 'review') return phase;
     if (ack !== null) return storeAck();
     if (mode === 'reconcile') {
       const match = lookup(journal, intent, attempt);
@@ -55,8 +55,12 @@ function simulate(data, scenario, mode, limit, trustEmpty) {
         receipt = match.row;
         return 'confirm';
       }
+      if (match.status === 'conflict') {
+        phase = 'review';
+        return 'review';
+      }
       if (match.status !== 'rejected') {
-        if (match.status === 'conflict' || !trustEmpty) return 'wait';
+        if (!trustEmpty) return 'wait';
         phase = 'done';
         return 'close_unverified';
       }
@@ -70,23 +74,36 @@ function simulate(data, scenario, mode, limit, trustEmpty) {
     switch (event) {
       case 'commit': ack = append(intent, attempt); return 'accepted';
       case 'reject':
-        queued.push({operation: intent.operation, attempt, payload: intent.payload, row: null, status: 'rejected'});
+        queued.push({operation: intent.operation, attempt, payload: structuredClone(intent.payload), row: null, status: 'rejected'});
         return 'rejected';
       case 'drop': return 'dropped';
       case 'foreign': append(data.foreign, 'A1'); return 'foreign';
       case 'crash': ack = null; return 'crashed';
-      case 'publish': journal.push(...queued.splice(0)); return 'published';
+      case 'publish':
+        journal.push(...queued.splice(0));
+        if (scenario.id === 'R2' && editLocal) intent.payload.edition = 4;
+        return 'published';
       case 'resume': return resume();
-      case 'checkpoint': return ack !== null ? storeAck() : phase === 'done' ? 'done' : 'pending';
+      case 'checkpoint': return ack !== null ? storeAck() : phase;
       default: throw Error('Unknown event ' + event);
     }
   }
 
   function snapshot(step, event, decision) {
+    const state = {
+      step, event, decision, phase, attempt, receipt, ack,
+      catalog: structuredClone(catalog), journal: structuredClone(journal),
+    };
+    if (intent.payload.edition !== data.intent.payload.edition) {
+      return {
+        ...state, localEdition: intent.payload.edition,
+        rows: catalog.length, extra: Math.max(catalog.length - 1, 0),
+      };
+    }
     const rows = catalog.filter(record => record.operation === intent.operation &&
       samePayload(record.payload, intent.payload)).length;
     return {
-      step, event, decision, phase, attempt, receipt, ack, catalog: [...catalog], journal: [...journal], rows,
+      ...state, rows,
       duplicates: Math.max(rows - 1, 0), missing: Number(rows === 0),
       silent_missing: Number(rows === 0 && phase === 'done'),
     };
@@ -114,11 +131,16 @@ function decisionText(state, mode, previous) {
     case 'dropped': return 'The service did not receive the request. The worker received no reply.';
     case 'foreign': return 'Another operation updated the same catalog item.';
     case 'crashed': return 'The checkpoint, catalog rows, and service receipts survived the crash.';
-    case 'published': return 'Published receipts are available for reconciliation. Journal count: ' + state.journal.length + '.';
-    case 'checkpointed': return 'Receipt ' + state.receipt + ' was saved in the checkpoint. The step is complete.';
+    case 'published':
+      if (state.localEdition) return 'K1 and the receipt still show revision 3. The checkpoint now says revision 4.';
+      return 'Published receipts are available for reconciliation. Journal count: ' + state.journal.length + '.';
+    case 'checkpointed':
+      if (state.extra) return 'The worker saved the ID of the extra row K2 and closed the step.';
+      return 'Receipt ' + state.receipt + ' was saved in the checkpoint. The step is complete.';
     case 'pending': return 'There is no reply in memory. The checkpoint remains open.';
     case 'done': return state.receipt ? 'The step is already closed with receipt ' + state.receipt + '.' : 'The step is already closed without a receipt.';
     case 'retry': {
+      if (state.localEdition) return 'Attempt A2 sent the edited parameters. The catalog added K2 with revision 4 even though the request covered only revision 3.';
       const basis = mode === 'repeat'
         ? 'The local state is open.'
         : 'The catalog definitively rejected ' + previous.attempt + '.';
@@ -126,12 +148,15 @@ function decisionText(state, mode, previous) {
         ' and sent the request. The catalog created ' + state.ack + '.';
     }
     case 'confirm': return 'The journal confirmed row ' + state.receipt + ' for ' + state.attempt + '. The worker closed the step.';
+    case 'review': return 'The journal returned conflict. The A1 receipt shows revision 3 and the checkpoint shows 4. The worker left the step open for manual review without sending A2.';
     case 'wait': return 'The journal did not establish the outcome of this attempt. The worker left the step open.';
     case 'close_unverified': return 'There is no matching receipt for this attempt. The faulty rule closed the step.';
   }
 }
 
 function statusText(s) {
+  if (s.phase === 'review') return 'Manual review required';
+  if (s.extra) return 'Extra row with revision 4';
   if (s.silent_missing) return 'Step closed without a row';
   if (s.duplicates) return 'Duplicate in the catalog';
   if (s.phase === 'done' && !s.receipt) return 'Step closed without a receipt';
@@ -159,13 +184,17 @@ function renderPanel(mode, history) {
   const expanded = target.querySelector('details')?.open ?? false;
   const title = element('p', statusText(state), 'verdict');
   const note = element('p', decisionText(state, mode, previous), 'reason');
-  const checkpoint = state.phase === 'done' ? 'Closed' : 'Open';
+  const checkpoint = state.phase === 'review' ? 'Under review'
+    : state.phase === 'done' ? 'Closed' : 'Open';
   const point = checkpoint + ' · Attempt ' + state.attempt + (state.receipt ? ' · Receipt ' + state.receipt : ' · No receipt');
   const scores = element('dl', undefined, 'metrics');
-  for (const [key,label] of [['rows','Rows for this operation'], ['duplicates','Duplicates'], ['missing','Missing'], ['silent_missing','Silent omissions']]) {
+  const metrics = state.localEdition
+    ? [['rows','Catalog rows'], ['extra','Extra rows'], ['localEdition','Checkpoint revision']]
+    : [['rows','Rows for this operation'], ['duplicates','Duplicates'], ['missing','Missing'], ['silent_missing','Silent omissions']];
+  for (const [key,label] of metrics) {
     const item = element('div'), value = element('dd', state[key]);
     value.dataset.metric = key;
-    if (state[key] && ['duplicates','silent_missing'].includes(key)) value.className = 'warn';
+    if (state[key] && ['duplicates','silent_missing','extra'].includes(key)) value.className = 'warn';
     item.append(element('dt', label), value);
     scores.append(item);
   }
@@ -188,11 +217,21 @@ async function init() {
   if (!response.ok) throw Error('HTTP ' + response.status);
   const data = await response.json(), choose = byId('caseId'), toggle = byId('trustEmpty');
   const url = new URL(location.href);
-  for (const scenario of data.scenarios) choose.add(new Option(scenario.id + ' · ' + scenario.title, scenario.id));
+  const titles = {
+    R1: 'Crash after saving the checkpoint',
+    R2: 'Crash between the write and the checkpoint',
+    R3: 'The catalog definitively rejected the first attempt',
+    R4: 'The write succeeded but the journal is delayed',
+    R5: 'Lost request and a receipt for another operation',
+    R6: 'Another crash after a retry',
+  };
+  for (const {id} of data.scenarios) choose.add(new Option(id + ' · ' + titles[id], id));
   const selected = () => data.scenarios.find(s => s.id === choose.value);
   const requested = url.searchParams.get('case');
   choose.value = data.scenarios.some(s => s.id === requested) ? requested : 'R2';
   toggle.checked = url.searchParams.get('trust_empty') === '1';
+  const edit = byId('editLocal');
+  edit.checked = choose.value === 'R2' && url.searchParams.get('edit_local') === '1';
   const firstStep = url.searchParams.get('step');
   let limit = firstStep !== null && /^\d+$/.test(firstStep) ? Math.min(Number(firstStep), selected().steps.length) : selected().steps.length;
   const {operation, payload} = data.intent;
@@ -201,20 +240,24 @@ async function init() {
     '”. The catalog contents are visible for verification. The worker can see only published receipts when reconciling.';
   function show(syncUrl = true) {
     const scenario = selected(), event = scenario.steps[limit - 1] ?? 'start';
+    edit.parentElement.hidden = scenario.id !== 'R2';
+    if (scenario.id !== 'R2') edit.checked = false;
+    byId('metricHint').hidden = edit.checked && limit >= scenario.steps.indexOf('publish') + 1;
     byId('position').textContent = 'Step ' + limit + ' of ' + scenario.steps.length + ' · ' + events[event];
     byId('position').dataset.step = limit;
     byId('begin').disabled = byId('prev').disabled = limit === 0;
     byId('next').disabled = byId('end').disabled = limit === scenario.steps.length;
-    for (const mode of ['repeat','reconcile']) renderPanel(mode, simulate(data, scenario, mode, limit, toggle.checked));
+    for (const mode of ['repeat','reconcile']) renderPanel(mode, simulate(data, scenario, mode, limit, toggle.checked, edit.checked));
     if (syncUrl) {
       url.searchParams.set('case', scenario.id);
       if (limit === scenario.steps.length) url.searchParams.delete('step'); else url.searchParams.set('step', String(limit));
       if (toggle.checked) url.searchParams.set('trust_empty','1'); else url.searchParams.delete('trust_empty');
+      if (edit.checked) url.searchParams.set('edit_local','1'); else url.searchParams.delete('edit_local');
       window.history.replaceState(null, '', url);
     }
   }
   choose.onchange = () => { limit = selected().steps.length; show(); };
-  toggle.onchange = () => show();
+  edit.onchange = toggle.onchange = () => show();
   byId('begin').onclick = () => { limit = 0; show(); };
   byId('prev').onclick = () => { limit--; show(); };
   byId('next').onclick = () => { limit++; show(); };

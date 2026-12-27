@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from copy import deepcopy
 
 from experiment import DEFAULT_DATA, Catalog, lookup
 from fence import acquire
@@ -38,16 +39,18 @@ class TimedCatalog(Catalog):
         row = self.apply(intent, attempt)
         self.pending_receipts[-1]["visible_at"] = now + self.lag
         self.rows[-1].update(writer=lease.worker, written_at=now)
-        self.keys[key] = dict(payload=intent["payload"], row=row, until=now + TTL)
+        self.keys[key] = dict(payload=deepcopy(intent["payload"]), row=row, until=now + TTL)
         return "created", row
 
     def read(self, now, intent, attempt):
         while self.pending_receipts and self.pending_receipts[0]["visible_at"] <= now:
-            self.journal.append(self.pending_receipts.pop(0))
+            self.journal.append(deepcopy(self.pending_receipts.pop(0)))
         return lookup(self.journal, intent, attempt)
 
 
 def decide(now, owner, checkpoint, status):
+    if checkpoint["phase"] == "review":
+        return "review"
     if checkpoint["receipt"]:
         return "done"
     if now >= owner.end:
@@ -75,7 +78,7 @@ def run(late=False, visible_at=14, unsafe=False):
     catalog.register(owner)
     # The worker knows the service's retry cutoff before it loses the reply.
     cp = dict(
-        intent=intent,
+        intent=deepcopy(intent),
         attempt=attempt,
         retry_before=WRITE_AT + TTL,
         owner=owner.worker,
@@ -83,7 +86,7 @@ def run(late=False, visible_at=14, unsafe=False):
         receipt=None,
         phase="pending",
     )
-    catalog.submit(WRITE_AT, owner, intent, attempt)  # Committed. Reply lost.
+    catalog.submit(WRITE_AT, owner, cp["intent"], attempt)  # Committed. Reply lost.
 
     steps = {}
     for case, now in zip(
@@ -91,10 +94,10 @@ def run(late=False, visible_at=14, unsafe=False):
         (9, 10, 12 if late else 11, 14, DEADLINE),
         strict=True,
     ):
-        before = cp.copy()
+        before = deepcopy(cp)
         status = receipt = outcome = None
-        if not cp["receipt"] and owner.worker == "W2" and now < owner.end:
-            status, receipt = catalog.read(now, intent, attempt)
+        if cp["phase"] == "pending" and owner.worker == "W2" and now < owner.end:
+            status, receipt = catalog.read(now, cp["intent"], attempt)
         action = decide(now, owner, cp, status)
         if unsafe and case == "R24" and action == "wait":
             action = "retry"  # Deliberately ignore the cutoff for comparison.
@@ -104,13 +107,14 @@ def run(late=False, visible_at=14, unsafe=False):
             catalog.register(owner)
             cp.update(owner=owner.worker, token=owner.token)
             # A copy already in flight arrives after registration.
-            outcome, _ = catalog.submit(now, old, intent, attempt)
+            outcome, _ = catalog.submit(now, old, cp["intent"], attempt)
         elif action == "retry":
-            outcome, receipt = catalog.submit(now, owner, intent, attempt)
-            if receipt is None:
+            outcome, receipt = catalog.submit(now, owner, cp["intent"], attempt)
+            if outcome == "conflict":
+                action = "review"
+            elif receipt is None:
                 raise RuntimeError(outcome)
-            cp.update(phase="done", receipt=receipt)
-        elif action == "confirm":
+        if action in ("confirm", "retry"):
             cp.update(phase="done", receipt=receipt)
         elif action == "review":
             cp.update(phase="review")
@@ -120,7 +124,7 @@ def run(late=False, visible_at=14, unsafe=False):
             lookup=status,
             action=action,
             write_status=outcome,
-            after=cp.copy(),
+            after=deepcopy(cp),
         )
 
     return dict(

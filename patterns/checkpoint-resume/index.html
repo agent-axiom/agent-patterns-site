@@ -863,6 +863,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When to send the request again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does K1 actually confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1321,6 +1338,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When to send the request again">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does K1 actually confirm?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1681,8 +1715,12 @@
 <td>Register the next attempt and send the command. The earlier attempt can no longer succeed later.</td>
 </tr>
 <tr>
-<td>There is no matching receipt yet</td>
+<td>No receipt for this request and attempt is visible yet</td>
 <td>Leave the step open. Query the same attempt at the next reconciliation.</td>
+</tr>
+<tr>
+<td>The receipt lists different parameters or the receipts disagree</td>
+<td>Stop for manual review. Do not start another attempt.</td>
 </tr>
 </tbody>
 </table>
@@ -1696,6 +1734,8 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">ack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">])</span>
 <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"review"</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"review"</span>
 </code></pre></div>
 <p>In R2, <code>lookup</code> matches CAT-417, A1 and the parameters. It returns <code>("applied", "K1")</code>. The <code>confirm</code> branch saves K1 locally. A simple retry takes the <code>retry</code> branch, starts A2 and calls <code>catalog.apply</code>, adding K2. <a href="playground.html?case=R2&amp;step=4">Compare the rows in R2</a></p>
 <p>In <a href="playground.html?case=R4&amp;step=3">R4</a> the write succeeded but the journal is still empty. The worker gets <code>unknown</code> and chooses <code>wait</code>. It can report “Request sent. Waiting for confirmation.” A second check finds K1.</p>
@@ -1715,10 +1755,54 @@
 <p>The checkpoint holds A2, so the second worker has grounds to complete the step using receipt K1. <a href="playground.html?case=R6&amp;step=6">Open R6 before the second journal check</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/checkpoint-resume.svg"><img alt="After a crash the worker recovers CAT-417 and attempt A1 from the checkpoint. A matching receipt lets it close the step with the row ID. A definitive rejection before writing lets it register the next attempt. With no matching result, the step stays open for another check of A1." src="../../assets/figures/checkpoint-resume.svg" /></a></p>
+<p><a href="../../assets/figures/checkpoint-resume.svg"><img alt="After a crash the worker recovers CAT-417 and attempt A1 from the checkpoint. A matching receipt lets it close the step with the row ID. A definitive rejection before writing lets it register the next attempt. With no receipt yet, the step stays open for another check of A1." src="../../assets/figures/checkpoint-resume.svg" /></a></p>
 </div>
-<figcaption>Read the attempt number from the checkpoint. A definitive rejection from the catalog for that attempt justifies a new call. <span class="diagram-files"><a href="../../assets/figures/checkpoint-resume.svg">Enlarge diagram</a> · <a download="checkpoint-resume.excalidraw" href="../../assets/figures/checkpoint-resume.excalidraw">Download Excalidraw source</a></span></figcaption>
+<figcaption>Three outcomes when the parameters are unchanged. If the receipt and checkpoint disagree, stop for <a href="#snapshot-integrity">manual review</a>. <span class="diagram-files"><a href="../../assets/figures/checkpoint-resume.svg">Enlarge diagram</a> · <a download="checkpoint-resume.excalidraw" href="../../assets/figures/checkpoint-resume.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
+<h3 id="snapshot-integrity">What does K1 actually confirm?</h3>
+<p>Return to R2. After the receipt becomes visible, someone changes <code>payload.edition</code> from 3 to 4 <strong>only in the checkpoint</strong>. The request ID is still CAT-417 and the attempt is still A1.</p>
+<p>Which revision will K1 show? Will there be a K2? <a href="playground.html?case=R2&amp;step=4&amp;edit_local=1">Open step four with the local edit</a>, then clear the checkbox and compare the results. In the <a href="experiment.zip">extracted example</a> directory, run this command and read the first three lines.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
+</code></pre></div>
+<details>
+<summary>Check the checkpoint against the receipt</summary>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Catalog history</th>
+<th>What the worker knows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reconcile without editing</td>
+<td>K1, revision 3</td>
+<td>The receipt confirms the request. The worker can close the step.</td>
+</tr>
+<tr>
+<td>Retry after editing</td>
+<td>K1, revision 3 and K2, revision 4</td>
+<td>The catalog accepted A2. The customer never requested revision 4.</td>
+</tr>
+<tr>
+<td>Reconcile after editing</td>
+<td>K1, revision 3</td>
+<td>The receipt for A1 confirms revision 3. It gives no grounds to close the step for revision 4.</td>
+</tr>
+</tbody>
+</table>
+<p>In the last row, <code>lookup</code> returns <code>conflict</code>. The worker refers the request for manual review (<code>review</code>). In R4 it made sense to wait for a receipt. Here the receipt is already available and confirms a different revision. Find out where the edit came from and which request the customer approved.</p>
+<p>What could invalidate the experiment? Python’s <code>dict.copy()</code> leaves the nested <code>payload</code> shared. If the row and receipt also refer to that object, editing the checkpoint will change the evidence. Reconciliation will report a false match.</p>
+<p>In <a href="experiment.py"><code>Catalog.apply</code></a>, the row and receipt each get their own snapshot of the parameters.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+
+<span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">intent</span><span class="p">),</span> <span class="s2">"attempt"</span><span class="p">:</span> <span class="n">attempt</span><span class="p">,</span> <span class="s2">"row"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"K</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">pending_receipts</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">row</span><span class="p">),</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"applied"</span><span class="p">})</span>
+</code></pre></div>
+<p>The SQLite example below stores the parameters as a JSON string. The same check applies to both implementations. After a local edit, K1 and its receipt must still show revision 3.</p>
+</details>
 <h2 id="_3">Count the rows</h2>
 <p>The workers start from the same state and see the same order of external events. The cells show how many rows <strong>for CAT-417</strong> exist at the end of the scenario, followed by the local step state. An extra row is one duplicate. No rows means the request is still unfulfilled. If the local step nevertheless says “done,” that is a silent omission.</p>
 <table>
@@ -2285,6 +2369,7 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <p>In the <a href="exercise.py">exercise</a>, enter five space-separated codes in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
+<p>Consider this variation separately from your five decisions. At +2 s the catalog records revision 3. At +3 s W1 retries with the same key, CAT-417, and revision 4. Would the response change if W1 edited the original dictionary in place instead of creating a new one?</p>
 <details>
 <summary>Check your decisions and reply to the user</summary>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
@@ -2293,6 +2378,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 <p>The sequence is <code>standby claim retry done done</code>. At nine seconds W1 still holds the lease. A second later W2 takes over A2. In R23, <code>stale</code> refers to the delayed copy from W1. The catalog has registered 42 and rejects 41.</p>
 <p>In R24 the journal returns <code>unknown</code>, while the write command returns <code>replay</code> and K1. Both answers are consistent. The catalog can retrieve the result by key before its journal can show it. Inspect <code>steps.R24.after</code> in the JSON report. W2 saved the receipt. W1 wrote the only row in <code>history</code>.</p>
 <p>“Revision three of FLT-42 was saved once. The receipt is K1. There’s no need to click Save again.”</p>
+<p><strong>Retry at +3 s.</strong> Compare <code>unchanged</code>, <code>new</code> and <code>in_place</code> in the last three lines printed by <a href="snapshots.py"><code>snapshots.py</code></a>. The catalog saved a separate copy of the parameters under CAT-417. For revision 3, it returns the original receipt (<code>replay K1</code>). Both ways of submitting revision 4 yield <code>conflict</code>. The history still has one row. Run <code>python3 test_catalog_snapshots.py</code> in the example directory to check these conditions.</p>
 </details>
 <h3 id="recovery-cutoff">Delay R24 by one second</h3>
 <p>Now W2 gets control at exactly +12 s. All other events stay on schedule. Which answers change? When can W2 report success?</p>

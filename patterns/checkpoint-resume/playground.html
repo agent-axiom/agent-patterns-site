@@ -63,6 +63,7 @@
         <button id="next" type="button">Next</button><button id="end" type="button">All steps</button>
       </div>
     </div>
+    <label class="toggle" hidden><input id="editLocal" type="checkbox"><span>After the receipt is published, change revision 3 to 4 only in the checkpoint</span></label>
     <label class="toggle"><input id="trustEmpty" type="checkbox"><span>Simulate the faulty rule that closes the step without a receipt</span></label>
   </div>
   <p id="intent"></p>
@@ -70,7 +71,7 @@
     <section class="panel" id="repeat"><h2>Retry the step</h2><div class="result"></div></section>
     <section class="panel" id="reconcile"><h2>Reconcile with the journal</h2><div class="result"></div></section>
   </div>
-  <p class="hint">“Missing” counts how many rows are still needed to reach one. A missing row is a silent omission if the worker has already closed the step.</p>
+  <p class="hint" id="metricHint">“Missing” counts how many rows are still needed to reach one. A missing row is a silent omission if the worker has already closed the step.</p>
   <a href="experiment.zip" download>Download Python example (.zip)</a>
 </div>
 </main>

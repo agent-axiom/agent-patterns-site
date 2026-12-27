@@ -92,6 +92,9 @@ def update_checkpoint(worker, sql, args):
 def resume(directory, mode):
     with closing(connect(directory, "worker.sqlite", "rw")) as worker:
         operation, attempt, payload, phase, confirmed_row = read_checkpoint(worker)
+        if phase == "review":
+            print("Расхождение уже передано на ручную сверку.")
+            return
         if phase == "done":
             print(f"Шаг уже закрыт квитанцией K{confirmed_row}.")
             return
@@ -104,6 +107,15 @@ def resume(directory, mode):
                 print(
                     f"Для {operation}/A{attempt} нет однозначной квитанции. Шаг остаётся открытым."
                 )
+                return
+            if action == "review":
+                update_checkpoint(
+                    worker,
+                    "UPDATE checkpoint SET phase = 'review' "
+                    "WHERE operation = ? AND attempt = ? AND phase = 'pending' AND payload = ?",
+                    (operation, attempt, payload),
+                )
+                print(f"Конфликт по {operation}/A{attempt}. Нужна ручная сверка.")
                 return
             if action == "retry":
                 update_checkpoint(

@@ -863,6 +863,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда стоит отправить запрос повторно">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно подтверждает K1?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1321,6 +1338,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда стоит отправить запрос повторно">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно подтверждает K1?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1681,8 +1715,12 @@
 <td>Регистрирует следующую попытку и отправляет команду. Прежняя попытка уже не может выполниться позже.</td>
 </tr>
 <tr>
-<td>Подходящей квитанции пока нет</td>
+<td>Для этого поручения и попытки квитанции пока нет</td>
 <td>Оставляет шаг открытым. При следующей сверке снова запрашивает ту же попытку.</td>
+</tr>
+<tr>
+<td>Квитанция есть, но параметры расходятся или квитанции противоречат друг другу</td>
+<td>Останавливает выполнение и передаёт поручение на ручную сверку. Новую попытку не начинает.</td>
 </tr>
 </tbody>
 </table>
@@ -1696,6 +1734,8 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">ack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"attempt"</span><span class="p">])</span>
 <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"confirm"</span><span class="p">:</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">receipt</span><span class="o">=</span><span class="n">receipt</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"review"</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">local</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"review"</span>
 </code></pre></div>
 <p>В R2 функция <code>lookup</code> находит квитанцию для CAT-417 и A1 с нужными параметрами и возвращает <code>("applied", "K1")</code>. Ветка <code>confirm</code> сохраняет K1 локально. При простом повторе ветка <code>retry</code> начинает A2, и <code>catalog.apply</code> добавляет K2. <a href="playground.html?case=R2&amp;step=4">Сравнить строки в R2</a></p>
 <p>В <a href="playground.html?case=R4&amp;step=3">R4</a> запись прошла, но журнал ещё пуст. В ответ на <code>unknown</code> исполнитель выбирает <code>wait</code>. Пока можно сообщить «Запрос отправлен. Ждём подтверждения». Вторая сверка находит K1.</p>
@@ -1715,10 +1755,54 @@
 <p>Именно попытка A2 записана в контрольной точке, поэтому у второго исполнителя уже есть основание закрыть шаг с квитанцией K1. <a href="playground.html?case=R6&amp;step=6">Открыть R6 перед второй сверкой</a></p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/checkpoint-resume.svg"><img alt="После сбоя исполнитель находит в контрольной точке CAT-417 и попытку A1. Подходящая квитанция позволяет закрыть шаг с номером строки. Окончательный отказ до записи позволяет зарегистрировать следующую попытку. В отсутствие подходящего ответа шаг остаётся открытым для повторной сверки A1." src="../../assets/figures/checkpoint-resume.svg" /></a></p>
+<p><a href="../../assets/figures/checkpoint-resume.svg"><img alt="После сбоя исполнитель находит в контрольной точке CAT-417 и попытку A1. Подходящая квитанция позволяет закрыть шаг с номером строки. Окончательный отказ до записи позволяет зарегистрировать следующую попытку. Пока квитанции нет, шаг остаётся открытым для повторной сверки A1." src="../../assets/figures/checkpoint-resume.svg" /></a></p>
 </div>
-<figcaption>Номер попытки берут из контрольной точки. Основание для нового вызова даёт окончательный отказ каталога по этой попытке. <span class="diagram-files"><a href="../../assets/figures/checkpoint-resume.svg">Увеличить схему</a> · <a download="checkpoint-resume.excalidraw" href="../../assets/figures/checkpoint-resume.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>Три исхода сверки для неизменных параметров. Если параметры в квитанции и контрольной точке расходятся, нужна <a href="#snapshot-integrity">ручная сверка</a>. <span class="diagram-files"><a href="../../assets/figures/checkpoint-resume.svg">Увеличить схему</a> · <a download="checkpoint-resume.excalidraw" href="../../assets/figures/checkpoint-resume.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
 </figure>
+<h3 id="snapshot-integrity">Что именно подтверждает K1?</h3>
+<p>Вернитесь к R2. После публикации квитанции кто-то исправил <code>payload.edition</code> с 3 на 4 <strong>только в контрольной точке</strong>. Номер поручения CAT-417 и номер попытки A1 не менялись.</p>
+<p>Какую редакцию вы увидите в K1? Появится ли K2? <a href="playground.html?case=R2&amp;step=4&amp;edit_local=1">Пройдите четвёртый шаг с локальной правкой</a>, затем снимите флажок и сравните результаты. В папке <a href="experiment.zip">распакованного примера</a> выполните команду и посмотрите первые три строки.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
+</code></pre></div>
+<details>
+<summary>Сверить контрольную точку с квитанцией</summary>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>История каталога</th>
+<th>Что узнал исполнитель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сверка без правки</td>
+<td>K1, редакция 3</td>
+<td>Квитанция подтверждает поручение. Можно закрыть шаг.</td>
+</tr>
+<tr>
+<td>Повтор после правки</td>
+<td>K1, редакция 3 и K2, редакция 4</td>
+<td>Каталог принял A2. Клиент не заказывал редакцию 4.</td>
+</tr>
+<tr>
+<td>Сверка после правки</td>
+<td>K1, редакция 3</td>
+<td>Квитанция A1 подтверждает редакцию 3. Оснований закрыть шаг для редакции 4 нет.</td>
+</tr>
+</tbody>
+</table>
+<p>В последней строке <code>lookup</code> возвращает <code>conflict</code>. Исполнитель передаёт поручение на ручную сверку (<code>review</code>). В R4 можно дождаться квитанции. Здесь она уже есть и подтверждает другую редакцию. Нужно выяснить, откуда взялась правка и какое поручение согласовал клиент.</p>
+<p>Почему опыт легко испортить? В Python при копировании словаря через <code>dict.copy()</code> вложенный <code>payload</code> остаётся общим. Если строка и квитанция ссылаются на него же, правка контрольной точки изменит и доказательство исполнения. Проверка ошибочно покажет совпадение.</p>
+<p>В <a href="experiment.py"><code>Catalog.apply</code></a> строка и квитанция получают независимые снимки параметров.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+
+<span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">intent</span><span class="p">),</span> <span class="s2">"attempt"</span><span class="p">:</span> <span class="n">attempt</span><span class="p">,</span> <span class="s2">"row"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"K</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">pending_receipts</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">row</span><span class="p">),</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"applied"</span><span class="p">})</span>
+</code></pre></div>
+<p>В опыте с SQLite ниже параметры сохраняются в виде строки JSON. В обоих случаях можно проверить один и тот же факт. После изменения локальных данных K1 и квитанция должны по-прежнему показывать редакцию 3.</p>
+</details>
 <h2 id="_3">Пересчитаем записи</h2>
 <p>У обоих исполнителей одинаковые начальные условия и один порядок внешних событий. В каждой ячейке таблицы сначала указано число строк <strong>по поручению CAT-417</strong> в конце сценария, затем состояние локального шага. Лишняя строка даёт один дубль. Ноль строк означает, что поручение пока не выполнено. Если при этом исполнитель поставил «готово», перед нами скрытый пропуск.</p>
 <table>
@@ -2285,6 +2369,7 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <p>В <a href="exercise.py">упражнении</a> введите пять кодов через пробел в порядке R22–R26. Для пропуска поставьте <code>?</code>. Программа отметит верные решения и даст подсказки по остальным.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
+<p>Проверьте ещё один случай отдельно от пяти решений. В +2 с каталог записал редакцию 3. В +3 с W1 повторяет запрос с тем же ключом CAT-417 и редакцией 4. Изменится ли ответ, если W1 исправит исходный словарь на месте вместо того, чтобы создать новый?</p>
 <details>
 <summary>Проверить решения и ответить пользователю</summary>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2293,6 +2378,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 <p>Получается <code>standby claim retry done done</code>. На девятой секунде аренда W1 ещё действует. Через секунду W2 принимает A2. В R23 отметка <code>stale</code> относится к запоздавшей копии W1. Каталог уже зарегистрировал 42 и отклонил 41.</p>
 <p>В R24 журнал вернул <code>unknown</code>, а команда записи — <code>replay</code> и K1. Каталог помнит результат по ключу ещё до публикации в журнале. Сравните в JSON <code>steps.R24.after</code> и <code>history</code>. Квитанцию сохранил W2. Единственную строку записал W1.</p>
 <p>«Третья редакция FLT-42 сохранена один раз. Квитанция K1. Повторно нажимать „Сохранить“ не нужно».</p>
+<p><strong>Повтор в +3 с.</strong> В последних трёх строках вывода <a href="snapshots.py"><code>snapshots.py</code></a> сравните <code>unchanged</code>, <code>new</code> и <code>in_place</code>. Каталог отдельно запомнил параметры по ключу CAT-417. За редакцию 3 он возвращает прежнюю квитанцию (<code>replay K1</code>). Для редакции 4 оба способа дают <code>conflict</code>. В истории остаётся одна строка. Чтобы проверить все условия, запустите из папки примера <code>python3 test_catalog_snapshots.py</code>.</p>
 </details>
 <h3 id="recovery-cutoff">Перенесите R24 на одну секунду</h3>
 <p>Теперь W2 получает управление ровно в +12 с. Остальные события идут по расписанию. Какие ответы изменятся? Когда у W2 появится основание сказать «готово»?</p>

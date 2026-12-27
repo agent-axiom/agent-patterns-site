@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from copy import deepcopy
 from pathlib import Path
 
 
@@ -19,6 +20,8 @@ def recovery_action(mode, journal_status, trust_empty=False):
         return "confirm"
     if journal_status == "rejected":
         return "retry"
+    if journal_status == "conflict":
+        return "review"
     if journal_status == "unknown" and trust_empty:
         return "close_unverified"
     return "wait"
@@ -51,18 +54,19 @@ class Catalog:
         self.journal = []
 
     def apply(self, intent, attempt):
-        row = {**intent, "attempt": attempt, "row": f"K{len(self.rows) + 1}"}
+        # Строка и квитанция независимо фиксируют параметры на момент записи.
+        row = {**deepcopy(intent), "attempt": attempt, "row": f"K{len(self.rows) + 1}"}
         self.rows.append(row)
-        self.pending_receipts.append({**row, "status": "applied"})
+        self.pending_receipts.append({**deepcopy(row), "status": "applied"})
         return row["row"]
 
     def reject(self, intent, attempt):
         self.pending_receipts.append(
-            {**intent, "attempt": attempt, "row": None, "status": "rejected"}
+            {**deepcopy(intent), "attempt": attempt, "row": None, "status": "rejected"}
         )
 
     def publish(self):
-        self.journal.extend(self.pending_receipts)
+        self.journal.extend(deepcopy(self.pending_receipts))
         self.pending_receipts.clear()
 
 
@@ -70,7 +74,8 @@ class Run:
     def __init__(self, intent, mode, trust_empty):
         self.catalog = Catalog()
         # Эта контрольная точка существует ещё до первой отправки.
-        self.local = {"intent": intent, "attempt": "A1", "phase": "pending", "receipt": None}
+        self.local = {"intent": deepcopy(intent), "attempt": "A1", "phase": "pending", "receipt": None}
+        self.goal = deepcopy(intent)  # Исходное поручение доступно только проверяющему.
         self.ack = None  # Ответ в памяти процесса, исчезает при сбое.
         self.mode = mode
         self.trust_empty = trust_empty
@@ -83,6 +88,8 @@ class Run:
         return "checkpointed"
 
     def resume(self):
+        if self.local["phase"] == "review":
+            return "review"
         if self.local["phase"] == "done" or self.ack is not None:
             return self.checkpoint()
         intent = self.local["intent"]
@@ -96,6 +103,8 @@ class Run:
             self.ack = self.catalog.apply(intent, self.local["attempt"])
         elif action == "confirm":
             self.local.update(phase="done", receipt=receipt)
+        elif action == "review":
+            self.local["phase"] = "review"
         elif action == "close_unverified":
             self.local.update(phase="done", receipt=None)
         return action
@@ -127,7 +136,7 @@ class Run:
 
     def snapshot(self, step, event, decision):
         # Каталог открывается проверяющему. Выбор в resume() его не читает.
-        intent = self.local["intent"]
+        intent = self.goal
         rows = sum(
             row["operation"] == intent["operation"] and row["payload"] == intent["payload"]
             for row in self.catalog.rows
@@ -136,7 +145,7 @@ class Run:
             "step": step, "event": event, "decision": decision,
             "phase": self.local["phase"], "attempt": self.local["attempt"],
             "receipt": self.local["receipt"], "ack": self.ack,
-            "catalog": list(self.catalog.rows), "journal": list(self.catalog.journal),
+            "catalog": deepcopy(self.catalog.rows), "journal": deepcopy(self.catalog.journal),
             "rows": rows, "duplicates": max(rows - 1, 0), "missing": int(rows == 0),
             "silent_missing": int(rows == 0 and self.local["phase"] == "done"),
         }
@@ -168,6 +177,7 @@ DECISIONS = {
     "published": "квитанции стали видны", "checkpointed": "ответ сохранён на диске",
     "pending": "локальная отметка остаётся открытой", "done": "шаг уже закрыт",
     "retry": "отправлена новая попытка", "confirm": "шаг закрыт по квитанции",
+    "review": "параметры расходятся, нужна ручная сверка",
     "wait": "ожидаем сведений", "close_unverified": "шаг закрыт без квитанции",
 }
 

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from copy import deepcopy
 
 from experiment import DEFAULT_DATA, Catalog, lookup, recovery_action
 
@@ -16,8 +17,8 @@ def decide(policy, status):
 
 def recover(intent, policy, lag, first=False):
     catalog = Catalog()
-    local = {"intent": intent, "attempt": "A1", "phase": "pending", "receipt": None}
-    catalog.apply(intent, local["attempt"])  # The crash loses the reply.
+    local = {"intent": deepcopy(intent), "attempt": "A1", "phase": "pending", "receipt": None}
+    catalog.apply(local["intent"], local["attempt"])  # The crash loses the reply.
     reads = []
     schedule = CHECKS[:1] if first else CHECKS
     for second in schedule:
@@ -38,6 +39,9 @@ def recover(intent, policy, lag, first=False):
         )
         if action == "wait":
             continue
+        if action == "review":
+            local["phase"] = "review"
+            break
         if action == "retry":
             # This experiment allows at most one extra write. Its reply arrives.
             local["attempt"] = "A2"

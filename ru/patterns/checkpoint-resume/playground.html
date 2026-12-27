@@ -63,6 +63,7 @@
         <button id="next" type="button">Вперёд</button><button id="end" type="button">Все шаги</button>
       </div>
     </div>
+    <label class="toggle" hidden><input id="editLocal" type="checkbox"><span>После публикации квитанции заменить редакцию 3 на 4 только в контрольной точке</span></label>
     <label class="toggle"><input id="trustEmpty" type="checkbox"><span>Проверить ошибку сверки — завершать шаг при отсутствии квитанции</span></label>
   </div>
   <p id="intent"></p>
@@ -70,7 +71,7 @@
     <section class="panel" id="repeat"><h2>Повтор шага</h2><div class="result"></div></section>
     <section class="panel" id="reconcile"><h2>Сверка с журналом</h2><div class="result"></div></section>
   </div>
-  <p class="hint">«Не хватает» показывает, сколько записей ещё нужно до одной. Пропуск становится скрытым, если исполнитель уже закрыл шаг, а нужной записи в каталоге по-прежнему нет.</p>
+  <p class="hint" id="metricHint">«Не хватает» показывает, сколько записей ещё нужно до одной. Пропуск становится скрытым, если исполнитель уже закрыл шаг, а нужной записи в каталоге по-прежнему нет.</p>
   <a href="experiment.zip" download>Скачать пример для Python (.zip)</a>
 </div>
 </main>

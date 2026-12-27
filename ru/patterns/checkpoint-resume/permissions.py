@@ -26,8 +26,8 @@ def before_resume(case):
 
 def resume(local, catalog, allows):
     """One sequential transition. The worker may always update its local checkpoint."""
-    if local["phase"] == "done":
-        return "done", "not_read"
+    if local["phase"] in ("done", "review"):
+        return local["phase"], "not_read"
     intent = local["intent"]
     attempt = local["attempt"]
     if not allows("read", intent):
@@ -36,6 +36,8 @@ def resume(local, catalog, allows):
     action = recovery_action("reconcile", status)
     if action == "confirm":
         local.update(phase="done", receipt=receipt)
+    elif action == "review":
+        local["phase"] = "review"
     elif action == "retry":
         if not allows("write", intent):
             return "write_denied", status
