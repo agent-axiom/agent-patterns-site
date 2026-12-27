@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>За какие даты посчитаны заказы? · Глава 4</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="date-check.css">
+  <script defer src="date-check.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#check-report-dates">← Глава 4. Уточняющий вопрос</a><a href="experiment.zip" download>Скачать пример на Python</a></nav>
+  <header class="lab-header">
+    <h1>За какие даты посчитаны заказы?</h1>
+    <p>Сравните начало и конец каждого готового отчёта с датами из ответа пользователя. Обе границы включены. Какой отчёт можно принять по датам?</p>
+  </header>
+  <p id="loading" role="status">Для сравнения нужны JavaScript и данные с сайта книги.</p>
+  <div id="lab" hidden>
+    <div class="controls">
+      <label for="caseId">Случай</label>
+      <select id="caseId">
+        <option value="original">Контрольная неделя</option>
+        <option value="late-start" selected>Начало на день позже</option>
+        <option value="early-end">Конец на день раньше</option>
+        <option value="custom">Свой период без сдвига</option>
+        <option value="same-total">Столько же заказов</option>
+        <option value="tie">Поровну общих дней</option>
+        <option value="no-overlap">Нет общих дней</option>
+      </select>
+    </div>
+    <section id="requested" aria-labelledby="request-title">
+      <h2 id="request-title">Даты из ответа пользователя</h2>
+      <p><time data-field="start"></time> — <time data-field="end"></time></p>
+    </section>
+    <div class="pair">
+      <article class="panel" id="closest"><h3>Ближайший вариант <code>closest</code></h3><dl></dl><p data-field="matches_requested" hidden></p></article>
+      <article class="panel" id="exact"><h3>Даты из ответа <code>exact</code></h3><dl></dl><p data-field="matches_requested" hidden></p></article>
+    </div>
+    <button id="check" type="button" aria-controls="lesson" aria-expanded="false">Сверить даты</button>
+    <p class="result" id="lesson" role="status" hidden></p>
+    <p class="muted">Чтобы увидеть исходные отчёты, выполните <code>python3 date_check.py --json</code> в папке примера.</p>
+  </div>
+</main>
+</body>
+</html>

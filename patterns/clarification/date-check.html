@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which dates did the report cover? · Chapter 4</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="date-check.css">
+  <script defer src="date-check.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#check-report-dates">← Chapter 4. Asking a clarifying question</a><a href="experiment.zip" download>Download the Python example</a></nav>
+  <header class="lab-header">
+    <h1>Which dates did the report cover?</h1>
+    <p>Compare the start and end dates in each finished report with the dates the user gave. Both endpoints count. Which reports cover exactly the requested dates?</p>
+  </header>
+  <p id="loading" role="status">The exercise requires JavaScript and data from the book site.</p>
+  <div id="lab" hidden>
+    <div class="controls">
+      <label for="caseId">Case</label>
+      <select id="caseId">
+        <option value="original">Control week</option>
+        <option value="late-start" selected>Start one day late</option>
+        <option value="early-end">End one day early</option>
+        <option value="custom">Custom dates, no shift</option>
+        <option value="same-total">Same order count</option>
+        <option value="tie">Equal overlap</option>
+        <option value="no-overlap">No overlap</option>
+      </select>
+    </div>
+    <section id="requested" aria-labelledby="request-title">
+      <h2 id="request-title">Dates in the user’s reply</h2>
+      <p><time data-field="start"></time> — <time data-field="end"></time></p>
+    </section>
+    <div class="pair">
+      <article class="panel" id="closest"><h3>Closest offered period <code>closest</code></h3><dl></dl><p data-field="matches_requested" hidden></p></article>
+      <article class="panel" id="exact"><h3>Dates from the reply <code>exact</code></h3><dl></dl><p data-field="matches_requested" hidden></p></article>
+    </div>
+    <button id="check" type="button" aria-controls="lesson" aria-expanded="false">Check dates</button>
+    <p class="result" id="lesson" role="status" hidden></p>
+    <p class="muted">To see the raw reports, run <code>python3 date_check.py --json</code> in the example directory.</p>
+  </div>
+</main>
+</body>
+</html>

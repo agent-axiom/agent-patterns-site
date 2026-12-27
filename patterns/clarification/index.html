@@ -611,6 +611,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When the user supplies their own dates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-report-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which dates does the report cover?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1199,6 +1216,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="When the user supplies their own dates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-report-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which dates does the report cover?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1335,7 +1369,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>This is a reproducible dialogue simulation. All five messages have already been interpreted as one task: count orders for the previous period. We don't measure how a language model recognizes intent. The program chooses dates, sums entries in the log, and recalculates when the user corrects it. A scenario plays the user and supplies a reply or correction in cases marked “Yes.” This isolates the period selection strategy from model quality. <a href="experiment.py">Experiment code</a></p>
 <h2 id="_4">How to measure the cost</h2>
-<p>The fallback for the table below is a month. A question is <strong>unnecessary</strong> if the reporting rule already defines the period. Asking in R4 is justified even though the assumption happens to be right. We count <strong>rework</strong> only when a calculation actually runs again. Silence in R5 leaves an error in the report without triggering recalculation.</p>
+<p>The fallback for the table below is a month. A question is <strong>unnecessary</strong> if the reporting rule already defines the period. Asking in R4 is justified even though the assumption happens to be right. We count <strong>rework</strong> only when a calculation actually runs again. Silence in R5 leaves an error in the report without triggering recalculation. In R1–R5 the program checks the period label (<code>week</code> or <code>month</code>) against the user’s intent. Even with the right label, the calculation can skip a day.</p>
 <table>
 <thead>
 <tr>
@@ -1494,8 +1528,56 @@ python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<
     <span class="n">last</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">last</span> <span class="o">-</span> <span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
-<p>If no interval overlaps or options tie for first place, <code>closest</code> leaves the report empty. In the two runs above, both branches calculate one report. To catch a substituted period, compare both report endpoints with the user's reply. The output records this check in <code>matches_requested</code>. In the control case, the dates and the order count both match.</p>
+<p>When neither option overlaps (<code>no_overlap</code>) or both cover the same positive number of requested days (<code>tie</code>), <code>closest</code> is <code>null</code>. That branch has no report to check. A <code>closest_status</code> of <code>selected</code> only means that the branch chose an option. For example, the request for March 12–18 selects March 9–15. That report has <code>matches_requested</code> set to <code>False</code>.</p>
 <p>“The week” selects an option from the question. “From March 12 through March 18” supplies dates for the calculation. If your service can only report on the offered periods, state that limit and ask the user to choose one of the available intervals. The overlap can help you choose which option to suggest in that question.</p>
+</details>
+<h4 id="check-report-dates">Which dates does the report cover?</h4>
+<p>Both branches receive a request for March 9–15. What will the reports show if the calculation skips the first day? What if it skips the last day? Now try March 12–18. Can you drop the first day and still get the same order count?</p>
+<p>Write down your predictions. In the <a href="date-check.html">interactive example</a>, compare each report with the request and select “Check dates.” The browser shows the results of seven Python runs. To reproduce them, run the first command in the extracted <a href="experiment.zip">chapter archive</a>. The second command shows every field for one case. <a href="date_check.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py
+python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>same-total<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check both endpoints and find the missing day the total hides</summary>
+<p>In the first three cases, both branches select March 9–15. In two of them we deliberately shift one endpoint <strong>inside the calculation</strong>. The user's request stays the same.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Dates in both reports</th>
+<th style="text-align: right;">Orders</th>
+<th><code>matches_requested</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>original</code></td>
+<td>March 9–15</td>
+<td style="text-align: right;">6</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>late-start</code></td>
+<td>March 10–15</td>
+<td style="text-align: right;">2</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>early-end</code></td>
+<td>March 9–14</td>
+<td style="text-align: right;">4</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first fault drops four orders from March 9. The second drops two from March 15. Comparing the two reports with each other would miss both errors. Instead, <code>compare</code> checks the fields of each finished report against the dates the user supplied.</p>
+<div class="highlight"><pre><span></span><code><span class="n">expected</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="n">end</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">report</span> <span class="ow">in</span> <span class="p">(</span><span class="n">closest</span><span class="p">,</span> <span class="n">exact</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">report</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">report</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span>
+        <span class="n">report</span><span class="p">[</span><span class="s2">"matches_requested"</span><span class="p">]</span> <span class="o">=</span> <span class="n">actual</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre></div>
+<p>Now compare the <code>exact</code> branch in <code>custom</code> and <code>same-total</code>. March 12–18 and March 13–18 each yield ten orders. The log contains no orders for March 12, so the total hides the missing day. Checking the dates catches it. If the service prints the right dates but skips some rows, you still need to check which orders it counted and verify the total.</p>
 </details>
 <h3 id="partial-dates">When only the end date is known</h3>
 <p>The user replies on March 23 to the question from March 16 with “Through March 18.” The reply gives the last day of the report, March 18 inclusive. The start date is still unknown. “The week” would select an offered interval. Here the assistant needs to keep the known endpoint and decide how to get the other one.</p>
@@ -1760,6 +1842,8 @@ python3<span class="w"> </span>report_destination.py<span class="w"> </span>--ca
 </code></pre></div>
 <p>In D2, find <code>status</code>, <code>period_source</code>, and <code>reports</code> for both branches. The <code>assume</code> branch has a February report, a period source of <code>assumption</code>, and a status of <code>ready_to_send</code>. For <code>by_destination</code>, the report list is empty and <code>waiting_for_period</code> tells you that the assistant is waiting for a choice. The summary counts this request as waiting and separately counts the errors in reports ready for distribution.</p>
 <p>Compare this with D3. The user replies by the deadline. In <code>reports</code>, <code>assume</code> has two periods, February and then March 9–15. The <code>by_destination</code> branch calculates the week straight away. Both reports are ready on time. In D4, the agreed schedule already supplies the dates, so asking would add no information.</p>
+<p>In D1–D4, <code>wrong_period_ready</code> checks the final report only when the status is <code>ready_to_send</code>. A zero for a draft or a pending request tells you nothing about date accuracy. Both the calculation and the check use <code>previous_interval</code>, so a calendar error in that function could affect the reference dates too.</p>
+<p>For an independent check, write down the expected dates first. On January 5, 2026, the previous week runs from December 29, 2025, through January 4, 2026. On March 1, 2024, the previous month ends on February 29. Compare these dates with the tests in the <a href="experiment.zip">chapter archive</a> and run <code>python3 test_report_dates.py</code> in the example directory.</p>
 <p>In D2, the request has no report at the deadline. Waiting also has a cost if recipients need the number on time. Decide in advance what the analyst should see when the report is delayed. For example, show the status and the dates that need checking, then resume distribution when someone confirms the period. In D1, an analyst is already in place to review the draft, so a stated assumption gives them something they can work with.</p>
 </details>
 <p><strong>Change one condition.</strong> In D2 the schedule now calls for a weekly report, and the user still does not reply. Which dates will be ready for distribution, and how many questions will each branch ask? In a copy of <code>report_destination.py</code>, change D2's <code>cadence</code> from <code>None</code> to <code>"week"</code> and rerun D2. Compare it with D4. The steps should match and the dates should differ.</p>

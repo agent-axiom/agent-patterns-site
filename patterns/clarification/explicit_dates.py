@@ -14,7 +14,9 @@ def overlap_days(requested, offered):
     return max(0, (last - first).days + 1)
 
 
-def compare(offered_on, start, end, daily_orders):
+def compare(offered_on, start, end, daily_orders, *, build_report=None):
+    if build_report is None:
+        build_report = report_for_interval
     requested = start, end
     intervals = {
         period: previous_interval(offered_on, period) for period in PERIODS
@@ -33,12 +35,15 @@ def compare(offered_on, start, end, daily_orders):
     else:
         period = candidates[0]
         bounds = intervals[period]
-        closest = report_for_interval(period, *bounds, daily_orders)
-        closest["matches_requested"] = bounds == requested
+        closest = build_report(period, *bounds, daily_orders)
         closest_status = "selected"
 
-    exact = report_for_interval("custom", start, end, daily_orders)
-    exact["matches_requested"] = True
+    exact = build_report("custom", start, end, daily_orders)
+    expected = start.isoformat(), end.isoformat()
+    for report in (closest, exact):
+        if report is not None:
+            actual = report["start"], report["end"]
+            report["matches_requested"] = actual == expected
     return {
         "offered_on": offered_on.isoformat(),
         "requested": {"start": start.isoformat(), "end": end.isoformat()},

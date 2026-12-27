@@ -1,0 +1,26 @@
+.wrap { max-width: 63rem; }
+.lab-header { margin-block: 1.5rem; }
+.controls { font-weight: 600; }
+select { font-weight: 500; cursor: pointer; }
+#requested { background: var(--accent-soft); color: var(--accent); padding: .9rem 1rem; border-radius: .65rem; }
+#requested h2 { font-size: 1rem; margin-bottom: .2rem; }
+#requested p { font-size: clamp(1.05rem, 4vw, 1.45rem); font-weight: 650; margin: 0; }
+time, dd { font-variant-numeric: tabular-nums; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.panel { padding: 1rem; margin: 0; }
+h3 code { font-weight: 450; color: var(--muted); }
+dl { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+dt, dd { margin: 0; padding-block: .35rem; border-top: 1px solid var(--line); }
+dt { color: var(--muted); }
+dd { font-weight: 600; text-align: right; }
+dd[data-mismatch] { color: var(--bad); text-decoration: underline; text-underline-offset: .15em; }
+[data-field="matches_requested"] { margin: .5rem 0 0; padding: .6rem; border: 1px solid var(--line); border-radius: .35rem; font-weight: 600; }
+[data-status="true"] { color: var(--good); background: var(--accent-soft); }
+[data-status="false"] { color: var(--bad); background: var(--warn-soft); }
+#lesson { padding: .6rem 1rem; margin-top: 1rem; }
+.muted { margin-top: 1rem; }
+@media (max-width: 46rem) {
+  .pair { grid-template-columns: 1fr; gap: .65rem; }
+  .panel { padding: .75rem; }
+  h3 { font-size: 1rem; }
+}

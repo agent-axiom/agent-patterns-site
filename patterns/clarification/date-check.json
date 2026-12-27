@@ -1,0 +1,228 @@
+{
+  "original": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-09",
+      "end": "2026-03-15"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 7
+      }
+    },
+    "closest_status": "selected",
+    "closest": {
+      "period": "week",
+      "start": "2026-03-09",
+      "end": "2026-03-15",
+      "orders": 6,
+      "matches_requested": true
+    },
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-09",
+      "end": "2026-03-15",
+      "orders": 6,
+      "matches_requested": true
+    }
+  },
+  "late-start": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-09",
+      "end": "2026-03-15"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 7
+      }
+    },
+    "closest_status": "selected",
+    "closest": {
+      "period": "week",
+      "start": "2026-03-10",
+      "end": "2026-03-15",
+      "orders": 2,
+      "matches_requested": false
+    },
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-10",
+      "end": "2026-03-15",
+      "orders": 2,
+      "matches_requested": false
+    }
+  },
+  "early-end": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-09",
+      "end": "2026-03-15"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 7
+      }
+    },
+    "closest_status": "selected",
+    "closest": {
+      "period": "week",
+      "start": "2026-03-09",
+      "end": "2026-03-14",
+      "orders": 4,
+      "matches_requested": false
+    },
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-09",
+      "end": "2026-03-14",
+      "orders": 4,
+      "matches_requested": false
+    }
+  },
+  "custom": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-12",
+      "end": "2026-03-18"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 4
+      }
+    },
+    "closest_status": "selected",
+    "closest": {
+      "period": "week",
+      "start": "2026-03-09",
+      "end": "2026-03-15",
+      "orders": 6,
+      "matches_requested": false
+    },
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-12",
+      "end": "2026-03-18",
+      "orders": 10,
+      "matches_requested": true
+    }
+  },
+  "same-total": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-12",
+      "end": "2026-03-18"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 4
+      }
+    },
+    "closest_status": "selected",
+    "closest": {
+      "period": "week",
+      "start": "2026-03-10",
+      "end": "2026-03-15",
+      "orders": 2,
+      "matches_requested": false
+    },
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-13",
+      "end": "2026-03-18",
+      "orders": 10,
+      "matches_requested": false
+    }
+  },
+  "tie": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-02-28",
+      "end": "2026-03-09"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 1
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 1
+      }
+    },
+    "closest_status": "tie",
+    "closest": null,
+    "exact": {
+      "period": "custom",
+      "start": "2026-02-28",
+      "end": "2026-03-09",
+      "orders": 16,
+      "matches_requested": true
+    }
+  },
+  "no-overlap": {
+    "offered_on": "2026-03-16",
+    "requested": {
+      "start": "2026-03-16",
+      "end": "2026-03-18"
+    },
+    "offered": {
+      "month": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "overlap_days": 0
+      },
+      "week": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "overlap_days": 0
+      }
+    },
+    "closest_status": "no_overlap",
+    "closest": null,
+    "exact": {
+      "period": "custom",
+      "start": "2026-03-16",
+      "end": "2026-03-18",
+      "orders": 8,
+      "matches_requested": true
+    }
+  }
+}

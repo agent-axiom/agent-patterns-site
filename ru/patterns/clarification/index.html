@@ -611,6 +611,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда пользователь называет свои даты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-report-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        За какие даты посчитаны заказы?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1199,6 +1216,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Когда пользователь называет свои даты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-report-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        За какие даты посчитаны заказы?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1335,7 +1369,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Это воспроизводимая симуляция диалога. Свободный текст во всех пяти случаях уже сведён к одной задаче — посчитать заказы за предыдущий период. Распознавание намерения моделью здесь не измеряется. Программа действительно выбирает даты, суммирует записи журнала и при поправке запускает расчёт повторно. Роль собеседника исполняет сценарий. Он отвечает и поправляет помощника только в тех случаях, где в таблице стоит «да». Так можно менять правило выбора отдельно от качества языковой модели. <a href="experiment.py">Код эксперимента</a></p>
 <h2 id="_4">Как посчитать цену решения</h2>
-<p>В таблице ниже вариант по умолчанию — месяц. <strong>Лишним</strong> считаем вопрос о периоде, который уже определён регламентом. Поэтому в R4 уточнение обоснованно, хотя допущение случайно попало в цель. <strong>Переделкой</strong> считаем только состоявшийся повторный расчёт. Молчание в R5 оставляет ошибку в отчёте, но второго расчёта не вызывает.</p>
+<p>В таблице ниже вариант по умолчанию — месяц. <strong>Лишним</strong> считаем вопрос о периоде, который уже определён регламентом. Поэтому в R4 уточнение обоснованно, хотя допущение случайно попало в цель. <strong>Переделкой</strong> считаем только состоявшийся повторный расчёт. Молчание в R5 оставляет ошибку в отчёте, но второго расчёта не вызывает. В R1–R5 программа сверяет метку периода (<code>week</code> или <code>month</code>) с выбором пользователя. Даже при верной метке расчёт может потерять день.</p>
 <table>
 <thead>
 <tr>
@@ -1494,8 +1528,56 @@ python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<
     <span class="n">last</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">offered</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">last</span> <span class="o">-</span> <span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
-<p>Если пересечения нет или варианты делят первое место, <code>closest</code> не формирует отчёт. В двух запусках выше обе ветки выполняют по одному расчёту. Чтобы обнаружить подмену периода, сопоставьте обе границы отчёта с ответом пользователя. Это сравнение записано в <code>matches_requested</code>. В контрольном случае совпадают и даты, и число заказов.</p>
+<p>Если общих дней нет (<code>no_overlap</code>) или оба варианта набрали поровну общих дней (<code>tie</code> при ненулевом пересечении), <code>closest</code> равен <code>null</code>. В этой ветке отчёта нет и сверять нечего. Статус <code>selected</code> в <code>closest_status</code> означает только, что вариант выбран. Например, для запроса за 12–18 марта выбрана неделя 9–15 марта. В её отчёте <code>matches_requested</code> равен <code>False</code>.</p>
 <p>В ответе «За неделю» пользователь выбирает вариант из вопроса. В ответе «С 12 по 18 марта» он передаёт границы для расчёта. Если сервис умеет считать только за предложенные периоды, назовите ограничение и предложите пользователю выбрать один из доступных интервалов. Общее число дней помогает подобрать вариант для повторного вопроса.</p>
+</details>
+<h4 id="check-report-dates">За какие даты посчитаны заказы?</h4>
+<p>Обе ветки получили запрос за 9–15 марта. Что покажут отчёты, если расчёт пропустит первый день? А если последний? Затем возьмите запрос за 12–18 марта. Можно ли потерять первый день и получить прежнее число заказов?</p>
+<p>Запишите прогноз. В <a href="date-check.html">тренажёре</a> сравните каждый отчёт с запросом и нажмите «Сверить даты». В браузере вы видите результаты семи запусков Python. Чтобы повторить их, выполните первую команду в папке <a href="experiment.zip">архива главы</a>. Вторая выводит все поля одного случая. <a href="date_check.py">Код примера</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py
+python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>same-total<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сверить границы и найти пропуск, который скрылся в итоге</summary>
+<p>В первых трёх случаях обе ветки выбирают неделю 9–15 марта. В двух из них мы намеренно сдвигаем одну границу <strong>внутри расчёта</strong>. Запрос пользователя остаётся прежним.</p>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Даты обоих отчётов</th>
+<th style="text-align: right;">Заказов</th>
+<th><code>matches_requested</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>original</code></td>
+<td>9–15 марта</td>
+<td style="text-align: right;">6</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>late-start</code></td>
+<td>10–15 марта</td>
+<td style="text-align: right;">2</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>early-end</code></td>
+<td>9–14 марта</td>
+<td style="text-align: right;">4</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>В первом сбое потерялись четыре заказа за 9 марта, во втором — два за 15 марта. Сравнение отчётов друг с другом пропустило бы обе ошибки. Поэтому <code>compare</code> сверяет поля каждого готового отчёта с исходными датами пользователя.</p>
+<div class="highlight"><pre><span></span><code><span class="n">expected</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="n">end</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">report</span> <span class="ow">in</span> <span class="p">(</span><span class="n">closest</span><span class="p">,</span> <span class="n">exact</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">report</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">report</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span>
+        <span class="n">report</span><span class="p">[</span><span class="s2">"matches_requested"</span><span class="p">]</span> <span class="o">=</span> <span class="n">actual</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre></div>
+<p>Теперь сравните ветку <code>exact</code> в <code>custom</code> и <code>same-total</code>. За 12–18 и 13–18 марта получилось по десять заказов. В журнале за 12 марта заказов нет, поэтому по итогу пропуск дня незаметен. Сверка дат его обнаружит. Если же сервис указал верные даты, но пропустил часть строк, придётся отдельно проверить состав и сумму заказов.</p>
 </details>
 <h3 id="partial-dates">Когда известна только конечная дата</h3>
 <p>На вопрос от 16 марта пользователь отвечает 23 марта «По 18 марта». Из ответа уже известен последний день отчёта, 18 марта включительно. Начальная дата пока неизвестна. Фраза «За неделю» выбрала бы один из предложенных интервалов. Здесь нужно сохранить полученную границу и решить, как найти вторую.</p>
@@ -1760,6 +1842,8 @@ python3<span class="w"> </span>report_destination.py<span class="w"> </span>--ca
 </code></pre></div>
 <p>Откройте D2 и найдите <code>status</code>, <code>period_source</code> и <code>reports</code> в обеих ветках. У <code>assume</code> есть отчёт за февраль, источник дат обозначен <code>assumption</code>, статус — <code>ready_to_send</code>. У <code>by_destination</code> список отчётов пуст, а статус <code>waiting_for_period</code> показывает, что помощник ждёт выбора периода. Сводка учитывает такой запрос в ожидании и отдельно считает ошибки в отчётах, готовых к рассылке.</p>
 <p>Сравните этот результат с D3. Там вопрос получает ответ до срока. В <code>reports</code> у <code>assume</code> два интервала, сначала февраль, затем 9–15 марта. У <code>by_destination</code> сразу появляется неделя. Оба отчёта готовы вовремя. В D4 регламент уже даёт даты, поэтому дополнительный вопрос ничего не добавил бы.</p>
+<p>В D1–D4 показатель <code>wrong_period_ready</code> учитывает только последний отчёт со статусом <code>ready_to_send</code>. Ноль для черновика или запроса в ожидании ничего не говорит о правильности дат. И расчёт, и проверка используют <code>previous_interval</code>. Ошибка в этой функции может повториться в эталоне.</p>
+<p>Для независимой проверки выпишите даты заранее. На 5 января 2026 года предыдущая неделя длится с 29 декабря 2025 года по 4 января 2026 года. На 1 марта 2024 года предыдущий месяц заканчивается 29 февраля. Сверьте даты с тестами из <a href="experiment.zip">архива главы</a> и запустите <code>python3 test_report_dates.py</code> в папке примера.</p>
 <p>В D2 запрос остался без отчёта к сроку. Если получателям нужно число вовремя, у ожидания тоже есть цена. Решите заранее, что увидит аналитик при задержке. Например, можно показать статус и даты, которые предстоит уточнить, а рассылку продолжить, когда сотрудник подтвердит период. В D1 уже есть человек, который проверит черновик, поэтому явное допущение даёт ему материал для работы.</p>
 </details>
 <p><strong>Измените одно условие.</strong> В D2 согласован недельный регламент, а пользователь по-прежнему молчит. Какие даты попадут в рассылку и сколько вопросов будет у каждой ветки? В копии <code>report_destination.py</code> замените <code>cadence</code> у D2 с <code>None</code> на <code>"week"</code> и повторите команду для D2. Сравните с D4. Порядок действий совпадёт, а даты будут разными.</p>
