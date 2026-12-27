@@ -1,0 +1,1003 @@
+{
+  "before": {
+    "limit": 2,
+    "cases": [
+      {
+        "id": "P1",
+        "query": "Как оплатить счёт? Как настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "billing"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "billing-pay"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "two": {
+            "sections": [
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P2",
+        "query": "Вход работает. Как оплатить счёт? Как настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "access",
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-login"
+            ],
+            "covered": [],
+            "excluded": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access",
+              "billing"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "billing-pay",
+              "access-login"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P3",
+        "query": "Не помню пароль. И где взять API-токен?",
+        "tasks": [
+          {
+            "description": "Восстановить пароль",
+            "article_id": "access-password"
+          },
+          {
+            "description": "Получить ключ API",
+            "article_id": "integration-api"
+          }
+        ],
+        "matched_sections": [
+          "access",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [
+              "integration-api"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "integration-api"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "integration-api"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          }
+        }
+      },
+      {
+        "id": "P4",
+        "query": "Как задать новый пароль? В каком формате доступна выгрузка данных?",
+        "tasks": [
+          {
+            "description": "Задать новый пароль",
+            "article_id": "access-password"
+          },
+          {
+            "description": "Узнать формат выгрузки",
+            "article_id": "integration-export"
+          }
+        ],
+        "matched_sections": [
+          "access"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-password",
+              "access-login"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [
+              "integration-export"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-password",
+              "access-login"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [
+              "integration-export"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "access-password"
+            ],
+            "covered": [
+              "access-password",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P5",
+        "query": "Как скачать закрывающие документы? И в каком формате доступна выгрузка данных?",
+        "tasks": [
+          {
+            "description": "Скачать закрывающие документы",
+            "article_id": "billing-documents"
+          },
+          {
+            "description": "Узнать формат выгрузки записей",
+            "article_id": "integration-export"
+          }
+        ],
+        "matched_sections": [],
+        "results": {
+          "one": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "billing-documents"
+            ],
+            "covered": [
+              "billing-documents",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "two": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "billing-documents"
+            ],
+            "covered": [
+              "billing-documents",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "billing-documents"
+            ],
+            "covered": [
+              "billing-documents",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P6",
+        "query": "Электронную почту на странице авторизации уже указали. Как оплатить счёт и настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "billing"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "billing-pay",
+              "billing-refund"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "billing-refund"
+            ]
+          },
+          "two": {
+            "sections": [
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "integration-webhook",
+              "billing-pay"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "access-login",
+              "integration-webhook"
+            ],
+            "covered": [
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "billing-pay"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          }
+        }
+      }
+    ],
+    "totals": {
+      "one": {
+        "complete": 1,
+        "covered": 6,
+        "articles_scored": 24,
+        "excluded": 6,
+        "below_cutoff": 0,
+        "extra": 4
+      },
+      "two": {
+        "complete": 3,
+        "covered": 9,
+        "articles_scored": 36,
+        "excluded": 2,
+        "below_cutoff": 1,
+        "extra": 3
+      },
+      "all": {
+        "complete": 4,
+        "covered": 10,
+        "articles_scored": 54,
+        "excluded": 0,
+        "below_cutoff": 2,
+        "extra": 2
+      }
+    }
+  },
+  "after": {
+    "limit": 2,
+    "cases": [
+      {
+        "id": "P1",
+        "query": "Как оплатить счёт? Как настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "billing"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "billing-pay"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "two": {
+            "sections": [
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P2",
+        "query": "Вход работает. Как оплатить счёт? Как настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "access",
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-login"
+            ],
+            "covered": [],
+            "excluded": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access",
+              "billing"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "billing-pay",
+              "access-login"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P3",
+        "query": "Не помню пароль. И где взять API-токен?",
+        "tasks": [
+          {
+            "description": "Восстановить пароль",
+            "article_id": "access-password"
+          },
+          {
+            "description": "Получить ключ API",
+            "article_id": "integration-api"
+          }
+        ],
+        "matched_sections": [
+          "access",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [
+              "integration-api"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "integration-api"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "access-login",
+              "access-password"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "integration-api"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          }
+        }
+      },
+      {
+        "id": "P4",
+        "query": "Как задать новый пароль? В каком формате доступна выгрузка данных?",
+        "tasks": [
+          {
+            "description": "Задать новый пароль",
+            "article_id": "access-password"
+          },
+          {
+            "description": "Узнать формат выгрузки",
+            "article_id": "integration-export"
+          }
+        ],
+        "matched_sections": [
+          "access",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "access"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "access-password",
+              "access-login"
+            ],
+            "covered": [
+              "access-password"
+            ],
+            "excluded": [
+              "integration-export"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "access-login"
+            ]
+          },
+          "two": {
+            "sections": [
+              "access",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "integration-export",
+              "access-password"
+            ],
+            "covered": [
+              "access-password",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "access-password"
+            ],
+            "covered": [
+              "access-password",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P5",
+        "query": "Как скачать закрывающие документы? И в каком формате доступна выгрузка данных?",
+        "tasks": [
+          {
+            "description": "Скачать закрывающие документы",
+            "article_id": "billing-documents"
+          },
+          {
+            "description": "Узнать формат выгрузки записей",
+            "article_id": "integration-export"
+          }
+        ],
+        "matched_sections": [
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "integration"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "integration-export",
+              "integration-webhook"
+            ],
+            "covered": [
+              "integration-export"
+            ],
+            "excluded": [
+              "billing-documents"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "integration-webhook"
+            ]
+          },
+          "two": {
+            "sections": [
+              "integration"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "integration-export",
+              "integration-webhook"
+            ],
+            "covered": [
+              "integration-export"
+            ],
+            "excluded": [
+              "billing-documents"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "integration-webhook"
+            ]
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "integration-export",
+              "billing-documents"
+            ],
+            "covered": [
+              "billing-documents",
+              "integration-export"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          }
+        }
+      },
+      {
+        "id": "P6",
+        "query": "Электронную почту на странице авторизации уже указали. Как оплатить счёт и настроить webhook?",
+        "tasks": [
+          {
+            "description": "Узнать, как оплатить счёт",
+            "article_id": "billing-pay"
+          },
+          {
+            "description": "Найти инструкцию по настройке webhook",
+            "article_id": "integration-webhook"
+          }
+        ],
+        "matched_sections": [
+          "billing",
+          "integration"
+        ],
+        "results": {
+          "one": {
+            "sections": [
+              "billing"
+            ],
+            "articles_scored": 3,
+            "returned": [
+              "billing-pay",
+              "billing-refund"
+            ],
+            "covered": [
+              "billing-pay"
+            ],
+            "excluded": [
+              "integration-webhook"
+            ],
+            "below_cutoff": [],
+            "extra": [
+              "billing-refund"
+            ]
+          },
+          "two": {
+            "sections": [
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 6,
+            "returned": [
+              "integration-webhook",
+              "billing-pay"
+            ],
+            "covered": [
+              "billing-pay",
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [],
+            "extra": []
+          },
+          "all": {
+            "sections": [
+              "access",
+              "billing",
+              "integration"
+            ],
+            "articles_scored": 9,
+            "returned": [
+              "access-login",
+              "integration-webhook"
+            ],
+            "covered": [
+              "integration-webhook"
+            ],
+            "excluded": [],
+            "below_cutoff": [
+              "billing-pay"
+            ],
+            "extra": [
+              "access-login"
+            ]
+          }
+        }
+      }
+    ],
+    "totals": {
+      "one": {
+        "complete": 0,
+        "covered": 5,
+        "articles_scored": 18,
+        "excluded": 7,
+        "below_cutoff": 0,
+        "extra": 5
+      },
+      "two": {
+        "complete": 3,
+        "covered": 9,
+        "articles_scored": 33,
+        "excluded": 2,
+        "below_cutoff": 1,
+        "extra": 3
+      },
+      "all": {
+        "complete": 4,
+        "covered": 10,
+        "articles_scored": 54,
+        "excluded": 0,
+        "below_cutoff": 2,
+        "extra": 2
+      }
+    }
+  }
+}

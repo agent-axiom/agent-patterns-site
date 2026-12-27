@@ -1999,6 +1999,7 @@ python3<span class="w"> </span>compare_two_tasks.py
 кандидатов. «Не прошли отбор» означает, что статья в наборе была, но получила
 нулевой балл или осталась за пределом первых двух мест. Полный отчёт можно
 сохранить командой <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
+<p><strong>Шесть запросов с исходным словарём</strong></p>
 <table>
 <thead>
 <tr>
@@ -2075,21 +2076,62 @@ python3<span class="w"> </span>compare_two_tasks.py
 даёт больше возможностей найти нужную статью, но при том же лимите даёт
 больше возможностей и отвлечь выдачу.</p>
 <h4 id="check-routing-change">Проверьте правку словаря</h4>
-<p>Сравните P3 и P4 в режиме <code>--json</code>. Оба запроса в режиме <code>two</code> получили
-по одной инструкции. В P3 статья <code>integration-api</code> есть в <code>below_cutoff</code>,
-а в P4 <code>integration-export</code> числится в <code>excluded</code>.</p>
-<p>В копии распакованного архива добавьте слово <code>выгрузка</code> в список
-<code>keywords</code> правила <code>integration</code> файла <code>cases.json</code>. Запросы и статьи
-оставьте прежними. Какая инструкция теперь дойдёт до поиска? Где
-прежний результат сохранится?</p>
+<p>Сначала сравните P3 и P4 в исходной папке. В режиме <code>two</code> оба запроса получили по одной инструкции. В P3 статья <code>integration-api</code> попала в <code>below_cutoff</code>, а в P4 статья <code>integration-export</code> оказалась в <code>excluded</code>. Какой из этих пропусков можно устранить правкой маршрута?</p>
+<p><strong>Что произойдёт с P5?</strong> В нём тоже есть слово «выгрузка». Предскажите, какие разделы останутся в поиске и найдёт ли пользователь обе инструкции.</p>
+<ol>
+<li>Сохраните исходный <code>cases.json</code>. Скопируйте всю папку <a href="experiment.zip">распакованного примера</a>.</li>
+<li>Только в копии откройте <code>cases.json</code>. В правиле <code>integration</code> замените список <code>keywords</code> на <code>["webhook", "api", "выгрузка"]</code>. Запросы, статьи и порядок правил оставьте прежними.</li>
+<li>Выполните команды из листинга 3.7 сначала в исходной папке, затем в изменённой. Последняя команда проверяет все шесть запросов.</li>
+</ol>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--json
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
-<p>В P4 теперь покрыты 2/2 задачи за шесть оценок. Три дополнительные оценки
-пришлись на раздел «Интеграции». В P3 осталось 1/2 за шесть оценок.
-Этот запрос и до правки попадал в «Интеграции». Держите его в сравнении,
-чтобы увидеть, где эффект от правки словаря заканчивается.</p>
+<p>В P5 сравните <code>matched_sections</code> с <code>results.two.sections</code>. В каком прогоне сработало больше правил? В каком поиск охватил больше разделов? <a href="route-change.html">Сравнить оба прогона в тренажёре</a></p>
+<details>
+<summary>Разобрать P4 и P5 и проверить итог по всему набору</summary>
+<p><strong>P4 получил вторую инструкцию.</strong> В режиме <code>two</code> к «Доступу» добавились «Интеграции». В выдаче появилась <code>integration-export</code>. Теперь найдены обе инструкции за шесть оценок вместо одной за три. В P3 всё осталось как прежде. Статья о ключе API уже участвовала в отборе и проиграла при равенстве баллов.</p>
+<p><strong>P5 потерял статью о закрывающих документах.</strong> До правки <code>matched_sections</code> был пустым. Сработало резервное правило, поиск охватил все три раздела. После правки совпал ровно один словарь. Режим <code>two</code> позволяет взять <em>до</em> двух разделов, но второй автоматически не добавляет. В <code>results.two.excluded</code> появилась <code>billing-documents</code>. Место нужной инструкции заняла статья о webhook. На P5 ушло три оценки вместо девяти.</p>
+<table>
+<thead>
+<tr>
+<th>Где искали</th>
+<th style="text-align: right;">Полностью решено до → после</th>
+<th style="text-align: right;">Задач покрыто до → после</th>
+<th style="text-align: right;">Оценок статей до → после</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Один раздел</td>
+<td style="text-align: right;">1/6 → 0/6</td>
+<td style="text-align: right;">6/12 → 5/12</td>
+<td style="text-align: right;">24 → 18</td>
+</tr>
+<tr>
+<td>До двух разделов</td>
+<td style="text-align: right;">3/6 → 3/6</td>
+<td style="text-align: right;">9/12 → 9/12</td>
+<td style="text-align: right;">36 → 33</td>
+</tr>
+<tr>
+<td>Вся справка</td>
+<td style="text-align: right;">4/6 → 4/6</td>
+<td style="text-align: right;">10/12 → 10/12</td>
+<td style="text-align: right;">54 → 54</td>
+</tr>
+</tbody>
+</table>
+<p>В режиме <code>two</code> до правки полностью решены P1, P5 и P6, после неё — P1, P4 и P6. Три дополнительные оценки в P4 и шесть сэкономленных в P5 дают экономию в три оценки на наборе. Согласитесь ли вы на такую экономию, если клиенту сегодня нужны закрывающие документы?</p>
+<p>В режиме <code>one</code> у P4 первым остался «Доступ». Потерю в P5 ничто не возместило. Поиск по всей справке от словаря не зависит.</p>
+</details>
+<p>Вернитесь в <strong>исходную папку</strong>. Программа <a href="route_change.py"><code>route_change.py</code></a> повторит оба прогона, изменив только копию словаря в памяти. Добавьте <code>--json</code>, чтобы получить оба отчёта целиком. Вторая команда проверяет результаты, включая пропуски по отдельным запросам.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>route_change.py
+python3<span class="w"> </span>test_routing_change.py
+</code></pre></div>
 <h3 id="two-task-metrics">Как прочитать итог</h3>
+<p><strong>Цена поиска и причины пропусков с исходным словарём</strong></p>
 <table>
 <thead>
 <tr>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changing one routing keyword · Chapter 3</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="route-change.css">
+  <script defer src="route-change.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#check-routing-change">← Chapter 3. Request Routing</a><a href="experiment.zip" download>Download the Python example</a></nav>
+  <header class="lab-header">
+    <h1>What changes when you add one keyword?</h1>
+    <p>We added <strong lang="ru">выгрузка</strong> (export) to the Integrations dictionary. Both runs use the same six Russian queries, nine articles and two result slots. Compare P5 with P4.</p>
+  </header>
+  <p id="loading" role="status">This comparison requires JavaScript and data from the book site.</p>
+  <div id="lab" hidden>
+    <div class="controls">
+      <label>Query<select id="caseId"></select></label>
+      <label>Search scope<select id="mode">
+        <option value="one">One section</option>
+        <option value="two" selected>Up to two sections</option>
+        <option value="all">Full help center</option>
+      </select></label>
+    </div>
+    <section aria-labelledby="query">
+      <h2 id="query"></h2>
+      <details><summary>Original Russian query</summary><p id="original" lang="ru"></p></details>
+      <p id="effect" class="result" role="status"></p>
+      <div class="pair">
+        <article class="panel" id="before"><h3>Original dictionary</h3><dl></dl></article>
+        <article class="panel" id="after"><h3>Added <span lang="ru">выгрузка</span></h3><dl></dl></article>
+      </div>
+    </section>
+    <section aria-labelledby="overall">
+      <h2 id="overall">Results across all six queries</h2>
+      <table>
+        <caption>Original dictionary → after the change</caption>
+        <thead><tr><th scope="col">Scope</th><th scope="col">Both tasks solved</th><th scope="col">Tasks covered</th><th scope="col">Articles scored</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table>
+      <p id="summary">With up to two sections, P4 gained the export guide and P5 lost the billing documents guide. The total number of tasks covered stayed the same. Compare individual queries to see who lost out.</p>
+      <p class="muted">To reproduce the comparison, run <code>python3 route_change.py</code> in the example directory.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

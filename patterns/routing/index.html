@@ -1852,6 +1852,7 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<sp
 python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
 <p>The report shows matched rules, searched sections, returned IDs, and article scores. “Отсечены маршрутом” means excluded before ranking. “Не прошли отбор” means present with zero score or below the first two positions. Save a detailed trace with <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
+<p><strong>Six queries with the original dictionary</strong></p>
 <table>
 <thead>
 <tr>
@@ -1905,24 +1906,62 @@ python3<span class="w"> </span>compare_two_tasks.py
 <p><strong>P4 and P5.</strong> The export wording overlaps the article text, but neither trigger in the Integrations dictionary matches it. In P4 Access is the only hit, so both narrowed modes lose the export article. In P5 neither rule hits, and both modes fall back. One confident route can hide a topic that an unknown route would have left available.</p>
 <p><strong>P6.</strong> The user adds that an email address is already entered on the sign-in page. These words never activate Access, but the login article matches them. In full search it displaces the payment article. The two-section search excludes that distracting article and returns both expected results. At a fixed output limit, a bigger candidate set creates opportunities to find the required article and opportunities to displace it.</p>
 <h4 id="check-routing-change">Verify a change to the routing dictionary</h4>
-<p>Before changing the ranker, run P3 and P4 with <code>--json</code> and compare
-<code>results.two.excluded</code> with <code>results.two.below_cutoff</code>. Both runs cover
-one task. In P3, <code>integration-api</code> was scored and lost a tie. In P4,
-<code>integration-export</code> was never scored.</p>
-<p>Make a copy of the unpacked example. In the copy's <code>cases.json</code>, add
-the word <code>выгрузка</code> (export) to the <code>keywords</code> for <code>integration</code>.
-Leave both queries and the article texts as they were. Run both cases
-in the copy. Which missing article should become a candidate? Which
-result should stay the same?</p>
+<p>Start with P3 and P4 in the original example directory. In <code>two</code> mode each request found one instruction. In P3, <code>integration-api</code> appears in <code>below_cutoff</code>. In P4, <code>integration-export</code> appears in <code>excluded</code>. Which miss can a routing change fix?</p>
+<p><strong>What will happen to P5?</strong> It also contains the word for “export.” Predict which sections the search will cover and whether the user will still get both instructions.</p>
+<ol>
+<li>Keep the original <code>cases.json</code>. Copy the entire <a href="experiment.zip">extracted example</a> directory.</li>
+<li>Open <code>cases.json</code> in the copy only. Set the <code>keywords</code> list for <code>integration</code> to <code>["webhook", "api", "выгрузка"]</code>. Use the Russian word exactly as shown because the queries are in Russian. Keep the queries, articles and rule order unchanged.</li>
+<li>Run Listing 3.7 in the original directory, then in the edited copy. The last command runs all six queries.</li>
+</ol>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--json
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
+python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
-<p>P4 now finds the export article and covers 2/2 tasks after six scores.
-The extra three scores are the price of adding Integrations. P3
-still covers 1/2 after six scores. In P3 the router was already sending
-the query to Integrations. Keep that case in the comparison to see
-whether a dictionary change helps outside the case it was designed for.</p>
+<p>For P5, compare <code>matched_sections</code> with <code>results.two.sections</code>. Which run matched more rules? Which searched more sections? <a href="route-change.html">Compare the runs in your browser</a></p>
+<details>
+<summary>Trace P4 and P5 and check the totals for the full set</summary>
+<p><strong>P4 gains a second instruction.</strong> In <code>two</code> mode, Integrations joins Access. The results now include <code>integration-export</code>. The search finds both instructions in six article scores, up from one in three. P3 stays the same. The API key article was already a candidate and lost a tie.</p>
+<p><strong>P5 loses the article on billing documents.</strong> Originally, <code>matched_sections</code> was empty. The fallback searched all three sections. After the edit exactly one rule matches. The <code>two</code> mode searches <em>up to</em> two sections. With only one match, it searches Integrations alone. The article <code>billing-documents</code> now appears in <code>results.two.excluded</code>. A webhook article takes its place in the results. P5 uses three scores instead of nine.</p>
+<table>
+<thead>
+<tr>
+<th>Search scope</th>
+<th style="text-align: right;">Complete requests, before → after</th>
+<th style="text-align: right;">Tasks covered, before → after</th>
+<th style="text-align: right;">Article scores, before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One section</td>
+<td style="text-align: right;">1/6 → 0/6</td>
+<td style="text-align: right;">6/12 → 5/12</td>
+<td style="text-align: right;">24 → 18</td>
+</tr>
+<tr>
+<td>Up to two sections</td>
+<td style="text-align: right;">3/6 → 3/6</td>
+<td style="text-align: right;">9/12 → 9/12</td>
+<td style="text-align: right;">36 → 33</td>
+</tr>
+<tr>
+<td>Full help center</td>
+<td style="text-align: right;">4/6 → 4/6</td>
+<td style="text-align: right;">10/12 → 10/12</td>
+<td style="text-align: right;">54 → 54</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>two</code> mode, P1, P5 and P6 were complete before the change. Now P1, P4 and P6 are complete. P4 costs three additional scores and P5 saves six, for a net saving of three across the set. Would you accept that saving if the customer needed the billing documents today?</p>
+<p>In <code>one</code> mode, Access still comes first for P4. Nothing offsets the loss in P5. Searching the entire help center is independent of the routing dictionary.</p>
+</details>
+<p>Return to the <strong>original directory</strong>. <a href="route_change.py"><code>route_change.py</code></a> runs the comparison using an in-memory copy of the dictionary. Add <code>--json</code> to get both complete reports. The second command checks the results, including which articles each query missed.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>route_change.py
+python3<span class="w"> </span>test_routing_change.py
+</code></pre></div>
 <h3 id="two-task-metrics">Reading the Totals</h3>
+<p><strong>Search cost and reasons for misses with the original dictionary</strong></p>
 <table>
 <thead>
 <tr>
