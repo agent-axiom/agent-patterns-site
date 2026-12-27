@@ -1990,7 +1990,7 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p><a href="mix.json">Ответы обеих моделей</a> заданы вручную. В парах <code>plain</code> и <code>boxed</code> первым идёт ответ компактной модели. Во всех письмах про короба компактная модель возвращает число, которого нет в тексте. Поэтому <code>grounded</code> отклонит каждый такой ответ.</p>
 <p>Во второй очереди в K3 просят добавить четыре короба по пять упаковок. Первый ответ — <code>add 20</code>, второй — <code>add 5</code>. Прежде чем запускать пример, решите, какой способ даст верную команду. Сколько переходов может позволить себе каскад при лимите 6 на письмо, чтобы потратить на очередь меньше 30 единиц?</p>
 <p><a href="mix.html">Соберите свою очередь</a> или запустите <a href="mix.py">пример</a> из <a href="experiment.zip">архива главы</a>.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--lang<span class="w"> </span>ru
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2064,10 +2064,12 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class
 <summary>Сравнить очереди при лимите 5</summary>
 <p>Каскад тратит 6 в обеих очередях. В первой он выдаёт пять верных команд и одну удерживает. Во второй выдаёт одну верную и удерживает пять. За верный разбор выходит 1,20 и 6,00. Дорогая модель во второй очереди тоже обходится в 6,00 за верный разбор. Вместо пяти пропусков у неё одна ошибка. Если во всех шести письмах укажут короба (<code>111111</code>), каскад не выдаст ни одной команды. Цена верного разбора не определена.</p>
 </details>
-<p>Верните лимит 6 и замените единственное сложное письмо K1 на K3.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--lang<span class="w"> </span>ru
+<p>Верните лимит 6 на письмо. В первой очереди оставьте одно сложное письмо, но теперь выберите K3 вместо K1. В <a href="mix.html">интерактивном примере</a> нажмите «Только K3». Как изменится цена верного разбора?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
-<p>Переход по-прежнему один, а цена выросла с 11 / 6 до 11 / 5. Доля сложных писем в этом опыте объясняет расход. Чтобы узнать цену успеха, нужно ещё проверить сами команды.</p>
+<p>Шесть первых вызовов и один переход стоят 6 + 5 = 11. В K1 дорогая модель исправила ошибку, а в K3 заменила верные 20 упаковок на 5 (<code>K3=spoiled</code>). Цена верного разбора выросла с 11 / 6 ≈ 1,83 до <strong>11 / 5 = 2,20</strong>.</p>
+<p>Измените только лимит на <code>--budget 5</code>. После первого вызова остаётся 4 единицы, а второй стоит 5. Каскад пропускает K3 (<code>K3=budget_fallback</code>). Верных команд по-прежнему пять, расход на очередь снизился до 6. За верный разбор вышло <strong>6 / 5 = 1,20</strong>. Склад получил пять верных команд и ни одной ошибочной. Одно письмо осталось для ручного разбора.</p>
+<p>Проверьте оба случая командой <code>python3 test_mix.py</code> из архива главы.</p>
 <h2 id="queue-budget">Две эскалации на пять заявок</h2>
 <p>Теперь у нас 15 единиц <strong>на всю очередь</strong>. Пять писем уже разобраны за 5. Все прошли обязательные проверки. Остатка хватит на два повторных разбора по 5. Выберем письма по порядку (<code>fifo</code>), ожидаемому приросту верных команд (<code>gain</code>), цене ошибки (<code>loss</code>) или ожидаемому снижению потерь (<code>weighted</code>).</p>
 <h3 id="queue-choice">Выберите два письма до просмотра ответов</h3>

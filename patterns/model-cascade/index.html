@@ -1990,7 +1990,7 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>We scripted <a href="mix.json">both models’ replies</a> for this exercise. The compact model’s quantity comes first in each pair. In every box variant the compact reply gives a quantity missing from the message. That is why every hard request here triggers a check failure. Elsewhere a hard request might pass.</p>
 <p>In the second batch K3 asks for four boxes of five packs. The first reply is <code>add 20</code> and the second is <code>add 5</code>. Which policy gets credit for a correct command? With a limit of 6 per request, how many second calls can we buy while keeping the batch below 30 units?</p>
 <p><a href="mix.html">Build your own batch</a> or run <a href="mix.py">the example</a> from the <a href="experiment.zip">chapter archive</a>.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <details>
@@ -2064,10 +2064,12 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class
 <summary>Compare the batches at a limit of 5</summary>
 <p>The cascade spends 6 in both batches. It returns five correct commands and withholds one in the first batch. It returns one correct command and withholds five in the second. Cost per correct parse goes from 1.20 to 6.00. In the second batch the expensive model also costs 6.00 per correct parse. It makes one error and withholds nothing. What if all requests use boxes (<code>111111</code>)? The cascade spends 6 but returns no commands. Cost per correct parse is undefined.</p>
 </details>
-<p>Restore the limit of 6. Keep one hard request but swap K1 for K3.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span>
+<p>Restore the limit of 6 per request. Keep one hard request in the first batch, but switch from K1 to K3. Select “Only K3” in the <a href="mix.html">interactive example</a>. How will the cost per correct parse change?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
-<p>There is still one escalation. The price rises from 11 / 6 to 11 / 5. In this exercise the share of hard requests explains the spend. To find cost per success we also need to check the commands.</p>
+<p>Six initial calls and one escalation cost 6 + 5 = 11. The expensive model fixed a mistake on K1. On K3 it replaced the correct quantity of 20 packs with 5 (<code>K3=spoiled</code>). The cost per correct parse rose from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>.</p>
+<p>Change only the limit to <code>--budget 5</code>. The first call leaves 4 units. The second costs 5, so the cascade withholds the command for K3 (<code>K3=budget_fallback</code>). It still gets five commands right, and the batch now costs 6. The cost per correct parse is <strong>6 / 5 = 1.20</strong>. The warehouse receives five correct commands and no incorrect ones. One request still needs manual review.</p>
+<p>Run <code>python3 test_mix.py</code> from the chapter archive to check both cases.</p>
 <h2 id="queue-budget">Two escalations for five requests</h2>
 <p>Now we have 15 units <strong>for the whole queue</strong>. Five first calls cost 5. All drafts passed the required checks. We can afford two more calls at 5 each. Pick by arrival (<code>fifo</code>), expected gain in correct commands (<code>gain</code>), loss per error (<code>loss</code>) or expected loss reduction (<code>weighted</code>).</p>
 <h3 id="queue-choice">Pick two requests before seeing the answers</h3>
