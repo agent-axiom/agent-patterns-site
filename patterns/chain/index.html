@@ -1692,9 +1692,9 @@ python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w">
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>direct<span class="w"> </span>--case<span class="w"> </span>S2
 python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>extract<span class="w"> </span>--case<span class="w"> </span>S2
 </code></pre></div>
-<p>If you have Ollama running, you can record a new run for all five orders. Replace <code>MODEL_NAME</code> with the name of an installed local model. The script runs the model separately for each instruction and saves the answers. Then <code>chain.py</code> evaluates them against the same references. <a href="record.py">Recording script</a> · <a href="https://docs.ollama.com/cli">Ollama commands</a></p>
+<p>If you have Ollama running, you can record a new run for all five orders. Replace <code>MODEL_NAME</code> with the name of an installed local model. The script runs the model once per instruction. Put <code>--output</code> before <code>ollama</code>. Starting with <code>ollama</code>, the recorder passes the rest of the command to the model runner. Once the recording succeeds, <code>chain.py</code> reads the same file as UTF-8. It checks the answers against the same references. <a href="record.py">Recording script</a> · <a href="https://docs.ollama.com/cli">Ollama commands</a></p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>ls
-python3<span class="w"> </span>record.py<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME<span class="w"> </span>&gt;<span class="w"> </span>my-records.json
+python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
 python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
 </code></pre></div>
 <p>Here, we knew the order of the steps in advance. What happens when we first need to decide <strong>which</strong> handler should receive a request? That's the subject of <a href="../routing/">Chapter 3 on request routing</a>.</p>

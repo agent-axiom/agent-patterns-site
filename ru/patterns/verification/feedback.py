@@ -6,6 +6,7 @@ from pathlib import Path
 
 from compare_revisions import apply_scoped, grade
 from experiment import load
+from record_paired import write_json
 from reconcile_counts import compare as reconcile
 
 MODES = ("stop", "general", "specific")
@@ -116,7 +117,10 @@ def main():
     output.add_argument("--example", action="store_true", help="example JSON file for --replies")
     output.add_argument("--bundle", action="store_true", help="export all browser settings")
     output.add_argument("--json", action="store_true")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
     if args.prompts or args.bundle or args.example:
         if args.case or args.general or args.specific or args.replies:
             parser.error("--prompts, --example and --bundle are standalone commands")
@@ -128,7 +132,7 @@ def main():
             out = {"general": edits["R4"], "specific": edits["R1"]}
         else:
             out = bundle()
-        print(json.dumps(out, ensure_ascii=False, indent=2))
+        write_json(parser, args.output, out)
         return
     if args.replies and (args.general or args.specific or args.case not in (None, "R4")):
         parser.error("--replies replaces both R4 replies")
@@ -142,8 +146,8 @@ def main():
             rows = compare(args.general or "R4", args.specific or "R1", args.case)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    if args.json:
-        print(json.dumps(rows, ensure_ascii=False, indent=2))
+    if args.json or args.output is not None:
+        write_json(parser, args.output, rows)
         return
     for key, modes in rows.items():
         print(key)

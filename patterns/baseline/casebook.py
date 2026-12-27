@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 
-from baseline import ANSWER_FIELDS, evaluate, format_errors, read_object
+from baseline import ANSWER_FIELDS, evaluate, format_errors, read_object, write_json
 
 ROOT = Path(__file__).resolve().parent
 REFUSAL = {"status": "insufficient", "value": None, "evidence": []}
@@ -77,6 +77,16 @@ def score(answers, expected):
                 strict=sum(r["strict_ok"] for r in results.values()), results=results)
 
 
+def display(*parts):
+    """Keep the screen summary readable on legacy terminals, without editing the data."""
+    text = " ".join(map(str, parts))
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        text = text.replace("→", "->").replace("−", "-")
+        print(text.encode(sys.stdout.encoding, "backslashreplace").decode(sys.stdout.encoding))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", choices=("en", "ru"), default="en")
@@ -85,8 +95,11 @@ def main():
     action.add_argument("--folder", type=Path)
     parser.add_argument("--abstain", action="store_true")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
-    if args.init and (args.abstain or args.json):
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
+    if args.init and (args.abstain or args.json or args.output is not None):
         parser.error("--init creates files only")
     try:
         if args.init:
@@ -108,14 +121,14 @@ def main():
     except (ValueError, OSError) as exc:
         print(exc, file=sys.stderr)
         return 2
-    if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.json or args.output is not None:
+        write_json(parser, args.output, report)
     else:
         for key, row in report["results"].items():
-            print(key, questions[key], "→", row["reason"])
+            display(key, questions[key], "→", row["reason"])
             if not row["strict_ok"]:
-                print("  ", json.dumps(row["answer"], ensure_ascii=False))
-                print("  ", row["expected"]["evidence"], row["expected"]["why"])
+                display("  ", json.dumps(row["answer"], ensure_ascii=False))
+                display("  ", row["expected"]["evidence"], row["expected"]["why"])
         n = report["total"]
         print(f"value={report['value']}/{n}  strict={report['strict']}/{n}")
     return 0  # This is a comparison, including intentionally incorrect answers.

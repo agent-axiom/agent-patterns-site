@@ -2065,7 +2065,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
 <p>The message <code>Требуется новое согласование</code> means that a new approval is required. Running the replay takes Python 3 and the unpacked files. For <strong>new</strong> generations, configure Codex CLI with model access. The next commands record new parses of the eight letters with both models and compare the strategies within the same limit.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <h2 id="t3-budget">Exercise. Should you open the archive in T3?</h2>

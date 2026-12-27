@@ -1349,6 +1349,7 @@
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
 <p>On Windows with the <code>py</code> launcher, use <code>py -3.12 baseline.py</code>. Look for <code>Пройдено 5/5</code> (“5/5 passed”) on the last line. All five saved responses passed the check. The script runs offline without an API key.</p>
+<p><strong>Saving a result.</strong> When a command includes <code>--output</code>, give it a new filename. The program writes JSON directly in UTF-8. With shell redirection (<code>&gt;</code>), the encoding can depend on the shell and program settings. To keep both results, choose a different filename for the next run and use it in the command that reads the file.</p>
 <h2 id="_2">Where to Start</h2>
 <p>Use <a href="patterns/baseline/" title="Chapter 1">five backup questions in Chapter 1</a> to decide when a help page is enough. Then pick a task you recognize.</p>
 <p><strong>Understand a request (Chapters 2–4).</strong> Where did the revised print run size get lost <a href="patterns/chain/" title="Chapter 2">in the chain</a>? Why did <a href="patterns/routing/" title="Chapter 3">search miss an article</a>? Should you <a href="patterns/clarification/" title="Chapter 4">ask for dates</a> for a report covering “the previous period”?</p>

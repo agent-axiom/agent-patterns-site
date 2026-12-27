@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from compare import choose_collection, rank_articles, search, tokens
+from compare import choose_collection, rank_articles, search, tokens, write_json
 
 MODES = {
     "full": "Вся база",
@@ -172,15 +172,20 @@ def main() -> None:
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true", help="вывести полный отчёт в JSON")
     output.add_argument("--browser-json", action="store_true", help="вывести данные для опыта в браузере")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
+    if args.browser_json and args.output is not None:
+        parser.error("--browser-json writes to stdout only")
     root = Path(__file__).resolve().parent
     base = json.loads((root / "cases.json").read_text(encoding="utf-8"))
     dataset = json.loads((root / "extra_cases.json").read_text(encoding="utf-8"))
     report = compare_three(base, dataset)
     if args.browser_json:
         print(json.dumps(browser_cases(base, report), ensure_ascii=False, separators=(",", ":")))
-    elif args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+    elif args.json or args.output is not None:
+        write_json(parser, args.output, report)
     else:
         print_report(report)
 

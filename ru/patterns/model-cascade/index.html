@@ -1812,7 +1812,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Получится <code>wrong 6 None</code>. Стоимость этого обращения известна — 6 единиц. Верных результатов в прогоне нет, поэтому вычислить стоимость одного верного невозможно.</p>
 <p>Если у вас настроен Codex CLI с доступом к моделям, можно получить новую независимую запись. Следующие команды отправят обращения моделям и сохранят новые ответы в отдельный файл. Исторический прогон останется доступен для сравнения.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
 <h2 id="consistency">Все поля заполнены. Можно отправлять?</h2>

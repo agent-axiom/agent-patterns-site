@@ -50,7 +50,10 @@ def main():
     parser.add_argument("--compact-model", default=MODELS["compact"])
     parser.add_argument("--large-model", default=MODELS["large"])
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
     models = {"compact": args.compact_model, "large": args.large_model}
     try:
         cases = json.loads((ROOT / f"{args.split}.json").read_text(encoding="utf-8"))["cases"]
@@ -74,7 +77,15 @@ def main():
                 records[role][case_id] = raw
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Запись прервана: {error}\n")
-    print(json.dumps(records, ensure_ascii=False, indent=2))
+    text = json.dumps(records, ensure_ascii=False, indent=2)
+    if args.output is None:
+        print(text)
+    else:
+        try:
+            with args.output.open("x", encoding="utf-8") as output:
+                output.write(text + "\n")
+        except (OSError, UnicodeError) as exc:
+            parser.error(str(exc))
 
 
 if __name__ == "__main__":

@@ -1737,7 +1737,7 @@
 <p><a href="experiment.zip">Download the archive</a> and extract it, or put <a href="compare_three.py">compare_three.py</a>, <a href="extra_cases.json">extra_cases.json</a>, <a href="compare.py">compare.py</a>, and <a href="cases.json">cases.json</a> in the same folder. The new script reuses the original search function. It runs locally on Python 3.12 with the standard library. The historical fixtures and matching CLI text remain in Russian so the exact word matches can be reproduced.</p>
 <p>Run these commands in the extracted folder.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
-python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
+python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
 <p>The script locates data relative to its own file. The JSON report records articles, routes, fallback reasons, and counters. The first experiment still runs with <code>python3 compare.py</code>, with or without <code>--json</code>.</p>
 <p>Find <code>negation-2</code> to trace one request. First rule sends it to <code>access</code>. Fallback on ambiguity restores the full set with reason <code>ambiguous</code>. Under <code>results.ambiguity_fallback</code>, nine articles are scored and <code>integration-webhook</code> matches the label. The trace connects the question, route, ranking, and evaluation.</p>
@@ -1851,7 +1851,7 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<sp
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P1
 python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
-<p>The report shows matched rules, searched sections, returned IDs, and article scores. “Отсечены маршрутом” means excluded before ranking. “Не прошли отбор” means present with zero score or below the first two positions. Save a detailed trace with <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
+<p>The report shows matched rules, searched sections, returned IDs, and article scores. “Отсечены маршрутом” means excluded before ranking. “Не прошли отбор” means present with zero score or below the first two positions. Save a detailed trace with <code>python3 compare_two_tasks.py --output report.json</code>.</p>
 <p><strong>Six queries with the original dictionary</strong></p>
 <table>
 <thead>

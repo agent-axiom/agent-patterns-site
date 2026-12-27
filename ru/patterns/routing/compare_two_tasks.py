@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from compare import rank_articles, tokens
+from compare import rank_articles, tokens, write_json
 
 MODES = {
     "one": "Один раздел",
@@ -115,15 +115,18 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, default=root / "two_tasks.json",
                         help="взять запросы и эталон из другого JSON-файла")
     parser.add_argument("--json", action="store_true", help="вывести полный отчёт в JSON")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
     base = json.loads((root / "cases.json").read_text(encoding="utf-8"))
     dataset = json.loads(args.dataset.read_text(encoding="utf-8"))
     cases = [case for case in dataset["cases"] if args.case is None or case["id"] == args.case]
     if not cases:
         parser.error(f"Нет запросов для сравнения в {args.dataset.name}")
     report = compare_two_tasks(base, cases)
-    if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.json or args.output is not None:
+        write_json(parser, args.output, report)
     else:
         print_report(report)
 

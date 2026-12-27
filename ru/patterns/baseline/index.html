@@ -1475,9 +1475,9 @@
 </code></pre></div>
 <p>Текст можно целиком вставить в новый чат и проверить, даст ли модель обещание о восстановлении. Для повторения всех пяти генераций в примере есть режим локального Ollama. Если сервис запущен и модель уже установлена, подставьте её имя из первой колонки вывода <code>ollama list</code> вместо <code>MODEL_NAME</code>.</p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
-python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>my-run.json
+python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
 </code></pre></div>
-<p>С ключом <code>--model</code> программа отправит в Ollama <strong>пять запросов, по одному на вопрос</strong>. В теле каждого POST меняется только вопрос в тексте промпта.</p>
+<p>С ключом <code>--model</code> программа отправит в Ollama <strong>пять запросов, по одному на вопрос</strong>. В теле каждого POST меняется только вопрос в тексте промпта. Параметр <code>--output</code> сохраняет отчёт в <code>my-run.json</code>. Если такое имя уже занято, программа остановится с кодом <code>2</code> до обращения к модели.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
     <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
@@ -1717,11 +1717,11 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="w">  </span><span class="nt">"D2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"known"</span><span class="p">,</span><span class="nt">"value"</span><span class="p">:</span><span class="s2">"28"</span><span class="p">,</span><span class="nt">"evidence"</span><span class="p">:[</span><span class="s2">"1"</span><span class="p">,</span><span class="s2">"3"</span><span class="p">]}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Что изменилось в ссылках при переходе с Базового на Про? Запишите оба ожидаемых счёта из восьми. Теперь прогоните свою версию. Вторая команда сохраняет подробности в отдельном файле.</p>
+<p>Что изменилось в ссылках при переходе с Базового на Про? Запишите оба ожидаемых счёта из восьми. Теперь прогоните свою версию. Вторая команда создаёт файл <code>result.json</code> в текущей папке. Откройте его в UTF-8 и найдите поле <code>results.D2.expected.why</code>. Если вы взяли эталон из разбора, в нём сохранится выражение <code>30 − 2 = 28</code>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
-python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
+python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
-<p>Здесь код <code>0</code> означает, что <code>casebook.py</code> завершил сравнение. Число ответов, прошедших строгую проверку, смотрите в поле <code>strict</code>. При коде <code>2</code> проверьте входные файлы. Например, <code>answers.json: missing=['D2']</code> означает, что запись D2 пропущена. Явный ответ <code>insufficient</code> участвует в подсчёте.</p>
+<p>Здесь код <code>0</code> означает, что <code>casebook.py</code> завершил сравнение. Число ответов, прошедших строгую проверку, смотрите в поле <code>strict</code>. При коде <code>2</code> проверьте входные файлы и убедитесь, что имя для результата свободно. Например, <code>answers.json: missing=['D2']</code> означает, что запись D2 пропущена. Явный ответ <code>insufficient</code> участвует в подсчёте.</p>
 <details>
 <summary>Разобрать D1 и D2, затем исправить ошибки по одной</summary>
 <p>Программа печатает <code>value=8/8  strict=5/8</code>. У D1 ссылки идут в обратном порядке. Все сведения для вычитания доступны, ответ зачтён. У D2 скопированы ссылки D1. Из них получится 5, хотя в ответе стоит 28. В <code>result.json</code> сравните <code>results.D2.answer</code> с <code>results.D2.expected</code>.</p>

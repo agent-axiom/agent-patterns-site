@@ -2241,7 +2241,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">registry_issues</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">,</span> <span class="n">goal</span><span class="p">))</span>  <span class="c1"># ['fields']</span>
 </code></pre></div>
 <p>With a configured Codex CLI and access to the model, you can record a <strong>new series</strong>. The first command below sends 12 requests. The second executes the resulting command batches against the example register and applies the same checks.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>&gt;<span class="w"> </span>fresh.json
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 <p>Test a claim such as “Shipment rescheduled.” Which row proves it? Which must stay intact? Before scaling up, test both a valid alternative sequence and a convincing “Done” with no write.</p>

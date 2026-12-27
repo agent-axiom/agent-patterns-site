@@ -15,7 +15,11 @@ def main() -> int:
     parser.add_argument(
         "command", nargs=argparse.REMAINDER, help="команда и аргументы модели"
     )
-    command = parser.parse_args().command
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
+    args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
+    command = args.command
     if not command:
         parser.error(
             "укажите команду для запуска модели, например ollama run MODEL_NAME"
@@ -43,7 +47,15 @@ def main() -> int:
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"Не удалось собрать запись: {exc}", file=sys.stderr)
         return 2
-    print(json.dumps(records, ensure_ascii=False, indent=2))
+    text = json.dumps(records, ensure_ascii=False, indent=2)
+    if args.output is None:
+        print(text)
+    else:
+        try:
+            with args.output.open("x", encoding="utf-8") as output:
+                output.write(text + "\n")
+        except (OSError, UnicodeError) as exc:
+            parser.error(str(exc))
     return 0
 
 

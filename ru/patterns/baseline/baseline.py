@@ -184,6 +184,21 @@ def print_report(report: dict) -> None:
     )
 
 
+def write_json(parser, path, value):
+    text = json.dumps(value, ensure_ascii=False, indent=2)
+    if path is None:
+        try:
+            print(text)
+        except UnicodeEncodeError:
+            print(json.dumps(value, ensure_ascii=True, indent=2))
+        return
+    try:
+        with path.open("x", encoding="utf-8") as output:
+            output.write(text + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -193,9 +208,12 @@ def main() -> int:
         "--responses", type=Path, help="проверить отдельный файл сырых ответов"
     )
     parser.add_argument("--json", action="store_true", help="вывести отчёт JSON")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
-    if args.prompt is not None and args.json:
-        parser.error("--prompt печатает сам промпт и несовместим с --json")
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
+    if args.prompt is not None and (args.json or args.output is not None):
+        parser.error("--prompt печатает сам промпт и несовместим с --json и --output")
     if args.model is not None and not args.model.strip():
         parser.error("имя модели не должно быть пустым")
     root = Path(__file__).resolve().parent
@@ -252,8 +270,8 @@ def main() -> int:
         mode="ollama" if args.model else "responses" if args.responses else "recorded",
         model=args.model,
     )
-    if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.json or args.output is not None:
+        write_json(parser, args.output, report)
     else:
         print_report(report)
     if report["counts"]["transport_error"] or report["counts"]["service_error"]:

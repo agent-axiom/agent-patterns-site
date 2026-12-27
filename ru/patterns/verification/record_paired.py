@@ -98,11 +98,29 @@ def capture_run(series, jobs, prepare=unchanged_case):
     }
 
 
+def write_json(parser, path, value):
+    text = json.dumps(value, ensure_ascii=False, indent=2)
+    if path is None:
+        try:
+            print(text)
+        except UnicodeEncodeError:
+            print(json.dumps(value, ensure_ascii=True, indent=2))
+        return
+    try:
+        with path.open("x", encoding="utf-8") as output:
+            output.write(text + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
-    print(json.dumps(capture_run("paired", args.jobs), ensure_ascii=False, indent=2))
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
+    write_json(parser, args.output, capture_run("paired", args.jobs))
 
 
 if __name__ == "__main__":

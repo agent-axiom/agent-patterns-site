@@ -6,6 +6,7 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parent
@@ -311,13 +312,18 @@ def main():
             print("Учебная подмена: в O1/2 повторяем save и меняем количество в первой строке на 6.")
         elif report["control"] in (OLD_ROW, OLD_DATE):
             print("Учебная подмена: в O1/2 изменяем чужую запись E1.")
+        try:
+            "−→".encode(sys.stdout.encoding or "utf-8")
+            minus, arrow = "−", "→"
+        except UnicodeEncodeError:
+            minus, arrow = "-", "->"
         for case in report["cases"]:
-            marks = " ".join("+" if run["passed"] else "−" for run in case["runs"])
-            presence = " ".join("+" if run["present"] else "−" for run in case["runs"])
+            marks = " ".join("+" if run["passed"] else minus for run in case["runs"])
+            presence = " ".join("+" if run["present"] else minus for run in case["runs"])
             print(f"{case['id']} · наличие: {presence} · приёмка: {marks}")
             for run in case["runs"]:
                 for key, field, old, new in run["changes"]["changed"]:
-                    print(f"{case['id']}/{run['attempt']} · {key}.{field}: {old} → {new}")
+                    print(f"{case['id']}/{run['attempt']} · {key}.{field}: {old} {arrow} {new}")
         summary = report["summary"]
         for title, key in (("Реплика", "claims"), ("Наличие", "presence"),
                            ("Есть совпадение", "matches"), ("Единственная строка верна", "unique"),

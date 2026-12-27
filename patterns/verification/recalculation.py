@@ -2,10 +2,11 @@
 
 import argparse
 import json
+from pathlib import Path
 
 from experiment import arithmetic_correction
 from paired_revisions import check_numbers, diff_errors, evaluate, read_run
-from record_paired import CAP, MODES, ROOT, capture_run
+from record_paired import CAP, MODES, ROOT, capture_run, write_json
 
 SERIES = "recalculation"
 
@@ -78,9 +79,12 @@ def main():
     targets.add_argument("--record", action="store_true", help="capture fresh replies using Codex CLI")
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--json", action="store_true", help="print the replay as JSON")
+    parser.add_argument("--output", type=Path, metavar="FILE", help="save JSON to a new UTF-8 file")
     args = parser.parse_args()
+    if args.output is not None and (args.output.exists() or args.output.is_symlink()):
+        parser.error(f"File already exists: {args.output}")
     if args.record:
-        print(json.dumps(capture_run(SERIES, args.jobs, prepare_case), ensure_ascii=False, indent=2))
+        write_json(parser, args.output, capture_run(SERIES, args.jobs, prepare_case))
         return
 
     rows, reference, capture = read_run(SERIES, prepare_case)
@@ -100,9 +104,11 @@ def main():
     for mode in MODES:
         breakdown[mode] = metrics_by_kind([row["results"][mode] for row in rows])
 
-    if args.json:
-        print(json.dumps({"model": capture["model"], "max_answer_chars": CAP, "cases": rows,
-                          "totals": totals, "breakdown": breakdown}, ensure_ascii=False, indent=2))
+    if args.json or args.output is not None:
+        write_json(parser, args.output, {
+            "model": capture["model"], "max_answer_chars": CAP, "cases": rows,
+            "totals": totals, "breakdown": breakdown,
+        })
         return
     print(f"{capture['model']} · {CAP} characters per accepted answer · recorded replay")
     for mode, kinds in breakdown.items():

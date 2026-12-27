@@ -2031,7 +2031,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
 <p>Для воспроизведения достаточно Python 3 и распакованного архива. Для <strong>новых</strong> генераций нужен настроенный Codex CLI с доступом к моделям. Следующая пара команд запишет новые разборы восьми писем двумя моделями и сравнит стратегии при прежнем лимите.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>&gt;<span class="w"> </span>fresh.json
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <h2 id="t3-budget">Упражнение. Открывать ли архив в T3?</h2>

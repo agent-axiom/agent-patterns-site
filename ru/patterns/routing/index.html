@@ -1791,7 +1791,7 @@ API и экспорт данных. В каждой коллекции по тр
 Нужен Python 3.12. Эксперимент использует стандартную библиотеку и локальные данные.</p>
 <p>Выполните эти команды из распакованной папки.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
-python3<span class="w"> </span>compare_three.py<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
+python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
 <p>Файлы данных находятся относительно скрипта. В JSON сохраняются выбранные
 статьи, маршруты, причины возврата и все счётчики. Старый опыт по-прежнему
@@ -1998,7 +1998,7 @@ python3<span class="w"> </span>compare_two_tasks.py
 оценок. Строка «Отсечены маршрутом» означает, что статьи не было в наборе
 кандидатов. «Не прошли отбор» означает, что статья в наборе была, но получила
 нулевой балл или осталась за пределом первых двух мест. Полный отчёт можно
-сохранить командой <code>python3 compare_two_tasks.py --json &gt; report.json</code>.</p>
+сохранить командой <code>python3 compare_two_tasks.py --output report.json</code>.</p>
 <p><strong>Шесть запросов с исходным словарём</strong></p>
 <table>
 <thead>

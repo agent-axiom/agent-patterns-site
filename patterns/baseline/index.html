@@ -1475,9 +1475,9 @@
 </code></pre></div>
 <p>You can paste the complete text into a new chat and see whether the model promises recovery. To generate all five answers again, the example supports a local Ollama instance. If the service is running and a model is already installed, replace <code>MODEL_NAME</code> with its name from the first column of <code>ollama list</code>.</p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
-python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>my-run.json
+python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
 </code></pre></div>
-<p>With <code>--model</code>, the script sends <strong>five requests to Ollama, one per question</strong>. Only the question in the prompt changes between POST requests.</p>
+<p>With <code>--model</code>, the script sends <strong>five requests to Ollama, one per question</strong>. Only the question in the prompt changes between POST requests. The <code>--output</code> option saves the report to <code>my-run.json</code>. If the file already exists, the program exits with code <code>2</code> before calling the model.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span>
     <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span>
@@ -1718,11 +1718,11 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="w">  </span><span class="nt">"D2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"known"</span><span class="p">,</span><span class="nt">"value"</span><span class="p">:</span><span class="s2">"28"</span><span class="p">,</span><span class="nt">"evidence"</span><span class="p">:[</span><span class="s2">"1"</span><span class="p">,</span><span class="s2">"3"</span><span class="p">]}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>What happened to the citations when you switched from Basic to Pro? Predict both scores out of eight. Run your edited set. The second command saves the details in a separate file.</p>
+<p>What happened to the citations when you switched from Basic to Pro? Predict both scores out of eight. Run your edited set. The second command creates <code>result.json</code> in the current directory. Open it as UTF-8 and find <code>results.D2.expected.why</code>. If you used the reference answer from the walkthrough, the file will contain the expression <code>30 − 2 = 28</code>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
-python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>result.json
+python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
-<p>Here exit code <code>0</code> means that <code>casebook.py</code> finished the comparison. Check <code>strict</code> to see how many replies passed the full check. For code <code>2</code>, check the input files. For example, <code>answers.json: missing=['D2']</code> means that the D2 entry is absent. An explicit <code>insufficient</code> reply counts toward the total.</p>
+<p>Here exit code <code>0</code> means that <code>casebook.py</code> finished the comparison. Check <code>strict</code> to see how many replies passed the full check. For code <code>2</code>, check the inputs and make sure the output filename is available. For example, <code>answers.json: missing=['D2']</code> means that the D2 entry is absent. An explicit <code>insufficient</code> reply counts toward the total.</p>
 <details>
 <summary>Review D1 and D2 and correct one mistake at a time</summary>
 <p>The program prints <code>value=8/8  strict=5/8</code>. D1 lists the paragraphs in reverse order. All the information for the subtraction is present, so it passes. D2 copied D1's citations. Those paragraphs give 5 even though the reply says 28. In <code>result.json</code> compare <code>results.D2.answer</code> with <code>results.D2.expected</code>.</p>

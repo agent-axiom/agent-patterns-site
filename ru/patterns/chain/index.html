@@ -1692,9 +1692,9 @@ python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w">
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>direct<span class="w"> </span>--case<span class="w"> </span>S2
 python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>extract<span class="w"> </span>--case<span class="w"> </span>S2
 </code></pre></div>
-<p>Если у вас работает Ollama, можно собрать новую запись сразу для всех пяти заявок. Подставьте имя установленной локальной модели вместо <code>MODEL_NAME</code>. Скрипт запускает модель отдельно для каждой инструкции, сохраняет её ответы, а <code>chain.py</code> считает результат по тем же эталонам. <a href="record.py">Скрипт сбора ответов</a> · <a href="https://docs.ollama.com/cli">Команды Ollama</a></p>
+<p>Если у вас работает Ollama, можно собрать новую запись сразу для всех пяти заявок. Подставьте имя установленной локальной модели вместо <code>MODEL_NAME</code>. Скрипт запускает модель отдельно для каждой инструкции. Параметр <code>--output</code> поставьте перед <code>ollama</code>. Начиная со слова <code>ollama</code>, сборщик передаёт все аргументы программе запуска модели. После успешной записи <code>chain.py</code> прочитает тот же файл в UTF-8. Эталоны останутся прежними. <a href="record.py">Скрипт сбора ответов</a> · <a href="https://docs.ollama.com/cli">Команды Ollama</a></p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>ls
-python3<span class="w"> </span>record.py<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME<span class="w"> </span>&gt;<span class="w"> </span>my-records.json
+python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
 python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
 </code></pre></div>
 <p>В этой главе порядок работы был известен заранее. Следующий вопрос возникает, когда заранее неизвестно, <strong>какой</strong> обработчик должен получить запрос. Этому посвящена <a href="../routing/">глава 3 о маршрутизации</a>.</p>

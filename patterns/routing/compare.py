@@ -116,6 +116,21 @@ def print_report(report: dict) -> None:
     )
 
 
+def write_json(parser, path, value):
+    text = json.dumps(value, ensure_ascii=False, indent=2)
+    if path is None:
+        try:
+            print(text)
+        except UnicodeEncodeError:
+            print(json.dumps(value, ensure_ascii=True, indent=2))
+        return
+    try:
+        with path.open("x", encoding="utf-8") as output:
+            output.write(text + "\n")
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
