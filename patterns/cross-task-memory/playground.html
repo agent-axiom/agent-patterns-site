@@ -65,17 +65,22 @@
       <label class="chooser">Scenario<select id="caseId"></select></label>
       <label class="toggle"><input id="miswrite" type="checkbox">Save the one-off request as a standing preference by mistake</label>
     </div>
-    <dl id="facts" class="facts"></dl>
-    <p class="explain">The order date determines which rules are in force. At the time of the answer, the assistant can only see messages that have already arrived.</p>
-    <div class="grid">
-      <section id="latest" class="panel" aria-labelledby="latest-title"><h2 id="latest-title">Latest mention</h2><p class="meta">Use the latest format in the customer’s memory.</p><div class="result"></div></section>
-      <section id="scoped" class="panel" aria-labelledby="scoped-title"><h2 id="scoped-title">Scoped memory</h2><p class="meta">Check the effective date and order number. An order-specific request takes priority.</p><div class="result"></div></section>
+    <p id="error" class="problem" role="alert" hidden></p>
+    <div id="comparison">
+      <dl id="facts" class="facts"></dl>
+      <p class="explain">The order date determines which rules are in force. At the time of the answer, the assistant can only see messages that have already arrived.</p>
+      <div class="grid">
+        <section id="latest" class="panel" aria-labelledby="latest-title"><h2 id="latest-title">Latest mention</h2><p class="meta">Use the latest format in the customer’s memory.</p><div class="result"></div></section>
+        <section id="scoped" class="panel" aria-labelledby="scoped-title"><h2 id="scoped-title">Scoped memory</h2><p class="meta">Check the effective date and order number. An order-specific request takes priority.</p><div class="result"></div></section>
+      </div>
+      <details id="ledger" class="ledger"><summary>Customer messages available on the answer date <span id="count"></span></summary><div id="sources"></div></details>
+      <p class="sr" role="status" id="update"></p>
     </div>
-    <details id="ledger" class="ledger"><summary>Customer messages available on the answer date <span id="count"></span></summary><div id="sources"></div></details>
-    <p class="sr" role="status" id="update"></p>
   </div>
 </main>
 <script type="module">
+import {bindScenarios, ordering} from "./playground.js";
+
 const scenarioTitles = {"P1": "March order before the change", "P2": "Change announced but not in force", "P3": "First order after the change", "P4": "Field crew order", "P5": "Next order after the exception", "P6": "Another order on the same day", "P7": "April order viewed in May", "P8": "Order for customer Yug", "P9": "Customer has not chosen a format", "P10": "Prediction before the new format is announced"};
 const get = id => document.getElementById(id);
 function element(tag, value, cls) {
@@ -85,16 +90,6 @@ function element(tag, value, cls) {
   return item;
 }
 
-function ordering(a, b, fields) {
-  for (const key of fields) {
-    if (a[key] !== b[key]) return a[key] < b[key] ? -1 : 1;
-  }
-  return 0;
-}
-function visible(events, order, asOf) {
-  return events.filter(e => e.client === order.client && e.recorded_at <= asOf)
-    .sort((a,b) => ordering(a,b,['recorded_at','id']));
-}
 function remembered(events, miswrite) {
   return events.map(e => miswrite && e.id === 'S4' ? {...e,scope:'default',order:null} : e);
 }
@@ -190,16 +185,11 @@ async function start() {
   const data=await response.json();
   const chooser=get('caseId');
   for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+(scenarioTitles[probe.id] ?? probe.title),probe.id));
-  chooser.value='P5';
-  function refresh() {
-    const probe=data.probes.find(p => p.id === chooser.value);
-    const order=data.orders.find(o => o.id === probe.order);
-    const client=data.clients.find(c => c.id === order.client);
-    const originals=visible(data.events,order,probe.as_of);
+  bindScenarios(data, (probe,order,client,originals) => {
     const records=remembered(originals,get('miswrite').checked);
     const facts=get('facts');
     facts.replaceChildren();
-    for(const [label,value] of [['Customer',client.name],['Order',order.id],['Order date',date(order.date)],['Information available on',date(probe.as_of)]]) {
+    for(const [label,value] of [['Customer',client.name_en ?? client.name],['Order',order.id],['Order date',date(order.date)],['Information available on',date(probe.as_of)]]) {
       const pair=element('div');
       pair.append(element('dt',label),element('dd',value));
       facts.append(pair);
@@ -212,31 +202,7 @@ async function start() {
       announcements.push(get(mode).querySelector('h2').textContent+' — '+(result.format ?? 'format unknown'));
     }
     get('update').textContent=announcements.join('. ')+'.';
-  }
-  chooser.addEventListener('change',() => {
-    if (location.hash) history.replaceState(null,'',location.pathname+location.search);
-    refresh();
   });
-  get('miswrite').addEventListener('change',refresh);
-  function openSource() {
-    let key;
-    try { key=decodeURIComponent(location.hash.slice(1)); } catch { return; }
-    const probe=data.probes.find(p => key.startsWith(p.id+'-'));
-    if (!probe) return;
-    const order=data.orders.find(o => o.id === probe.order);
-    if (!visible(data.events,order,probe.as_of).some(e => probe.id+'-'+e.id === key)) return;
-    if (chooser.value !== probe.id) { chooser.value=probe.id; refresh(); }
-    const row=get(key);
-    get('ledger').open=true;
-    row.focus({preventScroll:true});
-    row.scrollIntoView({block:'start'});
-  }
-  document.addEventListener('click', event => { if (event.target.closest('a.source')) get('ledger').open=true; });
-  window.addEventListener('hashchange',openSource);
-  refresh();
-  get('loading').hidden=true;
-  get('experiment').hidden=false;
-  openSource();
 }
 start().catch(e => { get('loading').textContent='Could not load the orders ('+e.message+'). Reload or run the Python example in the chapter.'; });
 </script>

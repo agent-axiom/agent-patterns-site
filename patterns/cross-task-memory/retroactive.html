@@ -12,15 +12,29 @@
   <nav><a href="./#retroactive">← Chapter 12. Memory across tasks</a>
   <a href="experiment.zip">Python example ↓</a></nav>
   <header>
-    <p>Sever  /  Order N-131  /  June 1</p>
+    <p>Request · Sever / N-131</p>
     <h1>Which file went out?</h1>
   </header>
+  <div class="lookup">
+    <label>Orders numbered N-131 on June 1
+      <select id="orders" disabled>
+        <option value="standard">Sever only</option>
+        <option value="south-first">Yug, then Sever</option>
+        <option value="north-first">Sever, then Yug</option>
+        <option value="south-only">Yug only</option>
+        <option value="duplicate">Two rows for Sever</option>
+      </select>
+    </label>
+    <p>The request identifies the company. Reorder the rows without changing the customer.</p>
+    <div id="lookup-result" role="status"></div>
+  </div>
+  <section id="details" hidden>
   <ol>
     <li><b>Mar 26 · S2</b>Use XLSX from April 1.</li>
     <li><b>May 25 · S5</b>Use PDF from June 1.</li>
     <li><b>Jun 12 · S5a</b>Correction to S5. PDF from June 3, XLSX until then.</li>
   </ol>
-  <h2>Dispatch log</h2>
+  <h2>Sample dispatch log</h2>
   <label>Log sample
     <select id="sample" disabled>
       <option value="receipt">Original</option>
@@ -32,7 +46,7 @@
     <thead><tr><th>ID</th><th>Customer</th><th>Order</th><th>File</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p>Pick three answers for N-131. Only the log changes. Customer preferences stay the same.</p>
+  <p>Choose three answers for Sever. Which receipt matches both the company and the order?</p>
   <form>
     <div class="grid">
       <label>Rule on June 1
@@ -59,6 +73,8 @@
     </div>
     <button disabled>Check answers</button>
   </form>
+  </section>
+  <p class="replay"><code id="command"></code></p>
   <noscript>Enable JavaScript or download the archive.</noscript>
   <div id="out" role="status"></div>
 </main>

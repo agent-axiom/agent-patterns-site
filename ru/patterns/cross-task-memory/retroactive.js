@@ -5,12 +5,37 @@ const form = document.querySelector("form");
 const sample = get("sample");
 const out = get("out");
 const names = { north: t("Север", "Sever"), south: t("Юг", "Yug") };
+const orders = get("orders");
+const details = get("details");
+const lookup = get("lookup-result");
 let run;
 
 function showCase(row) {
-  run = row;
+  run = null;
   form.reset();
   out.replaceChildren();
+  get("rows").replaceChildren();
+  details.hidden = true;
+  get("command").textContent = "python3 retroactive.py --orders " + orders.value
+    + " --case " + sample.value + (ru ? " --lang ru" : "");
+  lookup.className = "problem";
+  if (row?.error) {
+    const reason = row.error === "duplicate_order"
+      ? t("У «Севера» два заказа N-131.", "Two orders match Sever / N-131.")
+      : t("Заказ «Севера» N-131 не найден.", "No order matches Sever / N-131.");
+    lookup.textContent = reason + t(" Сначала сверьте заказ. Память и журнал не читали.",
+      " Reconcile the order first. Neither memory nor the log was queried.") + " · " + row.error;
+    return;
+  }
+  if (row?.order?.client !== "north" || row.order.id !== "N-131") {
+    lookup.textContent = t("Не удалось проверить заказ.", "Could not verify the order.");
+    return;
+  }
+  run = row;
+  lookup.className = "";
+  lookup.textContent = t("Найден один заказ", "One matching order") + " · "
+    + names[row.order.client] + " / " + row.order.id + " · " + row.order.date;
+  details.hidden = false;
   get("rows").replaceChildren(...row.journal.map(item => {
     const tr = document.createElement("tr");
     tr.dataset.id = item.id;
@@ -37,6 +62,7 @@ form.addEventListener("change", clearAnswer);
 form.addEventListener("submit", event => {
   event.preventDefault();
   clearAnswer();
+  if (!run) return;
   const log = run.dispatch;
   const receipt = log.status === "sent" ? log.matches[0] : null;
   const sent = receipt ? receipt.format : "unknown";
@@ -63,10 +89,12 @@ try {
   const response = await fetch("dispatch-replay.json");
   if (!response.ok) throw Error(response.status);
   const cases = await response.json();
-  const refresh = () => showCase(cases.find(row => row.case === sample.value));
+  const refresh = () => showCase(cases.find(row =>
+    row.case === sample.value && row.layout === orders.value));
+  orders.addEventListener("change", refresh);
   sample.addEventListener("change", refresh);
   refresh();
-  sample.disabled = form.querySelector("button").disabled = false;
+  orders.disabled = sample.disabled = form.querySelector("button").disabled = false;
 } catch {
   report(t("Не удалось открыть журнал. Скачайте архив и запустите retroactive.py.",
            "Could not load the log. Download the archive and run retroactive.py."), true);

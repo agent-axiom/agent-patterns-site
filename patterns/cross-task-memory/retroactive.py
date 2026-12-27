@@ -7,11 +7,14 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from experiment import DEFAULT_DATA, decision, from_db, ingest
+from experiment import DEFAULT_DATA, OrderLookupError, decision, find_order, from_db, ingest
 from preference import SCENARIO
 
 FIXTURE = Path(__file__).with_suffix(".json")
 CASES = ("receipt", "missing", "alternate")
+LAYOUTS = ("standard", "south-first", "north-first", "south-only", "duplicate")
+# The scenario supplies these independently of the order list, S5a and the receipts.
+CLIENT, NUMBER = "north", "N-131"
 
 
 def resolve(db, order, as_of, *, replace=True):
@@ -49,9 +52,27 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def replay(case="receipt"):
-    data, scenario, fixture = load(DEFAULT_DATA), load(SCENARIO), load(FIXTURE)
-    order = next(o for o in scenario["orders"] if o["id"] == "N-131")
+def order_list(orders, layout):
+    """Change only the list of orders, keeping the request and dispatches fixed."""
+    other = {"client": "south", "id": NUMBER, "date": "2026-06-01"}
+    if layout == "standard":
+        return orders
+    if layout == "south-first":
+        return [other, *orders]
+    if layout == "north-first":
+        return [*orders, other]
+    if layout == "south-only":
+        return [other, *(o for o in orders if o["id"] != NUMBER)]
+    if layout == "duplicate":
+        return [*orders, dict(other, client=CLIENT)]
+    raise ValueError(layout)
+
+
+def replay(case="receipt", *, layout="standard"):
+    data, scenario = load(DEFAULT_DATA), load(SCENARIO)
+    orders = order_list(data["orders"] + scenario["orders"], layout)
+    order = find_order(orders, CLIENT, NUMBER)
+    fixture = load(FIXTURE)
     edit = fixture["correction"]
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "orders.sqlite"
@@ -69,28 +90,44 @@ def replay(case="receipt"):
     elif case != "receipt":
         raise ValueError(case)
     return {
-        "case": case, "order": order, "then": then, "now": now, "naive": naive,
+        "case": case, "layout": layout, "order": order, "then": then, "now": now, "naive": naive,
         "journal": journal, "dispatch": reconcile(order, journal, then, now),
     }
+
+
+def sample(case, layout):
+    try:
+        return replay(case, layout=layout)
+    except OrderLookupError as exc:
+        # No order, recommendation or dispatch can be attributed to the request.
+        return {"case": case, "layout": layout, "error": exc.reason}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, default="receipt")
+    parser.add_argument("--orders", choices=LAYOUTS, default="standard")
     parser.add_argument("--lang", choices=("en", "ru"), default="en")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true")
     output.add_argument("--bundle", action="store_true")
     args = parser.parse_args()
     if args.bundle:
-        print(json.dumps([replay(case) for case in CASES], ensure_ascii=False))
+        rows = [sample(case, layout) for layout in LAYOUTS for case in CASES]
+        print(json.dumps(rows, ensure_ascii=False))
         return
-    row = replay(args.case)
+    row = sample(args.case, args.orders)
     if args.json:
         print(json.dumps(row, ensure_ascii=False, indent=2))
         return
     ru = args.lang == "ru"
-    print("N-131 ·", row["order"]["date"])
+    if "error" in row:
+        print(CLIENT, NUMBER, row["error"])
+        print("Нужна сверка заказа. Память и журнал не читали." if ru else
+              "Check the order first. Neither memory nor the dispatch log was queried.")
+        return
+    order = row["order"]
+    print(order["client"], order["id"], "·", order["date"])
     for key, label in [
         ("then", "На день заказа" if ru else "On the order date"),
         ("naive", "Просто добавили" if ru else "Append only"),

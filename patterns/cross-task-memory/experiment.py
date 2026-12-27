@@ -71,8 +71,29 @@ def decision(events, order, mode):
     }
 
 
+class OrderLookupError(ValueError):
+    def __init__(self, reason):
+        self.reason = reason
+        super().__init__({
+            "invalid_key": "Укажите клиента и номер заказа.",
+            "missing_order": "Заказ клиента не найден. Сверьте реквизиты.",
+            "duplicate_order": "Для этого клиента найдено несколько заказов с одним номером.",
+        }[reason])
+
+
+def find_order(orders, client, order_id):
+    """Клиент задан приложением до поиска. Угадывать его по номеру нельзя."""
+    if not all(isinstance(v, str) and v.strip() for v in (client, order_id)):
+        raise OrderLookupError("invalid_key")
+    matches = [o for o in orders
+               if isinstance(o, dict) and o.get("client") == client and o.get("id") == order_id]
+    if len(matches) != 1:
+        raise OrderLookupError("missing_order" if not matches else "duplicate_order")
+    return matches[0]
+
+
 def for_probe(data, probe, fetch, miswrite):
-    order = next(order for order in data["orders"] if order["id"] == probe["order"])
+    order = find_order(data["orders"], probe.get("client"), probe.get("order"))
     visible = sorted(
         fetch(order["client"], probe["as_of"]),
         key=lambda e: (e["recorded_at"], e["id"]),
@@ -98,7 +119,7 @@ def evaluate(data, case_id, miswrite, fetch):
     results = []
     for probe in probes_for(data, case_id):
         order, visible = for_probe(data, probe, fetch, miswrite)
-        row = {"id": probe["id"]}
+        row = {"id": probe["id"], "order": dict(order)}
         for mode in MODES:
             answer = decision(visible, order, mode)
             expected = probe["expected"]
@@ -192,10 +213,9 @@ def render_prompt(data, probe, mode, visible, order):
 
 def print_report(report, data, detailed):
     probes = {probe["id"]: probe for probe in data["probes"]}
-    orders = {order["id"]: order for order in data["orders"]}
     for row in report["results"]:
         probe = probes[row["id"]]
-        order = orders[probe["order"]]
+        order = row["order"]
         print(f"\n{row['id']}. {probe['title']}")
         print(
             f"  Заказ {order['id']}, клиент {order['client']}, дата заказа {order['date']}, известно на {probe['as_of']}."

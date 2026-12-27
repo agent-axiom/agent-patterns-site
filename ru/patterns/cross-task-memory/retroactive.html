@@ -12,15 +12,29 @@
   <nav><a href="./#retroactive">← Глава 12. Память между задачами</a>
   <a href="experiment.zip">Пример на Python ↓</a></nav>
   <header>
-    <p>Север  /  Заказ N-131  /  1 июня</p>
+    <p>Поручение · Север / N-131</p>
     <h1>Какой файл отправили?</h1>
   </header>
+  <div class="lookup">
+    <label>Заказы с номером N-131 на 1 июня
+      <select id="orders" disabled>
+        <option value="standard">Только Север</option>
+        <option value="south-first">Сначала Юг, затем Север</option>
+        <option value="north-first">Сначала Север, затем Юг</option>
+        <option value="south-only">Только Юг</option>
+        <option value="duplicate">Две записи Севера</option>
+      </select>
+    </label>
+    <p>Компания задана в поручении. Меняйте порядок строк, не меняя клиента.</p>
+    <div id="lookup-result" role="status"></div>
+  </div>
+  <section id="details" hidden>
   <ol>
     <li><b>26 марта · S2</b>С 1 апреля — XLSX.</li>
     <li><b>25 мая · S5</b>С 1 июня — PDF.</li>
     <li><b>12 июня · S5a</b>Поправка к S5. PDF с 3 июня, до этого XLSX.</li>
   </ol>
-  <h2>Журнал отправки</h2>
+  <h2>Учебный журнал отправки</h2>
   <label>Вариант журнала
     <select id="sample" disabled>
       <option value="receipt">Исходные данные</option>
@@ -32,7 +46,7 @@
     <thead><tr><th>ID</th><th>Клиент</th><th>Заказ</th><th>Файл</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p>Выберите три ответа для N-131. Меняется только журнал. Сведения о предпочтениях остаются прежними.</p>
+  <p>Выберите три ответа для «Севера». Какая квитанция относится и к этой компании, и к этому заказу?</p>
   <form>
     <div class="grid">
       <label>Правило на 1 июня
@@ -59,6 +73,8 @@
     </div>
     <button disabled>Сверить ответы</button>
   </form>
+  </section>
+  <p class="replay"><code id="command"></code></p>
   <noscript>Включите JavaScript или скачайте архив.</noscript>
   <div id="out" role="status"></div>
 </main>

@@ -31,3 +31,9 @@ tr.match { background:#ffedc6 }
   td,th { padding:.5rem .28rem; font-size:.87rem; overflow-wrap:anywhere }
   label select { width:100% }
 }
+
+.lookup { border-left:4px solid #427373; background:white; padding:1rem }
+.lookup select { display:block; margin:.35rem 0; width:100% }
+.lookup p { margin:.6rem 0; color:#52676a }
+#lookup-result { font-weight:600 }
+.replay { font-size:.9rem; overflow-wrap:anywhere }

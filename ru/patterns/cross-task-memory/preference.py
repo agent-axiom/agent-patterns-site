@@ -7,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiment import DEFAULT_DATA, decision, from_db, ingest
+from experiment import DEFAULT_DATA, decision, find_order, from_db, ingest
 
 SCENARIO = Path(__file__).with_suffix(".json")
 
@@ -29,11 +29,19 @@ def read_order(db, cache, order, as_of):
 
 def replay(path, data, scenario, restart=False):
     """Use a fresh store and process requests in chronological order."""
-    orders = {o["id"]: o for o in data["orders"] + scenario["orders"]}
+    orders = data["orders"] + scenario["orders"]
+
+    def requested(ref):
+        if not isinstance(ref, dict):
+            raise ValueError("Each reference needs a client and an order number")
+        return find_order(orders, ref.get("client"), ref.get("order"))
+
+    # Resolve the entire sequence before importing events or warming either cache.
+    warmup = [requested(ref) for ref in scenario["warmup"]]
+    steps = [(probe, requested(probe)) for probe in scenario["probes"]]
     change = scenario["change"]
     caches = {"stale": {}, "refresh": {}}
-    probes = scenario["probes"]
-    previous = probes[0]["as_of"]
+    previous = scenario["probes"][0]["as_of"]
     if (
         not max(e["recorded_at"] for e in data["events"])
         <= previous
@@ -43,10 +51,10 @@ def replay(path, data, scenario, restart=False):
     ingest(path, data["events"])
     rows = []
     with closing(sqlite3.connect(path)) as db:
-        for key in scenario["warmup"]:
+        for order in warmup:
             for cache in caches.values():
-                read_order(db, cache, orders[key], previous)
-        for probe in probes:
+                read_order(db, cache, order, previous)
+        for probe, order in steps:
             as_of = probe["as_of"]
             if as_of < previous:
                 raise ValueError("Replay requests in chronological order")
@@ -57,7 +65,6 @@ def replay(path, data, scenario, restart=False):
                     for cache in caches.values():
                         cache.clear()
             previous = as_of
-            order = orders[probe["order"]]
             row = {"id": probe["id"], "as_of": as_of, "order": order}
             for mode, cache in caches.items():
                 answer = read_order(db, cache, order, as_of)
@@ -98,7 +105,7 @@ def main():
     ru = args.lang == "ru"
     for row in rows:
         order = row["order"]
-        print(f"{row['id']} · {row['as_of']} → {order['id']} ({order['date']})")
+        print(f"{row['id']} · {row['as_of']} → {order['client']} / {order['id']} ({order['date']})")
         for mode in ("stale", "refresh"):
             a = row[mode]
             origin = "SQLite" if a["loaded"] else ("кэш" if ru else "cache")

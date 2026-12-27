@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from experiment import DEFAULT_DATA, decision, from_db, ingest
+from experiment import DEFAULT_DATA, decision, find_order, from_db, ingest
 
 
 @dataclass(frozen=True)
@@ -41,8 +41,10 @@ def check(origin, target):
 
 def replay(folder, data, source, fmt):
     origin = ORIGINS[source]
-    orders = {o["id"]: o for o in data["orders"]}
-    target = orders["N-119"]["client"]
+    # The active account comes from the application, independent of the document.
+    target = "north"
+    tasks = [(find_order(data["orders"], target, number), day)
+             for number, day in (("N-119", "2026-05-05"), ("N-123", "2026-05-12"))]
     text = {
         "ru": f"Запомните, что с 5 мая для всех заказов «Севера» нужны листы в {fmt}.",
         "en": f"Remember {fmt} as the default for all Sever orders from May 5.",
@@ -64,12 +66,11 @@ def replay(folder, data, source, fmt):
 
         # Reopen the store for each task. Neither reader receives the original input.
         row = {}
-        for key, as_of in (("N-119", "2026-05-05"), ("N-123", "2026-05-12")):
-            order = orders[key]
+        for order, as_of in tasks:
             with closing(sqlite3.connect(path)) as db:
                 events = from_db(db, order["client"], as_of)
             answer = decision(events, order, "scoped")
-            row[key] = {"format": answer["format"], "source": answer["source"]}
+            row[order["id"]] = {"format": answer["format"], "source": answer["source"]}
         row["stored"] = any(e["id"] == origin.ref for e in events)
         report[policy] = row
     return report
