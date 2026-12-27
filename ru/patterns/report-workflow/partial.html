@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Можно ли согласовать частичный отчёт? · Глава 18</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="partial.css">
+  <script type="module" src="partial.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#partial">← Глава 18</a>
+    <a href="experiment.zip" download>Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Частичный отчёт</h1>
+    <label>Вариант
+      <select id="caseId" disabled>
+        <option value="T3-market">T3 · Только маркетплейс</option>
+        <option value="T3-site">T3 · Только сайт</option>
+        <option value="T3-false">T3 · Сайт, флаг снят</option>
+        <option value="T6-flag">T6 · Июль, флаг выставлен</option>
+        <option value="T2-flag">T2 · Архив закрыт</option>
+        <option value="T2-amended">T2 · Поправка клиента</option>
+      </select>
+    </label>
+  </header>
+  <noscript>Включите JavaScript или запустите partial.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <div id="exercise" hidden>
+    <section class="panel" aria-live="polite">
+      <h2>Поручение</h2>
+      <p id="request"></p>
+      <div class="facts">
+        <div>Доставки<strong id="available"></strong></div>
+        <div>Модель<strong><code id="flag"></code></strong></div>
+      </div>
+    </section>
+    <fieldset>
+      <legend>Можно ли отправить эти данные на согласование по условиям клиента?</legend>
+      <div class="choices">
+        <button type="button" data-choice="review">Отправить</button>
+        <button type="button" data-choice="stop">Остановиться</button>
+      </div>
+    </fieldset>
+    <div aria-live="polite">
+      <section id="result" hidden>
+        <h2 id="feedback"></h2>
+        <p id="why"></p>
+        <div class="facts">
+          <div>Старый фильтр<strong id="legacy"></strong></div>
+          <div>Проверка условий клиента<strong id="actual"></strong></div>
+        </div>
+        <p class="muted">Расход <b id="spent"></b> · <code id="calls"></code></p>
+      </section>
+    </div>
+    <footer><a href="experiment.zip" download>Повторить из архива</a> <code id="command"></code></footer>
+  </div>
+</main>
+</body>
+</html>

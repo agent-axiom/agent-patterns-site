@@ -19,6 +19,14 @@ GOALS = {
 }
 
 
+class ReceivingRegistry(Registry):
+    """Правило полноты для поставки измеряется в штуках, а не в каналах."""
+
+    def allows(self, request, report):
+        count = report["received"]
+        return 0 < count <= ORDERED and (self.case["partial"] or count == ORDERED)
+
+
 class ReceivingMeter(Meter):
     prices = {**Meter.prices, "relation": 1, "count": 1}
 
@@ -58,7 +66,7 @@ def draft(case, arrival, checked, meter):
 
 
 def execute(key, case, mode, budget, reverse=False):
-    meter, book = ReceivingMeter(budget), Registry()
+    meter, book = ReceivingMeter(budget), ReceivingRegistry(case)
     arrival = sorted(case["slips"], reverse=reverse)
     request = f"Z-81/{key}"
     entry = approval = receipt = None

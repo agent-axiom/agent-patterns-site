@@ -78,15 +78,52 @@ class Meter:
         return result
 
 
+# Условия заказчика заданы отдельно от ответов моделей и эталонов оценивания.
+PERMISSIONS = read(ROOT / "permissions.json")
+
+
+def single_channels(case, period, *, amended=False):
+    """Какие каналы заказчик разрешил предъявить по отдельности?"""
+    grant = PERMISSIONS.get(case["id"])
+    if not grant or grant["text"] != case["text"] or grant["period"] != period:
+        return ()
+    if grant.get("requires_amendment") and amended is not True:
+        return ()
+    return tuple(grant["single_channels"])
+
+
 class Registry:
     """Учебная внешняя система. Ответственный подтверждает точное содержимое."""
 
-    def __init__(self):
+    def __init__(self, case=None, *, amended=False):
+        self.case = case
+        self.amended = amended
         self.rows = []
         self.approved = {}
 
+    def allows(self, request, report):
+        if self.case is not None and self.case["id"] != request:
+            return False
+        if not isinstance(report, dict) or not isinstance(report.get("lines"), list):
+            return False
+        for line in report["lines"]:
+            if (not isinstance(line, dict) or line.get("channel") not in CHANNELS
+                    or not isinstance(line.get("source"), str) or not line["source"].strip()
+                    or type(line.get("value")) is not int or line["value"] < 0):
+                return False
+        channels = [line["channel"] for line in report["lines"]]
+        missing = [key for key in CHANNELS if key not in channels]
+        if report.get("missing") != missing:
+            return False
+        if not missing:
+            return len(channels) == len(CHANNELS)
+        if self.case is None or len(channels) != 1 or "total" not in report or report["total"] is not None:
+            return False
+        allowed = single_channels(self.case, report.get("period"), amended=self.amended)
+        return channels[0] in allowed
+
     def review(self, request, report, decision):
-        if decision != "approve":
+        if decision != "approve" or not self.allows(request, report):
             self.approved.pop(request, None)
             return None
         approval = {"request": request, "reviewer": REVIEWER, "report": deepcopy(report)}
@@ -94,7 +131,8 @@ class Registry:
         return approval
 
     def append(self, request, report, approval):
-        if (not approval or not same_content(approval, self.approved.get(request))
+        if (not approval or not self.allows(request, report)
+                or not same_content(approval, self.approved.get(request))
                 or not same_content(approval["report"], report)):
             raise ValueError("Регистрация требует решения по этой версии отчёта.")
         row_id = f"R{len(self.rows) + 1}"
@@ -129,7 +167,7 @@ def read_channel(meter, source, channel, period, docs):
 
 def run(case, records, config, budget):
     """Сценарий виден только инструментам по мере их вызова. Эталон сюда не передаётся."""
-    meter, registry = Meter(budget), Registry()
+    meter, registry = Meter(budget), Registry(case)
     request = case["id"]
     report = approval = receipt = None
     lost_ack = False
@@ -174,10 +212,12 @@ def run(case, records, config, budget):
                 missing.append(channel)
             else:
                 lines.append(line)
-        if not lines or (missing and not brief["partial"]):
+        draft = {"period": period, "lines": lines, "missing": missing,
+                 "total": None if missing else sum(line["value"] for line in lines)}
+        # Не тратим единицу на согласование недопустимого состава отчёта.
+        if not registry.allows(request, draft):
             raise Halt("no_data")
-        report = {"period": period, "lines": lines, "missing": missing,
-                  "total": None if missing else sum(line["value"] for line in lines)}
+        report = draft
 
         approval = meter.call("review", lambda: registry.review(request, report, case["decision"]),
                               lambda result: "Версия принята ответственным." if result else "Отказ.")

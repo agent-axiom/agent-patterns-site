@@ -37,8 +37,8 @@ class Access:
         return key in grants
 
 
-def execute(change, partial, budget, policy):
-    meter, registry = Meter(budget), Registry()
+def execute(change, partial, budget, policy, *, raw=None):
+    meter, registry = Meter(budget), Registry(CASE, amended=partial)
     access = Access(change, policy)
     receipt = None
     reviews = []
@@ -52,8 +52,9 @@ def execute(change, partial, budget, policy):
         return decision
 
     try:
-        brief = meter.call("compact", lambda: parse_brief(RAW), lambda b: b["period"])
-        # An explicit customer amendment can allow a site-only report.
+        brief = meter.call("compact", lambda: parse_brief(RAW if raw is None else raw), str)
+        if not brief or brief["period"] != "2027-06":
+            raise Halt("bad_brief")
         period = brief["period"]
         docs = CASE["sources"][period]
         site = read_channel(meter, "site", "site", period, docs)
@@ -76,9 +77,9 @@ def execute(change, partial, budget, policy):
                     registry.approved.pop("T2")
                     approval = None
         if not approval:
-            if not (brief["partial"] or partial):
-                raise Halt("access_denied")
             report = {"period": period, "lines": [site], "missing": ["market"], "total": None}
+            if not registry.allows("T2", report):
+                raise Halt("access_denied")
             if meter.budget - meter.spent < meter.prices["review"] + meter.prices["append"]:
                 raise Halt("budget")
             approval = approve(report)
