@@ -8,6 +8,7 @@ from functools import partial
 from migration_version import event, execute, snapshot
 
 POLICIES = ("latest", "supersession")
+VARIANTS = ("original", "no-table-id", "no-version", "other-source")
 OLD = {**event("M-41", "v1", "v2", "tbl_742"), "seq": 10}
 NEW = {**event("M-43", "v1", "v3", "tbl_951"), "seq": 20}
 CASES = {
@@ -15,6 +16,18 @@ CASES = {
     "T18": snapshot([NEW, OLD]),  # The journal can return the batch in either order.
     "T19": snapshot([OLD, {**NEW, "supersedes": "M-42"}]),
 }
+
+
+def change_replacement(row, variant):
+    """Alter M-43 in a private snapshot. Never modify the shared fixtures."""
+    if variant not in VARIANTS:
+        raise ValueError(variant)
+    if variant in ("no-table-id", "other-source"):
+        del row["table_id"]
+    if variant == "no-version":
+        del row["to_version"]
+    if variant == "other-source":
+        row["from_version"] = "v0"
 
 
 def choose_pair(events, policy):
@@ -29,10 +42,15 @@ def choose_pair(events, policy):
     return None
 
 
-def compare(case_id=None, budget=3):
+def compare(case_id=None, budget=3, *, variant="original"):
+    if variant != "original" and case_id != "T17":
+        raise ValueError("Changing M-43 requires T17")
     results = []
     for case in [case_id] if case_id is not None else CASES:
-        fixture = CASES[case]
+        fixture = deepcopy(CASES[case])
+        if variant != "original":
+            replacement = next(r for r in fixture["journal"]["sales_daily"] if r["id"] == "M-43")
+            change_replacement(replacement, variant)
 
         def read_catalog(name, version):
             return deepcopy(fixture["catalog"].get((name, version)))
@@ -60,10 +78,13 @@ def compare(case_id=None, budget=3):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--event", choices=VARIANTS, default="original", help="Change M-43 in T17")
     parser.add_argument("--budget", type=int, choices=range(1, 10), default=3)
     parser.add_argument("--json", action="store_true", help="include raw events and selected IDs")
     args = parser.parse_args()
-    result = compare(args.case, args.budget)
+    if args.event != "original" and args.case != "T17":
+        parser.error("Use --case T17 to change M-43")
+    result = compare(args.case, args.budget, variant=args.event)
     if args.json:
         print(json.dumps(result, indent=2))
         return

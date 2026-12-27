@@ -34,17 +34,30 @@ CASES = {
 }
 
 
-def matches(event, card, name, version):
-    return (
-        isinstance(event, dict)
-        and event.get("card_id") == card["id"]
-        and event.get("from") == name
-        and event.get("from_version") == version
-        and event.get("to") == card["next"]
-        and nonempty(event.get("id"))
-        and nonempty(event.get("to_version"))
-        and nonempty(event.get("table_id"))
-    )
+def inspect_events(events, card, name, version):
+    """Return links or a blocking defect. Never filter out a broken supersession."""
+    source = {"card_id": card["id"], "from": name, "from_version": version}
+    links = []
+    for row in events:
+        if not isinstance(row, dict):
+            return [], {"field": "event"}
+        # A known different source is irrelevant, even if its destination is broken.
+        if any(nonempty(row.get(k)) and row[k] != v for k, v in source.items()):
+            continue
+
+        # Keep the cancellation visible even if the new address is unusable.
+        identity = {"id": row.get("id")}
+        if "supersedes" in row:
+            identity["supersedes"] = row["supersedes"]
+            if not nonempty(row["supersedes"]):
+                return [], {**identity, "field": "supersedes"}
+        for field in (*source, "id", "to", "to_version", "table_id"):
+            if not nonempty(row.get(field)):
+                return [], {**identity, "field": field}
+        if row["to"] != card["next"]:
+            return [], {**identity, "field": "to"}
+        links.append(row)
+    return links, None
 
 
 def execute(read_catalog, read_journal, policy, budget=3, *, choose_link=None):
@@ -82,7 +95,10 @@ def execute(read_catalog, read_journal, policy, budget=3, *, choose_link=None):
     trace.append(step)
     if not isinstance(events, list):
         return finish("invalid")
-    links = [row for row in events if matches(row, card, name, version)]
+    links, defect = inspect_events(events, card, name, version)
+    if defect:
+        step["invalid_event"] = defect
+        return finish("invalid")
     step["matches"] = [row["id"] for row in links]
     if not links:
         return finish("no_match")

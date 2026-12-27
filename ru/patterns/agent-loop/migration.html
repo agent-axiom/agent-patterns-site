@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Можно ли вернуться к M-41? · 9</title>
+<link rel="stylesheet" href="migration.css">
+<script defer src="migration.js"></script>
+</head>
+<body><main>
+<nav><a href="./#migration-integrity">← Глава 9</a><a href="experiment.zip">Скачать пример · Python</a></nav>
+<h1>Можно ли вернуться к M-41?</h1>
+<p>Карточка C-10 ведёт из <code>sales_daily v1</code> в <code>orders_day</code>, но версия назначения пропущена. Исполнитель дочитает журнал. Чтобы подтвердить версию, ему нужно сверить <code>table_id</code> с каталогом.</p>
+<p id="error" role="alert">Для повтора нужен JavaScript и доступ к сайту книги.</p>
+<div id="lab" hidden>
+<div class="settings">
+<label>Случай
+<select id="caseId">
+<option value="T17">T17 · Оба события сразу</option>
+<option value="T20">T20 · M-43 на второй странице</option>
+<option value="T21">T21 · Только M-41</option>
+</select></label>
+<label>Запись M-43<select id="event"></select></label>
+</div>
+<section aria-labelledby="inputs">
+<div class="heading"><h2 id="inputs">Журнал миграций</h2><span>Лимит чтений — <b id="budget"></b></span></div>
+<div id="events"></div>
+</section>
+<fieldset id="guess">
+<legend>Чем закончится поиск?</legend>
+<div class="choices">
+<button type="button" value="v2">Версия v2</button>
+<button type="button" value="v3">Версия v3</button>
+<button type="button" value="stop">Остановка</button>
+</div>
+</fieldset>
+<section id="results" hidden aria-labelledby="outcome">
+<span id="verdict"></span>
+<h2 id="outcome" tabindex="-1" aria-describedby="verdict explanation"></h2>
+<p id="explanation"></p>
+<div class="heading"><h3>Ход проверки</h3><span>Чтений <b id="reads"></b></span></div>
+<ol id="trace"></ol>
+<p>Запустите команду в папке с примером и найдите строку <code id="policy"></code>.</p>
+<code id="command"></code>
+</section>
+</div>
+</main></body>
+</html>

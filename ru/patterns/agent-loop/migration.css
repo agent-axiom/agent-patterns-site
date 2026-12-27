@@ -1,0 +1,43 @@
+* { box-sizing:border-box }
+body { margin:0; font:100%/1.5 system-ui,sans-serif; background:#f7f7f2; color:#183733 }
+main { max-width:58rem; margin:auto; padding:1.4rem clamp(1rem,4vw,3rem) 3rem; overflow-wrap:anywhere }
+nav, .heading { display:flex; align-items:baseline; justify-content:space-between; gap:.25rem .9rem; flex-wrap:wrap }
+a { color:#215849; text-underline-offset:.2em }
+h1,h2,legend { font:500 clamp(2rem,5vw,3rem)/1.14 Georgia,serif; margin:.65em 0 .35em }
+h2,legend { font-size:1.45rem; padding:0; margin:0 }
+h3,p { margin:.45rem 0 }
+code { font: .94em/1.5 ui-monospace,monospace }
+.settings, #events { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.85rem }
+.settings { margin:1.3rem 0 }
+label { display:grid; gap:.3rem; font-weight:600; min-width:0 }
+select,button { font:inherit; font-weight:500; min-width:0; width:100%; color:inherit; background:white;
+  border:1px solid #768e83; border-radius:.35rem; padding:.6rem .45rem; cursor:pointer }
+select:disabled { background:#e6eee8; color:#45605a; opacity:1; cursor:default }
+:focus-visible { outline:3px solid #1364a3; outline-offset:3px }
+.heading { margin:.65rem 0 }
+.heading span { color:#45605a; font-size:.94rem }
+article { border:1px solid #c3d0c8; border-top:3px solid #215849; background:white; padding:.7rem 1rem }
+article .heading { margin:0 0 .4rem }
+article h3 { margin:0 }
+dl { display:grid; grid-template-columns:auto 1fr; margin:0; gap:.25rem 1rem }
+dt { font: .92rem/1.5 ui-monospace,monospace; color:#45605a }
+dd { margin:0; text-align:right; font-weight:500 }
+fieldset { min-inline-size:0; padding:0; border:none; margin:1.4rem 0 }
+.choices { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-top:.75rem }
+button { border-color:#20554b; color:#20554b; font-weight:600 }
+button:hover { background:#e6eee8 }
+button[aria-pressed=true] { color:white; background:#20554b }
+#results { background:white; padding:1rem; border-left:4px solid #215849 }
+#results[data-reason="invalid"] { border-color:#bc8a38 }
+#verdict { display:block; color:#45605a; margin-bottom:.35rem }
+#results .heading { border-bottom:1px solid #c3d0c8; margin:1rem 0 0 }
+ol { padding-left:1.6rem; margin:.45rem 0 1rem }
+li { padding:.25rem 0 }
+li::marker { color:#45605a; font-weight:600 }
+#command { display:block; color:#183733; padding:.7rem; background:#e6eee8; user-select:all }
+@media (max-width:24rem) {
+  .choices { gap:.3rem }
+  button { font-size:.9rem; padding-inline:.1rem }
+  select { padding-inline:.2rem }
+  article { padding:.6rem .75rem }
+}

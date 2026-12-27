@@ -2,11 +2,12 @@
 
 import argparse
 import json
+from copy import deepcopy
 
 from experiment import nonempty, valid_record
-from migration_version import matches
+from migration_version import inspect_events
 from missing_version import catalog
-from superseded_migration import NEW, OLD, choose_pair
+from superseded_migration import NEW, OLD, VARIANTS, change_replacement, choose_pair
 from versioned_catalog import START, moved
 
 POLICIES = ("first", "complete")
@@ -103,8 +104,11 @@ def execute(start, read_card, read_page, policy, budget):
             seen_cursors.add(cursor)
             if not isinstance(page, dict) or not isinstance(page.get("events"), list):
                 return finish("invalid")
-            events = page["events"]
-            links.extend(row for row in events if matches(row, card, name, version))
+            batch, defect = inspect_events(page["events"], card, name, version)
+            if defect:
+                trace[-1]["invalid_event"] = defect
+                return finish("invalid")
+            links.extend(batch)
             if "next_cursor" not in page:
                 return finish("invalid")
             cursor = page["next_cursor"]
@@ -129,10 +133,14 @@ def execute(start, read_card, read_page, policy, budget):
         name, version = link["to"], link["to_version"]
 
 
-def compare(case_id=None, budget=4):
+def compare(case_id=None, budget=4, *, variant="original"):
+    if variant != "original" and case_id != "T20":
+        raise ValueError("Changing M-43 requires T20")
     results = []
     for key in [case_id] if case_id else CASES:
-        start, cards, journal = CASES[key]
+        start, cards, journal = deepcopy(CASES[key])
+        if variant != "original":
+            change_replacement(journal["sales_daily"]["p2"]["events"][0], variant)
 
         def read_card(name, version):
             return cards.get((name, version))
@@ -150,10 +158,13 @@ def compare(case_id=None, budget=4):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--event", choices=VARIANTS, default="original", help="Change M-43 in T20")
     parser.add_argument("--budget", type=int, choices=range(1, 10), default=4)
     parser.add_argument("--json", action="store_true", help="show cards, pages and pending reads")
     args = parser.parse_args()
-    result = compare(args.case, args.budget)
+    if args.event != "original" and args.case != "T20":
+        parser.error("Use --case T20 to change M-43")
+    result = compare(args.case, args.budget, variant=args.event)
     if args.json:
         print(json.dumps(result, indent=2))
         return

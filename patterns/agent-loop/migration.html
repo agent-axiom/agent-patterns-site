@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we go back to M-41? · 9</title>
+<link rel="stylesheet" href="migration.css">
+<script defer src="migration.js"></script>
+</head>
+<body><main>
+<nav><a href="./#migration-integrity">← Chapter 9</a><a href="experiment.zip">Download example · Python</a></nav>
+<h1>Can we go back to M-41?</h1>
+<p>Entry C-10 points from <code>sales_daily v1</code> to <code>orders_day</code> but omits the destination version. The executor reads the entire journal. To confirm a version, it must check the <code>table_id</code> against the catalog.</p>
+<p id="error" role="alert">The replay requires JavaScript and a connection to the book site.</p>
+<div id="lab" hidden>
+<div class="settings">
+<label>Case
+<select id="caseId">
+<option value="T17">T17 · Both events at once</option>
+<option value="T20">T20 · M-43 on page two</option>
+<option value="T21">T21 · M-41 only</option>
+</select></label>
+<label>Record M-43<select id="event"></select></label>
+</div>
+<section aria-labelledby="inputs">
+<div class="heading"><h2 id="inputs">Migration journal</h2><span>Read limit · <b id="budget"></b></span></div>
+<div id="events"></div>
+</section>
+<fieldset id="guess">
+<legend>How will the search end?</legend>
+<div class="choices">
+<button type="button" value="v2">Version v2</button>
+<button type="button" value="v3">Version v3</button>
+<button type="button" value="stop">Stop</button>
+</div>
+</fieldset>
+<section id="results" hidden aria-labelledby="outcome">
+<span id="verdict"></span>
+<h2 id="outcome" tabindex="-1" aria-describedby="verdict explanation"></h2>
+<p id="explanation"></p>
+<div class="heading"><h3>Read history</h3><span>Reads <b id="reads"></b></span></div>
+<ol id="trace"></ol>
+<p>Run this in the example directory and look for the <code id="policy"></code> line.</p>
+<code id="command"></code>
+</section>
+</div>
+</main></body>
+</html>

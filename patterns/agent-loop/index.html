@@ -797,6 +797,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migration-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can we go back to M-41?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#loop-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1311,6 +1322,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migration-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can we go back to M-41?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#loop-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1731,10 +1753,10 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 <p>In T14 both names and the entry ID match M-42, but the source version is v0. That event can't explain a transition from v1 (<code>no_match</code>). In T15 both events match the source and give different destinations. Choosing the newer destination snapshot would favor M-43 without evidence. The executor stops with reason <code>ambiguous</code>, leaving one read unused.</p>
 <p>In T16 the log points unambiguously to v2. Compare the <code>table_id</code> fields of M-41 and C-20 in the output of the third command. The IDs disagree (<code>table_mismatch</code>). I'd tell the analyst, “M-41 specifies tbl_742. The v2 catalog lists tbl_951 under orders_day. Please check M-41 against entry C-20 before updating the report link.”</p>
 </details>
-<p>Check the event before querying the destination. It must have an ID, match the source entry, name, and version, point to the name in <code>next</code>, and supply a destination version and table ID. In this example the executor needs exactly one such event to proceed. At the destination, check that the active table's ID matches the ID in the selected event.</p>
+<p>First check whether the event applies to the source entry, name, and version. If it does, verify its ID, the destination name against <code>next</code>, the destination version, and the table ID. Stop if a replacement is incomplete. Discarding it could make an obsolete event appear valid again. In this example the executor needs exactly one matching event to proceed. At the destination, check that the active table's ID matches the ID in the selected event.</p>
 <h2 id="superseded-migration">When a later event supersedes an earlier one</h2>
 <p>In T15 the log returned two matching events. Both apply to C-10 for <code>sales_daily</code> in v1 and point to <code>orders_day</code>, with different destination versions. Suppose the log adds a sequence number, <code>seq</code>, and a <code>supersedes</code> field. The sequence orders the records. The field identifies which event the newer record replaces for this transition.</p>
-<p>In all three cases, M-41 has sequence 10 and points to <code>tbl_742</code> in v2. M-43 has sequence 20 and points to <code>tbl_951</code> in v3. Only the replacement field varies.</p>
+<p>In all three cases, M-41 has sequence 10 and points to <code>tbl_742</code> in v2. M-43 has sequence 20 and points to <code>tbl_951</code> in v3. The replacement field varies. In T18 the log also returns the events in reverse order, starting with M-43.</p>
 <table>
 <thead>
 <tr>
@@ -1758,7 +1780,7 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 </tbody>
 </table>
 <p><strong>When would you read the destination entry, and what would justify the choice?</strong> Write down whether sequence 20 is enough in each case. Then decide what you can confirm in T17 with two reads.</p>
-<p>The <code>latest</code> policy picks the highest sequence number. The <code>supersession</code> policy checks that the later event explicitly replaces the other matching event. Both first check the source entry, name, version, and destination name.</p>
+<p>Both policies first look for events that apply to C-10 for <code>sales_daily</code> in v1. They compare <code>seq</code> to establish which event came later, regardless of the order of the rows in the response. The <code>latest</code> policy picks the event with the highest sequence number. The <code>supersession</code> policy also checks that this event explicitly replaces the earlier one in the pair.</p>
 <p>Extract the <a href="experiment.zip">example archive</a> and run <a href="superseded_migration.py">superseded_migration.py</a> in its directory. One log read returns both events. Each policy gets three reads by default.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span><span class="se">\</span>
@@ -1794,7 +1816,7 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 </tbody>
 </table>
 <p>In T17, M-43 supersedes M-41. The executor can now open <code>orders_day</code> in v3. Entry C-30 confirms <code>tbl_951</code>, as specified by M-43. With two reads, the decision is already made and C-30 is still unread. In the JSON output for <code>supersession</code>, the log step has <code>selected: "M-43"</code>, and <code>pending</code> gives the destination. The <code>target</code> field is still empty.</p>
-<p>In T18 the two records still disagree about the same transition. The log may list M-43 first. Its sequence still makes it the later record, and the missing replacement field leaves the conflict open. In T19 a reference to M-42 does not supersede M-41. In both cases the policy stops at the journal with reason <code>ambiguous</code> and leaves one read unused.</p>
+<p>In T18 the two records still disagree about the same transition. M-43 has no replacement field. In T19 a reference to M-42 does not supersede M-41. In both cases the policy stops at the journal with reason <code>ambiguous</code> and leaves one read unused.</p>
 <p>Picking by sequence finds an active entry in v3 in all three cases. The example labels it a <code>candidate</code>. Updating the report link requires a reason to follow M-43. The second policy checks for that reason.</p>
 </details>
 <p>If the events conflict, I'd give the analyst both IDs and ask for a record that resolves the conflict for this source entry. If the journal returns events in pages, check that you have enough of the history to establish supersession. This example compares a complete pair and verifies the destination entry separately.</p>
@@ -1864,6 +1886,26 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>In T21 the second call already tells us we've reached the end of the results. Both policies spend the third read on C-20 and can update the link.</p>
 </details>
 <p>Two kinds of repetition matter here. A journal request with the same name and a new cursor fetches another page. If the journal returns a cursor we've already used, the loop stops with <code>cursor_cycle</code> before repeating the request. Catalog entries still use the pair of name and version as their key.</p>
+<h2 id="migration-integrity">Can we go back to M-41?</h2>
+<p>Remove <code>table_id</code> from M-43 in T17 and T20. Its <code>supersedes</code> field still points to M-41. M-41 still specifies v2 and <code>tbl_742</code>.</p>
+<p><strong>Can we confirm the table in v2?</strong> Predict how many reads <code>supersession</code> will use in T17 and <code>complete</code> in T20. Will either reach a destination entry?</p>
+<p>Open the <a href="migration.html">interactive exercise</a> or extract the <a href="experiment.zip">archive</a> and run these commands in its directory. Add <code>--json</code> to see every read.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--event<span class="w"> </span>no-table-id
+python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--event<span class="w"> </span>no-table-id
+</code></pre></div>
+<details>
+<summary>Check your prediction and follow the decision</summary>
+<p>In T17 <code>supersession</code> gets both events on the second read. In T20 <code>complete</code> spends its third read on page <code>p2</code>, which contains M-43. Both stop with reason <code>invalid</code> before reading a destination entry. In the JSON output, <code>target</code> is <code>null</code> and <code>confirmed</code> is <code>false</code>.</p>
+<p>Work through the events in <code>trace</code>.</p>
+<ol>
+<li>Check <code>card_id</code>, <code>from</code>, and <code>from_version</code>. Both events apply to C-10 for <code>sales_daily</code> in v1.</li>
+<li>Check <code>seq</code> and <code>supersedes</code>. The later event M-43 supersedes M-41.</li>
+<li>Compare <code>to</code> in M-43 with <code>next</code> in C-10. Without <code>table_id</code> we can't verify the table's identity. Without <code>to_version</code> (<code>--event no-version</code>) we don't know which snapshot to open.</li>
+</ol>
+<p>The <code>invalid_event</code> record names both the missing field and the superseded event M-41. Filtering out events without <code>table_id</code> at the outset would leave only M-41 and lead us to confirm v2 in error. In T20 the <code>first</code> policy skips the second page, so <code>tbl_742</code> remains an unconfirmed <code>candidate</code>.</p>
+<p>With <code>--event other-source</code> the same incomplete M-43 describes a move from v0. We exclude it at the first step. That leaves M-41 for v1. Both <code>supersession</code> and <code>complete</code> can use C-20 to confirm <code>tbl_742</code> in v2, just as in T21 where nothing supersedes M-41.</p>
+</details>
+<p>Omit <code>--event</code> to use the original records (<code>original</code>). Run <code>python3 test_migration_integrity.py</code> to check the variants.</p>
 <h2 id="loop-exercise">Exercise. Can you update the weekly report?</h2>
 <p>The weekly report links to <code>orders_week</code> in v1. Your budget is <strong>four reads</strong>. You've already used three.</p>
 <ol>
