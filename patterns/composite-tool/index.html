@@ -699,6 +699,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Final exercise. Decide which rows belong in the overall rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-return-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which error can an overall rate hide?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1281,6 +1298,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Final exercise. Decide which rows belong in the overall rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-return-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which error can an overall rate hide?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1317,7 +1351,7 @@
 <h2 id="_1">Agree on a denominator first</h2>
 <p>The month is already known. In the <a href="../clarification/">previous chapter</a> we examined what to do when we still needed to determine it. This time the metric is ambiguous. The denominator could count all orders placed or only those delivered. The analyst defines <code>return_rate</code> version <code>v1</code> in advance so an engineer can check the answer.</p>
 <p id="return-rate-data">Take the orders <strong>delivered in the selected month</strong>. The denominator (<code>delivered</code>) counts those orders. The numerator (<code>returned</code>) counts orders in that group with at least one return registered by May 15, 2026. A February delivery returned in March is included in February's metric. Two returns for one order contribute one to the numerator. The unit catalog specifies a multiplier of 100, the symbol <code>%</code>, and rounding to one decimal place.</p>
-<p>The <code>rows</code> array in <code>data.json</code> contains one row per month and channel. The orders have already been grouped by delivery month and channel, with distinct returned orders counted within each group. <code>placed</code> is a separate count of orders placed. The file contains neither order identifiers nor dates for individual returns. <code>get_counts</code> picks the rows for the month and adds the available counts. The table lets you check the totals and the choice of denominator. <a href="data.json">View the data extract and metric definition</a></p>
+<p>The <code>rows</code> array in <code>data.json</code> contains one row per month and channel. The orders have already been grouped by delivery month and channel, with distinct returned orders counted within each group. <code>placed</code> is a separate count of orders placed. The file contains neither order identifiers nor dates for individual returns. <code>get_counts</code> selects rows for the month and checks each one before adding the counts. The table lets you check the totals and the choice of denominator. <a href="data.json">View the data extract and metric definition</a></p>
 <table>
 <thead>
 <tr>
@@ -1348,7 +1382,8 @@
 </tr>
 </tbody>
 </table>
-<p>For the combined metric, add the counts first: <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
+<p>Under <code>v1</code>, each delivered order contributes at most one to the numerator. Each row must therefore satisfy <code>0 ≤ returned ≤ delivered</code>, and both counts must be integers. The number of orders placed that month (<code>placed</code>) sets no upper bound on either count. A customer might place an order in January and receive it in February.</p>
+<p>Add the validated counts in each column. The two channels together give <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
 <h2 id="_2">When the agent controls the calls</h2>
 <p>Let the agent read three sources. The recorded experiment took the following steps for M1.</p>
 <table>
@@ -1804,7 +1839,7 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 </table>
 <ol>
 <li>For each case, list the receipts that match the request. Name the field that differs for every row you exclude.</li>
-<li>Identify exact repeats and conflicts among the matching rows. Then check whether both channels are still represented.</li>
+<li>Check the counts in each matching row. Then look for exact repeats and conflicts. Are both channels still represented?</li>
 <li>Decide whether the tool can return an overall rate. Write down the resulting fraction or the reason the tool would stop.</li>
 </ol>
 <p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first shows all four cases. The second isolates F2 so you can check which marketplace rows were excluded. <a href="experiment.zip">Chapter archive</a> · <a href="validate_breakdown.py">Exercise source</a></p>
@@ -1839,10 +1874,71 @@ python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--ca
 </tr>
 </tbody>
 </table>
-<p>Start with <code>rejected</code>. Each entry gives the receipt ID and the fields that differ from the request. The tool checks the matching rows using a key made up of the period, snapshot, version, and channel. Exact repeats appear in <code>duplicates</code>, and different counts under the same key appear in <code>conflicts</code>. The status <code>conflicting_duplicate</code> leaves the total pending until the source reconciles the counts.</p>
+<p>Start with <code>rejected</code>. Each entry gives the receipt ID and the fields that differ from the request. For each matching row, <code>check_counts</code> checks the type and range of both counts. The tool then compares rows using a key made up of the period, snapshot, version, and channel. Exact repeats appear in <code>duplicates</code>, and different counts under the same key appear in <code>conflicts</code>. The status <code>conflicting_duplicate</code> leaves the total pending until the source reconciles the counts.</p>
 <p>The tool then compares the remaining channels with the list in the request. F2 has marketplace rows in the input, but none match both the date and the definition version. The <code>coverage</code> result therefore lists the marketplace as missing, and the status is <code>incomplete_coverage</code>. The fraction 4 / 80 describes the website alone, and <code>overall</code> is <code>null</code>. F4 passes the coverage check and has status <code>zero_denominator</code>.</p>
 </details>
-<p><strong>Apply the rule to the next export.</strong> In F2, another marketplace row arrives under <code>v1</code> as of May 15. It reports zero delivered orders and zero orders with a return. Which rows can now be used, and can you return an overall rate? Check your decision against the <a href="#channel-coverage">missing channel example</a>.</p>
+<h3 id="check-return-counts">Which error can an overall rate hide?</h3>
+<p>In F2 a new marketplace row, <code>R4</code>, arrives for February. It uses the May 15 snapshot and definition <code>v1</code>. Try three versions of the row in turn — 0 / 0, 1 / 0 and 21 / 20. What happens if you add each pair of counts to the website's 4 / 80? When would you send the report, and when would you ask for a correction?</p>
+<p>Write down your predictions. Pick a row in the <a href="count-check.html">interactive example</a> and select “Check counts.” To repeat all eight cases, run the first command in the extracted <a href="experiment.zip">chapter archive</a>. The second shows both outcomes for 21 / 20. <a href="count_check.py">Example source</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
+python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span class="w"> </span>excess<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Compare the unchecked total with the tool's decision</summary>
+<table>
+<thead>
+<tr>
+<th>Marketplace row</th>
+<th>Adding the counts immediately</th>
+<th>After validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing</td>
+<td>4 / 80 → 5% for the website alone</td>
+<td><code>incomplete_coverage</code></td>
+</tr>
+<tr>
+<td>0 / 0</td>
+<td>4 / 80 → 5%</td>
+<td><code>ok</code> · 5% across both channels</td>
+</tr>
+<tr>
+<td>1 / 0</td>
+<td>5 / 80 → 6.3%</td>
+<td><code>invalid_counts</code></td>
+</tr>
+<tr>
+<td>21 / 20</td>
+<td>25 / 100 → 25%</td>
+<td><code>invalid_counts</code></td>
+</tr>
+<tr>
+<td>6 / 20</td>
+<td>10 / 100 → 10%</td>
+<td><code>ok</code> · 10% across both channels</td>
+</tr>
+</tbody>
+</table>
+<p>The two 5% results answer different questions. Without <code>R4</code>, we know the rate for the website alone. Two zero counts confirm that the marketplace had no deliveries. We add zero to each website count without ever dividing zero by zero. In <a href="#chapter-exercise">case F4</a> both channels reported zeros, so the combined denominator was also zero.</p>
+<p>Both 6.3% and 25% fall between 0 and 100%. Only the individual row reveals the error. In both cases <code>validate_breakdown</code> leaves <code>overall</code> set to <code>null</code>. The <code>error</code> field tells you what to ask the marketplace to correct.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"receipt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"returned"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exceeds_delivered"</span><span class="p">}</span>
+</code></pre></div>
+<p>Why check the counts before looking for duplicates? In Python, <code>True == 1</code> and <code>6.0 == 6</code>. If you compare rows first, a Boolean or a float can pass for a repeat of an integer count. Both <code>validate_breakdown</code> and <code>get_counts</code> use the same check.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_counts</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">receipt</span><span class="p">):</span>
+    <span class="c1"># Each returned order belongs to the delivered cohort. Placed orders need not.</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>  <span class="c1"># A JSON boolean is not a count.</span>
+            <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"not_integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delivered"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"exceeds_delivered"</span><span class="p">)</span>
+</code></pre></div>
+<p>Compare <code>6.0 / 20</code> with <code>6 / 20</code> in the interactive example. Both give 10% without validation. Which row would you ask the source to send again? Run <code>python3 test_return_counts.py</code> in the example directory. One test adds a repeat of a valid row and changes only the type of a count.</p>
+</details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>
 <p>If users start asking for the breakdown each week, consider expanding the contract of <code>get_return_rate</code>. You can test that change on the same data. M2 should return two rows with source counts. M1 should still return 10%, and March and April should still distinguish a zero denominator from missing data. These four checks define the new capability more precisely than a promise to “support analytics.”</p>

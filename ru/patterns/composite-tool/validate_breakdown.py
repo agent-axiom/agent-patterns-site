@@ -5,7 +5,7 @@ import json
 
 from channel_coverage import EXPECTED_CHANNELS, PERIOD, format_row, get_coverage
 from duplicate_channels import check_duplicates, rows_for_case
-from experiment import ROOT, load_json
+from experiment import ROOT, InvalidCounts, check_counts, load_json
 
 
 CASES = ("F1", "F2", "F3", "F4")
@@ -52,6 +52,24 @@ def validate_breakdown(data, rows):
             rejected.append({"receipt": row["receipt"], "fields": fields})
         else:
             matching.append(row)
+
+    # A malformed repeat can compare equal to a valid row (e.g. True == 1).
+    for row in matching:
+        try:
+            check_counts(row, row["receipt"])
+        except InvalidCounts as error:
+            return {
+                "rows": rows,
+                "rejected": rejected,
+                "duplicates": [],
+                "conflicts": [],
+                "status": "invalid_counts",
+                "error": error.detail,
+                "coverage": None,
+                "overall": None,
+                "source_reads": 0,
+                "trace": [],
+            }
 
     unique, duplicates, conflicts = check_duplicates(matching)
     result = {
@@ -104,6 +122,9 @@ def main():
         total = result["overall"]
         summary = format_row(total, unit) if total is not None else result["status"]
         print(f"{case}: {summary}")
+        if result["status"] == "invalid_counts":
+            error = result["error"]
+            print(f"  {error['receipt']}: {error['field']} — {error['reason']}.")
         for row in result["rejected"]:
             print(f"  За пределами запроса: {row['receipt']}, {', '.join(row['fields'])}.")
         for finding in result["duplicates"]:

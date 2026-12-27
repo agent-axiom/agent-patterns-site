@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you report the overall rate? · Chapter 5</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="count-check.css">
+  <script defer src="count-check.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#check-return-counts">← Chapter 5. A composite tool</a><a href="experiment.zip" download>Download the Python example</a></nav>
+  <header class="lab-header">
+    <h1>Can you report the overall rate?</h1>
+    <p>In F2, we want the return rate for orders delivered in February. Row R2 used a different snapshot date and R3 used a different definition. Try adding marketplace row R4 for the same month, using the May 15 snapshot and definition v1.</p>
+  </header>
+  <p id="loading" role="status">This comparison requires JavaScript and data from the book site.</p>
+  <div id="lab" hidden>
+    <div class="controls">
+      <label for="caseId">Marketplace data</label>
+      <select id="caseId">
+        <option value="missing">No row received</option>
+        <option value="zero">0 / 0</option>
+        <option value="one-without-delivery" selected>1 / 0</option>
+        <option value="excess">21 / 20</option>
+        <option value="negative">-1 / 20</option>
+        <option value="boolean">true / 20</option>
+        <option value="fractional">6.0 / 20</option>
+        <option value="valid">6 / 20</option>
+      </select>
+    </div>
+    <p class="muted">The first count is orders with a return. The second is all delivered orders.</p>
+    <div class="pair" aria-live="polite">
+      <section class="panel"><h2>R1 · Website</h2><p class="counts">4 / 80</p></section>
+      <section class="panel"><h2>R4 · Marketplace</h2><p class="counts" id="r4"></p></section>
+    </div>
+    <section class="unchecked" aria-live="polite">
+      <h2>If you add the counts first</h2>
+      <p class="counts" id="unchecked"></p>
+    </section>
+    <p>Can you publish this percentage for both channels? If not, what data should you request?</p>
+    <button id="check" type="button" aria-controls="result lesson" aria-expanded="false">Check counts</button>
+    <div role="status">
+      <section id="result" hidden>
+        <h2>After validation</h2>
+        <p class="counts" id="overall"></p>
+        <code id="status"></code>
+        <code id="error" hidden></code>
+      </section>
+      <p id="lesson" hidden></p>
+    </div>
+    <p class="muted">Run <code>python3 count_check.py</code> in the example directory to reproduce all cases. For the 21 / 20 row, run <code>python3 count_check.py --case excess --json</code>.</p>
+  </div>
+</main>
+</body>
+</html>

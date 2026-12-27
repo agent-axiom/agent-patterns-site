@@ -36,6 +36,7 @@
     .result li + li { margin-top: .6rem; }
     .proof, .meta { font-size: .91rem; }
     .meta { color: #46564f; }
+    #countError { overflow-wrap: anywhere; }
     .warning { color: #723716; font-weight: 650; }
     h3 { margin: 1rem 0 .35rem; font-size: 1rem; }
     .trace { list-style: none; padding: 0; margin: 0; }
@@ -54,6 +55,7 @@
   <a id="back" href="./">← Глава 5. Составной инструмент</a>
   <h1>Как считать долю возвратов?</h1>
   <p id="intro">Браузер повторяет сохранённые действия агента и рассчитывает тот же показатель через одну составную функцию. Выберите запрос и раскройте вызовы, чтобы посмотреть аргументы и прочитанные данные.</p>
+  <p><a href="count-check.html">Как проверить счётчики до сложения?</a></p>
   <noscript>Для сравнения в браузере включите JavaScript. Python-версию можно скачать из главы.</noscript>
   <p id="status" role="status">Загрузка журнала и действий агента…</p>
   <div id="experiment" hidden>
@@ -62,6 +64,7 @@
       <label class="toggle"><input id="wrongDenominator" type="checkbox"><span>Подменить знаменатель у агента на число оформленных заказов</span></label>
     </div>
     <blockquote id="question"></blockquote>
+    <p id="countError" role="alert" class="warning" hidden></p>
     <div class="comparison">
       <section id="agent" class="branch" aria-labelledby="agentTitle">
         <h2 id="agentTitle">Несколько вызовов агента</h2>
@@ -83,12 +86,28 @@ const fields = {placed: 'оформлено', delivered: 'доставлено',
 const titles = {get_definition: 'Определение показателя', get_counts: 'Данные за период', get_unit: 'Единица измерения', finish: 'Выбор полей для расчёта', get_return_rate: 'Доля возвратов'};
 const statuses = {no_data: 'В журнале нет строк за этот период.', unsupported_grain: 'Функция возвращает только общий показатель. Разбивка по каналам недоступна.'};
 
+class InvalidCounts extends Error {}
+
+function checkCounts(row, index) {
+  const id = row.receipt ?? `R${index + 1}`;
+  for (const key of ['returned', 'delivered']) {
+    if (!Number.isSafeInteger(row[key]) || row[key] < 0) {
+      throw new InvalidCounts(`${id} · ${key} должно быть целым неотрицательным числом.`);
+    }
+  }
+  if (row.returned > row.delivered) {
+    throw new InvalidCounts(`${id} · Возвратов больше, чем доставок.`);
+  }
+}
+
 function readTool(data, name, args) {
   if (name === 'get_definition') return data.definitions[args.metric];
   if (name === 'get_unit') return data.units[args.unit_id];
   if (name !== 'get_counts') throw Error('Неизвестный инструмент');
   const groups = new Map();
-  for (const row of data.rows.filter(row => row.period === args.period)) {
+  for (const [index, row] of data.rows.entries()) {
+    if (row.period !== args.period) continue;
+    checkCounts(row, index);
     const group = args.group_by === 'total' ? 'Все каналы' : row.channel;
     if (!groups.has(group)) groups.set(group, {channel: group, placed: 0, delivered: 0, returned: 0});
     const counts = groups.get(group);
@@ -202,13 +221,19 @@ function render(id, run, reference) {
 async function load(file) {
   const response = await fetch(file);
   if (!response.ok) throw Error(`Не удалось загрузить ${file}`);
-  return response.json();
+  if (file !== 'data.json') return response.json();
+  return JSON.parse(await response.text(), (key, value, context) => {
+    // Where the JSON source is available, distinguish 6.0 and 6e0 from 6 as Python does.
+    if (['returned', 'delivered'].includes(key) && typeof value === 'number' &&
+        context?.source && /[.eE]/.test(context.source)) return NaN;
+    return value;
+  });
 }
 try {
   const [data, decisions, expected] = await Promise.all([load('data.json'), load('decisions.json'), load('expected.json')]);
   const picker = byId('caseId'), toggle = byId('wrongDenominator');
   picker.replaceChildren(...data.cases.map(item => new Option(`${item.id} · ${item.period} · ${item.group_by === 'total' ? 'все каналы' : 'по каналам'}`, item.id)));
-  function update() {
+  function compare() {
     const item = data.cases.find(entry => entry.id === picker.value);
     byId('question').textContent = item.question;
     const reference = {...expected.contract, ...expected.cases[item.id]};
@@ -217,6 +242,21 @@ try {
     render('agent', agent, reference);
     render('composite', run(data, scope, [], false, true), reference);
     byId('announce').textContent = `Результаты для ${item.id} обновлены. ${toggle.checked ? 'У агента изменён знаменатель.' : 'Использованы сохранённые действия агента.'}`;
+  }
+  function update() {
+    const error = byId('countError');
+    const comparison = document.querySelector('.comparison');
+    comparison.hidden = true;
+    error.hidden = true;
+    byId('announce').textContent = '';
+    try {
+      compare();
+      comparison.hidden = false;
+    } catch (e) {
+      if (!(e instanceof InvalidCounts)) throw e;
+      error.textContent = `invalid_counts · ${e.message}`;
+      error.hidden = false;
+    }
   }
   picker.onchange = update; toggle.onchange = update; update();
   byId('experiment').hidden = false; byId('status').hidden = true;

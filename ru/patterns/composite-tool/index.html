@@ -699,6 +699,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Итоговое упражнение. Какие строки войдут в общий итог">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-return-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую ошибку скрывает общая доля?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1281,6 +1298,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Итоговое упражнение. Какие строки войдут в общий итог">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-return-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую ошибку скрывает общая доля?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1317,7 +1351,7 @@
 <h2 id="_1">Сначала договоримся о знаменателе</h2>
 <p>Месяц в нашей задаче уже известен. В <a href="../clarification/">предыдущей главе</a> мы разбирали, что делать, если его ещё предстоит выяснить. Теперь неоднозначность в самом показателе. В знаменатель можно поставить все оформленные заказы или только доставленные. Чтобы инженер мог проверить ответ, аналитик заранее задал определение <code>return_rate</code> версии <code>v1</code>.</p>
 <p id="return-rate-data">Берём заказы, <strong>доставленные в выбранном месяце</strong>. В знаменателе (<code>delivered</code>) — число таких заказов. В числителе (<code>returned</code>) — число заказов из этой группы, по которым к 15 мая 2026 года зарегистрировали хотя бы один возврат. Если заказ доставили в феврале, а вернули в марте, возврат учитываем в показателе за февраль. Если у одного заказа два возврата, в числителе он даёт единицу. Справочник единиц задаёт множитель 100, обозначение <code>%</code> и округление до одного десятичного знака.</p>
-<p>В массиве <code>rows</code> файла <code>data.json</code> одна строка приходится на месяц и канал. Заказы уже сгруппировали по месяцу доставки и каналу, а внутри каждой группы посчитали, сколько разных заказов вернули. Поле <code>placed</code> хранит отдельный счётчик оформленных заказов. Идентификаторов заказов и дат отдельных возвратов в файле нет. Функция <code>get_counts</code> выбирает строки за нужный месяц и складывает готовые количества. По таблице ниже можно проверить и эти суммы, и выбор знаменателя. <a href="data.json">Посмотреть строки выгрузки и определение показателя</a></p>
+<p>В массиве <code>rows</code> файла <code>data.json</code> одна строка приходится на месяц и канал. Заказы уже сгруппировали по месяцу доставки и каналу, а внутри каждой группы посчитали, сколько разных заказов вернули. Поле <code>placed</code> хранит отдельный счётчик оформленных заказов. Идентификаторов заказов и дат отдельных возвратов в файле нет. Функция <code>get_counts</code> отбирает строки за нужный месяц и проверяет каждую до сложения. По таблице ниже можно проверить и эти суммы, и выбор знаменателя. <a href="data.json">Посмотреть строки выгрузки и определение показателя</a></p>
 <table>
 <thead>
 <tr>
@@ -1348,7 +1382,8 @@
 </tr>
 </tbody>
 </table>
-<p>Для общего показателя сначала складываем количества. Получаем <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
+<p>По определению <code>v1</code> один доставленный заказ даёт не больше одной единицы в числителе. Поэтому для каждой строки должно выполняться <code>0 ≤ returned ≤ delivered</code>. Оба счётчика должны быть целыми числами. Число оформленных заказов <code>placed</code> не задаёт верхней границы для этих счётчиков. Заказ могли оформить в январе и доставить в феврале.</p>
+<p>Складываем проверенные счётчики по каждому столбцу. Для двух каналов вместе получаем <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
 <h2 id="_2">Когда агент управляет вызовами</h2>
 <p>Разрешим агенту читать три источника. По запросу M1 в записи опыта получилась такая последовательность.</p>
 <table>
@@ -1804,7 +1839,7 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 </table>
 <ol>
 <li>Для каждого случая выпишите номера строк, которые соответствуют запросу. Возле каждой исключённой строки назовите несовпавшее поле.</li>
-<li>Найдите точные повторы и конфликты среди подходящих строк. Затем проверьте, остались ли данные по обоим каналам.</li>
+<li>Проверьте счётчики каждой подходящей строки. Затем найдите точные повторы и конфликты. Остались ли данные по обоим каналам?</li>
 <li>Решите, можно ли вернуть общую долю. Запишите итоговую дробь или причину, по которой инструмент остановится.</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая покажет результаты всех четырёх случаев. Вторая оставит только F2, чтобы было проще проверить, какие строки маркетплейса исключили. <a href="experiment.zip">Архив главы</a> · <a href="validate_breakdown.py">Код упражнения</a></p>
@@ -1839,10 +1874,71 @@ python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--ca
 </tr>
 </tbody>
 </table>
-<p>Начните сверку с <code>rejected</code>. В списке указаны номер получения и поля, которые разошлись с запросом. Подходящие строки проверяются по ключу из периода, среза, версии и канала. Точный повтор попадает в <code>duplicates</code>, а разные счётчики при одном ключе попадают в <code>conflicts</code>. При конфликте инструмент ставит статус <code>conflicting_duplicate</code> и ждёт уточнения у источника.</p>
+<p>Начните сверку с <code>rejected</code>. В списке указаны номер получения и поля, которые разошлись с запросом. В каждой подходящей строке <code>check_counts</code> проверяет тип и диапазон обоих счётчиков. Затем инструмент сопоставляет строки по ключу из периода, среза, версии и канала. Точный повтор попадает в <code>duplicates</code>, а разные счётчики при одном ключе попадают в <code>conflicts</code>. При конфликте инструмент ставит статус <code>conflicting_duplicate</code> и ждёт уточнения у источника.</p>
 <p>Затем инструмент сравнивает состав оставшихся каналов со списком из запроса. В F2 на входе есть строки маркетплейса, но после сверки ни одна не даёт нужную пару даты и версии. Поэтому в <code>coverage</code> маркетплейс отмечен как пропущенный, а статус — <code>incomplete_coverage</code>. Доля 4 / 80 относится к одному сайту, и в поле общей доли <code>overall</code> остаётся <code>null</code>. В F4 проверка состава проходит, и статус <code>zero_denominator</code> указывает на нулевой знаменатель.</p>
 </details>
-<p><strong>Перенесите правило на следующую выгрузку.</strong> В F2 приходит ещё одна строка маркетплейса по <code>v1</code> на 15 мая. В ней ноль доставленных заказов и ноль заказов с возвратами. Какие строки теперь можно взять для отчёта и можно ли вернуть общий процент? Сверьте своё решение с <a href="#channel-coverage">разбором пропущенного канала</a>.</p>
+<h3 id="check-return-counts">Какую ошибку скрывает общая доля?</h3>
+<p>В F2 пришла строка маркетплейса <code>R4</code> за февраль. Дата среза — 15 мая, версия — <code>v1</code>. Рассмотрите по очереди три варианта её счётчиков — 0 / 0, 1 / 0 и 21 / 20. Что получится, если сразу прибавить их к 4 / 80 сайта? В каком случае вы отправите отчёт, а в каких запросите исправление?</p>
+<p>Запишите прогноз. В <a href="count-check.html">тренажёре</a> выберите строку и нажмите «Проверить счётчики». Чтобы повторить все восемь опытов, выполните первую команду в папке <a href="experiment.zip">архива главы</a>. Вторая покажет оба результата для 21 / 20. <a href="count_check.py">Код примера</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
+python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span class="w"> </span>excess<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Сравнить сумму без проверки с решением инструмента</summary>
+<table>
+<thead>
+<tr>
+<th>Строка маркетплейса</th>
+<th>Если сразу сложить счётчики</th>
+<th>После проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нет строки</td>
+<td>4 / 80 → 5% только по сайту</td>
+<td><code>incomplete_coverage</code></td>
+</tr>
+<tr>
+<td>0 / 0</td>
+<td>4 / 80 → 5%</td>
+<td><code>ok</code> · 5% за оба канала</td>
+</tr>
+<tr>
+<td>1 / 0</td>
+<td>5 / 80 → 6,3%</td>
+<td><code>invalid_counts</code></td>
+</tr>
+<tr>
+<td>21 / 20</td>
+<td>25 / 100 → 25%</td>
+<td><code>invalid_counts</code></td>
+</tr>
+<tr>
+<td>6 / 20</td>
+<td>10 / 100 → 10%</td>
+<td><code>ok</code> · 10% за оба канала</td>
+</tr>
+</tbody>
+</table>
+<p>Одинаковые 5% в первых двух строках отвечают на разные вопросы. Без <code>R4</code> известна доля только по сайту. Строка с двумя нулями подтверждает, что на маркетплейсе доставок не было. Мы прибавили два нуля к счётчикам сайта. Делить ноль на ноль не понадобилось. В <a href="#chapter-exercise">случае F4</a> оба канала прислали нули, поэтому и общий знаменатель равен нулю.</p>
+<p>И 6,3%, и 25% укладываются в диапазон от 0 до 100%. Ошибку видно только в самой строке. В обоих случаях <code>validate_breakdown</code> оставляет в <code>overall</code> значение <code>null</code>. В поле <code>error</code> есть всё, чтобы запросить исправление у маркетплейса.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"receipt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"returned"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exceeds_delivered"</span><span class="p">}</span>
+</code></pre></div>
+<p>Почему проверка предшествует поиску дублей? В Python <code>True == 1</code> и <code>6.0 == 6</code>. Если сначала сравнить строки, логический признак или число типа <code>float</code> могут сойти за повтор целого счётчика. Поэтому и <code>validate_breakdown</code>, и <code>get_counts</code> используют одну проверку.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_counts</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">receipt</span><span class="p">):</span>
+    <span class="c1"># Each returned order belongs to the delivered cohort. Placed orders need not.</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>  <span class="c1"># A JSON boolean is not a count.</span>
+            <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"not_integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delivered"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"exceeds_delivered"</span><span class="p">)</span>
+</code></pre></div>
+<p>Сравните в тренажёре <code>6.0 / 20</code> и <code>6 / 20</code>. Без проверки в обоих случаях получится 10%. Какую строку придётся запросить заново? Запустите <code>python3 test_return_counts.py</code> в папке примера. Один из тестов добавляет к правильной строке повтор, в котором изменился только тип счётчика.</p>
+</details>
 <h2 id="_6">Где провести границу инструмента</h2>
 <p>Для карточки с одним согласованным показателем я бы дал агенту составную функцию. Тогда изменение определения попадёт в расчёт в одном месте, а пользователь сможет проверить число по возвращённым количествам. Для аналитика, который исследует каналы, я бы сохранил доступ к более подробным данным. Большая доля возвратов на маркетплейсе указывает, где задать следующий вопрос. Сама по себе она не объясняет причин возвратов.</p>
 <p>Если разбивку начали запрашивать каждую неделю, появляется основание расширить контракт <code>get_return_rate</code>. Проверить такое изменение можно на тех же данных. M2 должен вернуть две строки с исходными количествами. M1 должен по-прежнему давать 10%, а март и апрель — сохранять различие между нулевым знаменателем и отсутствием данных. Эти четыре проверки опишут новую возможность точнее, чем обещание «инструмент теперь поддерживает аналитику».</p>

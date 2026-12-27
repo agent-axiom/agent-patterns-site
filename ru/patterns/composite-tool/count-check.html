@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Можно ли вернуть общую долю? · Глава 5</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="count-check.css">
+  <script defer src="count-check.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav"><a href="./#check-return-counts">← Глава 5. Составной инструмент</a><a href="experiment.zip" download>Скачать пример на Python</a></nav>
+  <header class="lab-header">
+    <h1>Можно ли вернуть общую долю?</h1>
+    <p>В F2 считаем долю заказов с возвратом среди доставленных в феврале. Строка R2 не подошла по дате среза, R3 — по версии определения. Попробуйте добавить строку маркетплейса R4 за тот же месяц, на 15 мая, по версии v1.</p>
+  </header>
+  <p id="loading" role="status">Для сравнения нужны JavaScript и данные с сайта книги.</p>
+  <div id="lab" hidden>
+    <div class="controls">
+      <label for="caseId">Данные маркетплейса</label>
+      <select id="caseId">
+        <option value="missing">Строка не пришла</option>
+        <option value="zero">0 / 0</option>
+        <option value="one-without-delivery" selected>1 / 0</option>
+        <option value="excess">21 / 20</option>
+        <option value="negative">-1 / 20</option>
+        <option value="boolean">true / 20</option>
+        <option value="fractional">6.0 / 20</option>
+        <option value="valid">6 / 20</option>
+      </select>
+    </div>
+    <p class="muted">Первое число — заказы с возвратом, второе — все доставленные заказы.</p>
+    <div class="pair" aria-live="polite">
+      <section class="panel"><h2>R1 · Сайт</h2><p class="counts">4 / 80</p></section>
+      <section class="panel"><h2>R4 · Маркетплейс</h2><p class="counts" id="r4"></p></section>
+    </div>
+    <section class="unchecked" aria-live="polite">
+      <h2>Если сразу сложить счётчики</h2>
+      <p class="counts" id="unchecked"></p>
+    </section>
+    <p>Можно ли показать этот процент за оба канала? Если нет, какие данные стоит запросить?</p>
+    <button id="check" type="button" aria-controls="result lesson" aria-expanded="false">Проверить счётчики</button>
+    <div role="status">
+      <section id="result" hidden>
+        <h2>После проверки</h2>
+        <p class="counts" id="overall"></p>
+        <code id="status"></code>
+        <code id="error" hidden></code>
+      </section>
+      <p id="lesson" hidden></p>
+    </div>
+    <p class="muted">Для повтора в Python выполните <code>python3 count_check.py</code> в папке примера. Для строки 21 / 20 выполните <code>python3 count_check.py --case excess --json</code>.</p>
+  </div>
+</main>
+</body>
+</html>

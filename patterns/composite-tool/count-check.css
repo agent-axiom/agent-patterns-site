@@ -1,0 +1,19 @@
+.wrap { max-width: 60rem; }
+.lab-header { margin-block: 1.5rem; }
+.controls { font-weight: 600; }
+select { font-weight: 500; cursor: pointer; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-block: .65rem; }
+.panel, .unchecked, #result { margin: 0; padding: .85rem 1rem; border-radius: .65rem; }
+h2 { font-size: 1.05rem; margin-bottom: .2rem; }
+.counts { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 650; font-variant-numeric: tabular-nums; margin: 0; }
+.unchecked { background: var(--accent-soft); margin-bottom: 1rem; }
+#result { background: var(--warn-soft); color: var(--bad); border-inline-start: .3rem solid; margin-top: 1rem; }
+#result[data-status="ok"] { background: var(--accent-soft); color: var(--good); }
+#result code { display: block; margin-top: .35rem; }
+#lesson { max-width: 68ch; }
+#lab > p:last-child { font-size: .94rem; border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1.25rem; }
+@media (max-width: 35rem) {
+  .pair { grid-template-columns: 1fr; gap: .4rem; }
+  .panel { padding: .65rem 1rem; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .6rem; }
+  h2 { font-size: 1rem; }
+}

@@ -1,0 +1,159 @@
+{
+  "missing": {
+    "r4": null,
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 4,
+      "denominator": 80,
+      "value": 5.0
+    },
+    "status": "incomplete_coverage",
+    "error": null,
+    "overall": null
+  },
+  "zero": {
+    "r4": {
+      "returned": 0,
+      "delivered": 0
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 4,
+      "denominator": 80,
+      "value": 5.0
+    },
+    "status": "ok",
+    "error": null,
+    "overall": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 4,
+      "denominator": 80,
+      "value": 5.0
+    }
+  },
+  "one-without-delivery": {
+    "r4": {
+      "returned": 1,
+      "delivered": 0
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 5,
+      "denominator": 80,
+      "value": 6.3
+    },
+    "status": "invalid_counts",
+    "error": {
+      "receipt": "R4",
+      "field": "returned",
+      "reason": "exceeds_delivered"
+    },
+    "overall": null
+  },
+  "excess": {
+    "r4": {
+      "returned": 21,
+      "delivered": 20
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 25,
+      "denominator": 100,
+      "value": 25.0
+    },
+    "status": "invalid_counts",
+    "error": {
+      "receipt": "R4",
+      "field": "returned",
+      "reason": "exceeds_delivered"
+    },
+    "overall": null
+  },
+  "negative": {
+    "r4": {
+      "returned": -1,
+      "delivered": 20
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 3,
+      "denominator": 100,
+      "value": 3.0
+    },
+    "status": "invalid_counts",
+    "error": {
+      "receipt": "R4",
+      "field": "returned",
+      "reason": "negative"
+    },
+    "overall": null
+  },
+  "boolean": {
+    "r4": {
+      "returned": true,
+      "delivered": 20
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 5,
+      "denominator": 100,
+      "value": 5.0
+    },
+    "status": "invalid_counts",
+    "error": {
+      "receipt": "R4",
+      "field": "returned",
+      "reason": "not_integer"
+    },
+    "overall": null
+  },
+  "fractional": {
+    "r4": {
+      "returned": 6.0,
+      "delivered": 20
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 10.0,
+      "denominator": 100,
+      "value": 10.0
+    },
+    "status": "invalid_counts",
+    "error": {
+      "receipt": "R4",
+      "field": "returned",
+      "reason": "not_integer"
+    },
+    "overall": null
+  },
+  "valid": {
+    "r4": {
+      "returned": 6,
+      "delivered": 20
+    },
+    "unchecked": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 10,
+      "denominator": 100,
+      "value": 10.0
+    },
+    "status": "ok",
+    "error": null,
+    "overall": {
+      "channel": "Все каналы",
+      "status": "ok",
+      "numerator": 10,
+      "denominator": 100,
+      "value": 10.0
+    }
+  }
+}

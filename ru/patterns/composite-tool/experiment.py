@@ -25,6 +25,38 @@ def validate_request(period, group_by):
         raise ValueError("Для group_by укажите total или channel")
 
 
+class InvalidCounts(ValueError):
+    def __init__(self, receipt, field, reason):
+        self.detail = {"receipt": receipt, "field": field, "reason": reason}
+        super().__init__(f"{receipt}: {field} — {reason}")
+
+
+def check_counts(row, receipt):
+    # Each returned order belongs to the delivered cohort. Placed orders need not.
+    for field in ("returned", "delivered"):
+        value = row.get(field)
+        if type(value) is not int:  # A JSON boolean is not a count.
+            raise InvalidCounts(receipt, field, "not_integer")
+        if value < 0:
+            raise InvalidCounts(receipt, field, "negative")
+    if row["returned"] > row["delivered"]:
+        raise InvalidCounts(receipt, "returned", "exceeds_delivered")
+
+
+def empty_result(status, period, group_by):
+    return {
+        "status": status,
+        "period": period,
+        "group_by": group_by,
+        "snapshot": None,
+        "version": None,
+        "numerator_key": None,
+        "denominator_key": None,
+        "unit": None,
+        "values": [],
+    }
+
+
 class Tools:
     def __init__(self, data):
         self.data = data
@@ -39,8 +71,9 @@ class Tools:
     def get_counts(self, period, group_by):
         validate_request(period, group_by)
         grouped = {}
-        for row in self.data["rows"]:
+        for index, row in enumerate(self.data["rows"], start=1):
             if row["period"] == period:
+                check_counts(row, row.get("receipt", f"R{index}"))
                 channel = "Все каналы" if group_by == "total" else row["channel"]
                 totals = grouped.setdefault(channel, dict.fromkeys(COUNTS, 0))
                 for key in COUNTS:
@@ -55,7 +88,11 @@ class Tools:
         }
         if name not in methods or not isinstance(args, dict):
             raise ValueError(f"Неизвестный вызов или неверные аргументы: {name}")
-        result = methods[name](**args)
+        try:
+            result = methods[name](**args)
+        except InvalidCounts as error:
+            self.trace.append({"name": name, "args": args, "error": error.detail})
+            raise
         self.trace.append({"name": name, "args": args, "result": result})
         return result
 
@@ -63,19 +100,12 @@ class Tools:
         """Один доступный агенту вызов. Контракт возвращает общий показатель."""
         validate_request(period, group_by)
         if group_by != "total":
-            return {
-                "status": "unsupported_grain",
-                "period": period,
-                "group_by": group_by,
-                "snapshot": None,
-                "version": None,
-                "numerator_key": None,
-                "denominator_key": None,
-                "unit": None,
-                "values": [],
-            }
+            return empty_result("unsupported_grain", period, group_by)
         definition = self.call("get_definition", {"metric": "return_rate"})
-        counts = self.call("get_counts", {"period": period, "group_by": group_by})
+        try:
+            counts = self.call("get_counts", {"period": period, "group_by": group_by})
+        except InvalidCounts as error:
+            return {**empty_result("invalid_counts", period, group_by), "error": error.detail}
         unit = self.call("get_unit", {"unit_id": definition["unit_id"]})
         return calculate(
             counts,
@@ -135,7 +165,11 @@ def replay_agent(data, actions, wrong_denominator=False):
     for index, action in enumerate(actions):
         name, args = action["name"], action["args"]
         if name != "finish":
-            output = tools.call(name, args)
+            try:
+                output = tools.call(name, args)
+            except InvalidCounts as error:
+                result = {**empty_result("invalid_counts", **args), "error": error.detail}
+                break
             observed[name] = (args, output)
             continue
         if index != len(actions) - 1:
@@ -159,13 +193,15 @@ def replay_agent(data, actions, wrong_denominator=False):
             args["numerator"],
             "placed" if wrong_denominator else args["denominator"],
         )
-        return {
-            "result": result,
-            "trace": tools.trace,
-            "external_calls": len(tools.trace),
-            "source_reads": len(tools.trace),
-        }
-    raise ValueError("Агент не завершил расчёт действием finish")
+        break
+    else:
+        raise ValueError("Агент не завершил расчёт действием finish")
+    return {
+        "result": result,
+        "trace": tools.trace,
+        "external_calls": len(tools.trace),
+        "source_reads": len(tools.trace),
+    }
 
 
 def call_composite(data, period, group_by):
@@ -217,6 +253,9 @@ def compare(data, cases, decisions, expected, wrong_denominator):
 
 
 def format_result(result):
+    if result["status"] == "invalid_counts":
+        error = result["error"]
+        return f"invalid_counts: {error['receipt']}, {error['field']} — {error['reason']}"
     if result["status"] == "unsupported_grain":
         return "Разбивка по каналам недоступна."
     if result["status"] == "no_data":
@@ -291,7 +330,10 @@ def main():
             if action["name"] == "get_return_rate":
                 output = tools.get_return_rate(**action["args"])
             else:
-                output = tools.call(action["name"], action["args"])
+                try:
+                    output = tools.call(action["name"], action["args"])
+                except InvalidCounts as error:
+                    output = {"status": "invalid_counts", "error": error.detail}
             print(json.dumps(output, ensure_ascii=False))
             return
         cases = [
