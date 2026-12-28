@@ -1756,7 +1756,7 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 <p>First check whether the event applies to the source entry, name, and version. If it does, verify its ID, the destination name against <code>next</code>, the destination version, and the table ID. Stop if a replacement is incomplete. Discarding it could make an obsolete event appear valid again. In this example the executor needs exactly one matching event to proceed. At the destination, check that the active table's ID matches the ID in the selected event.</p>
 <h2 id="superseded-migration">When a later event supersedes an earlier one</h2>
 <p>In T15 the log returned two matching events. Both apply to C-10 for <code>sales_daily</code> in v1 and point to <code>orders_day</code>, with different destination versions. Suppose the log adds a sequence number, <code>seq</code>, and a <code>supersedes</code> field. The sequence orders the records. The field identifies which event the newer record replaces for this transition.</p>
-<p>In all three cases, M-41 has sequence 10 and points to <code>tbl_742</code> in v2. M-43 has sequence 20 and points to <code>tbl_951</code> in v3. The replacement field varies. In T18 the log also returns the events in reverse order, starting with M-43.</p>
+<p>In all three cases M-41 (<code>seq=10</code>) points to <code>tbl_742</code> in v2 and M-43 (<code>seq=20</code>) to <code>tbl_951</code> in v3. In T18 the log returns the events in reverse order, M-43 first and M-41 second. Compare the <code>seq</code> values. Then check separately which event, if any, M-43 names in <code>supersedes</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1780,11 +1780,11 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 </tbody>
 </table>
 <p><strong>When would you read the destination entry, and what would justify the choice?</strong> Write down whether sequence 20 is enough in each case. Then decide what you can confirm in T17 with two reads.</p>
-<p>Both policies first look for events that apply to C-10 for <code>sales_daily</code> in v1. They compare <code>seq</code> to establish which event came later, regardless of the order of the rows in the response. The <code>latest</code> policy picks the event with the highest sequence number. The <code>supersession</code> policy also checks that this event explicitly replaces the earlier one in the pair.</p>
-<p>Extract the <a href="experiment.zip">example archive</a> and run <a href="superseded_migration.py">superseded_migration.py</a> in its directory. One log read returns both events. Each policy gets three reads by default.</p>
+<p>Both policies check the source entry, name, version and destination name. Then <code>latest</code> picks the event with the highest <code>seq</code>. The <code>supersession</code> policy also checks that it explicitly replaces the other event in the pair.</p>
+<p>Extract the <a href="experiment.zip">example archive</a> and run <a href="superseded_migration.py">superseded_migration.py</a> in its directory. One log read returns both events. Each policy gets three reads by default. Repeat the third command with <code>--reverse</code>. Compare the <code>events</code> lists in <code>trace</code>. Does the decision change?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py
-python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
+python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T18<span class="w"> </span>--json
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T19<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1816,7 +1816,7 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 </tbody>
 </table>
 <p>In T17, M-43 supersedes M-41. The executor can now open <code>orders_day</code> in v3. Entry C-30 confirms <code>tbl_951</code>, as specified by M-43. With two reads, the decision is already made and C-30 is still unread. In the JSON output for <code>supersession</code>, the log step has <code>selected: "M-43"</code>, and <code>pending</code> gives the destination. The <code>target</code> field is still empty.</p>
-<p>In T18 the two records still disagree about the same transition. M-43 has no replacement field. In T19 a reference to M-42 does not supersede M-41. In both cases the policy stops at the journal with reason <code>ambiguous</code> and leaves one read unused.</p>
+<p>In T18, <code>--reverse</code> puts M-41 first. M-43 still came later (20 &gt; 10), but it has no <code>supersedes</code> field. The events now arrive in the same order as in T17. Compare M-43 in the two cases. Only in T17 does it explicitly replace M-41. In T19 it names M-42 instead. In both T18 and T19, <code>supersession</code> stops after two reads with reason <code>ambiguous</code>.</p>
 <p>Picking by sequence finds an active entry in v3 in all three cases. The example labels it a <code>candidate</code>. Updating the report link requires a reason to follow M-43. The second policy checks for that reason.</p>
 </details>
 <p>If the events conflict, I'd give the analyst both IDs and ask for a record that resolves the conflict for this source entry. If the journal returns events in pages, check that you have enough of the history to establish supersession. This example compares a complete pair and verifies the destination entry separately.</p>

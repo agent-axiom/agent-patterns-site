@@ -42,12 +42,14 @@ def choose_pair(events, policy):
     return None
 
 
-def compare(case_id=None, budget=3, *, variant="original"):
+def compare(case_id=None, budget=3, *, variant="original", reverse=False):
     if variant != "original" and case_id != "T17":
         raise ValueError("Changing M-43 requires T17")
     results = []
     for case in [case_id] if case_id is not None else CASES:
         fixture = deepcopy(CASES[case])
+        if reverse:
+            fixture["journal"]["sales_daily"].reverse()
         if variant != "original":
             replacement = next(r for r in fixture["journal"]["sales_daily"] if r["id"] == "M-43")
             change_replacement(replacement, variant)
@@ -80,11 +82,13 @@ def main():
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--event", choices=VARIANTS, default="original", help="Change M-43 in T17")
     parser.add_argument("--budget", type=int, choices=range(1, 10), default=3)
+    parser.add_argument("--reverse", action="store_true",
+                        help="reverse journal delivery order without changing seq or supersedes")
     parser.add_argument("--json", action="store_true", help="include raw events and selected IDs")
     args = parser.parse_args()
     if args.event != "original" and args.case != "T17":
         parser.error("Use --case T17 to change M-43")
-    result = compare(args.case, args.budget, variant=args.event)
+    result = compare(args.case, args.budget, variant=args.event, reverse=args.reverse)
     if args.json:
         print(json.dumps(result, indent=2))
         return
