@@ -103,16 +103,20 @@ class DelegatedSession(TimedSession):
         return status
 
 
-def run(data, case, policy, first=False):
+def run(data, case, policy, first=False, *, delayed_first=False):
+    if delayed_first and case != "B28":
+        raise ValueError("delayed_first requires B28")
     session = DelegatedSession(data["booking"], policy, CASES[case])
     target = data["events"]["offer15"]["date"]
     session.at(0, "Q6", dict(kind="offer", id="Q6", date=target))
     # Actor comes from the authenticated session, not the message text.
     click = dict(kind="confirm", actor="C-42", id="M10", proposal="Q6", date=target)
-    session.at(120, "M10", click)
-    initial = session.report()["approval"]
+    # With delayed delivery the service has no record of the 10:02 click.
+    if not delayed_first:
+        session.at(120, "M10", click)
+        initial = session.report()["approval"]
     history = [{"at": 0, "grant": asdict(session.grant) if session.grant else None}]
-    if not first:
+    if not first or delayed_first:
         if case in ("B27", "B28", "B29"):
             session.grant = None
             history.append({"at": 180, "grant": None})
@@ -120,6 +124,9 @@ def run(data, case, policy, first=False):
             session.grant = replace(G1, id="G2")
             history.append({"at": 210, "grant": asdict(session.grant)})
             session.at(220, "M10", click)
+            if delayed_first:
+                initial = session.report()["approval"]
+    if not first:
         if case == "B29":
             session.at(230, "M11", dict(click, id="M11"))
         session.at(240, "apply", {"kind": "apply"})
@@ -160,20 +167,35 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument(
-        "--first", action="store_true", help="Stop just after the click"
+        "--first", action="store_true", help="Stop after the first registration of M10"
+    )
+    parser.add_argument(
+        "--delayed-first", action="store_true",
+        help="B28 only: first process M10 at 10:03:40, after G2 is issued",
     )
     parser.add_argument("--lang", choices=("ru", "en"), default="en")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
+    if args.delayed_first and args.case != "B28":
+        parser.error("--delayed-first requires --case B28")
     data = json.loads(DEFAULT_DATA.read_text(encoding="utf-8"))
     results = {
-        case: {p: run(data, case, p, args.first) for p in POLICIES}
+        case: {
+            p: run(data, case, p, args.first, delayed_first=args.delayed_first)
+            for p in POLICIES
+        }
         for case in CASES
         if not args.case or case == args.case
     }
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
+        if args.delayed_first:
+            print(
+                "M10: нажатие в 10:02, первая обработка в 10:03:40"
+                if args.lang == "ru"
+                else "M10: clicked at 10:02, first processed at 10:03:40"
+            )
         display(results, args.lang == "ru")
 
 

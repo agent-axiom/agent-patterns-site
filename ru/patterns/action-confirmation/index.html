@@ -2090,8 +2090,10 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>В <code>checked</code> нажатие принято (<code>at_click.basis</code> равно G1). Через минуту в <code>registry</code> уже нет разрешения. При записи исполнитель возвращает <code>authority_changed</code>. Журнал <code>writes</code> пуст.</p>
 <h3 id="_12">А если Анна передумала ещё раз?</h3>
-<p>В 10:03:30 Анна выдаёт G2 на тех же условиях. В 10:03:40 приходит копия M10 (B28). Что изменится, если в 10:03:50 Борис нажмёт кнопку заново (M11 в B29)?</p>
+<p><span id="b28"></span></p>
+<p>В 10:03:30 Анна выдаёт G2 на тех же условиях. В 10:03:40 сервис получает M10. Борис нажал кнопку один раз, в 10:02. Что запишет <code>checked</code>, если сервис уже принял M10 при G1? А если видит его впервые? Сравните с B29, где в 10:03:50 Борис нажимает кнопку ещё раз (M11).</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--delayed-first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2116,13 +2118,21 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <td>12-е, M10 относится к G1</td>
 </tr>
 <tr>
+<td>B28. Первая обработка M10 при G2</td>
+<td>15-е по M10</td>
+<td>15-е по M10 и G2, ошибка</td>
+</tr>
+<tr>
 <td>B29. Борис нажал кнопку заново</td>
 <td>15-е по M11</td>
 <td>15-е по M11 и G2</td>
 </tr>
 </tbody>
 </table>
-<p>Копия M10 даёт <code>duplicate</code>. G2 действует только для новых решений. В B29 карточка всё та же, но в журнале уже <code>Q6 · M11 · C-42 · G2</code>.</p>
+<p>В B28 сервис принял M10 при G1. Копия даёт <code>duplicate</code>, а при записи G2 не совпадает с G1. Итог — <code>authority_changed</code>, бронь остаётся на 12 октября.</p>
+<p>С <code>--delayed-first</code> сервис впервые видит M10 при G2 и ошибочно переносит бронь на 15 октября. Добавьте <code>--json</code> и сравните <code>at_click.confirmed_at</code> в двух запусках. Значения 120 и 220 показывают время регистрации в секундах с 10:00. В обоих случаях Борис нажал кнопку в 10:02.</p>
+<p><code>--first</code> останавливает опыт сразу после первой регистрации M10. Момент регистрации меняет <code>--delayed-first</code>.</p>
+<p>Только в B29 есть новое решение при G2 — <code>Q6 · M11 · C-42 · G2</code>.</p>
 </details>
 <p>Вот как <code>DelegatedSession.apply</code> проверяет основание перед записью, когда карточка открыта и подтверждение уже получено.</p>
 <div class="highlight"><pre><span></span><code><span class="n">actor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">]</span>
@@ -2132,7 +2142,7 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
     <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="s2">"authority_changed"</span>
 </code></pre></div>
-<p>Одно условие <code>current is None</code> остановит B27, но пропустит B28. У каждого разрешения свой номер. Сервису нужно сверять его при записи вместе с версией брони. Иначе отзыв между проверкой и переносом останется незамеченным.</p>
+<p>Проверка <code>current is None</code> остановит B27, но пропустит B28. Код сравнивает номера разрешений, однако узнаёт исходный номер лишь при первой обработке M10. До постановки события в очередь свяжите его с удостоверенной личностью, номером разрешения, версией и условиями предложения. При записи повторно проверьте полномочия, условия и версию брони. Если исходную связь установить нельзя, запросите новое подтверждение.</p>
 <h2 id="confirmation-exercise">Упражнение. Шесть попыток перенести одну бронь</h2>
 <p>«На какую дату мне покупать билет?» У Анны BR-204 на 12 октября, версия 7. На 15-е есть место. Анна разрешила Борису перенести бронь с доплатой до 800 ₽ (G6). После каждой попытки запишите действие и дату в календаре.</p>
 <table>

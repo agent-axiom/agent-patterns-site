@@ -2120,8 +2120,10 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 </code></pre></div>
 <p>In <code>checked</code> the click succeeds (<code>at_click.basis</code> is G1). A minute later <code>registry</code> shows no grant. At execution the result is <code>authority_changed</code>. The <code>writes</code> log is empty.</p>
 <h3 id="what-if-anna-changes-her-mind-again">What if Anna changes her mind again?</h3>
-<p>Anna issues G2 on the same terms at 10:03:30. A copy of M10 arrives at 10:03:40 (B28). What changes if Boris clicks again at 10:03:50 (M11 in B29)?</p>
+<p><span id="b28"></span></p>
+<p>At 10:03:30 Anna issues G2 on the same terms. At 10:03:40 the service receives M10. Boris clicked just once, at 10:02. What will <code>checked</code> write if the service already registered M10 under G1? What if this is the first time it sees M10? Compare B29, where Boris clicks again at 10:03:50 (M11).</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28
+python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--delayed-first
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29
 </code></pre></div>
 <details>
@@ -2146,13 +2148,21 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <td>Oct 12, M10 refers to G1</td>
 </tr>
 <tr>
+<td>B28. M10 first processed under G2</td>
+<td>Oct 15 on M10</td>
+<td>Oct 15 on M10 and G2, in error</td>
+</tr>
+<tr>
 <td>B29. Boris clicks again</td>
 <td>Oct 15 on M11</td>
 <td>Oct 15 on M11 and G2</td>
 </tr>
 </tbody>
 </table>
-<p>The copy of M10 yields <code>duplicate</code>. G2 covers new decisions only. In B29 the card stays the same, but the log now reads <code>Q6 · M11 · C-42 · G2</code>.</p>
+<p>In B28 the service registered M10 under G1. The copy yields <code>duplicate</code>. At execution G2 differs from G1, so <code>authority_changed</code> leaves the booking on October 12.</p>
+<p>With <code>--delayed-first</code> the service first sees M10 under G2 and incorrectly moves the booking to October 15. Add <code>--json</code> and compare <code>at_click.confirmed_at</code> across runs. The values 120 and 220 measure seconds from 10:00 to registration. In both runs Boris clicked at 10:02.</p>
+<p><code>--first</code> stops the run immediately after the first registration of M10. <code>--delayed-first</code> changes when registration occurs.</p>
+<p>Only B29 has a fresh decision under G2 — <code>Q6 · M11 · C-42 · G2</code>.</p>
 </details>
 <p>Here is how <code>DelegatedSession.apply</code> checks the basis for an open, confirmed offer just before the write.</p>
 <div class="highlight"><pre><span></span><code><span class="n">actor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">]</span>
@@ -2162,7 +2172,7 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
     <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="s2">"authority_changed"</span>
 </code></pre></div>
-<p>Checking only <code>current is None</code> stops B27 but lets B28 through. Each grant has a distinct ID. Check it alongside the booking version at the write to catch revocation after an earlier check.</p>
+<p>Checking only <code>current is None</code> stops B27 but lets B28 through. The code compares grant IDs, yet it learns the original ID only when it first processes M10. Before queuing the event, bind it to the authenticated user, the grant ID, the offer version and its terms. At the write, recheck authority, terms and booking version. If you cannot establish the original binding, ask for fresh confirmation.</p>
 <h2 id="confirmation-exercise">Exercise. Six attempts to move one booking</h2>
 <p>“Which date should I buy my ticket for?” Anna holds BR-204 for October 12, version 7. October 15 is available. Anna authorized Boris to move the booking for up to ₽800 (G6). Record the action and date after each attempt.</p>
 <table>
