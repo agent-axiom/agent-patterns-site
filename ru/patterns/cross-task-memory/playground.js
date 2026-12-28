@@ -44,6 +44,17 @@ function resolveOrder(data, probe) {
   return {order, client:clients[0]};
 }
 
+export async function loadScenarios() {
+  const backdated = new URLSearchParams(location.search).get('example') === 'backdated';
+  const response = await fetch(backdated ? 'backdated.json' : 'data.json');
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  if (backdated) {
+    get('miswrite').closest('label').hidden = true;
+    get('back').href = './#backdated';
+  }
+  return response.json();
+}
+
 export function bindScenarios(data, render) {
   const chooser = get('caseId');
   function select(probe, key) {
@@ -97,7 +108,7 @@ export function bindScenarios(data, render) {
   chooser.value = '';
   openSource();
   if (!chooser.value) {
-    chooser.value = 'P5';
+    chooser.value = data.probes.some(p => p.id === 'B2') ? 'B2' : 'P5';
     refresh();
   }
   get('loading').hidden = true;

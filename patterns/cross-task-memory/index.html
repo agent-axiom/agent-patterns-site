@@ -1779,10 +1779,53 @@
 <p>The <a href="data.json">sample data</a> already specify the customer, format, scope, order number for exceptions and both dates. We keep the original wording to check the annotations.</p>
 <p><strong>Whose order is it?</strong> Order numbers are unique only within a company. In this exercise each question includes a <code>client</code> field that identifies the operator’s active account. In an application, get the account from an authenticated session and check access to the order separately. An order number in a message cannot identify the owner on its own.</p>
 <h2 id="_2">Two ways to retrieve a preference</h2>
-<p><strong>Latest mention.</strong> Take this customer’s confirmations that had arrived by the time of the question. Return the latest along with the quote. This rule is enough for a customer who always specifies one format for all future orders, effective immediately.</p>
-<p><strong>Scoped memory.</strong> Start with the same confirmations. Set aside changes that had not taken effect on the order date. Look for an applicable request for that order number. Use it if there is one. Otherwise, use the standing preference with the latest effective date. If effective dates match, use the later confirmation. In this corpus, all four messages arrived on different days. If no record applies, leave the format unknown.</p>
-<p>Both methods give <strong>PDF under S4</strong> for N-119. For N-123 (P5) the first picks S4 again. The second skips it because the order number differs and chooses <strong>XLSX under S2</strong>. The April rule superseded the March rule.</p>
-<p><strong>P6</strong> makes the difference particularly clear. N-119 and N-120 are scheduled for the same day and customer. If we store the exception as “PDF through May 6,” it also catches the second order. Here the order number is a more precise boundary than a date.</p>
+<p><strong>Latest mention.</strong> Take the customer’s most recent confirmation available when you answer. This works if every rule applies to all orders, takes effect immediately and the order date is on or after the latest confirmation date.</p>
+<p><strong>Scoped memory.</strong> Keep only known rules in force on the order date. Give priority to a request for this order number. Otherwise choose the standing preference with the latest effective date. Break ties by the date of confirmation. If no rule applies, leave the format unknown.</p>
+<p><span id="backdated"></span><strong>Reopening an older order.</strong> This separate example has no one-off exceptions. On April 1 Vega asked for XLSX for all orders (V1). On May 1 the customer switched to PDF (V2). Both requests took effect immediately. On May 5 you reopen an April 10 order. Which format and source would you choose? What changes for a May 1 order?</p>
+<p><a href="playground.html?example=backdated">Compare all three cases in the browser</a> or extract the <a href="experiment.zip">chapter archive</a> and run this command in its directory. The example uses a <a href="backdated.json">separate dataset</a>.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>backdated.json
+</code></pre></div>
+<details>
+<summary>Check the format and the source</summary>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Order date</th>
+<th>Review date</th>
+<th>Latest mention</th>
+<th>On the order date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>April 10</td>
+<td>April 10</td>
+<td>XLSX · V1</td>
+<td>XLSX · V1</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>April 10</td>
+<td>May 5</td>
+<td>PDF · V2</td>
+<td>XLSX · V1</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>May 1</td>
+<td>May 5</td>
+<td>PDF · V2</td>
+<td>PDF · V2</td>
+</tr>
+</tbody>
+</table>
+<p>Only the review date changes between B1 and B2. By May the assistant can see V2, but V1 still governs the April order. Append <code>--case B2 --json</code> to the command. In <code>scoped.trace</code>, V2 has status <code>future_start</code>. Compare B2 and B3. Both rules are visible on May 5. The May 1 order falls on the first day V2 applies.</p>
+<p>This establishes the required format. To identify the file actually sent, check the dispatch log.</p>
+</details>
+<p>For Sever’s N-119 both methods give <strong>PDF under S4</strong>. For N-123 (P5) the first picks S4 again and the second chooses <strong>XLSX under S2</strong>.</p>
+<p>In <strong>P6</strong>, N-119 and N-120 fall on the same day. Saving “PDF through May 6” would affect both orders. Tie the exception to N-119.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/cross-task-memory.svg"><img alt="General rule S2 sets XLSX from April 1. One-off request S4 changes N-119 to PDF. N-120 on the same day continues to use XLSX under S2." src="../../assets/figures/cross-task-memory.svg" /></a></p>

@@ -1,0 +1,38 @@
+{
+  "clients": [{"id": "vega", "name": "Вега", "name_en": "Vega"}],
+  "orders": [
+    {"id": "V-410", "client": "vega", "date": "2026-04-10"},
+    {"id": "V-501", "client": "vega", "date": "2026-05-01"}
+  ],
+  "events": [
+    {
+      "id": "V1", "client": "vega", "scope": "default", "order": null,
+      "recorded_at": "2026-04-01", "valid_from": "2026-04-01", "format": "XLSX",
+      "text": "С 1 апреля для всех заказов нужен комплектовочный лист в XLSX.",
+      "text_en": "Starting April 1, use XLSX for the picking list on all orders."
+    },
+    {
+      "id": "V2", "client": "vega", "scope": "default", "order": null,
+      "recorded_at": "2026-05-01", "valid_from": "2026-05-01", "format": "PDF",
+      "text": "С 1 мая для всех заказов нужен комплектовочный лист в PDF.",
+      "text_en": "Starting May 1, use PDF for the picking list on all orders."
+    }
+  ],
+  "probes": [
+    {
+      "id": "B1", "client": "vega", "order": "V-410", "as_of": "2026-04-10",
+      "title": "10 апреля открываем заказ на 10 апреля", "title_en": "April 10 order viewed on April 10",
+      "expected": {"format": "XLSX", "source": "V1"}
+    },
+    {
+      "id": "B2", "client": "vega", "order": "V-410", "as_of": "2026-05-05",
+      "title": "5 мая открываем тот же заказ", "title_en": "Same April order viewed on May 5",
+      "expected": {"format": "XLSX", "source": "V1"}
+    },
+    {
+      "id": "B3", "client": "vega", "order": "V-501", "as_of": "2026-05-05",
+      "title": "5 мая открываем заказ на 1 мая", "title_en": "May 1 order viewed on May 5",
+      "expected": {"format": "PDF", "source": "V2"}
+    }
+  ]
+}

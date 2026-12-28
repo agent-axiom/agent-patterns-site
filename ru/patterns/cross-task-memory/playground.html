@@ -79,7 +79,7 @@
   </div>
 </main>
 <script type="module">
-import {bindScenarios, ordering} from "./playground.js";
+import {bindScenarios, ordering, loadScenarios} from "./playground.js";
 
 const get = id => document.getElementById(id);
 function element(tag, value, cls) {
@@ -179,9 +179,7 @@ function showSources(probe, events, records) {
   get('count').textContent='('+events.length+')';
 }
 async function start() {
-  const response=await fetch('data.json');
-  if (!response.ok) throw Error('HTTP '+response.status);
-  const data=await response.json();
+  const data=await loadScenarios();
   const chooser=get('caseId');
   for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+probe.title,probe.id));
   bindScenarios(data, (probe,order,client,originals) => {

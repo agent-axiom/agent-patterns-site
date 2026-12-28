@@ -79,7 +79,7 @@
   </div>
 </main>
 <script type="module">
-import {bindScenarios, ordering} from "./playground.js";
+import {bindScenarios, ordering, loadScenarios} from "./playground.js";
 
 const scenarioTitles = {"P1": "March order before the change", "P2": "Change announced but not in force", "P3": "First order after the change", "P4": "Field crew order", "P5": "Next order after the exception", "P6": "Another order on the same day", "P7": "April order viewed in May", "P8": "Order for customer Yug", "P9": "Customer has not chosen a format", "P10": "Prediction before the new format is announced"};
 const get = id => document.getElementById(id);
@@ -171,7 +171,7 @@ function showSources(probe, events, records) {
   for(const [i,e] of events.entries()) {
     const record=records[i], row=element('article');
     row.id=probe.id+'-'+e.id; row.tabIndex=-1;
-    row.append(element('strong',e.id+' · '+e.format,'source-id'),element('blockquote',e.text));
+    row.append(element('strong',e.id+' · '+e.format,'source-id'),element('blockquote',e.text_en ?? e.text));
     row.append(element('p','Received '+date(e.recorded_at)+'. Effective from '+date(e.valid_from)+'. Stored as '+scope(record)+'.','meta'));
     if (record.scope !== e.scope) row.append(element('p','The order number was lost on write: '+e.order+'. The original request is shown above.','problem'));
     box.append(row);
@@ -180,11 +180,9 @@ function showSources(probe, events, records) {
   get('count').textContent='('+events.length+')';
 }
 async function start() {
-  const response=await fetch('data.json');
-  if (!response.ok) throw Error('HTTP '+response.status);
-  const data=await response.json();
+  const data=await loadScenarios();
   const chooser=get('caseId');
-  for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+(scenarioTitles[probe.id] ?? probe.title),probe.id));
+  for(const probe of data.probes) chooser.add(new Option(probe.id+' · '+(probe.title_en ?? scenarioTitles[probe.id] ?? probe.title),probe.id));
   bindScenarios(data, (probe,order,client,originals) => {
     const records=remembered(originals,get('miswrite').checked);
     const facts=get('facts');
