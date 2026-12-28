@@ -1954,7 +1954,7 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 <p>Initial errors equal fixed plus missed, and final errors equal missed plus introduced. The program checks both identities. The explanation's label applies to the recorded text. Revised wording needs a fresh assessment. A synonym alone does not count as an error.</p>
 <h2 id="_5">Run and inspect the results</h2>
 <p>Unpack the <a href="experiment.zip">chapter archive</a>. Replays run in that folder with Python 3.10+ and its standard library, offline without keys.</p>
-<p>Run <a href="experiment.py">the comparison</a> with <code>python3 experiment.py</code>. Add <code>--json</code> for details or <code>--check</code> to test calculations and parsing. Later, <code>--case</code> selects a case and <code>--dataset</code> selects your copy of the data.</p>
+<p>Run <a href="experiment.py">the comparison</a> with <code>python3 experiment.py</code>. Use <code>--json</code> for details or <code>--check</code> to test calculations and parsing. In the next experiments, <code>check_explanation.py</code> and <code>compare_revisions.py</code> accept <code>--case</code> to select a case and <code>--dataset</code> to specify a data file.</p>
 <p>In A–F, two drafts started out correct. Recalculation brought the count to five. In D, recalculation left the packaging claim untouched. The editor explained that the figures could not establish a cause. See the <a href="#recalculation-results">comparison across all three sets</a> for the error counts.</p>
 <p>On December 3, 2026, Codex received <a href="codex-prompt.txt">all six drafts in one message</a> without manuscript context, tools or annotations. Its <a href="codex-response.json">single reply</a> fixed all seven errors. In F the editor correctly explained that both counts doubled. The record omits the model version and settings. Six cases cannot establish reliability on new drafts.</p>
 <h2 id="_6">Can checking make an answer worse?</h2>
@@ -2413,7 +2413,7 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py
 python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span class="w"> </span>R4<span class="w"> </span>--general<span class="w"> </span>R1<span class="w"> </span>--specific<span class="w"> </span>R3
 </code></pre></div>
-<p>All three policies start with the same R4 edit. Stop or allow exactly one retry. Both retries include the same draft, sources and first edit. Only the feedback changes. You choose how the editor responds. The program checks your selections from <a href="revision_cases.json">the authored R1–R5 cases</a> again. It makes no model calls.</p>
+<p>In R4 you can stop or retry once. The draft, sources and first edit stay the same. Only the feedback changes. For <code>--general</code> and <code>--specific</code>, choose only <code>R4</code>, <code>R1</code> or <code>R3</code> from <a href="revision_cases.json">the R1–R5 set</a>. With <code>--general R2 --specific R5</code>, the program exits with code 2. Use <code>--replies pair.json</code> for your own replies. The program makes no model calls.</p>
 <details>
 <summary>Check your decision and change the replies</summary>
 <p>Stopping leaves the edit rejected. Hold the original draft too. It still blames the supplier.</p>
