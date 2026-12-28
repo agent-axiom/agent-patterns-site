@@ -35,7 +35,8 @@ def replay(case, history, complete):
 
         state, method = update(state, event, head, read, items, history)
         answers = resolve(state, items)
-        # Only the grader has free access to the entire current snapshot.
+        # The grader reads the full snapshot for free, using the same
+        # one-instruction parser. See two_commands.py for independent labels.
         if answers != reference(snapshot, items) or state["cursor"] != head:
             raise ValueError(f"Stale decision, source or cursor at step {head}")
         sizes.append(measure(state)["json_bytes"])

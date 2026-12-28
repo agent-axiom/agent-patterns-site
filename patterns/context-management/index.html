@@ -1078,6 +1078,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise. What should you save for the next edit?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does a check against the full conversation tell you?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1692,6 +1709,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise. What should you save for the next edit?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#two-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does a check against the full conversation tell you?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1801,7 +1835,7 @@
 </tr>
 </tbody>
 </table>
-<p>In the compact versions, each slot holds one entry beyond the general decision. These entries may have different lengths. The program can see the full history while assembling each representation. Then the same reader gets only the prepared context. It recognizes several explicit customer formulations and uses the latest visible instruction for each item. With no item-specific instruction, it uses the general rule. The reference answer was written by hand from the full conversation and is only used after the reader produces an answer. <a href="data.json">Conversations and reference answers</a> · <a href="experiment.py">Context assembly and reader code</a></p>
+<p>In the compact versions each slot holds one entry beyond the general decision. Entries can vary in length. The program can see the full history during assembly. The same reader then gets only the prepared text. It recognizes at most one instruction per customer message. For each item it follows the latest visible instruction for that item, falling back to the general decision. In this experiment we check the answer against manual labels for the full conversation. <a href="data.json">Conversations and reference answers</a> · <a href="experiment.py">Context assembly and reader code</a></p>
 <h2 id="_2">Where the cable exception disappeared</h2>
 <p>The original C2 conversation has 31 messages. Open <strong>Initial context</strong> for the summary. There are exactly two lines. Both are accurate. The original fixture text reads as follows.</p>
 <div class="highlight"><pre><span></span><code>[M02] клиент: Общее решение — заменить все позиции.
@@ -2523,7 +2557,7 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
 <p>Keeping decision history lets us keep the dispatch sheet short. To save those reads, we must also maintain entries that the picker can’t currently see.</p>
 <h2 id="context-exercise">Exercise. What should you save for the next edit?</h2>
 <p>Order C12 contains a pump (Н-11) and a filter (Ф-24). The assistant saves the order state so the next shift can pick up where the previous one left off. Each order gets <strong>192 bytes</strong>. After each edit, the new record replaces the old one. Pick one storage policy for the whole order. Which one stays within the limit and requires the fewest rereads?</p>
-<p>The conversation has eight messages. The table translates all the customer’s instructions and one message the customer will soon edit. All eight messages start at version 1.</p>
+<p>All eight messages start at version 1. Each contains at most one instruction. The table translates every customer instruction and one message the customer will soon edit.</p>
 <table>
 <thead>
 <tr>
@@ -2616,6 +2650,16 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span c
 </details>
 <p>The peak record sizes differ by 34 bytes. Why was a five-byte increase enough? The <code>last</code> policy used at most 163 of the original 192 bytes. We already had 29 bytes to spare.</p>
 <p>In C12, raising the limit saved seven reads. Recovering a single event saved just as many. To decide where to start in your system, look at what triggers rereads more often in your orders. Is the assistant trying to find a previous instruction or trying to identify which message changed?</p>
+<h3 id="two-commands">What does a check against the full conversation tell you?</h3>
+<p>Suppose the first edit of M04 reads “Keep the original Ф-24. Replace Н-11.” All other messages and the order of edits stay the same.</p>
+<p>Make a dispatch sheet after each of the three edits. For both the pump and the filter, record the action and the message version you would cite. At which step could an action-only check miss a mistake?</p>
+<p>Run <code>python3 two_commands.py</code> in the example directory. <a href="two_commands.py">The program</a> adds the second instruction to a copy of the order. Compare the original and modified runs. Add <code>--json</code> to see both items at every step.</p>
+<details>
+<summary>Check both items against the manual labels</summary>
+<p>Two instructions in M04. Both policies match the manual labels in the original C12. With the second instruction added, the filter still needs replacing at step one based on M06@1. Once the instruction in M06 disappears, keep the filter based on M04@2. Both policies get the filter right.</p>
+<p>The pump needs replacing based on M04@2 at all three steps. At the first two steps, <code>last</code> and <code>history</code> keep the pump based on M03@1. After the gap in the log, both reread the whole conversation and replace the pump based on M03@2. The action is now correct, but the citation is stale. M04 comes after M03 in the conversation.</p>
+<p>Why did the check in <code>exercise.py</code> pass? Both the memory update and the full read use <code>decision</code>, which recognized only the first instruction in M04. Agreement shows that memory preserved what the parser extracted. To check the parser itself, we independently labelled the actions and sources for both items in <code>two_commands.py</code>.</p>
+</details>
 <p>What do we do with an exception once the order closes and another begins? The next chapter follows two requests. One changes future orders and the other applies only to a team working off site. <a href="../cross-task-memory/">Chapter 12. Memory across tasks</a></p>
 
 
