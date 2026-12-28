@@ -1662,7 +1662,7 @@ date 2027-03-22 → qty 7 → save
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/sketch-registry-stamp.svg"><img alt="Помощник изменил количество на семь, сохранил заказ, затем перенёс дату на 22 марта. В черновике дата изменилась, а в записанной строке осталось 18 марта. Именно сохранённая строка попадёт на склад." src="../../assets/figures/sketch-registry-stamp.svg" /></a></p>
 </div>
-<figcaption>В поручении O1 клиент ждёт заказ 22 марта. Ранний вызов <code>save</code> оставил на складском экземпляре 18 марта. <span class="diagram-files"><a href="../../assets/figures/sketch-registry-stamp.svg">Увеличить рисунок</a> · <a download="sketch-registry-stamp.excalidraw" href="../../assets/figures/sketch-registry-stamp.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
+<figcaption>В поручении O1 клиент просит отгрузить заказ 22 марта. Ранний вызов <code>save</code> сохранил в реестре 18 марта. Последующая правка изменила дату только в черновике. <span class="diagram-files"><a href="../../assets/figures/sketch-registry-stamp.svg">Увеличить рисунок</a> · <a download="sketch-registry-stamp.excalidraw" href="../../assets/figures/sketch-registry-stamp.excalidraw">Скачать исходник Excalidraw</a></span></figcaption>
 </figure>
 <h2 id="_2">Испытаем саму проверку</h2>
 <p>До получения ответов модели мы составили восемь контрольных примеров и указали для каждого, должен ли заказ пройти приёмку. Это позволяет обнаружить ошибку даже в проверяющем, который соглашается со всеми удачными демонстрациями.</p>
