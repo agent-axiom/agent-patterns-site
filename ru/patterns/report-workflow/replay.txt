@@ -1,0 +1,35 @@
+Глава 18. Проверка сохранённого опыта / Chapter 18. Replaying the recorded experiment
+
+python3 test_provenance.py
+
+Запустите команду в распакованной папке до изменения файлов. Нужен только Python 3.
+Run in the extracted folder before editing any files. Only Python 3 is required.
+
+SHA-256
+ce0f9603123805f2c72e3323e3a670c490517264731afc80c93b2df065ea1e80  experiment_capture.py
+2e8f7f467647882aa1373263d469d1e10069af3d0a46657df9dbf5b7da1bbca7  experiment.py
+d2ac2e035ec253eb25f38cbdcac047ab7bb56c2c581db8312b9d4c8b7abb79e5  permissions.json
+
+В provenance.json сохранены условия сбора ответов 5 декабря 2026 года.
+Запись experiment.py в series.test.before относится к experiment_capture.py
+(8e670d4). Эта копия нужна только для сравнения. Для упражнений используйте
+experiment.py. В 853efac тарифы перенесены в Meter.prices без изменения цен.
+С 1a7d3b6 программа сверяет разрешение на частичный отчёт с permissions.json.
+
+На сохранённых ответах совпадают выбор стратегии и полные результаты
+для dev и test, 12 конфигураций и бюджетов 0–9 (240 сравнений).
+Отдельно проверяется изменённый T3. Когда доступен только маркетплейс,
+старая программа регистрирует отчёт, новая останавливается. Разрешение
+клиента распространяется только на отчёт по сайту. Новых вызовов моделей нет.
+
+provenance.json records the conditions of the December 5, 2026 capture.
+The experiment.py entry in series.test.before refers to experiment_capture.py
+(8e670d4). Keep that copy for comparison only. Use experiment.py for exercises.
+Revision 853efac moved rates to Meter.prices without changing prices.
+Since 1a7d3b6 the program checks partial report permissions against permissions.json.
+
+Policy selection and full results match on the saved replies for dev and test,
+12 configurations and budgets 0–9 (240 comparisons). A separate test changes T3.
+When only the marketplace is available, the old program registers a report.
+The current one stops because the customer allowed a site-only partial report.
+The tests make no new model calls.
