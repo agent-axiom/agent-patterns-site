@@ -616,6 +616,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the example actually runs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who reads the data again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#record-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to record a new run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1215,6 +1243,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the example actually runs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who reads the data again?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#record-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to record a new run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1423,7 +1479,7 @@
 <span class="c1"># ['get_definition', 'get_counts', 'get_unit']</span>
 </code></pre></div>
 <p>The function returns more than the finished <code>10%</code>. The caller gets the period, cutoff date, definition version, unit, selected fields, and source counts. Those details let them recalculate the answer or investigate why two reports for the same month contain different numbers. <a href="experiment.py">Implementation of both paths</a></p>
-<p><strong>One external call still involves three reads.</strong> In the second branch, the program calls <code>get_return_rate</code> once with the period and grouping chosen by the agent. Internally, the function still reads the definition, the log, and the unit catalog. Here the sources are in-memory data structures. Call counts don't tell us how much faster a report backed by a real database would be. The design changes who is responsible for moving between sources and selecting the denominator.</p>
+<p><strong>One external call still involves three reads.</strong> For M1, the agent calls three tools. For comparison, the program calls <code>get_return_rate</code> once with the same period and grouping. The function reads the definition, the log, and the unit catalog and selects the denominator. In the JSON output, <code>source_reads</code> shows three reads for each path. These counts alone cannot predict the speedup with a real database.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/composite-tool.svg"><img alt="For M1, the agent makes three calls to read the definition, counts, and unit. In the other version, the agent calls get_return_rate once. The function performs the same three reads and takes the denominator from the definition. Both paths give 10 percent." src="../../assets/figures/composite-tool.svg" /></a></p>
@@ -1472,7 +1528,15 @@
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--wrong-denominator
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--json
 </code></pre></div>
-<p>You can separate evaluation of the calculation from evaluation of the model itself. With a local Ollama instance running, substitute the name of an installed model for <code>MODEL_NAME</code>. The script sends it requests, passes along the results of selected tools, and saves a new recording. Each request starts a new conversation. The record lets you see whether the model chose a different month, grouping, or denominator. <a href="live.py">Script for new runs</a> · <a href="https://docs.ollama.com/api/chat">Ollama's local API</a></p>
+<h3 id="read-accounting">Who reads the data again?</h3>
+<p>Run the <a href="read_counts.py">M1 check</a> from the chapter archive. It feeds recorded actions to <code>live.py</code> in place of model replies. You can run it without Ollama.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>read_counts.py
+</code></pre></div>
+<p>Look at the first two rows of output. The <code>agent</code> row shows three reads the agent requested. On receiving <code>finish</code>, the program calls <code>replay_agent</code> to check the recording. It reads the definition, counts, and unit again. The <code>replay_agent</code> row shows these three reads. The <code>finish</code> action itself reads no source.</p>
+<p>Collecting and checking the M1 recording therefore takes six reads of in-memory data. The second part of the output shows a separate run of <code>get_return_rate</code>. One external call triggers three internal reads. Comparing the finished result with the reference makes no tool calls.</p>
+<p>If the log changes between calculation and verification, the same query may return different counts. For mutable sources, store the tool responses along with their arguments and the snapshot version. Check the calculation against the data the agent saw.</p>
+<h3 id="record-actions">How to record a new run</h3>
+<p>You can separate evaluation of the calculation from evaluation of the model itself. With a local Ollama instance running, substitute the name of an installed model for <code>MODEL_NAME</code>. The script sends it requests, passes along the results of selected tools, and saves a new recording. Each request starts a new conversation. The script reports reads by the agent and the checker separately. The record lets you see whether the model chose a different month, grouping, or denominator. <a href="live.py">Script for new runs</a> · <a href="https://docs.ollama.com/api/chat">Ollama's local API</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>

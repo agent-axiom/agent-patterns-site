@@ -49,20 +49,20 @@ def next_action(model, messages):
     return action
 
 
-def collect(model, question, tools):
+def collect_run(question, tools, choose):
+    """Собрать действия и отдельно вернуть результат проверки записи."""
     messages = [
         {"role": "system", "content": INSTRUCTION},
         {"role": "user", "content": question},
     ]
     actions = []
     for _ in range(8):
-        action = next_action(model, messages)
+        action = choose(messages)
         name, args = action["name"], action["args"]
         actions.append(action)
         if name == "finish":
-            # Replay validates the selected fields against the same interface as the reader's run.
-            replay_agent(tools.data, actions)
-            return actions
+            # Only the checker repeats the reads, using the same in-memory snapshot.
+            return actions, replay_agent(tools.data, actions)
         observation = tools.call(name, args)
         messages.extend(
             [
@@ -79,6 +79,17 @@ def collect(model, question, tools):
             ]
         )
     raise ValueError("Модель не завершила расчёт за восемь ходов")
+
+
+def collect(model, question, tools):
+    start = len(tools.trace)
+    actions, check = collect_run(question, tools, lambda messages: next_action(model, messages))
+    print(
+        f"Чтения агента: {len(tools.trace) - start}. "
+        f"Чтения при проверке записи: {check['source_reads']}.",
+        file=sys.stderr,
+    )
+    return actions
 
 
 def main():
