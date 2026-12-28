@@ -550,7 +550,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/planning/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/ru/patterns/planning/",
       "locked": false
     },
     {
@@ -636,7 +636,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/baseline/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/ru/patterns/context-management/#c4-position",
       "locked": false
     },
     {
@@ -722,7 +722,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/delegation/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/ru/patterns/delegation/",
       "locked": false
     },
     {
@@ -808,7 +808,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/delegation/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/ru/patterns/delegation/",
       "locked": false
     },
     {
@@ -890,7 +890,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/verification/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/ru/patterns/verification/",
       "locked": false
     },
     {
@@ -1007,9 +1007,9 @@
     {
       "id": "middlechapter-label",
       "type": "text",
-      "x": 432.90625,
+      "x": 428.37548828125,
       "y": 110.95,
-      "width": 204.1875,
+      "width": 213.2490234375,
       "height": 62.099999999999994,
       "angle": 0,
       "strokeColor": "#202e40",
@@ -1024,20 +1024,20 @@
       "index": "aM",
       "roundness": null,
       "seed": 1161908333,
-      "version": 1,
+      "version": 2,
       "versionNonce": 715510566,
       "isDeleted": false,
       "boundElements": [],
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Глава 1\nПереместить подсказку\nв длинном тексте",
+      "text": "Глава 11\nПереместить отмену\nисключения в переписке",
       "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "middlechapter",
-      "originalText": "Глава 1\nПереместить подсказку\nв длинном тексте",
+      "originalText": "Глава 11\nПереместить отмену\nисключения в переписке",
       "autoResize": true,
       "lineHeight": 1.15
     },

@@ -636,7 +636,7 @@
         }
       ],
       "updated": 1,
-      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/baseline/",
+      "link": "https://agent-axiom.github.io/agent-patterns-site/patterns/context-management/#c4-position",
       "locked": false
     },
     {
@@ -1031,13 +1031,13 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Chapter 1\nMove a clue\nwithin a long text",
+      "text": "Chapter 11\nMove the message that\ncancels an exception",
       "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "middlechapter",
-      "originalText": "Chapter 1\nMove a clue\nwithin a long text",
+      "originalText": "Chapter 11\nMove the message that\ncancels an exception",
       "autoResize": true,
       "lineHeight": 1.15
     },
