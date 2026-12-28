@@ -70,6 +70,10 @@ function init(rows) {
       add(panel, "p", t("Чтений ", "Reads ") + run.calls + "/" + row.budget);
       add(panel, "p", (run.decision === "review" ? t("На сверку · ", "Review · ") : t("Основание · ", "Basis · "))
         + (run.basis.join(", ") || "—"));
+      const fields = add(panel, "p", "");
+      add(fields, "code", "decision=" + run.decision);
+      fields.append(document.createElement("br"));
+      add(fields, "code", "report.status=" + run.report.status);
       const log = add(panel, "details", "");
       add(log, "summary", t("Ход работы", "Event log"));
       for (const e of run.trace) {

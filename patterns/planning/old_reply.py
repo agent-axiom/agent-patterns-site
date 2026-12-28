@@ -136,7 +136,8 @@ def main():
         print(row["case"], row["order"], "budget", row["budget"])
         for run in row["runs"]:
             total = run["report"]["total"]
-            print(f"  {run['policy']}: reads={run['calls']} {run['decision']} "
+            print(f"  {run['policy']}: reads={run['calls']} decision={run['decision']} "
+                  f"report.status={run['report']['status']} "
                   f"total={total if total is not None else '-'} "
                   f"basis={','.join(run['basis']) or '-'}")
 
