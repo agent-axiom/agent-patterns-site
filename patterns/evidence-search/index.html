@@ -838,6 +838,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#one-read-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One read left
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-authorizes-the-choice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1453,6 +1464,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#one-read-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One read left
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-authorizes-the-choice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1963,6 +1985,13 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>The first two answer columns show how <code>first</code> changed its decision in every case. The precedence column includes the last eligible day. In E9 the first run turned down an eligible store. In E10 the second run promised that support could still accept a late request. E9 remains a portal request. The call came after submission.</p>
 <p>The other two strategies are stable under reversal. But <code>stop</code> sent three requests for review, while <code>priority</code> sent one. You can measure accuracy on the two requests with a known rule. On the third, check separately whether the assistant withheld an unsupported verdict. Counting every pause as a mistake would reward guessing in E11.</p>
 </details>
+<h3 id="one-read-left">One read left</h3>
+<p>E11 requires both clauses. Can you stop after one read if the first document gives an exact deadline? Reverse the search order.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--reverse<span class="w"> </span>--json
+</code></pre></div>
+<p>The first run finds seven days in the manual and lists the appendix under <code>pending</code>. The second finds ten days in the appendix and leaves the manual unread. All three strategies pause with reason <code>budget</code> in both runs. They have yet to choose between deadlines.</p>
+<p>Restore the two reads. Now <code>priority</code> pauses with reason <code>conflict</code>. We know both deadlines but lack a precedence rule for chat. The first pause calls for another read. The second calls for a decision from the process owner.</p>
 <h3 id="what-authorizes-the-choice">What authorizes the choice?</h3>
 <p>In the <a href="data.json">example data</a>, the <code>conflict</code> section stores search order in <code>hits</code> and precedence rules in <code>register</code>. Each rule has a scope. It resolves a disagreement between a specific pair of clauses about re-export deadlines. It tells us nothing about how long to retain reports, even if the same documents discuss retention.</p>
 <p>The program checks the pair of addresses and builds the <code>limits</code> dictionary in search order. Each key identifies a clause, and its value is the last eligible day. For <code>priority</code>, the value of <code>winner</code> comes from the row for the submission channel. For chat it is <code>None</code>.</p>
@@ -2306,6 +2335,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class=
 </blockquote>
 <p>Changing the channel affects two claims. A different source determines the deadline, and the price loses its support. Even a fifth read of <a href="sources.html#e18-b">schedule B</a> would only tell us the cost of a paper copy. None of these results covers the fee we need. It’s time to change the search query.</p>
 </details>
+<p>One document is enough if it answers the entire question and the task requires no further checks. If applicable sources disagree, check which one takes precedence. Leave the disputed point open if you cannot establish priority.</p>
 <p>Keep the submission date, channel, and copy format with the answer. Without those details the next assistant could easily reuse a correct answer for the wrong request.</p>
 <p>How do we keep these conditions when we shorten the conversation? <a href="../context-management/">Chapter 11. Working context and history compression</a></p>
 

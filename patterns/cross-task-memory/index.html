@@ -2516,6 +2516,40 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span cl
 <p>The first run deletes the record only from the database. The gatehouse sheet in P37 is still correct. In P38 the assistant looks up the personal setting for the first time since deletion and gets PDF from the cache.</p>
 <p>The second run clears both locations. P38 passes. In P40 the old copy of S12 fills the empty slot in the database and brings PDF back. Compare <code>replay_rows</code> with the default run. A value of one means that delivery inserted or updated a row. With the deletion marker in place the count is zero.</p>
 </details>
+<details>
+<summary>What if the assistant reads S12 again?</summary>
+<p>Overnight, the assistant extracts Anna’s PDF request from S12 again and gives the record version 3. That beats the version 2 deletion marker. But Anna sent S12 before she withdrew the request in S16. Which file will she receive for order 163? What if she sends a new message after S16 saying “Please send me PDFs again” (S17)?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--reextract
+</code></pre></div>
+<p>Each trial starts with the same S16 marker. The program simulates extraction without calling a model.</p>
+<table>
+<thead>
+<tr>
+<th>What arrived after S16</th>
+<th>By incoming record version</th>
+<th>By customer event order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy of S12, version 1</td>
+<td>XLSX · S11</td>
+<td>XLSX · S11</td>
+</tr>
+<tr>
+<td>Reprocessed S12, version 3</td>
+<td>PDF · S12</td>
+<td>XLSX · S11</td>
+</tr>
+<tr>
+<td>New request S17, version 3</td>
+<td>PDF · S17</td>
+<td>PDF · S17</td>
+</tr>
+</tbody>
+</table>
+<p>The service supplies the original message ID and looks up its position in the log for that preference key. S12 still has position 1 for Anna’s key. If the service has no confirmation for that key and message, the program skips the write. Add <code>--json</code> and check <code>reextract.log</code> for the version 2 marker. Order 160 still gets PDF under S15 and Boris still gets CSV under S13.</p>
+</details>
 <p>To test memory across tasks, choose a follow-up request that forces the assistant to look up the record you changed. To test S15 we changed the employee and kept the order. To test S16 we kept Anna and changed the order. A single PDF sheet could have hidden both mistakes.</p>
 <p>In the next chapter, the task itself changes. While support is transferring a disputed charge to a specialist, the customer corrects which service is in dispute. <a href="../case-handoff/">Chapter 13. Consultation and task handoff</a></p>
 

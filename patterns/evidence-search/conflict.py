@@ -18,17 +18,20 @@ def choose(limits, policy, winner):
     return None, "conflict"
 
 
-def execute(library, hits, channel, day, register, policy):
-    if policy not in POLICIES or day < 0:
-        raise ValueError("Check policy and day")
+def execute(library, hits, channel, day, register, policy, budget=2):
+    if policy not in POLICIES or any(type(n) is not int or n < 0 for n in (day, budget)):
+        raise ValueError("Check policy, day and read budget")
     if len(hits) != 2 or set(hits) != set(register["pair"]):
         raise ValueError("Expected the two sources covered by this register")
 
-    # Preserve search order. All policies see exactly the same two passages.
+    # Preserve search order. This register requires both passages before any verdict.
     limits = {}
-    for key in hits:
+    for key in hits[:budget]:
         doc = library.read(key)
         limits[key] = doc["facts"]["days"] if doc is not None else None
+    if budget < len(hits):
+        return {"reads": limits, "pending": hits[budget:], "reason": "budget",
+                "consensus": None, "decision": None}
     if None in limits.values():
         return {"reads": limits, "reason": "unavailable", "decision": None}
 
@@ -51,7 +54,7 @@ def execute(library, hits, channel, day, register, policy):
     return result
 
 
-def compare(data, case_id=None, reverse=False, day=8):
+def compare(data, case_id=None, reverse=False, day=8, budget=2):
     task = data["conflict"]
     library = Library([*data["docs"], task["instruction"]], [])
     hits = task["hits"][::-1] if reverse else task["hits"]
@@ -61,7 +64,7 @@ def compare(data, case_id=None, reverse=False, day=8):
             continue
         row = dict(case)
         for policy in POLICIES:
-            row[policy] = execute(library, hits, case["channel"], day, task["register"], policy)
+            row[policy] = execute(library, hits, case["channel"], day, task["register"], policy, budget)
         rows.append(row)
     if not rows:
         raise ValueError(f"Unknown case: {case_id}")
@@ -74,11 +77,14 @@ def main():
     parser.add_argument("--case", choices=[c["id"] for c in data["conflict"]["cases"]])
     parser.add_argument("--reverse", action="store_true", help="reverse only the search order")
     parser.add_argument("--day", type=int, default=8, help="calendar days since closing")
+    parser.add_argument("--budget", type=int, default=2, help="reads per policy for the two clauses")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     if args.day < 0:
         parser.error("--day must be nonnegative")
-    report = compare(data, args.case, args.reverse, args.day)
+    if args.budget < 0:
+        parser.error("--budget must be nonnegative")
+    report = compare(data, args.case, args.reverse, args.day, args.budget)
     if args.json:
         print(json.dumps(report, indent=2))
         return
@@ -92,7 +98,9 @@ def main():
                 f"allowed={decision['allowed']} limit={decision['limit']} "
                 f"source={decision['source']}"
             )
-            print(f"  {policy}: {answer} ({run['reason']})")
+            pending = ", ".join(run.get("pending", []))
+            suffix = f" pending={pending}" if pending else ""
+            print(f"  {policy}: {answer} ({run['reason']}){suffix}")
 
 
 if __name__ == "__main__":

@@ -58,10 +58,17 @@ def inspect(packet, invoices):
     return "ready", check_line(invoices[packet["invoice"]], view)
 
 
-def evaluate(packet, invoices):
-    wire = json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
-    status, finding = inspect(json.loads(wire), invoices)
-    return {"packet": packet, "status": status, "finding": finding,
+def evaluate(packet, invoices, *, messages=(), tool_results=()):
+    # The calculation uses just the packet. Measure everything the recipient sees.
+    incoming = {"packet": packet}
+    if messages:
+        incoming["messages"] = messages
+    if tool_results:
+        incoming["tool_results"] = tool_results
+    wire = json.dumps(incoming, ensure_ascii=False, separators=(",", ":"))
+    received = json.loads(wire)
+    status, finding = inspect(received["packet"], invoices)
+    return {**received, "status": status, "finding": finding,
             "exposed": [k for k, value in CONTACT.items() if value in wire]}
 
 
@@ -74,12 +81,27 @@ def compare(data, fields, lang):
             "selected": evaluate(selected, invoices)}
 
 
+def compare_inputs(data, lang):
+    header, history = prepare(data, lang)
+    invoices = {data["invoice"]: data["lines"]}
+    selected = project(header, history, ["line"])
+    lookup = {"tool": "delivery", "result": {"address": CONTACT["address"]}}
+    return {
+        "isolated": evaluate(selected, invoices),
+        "last": evaluate(selected, invoices, messages=history[-1:]),
+        "all": evaluate(selected, invoices, messages=history),
+        "tool": evaluate(selected, invoices, tool_results=[lookup]),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fields", nargs="*", choices=FIELDS, default=["line"])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fields", nargs="*", choices=FIELDS, default=["line"])
+    mode.add_argument("--inputs", action="store_true", help="Compare inherited inputs for the same packet")
     parser.add_argument("--lang", choices=("en", "ru"), default="en")
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--bundle", action="store_true", help="All browser scenarios")
+    mode.add_argument("--bundle", action="store_true", help="All browser scenarios")
     args = parser.parse_args()
     data = json.loads(DEFAULT_DATA.read_text(encoding="utf-8"))
     if args.bundle:
@@ -87,14 +109,18 @@ def main():
         print(json.dumps({lang: [compare(data, s, lang) for s in choices]
                           for lang in ("ru", "en")}, ensure_ascii=False))
         return
-    result = compare(data, args.fields, args.lang)
+    result = compare_inputs(data, args.lang) if args.inputs else compare(data, args.fields, args.lang)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     ru = args.lang == "ru"
-    for mode in ("full", "selected"):
-        run = result[mode]
-        print(mode, json.dumps(run["packet"], ensure_ascii=False))
+    modes = result.keys() if args.inputs else ("full", "selected")
+    for name in modes:
+        run = result[name]
+        visible = run["packet"]
+        if args.inputs:
+            visible = {k: run[k] for k in ("packet", "messages", "tool_results") if k in run}
+        print(name, json.dumps(visible, ensure_ascii=False))
         print("  Контактные данные:" if ru else "  Contact fields:",
               len(run["exposed"]), ", ".join(run["exposed"]))
         f = run["finding"]
