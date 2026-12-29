@@ -1660,7 +1660,7 @@ date 2027-03-22 → qty 7 → save
 <p>Skip <code>save</code> altogether and the register contains only the old E1 row. With <code>target</code> empty, the check returns <code>['target_count']</code>. In both cases the reply “Done” passes the reply check while the order fails the register check. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Compare with a missed write</a></p>
 <figure class="book-diagram" id="sketch-registry-stamp">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/sketch-registry-stamp.svg"><img alt="The assistant sets the quantity to seven, saves the order, then moves the date to March 22. The draft's date changes, but the saved row still says March 18. The warehouse receives the saved row." src="../../assets/figures/sketch-registry-stamp.svg" /></a></p>
+<p><a href="../../assets/figures/sketch-registry-stamp.svg"><img alt="The customer asks to ship seven packs of PK-04 on March 22. The assistant saves the order before changing the ship date. The draft shows March 22, but the warehouse sees March 18 in the register." src="../../assets/figures/sketch-registry-stamp.svg" /></a></p>
 </div>
 <figcaption>For O1, the customer requested shipment on March 22. The early <code>save</code> recorded March 18 in the register. The later edit changed the date only in the draft. <span class="diagram-files"><a href="../../assets/figures/sketch-registry-stamp.svg">Enlarge illustration</a> · <a download="sketch-registry-stamp.excalidraw" href="../../assets/figures/sketch-registry-stamp.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>

@@ -1482,7 +1482,7 @@
 <p><strong>One external call still involves three reads.</strong> For M1, the agent calls three tools. For comparison, the program calls <code>get_return_rate</code> once with the same period and grouping. The function reads the definition, the log, and the unit catalog and selects the denominator. In the JSON output, <code>source_reads</code> shows three reads for each path. These counts alone cannot predict the speedup with a real database.</p>
 <figure class="book-diagram">
 <div class="diagram-scroll">
-<p><a href="../../assets/figures/composite-tool.svg"><img alt="For M1, the agent makes three calls to read the definition, counts, and unit. In the other version, the agent calls get_return_rate once. The function performs the same three reads and takes the denominator from the definition. Both paths give 10 percent." src="../../assets/figures/composite-tool.svg" /></a></p>
+<p><a href="../../assets/figures/composite-tool.svg"><img alt="For M1, the agent makes three calls to read the metric definition, order counts, and unit of measure. In the other version, the agent calls get_return_rate once. The function performs the same three reads and takes the denominator from the definition. Both paths give 10 percent." src="../../assets/figures/composite-tool.svg" /></a></p>
 </div>
 <figcaption>February's result is the same. In the left branch, the agent chooses which fields to divide. In the right branch, the metric definition version specifies them. <span class="diagram-files"><a href="../../assets/figures/composite-tool.svg">Enlarge diagram</a> · <a download="composite-tool.excalidraw" href="../../assets/figures/composite-tool.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
