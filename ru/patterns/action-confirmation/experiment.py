@@ -18,6 +18,7 @@ STATUS = {
     "confirmed": "разрешение связано с показанным предложением",
     "wrong_proposal": "клиент подтвердил другую версию предложения или другую дату",
     "declined": "перенос отклонён, согласие отозвано",
+    "unknown_event": "событие не является решением по предложению",
     "unknown_actor": "решение получено не от владельца брони",
     "closed": "предложение закрыто",
     "no_proposal": "активного предложения ещё нет",
@@ -75,14 +76,17 @@ class Session:
         if self.phase != "open":
             return "closed"
 
-        kind = event["kind"]
+        kind = event.get("kind")
         if kind == "decline":
             self.phase = "declined"
             self.approval = None
             return "declined"
-        if self.mode == "bound":
-            if kind == "continue":
+        if kind == "continue":
+            if self.mode == "bound":
                 return "continued"
+        elif kind != "confirm":
+            return "unknown_event"
+        if self.mode == "bound":
             if (
                 event.get("proposal") != self.proposal["id"]
                 or event.get("date") != self.proposal["to_date"]

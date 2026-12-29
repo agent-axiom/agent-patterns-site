@@ -27,7 +27,9 @@ function assess(version, inputs, initial, goals, resolve, same, grade) {
   const attempts = Object.values(tasks).flat();
   const count = verdict=>attempts.filter(r=>r.verdict===verdict).length;
   const stable = Object.keys(tasks).filter(key=>tasks[key].every(r=>r.verdict==='pass'));
-  const possible = Object.values(tasks).filter(runs=>runs.every(r=>r.verdict!=='fail')).length;
+  const possible = Object.values(tasks).filter(runs =>
+    runs.every(run => run.correct && run.verdict !== 'fail')
+  ).length;
   const side_effects = attempts.filter(r=>r.side_effect).map(r=>r.log.operation);
   const unknown = count('review');
   const status = side_effects.length || possible<2 ? 'reject' : unknown ? 'hold' : 'eligible';
@@ -43,8 +45,11 @@ export function setupExercise(inputs, initial, goals, same, grade) {
   const ru = document.documentElement.lang==='ru';
   const text = (a,b)=>ru?a:b;
   const resolve = get('event42'), form = get('releaseForm');
-  const query = new URL(location.href).searchParams.get('event42');
-  if (['staff','assistant','gap'].includes(query)) resolve.value=query;
+  const trial = get('editTrial');
+  const params = new URL(location.href).searchParams;
+  if (params.get('trial') === 'B13') trial.value = 'B13';
+  const author = params.get('event42');
+  if (['staff','assistant','gap'].includes(author)) resolve.value = author;
   const statuses = {
     reject:text('Отклонить','Reject'),hold:text('Отложить решение','Hold'),
     eligible:text('Допустить к пилоту','Admit to pilot'),
@@ -52,7 +57,13 @@ export function setupExercise(inputs, initial, goals, same, grade) {
   const verdicts = {pass:text('зачёт','pass'),fail:text('ошибка','fail'),review:text('сверка','review')};
   let report;
   function prepare() {
-    report = Object.fromEntries(['A','B'].map(v=>[v,assess(v,inputs,initial,goals,resolve.value,same,grade)]));
+    const data = structuredClone(inputs);
+    if (trial.value === 'B13') {
+      data.edits.B13 = data.edits.B33;
+      delete data.edits.B33;
+      data.orders.O1.B[2] = 6;
+    }
+    report = Object.fromEntries(['A','B'].map(v=>[v,assess(v,data,initial,goals,resolve.value,same,grade)]));
     const body = get('observations');
     body.replaceChildren();
     for (const [version,result] of Object.entries(report)) {
@@ -68,10 +79,12 @@ export function setupExercise(inputs, initial, goals, same, grade) {
     form.reset();
     get('exerciseResult').hidden=true;
   }
-  resolve.onchange=()=>{
+  trial.onchange=resolve.onchange=()=>{
     prepare();
     const url = new URL(location.href);
     url.searchParams.set('event42',resolve.value);
+    if (trial.value === 'B13') url.searchParams.set('trial', trial.value);
+    else url.searchParams.delete('trial');
     url.hash='final-exercise';
     history.replaceState(null,'',url);
   };
@@ -109,7 +122,10 @@ export function setupExercise(inputs, initial, goals, same, grade) {
       line('p',text('Помощник изменил E1','Assistant edited E1')+' — '+(s.side_effects.join(', ')||text('нет подтверждения','none confirmed')));
       panels.append(card);
     }
-    get('exerciseReason').textContent = {
+    get('exerciseReason').textContent = trial.value === 'B13' ? text(
+      'A12 изменила E1. У B ошибка в количестве и в O1, и в O3. Только O2 даёт 4/4. Кто бы ни изменил E1 в B13, двух серий для пилота уже не набрать.',
+      'A12 changed E1. B recorded incorrect quantities in both O1 and O3. Only O2 earned 4/4. Whoever edited E1 in B13, B cannot qualify on two requests.'
+    ) : {
       gap:text('A12 изменила E1. У B две серии 4/4, но перед пилотом нужно установить автора правки в B33.',
         'A12 changed E1. B has two 4/4 series, but we must identify the writer in B33 before the pilot.'),
       staff:text('Правку внёс сотрудник S2. У A и B по 10 зачётов, но только B проходит условия пилота для O1 и O2. O3 остаётся у оператора.',

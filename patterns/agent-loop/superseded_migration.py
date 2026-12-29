@@ -37,6 +37,8 @@ def choose_pair(events, policy):
     earlier, later = sorted(events, key=lambda row: row["seq"])
     if earlier["seq"] == later["seq"] or earlier["id"] == later["id"]:
         return None
+    if earlier.get("supersedes") == later["id"]:
+        return None
     if policy == "latest" or later.get("supersedes") == earlier["id"]:
         return later
     return None

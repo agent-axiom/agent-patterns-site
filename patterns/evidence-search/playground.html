@@ -90,7 +90,12 @@ function library(docs, unavailable) {
   };
 }
 
+function checkDay(day) {
+  if (!Number.isSafeInteger(day) || day < 0) throw new Error('Expected a nonnegative integer in day.');
+}
+
 function execute(catalog, {query,edition,group,day}, mode, budget, wrongCite) {
+  checkDay(day);
   const trace = [], visited = new Set(), appendices = [];
   let queries = 0, reads = 0, base, rule;
   function search(terms) {
@@ -130,9 +135,14 @@ function grade(run, expected) {
   const sources = unique([expected.base,expected.rule]);
   const needed = {clock:[expected.base],limit:[expected.rule],allowed:sources};
   const opened = new Set(run.trace.filter(step => step.type === 'read' && step.doc).map(step => step.id));
+  const seen = new Set();
   const correct = new Set();
   const supported = new Set();
   for (const {key,value,refs} of run.claims) {
+    if (typeof key !== 'string' || !Object.hasOwn(needed, key) || seen.has(key)) {
+      throw new Error('Unknown or duplicate claim key: ' + key);
+    }
+    seen.add(key);
     if (value !== expected[key]) continue;
     correct.add(key);
     const cited = unique(refs);
@@ -219,7 +229,12 @@ function render(panel, run, score, scenario, budget) {
 async function start() {
   const response = await fetch('data.json');
   if (!response.ok) throw new Error('HTTP ' + response.status);
-  const data = await response.json();
+  const data = JSON.parse(await response.text(), (key, value, context) => {
+    // Match the Python integer check when the browser preserves the JSON number token.
+    if (key === 'day' && typeof value === 'number' && context?.source && /[.eE]/.test(context.source)) return NaN;
+    return value;
+  });
+  for (const item of data.cases) checkDay(item.day);
   for (const item of data.cases) {
     const title = data.english.cases[item.id].title;
     get('caseId').add(new Option(item.id+' · '+title,item.id));

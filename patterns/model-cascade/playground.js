@@ -6,6 +6,7 @@ const statusText = {
   withheld: 'No final parse',
 };
 const errorsText = {
+  duplicate: 'the reply contains a repeated field',
   json: 'reply is not valid JSON', fields: 'fields differ from those expected',
   order: 'invalid order ID', action: 'unknown action', qty: 'invalid quantity',
   order_source: 'order ID absent from the message', qty_source: 'quantity absent from the message',
@@ -21,9 +22,27 @@ const modesList = Object.keys(modes);
 const actionNames = ['add', 'remove', 'set', 'check'];
 const byId = id => document.getElementById(id);
 
+// JSON.parse validates the syntax but keeps only the last value for each key.
+// Scan whole strings, comparing decoded keys within each object.
+function hasRepeatedField(raw) {
+  const objects = [];
+  for (const [token] of raw.matchAll(/[{}]|"(?:[^"\\]|\\.)*"\s*:?/g)) {
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (token.endsWith(':')) {
+      const key = JSON.parse(token.slice(0, -1));
+      const fields = objects.at(-1);
+      if (fields.has(key)) return true;
+      fields.add(key);
+    }
+  }
+  return false;
+}
+
 function inspectFields(raw) {
   let answer;
   try { answer = JSON.parse(raw); } catch { return {answer: null, errors: ['json']}; }
+  if (hasRepeatedField(raw)) return {answer: null, errors: ['duplicate']};
   if (!answer || typeof answer !== 'object' || Array.isArray(answer) ||
       Object.keys(answer).length !== 3 || !['order','action','qty'].every(key => Object.hasOwn(answer, key))) return {answer: null, errors: ['fields']};
   const errors = [];
@@ -47,8 +66,15 @@ function checkGate(result, gate, text) {
   return errors;
 }
 
+function makeControl(data, choice) {
+  if (!choice) return null;
+  const raw = choice === 'duplicate-qty' ? data.duplicate_raw
+    : JSON.stringify(choice === 'qty-type' ? data.typed_answer : data.answer);
+  return {case: data.case, raw};
+}
+
 function rawRecord(records, model, ticketId, control) {
-  if (model === 'compact' && control && control.case === ticketId) return JSON.stringify(control.answer);
+  if (model === 'compact' && control && control.case === ticketId) return control.raw;
   const raw = records[model][ticketId];
   if (typeof raw !== 'string') throw Error('No record for ' + model + ' / ' + ticketId);
   return raw;
@@ -192,15 +218,13 @@ async function init() {
   const requestedControl = params.get('control');
   if (!toggle.disabled) {
     if (['1','stale-qty'].includes(requestedControl)) toggle.value = 'stale-qty';
-    if (requestedControl === 'qty-type') toggle.value = 'qty-type';
+    if (['qty-type', 'duplicate-qty'].includes(requestedControl)) toggle.value = requestedControl;
   }
 
   function render(syncUrl = true) {
     const cases = data.cases.filter(ticket => ticket.split === split.value);
     const ticket = cases.find(item => item.id === selectCase.value);
-    const control = toggle.value ? {
-      case:data.control.case, answer:toggle.value === 'qty-type' ? data.control.typed_answer : data.control.answer,
-    } : null;
+    const control = makeControl(data.control, toggle.value);
     const runs = modesList.map(mode => {
       const rows = cases.map(item => score(processTicket(item,mode,gate.value,Number(budget.value),data.tariffs,records,control),expected[item.id]));
       return {mode, rows, summary:summarize(rows)};

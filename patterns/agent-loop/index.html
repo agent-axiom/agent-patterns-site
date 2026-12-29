@@ -1904,6 +1904,7 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 </ol>
 <p>The <code>invalid_event</code> record names both the missing field and the superseded event M-41. Filtering out events without <code>table_id</code> at the outset would leave only M-41 and lead us to confirm v2 in error. In T20 the <code>first</code> policy skips the second page, so <code>tbl_742</code> remains an unconfirmed <code>candidate</code>.</p>
 <p>With <code>--event other-source</code> the same incomplete M-43 describes a move from v0. We exclude it at the first step. That leaves M-41 for v1. Both <code>supersession</code> and <code>complete</code> can use C-20 to confirm <code>tbl_742</code> in v2, just as in T21 where nothing supersedes M-41.</p>
+<p>An event cannot supersede itself. If M-41 points to itself in T21, the check returns <code>invalid</code>. If M-41 and M-43 each supersede the other in T17 and T20, the check returns <code>ambiguous</code>. M-41 was recorded before M-43, so it could not have superseded M-43. In both cases the check stops before reading the destination entry. <a href="../report-workflow/#exports">Chapter 18</a> explores the same cycle in corrections to a report.</p>
 </details>
 <p>Omit <code>--event</code> to use the original records (<code>original</code>). Run <code>python3 test_migration_integrity.py</code> to check the variants.</p>
 <h2 id="loop-exercise">Exercise. Can you update the weekly report?</h2>

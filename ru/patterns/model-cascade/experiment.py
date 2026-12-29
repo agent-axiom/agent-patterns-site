@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 MODES = {"compact": "Компактная модель", "large": "Дорогая модель", "cascade": "Каскад"}
 GATES = ("schema", "grounded")
-CONTROL_FIELDS = {"stale-qty": "answer", "qty-type": "typed_answer"}
+CONTROL_FIELDS = {"stale-qty": "answer", "qty-type": "typed_answer",
+                  "duplicate-qty": "duplicate_raw"}
 ACTIONS = ("add", "remove", "set", "check")
 ORDER = re.compile(r"Z-[0-9]{4}")
 MAX_SAFE_INT = 2**53 - 1
@@ -24,10 +25,25 @@ def invalid_constant(token):
     raise ValueError(f"{token} не входит в JSON")
 
 
+class DuplicateField(ValueError):
+    pass
+
+
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise DuplicateField(key)
+        fields[key] = value
+    return fields
+
+
 def parse(raw):
     """Проверить контракт целиком. Возвращаем ответ и список нарушений."""
     try:
-        answer = json.loads(raw, parse_constant=invalid_constant)
+        answer = json.loads(raw, parse_constant=invalid_constant, object_pairs_hook=unique_fields)
+    except DuplicateField:
+        return None, ["duplicate"]
     except ValueError:
         return None, ["json"]
     if not isinstance(answer, dict) or set(answer) != {"order", "action", "qty"}:
@@ -143,7 +159,8 @@ def compare(data, records, expected, *, gate, budget=DEFAULT_BUDGET,
 
     def replay(model, identifier):
         if control and model == "compact" and identifier == data["control"]["case"]:
-            return json.dumps(data["control"][CONTROL_FIELDS[control]], ensure_ascii=False)
+            value = data["control"][CONTROL_FIELDS[control]]
+            return value if control == "duplicate-qty" else json.dumps(value, ensure_ascii=False)
         return records[model][identifier]
 
     runs = []

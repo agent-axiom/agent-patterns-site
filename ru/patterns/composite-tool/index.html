@@ -1438,7 +1438,7 @@
 </tr>
 </tbody>
 </table>
-<p>По определению <code>v1</code> один доставленный заказ даёт не больше одной единицы в числителе. Поэтому для каждой строки должно выполняться <code>0 ≤ returned ≤ delivered</code>. Оба счётчика должны быть целыми числами. Число оформленных заказов <code>placed</code> не задаёт верхней границы для этих счётчиков. Заказ могли оформить в январе и доставить в феврале.</p>
+<p>По определению <code>v1</code> один доставленный заказ даёт не больше одной единицы в числителе. Поэтому для каждой строки должно выполняться <code>0 ≤ returned ≤ delivered</code>. Все три счётчика, включая <code>placed</code>, должны содержать целые неотрицательные числа. Число оформленных заказов <code>placed</code> не задаёт верхней границы для этих счётчиков. Заказ могли оформить в январе и доставить в феврале.</p>
 <p>Складываем проверенные счётчики по каждому столбцу. Для двух каналов вместе получаем <code>(4 + 6) / (80 + 20) × 100 = 10%</code>.</p>
 <h2 id="_2">Когда агент управляет вызовами</h2>
 <p>Разрешим агенту читать три источника. По запросу M1 в записи опыта получилась такая последовательность.</p>
@@ -1938,7 +1938,7 @@ python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--ca
 </tr>
 </tbody>
 </table>
-<p>Начните сверку с <code>rejected</code>. В списке указаны номер получения и поля, которые разошлись с запросом. В каждой подходящей строке <code>check_counts</code> проверяет тип и диапазон обоих счётчиков. Затем инструмент сопоставляет строки по ключу из периода, среза, версии и канала. Точный повтор попадает в <code>duplicates</code>, а разные счётчики при одном ключе попадают в <code>conflicts</code>. При конфликте инструмент ставит статус <code>conflicting_duplicate</code> и ждёт уточнения у источника.</p>
+<p>Начните сверку с <code>rejected</code>. В списке указаны номер получения и поля, которые разошлись с запросом. Для расчёта доли нужны <code>returned</code> и <code>delivered</code>. Чтобы распознать точный повтор, сравниваем ещё и <code>placed</code>. До сравнения <code>check_counts</code> проверяет все три счётчика в каждой подходящей строке. Затем инструмент сопоставляет строки по ключу из периода, среза, версии и канала. Точный повтор попадает в <code>duplicates</code>, а разные счётчики при одном ключе попадают в <code>conflicts</code>. При конфликте инструмент ставит статус <code>conflicting_duplicate</code> и ждёт уточнения у источника.</p>
 <p>Затем инструмент сравнивает состав оставшихся каналов со списком из запроса. В F2 на входе есть строки маркетплейса, но после сверки ни одна не даёт нужную пару даты и версии. Поэтому в <code>coverage</code> маркетплейс отмечен как пропущенный, а статус — <code>incomplete_coverage</code>. Доля 4 / 80 относится к одному сайту, и в поле общей доли <code>overall</code> остаётся <code>null</code>. В F4 проверка состава проходит, и статус <code>zero_denominator</code> указывает на нулевой знаменатель.</p>
 </details>
 <h3 id="check-return-counts">Какую ошибку скрывает общая доля?</h3>
@@ -1989,10 +1989,13 @@ python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span
 <p>И 6,3%, и 25% укладываются в диапазон от 0 до 100%. Ошибку видно только в самой строке. В обоих случаях <code>validate_breakdown</code> оставляет в <code>overall</code> значение <code>null</code>. В поле <code>error</code> есть всё, чтобы запросить исправление у маркетплейса.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"receipt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"returned"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exceeds_delivered"</span><span class="p">}</span>
 </code></pre></div>
-<p>Почему проверка предшествует поиску дублей? В Python <code>True == 1</code> и <code>6.0 == 6</code>. Если сначала сравнить строки, логический признак или число типа <code>float</code> могут сойти за повтор целого счётчика. Поэтому и <code>validate_breakdown</code>, и <code>get_counts</code> используют одну проверку.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_counts</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">receipt</span><span class="p">):</span>
+<p>Почему проверка предшествует поиску дублей? В Python <code>True == 1</code> и <code>6.0 == 6</code>. Например, в F1 у строки <code>R2</code> значение <code>placed</code> равно <code>25</code>. Если в <code>R3</code> пришло <code>25.0</code> или поле отсутствует, инструмент вернёт <code>invalid_counts</code> ещё до сравнения с <code>R2</code>. Поэтому и <code>validate_breakdown</code>, и <code>get_counts</code> используют одну проверку.</p>
+<div class="highlight"><pre><span></span><code><span class="n">COUNTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"placed"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_counts</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">receipt</span><span class="p">):</span>
     <span class="c1"># Each returned order belongs to the delivered cohort. Placed orders need not.</span>
-    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"delivered"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">COUNTS</span><span class="p">:</span>
         <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>  <span class="c1"># A JSON boolean is not a count.</span>
             <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="s2">"not_integer"</span><span class="p">)</span>

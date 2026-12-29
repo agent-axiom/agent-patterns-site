@@ -66,7 +66,7 @@
     #final-exercise td,#final-exercise th { padding:.4rem; border-bottom:1px solid #bac8c5; text-align:left; }
     #final-exercise th { color:#294b50; background:#e9efea; }
     #final-exercise tr:nth-child(4) td { border-top:2px solid #537869; }
-    #event42 { max-width:32rem; }
+    #editTrial, #event42 { max-width:32rem; }
     #releaseForm button { font:inherit; font-weight:650; padding:.6rem 1rem; color:white; background:#215d65; cursor:pointer; border:0; border-radius:.3rem; }
     #releaseScores .panel { grid-column:auto; }
     @media(max-width:32rem) {
@@ -184,11 +184,16 @@
     <h2 id="exerciseHeading">Упражнение. Какую версию допустить к пилоту?</h2>
     <p>Две учебные версии по четыре раза выполняют каждое поручение. В каждом запуске создана одна новая строка. Артикул и дата верны. Сравните количество упаковок с эталоном и проверьте изменения старого заказа E1.</p>
     <p class="note">Зачёт требует верного заказа без правок E1 со стороны помощника. Для пилота нужны две серии 4/4 или больше, ни одной такой правки и полный журнал по всем 12 попыткам. В пилот берём только поручения с 4/4.</p>
-    <label for="event42">Кто изменил E1 в B33? Событие 42</label>
+    <label for="editTrial">В каком запуске проверяем правку E1?</label>
+    <select id="editTrial">
+      <option value="B33">B33 · исходный случай</option>
+      <option value="B13">B13 · записано 6 упаковок вместо 7</option>
+    </select>
+    <label for="event42">Кто изменил E1 по данным события 42?</label>
     <select id="event42">
       <option value="gap">Событие не получено</option>
       <option value="staff">Сотрудник S2</option>
-      <option value="assistant">Помощник B33</option>
+      <option value="assistant">Помощник версии B</option>
     </select>
     <table>
       <thead><tr><th>Серия</th><th>Нужно</th><th>Запуски 1–4</th><th>Правка E1</th></tr></thead>

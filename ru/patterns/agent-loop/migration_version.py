@@ -49,7 +49,7 @@ def inspect_events(events, card, name, version):
         identity = {"id": row.get("id")}
         if "supersedes" in row:
             identity["supersedes"] = row["supersedes"]
-            if not nonempty(row["supersedes"]):
+            if not nonempty(row["supersedes"]) or row["supersedes"] == row.get("id"):
                 return [], {**identity, "field": "supersedes"}
         for field in (*source, "id", "to", "to_version", "table_id"):
             if not nonempty(row.get(field)):

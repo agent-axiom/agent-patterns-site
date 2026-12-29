@@ -78,6 +78,8 @@ def applicable_rule(base, appendices, group):
 
 def execute(library, *, query, edition, group, day, mode, budget, wrong_cite):
     """Стратегия получает вопрос, поисковый индекс и доступ к чтению по адресу."""
+    if type(day) is not int or day < 0:
+        raise ValueError("Поле day должно содержать целое неотрицательное число")
     queries = []
     reads = []
     visited = set()
@@ -144,10 +146,15 @@ def score(run, expected):
     }
     sources = required["allowed"]
     opened = {read["id"] for read in run["reads"] if read["available"]}
+    seen = set()
     correct = set()
     supported = 0
     for claim in run["claims"]:
-        key, value = claim["key"], claim["value"]
+        key = claim.get("key")
+        if not isinstance(key, str) or key not in required or key in seen:
+            raise ValueError(f"Неизвестный или повторный ключ утверждения: {key}")
+        seen.add(key)
+        value = claim["value"]
         if type(value) is type(expected[key]) and value == expected[key]:
             correct.add(key)
             refs = set(claim["refs"])

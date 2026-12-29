@@ -2416,6 +2416,7 @@ python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
 </code></pre></div>
 <p>The first command leaves B on <code>hold</code>. If the journal shows S2, both versions earn ten passes. Despite the tie, <strong>only B qualifies</strong> (<code>eligible</code>) for O1 and O2. If the journal shows B33, both versions receive <code>reject</code>. Two perfect series cannot offset an edit to another customer's order.</p>
+<p>Move the gap <a href="playground.html?trial=B13&amp;event42=gap#final-exercise">from B33 to B13</a> and suppose B13 records six packs instead of seven. Both O1 and O3 now contain errors. Only O2 can earn four passes out of four. Reject B immediately. You still need to find out who changed E1. Run <code>python3 test_version_eligibility.py</code> to check both cases.</p>
 <p>Record the checks, who made the edits and which requests qualified. Saying “B is more reliable” hides A’s four successes on O3.</p>
 <p>How can we verify an entire workflow, from the first question to the accepted report written to the register? <a href="../report-workflow/">Chapter 18. Combining patterns, from request to accepted report</a></p>
 

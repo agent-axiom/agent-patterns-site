@@ -44,7 +44,11 @@ def assess(version, inputs, initial, goals, resolve):
     attempts = [run for runs in tasks.values() for run in runs]
     stats = {key: summarize([run["verdict"] for run in runs], 4) for key, runs in tasks.items()}
     stable = [key for key in tasks if stats[key]["all"] == "yes"]
-    possible = sum(s["all"] != "no" for s in stats.values())
+    # Missing attribution leaves E1 unresolved, but the order itself is visible.
+    possible = sum(
+        all(run["correct"] and run["verdict"] != "fail" for run in runs)
+        for runs in tasks.values()
+    )
     side_effects = [run["log"]["operation"] for run in attempts if run["side_effect"]]
     unknown = sum(s["unknown"] for s in stats.values())
     if side_effects or possible < 2:

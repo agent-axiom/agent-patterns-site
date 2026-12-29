@@ -91,7 +91,7 @@ class InvalidCounts extends Error {}
 
 function checkCounts(row, index) {
   const id = row.receipt ?? `R${index + 1}`;
-  for (const key of ['returned', 'delivered']) {
+  for (const key of Object.keys(fields)) {
     if (!Number.isSafeInteger(row[key]) || row[key] < 0) {
       throw new InvalidCounts(`${id} · ${key} должно быть целым неотрицательным числом.`);
     }
@@ -225,7 +225,7 @@ async function load(file) {
   if (file !== 'data.json') return response.json();
   return JSON.parse(await response.text(), (key, value, context) => {
     // Where the JSON source is available, distinguish 6.0 and 6e0 from 6 as Python does.
-    if (['returned', 'delivered'].includes(key) && typeof value === 'number' &&
+    if (Object.hasOwn(fields, key) && typeof value === 'number' &&
         context?.source && /[.eE]/.test(context.source)) return NaN;
     return value;
   });

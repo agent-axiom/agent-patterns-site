@@ -33,7 +33,7 @@ class InvalidCounts(ValueError):
 
 def check_counts(row, receipt):
     # Each returned order belongs to the delivered cohort. Placed orders need not.
-    for field in ("returned", "delivered"):
+    for field in COUNTS:
         value = row.get(field)
         if type(value) is not int:  # A JSON boolean is not a count.
             raise InvalidCounts(receipt, field, "not_integer")
