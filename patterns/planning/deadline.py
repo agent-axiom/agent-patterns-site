@@ -48,7 +48,11 @@ def finish(policy, prefix, minutes, case, data):
     retry_at = prefix["trace"][1]["response"]["retry_after_minutes"]
     trace = []
     elapsed = 0
-    if policy == "partial":
+    if "market" in accepted:
+        reason = "market_confirmed"
+    elif prefix["calls"] >= BUDGET:
+        reason = "read_budget"
+    elif policy == "partial":
         reason = "partial_by_choice"
     elif minutes == 0 or (policy == "wait" and retry_at + RETRY_DURATION > minutes):
         reason = "insufficient_time"

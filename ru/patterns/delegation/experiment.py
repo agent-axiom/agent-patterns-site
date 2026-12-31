@@ -46,7 +46,8 @@ async def worker(log, handoff):
     ]
 
 
-def assemble(batches):
+def assemble(batches, *, pending=None):
+    """Отложить поправку без исходной строки можно только при неполном наборе журналов."""
     entries = [entry for batch in batches for entry in batch]
     report = {
         entry["id"]: {"text": entry["text"], "evidence": [entry["id"]]}
@@ -57,6 +58,9 @@ def assemble(batches):
         if entry["kind"] == "amend":
             target = entry["target"]
             if target not in report:
+                if pending is not None:
+                    pending[entry["id"]] = target
+                    continue
                 raise ValueError(f"Для поправки {entry['id']} отсутствует запись {target}")
             if len(report[target]["evidence"]) != 1:
                 raise ValueError(f"У записи {target} больше одной поправки")

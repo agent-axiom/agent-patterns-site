@@ -8,6 +8,15 @@ from experiment import assemble, evaluate
 ROOT = Path(__file__).resolve().parent
 
 
+def input_lines(name, entries):
+    """Формат журнала в сохранённом запросе R2."""
+    lines = [f"{name}:"]
+    for entry in entries:
+        link = f"Поправка к {entry['target']}. " if entry["kind"] == "amend" else ""
+        lines.append(f"{entry['id']}. {link}{entry['text']}")
+    return lines
+
+
 def replay(data, recording):
     cases = [case for case in data["cases"] if case["id"] == recording["case"]]
     if len(cases) != 1:
@@ -23,7 +32,14 @@ def replay(data, recording):
     batches = []
     selected = {}
     seen = set()
-    for source in sources:
+    for journal in data["sources"]:
+        source = journal["id"]
+        worker = recording["workers"][source]
+        prompt = worker.get("input")
+        expected = input_lines(journal["name"], case["logs"][source])
+        if not isinstance(prompt, str) or prompt.splitlines() != expected:
+            raise ValueError(f"Сохранённый вход исполнителя {source} не совпадает с журналом")
+
         available = {}
         for entry in case["logs"][source]:
             entry_id = entry["id"]
@@ -32,7 +48,7 @@ def replay(data, recording):
             seen.add(entry_id)
             available[entry_id] = entry
 
-        ids = recording["workers"][source]["response"]["ids"]
+        ids = worker["response"]["ids"]
         if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids):
             raise ValueError(f"От {source} ожидался список строк в поле ids")
         if len(set(ids)) != len(ids):

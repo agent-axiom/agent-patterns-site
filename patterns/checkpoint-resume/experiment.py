@@ -77,14 +77,23 @@ class Run:
         self.local = {"intent": deepcopy(intent), "attempt": "A1", "phase": "pending", "receipt": None}
         self.goal = deepcopy(intent)  # Исходное поручение доступно только проверяющему.
         self.ack = None  # Ответ в памяти процесса, исчезает при сбое.
+        self.sent = None
         self.mode = mode
         self.trust_empty = trust_empty
+
+    def send(self, intent, attempt):
+        self.sent = (deepcopy(intent), attempt)
+        self.ack = self.catalog.apply(*self.sent)
 
     def checkpoint(self):
         if self.ack is None:
             return self.local["phase"]
-        self.local.update(phase="done", receipt=self.ack)
-        self.ack = None
+        receipt, sent = self.ack, self.sent
+        self.ack = self.sent = None
+        if sent != (self.local["intent"], self.local["attempt"]):
+            self.local.update(phase="review", receipt=None)
+            return "review"
+        self.local.update(phase="done", receipt=receipt)
         return "checkpointed"
 
     def resume(self):
@@ -100,7 +109,7 @@ class Run:
         action = recovery_action(self.mode, status, self.trust_empty)
         if action == "retry":
             self.local["attempt"] = f"A{int(attempt[1:]) + 1}"
-            self.ack = self.catalog.apply(intent, self.local["attempt"])
+            self.send(intent, self.local["attempt"])
         elif action == "confirm":
             self.local.update(phase="done", receipt=receipt)
         elif action == "review":
@@ -112,7 +121,7 @@ class Run:
     def advance(self, event, foreign):
         intent, attempt = self.local["intent"], self.local["attempt"]
         if event == "commit":
-            self.ack = self.catalog.apply(intent, attempt)
+            self.send(intent, attempt)
             return "accepted"
         if event == "reject":
             self.catalog.reject(intent, attempt)
@@ -123,7 +132,7 @@ class Run:
             self.catalog.apply(foreign, "A1")
             return "foreign"
         if event == "crash":
-            self.ack = None
+            self.ack = self.sent = None
             return "crashed"
         if event == "publish":
             self.catalog.publish()

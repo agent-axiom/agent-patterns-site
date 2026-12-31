@@ -95,8 +95,6 @@ def execute(start, read_card, read_page, policy, budget):
         links = []
         while True:
             request = {"tool": "journal", "name": name, "cursor": cursor}
-            if cursor in seen_cursors:
-                return finish("cursor_cycle")
             if len(trace) == budget:
                 return finish("budget", pending=request)
             page = read_page(name, cursor)
@@ -116,6 +114,9 @@ def execute(start, read_card, read_page, policy, budget):
                 break
             if not nonempty(cursor):
                 return finish("invalid")
+            # A broken continuation invalidates the page even for the first match.
+            if cursor in seen_cursors:
+                return finish("cursor_cycle")
             if policy == "first" and links:
                 provisional = True
                 break

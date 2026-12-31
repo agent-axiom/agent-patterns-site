@@ -84,6 +84,8 @@ def read_checkpoint(worker):
 
 
 def update_checkpoint(worker, sql, args):
+    # Сверяем исходные параметры в том же операторе, который меняет состояние.
+    sql += " WHERE operation = ? AND attempt = ? AND phase = 'pending' AND payload = ?"
     with worker:
         if worker.execute(sql, args).rowcount != 1:
             raise ValueError("Контрольная точка изменилась. Запустите resume ещё раз.")
@@ -111,8 +113,7 @@ def resume(directory, mode):
             if action == "review":
                 update_checkpoint(
                     worker,
-                    "UPDATE checkpoint SET phase = 'review' "
-                    "WHERE operation = ? AND attempt = ? AND phase = 'pending' AND payload = ?",
+                    "UPDATE checkpoint SET phase = 'review'",
                     (operation, attempt, payload),
                 )
                 print(f"Конфликт по {operation}/A{attempt}. Нужна ручная сверка.")
@@ -120,8 +121,8 @@ def resume(directory, mode):
             if action == "retry":
                 update_checkpoint(
                     worker,
-                    "UPDATE checkpoint SET attempt = attempt + 1 WHERE operation = ? AND attempt = ? AND phase = 'pending'",
-                    (operation, attempt),
+                    "UPDATE checkpoint SET attempt = attempt + 1",
+                    (operation, attempt, payload),
                 )
                 attempt += 1
                 row_id = append_to_catalog(service, operation, attempt, payload)
@@ -130,9 +131,8 @@ def resume(directory, mode):
                 raise ValueError(f"Неизвестный исход восстановления: {action}")
             update_checkpoint(
                 worker,
-                "UPDATE checkpoint SET phase = 'done', confirmed_row = ? "
-                "WHERE operation = ? AND attempt = ? AND phase = 'pending'",
-                (row_id, operation, attempt),
+                "UPDATE checkpoint SET phase = 'done', confirmed_row = ?",
+                (row_id, operation, attempt, payload),
             )
             print(f"Шаг закрыт квитанцией K{row_id}.")
 

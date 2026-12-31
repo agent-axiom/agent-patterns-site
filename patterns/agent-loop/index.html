@@ -1885,7 +1885,9 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>The <code>complete</code> policy spends the third read on page <code>p2</code>. The last step in <code>trace</code> shows <code>selected: "M-43"</code>. The <code>pending</code> field holds the catalog request we can make if the analyst allows another read. I'd tell the analyst, “The journal corrects the version to v3. I still need to check that orders_day in that snapshot is tbl_951.”</p>
 <p>In T21 the second call already tells us we've reached the end of the results. Both policies spend the third read on C-20 and can update the link.</p>
 </details>
-<p>Two kinds of repetition matter here. A journal request with the same name and a new cursor fetches another page. If the journal returns a cursor we've already used, the loop stops with <code>cursor_cycle</code> before repeating the request. Catalog entries still use the pair of name and version as their key.</p>
+<p>For catalog entries we track the name and version together. For pages of the journal under a single name, we track the cursors we have used.</p>
+<p>Change T21 so that the first page is empty and points to <code>p2</code>. Page <code>p2</code> contains M-41 but points back to <code>p2</code>. Would you spend the fourth read on C-20?</p>
+<p>Both policies check the cursor before selecting an event. They stop after three reads with <code>cursor_cycle</code>. If the journal returns <code>null</code> instead of a second <code>p2</code>, both policies read C-20 and confirm <code>tbl_742</code>. Run <code>python3 test_migration_integrity.py</code> to check both outcomes.</p>
 <h2 id="migration-integrity">Can we go back to M-41?</h2>
 <p>Remove <code>table_id</code> from M-43 in T17 and T20. Its <code>supersedes</code> field still points to M-41. M-41 still specifies v2 and <code>tbl_742</code>.</p>
 <p><strong>Can we confirm the table in v2?</strong> Predict how many reads <code>supersession</code> will use in T17 and <code>complete</code> in T20. Will either reach a destination entry?</p>
