@@ -965,6 +965,13 @@
 
 
 <h1 id="_1">Foreword. From Architecture to the Next Decision</h1>
+<p>On August 29, 2025, I <a href="https://t.me/data_engi/643">predicted on Telegram</a> that a new profession would emerge. I called it the AI agent shepherd. I pictured a flock of dozens, perhaps hundreds, of digital assistants.</p>
+<p>Since you’re holding my second book on agents, I can safely say I found work for at least one person that day.</p>
+<p>I may have overestimated the size of the flock, though. One agent will keep you busy on your first shift.</p>
+<p><strong>How do you get one agent to place one order so that exactly one order shows up in the register?</strong></p>
+<p>If you mentally cut a couple of repetitions from that sentence, you have the makings of an editor. If you wondered what happens when the agent repeats the request, you have the makings of a shepherd.</p>
+<p>Imagine the warehouse accepts an order for seven packs, but the confirmation gets lost on the way back. The assistant waits a minute and sends the request again. The customer’s screen says “Done.” How many packs is the warehouse shipping?</p>
+<p>I’d start by asking the developers of the warehouse system a question. How does it tell a retry of the first order from a second order for the same seven packs?</p>
 <p>In <em>Secure AI Agent Architecture</em>, I looked at who authorizes an agent to call a tool, how to limit attempts, and which records let us reconstruct what happened. Once a developer has set those rules, a practical question remains. The agent has permission to read either of two sources and enough budget for one more request. Which source should it try?</p>
 <p>A manager is waiting for a June report covering two sales channels. The website confirms 64 deliveries. The marketplace reports maintenance. The assistant can retry or open the archive. Suppose it opens the archive, finds a June export with 36 deliveries, and reports the monthly total. Should we now add an instruction that says, “Whenever the marketplace is down for maintenance, go straight to the archive”?</p>
 <p>One detail in that story gives me pause. By the time we read the execution log, we already know which month the export covered. At the moment the assistant chose a source, it had no way of knowing. It's easy to write a flawless rule if you let yourself read one line ahead.</p>
