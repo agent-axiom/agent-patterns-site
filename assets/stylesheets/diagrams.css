@@ -21,6 +21,12 @@
   height: auto;
 }
 
+.md-typeset .study-timeline {
+  width: auto;
+  text-align: left;
+}
+
+.md-typeset .study-timeline figcaption,
 .md-typeset .book-diagram figcaption {
   margin: .6em auto 0;
   max-width: 42rem;
@@ -36,6 +42,9 @@
     font-size: .75rem;
     color: var(--md-default-fg-color--light);
   }
+  html:lang(en) .md-typeset .book-diagram::before {
+    content: "Scroll sideways to see the full diagram";
+  }
 }
 
 @media print {
@@ -48,6 +57,7 @@
   .md-typeset .book-diagram .diagram-scroll {
     overflow: visible;
   }
+  .md-typeset .study-timeline .diagram-files,
   .md-typeset .book-diagram .diagram-files {
     display: none;
   }

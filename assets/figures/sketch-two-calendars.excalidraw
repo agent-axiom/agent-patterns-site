@@ -2511,6 +2511,80 @@
       "locked": false
     },
     {
+      "id": "feb-period-outline",
+      "type": "line",
+      "x": 55,
+      "y": 331,
+      "width": 322,
+      "height": 129,
+      "angle": 0,
+      "strokeColor": "#174f70",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "feb-calendar"
+      ],
+      "frameId": null,
+      "index": "b03V",
+      "roundness": null,
+      "seed": 295100102,
+      "version": 1,
+      "versionNonce": 295733729,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          276,
+          0
+        ],
+        [
+          276,
+          -32
+        ],
+        [
+          322,
+          -32
+        ],
+        [
+          322,
+          96
+        ],
+        [
+          276,
+          96
+        ],
+        [
+          276,
+          129
+        ],
+        [
+          0,
+          129
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null,
+      "polygon": true
+    },
+    {
       "id": "feb-range",
       "type": "text",
       "x": 52,
@@ -4906,6 +4980,64 @@
       "originalText": "31",
       "autoResize": true,
       "lineHeight": 1.25
+    },
+    {
+      "id": "march-period-outline",
+      "type": "line",
+      "x": 466,
+      "y": 362.5,
+      "width": 322,
+      "height": 31.75,
+      "angle": 0,
+      "strokeColor": "#174f70",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "march-calendar"
+      ],
+      "frameId": null,
+      "index": "b13V",
+      "roundness": null,
+      "seed": 295100103,
+      "version": 1,
+      "versionNonce": 295733730,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          322,
+          0
+        ],
+        [
+          322,
+          31.75
+        ],
+        [
+          0,
+          31.75
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null,
+      "polygon": true
     },
     {
       "id": "march-range",
