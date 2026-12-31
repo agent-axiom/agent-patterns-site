@@ -2173,7 +2173,7 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
     <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="s2">"authority_changed"</span>
 </code></pre></div>
-<p>Checking only <code>current is None</code> stops B27 but lets B28 through. The code compares grant IDs, yet it learns the original ID only when it first processes M10. Before queuing the event, bind it to the authenticated user, the grant ID, the offer version and its terms. At the write, recheck authority, terms and booking version. If you cannot establish the original binding, ask for fresh confirmation.</p>
+<p>Checking only <code>current is None</code> stops B27 but lets B28 through. The second check, <code>current != original</code>, catches the change from G1 to G2 if the service has already processed M10 under G1. If the service first sees M10 under G2, it treats G2 as the original grant. Before queuing the event, bind it to the authenticated user, the grant ID, the offer version and its terms. At the write, recheck authority, terms and booking version. If you cannot establish the original binding, ask for fresh confirmation.</p>
 <h2 id="confirmation-exercise">Exercise. Six attempts to move one booking</h2>
 <p>“Which date should I buy my ticket for?” Anna holds BR-204 for October 12, version 7. October 15 is available. Anna authorized Boris to move the booking for up to ₽800 (G6). Record the action and date after each attempt.</p>
 <table>

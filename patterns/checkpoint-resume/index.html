@@ -2369,7 +2369,7 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <p>In the <a href="exercise.py">exercise</a>, enter five space-separated codes in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
-<p>Consider this variation separately from your five decisions. At +2 s the catalog records revision 3. At +3 s W1 retries with the same key, CAT-417, and revision 4. Would the response change if W1 edited the original dictionary in place instead of creating a new one?</p>
+<p>Now try a separate case. Two seconds after the start, the catalog records revision 3. One second later, W1 retries with the same key, CAT-417, and revision 4. Would the response change if W1 edited the original dictionary in place instead of creating a new one? Write down your prediction, run <code>python3 snapshots.py</code> and compare the last three lines of output.</p>
 <details>
 <summary>Check your decisions and reply to the user</summary>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py

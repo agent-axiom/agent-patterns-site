@@ -2048,7 +2048,7 @@ python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span cl
 </tr>
 </tbody>
 </table>
-<p>The wording hasn't changed. The channel remembers a key for ten minutes after acceptance. It keeps attempt history separately, so you can still look up a status after a key expires.</p>
+<p>The wording hasn't changed. Assume zero transmission delay in this example. For any message the channel accepted, the send and acceptance times coincide. The key remains valid for ten minutes after acceptance. It keeps attempt history separately, so you can still look up a status after a key expires.</p>
 <p><strong>Write a plan for each store.</strong> Who gets an immediate retry? Whose status will you check? Decide what you'll do if the channel confirms delivery, reports a definitive failure, or still says “unknown.” Specify the key for each retry. If you defer a decision, assign someone to check again and set a time.</p>
 <p>Run <a href="delivery_exercise.py">delivery_exercise.py</a> in the directory where you extracted the <a href="experiment.zip">example archive</a>. The program uses a virtual clock and sends no messages.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--brief

@@ -2037,7 +2037,7 @@
 <p><strong>T4</strong> loses the receipt after recording 50 approved deliveries. The first assistant writes again and gets R2. The second finds R1 for the same approved version in the journal. Both spend 6. Only the second leaves one row. <a href="playground.html?case=T4&amp;budget=9">Compare registers</a></p>
 <p>In <strong>T5</strong> the reviewer refuses approval. In <strong>T6</strong> the required full report lacks current marketplace figures. In <strong>T7</strong> the customer does not answer the month question. The selected version leaves the register empty in all three cases and records why it stopped. In T7 the baseline uses the default July and registers a report without the reply. In <strong>T8</strong> the marketplace source confirms exactly zero deliveries. Both versions include that channel in a complete report with a total of 60. <a href="playground.html?case=T8&amp;budget=9">Compare zero in T8 with missing data in T3</a></p>
 <h3 id="_7">What changes with a smaller limit?</h3>
-<p>Set the limit to <strong>5 units</strong>. Both versions now spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. In T4 the original R1 already exists, but after the crash neither version can afford its next call. The warehouse sees one correct row while both assistants remain locally <code>unconfirmed</code>. The baseline avoids a duplicate only because the limit prevents a retry. Give it a sixth unit and the duplicate comes back. <a href="playground.html?case=T4&amp;budget=5">Open T4 after budget exhaustion</a></p>
+<p>Set the limit to <strong>5 units</strong>. Both versions now spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. In T4 the original R1 already exists, but after the crash neither version can afford its next call. The register contains one correct entry, but both assistants still show a local status of <code>unconfirmed</code>. The baseline avoids a duplicate only because the limit prevents a retry. Give it a sixth unit and the duplicate comes back. <a href="playground.html?case=T4&amp;budget=5">Open T4 after budget exhaustion</a></p>
 <p>Nine and five are two budgets for the same example requests. For another queue, performance depends in part on how often the period is unclear and how often the archive actually contains the requested month.</p>
 <h2 id="_8">Run the experiment</h2>
 <p>In the <a href="playground.html">simulator</a>, set a common limit, select a request and trace charges to the register. Python generates traces. The browser recalculates totals. To change sources, rates or rules, <a href="experiment.zip">download the example</a>.</p>
@@ -2140,10 +2140,10 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 </details>
 <p>Move the revocation to just before the read (<code>--change read</code>). A permitted partial report now costs 5. If access changes just before review (<code>--change review</code>), the read has already cost one unit and the same partial report costs 6. What if the owner blocks <strong>only new reads</strong> just before registration (<code>--change read_only</code>)? This scenario explicitly allows continued use of previously retrieved data. Both versions can finish for 6 units. Find out what revocation means for copies already obtained from your own source.</p>
 <h2 id="partial">Exercise. When is one channel enough?</h2>
-<p>In the original T3, the website confirmed 44 deliveries and the model returned <code>partial=true</code>. Predict which reports the shift lead will see. Start each case from the original request.</p>
+<p>In the original T3, the website confirmed 44 deliveries and the model returned <code>partial=true</code>. Use a budget of 9 units again for both T3 runs. Predict which reports the shift lead will see. Start each case from the original request.</p>
 <ol>
-<li>In T3 the only June source is a new marketplace export showing 19 deliveries. Keep <code>partial=true</code>.</li>
-<li>Restore the original T3 data and change only <code>partial</code> to <code>false</code>.</li>
+<li>Change a copy of T3. The website is unavailable, and the marketplace confirmed 19 deliveries for June. Keep <code>partial=true</code>.</li>
+<li>Restore the original T3 data. The website confirmed 44 deliveries, and the marketplace is unavailable. Change only the model’s flag to <code>partial=false</code>. Which of the two runs produces a receipt?</li>
 <li>In T6 only the 44 website deliveries are confirmed. Set <code>partial</code> to <code>true</code> in the compact model’s reply.</li>
 <li>In T2 use <code>recheck</code> and revoke access before the archive read. The model incorrectly returned <code>partial=true</code>. What difference does the customer’s amendment (<code>--partial</code>) make?</li>
 </ol>
@@ -2152,7 +2152,7 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <p><a href="partial.html">Open the exercise in a separate page</a> · <a href="partial.py">Source code</a></p>
 <details>
 <summary>Check your decisions</summary>
-<p>In the first and third cases the assistant stops with <code>no_data</code>. The T3 customer never authorized a report on the marketplace alone. T6 requires both channels. In the second case the lead sees the same report as in the original T3. It shows 44 website deliveries, marks the marketplace as missing and leaves the total blank.</p>
+<p>In the first and third cases the assistant stops with <code>no_data</code>. The T3 customer never authorized a report on the marketplace alone. T6 requires both channels. In the second case the lead sees the same report as in the original T3. It shows 44 website deliveries, marks the marketplace as missing and leaves the total blank. Once the lead approves the report, the register issues receipt R1.</p>
 <p>Without the amendment, T2 stops with <code>access_denied</code> and the register stays empty. Only with <code>--partial</code> can the lead approve a report on the 64 website deliveries alone.</p>
 </details>
 <p>Unpack the <a href="experiment.zip">archive</a> and run <code>python3 partial.py --check</code>. Compare the old decision (<code>old filter</code>) with the actual outcome (<code>result</code>) across six runs, including the original T3. The old rule only predicts whether the report would pass. Only the checked version can reach the register. By changing copies of the data and model replies, we can test how the program handles a model error. We cannot estimate how often the model makes one. These runs are separate from the T1–T8 results.</p>
@@ -2673,13 +2673,14 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <td>Calculate the open order quantity</td>
 </tr>
 <tr>
-<td>Approved report and receipt</td>
+<td>One correct entry for the approved report</td>
 <td>Approved stock entry and receipt</td>
 <td>Check the contents and rule out a second posting</td>
 </tr>
 </tbody>
 </table>
 <p>Consider the fourth row. In the partial June report we had no marketplace figure, so we left the overall total blank. Here we know the warehouse accepted 96 units. We can calculate the balance. Copying the rule “never show a total for a partial result” would leave the dispatcher guessing how many lamps had become available.</p>
+<p>The last row changes the success criterion. In T4 with a budget of 5, the checker accepted the report because the register contained one correct entry, even though the assistant received no confirmation. In P8 the assistant also needs a receipt to complete the task. We’ll check separately whether the stock entry is correct and whether the assistant finished the job.</p>
 <p>We reuse <code>Meter</code> and <code>Registry</code> from <a href="experiment.py">experiment.py</a>. The <code>ReceivingRegistry</code> subclass checks the quantity and whether the customer allows a partial delivery. The meter checks the budget before each call. The register retains a copy of the approved content and checks the submitted version against it. The JSON field still has its original name, <code>report</code>. In P2 it now holds a stock entry like this one.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Z-81"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"L-17"</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pcs"</span><span class="p">,</span>

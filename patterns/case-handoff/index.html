@@ -835,7 +835,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Seven checks of the ownership arrangement
+        Who gets the correction and who replies to the customer?
       
     </span>
   </a>
@@ -1393,7 +1393,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Seven checks of the ownership arrangement
+        Who gets the correction and who replies to the customer?
       
     </span>
   </a>
@@ -1811,7 +1811,7 @@
 <p>After M2 the log is at version 2 and the finding at version 1. On <a href="playground.html?case=H5&amp;step=5">step 5</a> the method returns <code>"stale"</code> before <code>append</code>. The <code>outbox</code> stays empty.</p>
 <p>On step 6 the specialist checks A18. On <a href="playground.html?case=H5&amp;step=7">step 7</a> the versions match. The outbox holds one reply about ₽450 from support in a consultation or the specialist in a handoff.</p>
 <p>Return to H3 and switch the specialist to <strong>original packet only</strong>. The correction still arrived and is present in the log, but the calculation uses M1. The finding is ₽0 with record A17. That stale finding stays on the ticket, and the customer keeps waiting. To close the ticket, revise the finding using M2. Another attempt to send the same finding will still fail.</p>
-<h2 id="_5">Seven checks of the ownership arrangement</h2>
+<h2 id="_5">Who gets the correction and who replies to the customer?</h2>
 <p>The table shows who first receives the correction. The last two columns contain replies that made it into the example’s sending log. Internal findings and blocked attempts are outside that log.</p>
 <table>
 <thead>
@@ -2184,7 +2184,7 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </tr>
 </tbody>
 </table>
-<p>Both policies produce one message in H15. In H17 silence would leave two requirements unmet. So <code>accept_return</code> lists outstanding items and <code>score</code> checks each request against the evidence the customer actually supplied.</p>
+<p>Both policies produce one message in H15. If support asks for nothing in H17, it will receive neither the waybill number nor the photo. So <code>accept_return</code> lists outstanding items and <code>score</code> checks each request against the evidence the customer actually supplied.</p>
 <div class="highlight"><pre><span></span><code><span class="n">asked</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">REQUIRED</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
 </code></pre></div>
 <p>Here <code>request</code> contains the items requested, <code>supplied</code> the items received, and <code>missing</code> the items still needed.</p>
@@ -2262,7 +2262,7 @@ python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span cla
 </code></pre></div>
 <p>If storage denies access again, <code>steps</code> stops at <code>pending</code>. This example allows one access review.</p>
 <h3 id="who-should-get-the-next-question">Who should get the next question?</h3>
-<p>In H19 the file opens immediately, H21 imposes a restriction and H22 times out. When is the customer the only person who can help?</p>
+<p>In H19 the photo opens immediately, but the bottom of the page with the signature is cropped out. In H21 access is restricted. In H22 the storage service times out. In which case should support ask the customer for a new photo?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
 </code></pre></div>

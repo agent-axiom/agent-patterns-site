@@ -835,7 +835,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Семь проверок одного договора о работе
+        Кто получит поправку и кто ответит клиенту
       
     </span>
   </a>
@@ -1393,7 +1393,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Семь проверок одного договора о работе
+        Кто получит поправку и кто ответит клиенту
       
     </span>
   </a>
@@ -1811,7 +1811,7 @@
 <p>После M2 версия журнала — 2, заключения — 1. На <a href="playground.html?case=H5&amp;step=5">шаге 5</a> метод возвращает <code>"stale"</code> до <code>append</code>. Список <code>outbox</code> пуст.</p>
 <p>На шаге 6 специалист сверяет подъём с A18. На <a href="playground.html?case=H5&amp;step=7">шаге 7</a> версии совпадают. В <code>outbox</code> один ответ на 450 ₽ от поддержки при консультации или от специалиста при передаче.</p>
 <p>Вернитесь в H3 и включите режим, в котором специалист делает вывод <strong>только по первоначальному пакету</strong>. Поправку по-прежнему доставили и отразили в журнале, но для расчёта использовали M1. Получаются 0 ₽ и акт A17. Устаревшее заключение остаётся в обращении, а клиент всё ещё ждёт ответа. Чтобы завершить обращение, нужно пересмотреть заключение по M2. Одного повторного нажатия «ответить» недостаточно.</p>
-<h2 id="_5">Семь проверок одного договора о работе</h2>
+<h2 id="_5">Кто получит поправку и кто ответит клиенту</h2>
 <p>В таблице указан первый получатель поправки. В двух последних колонках — ответы, попавшие в учебный журнал отправки. Внутренние заключения и заблокированные попытки туда не входят.</p>
 <table>
 <thead>
@@ -2184,7 +2184,7 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </tr>
 </tbody>
 </table>
-<p>В H15 обе версии составили по одному сообщению. В H17 можно вовсе промолчать и упустить оба документа. Поэтому <code>accept_return</code> собирает недостающие пункты, а <code>score</code> сверяет просьбу с тем, что клиент действительно предоставил.</p>
+<p>В H15 обе версии составили по одному сообщению. Если в H17 ничего не спросить, поддержка не получит ни номера накладной, ни снимка. Поэтому <code>accept_return</code> собирает недостающие пункты, а <code>score</code> сверяет просьбу с тем, что клиент действительно предоставил.</p>
 <div class="highlight"><pre><span></span><code><span class="n">asked</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">REQUIRED</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
 </code></pre></div>
 <p>Здесь <code>request</code> — запрошенные пункты, <code>supplied</code> — полученные, <code>missing</code> — недостающие.</p>
@@ -2262,7 +2262,7 @@ python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span cla
 </code></pre></div>
 <p>Если хранилище снова откажет, <code>steps</code> остановится на <code>pending</code>. В этом опыте разрешена одна проверка прав.</p>
 <h3 id="_17">Кому адресовать следующий вопрос</h3>
-<p>В H19 файл открылся сразу, в H21 действует запрет, в H22 истёк срок ожидания хранилища. В каких случаях помочь может только клиент?</p>
+<p>В H19 снимок открылся сразу, но нижний край страницы с подписью обрезан. В H21 доступ запрещён, в H22 хранилище не ответило вовремя. В каком случае нужно попросить клиента прислать новый снимок?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
 </code></pre></div>

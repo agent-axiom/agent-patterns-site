@@ -1805,7 +1805,14 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
 </code></pre></div>
 <p>Under “Итого” (Totals), all three denominators should be <strong>6</strong>. The numerator depends on your questions. If you see 12, check the script's location and the <code>extra_cases.json</code> beside it.</p>
-<p>Save the results. Change one decision, such as searching the union of matching collections instead of the full help center. Run the same queries and compare correct results, article scores, and cases where the right article was excluded before ranking. Explain one improvement and one remaining miss. Decide when to narrow the search and when your ranker needs something besides a broader route.</p>
+<p>Save the full report before you change the rule.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>before.json
+</code></pre></div>
+<p>Change one rule. For example, when several sections match, search their union. Run the same six questions again. Use a fresh filename for each run.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>after.json
+</code></pre></div>
+<p>In both reports, find the same question by <code>id</code> in <code>cases</code> and look up the strategy in <code>results</code>. If <code>expected_in_candidates</code> is <code>false</code>, routing excluded the right article before ranking. If the article was still a candidate but the answer was wrong, check whether the search returned anything and which article ranked first.</p>
+<p>In <code>totals</code>, compare the number of correct answers (<code>correct</code>) and the number of articles scored (<code>articles_scored</code>) for each strategy. Did the amount of work change even if the answers stayed the same? When can you search just one section, and when should you broaden the search?</p>
 <h2 id="two-equal-tasks">When Both Tasks Are Equally Important</h2>
 <p>“How do I pay the invoice? How do I set up a webhook?” The first question needs Billing, the second Integrations. Returning the payment article helps with one task and leaves the other open.</p>
 <p>The earlier comparison had one expected result. The user had specified the order even when the query mentioned two topics. Here we write down two equal tasks and one reference article for each before running. The response is complete when both IDs appear, regardless of order.</p>
@@ -2313,7 +2320,7 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
 </tr>
 </tbody>
 </table>
-<p><a href="routing_exercise_case.json">The article texts</a> show everything available to search. Read them, choose a route, and predict which tasks it will cover and how many articles it will score. Then decide which route to try if the Guides section is unavailable.</p>
+<p>Open <a href="routing_exercise_case.json">routing_exercise_case.json</a> in the chapter folder. Read the articles in <code>sections</code> and the two subqueries in <code>tasks</code>. Choose a route from the table below. Predict which tasks it will cover and how many articles it will score. Then decide which route to try if the Guides section is unavailable.</p>
 <table>
 <thead>
 <tr>
@@ -2384,6 +2391,7 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
 </tr>
 </tbody>
 </table>
+<p>Cross out <code>guide-audit</code> in the <code>guide</code> row. What remains in that result set? Which other route lets you both download the CSV and give the auditor read-only access? Name one article for each task.</p>
 <p>Each article returned by the first two routes gives a valid way to get last week's CSV. The <a href="routing_exercise_reference.json">reference labels</a> accept either for <code>export</code>. In <code>reports</code>, the access instructions are outside the candidate set. In <code>whole</code>, they are candidates, but <code>auditor-view</code> matches six words while each of the two CSV articles matches eleven. Both result slots go to the same task.</p>
 <p><strong>If Guides is available</strong>, <code>guide-audit</code> meets both criteria. It covers last week's CSV and the Viewer role. On these fixtures the route needs only two article scores. <strong>If Guides is unavailable</strong>, <code>split</code> sets aside one slot for each task at the same scoring cost as <code>whole</code>. Try both routes and compare what happens to <code>auditor-view</code>.</p>
 <p>The example runs offline. It applies the reference labels after retrieval to check whether the instructions cover both tasks. In a live application, keeping both the results and the per-task coverage makes it possible to tell whether to search another section or change which candidates make the final set.</p>

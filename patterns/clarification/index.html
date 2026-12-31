@@ -1478,7 +1478,7 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 </code></pre></div>
 <p>In a live conversation, associate the saved options with the specific question. If the user says “Use the week of March 16–22,” the reply supplies new dates directly.</p>
 </details>
-<p><strong>Test the month boundary.</strong> Keep the same question from March 16. The user replies “The month” on April 1. Which month will each implementation use? Predict both totals from the log, then run the comparison.</p>
+<p><strong>Test the month boundary.</strong> Keep the same question from March 16. The user replies “The month” on April 1. Which month will each implementation use? Open <code>daily_orders</code> in <code>data.json</code>. If you are working on paper, add seven orders on March 1 and one on March 8 to the figures at the start of the chapter. In February, there were two orders on the 1st, three on the 14th, and four on the 28th. Predict both totals, then run the comparison.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--period<span class="w"> </span>month<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-04-01<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1487,7 +1487,7 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 </details>
 <h3 id="explicit-dates">When the user supplies their own dates</h3>
 <p>Return to the question from March 16. The assistant offered the week of March 9–15 or the month of February 1–28. This time the user replies on March 23, “From March 12 through March 18.” The conversation establishes the year. The reply supplies a new interval with both endpoints included.</p>
-<p>Compare two branches. The <code>closest</code> branch finds the offered interval with the most calendar days in common with the requested dates. If one option wins, it calculates over that entire option. The <code>exact</code> branch passes the dates from the reply to the calculation. Both branches receive the dates already extracted from the reply and use the same order log.</p>
+<p>Compare two branches. The <code>closest</code> branch compares the dates in the reply with each of the two periods it offered. If one period overlaps the requested range by more days, the assistant counts orders for that entire period. The <code>exact</code> branch passes the dates from the reply to the calculation. Both branches receive the dates already extracted from the reply and use the same order log.</p>
 <ol>
 <li>Find the days March 12–18 has in common with each offered option. What dates will each branch put in its report?</li>
 <li>The log shows four orders on March 9, two on March 15, and eight on March 16. How many orders will each branch count?</li>

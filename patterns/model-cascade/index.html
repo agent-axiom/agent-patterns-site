@@ -1993,7 +1993,6 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>In the second batch K3 asks for four boxes of five packs. The first reply is <code>add 20</code> and the second is <code>add 5</code>. Which policy gets credit for a correct command? With a limit of 6 per request, how many second calls can we buy while keeping the batch below 30 units?</p>
 <p><a href="mix.html">Build your own batch</a> or run <a href="mix.py">the example</a> from the <a href="experiment.zip">chapter archive</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
-python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <details>
 <summary>Check the calculation at a limit of 6</summary>
@@ -2061,7 +2060,9 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class
 </table>
 <p>Four escalations cost 6 + 4 × 5 = 26 including the first calls. The fifth brings the total to 31. In the second batch the expensive model fixes K1 and K4 but changes 20 packs to 5 in K3. The cascade gets one more command right than the compact model. Calling the expensive model directly gets the same five right for one unit less.</p>
 </details>
-<p>Lower the limit to 5. One policy can still pay for the expensive call. Another falls one unit short after the first call. Which one will send more commands?</p>
+<p>Lower the limit to 5 units per request. Compare the cascade with calling the expensive model directly. How many requests in each batch will go without a command under each policy? Write down your prediction, then check it.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
 <details>
 <summary>Compare the batches at a limit of 5</summary>
 <p>The cascade spends 6 in both batches. It returns five correct commands and withholds one in the first batch. It returns one correct command and withholds five in the second. Cost per correct parse goes from 1.20 to 6.00. In the second batch the expensive model also costs 6.00 per correct parse. It makes one error and withholds nothing. What if all requests use boxes (<code>111111</code>)? The cascade spends 6 but returns no commands. Cost per correct parse is undefined.</p>
@@ -2070,7 +2071,7 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
 <p>Six initial calls and one escalation cost 6 + 5 = 11. The expensive model fixed a mistake on K1. On K3 it replaced the correct quantity of 20 packs with 5 (<code>K3=spoiled</code>). The cost per correct parse rose from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>.</p>
-<p>Change only the limit to <code>--budget 5</code>. The first call leaves 4 units. The second costs 5, so the cascade withholds the command for K3 (<code>K3=budget_fallback</code>). It still gets five commands right, and the batch now costs 6. The cost per correct parse is <strong>6 / 5 = 1.20</strong>. The warehouse receives five correct commands and no incorrect ones. One request still needs manual review.</p>
+<p>Run the command again with the same mask, <code>001000</code>. Change only <code>--budget 6</code> to <code>--budget 5</code>. The first call leaves 4 units. The second costs 5, so the cascade withholds the command for K3 (<code>K3=budget_fallback</code>). It still gets five commands right, and the batch now costs 6. The cost per correct parse is <strong>6 / 5 = 1.20</strong>. The warehouse receives five correct commands and no incorrect ones. One request still needs manual review.</p>
 <p>Run <code>python3 test_mix.py</code> from the chapter archive to check both cases.</p>
 <h2 id="queue-budget">Two escalations for five requests</h2>
 <p>Now we have 15 units <strong>for the whole queue</strong>. Five first calls cost 5. All drafts passed the required checks. We can afford two more calls at 5 each. Pick by arrival (<code>fifo</code>), expected gain in correct commands (<code>gain</code>), loss per error (<code>loss</code>) or expected loss reduction (<code>weighted</code>).</p>
@@ -2285,7 +2286,7 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<s
 </tbody>
 </table>
 <p>All four runs cost 15 units. In the first shift Q5 arrives third. Its score clears the threshold. The expensive model replaces <code>remove 18</code> with <code>remove 2</code>. We trade a 10-point error on Q5 for a 3-point error on Q4. The reserve saves 7 points.</p>
-<p>In the second shift Q1 arrives third. It falls short of the threshold. Find <code>Q2 score=0.9 call left=0</code> in the output. Why spend a call on a score of 0.9 when we passed on 1.8 earlier? Q2 arrived fourth, after the restriction lifted. Both models understood the delivery inquiry correctly. By the time Q5 arrived, the money was gone. We incurred the 10-point loss on Q5 plus another 3 for the missed correction on Q4.</p>
+<p>In the second shift the reserve policy passes over Q4 with a score of 1.8 and Q1 with a score of 1.2. Why spend the last call on Q2 with a score of just 0.9? From the fourth request onward, any positive score qualifies. Both models understood the delivery inquiry correctly. By the time Q5 arrived, the money was gone. We incurred the 10-point loss on Q5 plus another 3 for the missed correction on Q4.</p>
 </details>
 <h3 id="stream-release">What if we hold the reserve until the last message?</h3>
 <p>Replay the second shift with <code>--release-at 5</code>. Then go back to the first shift and suppose the warehouse has time to check Q5 before the truck leaves. As in the previous exercise, a mistake on Q5 now costs 3 points. Before running the commands, decide whether Q1 will get a second read.</p>

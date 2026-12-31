@@ -1986,12 +1986,13 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>The other two strategies are stable under reversal. But <code>stop</code> sent three requests for review, while <code>priority</code> sent one. You can measure accuracy on the two requests with a known rule. On the third, check separately whether the assistant withheld an unsupported verdict. Counting every pause as a mistake would reward guessing in E11.</p>
 </details>
 <h3 id="one-read-left">One read left</h3>
-<p>E11 requires both clauses. Can you stop after one read if the first document gives an exact deadline? Reverse the search order.</p>
+<p>E11 requires both clauses. Is one read enough if the first document gives an exact deadline? Reverse the search order. Compare the reasons <code>priority</code> stops with a budget of one read and with a budget of two.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--reverse<span class="w"> </span>--json
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>The first run finds seven days in the manual and lists the appendix under <code>pending</code>. The second finds ten days in the appendix and leaves the manual unread. All three strategies pause with reason <code>budget</code> in both runs. They have yet to choose between deadlines.</p>
-<p>Restore the two reads. Now <code>priority</code> pauses with reason <code>conflict</code>. We know both deadlines but lack a precedence rule for chat. The first pause calls for another read. The second calls for a decision from the process owner.</p>
+<p>The third run allows two reads. Now <code>priority</code> pauses with reason <code>conflict</code>. We know both deadlines but lack a precedence rule for chat. A <code>budget</code> pause calls for another read. A <code>conflict</code> pause calls for a decision from the process owner.</p>
 <h3 id="what-authorizes-the-choice">What authorizes the choice?</h3>
 <p>In the <a href="data.json">example data</a>, the <code>conflict</code> section stores search order in <code>hits</code> and precedence rules in <code>register</code>. Each rule has a scope. It resolves a disagreement between a specific pair of clauses about re-export deadlines. It tells us nothing about how long to retain reports, even if the same documents discuss retention.</p>
 <p>The program checks the pair of addresses and builds the <code>limits</code> dictionary in search order. Each key identifies a clause, and its value is the last eligible day. For <code>priority</code>, the value of <code>winner</code> comes from the row for the submission channel. For chat it is <code>None</code>.</p>
@@ -2185,7 +2186,7 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <p>The third read for <code>recheck</code> is <code>app-v2</code> again. The fee stays in <code>unanswered</code>. The third read for <code>tariff</code> is <a href="sources.html#fee-a">plan A</a>. The <code>answers</code> object gains a <code>free</code> entry with the value <code>true</code>, a price of RUB 0 and a citation. The store’s condition is met.</p>
 </details>
 <h3 id="who-qualifies-for-a-free-export">Who qualifies for a free export?</h3>
-<p>In <strong>E16</strong> the store names plan B. In <strong>E17</strong> it names plan C. Everything else stays the same. Read <a href="sources.html#fee-b">plan B</a> and <a href="sources.html#fee-c">plan C</a>. Write one sentence about the fee for each store. When do you know the store’s condition has failed? When do you still lack evidence?</p>
+<p>The store in <strong>E16</strong> uses <a href="sources.html#fee-b">plan B</a> and the store in <strong>E17</strong> uses <a href="sources.html#fee-c">plan C</a>. Both stores are in the pilot group and submit requests through the portal. Before running the example, open <code>last_read.fees</code> in <a href="data.json"><code>data.json</code></a> and read the <code>text</code> field of <code>fee-b</code> and <code>fee-c</code>. Write one sentence about the fee for each store. When do you know the store’s condition has failed? When do you still lack evidence?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
 </code></pre></div>
 <details>

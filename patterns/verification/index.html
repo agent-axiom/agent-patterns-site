@@ -892,10 +892,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#paired-results" class="md-nav__link">
+  <a href="#paired-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Results across all six pairs
+        Exercise. How many errors survive a cautious edit?
       
     </span>
   </a>
@@ -903,10 +903,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#paired-exercise" class="md-nav__link">
+  <a href="#paired-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercise. How many errors survive a cautious edit?
+        Results across all six pairs
       
     </span>
   </a>
@@ -1662,10 +1662,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#paired-results" class="md-nav__link">
+  <a href="#paired-exercise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Results across all six pairs
+        Exercise. How many errors survive a cautious edit?
       
     </span>
   </a>
@@ -1673,10 +1673,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#paired-exercise" class="md-nav__link">
+  <a href="#paired-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercise. How many errors survive a cautious edit?
+        Results across all six pairs
       
     </span>
   </a>
@@ -2166,7 +2166,7 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 </tr>
 <tr>
 <td>M2</td>
-<td>The draft assigns the reduction to shipping damage. In the register, the whole reduction comes from size-related returns.</td>
+<td>The draft says fewer customers returned items because of shipping damage. The register shows three such returns in each month. Returns due to poor fit fell from 12 to 4.</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
@@ -2202,18 +2202,22 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <span class="n">missed</span> <span class="o">=</span> <span class="n">before</span> <span class="o">&amp;</span> <span class="n">after</span>      <span class="c1"># The error remained</span>
 <span class="n">introduced</span> <span class="o">=</span> <span class="n">after</span> <span class="o">-</span> <span class="n">before</span>  <span class="c1"># The edit added an error</span>
 </code></pre></div>
+<h3 id="paired-exercise">Exercise. How many errors survive a cautious edit?</h3>
+<p>Imagine that in M3 the editor kept the figures, cited <code>reasons-preliminary</code> and wrote the following explanation.</p>
+<blockquote>
+<p>The preliminary export attributed the whole increase to items failing to match their descriptions. That export was withdrawn, so we cannot determine the reasons from it.</p>
+</blockquote>
+<p>Which original error did the editor fix? Which one remains? Grade this edit first. Then run both commands and compare your assessment with the model’s replies.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paired_revisions.py
 python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--json
 </code></pre></div>
 <p>Compare the <code>applied</code> flag, final <code>response</code> and three error lists with the <a href="paired_records.json">raw replies and CLI telemetry</a> and the assessment rationale.</p>
-<h3 id="paired-results">Results across all six pairs</h3>
-<p><a href="#recalculation-results">Both M policies</a> got all six summaries right. In M3 both cite <code>reasons-approved</code> and attribute the increase to picking errors. The exports have identical rates. In M4 both limit the observation to two inspected returns. Full revision preserved the figures in all six cases. The scoped editor preserves them by construction.</p>
-<h3 id="paired-exercise">Exercise. How many errors survive a cautious edit?</h3>
-<p>Imagine the M3 editor kept the figures and wrote, “The preliminary export attributed the whole increase to items failing to match their descriptions. That export was withdrawn, so we cannot determine the reasons from it.” It cites <code>reasons-preliminary</code>. Which original error is fixed, and which one remains? Grade the hypothetical edit first. Then run M3 to see what the model did.</p>
 <details>
 <summary>Answer. Which finding is still missing?</summary>
 <p>The hypothetical edit withdraws the incorrect explanation and acknowledges that the preliminary export was withdrawn. It fixes <code>superseded:description-growth</code>. An approved breakdown is available, so <code>finding:picking-growth</code> remains missing. In the recorded run, both branches identified picking errors and cited the approved breakdown. Each fixed two errors in M3.</p>
 </details>
+<h3 id="paired-results">Results across all six pairs</h3>
+<p><a href="#recalculation-results">Both M policies</a> got all six summaries right. In M3 both cite <code>reasons-approved</code> and attribute the increase to picking errors. The exports have identical rates. In M4 both limit the observation to two inspected returns. Full revision preserved the figures in all six cases. The scoped editor preserves them by construction.</p>
 <h2 id="recalculation-first">When both the figures and the explanation are wrong</h2>
 <p>The M1–M6 drafts already contained verified figures. Let's move one step earlier in the editing process. Suppose a report gives a wrong figure and draws a conclusion the source cannot support. We can ask the model to revise the whole report, or we can first recompute the figures from the register and let the model edit only the explanation and citations. We compare these two workflows on the same six original drafts.</p>
 <table>

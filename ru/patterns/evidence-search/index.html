@@ -1986,12 +1986,13 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>Порядок выдачи не повлиял на остальные решения. Стратегия <code>stop</code> передала специалисту три обращения, а <code>priority</code> — одно. В E9 и E10 проверяйте верность ответа, в E11 — обоснованность остановки. Штраф за любую остановку поощряет догадку в E11.</p>
 </details>
 <h3 id="_9">Если осталось одно чтение</h3>
-<p>В E11 оба пункта обязательны. Хватит ли одного чтения, если первый документ уже даёт точный срок? Поменяйте порядок выдачи.</p>
+<p>В E11 оба пункта обязательны. Хватит ли одного чтения, если первый документ уже даёт точный срок? Поменяйте порядок выдачи. Сравните причины остановки <code>priority</code> при лимитах в одно и два чтения.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--reverse<span class="w"> </span>--json
+python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>В первом запуске мы знаем о семи днях из инструкции. В <code>pending</code> осталось приложение. Во втором известны десять дней из приложения, а прочитать нужно инструкцию. В обоих случаях все три стратегии останавливаются с причиной <code>budget</code>. До выбора между сроками дело ещё не дошло.</p>
-<p>Верните два чтения. Теперь для <code>priority</code> причина остановки — <code>conflict</code>. Оба срока известны, но для чата не задан приоритет. В первом случае нужно дочитать документ, во втором — уточнить правило у владельца процесса.</p>
+<p>В третьем запуске доступны два чтения. Теперь для <code>priority</code> причина остановки — <code>conflict</code>. Оба срока известны, но для чата не задан приоритет. При остановке с причиной <code>budget</code> нужно дочитать документ, а при <code>conflict</code> — уточнить правило у владельца процесса.</p>
 <h3 id="_10">Откуда берётся право выбрать срок</h3>
 <p>В <a href="data.json">данных примера</a> раздел <code>conflict</code> хранит порядок выдачи в <code>hits</code>, а правила выбора — в <code>register</code>. У правила есть границы применения. Оно разрешает расхождение между конкретной парой пунктов о повторной выгрузке. По нему нельзя решить, как долго хранить отчёт, даже если этот вопрос разбирается в тех же документах.</p>
 <p>Программа проверяет пару адресов и собирает прочитанные сроки в словарь <code>limits</code> в порядке выдачи. Ключ — адрес пункта, значение — номер последнего дня. Для <code>priority</code> в <code>winner</code> попадает адрес из строки нужного канала. Для чата это <code>None</code>.</p>
@@ -2185,7 +2186,7 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <p>У <code>recheck</code> третий адрес снова <code>app-v2</code>. Срок подтверждён дважды, цена осталась в <code>unanswered</code>. У <code>tariff</code> третий адрес — <a href="sources.html#fee-a">тариф A</a>. В <code>answers</code> добавилось поле <code>free</code> со значением <code>true</code>, ценой 0 рублей и ссылкой. Условие магазина выполнено.</p>
 </details>
 <h3 id="_16">Кому положена бесплатная выгрузка?</h3>
-<p>В <strong>E16</strong> у магазина <a href="sources.html#fee-b">тариф B</a>, в <strong>E17</strong> — <a href="sources.html#fee-c">тариф C</a>. Остальные условия те же. Ответьте каждому магазину одной фразой. Где условие о цене точно не выполнено? Где вам не хватает сведений?</p>
+<p>В <strong>E16</strong> у магазина <a href="sources.html#fee-b">тариф B</a>, в <strong>E17</strong> — <a href="sources.html#fee-c">тариф C</a>. Оба магазина входят в пилотную группу и подают заявку через портал. До запуска откройте в <a href="data.json"><code>data.json</code></a> раздел <code>last_read.fees</code> и прочитайте поле <code>text</code> у <code>fee-b</code> и <code>fee-c</code>. Ответьте каждому магазину одной фразой. Где условие о цене точно не выполнено? Где вам не хватает сведений?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>

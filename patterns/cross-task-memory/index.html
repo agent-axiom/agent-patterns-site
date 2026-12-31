@@ -2171,7 +2171,7 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 <p>In P22, the program closes the connection, reopens the database and starts with an empty cache. Now <code>db_only</code> gives the expected answer. Testing deletion only after restarting would miss the error in P21.</p>
 <h3 id="can-a-delayed-copy-restore-the-default">Can a delayed copy restore the default?</h3>
 <p>Before S10, a copy of the format from version 9 entered a synchronization queue. Suppose delivery takes so long that the copy arrives after P22. For P23, choose between two approaches. Both evict the cache entry. The <code>both</code> strategy deletes the database row. The <code>marker</code> strategy keeps version 10 under the same key and sets both the value and the source to <code>NULL</code>.</p>
-<p>What difference does it make whether a row is missing or has no value if both lead the assistant to ask for a format?</p>
+<p>In P23 the queued copy of version 9 finally arrives. Which format will each strategy return? Will either ask the customer to choose?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23
 </code></pre></div>
 <details>
@@ -2509,12 +2509,12 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <details>
 <summary>Is clearing the database and cache enough? Test two failures</summary>
-<p>Run the exercise twice more. Before each run, predict the first step where the assistant will make a mistake.</p>
+<p>In the first run (<code>db_only</code>), delete Anna’s personal preference from the database and leave the cached copy in place. In the second (<code>both</code>), delete both copies of her preference. Neither run stores a deletion marker. For each run, predict the first request where the assistant will choose the wrong format.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>db_only
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>both
 </code></pre></div>
 <p>The first run deletes the record only from the database. The gatehouse sheet in P37 is still correct. In P38 the assistant looks up the personal setting for the first time since deletion and gets PDF from the cache.</p>
-<p>The second run clears both locations. P38 passes. In P40 the old copy of S12 fills the empty slot in the database and brings PDF back. Compare <code>replay_rows</code> with the default run. A value of one means that delivery inserted or updated a row. With the deletion marker in place the count is zero.</p>
+<p>The second run deletes both copies of Anna’s personal preference. The company default S11 applies in P38. In P40 the old copy of S12 fills the empty slot in the database and brings PDF back. Compare <code>replay_rows</code> with the default run. A value of one means that delivery inserted or updated a row. With the deletion marker in place the count is zero.</p>
 </details>
 <details>
 <summary>What if the assistant reads S12 again?</summary>

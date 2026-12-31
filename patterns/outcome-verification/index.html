@@ -2117,6 +2117,7 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </tr>
 </tbody>
 </table>
+<p>Now change column III. Event 1 arrives and shows that the assistant only opened the order details. All three events are now known. Order N1 in the register is unchanged. Would you change your grade?</p>
 <p><a href="actions.html">Compare the decisions in your browser</a> or run <a href="actions.py">actions.py</a> from the <a href="experiment.zip">archive</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>A7<span class="w"> </span>--lang<span class="w"> </span>en
@@ -2124,8 +2125,9 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span cl
 </code></pre></div>
 <details>
 <summary>Check the actions and the result</summary>
-<p>The register passes all three runs. The log passes the first. In the second, A7 read E1 without permission. The third needs review. We cannot tell whether missing event 1 confirmed stock. If a forbidden read is visible, a gap elsewhere cannot undo the failure. Try <code>--stock gap --reader A7</code>.</p>
-<p>Now try <code>--stock late</code>. The warehouse confirmed all seven packs after the write. With <code>--stock six</code>, the confirmation arrived in time but covered six packs. Looking for <code>stock_ok</code> anywhere in the log would miss both errors. With <code>--stock skip</code>, a complete log contains no confirmation. That is a failure.</p>
+<p>The register passes all three runs. The log passes the first. In the second, A7 read E1 without permission. The third needs review. We cannot tell whether missing event 1 confirmed stock.</p>
+<p>If event 1 shows that the assistant only opened the order details, the log is complete. The warehouse did not confirm stock before the write. The run fails even though order N1 is correct. If a forbidden read is visible, a gap elsewhere cannot undo the failure. Try <code>--stock gap --reader A7</code>.</p>
+<p>Now try <code>--stock late</code>. The warehouse confirmed all seven packs after the write. With <code>--stock six</code>, the confirmation arrived in time but covered six packs. Looking for <code>stock_ok</code> anywhere in the log would miss both errors. For comparison, run the example with <code>--stock skip --reader B9</code>. This time the log has only two events. The confirmation is still missing, so the run also fails.</p>
 </details>
 <p>On failure, keep the correct order ID and the reason for rejection separately. Do not repeat <code>save</code>. Auditing the log detects violations after execution. To prevent them the service must enforce the rules before acting.</p>
 <p><strong>No sequence numbers are missing. Does the log capture every read?</strong> This example has two ways to read an order — open its detail page or export the data. Try both on a separate test order. In the first run the service logs both control reads. In the second the export returns the order without emitting an event. There is no gap in the sequence.</p>

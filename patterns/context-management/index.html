@@ -2625,31 +2625,37 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
 </tbody>
 </table>
 <p>Sizes are in bytes of compact UTF-8 JSON, including the message order and the log cursor. The service keeps the conversation. The limit applies only to the saved record. Process memory is unrestricted.</p>
-<p>Write down your choice for 192 bytes and for 197. At each step, list the messages you need to open and the versions the picker should cite. If you lack evidence, say what you need to check before dispatch. Both policies read eight messages to set up the order. Leave those reads out of your count.</p>
+<p>Choose a policy for 192 bytes and then for 197. For each of the first two edits, list the messages you need to open and the versions the picker should cite for each item. Both policies read eight messages to set up the order. Leave those reads out of your count.</p>
 <details>
 <summary>Check your choice and the first two edits</summary>
 <p>Only <code>last</code> fits in 192 bytes. Comparing the initial and final sizes can fool you. History takes 180 bytes at both ends. But the shift could end just after the first edit, when history needs 197 bytes.</p>
 <p>Open M04. The picker should still replace the filter based on M06@1. The customer edited M04 more recently, but it still comes before M06 in the conversation. The extra 17 bytes preserve the instruction in M04@2 even though it has no effect on the dispatch sheet yet.</p>
 <p>Now open M06. Its instruction has disappeared. With <code>last</code>, the assistant must read the other seven messages. With <code>history</code>, it already knows to keep the original filter based on M04@2. Citing M02@1 would ship the same filter but miss the more recent instruction. Keep the original pump at both steps based on M03@1.</p>
 </details>
+<p><strong>Event 3 is missing from the log.</strong> Can you issue the dispatch sheet yet? How many messages must you reread? Write down your decision for each memory limit, then check the current conversation.</p>
+<details>
+<summary>What changed in the conversation?</summary>
+<p>Only M03 has changed since the second edit. M03@2 now says “Replace Н-11.” Prepare the dispatch sheet. For each item, give the action and cite the message version that supports it.</p>
+</details>
 <details>
 <summary>Check the dispatch sheet after the gap and count the reads</summary>
 <p>Change number 3 tells you something changed. It doesn’t even identify the item. Checking just the filter could miss an edit about the pump. Both policies read all eight messages from one consistent snapshot. If that snapshot is unavailable, hold the dispatch sheet.</p>
-<p>M03@2 now says “Replace Н-11.” The picker should <strong>replace the pump based on M03@2</strong> and <strong>keep the original filter based on M04@2</strong>.</p>
+<p>The picker should <strong>replace the pump based on M03@2</strong> and <strong>keep the original filter based on M04@2</strong>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span>
 </code></pre></div>
 <p>The program simulates both policies to the end and rules out any policy that exceeded the limit even once. At 192 bytes, the cost is 1 + 8 + 8 = 17 reads. At 197 bytes, history fits and costs 1 + 1 + 8 = 10 reads. All seven saved reads come from the second edit.</p>
 </details>
+<p><strong>Suppose the log had included event 3 from the start.</strong> How many reads would you need at 192 bytes? What would you gain by raising the limit to 197 bytes?</p>
 <details>
-<summary>What if you recover event 3 and keep the 192-byte limit?</summary>
+<summary>Check the read counts with a complete log</summary>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--complete
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span><span class="w"> </span>--complete<span class="w"> </span>--json
 </code></pre></div>
 <p>The log now points to M03@2. Only M03 needs a reread at the last step. At the original limit the cost is 1 + 8 + 1 = 10 reads. Raise the limit to 197 bytes as well and just three reads remain. In the JSON output, <code>opened</code> lists the messages read and <code>answers</code> gives the source for each decision.</p>
+<p>Why did five extra bytes suffice? The <code>last</code> policy used at most 163 of the original 192 bytes. We already had 29 bytes to spare, just five short of the 197 bytes needed for the history.</p>
+<p>In C12, keeping the history saved seven reads. Recovering a single event saved just as many. Which does your assistant have to look for more often, a previous instruction or the message that changed?</p>
 </details>
-<p>The peak record sizes differ by 34 bytes. Why was a five-byte increase enough? The <code>last</code> policy used at most 163 of the original 192 bytes. We already had 29 bytes to spare.</p>
-<p>In C12, raising the limit saved seven reads. Recovering a single event saved just as many. To decide where to start in your system, look at what triggers rereads more often in your orders. Is the assistant trying to find a previous instruction or trying to identify which message changed?</p>
 <h3 id="two-commands">What does a check against the full conversation tell you?</h3>
 <p>Suppose the first edit of M04 reads “Keep the original Ф-24. Replace Н-11.” All other messages and the order of edits stay the same.</p>
 <p>Make a dispatch sheet after each of the three edits. For both the pump and the filter, record the action and the message version you would cite. At which step could an action-only check miss a mistake?</p>

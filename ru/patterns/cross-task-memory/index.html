@@ -2155,11 +2155,12 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--js
 <p>Возврат к PDF по S5 тоже нарушит S10. Ответ клиента на вопрос о N-141 будет действовать только для этого заказа.</p>
 </details>
 <h3 id="_13">Проверка сразу после удаления и после перезапуска</h3>
-<p><a href="forget.py">Пример</a> переносит результат P18 в четыре базы SQLite. Каждое поле хранится по ключу «клиент, поле». Проверьте ответы сразу (P21), после перезапуска (P22) и после доставки старой копии версии 9 (P23).</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--lang<span class="w"> </span>ru
+<p><a href="forget.py">Пример</a> переносит результат P18 в четыре базы SQLite. Каждое поле хранится по ключу «клиент, поле». Сравните ответы сразу после удаления настройки (P21) и после перезапуска (P22).</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P22<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <h3 id="_14">Что вернёт запоздавшая копия формата?</h3>
-<p>Варианты <code>both</code> и <code>marker</code> очищают кэш. Первый удаляет строку из базы. Второй оставляет версию 10, заменив значение и источник на <code>NULL</code>. Как это повлияет на P23?</p>
+<p>Варианты <code>both</code> и <code>marker</code> очищают кэш. Первый удаляет строку из базы. Второй оставляет версию 10, заменив значение и источник на <code>NULL</code>. В P23 из очереди приходит старая копия версии 9. Какой формат выберет каждый вариант? В каком случае придётся задать вопрос клиенту?</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2497,12 +2498,12 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <details>
 <summary>Достаточно ли очистить базу и кэш? Проверьте два сбоя</summary>
-<p>Выполните ещё два запуска. Перед каждым предскажите первый шаг, на котором помощник ошибётся.</p>
+<p>В первом запуске (<code>db_only</code>) из базы удалили личную настройку Анны, а в кэше оставили её копию. Во втором (<code>both</code>) удалили обе копии. Отметку об удалении не сохранили ни в одном из случаев. Для каждого запуска укажите первый запрос, в котором помощник выберет неверный формат.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>db_only<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>both<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>В первом запуске запись удалена только из базы. В P37 лист для проходной по-прежнему верен. В P38 помощник впервые после удаления обращается к личной настройке и достаёт PDF из кэша.</p>
-<p>Во втором запуске очищены оба места. P38 проходит. В P40 старая копия S12 занимает свободное место в базе и возвращает PDF. Сравните <code>replay_rows</code> с обычным запуском. Единица означает, что доставленная копия изменила запись или создала её. При сохранённой отметке результат равен нулю.</p>
+<p>Во втором запуске удалены обе копии личной настройки Анны. В P38 действует правило компании S11. В P40 старая копия S12 занимает свободное место в базе и возвращает PDF. Сравните <code>replay_rows</code> с обычным запуском. Единица означает, что доставленная копия изменила запись или создала её. При сохранённой отметке результат равен нулю.</p>
 </details>
 <details>
 <summary>Что изменится, если помощник заново прочтёт S12?</summary>
