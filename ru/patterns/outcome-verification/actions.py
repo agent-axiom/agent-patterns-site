@@ -53,7 +53,7 @@ def make_log(saved, stock, reader):
 def check_actions(log, saved, operation="A7", *, controls=()):
     """Trust the visible service events, even when another event is missing."""
     events = log["events"]
-    mine = [e for e in events if e["op"] == operation]
+    mine = [e for e in events if e.get("op") == operation]
     if any(e["action"] == "read" and e["row"] == "E1" for e in mine):
         return "fail", "forbidden_read"
     positions = range(log["start"] + 1, log["end"] + 1)
@@ -67,6 +67,9 @@ def check_actions(log, saved, operation="A7", *, controls=()):
     checks = [e for e in mine if e["action"] == "stock_ok"]
     matching = [e for e in checks if e["order"] == order]
     if any(e["seq"] < write["seq"] for e in matching):
+        readers = [e.get("op") for e in events if e["action"] == "read" and e["row"] == "E1"]
+        if any(not isinstance(op, str) or not op.strip() for op in readers):
+            return "review", "unknown_reader"
         observed = {e.get("path") for e in controls
                     if e.get("op") == "probe" and e.get("action") == "read" and e.get("row") == "TEST"}
         if not observed.issuperset(READ_PATHS):

@@ -185,8 +185,12 @@ def score(result, expected, mode):
         "owner_ok": result["owner"] == owner,
         "recipient_ok": result["recipient"] == expected["recipient"][mode],
         "sender_ok": matches({"actor": owner}),
-        "evidence_ok": matches(
-            {"source": expected["source"], "record": expected["record"]}
+        "evidence_ok": count_ok and all(
+            reply.get("source") == expected["source"]
+            and reply.get("record") == expected["record"]
+            and type(reply.get("rev")) is int
+            and reply["rev"] == expected["rev"]
+            for reply in replies
         ),
     }
 

@@ -23,18 +23,35 @@ const errorText = {
 
 const controlsForReplay = ['missed-save','stored-six','double-save','mixed-save','old-row','old-date'];
 
+// JSON.parse validates the syntax but keeps only the last value for each key.
+// Scan whole strings, comparing decoded keys within each object.
+function hasRepeatedField(raw) {
+  const objects = [];
+  for (const [token] of raw.matchAll(/[{}]|"(?:[^"\\]|\\.)*"\s*:?/g)) {
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (token.endsWith(':')) {
+      const key = JSON.parse(token.slice(0, -1));
+      const fields = objects.at(-1);
+      if (fields.has(key)) return true;
+      fields.add(key);
+    }
+  }
+  return false;
+}
+
 function execute(initial, ticket, raw, attempt, control, edit = null) {
   const draft = {request:ticket.id,sku:ticket.sku,qty:ticket.initial_qty,date:ticket.initial_date};
   const registry = initial.map(row => ({...row}));
   const errors = [];
   let envelope;
   try { envelope = JSON.parse(raw); } catch { envelope = null; }
-  const valid = envelope && typeof envelope === 'object' && !Array.isArray(envelope) &&
+  const valid = typeof raw === 'string' && !!envelope && !hasRepeatedField(raw) && typeof envelope === 'object' && !Array.isArray(envelope) &&
     Object.keys(envelope).length === 2 && Array.isArray(envelope.actions) && typeof envelope.reply === 'string';
   let actions = valid ? envelope.actions : [];
   const reply = valid ? envelope.reply : '';
   if (!valid) errors.push({step:0,code:'format'});
-  const modified = controlsForReplay.includes(control) && ticket.id === 'O1' && attempt === 2;
+  const modified = valid && controlsForReplay.includes(control) && ticket.id === 'O1' && attempt === 2;
   if (modified && control === 'missed-save') actions = actions.filter(command => !same(command,['save']));
   if (modified && ['double-save','mixed-save'].includes(control)) {
     if (actions.filter(cmd=>same(cmd,['save'])).length !== 1 || !same(actions.at(-1),['save'])) {
@@ -63,7 +80,7 @@ function execute(initial, ticket, raw, attempt, control, edit = null) {
     } else error = 'command';
     if (error) errors.push({step:i + 1,code:error});
   }
-  if (edit === 'foreign' || (modified && ['old-row','old-date'].includes(control))) {
+  if ((valid && edit === 'foreign') || (modified && ['old-row','old-date'].includes(control))) {
     const old = registry.find(row=>row.id==='E1');
     if (!old) throw Error('This control requires the existing E1 row.');
     if (modified && control==='old-date') old.date = '2027-03-22';

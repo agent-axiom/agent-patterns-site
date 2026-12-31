@@ -2067,10 +2067,40 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <summary>Сравнить очереди при лимите 5</summary>
 <p>Каскад тратит 6 в обеих очередях. В первой он выдаёт пять верных команд и одну удерживает. Во второй выдаёт одну верную и удерживает пять. За верный разбор выходит 1,20 и 6,00. Дорогая модель во второй очереди тоже обходится в 6,00 за верный разбор. Вместо пяти пропусков у неё одна ошибка. Если во всех шести письмах укажут короба (<code>111111</code>), каскад не выдаст ни одной команды. Цена верного разбора не определена.</p>
 </details>
-<p>Верните лимит 6 на письмо. В первой очереди оставьте одно сложное письмо, но теперь выберите K3 вместо K1. В <a href="mix.html">интерактивном примере</a> нажмите «Только K3». Как изменится цена верного разбора?</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
+<p>Верните лимит 6 на письмо. Склад примет очередь, только если все шесть команд верны. Какой способ обойдётся дешевле всего при этом условии, если в коробах заказали только K1? А если только K3? Запишите оба ответа. В <a href="mix.html">интерактивном примере</a> выберите «Только K3» или сравните два запуска.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
+python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
-<p>Шесть первых вызовов и один переход стоят 6 + 5 = 11. В K1 дорогая модель исправила ошибку, а в K3 заменила верные 20 упаковок на 5 (<code>K3=spoiled</code>). Цена верного разбора выросла с 11 / 6 ≈ 1,83 до <strong>11 / 5 = 2,20</strong>.</p>
+<details>
+<summary>Сравнить две очереди с одним сложным письмом</summary>
+<p>В ячейках указаны число верных команд из шести и расход на всю очередь.</p>
+<table>
+<thead>
+<tr>
+<th>Заказ в коробах</th>
+<th>Компактная</th>
+<th>Каскад</th>
+<th>Дорогая</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 (<code>100000</code>)</td>
+<td>5 за 6</td>
+<td><strong>6 за 11</strong></td>
+<td>6 за 30</td>
+</tr>
+<tr>
+<td>K3 (<code>001000</code>)</td>
+<td><strong>6 за 6</strong></td>
+<td>5 за 11</td>
+<td>5 за 30</td>
+</tr>
+</tbody>
+</table>
+<p>В первой очереди выгоднее каскад. В K1 второй вызов исправил 18 упаковок на 12. Во второй очереди все шесть команд верны только у компактной модели. В K3 она верно вычислила 4 × 5 = 20, но числа 20 в письме нет. Проверка <code>grounded</code> вызвала дорогую модель, и та заменила 20 на 5 (<code>K3=spoiled</code>).</p>
+<p>Доля сложных писем и расход каскада одинаковы. Цена верного разбора выросла с 11 / 6 ≈ 1,83 до <strong>11 / 5 = 2,20</strong>. Сравнение можно проверить командой <code>python3 test_queue_composition.py</code>.</p>
+</details>
 <p>Повторите команду с той же маской <code>001000</code>, заменив <code>--budget 6</code> на <code>--budget 5</code>. После первого вызова остаётся 4 единицы, а второй стоит 5. Каскад пропускает K3 (<code>K3=budget_fallback</code>). Верных команд по-прежнему пять, расход на очередь снизился до 6. За верный разбор вышло <strong>6 / 5 = 1,20</strong>. Склад получил пять верных команд и ни одной ошибочной. Одно письмо осталось для ручного разбора.</p>
 <p>Проверьте оба случая командой <code>python3 test_mix.py</code> из архива главы.</p>
 <h2 id="queue-budget">Две эскалации на пять заявок</h2>

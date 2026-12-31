@@ -890,6 +890,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Запускаемый пример">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approval-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую карточку вернёт помощник после перезапуска?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1392,6 +1409,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Запускаемый пример">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approval-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Какую карточку вернёт помощник после перезапуска?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1815,6 +1849,17 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>P1 теперь предлагает перенос <strong>с 14 на 15 октября</strong>. Вторая строка — <code>8 9 M2</code>. Клиент видел и подтвердил переход от версии 8.</p>
+<h3 id="approval-recovery">Какую карточку вернёт помощник после перезапуска?</h3>
+<p>Вернёмся к исходному B8. На карточке P1 клиент видел перенос BR-204 <strong>с 12 на 15 октября</strong> и нажал кнопку подтверждения (M2). Затем администратор перенёс бронь на 14-е. Версия выросла с 7 до 8. Перед записью помощник перезапустился. Новой карточки клиент не видел.</p>
+<p>Один исполнитель заново строит P1 по текущей брони и повторяет M2. Другой восстанавливает снимок показанной карточки вместе с ответом клиента. Для каждого запишите исходную дату в P1, итоговую дату в реестре и число переносов от помощника. Затем запустите <a href="approval_recovery.py">имитацию перезапуска</a> из архива главы.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>approval_recovery.py<span class="w"> </span>--lang<span class="w"> </span>ru
+</code></pre></div>
+<details>
+<summary>Сравнить обе попытки с B8 без перезапуска</summary>
+<p>В исходном B8 и со снимком P1 ссылается на 12 октября и версию 7. В реестре уже 14-е и версия 8. Обе попытки заканчиваются с <code>stale_booking</code>, записей нет.</p>
+<p>Заново собранная P1 начинается с 14-го. Проверка версии проходит, в реестре появляются <strong>15 октября и версия 9</strong>. Единственная запись ссылается на M2. Найдите отличие от предыдущего опыта с выводом <code>8 9 M2</code>. Там клиент видел переход с 14-го на 15-е. Здесь помощник сам приписал ему согласие на этот переход.</p>
+<p>Если снимок потерян, покажите актуальные условия и получите новое согласие. Перед записью ещё раз проверьте полномочия. Повторите опыт с <code>--unchanged</code>. Администратор не менял бронь. Какой из вариантов по-прежнему не должен ничего записать? Проверьте себя командой <code>python3 test_approval_recovery.py</code>.</p>
+</details>
 <h2 id="tool-arguments">Что получит инструмент после подтверждения?</h2>
 <p>Вернёмся к P1. Клиент подтвердил перенос BR-204 на 15 октября сообщением M2. Новую карточку никто не показывал. Но при сборке вызова <code>reschedule</code> помощник взял 16 октября из соседнего варианта. Проверка согласия по-прежнему находит M2 и P1. Где теперь можно заметить ошибку?</p>
 <p>У того же клиента есть вторая бронь BR-205. Обе на 12 октября, обе версии 7. Что произойдёт, если дату передать верно, а номер взять от второй брони? Предскажите число вызовов и состояние <strong>обеих</strong> записей.</p>

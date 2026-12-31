@@ -5,7 +5,7 @@ from copy import deepcopy
 import json
 
 from experiment import ROOT, Meter, read, run, same_content
-from revision import CHANGES, EXTRA, prepare
+from revision import CHANGES, EXTRA, channel_lines, prepare
 
 
 def current(rows):
@@ -111,6 +111,6 @@ if __name__ == "__main__":
                     a = row["approval"]
                     print(" ", row["id"], "replaces", row["replaces"] or "-", "·",
                           a["id"], a["supervisor"], "·", row["report"]["total"],
-                          "·", row["report"]["lines"][1]["source"])
+                          "·", channel_lines(row["report"])["market"]["source"])
                 for key in ("current", "original_intact", "correction_applied"):
                     print(" ", key, result[key])

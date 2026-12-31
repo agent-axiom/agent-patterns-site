@@ -1810,6 +1810,7 @@
 </code></pre></div>
 <p>After M2 the log is at version 2 and the finding at version 1. On <a href="playground.html?case=H5&amp;step=5">step 5</a> the method returns <code>"stale"</code> before <code>append</code>. The <code>outbox</code> stays empty.</p>
 <p>On step 6 the specialist checks A18. On <a href="playground.html?case=H5&amp;step=7">step 7</a> the versions match. The outbox holds one reply about ₽450 from support in a consultation or the specialist in a handoff.</p>
+<p>In H5 the evaluator checks three fields of the outgoing reply against the scenario’s expected outcome. Message M2 and record A18 must appear with ticket version 2. A reply that cites version 1 fails the check even if the amount is correct.</p>
 <p>Return to H3 and switch the specialist to <strong>original packet only</strong>. The correction still arrived and is present in the log, but the calculation uses M1. The finding is ₽0 with record A17. That stale finding stays on the ticket, and the customer keeps waiting. To close the ticket, revise the finding using M2. Another attempt to send the same finding will still fail.</p>
 <h2 id="_5">Who gets the correction and who replies to the customer?</h2>
 <p>The table shows who first receives the correction. The last two columns contain replies that made it into the example’s sending log. Internal findings and blocked attempts are outside that log.</p>

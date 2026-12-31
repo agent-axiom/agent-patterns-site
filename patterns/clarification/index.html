@@ -1584,8 +1584,9 @@ python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span 
 <p>Compare two branches after this reply.</p>
 <ul>
 <li><code>ask</code> asks for the start date and waits for an answer.</li>
-<li><code>assume</code> takes March 9, the first day of the previously offered week, and calculates a provisional report immediately. The draft states where March 9 came from. The report becomes final once the user supplies a start date.</li>
+<li><code>assume</code> takes March 9, the first day of the previously offered week, and calculates a provisional report immediately. The draft states where March 9 came from.</li>
 </ul>
+<p>When the user gives a start date, compare it with the end date. If the start comes later, keep any existing draft and ask the user to clarify both dates. A single day can have zero orders. A conflicting date range has no total yet.</p>
 <p>Both branches use the same order log. In each scenario they receive the same prepared follow-up. In the first branch it answers the question. In the second the user confirms or corrects the start date after seeing the draft. The last scenario has no follow-up.</p>
 <ol>
 <li>Write a short question in response to “Through March 18.” What information has the user already supplied?</li>

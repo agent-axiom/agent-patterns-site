@@ -4,7 +4,7 @@ import argparse
 from copy import deepcopy
 import json
 
-from experiment import CHANNELS, ROOT, Halt, Meter, Registry, assess, parse_brief, read, read_channel
+from experiment import CHANNELS, ROOT, Halt, Meter, Registry, assess, indexed_report, parse_brief, read, read_channel
 
 
 # A structured amendment names immutable source versions, not their contents.
@@ -36,11 +36,20 @@ def reusable(old_period, line, period, channel, source):
             and line["source"] == source)
 
 
+def channel_lines(report):
+    """These corrections require one line per channel in the original report."""
+    indexed = indexed_report(report, "channel")
+    if indexed is None or set(indexed["lines"]) != set(CHANNELS):
+        raise ValueError("Expected one line per channel")
+    return indexed["lines"]
+
+
 def prepare(meter, docs, period, versions, previous=None):
     lines = []
+    prior = channel_lines(previous) if previous is not None else None
     for channel, source in zip(CHANNELS, versions):
-        if previous:
-            old = next(row for row in previous["lines"] if row["channel"] == channel)
+        if prior:
+            old = prior[channel]
             if reusable(previous["period"], old, period, channel, source):
                 lines.append(deepcopy(old))
                 meter.note("reuse", source)

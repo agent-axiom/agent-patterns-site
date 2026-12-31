@@ -11,7 +11,23 @@ from experiment import previous_interval, report_for_interval
 CASES = ("corrects", "confirms", "silent")
 
 
+def clarify_dates(start, end, *, previous_questions, draft=None):
+    return {
+        "status": "waiting_for_dates",
+        "question": (
+            f"Начало {start:%d.%m.%Y} позже конца {end:%d.%m.%Y}. "
+            "С какого по какое число считать?"
+        ),
+        "questions": previous_questions + 1,
+        "calculations": int(draft is not None),
+        "draft": draft,
+        "final": None,
+    }
+
+
 def ask_start(end, follow_up, daily_orders):
+    if follow_up is not None and follow_up > end:
+        return clarify_dates(follow_up, end, previous_questions=1)
     final = None
     if follow_up is not None:
         final = report_for_interval("custom", follow_up, end, daily_orders)
@@ -26,7 +42,11 @@ def ask_start(end, follow_up, daily_orders):
 
 
 def assume_start(start, end, follow_up, daily_orders):
+    if start > end:
+        return ask_start(end, follow_up, daily_orders)
     draft = report_for_interval("custom", start, end, daily_orders)
+    if follow_up is not None and follow_up > end:
+        return clarify_dates(follow_up, end, previous_questions=0, draft=draft)
     final = None
     calculations = 1
     if follow_up == start:

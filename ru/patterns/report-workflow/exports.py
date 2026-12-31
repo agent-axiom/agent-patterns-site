@@ -1,11 +1,11 @@
 """Two corrections to one channel. Run offline with python3 exports.py."""
 
 import argparse
-from copy import deepcopy
 import json
 
-from experiment import Meter, read_channel, same_content
+from experiment import Meter, indexed_report, read_channel, same_content
 from history import registered_t1
+from revision import channel_lines
 from writers import Register, replace_line
 
 
@@ -45,17 +45,19 @@ def evaluate(row, original, case):
                 and same_content(row["unresolved"], evidence)
                 and [e["op"] for e in row["trace"]] == ["market", "market", "stop"])
     source, count, total = goal
-    report = deepcopy(original["report"])
-    report["lines"][1] = {"channel": "market", "source": source, "value": count}
-    report["total"] = total
-    if len(rows) != 2 or row["unresolved"]:
+    expected = indexed_report(original["report"], "channel")
+    if (len(rows) != 2 or row["unresolved"] or expected is None
+            or set(expected["lines"]) != {"site", "market"}):
         return False
+    expected["lines"]["market"] = {"channel": "market", "source": source, "value": count}
+    expected["total"] = total
     entry = rows[1]
     approval = entry["approval"]
     return (entry["id"] == "R2" and entry["replaces"] == approval["base"] == original["id"]
             and entry["request"] == approval["request"] == original["request"]
             and row["choice"] == source and approval["id"] == "OK-" + source
-            and same_content(entry["report"], report) and same_content(approval["report"], report))
+            and same_content(indexed_report(entry["report"], "channel"), expected)
+            and same_content(approval["report"], entry["report"]))
 
 
 def execute(original, spent, catalogue, order, mode):
@@ -119,4 +121,4 @@ if __name__ == "__main__":
                 if row["unresolved"]:
                     print("  stop · unresolved", *sorted(row["unresolved"]))
                 print(" ", entry["id"], entry["approval"]["id"], "·", entry["report"]["total"],
-                      "·", entry["report"]["lines"][1]["source"])
+                      "·", channel_lines(entry["report"])["market"]["source"])

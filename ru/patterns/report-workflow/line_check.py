@@ -1,6 +1,7 @@
 """A correct total with the shortage assigned to the wrong lot."""
 
 from copy import deepcopy
+from experiment import indexed_report, same_content
 from receiving import CASES, execute, grade
 
 
@@ -14,10 +15,12 @@ def shift(units=4):
 def check(row):
     posted = row["registry"][0]
     entry = posted["report"]
+    indexed = indexed_report(entry, "slip")
+    slips = indexed["lines"] if indexed else {}
     return {
-        "A": entry["lines"][0]["qty"], "B": entry["lines"][1]["qty"],
-        "total_ok": row["stock"] == 96 and entry["open"] == 4,
-        "approved": posted["approval"]["report"] == entry,
+        "A": slips.get("A", {}).get("qty"), "B": slips.get("B", {}).get("qty"),
+        "total_ok": same_content([row["stock"], entry["open"]], [96, 4]),
+        "approved": same_content(posted["approval"]["report"], entry),
         **grade(row),
     }
 

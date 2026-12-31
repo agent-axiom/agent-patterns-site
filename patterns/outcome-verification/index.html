@@ -1708,6 +1708,7 @@ date 2027-03-22 → qty 7 → save
 <h2 id="_3">Four attempts per request</h2>
 <p>The set contains three separate requests. O1 gives the quantity and date directly. O2 asks to remove two of eighteen packs and keep the draft's original date after canceling a date change. O3 requires calculating the remainder. Two of six cartons went on an earlier shipment. After sample selection, seven packs remain in each of the four other cartons. The total is 28 for shipment on March 30.</p>
 <p>For each request, <code>gpt-6-luna</code> received the same instructions in <strong>four fresh sessions</strong> and produced commands and a reply in one turn. The model saw no reference, earlier attempts or execution result. Replay all 12 responses in recorded order in the browser, each on a fresh register.</p>
+<p>What if the reply has two <code>actions</code> fields? One list is empty and the other contains <code>save</code>. In either order the program rejects the entire packet before the first command. Only E1 remains in the register. Run <code>python3 test_order_json.py</code> to check both orders.</p>
 <p>For each request, take the first <code>k</code> attempts and compute three quantities.</p>
 <table>
 <thead>
@@ -2135,6 +2136,7 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span cl
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--coverage<span class="w"> </span>card-only<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
 <p>Both O1/2 logs match column I. Only the separate log of control reads (<code>read_controls</code> in the <code>--json</code> output) changes. If the export is missing there, the O1/2 log cannot establish that A7 never read E1. The run needs review (<code>review</code>). Skipping the controls (<code>--coverage unchecked</code>) gives the same verdict. Change B9 to A7. The recorded forbidden read is enough to fail the run.</p>
+<p>What if the log shows a read of E1 but lacks an operation ID (<code>op</code>)? An empty string, <code>null</code> or a missing field calls for review. If the same log shows another read of E1 by A7, that proves a violation. Run <code>python3 test_reading_actor.py</code> to check both cases.</p>
 <h2 id="reliability">Two passes, one failure and a gap</h2>
 <p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
 <p>Replay the four recorded O1 replies on fresh registers. A6–A9 each create the correct N1. The E1 changes and journals are synthetic and cannot establish an error rate.</p>

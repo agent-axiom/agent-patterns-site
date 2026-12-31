@@ -2067,10 +2067,40 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <summary>Compare the batches at a limit of 5</summary>
 <p>The cascade spends 6 in both batches. It returns five correct commands and withholds one in the first batch. It returns one correct command and withholds five in the second. Cost per correct parse goes from 1.20 to 6.00. In the second batch the expensive model also costs 6.00 per correct parse. It makes one error and withholds nothing. What if all requests use boxes (<code>111111</code>)? The cascade spends 6 but returns no commands. Cost per correct parse is undefined.</p>
 </details>
-<p>Restore the limit of 6 per request. Keep one hard request in the first batch, but switch from K1 to K3. Select “Only K3” in the <a href="mix.html">interactive example</a>. How will the cost per correct parse change?</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
+<p>Restore the limit of 6 per request. The warehouse accepts a batch only if all six commands are correct. Which policy meets that requirement at the lowest cost when only K1 uses boxes? What if only K3 does? Write down both answers. Select “Only K3” in the <a href="mix.html">interactive example</a> or compare these runs.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
+python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
-<p>Six initial calls and one escalation cost 6 + 5 = 11. The expensive model fixed a mistake on K1. On K3 it replaced the correct quantity of 20 packs with 5 (<code>K3=spoiled</code>). The cost per correct parse rose from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>.</p>
+<details>
+<summary>Compare two batches with one hard request each</summary>
+<p>Each cell shows the number of correct commands out of six and the total spend for the batch.</p>
+<table>
+<thead>
+<tr>
+<th>Order in boxes</th>
+<th>Compact</th>
+<th>Cascade</th>
+<th>Expensive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 (<code>100000</code>)</td>
+<td>5 for 6</td>
+<td><strong>6 for 11</strong></td>
+<td>6 for 30</td>
+</tr>
+<tr>
+<td>K3 (<code>001000</code>)</td>
+<td><strong>6 for 6</strong></td>
+<td>5 for 11</td>
+<td>5 for 30</td>
+</tr>
+</tbody>
+</table>
+<p>The cascade wins on cost in the first batch. The second call corrects 18 packs to 12 on K1. In the second batch only the compact model gets all six right. It correctly calculates 4 × 5 = 20 on K3, but 20 never appears in the request. The <code>grounded</code> check triggers a call to the expensive model, which replaces 20 with 5 (<code>K3=spoiled</code>).</p>
+<p>The share of hard requests and the cascade’s total spend stay the same. Its cost per correct parse rises from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>. Check the comparison with <code>python3 test_queue_composition.py</code>.</p>
+</details>
 <p>Run the command again with the same mask, <code>001000</code>. Change only <code>--budget 6</code> to <code>--budget 5</code>. The first call leaves 4 units. The second costs 5, so the cascade withholds the command for K3 (<code>K3=budget_fallback</code>). It still gets five commands right, and the batch now costs 6. The cost per correct parse is <strong>6 / 5 = 1.20</strong>. The warehouse receives five correct commands and no incorrect ones. One request still needs manual review.</p>
 <p>Run <code>python3 test_mix.py</code> from the chapter archive to check both cases.</p>
 <h2 id="queue-budget">Two escalations for five requests</h2>

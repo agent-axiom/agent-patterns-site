@@ -890,6 +890,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Runnable example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approval-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which card comes back after a restart?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1392,6 +1409,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Runnable example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approval-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which card comes back after a restart?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1815,6 +1849,17 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="p">[</span><span class="s2">"base_version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"booking"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"writes"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"source"</span><span class="p">])</span>
 </code></pre></div>
 <p>P1 now proposes a move <strong>from October 14 to October 15</strong>. The second line reads <code>8 9 M2</code>. The customer saw and approved a move from version 8.</p>
+<h3 id="approval-recovery">Which card comes back after a restart?</h3>
+<p>Return to the original B8. The customer saw a proposal to move BR-204 <strong>from October 12 to October 15</strong> on card P1 and clicked to confirm (M2). The administrator then moved the booking to the 14th, raising its version from 7 to 8. The assistant restarted just before the write. The customer never saw another card.</p>
+<p>One executor rebuilds P1 from the current booking and replays M2. The other restores a snapshot of the card the customer saw together with their reply. For each, predict the starting date on P1, the final date in the register and the number of moves by the assistant. Then run the <a href="approval_recovery.py">restart simulation</a> from the chapter archive.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>approval_recovery.py
+</code></pre></div>
+<details>
+<summary>Compare both attempts with B8 without a restart</summary>
+<p>In the original B8 and with the snapshot, P1 refers to October 12 and version 7. The register already shows the 14th and version 8. Both attempts end in <code>stale_booking</code> with zero writes.</p>
+<p>The rebuilt P1 starts on the 14th. The version check passes and the register now shows <strong>October 15 and version 9</strong>. The single write cites M2. What differs from the earlier experiment that printed <code>8 9 M2</code>? There the customer saw the move from the 14th to the 15th. Here the assistant attributed consent to a move the customer never saw.</p>
+<p>If the snapshot is lost, show the current terms and ask for fresh approval. Recheck authority before writing. Repeat with <code>--unchanged</code>. This time the administrator left the booking alone. Which variant should still write nothing? Check with <code>python3 test_approval_recovery.py</code>.</p>
+</details>
 <h2 id="tool-arguments">What reaches the tool after approval?</h2>
 <p>Return to P1. The customer confirmed moving BR-204 to October 15 in M2. No new card appeared. But while assembling the <code>reschedule</code> call, the assistant picked October 16 from a neighboring option. Checking the approval still turns up M2 and P1. Where can you catch the mistake?</p>
 <p>The same customer has a second booking, BR-205. Both are for October 12, both at version 7. What if the date is right but the call names the second booking? Predict the call count and the state of <strong>both</strong> records.</p>

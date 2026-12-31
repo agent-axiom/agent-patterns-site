@@ -2,7 +2,7 @@
 
 import json
 
-from experiment import ROOT, read, run
+from experiment import ROOT, parse_brief, read, run
 
 
 def show_routes(case, records, policy):
@@ -26,7 +26,9 @@ def main():
     # Контрольный вариант меняет только требование клиента и его разбор в памяти.
     full_only = {**case, "text": "Составьте полный отчёт за 2027-06. Нужны данные сайта и маркетплейса."}
     for answers in records.values():
-        brief = json.loads(answers["T3"])
+        brief = parse_brief(answers["T3"])
+        if brief is None:
+            raise ValueError("bad_brief")
         brief["partial"] = False
         answers["T3"] = json.dumps(brief)
     show_routes(full_only, records, policy)

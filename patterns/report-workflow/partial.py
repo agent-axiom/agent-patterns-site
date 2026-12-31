@@ -4,7 +4,7 @@ import argparse
 import json
 
 import access
-from experiment import ROOT, read, run, single_channels
+from experiment import ROOT, parse_brief, read, run, single_channels
 
 
 CASES = ("T3-market", "T6-flag", "T3-site", "T3-false", "T2-flag", "T2-amended")
@@ -16,7 +16,9 @@ def replay(name):
     request = name.split("-")[0]
     case = next(c for c in read(ROOT / "test.json")["cases"] if c["id"] == request)
     records = read(ROOT / "records-test.json")
-    brief = json.loads(records["compact"][request])
+    brief = parse_brief(records["compact"][request])
+    if brief is None:
+        raise ValueError("bad_brief")
     period = brief["period"]
     docs = case["sources"][period]
     amended = name == "T2-amended"

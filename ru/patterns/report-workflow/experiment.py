@@ -27,10 +27,19 @@ def same_content(left, right):
     return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"Повтор поля {key}")
+        fields[key] = value
+    return fields
+
+
 def parse_brief(raw):
     try:
-        result = json.loads(raw)
-    except ValueError:
+        result = json.loads(raw, object_pairs_hook=unique_fields)
+    except (ValueError, TypeError, RecursionError):
         return None
     if not isinstance(result, dict) or set(result) != {"period", "partial"}:
         return None
@@ -247,6 +256,31 @@ def run(case, records, config, budget):
             "receipt": receipt, "registry": registry.rows}
 
 
+def indexed_report(report, key):
+    """Копия для сверки с эталоном. Повтор ключа нельзя скрыть заменой строки."""
+    if not isinstance(report, dict) or not isinstance(report.get("lines"), list):
+        return None
+    lines = {}
+    for line in report["lines"]:
+        name = line.get(key) if isinstance(line, dict) else None
+        if not isinstance(name, str) or not name.strip() or name in lines:
+            return None
+        lines[name] = line
+    return {**report, "lines": lines}
+
+
+def matches_registration(rows, request, expected, key):
+    if len(rows) != 1 or rows[0].get("request") != request:
+        return False
+    stored = rows[0].get("report")
+    actual = indexed_report(stored, key)
+    if actual is None or not same_content(actual, indexed_report(expected, key)):
+        return False
+    # С согласованной версией сверяем исходный документ, включая порядок строк.
+    approval = {"request": request, "reviewer": REVIEWER, "report": stored}
+    return same_content(rows[0].get("approval"), approval)
+
+
 def assess(row, goal):
     """Проверяется состояние реестра после работы, включая потерю локальной квитанции."""
     rows = row["registry"]
@@ -254,9 +288,7 @@ def assess(row, goal):
         correct = not rows and row["status"] == "stopped" and row["reason"] == goal["reason"]
         return {"correct": correct, "accepted": False, "kind": "stop" if correct else "wrong"}
     expected = {key: goal[key] for key in ("period", "lines", "missing", "total")}
-    approval = {"request": row["id"], "reviewer": REVIEWER, "report": expected}
-    accepted = (len(rows) == 1 and rows[0]["request"] == row["id"]
-                and same_content(rows[0]["report"], expected) and same_content(rows[0]["approval"], approval))
+    accepted = matches_registration(rows, row["id"], expected, "channel")
     return {"correct": accepted, "accepted": accepted,
             "kind": goal["outcome"] if accepted else "wrong"}
 

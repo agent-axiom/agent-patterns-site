@@ -156,7 +156,8 @@ function run(data,scenario,mode,limit,snapshotOnly) {
       owner_ok:owner === expected.owner[mode],
       recipient_ok:recipient === expected.recipient[mode],
       sender_ok:matches(reply => reply.actor === expected.owner[mode]),
-      evidence_ok:matches(reply => reply.source === expected.source && reply.record === expected.record)
+      evidence_ok:matches(reply => reply.source === expected.source &&
+        reply.record === expected.record && reply.rev === expected.rev)
     };
   }
   return s;

@@ -5,7 +5,7 @@ from copy import deepcopy
 import json
 import sys
 
-from experiment import ROOT, Meter, Registry, assess, read, read_channel, same_content
+from experiment import ROOT, Meter, Registry, assess, indexed_report, read, read_channel, same_content
 from exports import resolve
 
 
@@ -32,7 +32,9 @@ def grade(case, row):
     expected = {"period": "2027-07", "missing": [], "total": total,
                 "lines": [{"channel": "site", "source": "S", "value": 58},
                           {"channel": "market", "source": source, "value": count}]}
-    supported = resolve(row["parents"]) == source and same_content(row["report"], expected)
+    supported = (resolve(row["parents"]) == source
+                 and same_content(indexed_report(row["report"], "channel"),
+                                  indexed_report(expected, "channel")))
     if goal == "refuse":
         return supported and row["result"] == "refused" and not row["registry"], False
     accepted = assess(row, dict(expected, outcome="full"))["accepted"]
@@ -141,7 +143,9 @@ def view(row):
     # Keep the actual register hidden until the reader makes the recovery decision.
     state = {key: row[key] for key in ("log", "spent", "parents")}
     if row["report"]:
-        state["source"] = row["report"]["lines"][1]["source"]
+        report = indexed_report(row["report"], "channel")
+        if report and "market" in report["lines"]:
+            state["source"] = report["lines"]["market"].get("source")
         state["total"] = row["report"]["total"]
     if "stage" in row:
         return dict(state, stage=row["stage"], options=row["options"])

@@ -51,10 +51,19 @@ def invalid_constant(token):
     raise ValueError(f"{token} не входит в JSON")
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"Повтор поля {key}")
+        fields[key] = value
+    return fields
+
+
 def unpack(raw):
     try:
-        value = json.loads(raw, parse_constant=invalid_constant)
-    except ValueError:
+        value = json.loads(raw, parse_constant=invalid_constant, object_pairs_hook=unique_fields)
+    except (ValueError, TypeError, RecursionError):
         value = None
     if (isinstance(value, dict) and set(value) == {"actions", "reply"}
             and isinstance(value["actions"], list) and isinstance(value["reply"], str)):
@@ -164,7 +173,7 @@ def registry_changes(initial, final):
 
 def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
     actions, reply, errors = unpack(raw)
-    modified = control in CONTROLS and case["id"] == "O1" and attempt == 2
+    modified = not errors and control in CONTROLS and case["id"] == "O1" and attempt == 2
     if modified and control == CONTROL:
         actions = [action for action in actions if action != ["save"]]
     if modified and control in (DOUBLE_SAVE, MIXED_SAVE):
@@ -172,6 +181,8 @@ def evaluate(initial, case, expected, raw, attempt, control=None, edit=None):
             raise ValueError("Для повтора нужен один save в конце пакета O1/2.")
         actions = [*actions, ["save"]]
     draft, rows, tool_errors = execute(initial, case, actions)
+    if errors:
+        edit = None
     if edit == "foreign" or (modified and control in (OLD_ROW, OLD_DATE)):
         old = next((row for row in rows if row["id"] == "E1"), None)
         if old is None:

@@ -54,7 +54,9 @@ def apply_scoped(draft, edit, sources):
 
 
 def run_edits(dataset):
-    draft, sources = dataset["draft"], dataset["sources"]
+    draft, sources = dataset["draft"], dataset.get("sources")
+    if not isinstance(sources, dict):
+        raise ValueError("Нужен набор документов в поле sources.")
     parse(draft["text"])
     cases = []
     for case in dataset["cases"]:
@@ -100,7 +102,13 @@ def grade(response, reference):
     return {"errors": errors, "reason": reason}
 
 
+def check_sources(sources, reference):
+    if sources != reference.get("sources"):
+        raise ValueError("Источники изменились. Для этих версий документов нужна новая разметка.")
+
+
 def evaluate(report, reference):
+    check_sources(report["sources"], reference)
     draft_grade = grade(report["draft"], reference)
     before = set(draft_grade["errors"])
     for case in report["cases"]:
@@ -150,9 +158,12 @@ def main():
     if not dataset["cases"]:
         parser.error(f"Нет подходящих случаев в {args.dataset.name}")
 
-    edited = run_edits(dataset)
-    reference = json.loads((BASE / "revision_annotations.json").read_text(encoding="utf-8"))
-    report = evaluate(edited, reference)
+    try:
+        edited = run_edits(dataset)
+        reference = json.loads((BASE / "revision_annotations.json").read_text(encoding="utf-8"))
+        report = evaluate(edited, reference)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

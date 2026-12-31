@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from compare_revisions import apply_scoped, grade
+from compare_revisions import apply_scoped, check_sources, grade
 from experiment import load
 from record_paired import write_json
 from reconcile_counts import compare as reconcile
@@ -95,6 +95,8 @@ def compare(general="R4", specific="R1", case=None, replies=None):
             # The reply is supplied by the reader or a fixture, never inferred from a score.
             rows[key][mode] = attempt(key, mode, data, lambda prompt: replies[mode])
     reference = load("revision_annotations.json")
+    if "R1" in rows or "R4" in rows:
+        check_sources(data[0]["sources"], reference)
     for modes in rows.values():
         for row in modes.values():
             row.update(assess(row, reference))

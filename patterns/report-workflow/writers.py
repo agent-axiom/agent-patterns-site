@@ -5,9 +5,9 @@ from copy import deepcopy
 import json
 from threading import Lock
 
-from experiment import Meter, read_channel, same_content
+from experiment import Meter, indexed_report, read_channel, same_content
 from history import current, registered_t1
-from revision import EXTRA
+from revision import EXTRA, channel_lines
 
 
 MARKET = "T1.market.2027-05.v2"
@@ -55,8 +55,8 @@ def replace_line(base, original, line):
     if report["period"] != original["report"]["period"]:
         raise ValueError("Different period")
     channel = line["channel"]
-    previous = next(r for r in original["report"]["lines"] if r["channel"] == channel)
-    target = next(r for r in report["lines"] if r["channel"] == channel)
+    previous = channel_lines(original["report"])[channel]
+    target = channel_lines(report)[channel]
     if not same_content(previous, target):
         raise ValueError("The same channel changed. Resolve the conflict first.")
     target.update(line)
@@ -101,10 +101,10 @@ def execute(original, spent, mode, first, after):
     replaced = {r["replaces"] for r in rows}
     heads = [r["id"] for r in rows if r["id"] not in replaced]
     active = current(rows) if len(heads) == 1 else None
-    expected = [{"channel": c, "source": DOCS[c]["id"], "value": DOCS[c]["value"]}
-                for c in ("site", "market")]
-    complete = bool(active and same_content(active["report"]["lines"], expected)
-                    and active["report"]["total"] == 95
+    expected = {"period": "2027-05", "missing": [], "total": 95,
+                "lines": {c: {"channel": c, "source": DOCS[c]["id"], "value": DOCS[c]["value"]}
+                          for c in ("site", "market")}}
+    complete = bool(active and same_content(indexed_report(active["report"], "channel"), expected)
                     and active["approval"]["base"] == active["replaces"]
                     and same_content(active["approval"]["report"], active["report"]))
     return {"mode": mode, "spent": meter.spent, "outcome": outcome, "heads": heads,

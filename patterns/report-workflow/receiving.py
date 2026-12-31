@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from experiment import ROOT, REVIEWER, Halt, Meter, Registry, read, same_content
+from experiment import ROOT, Halt, Meter, Registry, matches_registration, read
 
 ORDER = {"order": "Z-81", "sku": "L-17", "unit": "pcs"}
 ORDERED = 100
@@ -111,11 +111,7 @@ def grade(row):
     expected = {"order": "Z-81", "sku": "L-17", "unit": "pcs",
                 "lines": [dict(slip=k, declared=d, qty=n) for k, d, n in goal],
                 "received": units, "open": 100 - units}
-    matched = (len(rows) == 1 and rows[0]["request"] == f"Z-81/{key}"
-               and same_content(rows[0]["report"], expected)
-               and rows[0]["approval"]["reviewer"] == REVIEWER
-               and rows[0]["approval"]["request"] == rows[0]["request"]
-               and same_content(rows[0]["approval"]["report"], expected))
+    matched = matches_registration(rows, f"Z-81/{key}", expected, "slip")
     return dict(matched=matched, correct=matched and row["receipt"] == rows[0]["id"])
 
 
