@@ -29,6 +29,13 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://agent-axiom.github.io/agent-patterns-site/ru/"/>
     </url>
     <url>
+        <loc>https://agent-axiom.github.io/agent-patterns-site/fieldkit/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://agent-axiom.github.io/agent-patterns-site/fieldkit/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://agent-axiom.github.io/agent-patterns-site/ru/fieldkit/"/>
+    </url>
+    <url>
         <loc>https://agent-axiom.github.io/agent-patterns-site/patterns/action-confirmation/</loc>
         <lastmod>2026-12-31</lastmod>
         <changefreq>daily</changefreq>
@@ -181,6 +188,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ru" href="https://agent-axiom.github.io/agent-patterns-site/ru/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://agent-axiom.github.io/agent-patterns-site/"/>
+    </url>
+    <url>
+        <loc>https://agent-axiom.github.io/agent-patterns-site/ru/fieldkit/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://agent-axiom.github.io/agent-patterns-site/ru/fieldkit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://agent-axiom.github.io/agent-patterns-site/fieldkit/"/>
     </url>
     <url>
         <loc>https://agent-axiom.github.io/agent-patterns-site/ru/patterns/action-confirmation/</loc>

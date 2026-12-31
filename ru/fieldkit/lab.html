@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сломай агента · Семь упаковок</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← К материалам книги</a>
+<header>
+<small>ТРЕНАЖЁР &nbsp; / &nbsp; ГЛАВЫ 7, 14, 15 И 17</small>
+<h1>Сломай агента</h1>
+<p>Клиент подтвердил один заказ на семь упаковок. Добейтесь, чтобы при повторе с тем же ключом склад получил два заказа. Сколько условий придётся изменить?</p>
+</header>
+<noscript>Для расчёта включите JavaScript. Сеть не нужна.</noscript>
+<form id="settings">
+<fieldset>
+<legend>Первый запрос</legend>
+<label><input type="radio" name="first" value="ok" checked>Запись есть, ответ получен</label>
+<label><input type="radio" name="first" value="lost">Запись есть, ответ потерян</label>
+<label><input type="radio" name="first" value="drop">Записи нет, ответ потерян</label>
+</fieldset>
+<fieldset>
+<legend>Что ещё изменилось?</legend>
+<label><input type="checkbox" name="late">Возобновление в +12 с вместо +6 с</label>
+<label><input type="checkbox" name="lag">Журнал отстаёт до +20 с</label>
+<label><input type="checkbox" name="edit">В повторном запросе 8 упаковок</label>
+<label><input type="checkbox" name="revoke">Право записи отозвано</label>
+</fieldset>
+<div class="bar">
+<label>Лимит обращений
+<select name="budget">
+<option>1</option><option>2</option><option selected>3</option>
+</select></label>
+<button type="reset">Сбросить</button>
+</div>
+</form>
+<details>
+<summary>Условия опыта и цена шага</summary>
+<p>В момент 0 агент отправляет заявку на семь упаковок с ключом K. Здесь заказ либо принят сразу, либо окончательно отклонён. Если ответ потерян, агент не знает, что произошло. Тайм-аут наступает в +2 с. Правка количества и отзыв права записи, если выбраны, происходят после тайм-аута.</p>
+<p>Склад хранит ключ принятого заказа до +10 с. Пока ключ действует, повтор тех же параметров возвращает прежнюю квитанцию, смена количества вызывает конфликт. С отметки +10 с склад считает запрос новым. Отзыв права блокирует любой вызов записи, даже с прежним ключом. Склад проверяет права, но за согласованное количество отвечает сам агент.</p>
+<p>При возобновлении первый агент сразу повторяет запрос. Второй читает журнал по номеру поручения, затем за секунду проверяет квитанцию или решает, допустим ли повтор. Запоздалый журнал сообщает «неизвестно». Без задержки он даёт окончательный ответ, в том числе об отказе. Право чтения сохраняется.</p>
+<p>Каждое чтение или обращение к складу, включая отказ и тайм-аут, стоит одну единицу. При исчерпании лимита агент останавливается. Внешняя проверка видит весь реестр, её чтения в лимит агента не входят. Это локальная модель событий без вызовов ИИ.</p>
+</details>
+<section id="comparison" aria-label="Результаты двух стратегий"></section>
+<div class="challenge">
+<h2>Минимальный сбой</h2>
+<p id="hint" role="status"></p>
+<button id="solve" type="button">Проверить минимум</button>
+<p id="answer" hidden></p>
+</div>
+<footer>Какой тест вы добавите, чтобы отличить повтор запроса от второго поручения на семь упаковок?</footer>
+</main>
+</body>
+</html>

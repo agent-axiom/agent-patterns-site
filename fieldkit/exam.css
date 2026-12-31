@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{font:17px/1.5 system-ui,sans-serif;color:#122d37;background:#f7f8f6;--ink:#122d37;--green:#006859;--yellow:#ffcc58}
+body{margin:0}
+main{width:min(780px,94%);margin:1.9rem auto 4rem}
+h1,h2,h3,p,ol,ul{margin:0 0 .85rem}
+h1,h2{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2rem,7vw,3.15rem);margin:.3rem 0 .9rem}
+a{color:var(--green);text-underline-offset:.16em}
+header{margin:1.2rem 0 1.5rem;border-radius:.75rem;padding:clamp(1rem,4vw,2rem);background:var(--ink);color:white}
+header div{color:var(--yellow);font-size:.77rem;font-weight:760;letter-spacing:.12em}
+header p{margin:0;font-size:.91rem;color:#e7eee9}
+#case{padding:0 .4rem}
+#case strong{color:var(--green)}
+fieldset,.trace{border:1px solid #bccdca;padding:1.1rem;min-width:0;margin:1.5rem 0;background:white;border-radius:.65rem}
+fieldset{padding-top:.6rem}
+legend{padding:0 .35rem;font-size:1.1rem;font-weight:bold}
+label{display:flex;gap:.65rem;align-items:flex-start;cursor:pointer;padding:.66rem;border:1px solid transparent;border-radius:.4rem;min-height:44px}
+label:has(input:checked){background:#ebf6f1;border-color:var(--green)}
+label:hover{background:#f2f6f5}
+input{flex:none;margin:.21rem 0 0;height:1.12rem;width:1.12rem;accent-color:var(--green)}
+button{display:block;background:var(--green);color:white;font:inherit;font-weight:bold;border:0;border-radius:.5rem;padding:.76rem 1.35rem;cursor:pointer}
+button:hover{background:#064f45}
+:focus-visible{outline:3px solid #3957c5;outline-offset:3px}
+.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+#result h2{font-size:1.75rem;margin-top:1.4rem}
+#result h3{font-size:1.03rem}
+#result ul,#result ol{padding-left:1.4rem}
+#result li{margin-bottom:.55rem}
+#result>div.score{padding:1rem;border-left:5px solid #cc7636;background:#fff6e2;margin-bottom:.8rem}
+#result>div.pass{background:#e4f6ef;border-left-color:var(--green)}
+.score p,.trace ol{margin-bottom:0}
+.trace strong{font-variant-numeric:tabular-nums}
+.trace p{color:#3b5961}
+[hidden]{display:none!important}
+@media(max-width:520px){:root{font-size:16px}main{margin-top:1rem}fieldset,.trace{padding:.8rem}label{padding:.5rem .2rem}.actions button{width:100%}}
+@media print{main{width:100%;margin:0}header{padding:0}header,header p,header div{color:black}.score,.trace,fieldset{break-inside:avoid}button,a,.actions{display:none}}

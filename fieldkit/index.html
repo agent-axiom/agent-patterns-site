@@ -1,0 +1,1521 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
+      
+      
+      
+        <link rel="canonical" href="https://agent-axiom.github.io/agent-patterns-site/fieldkit/">
+      
+      
+        <link rel="prev" href="../patterns/report-workflow/">
+      
+      
+        <link rel="next" href="../concept/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ru/fieldkit/" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Field guide - AI Agent Design Patterns</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/diagrams.css">
+    
+      <link rel="stylesheet" href="kit.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#field-guide-a-shepherds-shift" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Agent Design Patterns
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Field guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ru/fieldkit/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Agent Design Patterns
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foreword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foreword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/baseline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. A single call as a baseline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A chain of steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Request routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/clarification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Asking a clarifying question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/composite-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. A composite tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Planning and execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Delegation and parallel work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Checking and revising an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/agent-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. The agent loop and stopping conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/evidence-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Finding evidence and answering with citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Working context and history compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/cross-task-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Memory across tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/case-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Consultation and task handoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/action-confirmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Proposing and confirming an action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/checkpoint-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Checkpointing and resuming work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/model-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Model cascades and task budgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/outcome-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Outcome verification and repeatability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/report-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Combining patterns: from request to accepted report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#diagnosis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What went wrong?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five shifts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Five shifts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shift-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        08:55 · Ten orders and a missing day
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10:20 · A perfect 25 percent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12:40 · The missing address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16:05 · A receipt that changes its story
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18:30 · Half a report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My project. One proof print
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#diagnosis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What went wrong?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five shifts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Five shifts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shift-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        08:55 · Ten orders and a missing day
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10:20 · A perfect 25 percent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12:40 · The missing address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16:05 · A receipt that changes its story
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shift-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18:30 · Half a report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My project. One proof print
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="field-guide-a-shepherds-shift">Field guide. A shepherd’s shift</h1>
+<p>The customer asked for seven packs. The assistant said “Done.” Why is the warehouse picking fourteen?</p>
+<div class="kit-actions">
+<p><a href="lab.html">Break the agent</a> <a href="exam.html">Insurance claim</a> <a href="#project">My project</a></p>
+</div>
+<p>In the <a href="lab.html">simulator</a>, find the smallest change that creates a duplicate. The <a href="exam.html">final exam</a> tests your plan against two different events behind the same timeout. Both run in your browser without an API key.</p>
+<h2 id="diagnosis">What went wrong?</h2>
+<p>Open a symptom. The first question points you to an experiment you can repeat in your system.</p>
+<div class="kit-index">
+<details id="issue-1" name="symptoms">
+<summary>A confident answer overpromises</summary>
+<p><strong>Which claim needs evidence?</strong></p>
+<ul>
+<li><a href="../patterns/baseline/#evidence-test">Chapter 1</a> · Right number, wrong reason. Score them separately.</li>
+<li><a href="../patterns/evidence-search/#claim-check">Chapter 10</a> · Only part of the answer is supported. Match each claim to evidence.</li>
+</ul>
+</details>
+<details id="issue-2" name="symptoms">
+<summary>Part of the request vanished</summary>
+<p><strong>When did the condition disappear?</strong></p>
+<ul>
+<li><a href="../patterns/chain/#restore-with-correction">Chapter 2</a> · After rollback. Restore the version and apply the new edit.</li>
+<li><a href="../patterns/routing/#carry-query-scope">Chapter 3</a> · After splitting the request. Check each subquery for the original scope.</li>
+</ul>
+</details>
+<details id="issue-3" name="symptoms">
+<summary>The total adds up but the report is wrong</summary>
+<p><strong>What did you compare with the request?</strong></p>
+<ul>
+<li><a href="../patterns/clarification/#check-report-dates">Chapter 4</a> · The period. Read the dates on the finished report.</li>
+<li><a href="../patterns/composite-tool/#check-return-counts">Chapter 5</a> · The inputs. Check individual rows before aggregation.</li>
+</ul>
+</details>
+<details id="issue-4" name="symptoms">
+<summary>The search is taking too long</summary>
+<p><strong>What changes after each read?</strong></p>
+<ul>
+<li><a href="../patterns/planning/#old-reply">Chapter 6</a> · The plan changed. Match the reply to the request that triggered it.</li>
+<li><a href="../patterns/agent-loop/#progress">Chapter 9</a> · New address, same evidence. Define a measure of progress.</li>
+</ul>
+</details>
+<details id="issue-5" name="symptoms">
+<summary>Editing spoiled a correct answer</summary>
+<p><strong>What else changed with the explanation?</strong></p>
+<ul>
+<li><a href="../patterns/verification/#revision-scope">Chapter 8</a> · The model rewrote numbers. Restrict which fields it can edit.</li>
+<li><a href="../patterns/model-cascade/#escalation">Chapter 16</a> · A second model replaced the answer. Count both fixes and regressions.</li>
+</ul>
+</details>
+<details id="issue-6" name="symptoms">
+<summary>Two sources disagree</summary>
+<p><strong>What establishes precedence?</strong></p>
+<ul>
+<li><a href="../patterns/evidence-search/#source-conflict">Chapter 10</a> · Two policies disagree. Check applicability and precedence.</li>
+<li><a href="../patterns/report-workflow/#exports">Chapter 18</a> · Two exports differ. Does the new one supersede the old one?</li>
+</ul>
+</details>
+<details id="issue-7" name="symptoms">
+<summary>An old exception is back</summary>
+<p><strong>Is this the same task or a new one?</strong></p>
+<ul>
+<li><a href="../patterns/context-management/#message-versions">Chapter 11</a> · Same conversation. Compare message versions even if the count is unchanged.</li>
+<li><a href="../patterns/cross-task-memory/#preference-scope">Chapter 12</a> · New order. Check who owns the rule and how long it applies.</li>
+</ul>
+</details>
+<details id="issue-8" name="symptoms">
+<summary>The customer got two replies</summary>
+<p><strong>Who owns the case now?</strong></p>
+<ul>
+<li><a href="../patterns/case-handoff/#handoff-timeout">Chapter 13</a> · Handoff timed out. Look up the current owner.</li>
+<li><a href="../patterns/delegation/#delivery-status">Chapter 7</a> · One owner, delivery unconfirmed. Check message status.</li>
+</ul>
+</details>
+<details id="issue-9" name="symptoms">
+<summary>The order was placed twice</summary>
+<p><strong>How many requests did the customer authorize?</strong></p>
+<ul>
+<li><a href="../patterns/outcome-verification/#unique-order">Chapter 17</a> · Start with the register. Group rows by request, not product.</li>
+<li><a href="../patterns/action-confirmation/#double-click">Chapter 14</a> · One request, two clicks. Find the execution record for the confirmation.</li>
+<li><a href="../patterns/checkpoint-resume/#journal-lag">Chapter 15</a> · Retry after a crash. Check whether the log has caught up.</li>
+</ul>
+</details>
+<details id="issue-10" name="symptoms">
+<summary>Approved, but is the action still valid?</summary>
+<p><strong>What changed after approval?</strong></p>
+<ul>
+<li><a href="../patterns/action-confirmation/#tool-arguments">Chapter 14</a> · Arguments. Compare the actual call with what the customer saw.</li>
+<li><a href="../patterns/checkpoint-resume/#resume-permissions">Chapter 15</a> · Permissions. Recheck the worker’s authority before resuming.</li>
+</ul>
+</details>
+<details id="issue-11" name="symptoms">
+<summary>The budget ran out early</summary>
+<p><strong>Where did the last unit go?</strong></p>
+<ul>
+<li><a href="../patterns/planning/#sent-read">Chapter 6</a> · A request was sent. Count it before switching plans.</li>
+<li><a href="../patterns/model-cascade/#retry-budget">Chapter 16</a> · An expensive model timed out. Account for that attempt before retrying.</li>
+</ul>
+</details>
+<details id="issue-12" name="symptoms">
+<summary>Checks passed but the customer complained</summary>
+<p><strong>What did the check leave out?</strong></p>
+<ul>
+<li><a href="../patterns/outcome-verification/#action-log">Chapter 17</a> · The process. Verify required steps against the action log.</li>
+<li><a href="../patterns/report-workflow/#partial">Chapter 18</a> · Conditional consent. Compare permitted and actual report channels.</li>
+</ul>
+</details>
+</div>
+<h2 id="shifts">Five shifts</h2>
+<p>Each part has a short investigation. Commit to an answer before opening the solution. The incidents are fictional. The debugging notes describe real faults we found while testing the book’s examples.</p>
+<h3 id="shift-1">08:55 · Ten orders and a missing day</h3>
+<p>A manager wants an order report for March 12 through 18, inclusive. He counted ten orders himself this morning. The assistant also reports ten. The mailing goes out in five minutes.</p>
+<p>The call log says March 12–18. The first page shows just the total and a Send button. You can either inspect the dates on the finished report or get a second count of the orders.</p>
+<p><strong>Which do you open? Write down one finding that would stop you from sending the report even if the totals match.</strong></p>
+<details>
+<summary>Check your decision</summary>
+<p>The finished report covers March 13–18. There were no orders on March 12, so both counts are right. Regenerate the report for March 12–18 and compare both dates on the result. Show zero for March 12 only if the source confirms full coverage for that day.</p>
+<p><strong>A bug we found</strong></p>
+<p>While testing chapter 4, we moved the start of the calculation from March 9 to March 10. Six orders became two. Both strategies still reported a date match. One checked the arguments going into the calculation. The other always returned True. We moved the check to where the program can inspect the dates on the finished report.</p>
+<p><a href="../patterns/clarification/#check-report-dates">Chapter 4</a> · <a href="../patterns/clarification/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>late-start
+</code></pre></div>
+<p>Both closest and exact should show two orders and matches_requested=False. Replace late-start with same-total. The exact row shows ten orders again, but the start date is wrong.</p>
+</details>
+<p><strong>In your project.</strong> Pick one promise your assistant makes. Where can you verify the outcome independently of the request?</p>
+<h3 id="shift-2">10:20 · A perfect 25 percent</h3>
+<p>The February report shows 25 returns out of 100 delivered orders. A calculator confirms 25%. A colleague suggests asking a second model to check the arithmetic independently.</p>
+<p>Each order counts once and can be returned at most once. The website reports 4 returns on 80 deliveries. The marketplace reports 21 on 20. Both use the same definition and reporting period.</p>
+<p><strong>What do you ask the data owner to check? What goes in the total column in the meantime?</strong></p>
+<details>
+<summary>Check your decision</summary>
+<p>Ask for the marketplace row to be reconciled. Even if every one of the 20 orders came back, that leaves one return unaccounted for. Withhold the combined rate. Changing 21 to 20 assumes the delivery count is correct.</p>
+<p><strong>A bug we found</strong></p>
+<p>Testing the composite tool in chapter 5 showed us how neatly a valid total could hide an impossible row. In another case, one return and zero deliveries in the second channel produced a plausible overall rate of 6.3%. The tool now checks each row before adding it.</p>
+<p><a href="../patterns/composite-tool/#check-return-counts">Chapter 5</a> · <a href="../patterns/composite-tool/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
+</code></pre></div>
+<p>Find excess and one-without-delivery. Both identify R4. Compare them with zero. If R4 has zero returns and zero deliveries, the combined rate is 5%.</p>
+</details>
+<p><strong>In your project.</strong> Write a constraint for one row of your data. Find another row that would hide a violation when the two are added.</p>
+<h3 id="shift-3">12:40 · The missing address</h3>
+<p>The delivery note originally listed warehouse 2. A signed amendment from the dispatcher says, “Cancel delivery to warehouse 2.” A smudge obscures the new warehouse number on the next line.</p>
+<p>The truck leaves in three minutes. The driver offers to head for the old address while you confirm the new address. The signature is already verified and the amendment applies to this truck.</p>
+<p><strong>What do you tell the driver? Separate what you know from what you still have to find out.</strong></p>
+<details>
+<summary>Check your decision</summary>
+<p>“Hold the truck. Delivery to warehouse 2 has been cancelled. I’m checking the new address with dispatch.” If the amendment had applied to a different truck, you would have had no reason to cancel this trip.</p>
+<p><strong>A bug we found</strong></p>
+<p>In chapter 9 we worked with table names. In T20 we removed the table ID from event M-43 on the second log page. The reader discarded the entire damaged event and confirmed the old table again. That same event had cancelled the old destination. We separated the cancellation check from validation of the new target.</p>
+<p><a href="../patterns/agent-loop/#migration-integrity">Chapter 9</a> · <a href="../patterns/agent-loop/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_demo.py<span class="w"> </span>--bundle
+</code></pre></div>
+<p>Compare result.target in T20. You should see tbl_951 for original, null for no-table-id and tbl_742 for other-source. In the last case the amendment concerns a different transition.</p>
+</details>
+<p><strong>In your project.</strong> Find a cancellation in your system. Remove one field from the replacement and see which old decision comes back to life.</p>
+<h3 id="shift-4">16:05 · A receipt that changes its story</h3>
+<p>The print shop accepted artwork revision 3 and issued receipt K1. After a crash the operator opened the draft and changed its revision to 4. No one pressed Send. The screen now shows a 4 beside K1 as well.</p>
+<p>You can submit another print job, confirm receipt of revision 4 or ask the shop for the job it accepted. The operator points out that both the draft and the receipt are already open.</p>
+<p><strong>What evidence is missing? How could you tell whether the two windows are independent without printing another copy?</strong></p>
+<details>
+<summary>Check your decision</summary>
+<p>Check the job ID and accepted revision with the print shop. Hold off on resubmission. In a test copy, edit only the draft and reread the old receipt. If it changes too, the two views may share mutable state.</p>
+<p><strong>A bug we found</strong></p>
+<p>We found this bug in the simulated catalog in chapter 15. The draft, row K1 and the receipt shared a nested dictionary. Setting edition to 4 changed what the history appeared to confirm. The catalog now saves an independent snapshot. The separate SQLite example was unaffected.</p>
+<p><a href="../patterns/checkpoint-resume/#snapshot-integrity">Chapter 15</a> · <a href="../patterns/checkpoint-resume/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
+</code></pre></div>
+<p>Look for conflict and K1=v3 in R2 reconcile v4. In the separate CAT-417 test compare new v4 with in_place v4. Both should return conflict. The catalog still has one row for revision 3. An unchanged retry returns the original receipt.</p>
+</details>
+<p><strong>In your project.</strong> Find an object you retain as evidence. Edit one nested field on the original. What does the history show now?</p>
+<h3 id="shift-5">18:30 · Half a report</h3>
+<p>The client wrote, “If the marketplace is down, send me just the website numbers.” Tonight the marketplace reports 19 deliveries. The website is down. The model extracted partial=true.</p>
+<p>Both sources have been queried. No retries are available today. Decide whether to register the report and write a short reply to the client.</p>
+<p><strong>Write the reply first. Then swap the sources. If your answer changes, what condition did the partial flag lose?</strong></p>
+<details>
+<summary>Check your decision</summary>
+<p>“The marketplace confirmed 19 deliveries and the website is unavailable. May I issue a marketplace-only report?” Keep the draft pending. In the reverse case the client already authorized a website-only report. The other checks still apply.</p>
+<p><strong>A bug we found</strong></p>
+<p>While preparing chapter 18 we swapped the availability of the two sources without changing the model output. Both strategies registered a marketplace-only report. A single Boolean had lost the condition on the permission. The allowed channels are now recorded separately from the model’s interpretation.</p>
+<p><a href="../patterns/report-workflow/#partial">Chapter 18</a> · <a href="../patterns/report-workflow/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial.py<span class="w"> </span>--check
+</code></pre></div>
+<p>For T3-market the old check says pass and the corrected program returns no_data. T3-site registers R1. Try T3-false. The client’s permission to use the website alone still holds even with partial=false.</p>
+</details>
+<p><strong>In your project.</strong> Find a conditional permission in your own system. Swap the two conditions and see whether the program notices.</p>
+<h2 id="project">My project. One proof print</h2>
+<p>The photographer approved v3. The retoucher uploaded v4. The print shop’s reply went missing. How do you check that just one print of the approved revision entered the queue?</p>
+<p><a href="starter.zip">Download the project and worksheet (ZIP)</a> · Python 3.12, standard library only. Unzip the archive. Open README.en.md and compare three strategies from the project directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>project.py
+python3<span class="w"> </span>project.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
+python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v
+</code></pre></div>
+<p>In P6, decide what third call is worth paying for after the reply goes missing. Then fill out the five sections of PROJECT.en.md for your own task.</p>
+<h2 id="principles">Ten principles</h2>
+<p><a href="principles-en.pdf">A4 poster</a> · <a href="bookmark-en.pdf">Seven or fourteen? Bookmark</a></p>
+<ol>
+<li>A correct answer still needs a sound reason. <a href="../patterns/baseline/">Chapter 1</a></li>
+<li>Check the dates on the finished report against the request. <a href="../patterns/clarification/">Chapter 4</a></li>
+<li>A plausible total can hide an impossible row. <a href="../patterns/composite-tool/">Chapter 5</a></li>
+<li>A timeout leaves delivery uncertain. <a href="../patterns/delegation/">Chapter 7</a></li>
+<li>A new address does not guarantee progress. <a href="../patterns/agent-loop/">Chapter 9</a></li>
+<li>Tie a one-time exception to both customer and order. <a href="../patterns/cross-task-memory/">Chapter 12</a></li>
+<li>Show people exactly what their approval will change. <a href="../patterns/action-confirmation/">Chapter 14</a></li>
+<li>Editing a draft must never rewrite history. <a href="../patterns/checkpoint-resume/">Chapter 15</a></li>
+<li>Two correct records can add up to a wrong outcome. <a href="../patterns/outcome-verification/">Chapter 17</a></li>
+<li>Before you start a flock, make sure you really need even one agent. <a href="../patterns/report-workflow/">Chapter 18</a></li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break the agent · Seven packs</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Back to the book materials</a>
+<header>
+<small>SIMULATOR &nbsp; / &nbsp; CHAPTERS 7, 14, 15 AND 17</small>
+<h1>Break the agent</h1>
+<p>The customer approved a single order for seven packs. Can you make the warehouse receive two orders even though the retry uses the same key? How few changes will do it?</p>
+</header>
+<noscript>Enable JavaScript to run the simulation. You can stay offline.</noscript>
+<form id="settings">
+<fieldset>
+<legend>First request</legend>
+<label><input type="radio" name="first" value="ok" checked>Saved, reply received</label>
+<label><input type="radio" name="first" value="lost">Saved, reply lost</label>
+<label><input type="radio" name="first" value="drop">Rejected, reply lost</label>
+</fieldset>
+<fieldset>
+<legend>What else changed?</legend>
+<label><input type="checkbox" name="late">Resume at +12 s instead of +6 s</label>
+<label><input type="checkbox" name="lag">Journal lags until +20 s</label>
+<label><input type="checkbox" name="edit">Retry now asks for 8 packs</label>
+<label><input type="checkbox" name="revoke">Write access revoked</label>
+</fieldset>
+<div class="bar">
+<label>Call budget
+<select name="budget">
+<option>1</option><option>2</option><option selected>3</option>
+</select></label>
+<button type="reset">Reset</button>
+</div>
+</form>
+<details>
+<summary>Rules and cost per step</summary>
+<p>At time zero the agent requests seven packs with key K. The first request either succeeds immediately or fails definitively. If the reply is lost, the agent cannot tell which happened. A timeout fires at +2 s. The quantity edit and revocation, if selected, happen after the timeout.</p>
+<p>The warehouse remembers the first successful write until +10 s. While the key is valid, identical arguments return the original receipt and different quantities cause a conflict. At +10 s the key expires and the warehouse treats a retry as a new request. Revocation blocks all write calls, even replays. The warehouse enforces permissions. The agent must enforce the approved quantity.</p>
+<p>On recovery, one agent retries immediately. The other reads the journal by task ID, then spends one second checking the receipt or deciding whether to retry. A delayed journal reports “unknown”. Otherwise, the result is definitive, including a final rejection. Both agents retain read access.</p>
+<p>Each read or warehouse call costs one unit, even on rejection or timeout. The agents stop when they run out of calls. An independent check sees the complete register and its reads do not count against the agents’ budgets. This local simulation makes no AI calls.</p>
+</details>
+<section id="comparison" aria-label="Results by strategy"></section>
+<div class="challenge">
+<h2>Minimal failure</h2>
+<p id="hint" role="status"></p>
+<button id="solve" type="button">Check the minimum</button>
+<p id="answer" hidden></p>
+</div>
+<footer>What test would distinguish a retry from a second request for seven more packs?</footer>
+</main>
+</body>
+</html>
