@@ -1733,7 +1733,7 @@
 <p>A customer ordered seven packs of PK-04 for March 22. The screen says “Done” (<code>Готово</code>). At the warehouse, staff open the register and see nine packs of the same item for March 17. That row belongs to an earlier request. Where is the new order?</p>
 <p>You can reproduce this by removing one save instruction. Open the second attempt on O1 with that substitution. Find the seven packs in the draft and inspect the row the warehouse actually sees. The assistant's reply stays the same in both runs. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Remove save from the second attempt on O1</a></p>
 <h2 id="_1">What should change?</h2>
-<p>O1 must add <strong>exactly one</strong> row for PK-04, quantity 7, dated 2027-03-22. Keep E1 for OLD-11 intact. Row order and the value of the new ID are immaterial.</p>
+<p id="def-outcome-verification"><strong>Outcome verification</strong> compares the actual state of the register with the requirements of the request. O1 must add <strong>exactly one</strong> row for PK-04, quantity 7, dated 2027-03-22. Keep E1 for OLD-11 intact. Row order and the value of the new ID are immaterial.</p>
 <table>
 <thead>
 <tr>
@@ -1825,7 +1825,7 @@ date 2027-03-22 → qty 7 → save
 <p>The set contains three separate requests. O1 gives the quantity and date directly. O2 asks to remove two of eighteen packs and keep the draft's original date after canceling a date change. O3 requires calculating the remainder. Two of six cartons went on an earlier shipment. After sample selection, seven packs remain in each of the four other cartons. The total is 28 for shipment on March 30.</p>
 <p>For each request, <code>gpt-6-luna</code> received the same instructions in <strong>four fresh sessions</strong> and produced commands and a reply in one turn. The model saw no reference, earlier attempts or execution result. Replay all 12 responses in recorded order in the browser, each on a fresh register.</p>
 <p><span class="run-mode run-mode-replay">Replay</span> What if the reply has two <code>actions</code> fields? One list is empty and the other contains <code>save</code>. In either order the program rejects the entire packet before the first command. Only E1 remains in the register. Run <code>python3 test_order_json.py</code> to check both orders.</p>
-<p>For each request, take the first <code>k</code> attempts and compute three quantities.</p>
+<p id="def-repeatability">To measure <strong>repeatability</strong>, check how often the assistant completes the same request under the same conditions. For each request, take the first <code>k</code> attempts and compute three quantities.</p>
 <table>
 <thead>
 <tr>
@@ -1885,7 +1885,7 @@ date 2027-03-22 → qty 7 → save
 <p>That gives <strong>7 of 12</strong>. <strong>Two of three</strong> requests (O1 and O2) pass at least once. Only O2 passes every time. At <code>k = 1</code> the change is invisible. Switch to <code>k = 2</code>. Which column changed despite the same “Done”? <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Compare attempts</a></p>
 <p>“At least once” allows several chances. The customer gets one run. Retrying a live order can create a duplicate. See <a href="../checkpoint-resume/">Chapter 15</a> for recovery after a write.</p>
 <h2 id="consensus">Three answers agree. Should the order ship?</h2>
-<p>Go back to O3 <strong>before writing to the register</strong>. The model proposes shipping 22 packs. Two more attempts give the same number. You can ask the model again or read the dispatch note. What quantity would you send to the warehouse?</p>
+<p>Go back to O3 <strong>before writing to the register</strong>. The model proposes shipping 22 packs. Two more attempts give the same number. A <strong>majority vote</strong> selects the answer with more than half the votes. Here all three votes go to 22. You can ask the model again or read the dispatch note. What quantity would you send to the warehouse?</p>
 <p><a href="consensus.html?attempts=1,2,4">Try attempts 1, 2 and 4</a> · <a href="experiment.zip">Download the example</a> · <a href="consensus.py">Python code</a></p>
 <p>Pick three of the <a href="records.json">four recorded replies</a> in their original order. A retry replaces the first answer with the second, with no feedback. A majority vote takes a quantity that occurs at least twice and stops if all three differ. An independent calculation uses only the <a href="consensus.json">sample dispatch note</a>. We transcribed its fields from the O3 instructions separately from the model replies.</p>
 <p><strong>Before you run the example</strong>, pick attempts 1, 3 and 4. The proposed quantities are 22, 30 and 22. Which number will each method select? What changes if the note omits the number of cartons already shipped?</p>

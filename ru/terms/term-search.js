@@ -9,16 +9,20 @@
   const terms = Array.from(document.querySelectorAll("#term-list .term-entry"), entry => ({
     entry,
     chapters: entry.dataset.chapters.split(" "),
+    pages: entry.dataset.pages.split(" "),
     labels: normalize(entry.querySelector("h2").textContent + " " + entry.dataset.aliases),
   }));
 
   function filter() {
     const query = normalize(box.value);
     const chapter = query.match(/^(?:(?:глава|гл|chapter|ch) )?(\d+)$/);
+    const page = query.match(/^(?:с|стр|страница|p|page) (\d+)$/);
     const words = query.split(" ");
     let hits = 0;
-    for (const {entry, chapters, labels} of terms) {
-      const match = chapter ? chapters.includes(chapter[1]) : words.every(word => labels.includes(word));
+    for (const {entry, chapters, pages, labels} of terms) {
+      const match = chapter ? chapters.includes(chapter[1])
+        : page ? pages.includes(page[1])
+        : words.every(word => labels.includes(word));
       entry.hidden = !match;
       if (match) hits++;
     }

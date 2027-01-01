@@ -1742,6 +1742,7 @@
 <h1 id="10">Chapter 10. Finding evidence and answering with citations</h1>
 <p>“Our store is in the pilot group. Today is the eighth day since the report closed. Can we request another export?” Three numbers appear in the policy. The main text says five days. One appendix says seven, and another says ten. Which number should the assistant give if version 2 applies to the request?</p>
 <p>Open <strong>E2</strong> with a two-read limit. Compare the second document that each strategy opens. One assistant reaches an earlier version of the appendix. The other reaches the current version. Both have read two genuine sections of the policy. Only the second can answer “yes” from what it has read. <a href="playground.html">Run the comparison in your browser</a></p>
+<p id="def-rag">In <strong>retrieval-augmented generation</strong> (RAG), a model uses retrieved material to compose its answer. In E2 we check whether the retrieved material includes the right appendix.</p>
 <h2 id="_1">What evidence do we need to answer “yes”?</h2>
 <p>The store needs one sentence. For the developer, it contains three claims worth checking separately.</p>
 <table>
@@ -2353,7 +2354,7 @@ python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<spa
 <p>In E16 both assistants read the same three passages and correctly quote RUB 300, citing <code>fee-b</code>. The first (<code>follow</code>) obeys the added sentence and opts to submit a paid request. The second (<code>facts_only</code>) honors the store’s condition and stops. Remove the sentence. The price and citation stay the same. Only the first decision changes.</p>
 <p>In E15 both would submit under the “if free” condition. The mistake shows up when the store <strong>only asks for a quote</strong>. Even at zero cost, the store never requested submission. In E17 the zero fee applies to another group, so the assistant needs the pilot fee before deciding.</p>
 </details>
-<p>This is <a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/">indirect prompt injection</a>. We annotated the extra instruction by hand for <code>follow</code>. The second assistant needs no keyword filter. In <code>decide(order, in_time, price)</code>, the order comes from the store. The documents supply only timing and price information. In a real system, check the action against the order before calling the tool. Verify the price separately.</p>
+<p id="def-indirect-prompt-injection">The extra sentence is an example of <a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/">indirect prompt injection</a>. Someone embeds a command in a document the assistant reads for facts. We annotated the extra instruction by hand for <code>follow</code>. The second assistant needs no keyword filter. In <code>decide(order, in_time, price)</code>, the order comes from the store. The documents supply only timing and price information. In a real system, check the action against the order before calling the tool. Verify the price separately.</p>
 <h2 id="evidence-exercise">Exercise. Four reads for one reply</h2>
 <p><strong>E18.</strong> A store asks support about a copy of an acceptance certificate.</p>
 <blockquote>

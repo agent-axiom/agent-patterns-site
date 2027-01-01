@@ -1429,7 +1429,7 @@
 
 <h1 id="1">Chapter 1. A single call as a baseline</h1>
 <p>"We have a standard workspace on the Pro plan. We deleted a file 14 days ago. Is there still a backup containing that specific file?" The support engineer opens a backup guide. It lists a 30-day retention period for Pro. What can the engineer tell the customer based on the guide?</p>
-<p>It's easy to give the team too large a task here and ask them to design a data recovery agent. Let's start smaller. An assistant reads one guide and answers one question. How many requests can it handle given only that text? Knowing where it succeeds and where it needs more information gives us a baseline for our next design decision.</p>
+<p id="def-baseline">It's easy to give the team too large a task here and ask them to design a data recovery agent. Let's start smaller. In a single call, the assistant reads one guide and answers one question. This is our <strong>baseline</strong>, the version we'll compare others against using the same questions and scoring rules. How many requests can it handle given only that text?</p>
 <h2 id="_1">What the model sees</h2>
 <p>Four numbered paragraphs from a fictional help article are enough for the experiment. The numbers let us ask where an answer came from.</p>
 <table>

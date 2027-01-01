@@ -1220,6 +1220,10 @@
 <td>The log says “Done.” What should we verify?</td>
 <td><a href="../patterns/verification/">Chapter 8</a> checks claims against data. <a href="../patterns/checkpoint-resume/">Chapter 15</a> determines what happened to an interrupted write. <a href="../patterns/outcome-verification/">Chapter 17</a> checks final state regardless of the path a worker took.</td>
 </tr>
+<tr>
+<td>The receipt for T4 is missing. Should the assistant write again?</td>
+<td>In <a href="../patterns/checkpoint-resume/#def-checkpoint">Chapter 15</a>, check what survived the crash. In the <a href="../patterns/report-workflow/#t4-recovery">T4 walkthrough</a>, compare the registry after a retry with the registry after reconciliation.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="_5">Research That Shaped the Contents</h2>

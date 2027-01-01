@@ -68,3 +68,14 @@
   .no-js .md-header .md-select__inner::after { left: calc(50% + 1.6rem) }
   #term-search { flex-basis: 8rem }
 }
+
+/* Direct definition links can land on a paragraph below the fixed header. */
+@media screen {
+  .md-typeset [id^="def-"], .md-typeset #consensus {
+    scroll-margin-top: 6rem;
+  }
+  .md-typeset [id^="def-"]:target, .md-typeset #consensus:target {
+    box-shadow: -.16rem 0 0 var(--md-accent-fg-color);
+    padding-inline-start: .55rem;
+  }
+}

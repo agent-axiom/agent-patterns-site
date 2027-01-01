@@ -1754,7 +1754,7 @@
 </tr>
 </tbody>
 </table>
-<p>Before sending, the worker saves CAT-417, its parameters and attempt A1. Before retrying it changes A1 to A2. The request ID stays the same. By itself it cannot prevent duplicates.</p>
+<p id="def-checkpoint">A <strong>checkpoint</strong> is the saved state from which the worker resumes after a crash. Before sending, the worker saves the request ID CAT-417, its parameters and attempt A1 in the checkpoint. Before retrying it changes A1 to A2. The request ID stays the same. By itself it cannot prevent duplicates.</p>
 <h2 id="_2">When to send the request again</h2>
 <p>The first worker resends the command for an open step. This recovers a lost request but duplicates a successful write if the reply was lost.</p>
 <p>The second checks the request, attempt and parameters against the journal. Tool code makes the decision without a model call. For now both workers may read and write.</p>
@@ -2287,7 +2287,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 <p>The example has one coordinator issuing tokens in order, and workers pass them through unchanged. In a deployed system, check that a coordinator restart cannot reissue an old token and that every write path for FLT-42 consults the same persisted floor. If the external tool ignores the token, passing the number as an argument still leaves you with the <code>lease</code> policy.</p>
 <h2 id="fence-and-key">Fencing tokens and idempotency keys</h2>
 <p>“The catalog accepted revision three. The reply got lost. I’ll send the request again. Which ID should I keep?”</p>
-<p>In <a href="#fence-replay">R17</a> both copies of the request carried token 42. The catalog rejected W1’s late command but accepted W2’s command twice. Now let’s have the catalog return the original receipt whenever it receives the same request again.</p>
+<p>In <a href="#fence-replay">R17</a> both copies of the request carried token 42. The catalog rejected W1’s late command but accepted W2’s command twice.</p>
+<p id="def-idempotency"><strong>Idempotency</strong> means that repeating an operation has the same effect as performing it once. Here the catalog returns the original receipt on a retry, leaving a single row in the revision history.</p>
 <p>Use the request ID CAT-417 as the <strong>idempotency key</strong>. It stays with the request when ownership changes. Attempt ID A2 is for journal lookups. The token changes with the lease. If the token were part of the key, the next owner would present a new key when trying to recover the old receipt with token 43.</p>
 <p>In the <a href="idempotency.py">example</a>, one client adds revisions to item FLT-42. The client and operation type are fixed. For a given key, the item ID, revision number and unit must match. Keys last for the entire run.</p>
 <h3 id="key-payload">R18 and R19. What does K1 actually confirm?</h3>

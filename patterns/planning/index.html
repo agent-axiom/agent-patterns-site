@@ -1531,7 +1531,8 @@
 </tbody>
 </table>
 <p>Steps three and four are fallbacks. As soon as both channels are confirmed, the executor stops. By default, each plan gets <strong>three reads</strong>. A timeout, maintenance notice, and file from the wrong month each cost one read, just like a successful request. The fourth action may remain on paper.</p>
-<p>A <strong>fixed plan</strong> keeps its order. After the first marketplace failure, it tries the same source again. A <strong>revisable plan</strong> considers the kind of response. A timeout (<code>timeout</code>) keeps the retry next. A maintenance notice (<code>maintenance</code>) moves the archive ahead of the retry. The same rule moves to the archive if the direct source is unavailable or returns an unusable record. The 64 deliveries already obtained from the website are retained. The change only affects work that has yet to run.</p>
+<p>A <strong>fixed plan</strong> keeps its order. After the first marketplace failure, it tries the same source again.</p>
+<p id="def-replanning"><strong>Replanning</strong> lets the executor revise the remaining steps in light of new information. A timeout (<code>timeout</code>) keeps the retry next. A maintenance notice (<code>maintenance</code>) moves the archive ahead of the retry. The same rule moves to the archive if the direct source is unavailable or returns an unusable record. The 64 deliveries already obtained from the website are retained.</p>
 <p>This boundary is visible in the code. <code>revise</code> receives the name of the source just read, the validation result, and the remaining queue. It doesn't see the archive's contents or the retry outcome. Try calling it in the extracted example.</p>
 <div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 

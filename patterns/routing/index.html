@@ -1763,7 +1763,7 @@
 
 <h1 id="3">Chapter 3. Request routing</h1>
 <p>“Login works. I need to pay my invoice,” a user tells the help assistant. The assistant notices “login,” picks Access, and offers instructions on signing in. The payment article is in the help center. Search never gets to consider it.</p>
-<p>That is the cost of a decision made before retrieval. A router narrows the source set or chooses the handler for a request. In an agent system it may direct work to a collection, a specialized tool, or another agent. A good choice saves work downstream. A bad one gives a capable worker the wrong job.</p>
+<p id="def-routing"><strong>Routing</strong> determines where to look for an answer or who should handle a request. In an agent system a router may direct work to a collection, a specialized tool, or another agent. A good choice saves work downstream. A bad one gives a capable worker the wrong job.</p>
 <p>The router here sits before search. Retrieved material would then enter the context of a model that writes an answer. Our experiment ends at article selection. It measures retrieval rather than the accuracy or completeness of a later model response.</p>
 <p>We will compare full search, search in the first matching section, and search with a fallback to the full collection when routing is ambiguous. We will count both the work saved and the answers lost.</p>
 <p>In the browser, try “I don't need to change my password. How do I set up a webhook?” Switch the search mode and look for the step where the webhook article disappears. <a href="playground.html?case=negation-2&amp;mode=first_rule">Compare three routes</a> · <a href="#routing-exercise">Final exercise</a></p>

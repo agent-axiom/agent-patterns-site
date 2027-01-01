@@ -1483,7 +1483,8 @@
 
 <h1 id="7">Chapter 7. Delegation and parallel work</h1>
 <p>“Order exports are available to all stores.” Can this line go into the release digest? The API team did write it. But the operations log adds a correction: for this release, exports were enabled only for the pilot group. If three workers each read one log at the same time, who is supposed to notice that the first entry is out of date?</p>
-<p>The editor has two decisions. Should they wait for one source before opening the next? Should they read the original entries themselves or delegate selection to coworkers? It's easy to conflate the two. If three workers replace one sequential reader and produce a faster answer, which change made the difference? To find out, add an intermediate option: one agent opens all three logs concurrently.</p>
+<p id="def-parallelization">The editor has two decisions to make. The first is about timing. <strong>Parallelization</strong> lets the editor start reading one log while waiting for another. A single agent can do this.</p>
+<p id="def-delegation">The second decision is who selects the entries. With <strong>delegation</strong>, the editor asks each worker to select entries from one log, then assembles the digest from the three extracts. If three workers replace one sequential reader and produce a faster answer, which change made the difference? To find out, add an intermediate option. Have one agent open all three logs concurrently.</p>
 <figure class="book-diagram" id="sketch-missing-correction">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/sketch-missing-correction.svg"><img alt="In R2, the operations worker read OPS-18 and OPS-19 but passed only OPS-18, which describes export retention, to the editor. The digest offers exports to all stores. OPS-19 corrects API-41 and limits exports to the pilot group." src="../../assets/figures/sketch-missing-correction.svg" /></a></p>
@@ -1520,6 +1521,7 @@
 </table>
 <p>All three modes use the same assembler. It first creates a line for each change. Then it applies corrections whose <code>target</code> field identifies the original entry. In the original R1–R3 cases, each change has at most one correction. A correction that arrives first from a fast log can still be linked to an entry from a slow one.</p>
 <p id="collect-r2">With Python's <code>asyncio.gather</code>, one agent can dispatch three reads. With delegation, it dispatches three calls to <code>worker</code>. In both branches, <code>collect</code> sends the resulting entries to the same <code>assemble</code> function. <a href="experiment.py">Code for reading logs and assembling the digest</a></p>
+<p>The <code>handoff</code> parameter controls which entries each worker sends to the editor. The editor remains responsible for the digest. In <a href="../case-handoff/#def-handoff">Chapter 13</a>, a <em>handoff</em> transfers the entire case, including responsibility for replying to the customer.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">assemble</span><span class="p">,</span> <span class="n">worker</span>
 
