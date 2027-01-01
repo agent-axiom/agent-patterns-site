@@ -62,3 +62,20 @@
     display: none;
   }
 }
+
+/* Each half of the T4 spread fits the page on its own. */
+.md-typeset .book-diagram.t4-plate {
+  max-width: 39rem;
+  margin-inline: auto;
+}
+.md-typeset .book-diagram.t4-plate img {
+  min-width: 0;
+}
+.md-typeset .book-diagram.t4-plate::before {
+  display: none;
+}
+@media print {
+  .md-typeset .book-diagram.t4-plate {
+    max-width: 142mm;
+  }
+}

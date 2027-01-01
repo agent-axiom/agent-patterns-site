@@ -1013,6 +1013,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#t4-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where did unit six go in T4?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1548,6 +1559,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#t4-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where did unit six go in T4?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2063,20 +2085,32 @@
 </div>
 <figcaption>R1 stores the approved June report with references to both exports. They show where the 64 and 27 deliveries came from. <span class="diagram-files"><a href="../../assets/figures/sketch-report-to-registry.svg">Enlarge illustration</a> · <a download="sketch-report-to-registry.excalidraw" href="../../assets/figures/sketch-report-to-registry.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
-<p><strong>T4</strong> loses the receipt after recording 50 approved deliveries. The first assistant writes again and gets R2. The second finds R1 for the same approved version in the journal. Both spend 6. Only the second leaves one row. <a href="playground.html?case=T4&amp;budget=9">Compare registers</a></p>
+<p>In <strong>T4</strong> from the <a href="../../#t4-receipt">introduction</a>, the receipt goes missing after the July report is filed. <a href="playground.html?case=T4&amp;budget=9">Compare registers</a></p>
 <p>In <strong>T5</strong> the reviewer refuses approval. In <strong>T6</strong> the required full report lacks current marketplace figures. In <strong>T7</strong> the customer does not answer the month question. The selected version leaves the register empty in all three cases and records why it stopped. In T7 the baseline uses the default July and registers a report without the reply. In <strong>T8</strong> the marketplace source confirms exactly zero deliveries. Both versions include that channel in a complete report with a total of 60. <a href="playground.html?case=T8&amp;budget=9">Compare zero in T8 with missing data in T3</a></p>
 <p>Give T8 two <code>period</code> fields, one for May and one for June. May would yield 29 deliveries and June 60. In either order the selected version stops with <code>bad_brief</code> before reading any sources. If you enable a second model call, only a fresh, unambiguous reply can let the run continue.</p>
 <h3 id="_7">What changes with a smaller limit?</h3>
-<p>Set the limit to <strong>5 units</strong>. Both versions now spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. In T4 the original R1 already exists, but after the crash neither version can afford its next call. The register contains one correct entry, but both assistants still show a local status of <code>unconfirmed</code>. The baseline avoids a duplicate only because the limit prevents a retry. Give it a sixth unit and the duplicate comes back. <a href="playground.html?case=T4&amp;budget=5">Open T4 after budget exhaustion</a></p>
-<p>Nine and five are two budgets for the same example requests. For another queue, performance depends in part on how often the period is unclear and how often the archive actually contains the requested month.</p>
+<p>Set the limit to <strong>5 units</strong>. Both versions spend 35 across eight tasks. The baseline gets three correct accepted reports, and the selected version gets two. <a href="playground.html?case=T4&amp;budget=5">Open T4</a>. R1 is already in the register, yet both assistants stop with status <code>unconfirmed</code>. A missing receipt tells you nothing about whether the write went through.</p>
+<h3 id="t4-recovery">Where did unit six go in T4?</h3>
+<p><a href="playground.html?case=T4&amp;budget=6">Run T4 with a limit of 6</a>. Each run starts with an empty register. The first five paid actions are identical. Find the first event after the crash in each trace.</p>
+<figure class="book-diagram t4-plate">
+<div class="diagram-scroll">
+<p><a href="../../assets/figures/t4-recovery.svg"><img alt="Unit six buys one action. A retry adds R2 for the same July report alongside R1. A journal lookup recovers receipt R1 and leaves a single row." src="../../assets/figures/t4-recovery.svg" /></a></p>
+</div>
+<figcaption>T4, right page. Getting a new receipt costs as much as recovering the original. <span class="diagram-files"><a href="../../assets/figures/t4-recovery.svg">Enlarge</a> · <a href="../../assets/figures/t4-recovery.png">PNG</a> · <a download="t4-recovery.excalidraw" href="../../assets/figures/t4-recovery.excalidraw">Excalidraw source</a></span></figcaption>
+</figure>
+<p><strong>Both pages together</strong> · <a href="../../assets/figures/t4-spread.pdf">Print (PDF, A4)</a> · <a href="../../assets/figures/t4-spread.svg">SVG</a> · <a download="t4-spread.excalidraw" href="../../assets/figures/t4-spread.excalidraw">Excalidraw</a></p>
+<p>The baseline writes again (<code>append</code>) and gets R2. The selected version looks up T4 in the journal (<code>journal</code>), checks the report and approval, and recovers R1. Both spend 6 and report <code>registered</code>. The evaluator accepts only the second result. The first register has two rows for one request, even though each correctly lists 50 deliveries.</p>
+<p>With a limit of 9, both versions still spend just 6. The smaller budget prevented the duplicate by accident. To fix the underlying problem, start recovery by finding out what the external system already did.</p>
+<p>We varied the budget on the same requests. What happens to the cost per correct report if the queue contains more requests like T2 and fewer like T3?</p>
 <p>Return to a limit of 9 and run <code>python3 mix_reports.py</code>. Only the weights of two recorded examples change. With two T2 requests and eight T3 requests, the baseline produces 8 correct accepted reports out of 10 at 46 / 8 = 5.75 units each. Replace one T3 with a T2. Now 7 out of 10 qualify and the price rises to 44 / 7 ≈ 6.29. The selected version delivers 10 out of 10 at 6 units each in both queues. Alongside the price, report the share of requests that produced a correct accepted report.</p>
 <h2 id="_8">Run the experiment</h2>
 <p>In the <a href="playground.html">simulator</a>, set a common limit, select a request and trace charges to the register. Python generates traces. The browser recalculates totals. To change sources, rates or rules, <a href="experiment.zip">download the example</a>.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
+python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--json
 </code></pre></div>
-<p>The first command chooses the policy again using only D1–D7. The second uses the frozen policy on T1–T8. In the third report, compare local <code>status</code> and <code>receipt</code> with the <code>registry</code> list. When funds run out after a write, the evaluator can see a row whose ID the worker does not know.</p>
+<p>The first command chooses the policy again using only D1–D7. The second uses the frozen policy on T1–T8. In the last two reports, compare local <code>status</code> and <code>receipt</code> with the <code>registry</code> list. When funds run out after a write, the evaluator can see a row whose ID the worker does not know.</p>
 <p><span id="provenance"></span></p>
 <p><strong>Why does the checksum for <code>experiment.py</code> differ?</strong> Open <code>series.test.before</code> in <a href="provenance.json">provenance.json</a>. Before sending T1–T8 to the models, we recorded the program’s SHA-256 under its original name, <code>experiment.py</code>. The <a href="experiment.zip">chapter archive</a> includes that version as <code>experiment_capture.py</code>. Its checksum starts with <code>ce0f9603</code>. Renaming a file leaves its contents unchanged.</p>
 <p>The current <code>experiment.py</code> has a checksum starting with <code>d6b03210</code>. We moved the rates to <code>Meter.prices</code> without changing their values. Later we added a check for the customer’s permission to submit a partial report under the <a href="permissions.json">terms of the request</a>. The <a href="replay.txt">archive notes</a> list both checksums in full.</p>
