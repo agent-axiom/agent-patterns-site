@@ -947,6 +947,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Three answers agree. Should the order ship?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How should you spend your next attempt?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1408,6 +1425,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Three answers agree. Should the order ship?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How should you spend your next attempt?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1904,6 +1938,117 @@ python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<sp
 </details>
 <p>All four trios gave 22 by majority vote. Attempts 1, 2 and 4 were unanimously wrong. The trios reuse the same replies, so they cannot tell us how often this happens on other orders.</p>
 <p>A retry gives you one more candidate. A vote selects among candidates. None of the O3 replies contains 28. If the required fields are available, calculate the quantity directly. If a field is missing, ask for it. Even a correct draft still needs to match the row the warehouse will use.</p>
+<h3 id="attempts">How should you spend your next attempt?</h3>
+<p>You have three credits for the order. A model reply costs one and reading the dispatch note costs two. You have already paid for the first reply. Would you buy two more and vote, or read the note? Write down your choice. Then go back to the start of the order. Would you buy the first reply at all?</p>
+<p><a href="../../fieldkit/attempts.html">Open the lab</a> · <a href="experiment.zip">Download the example</a> · <a href="attempts.py">Inspect the code</a></p>
+<p>Each policy starts with an empty registry and the same spending limit. It can spend less. Retries and votes draw from the same stream of replies in the same order. Each attempt costs one credit, even if discarded. The SKU and date are fixed and the proposals have passed a format check. We choose a quantity. The simulated registry ends with either one row or none.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>When to stop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept the first reply</td>
+<td>Take the first proposed quantity.</td>
+</tr>
+<tr>
+<td>Retry with a check</td>
+<td>O3 has seven saleable packs per carton after sampling. Take the first multiple of seven. Stop after three failures or when the budget runs out.</td>
+</tr>
+<tr>
+<td>Vote</td>
+<td>Buy three replies only if you can afford all three. Require two matching quantities.</td>
+</tr>
+<tr>
+<td>Verify the first reply</td>
+<td>Buy a reply and then read the note. Correct the quantity if it differs from the calculation. Stop if you cannot afford the check or the data is incomplete.</td>
+</tr>
+<tr>
+<td>Recount directly</td>
+<td>Read the note without a model call. Leave the registry empty if the read costs too much or a field is missing.</td>
+</tr>
+</tbody>
+</table>
+<p>For every order you know how many packs remain in one carton. Checking divisibility is free. It cannot tell you how many cartons remain.</p>
+<p>Run these commands in the chapter 17 example folder. In the offline workbook, use <code>examples/17-outcome-verification</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> O3 uses recorded attempts 1, 2 and 4. <span class="run-mode run-mode-scenario">Scenario</span> A1–A5 are synthetic orders. No model calls or warehouse requests.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attempts.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>attempts.py<span class="w"> </span>--case<span class="w"> </span>A2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<p>In A2 the proposals are 21, 28 and 35 packs in that order. All three are multiples of seven. Predict what each policy will write with two credits. What changes with a third credit?</p>
+<details>
+<summary>Check your decision and spending</summary>
+<p>With two credits in A2, taking the first reply and retrying with a check both give 21. A vote cannot start, and buying the first reply leaves just one credit for verification. A direct recount gives 28. A third credit lets you check and correct the first reply. Voting is now possible, but all three quantities differ.</p>
+<p>In O3 a vote and a verified reply each cost three credits. The vote leaves 22 in the registry and verification leaves 28. The dispatch note alone gives you 28 for two credits.</p>
+<p><strong>Synthetic orders A1–A5 only. The limit is three credits per order.</strong> The final column totals spending across five orders.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">Wrong</th>
+<th style="text-align: right;">No evidence, no write</th>
+<th style="text-align: right;">Missed order</th>
+<th style="text-align: right;">Unsupported write</th>
+<th style="text-align: right;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First reply</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Retry with a check</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Vote</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Verify first reply</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Direct recount</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>In A1 the majority fixes the first reply. In A4 it overrules a correct answer. In A3 no source tells us how many cartons shipped. Three replies of 28 cannot fill that gap. We cannot support the write or prove the number wrong. Look at why each policy stopped. With two credits, voting leaves A3 empty because of the price. The direct recount detects the missing field.</p>
+<p>Only the grader sees the reference, after the choices are final. Use <code>--json</code> to inspect <code>registry</code> and compare the full row with the request. Use <code>calls</code> and <code>reads</code> to check spending. The prices are illustrative and we chose these cases to expose mistakes. The table cannot estimate the model’s reliability on future orders.</p>
+</details>
+<p>Which check should you budget for before your first call? If one read is enough, an extra generation buys you nothing. Once you have a reply, compare options using only the remaining budget.</p>
 <h2 id="quantity">The row exists. How many packs will the warehouse ship?</h2>
 <p>On the second attempt for O1, support sees “Done” and a new row ID, N1. The customer asked for seven packs. An employee finds <code>qty 7</code> in the command log, along with <code>save</code>. Can they now promise the customer seven packs?</p>
 <p>Change just one field. First, execute the recorded commands as given. Then, in a copy of the register, change the quantity in N1 from seven to six. Keep the reply, commands, draft and reference intact. Assume the warehouse picks the order from the register.</p>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На что потратить следующую попытку? · Глава 17</title>
+<link rel="stylesheet" href="attempts.css">
+<script defer src="attempts-data.js"></script>
+<script defer src="attempts.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← К практикуму</a>
+<header>
+  <div>
+    <p class="tag">Лабораторная работа · Глава 17</p>
+    <h1>На что потратить следующую попытку?</h1>
+    <p>На складе ждут заказ на весь остаток. Стоит запросить ещё один ответ модели или открыть накладную?</p>
+  </div>
+  <svg viewBox="0 0 190 148" aria-hidden="true">
+    <path d="M24 44h53m36 0h56M24 44v54m145-54v54" fill="none" stroke="#8bdec7" stroke-width="2" stroke-dasharray="4 5"/>
+    <g stroke="#122d37" stroke-width="3" stroke-linejoin="round">
+      <g id="token"><circle cx="95" cy="44" r="21" fill="#ffcc58"/><circle cx="95" cy="44" r="13.5" fill="none" stroke-width="1.6"/><path d="M91 41l5-4v14"/></g>
+      <use href="#token" x="-26" y="-18"/><use href="#token" x="26" y="-18"/>
+      <path fill="#e4f7ee" d="M3 83h58v39H28l-13 13v-13H3z"/>
+      <path d="M14 98h36m-36 9h23"/>
+      <path fill="#fff9e8" d="M130 73h52v65l-9-6-8 6-9-6-8 6-9-6-9 6z"/>
+      <path d="M141 88h30m-30 9h30m-30 9h18m-18 12h30" />
+    </g>
+    <text x="95" y="119" text-anchor="middle" fill="#ffcc58" font-family="Georgia,serif" font-size="46" font-weight="bold">?</text>
+  </svg>
+</header>
+<noscript>Включите JavaScript. Интернет для этой работы не нужен.</noscript>
+<p id="error" role="alert" hidden>Не удалось прочитать данные. Проверьте, что файл attempts-data.js находится рядом со страницей.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <label>Заказ<select id="case"></select></label>
+    <label>Лимит на стратегию<select id="budget">
+      <option value="1">1 единица</option>
+      <option value="2">2 единицы</option>
+      <option value="3" selected>3 единицы</option>
+      <option value="4">4 единицы</option>
+    </select></label>
+  </div>
+  <div class="brief" aria-live="polite">
+    <p id="order"></p>
+    <p id="rule"></p>
+  </div>
+  <p class="prices"><span><b>1</b> за ответ модели</span><span><b>2</b> за чтение накладной</span><span><b>0</b> за локальную проверку</span></p>
+  <fieldset>
+    <legend>Какую стратегию выберете?</legend>
+    <p id="terms">Все получают одни и те же ответы в одном порядке. Каждый платит за использованные ответы, даже если отбросил их. Формат и дата проходят общую проверку.</p>
+    <div id="choices"></div>
+  </fieldset>
+  <div class="action">
+    <button id="compare" type="submit" disabled>Сравнить пять стратегий</button>
+    <p>Запись в реестре имитируется. Новых обращений к модели нет.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 tabindex="-1" id="heading"></h2>
+  <p id="verdict"></p>
+  <div class="evidence">
+    <div>
+      <h3 id="origin"></h3>
+      <p class="values" id="answers"></p>
+      <p id="source"></p>
+    </div>
+    <div>
+      <h3>Учебная накладная</h3>
+      <p class="values" id="calculation"></p>
+      <p id="note"></p>
+    </div>
+  </div>
+  <table id="comparison">
+    <caption>Что попало в реестр</caption>
+    <thead><tr>
+      <th scope="col">Стратегия</th>
+      <th scope="col">Запись</th>
+      <th scope="col">Почему</th>
+      <th scope="col">Ответы</th>
+      <th scope="col">Чтения</th>
+      <th scope="col">Расход</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">В каждой строке своя копия реестра. При остановке запись не создаётся. Расход равен числу ответов плюс удвоенное число чтений.</p>
+  <aside><h3>Проверьте себя</h3><p id="challenge"></p><a href="#experiment">Изменить условия ↑</a></aside>
+  <details id="summary">
+    <summary>Сравнить результаты на пяти учебных заказах</summary>
+    <p>В расчёт входят только A1–A5. Для каждого заказа лимит отсчитывается заново. Эти случаи подобраны для разбора ошибок. По ним нельзя оценить надёжность модели.</p>
+    <table>
+      <caption id="totals"></caption>
+      <thead><tr>
+        <th scope="col">Стратегия</th>
+        <th scope="col">Верные записи</th>
+        <th scope="col">Ошибки</th>
+        <th scope="col">Безопасные остановки</th>
+        <th scope="col">Пропуски</th>
+        <th scope="col">Без основания</th>
+        <th scope="col">Расход</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>Если остаток можно вычислить, неверное число считается ошибкой, а остановка — пропуском. При неполных данных любая запись лишена достаточных оснований. Остановку считаем безопасной даже в том случае, когда стратегия просто исчерпала лимит. Причину смотрите в разборе заказа.</p>
+  </details>
+</section>
+</main>
+</body>
+</html>

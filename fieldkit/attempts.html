@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How should you spend your next attempt? · Chapter 17</title>
+<link rel="stylesheet" href="attempts.css">
+<script defer src="attempts-data.js"></script>
+<script defer src="attempts.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Back to the workbook</a>
+<header>
+  <div>
+    <p class="tag">Lab · Chapter 17</p>
+    <h1>How should you spend your next attempt?</h1>
+    <p>The warehouse needs an order for all the remaining packs. Should you ask the model again or read the dispatch note?</p>
+  </div>
+  <svg viewBox="0 0 190 148" aria-hidden="true">
+    <path d="M24 44h53m36 0h56M24 44v54m145-54v54" fill="none" stroke="#8bdec7" stroke-width="2" stroke-dasharray="4 5"/>
+    <g stroke="#122d37" stroke-width="3" stroke-linejoin="round">
+      <g id="token"><circle cx="95" cy="44" r="21" fill="#ffcc58"/><circle cx="95" cy="44" r="13.5" fill="none" stroke-width="1.6"/><path d="M91 41l5-4v14"/></g>
+      <use href="#token" x="-26" y="-18"/><use href="#token" x="26" y="-18"/>
+      <path fill="#e4f7ee" d="M3 83h58v39H28l-13 13v-13H3z"/>
+      <path d="M14 98h36m-36 9h23"/>
+      <path fill="#fff9e8" d="M130 73h52v65l-9-6-8 6-9-6-8 6-9-6-9 6z"/>
+      <path d="M141 88h30m-30 9h30m-30 9h18m-18 12h30" />
+    </g>
+    <text x="95" y="119" text-anchor="middle" fill="#ffcc58" font-family="Georgia,serif" font-size="46" font-weight="bold">?</text>
+  </svg>
+</header>
+<noscript>Enable JavaScript to work offline.</noscript>
+<p id="error" role="alert" hidden>Could not load the data. Check that attempts-data.js is in the same folder as this page.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <label>Order<select id="case"></select></label>
+    <label>Budget per strategy<select id="budget">
+      <option value="1">1 unit</option>
+      <option value="2">2 units</option>
+      <option value="3" selected>3 units</option>
+      <option value="4">4 units</option>
+    </select></label>
+  </div>
+  <div class="brief" aria-live="polite">
+    <p id="order"></p>
+    <p id="rule"></p>
+  </div>
+  <p class="prices"><span><b>1</b> per model answer</span><span><b>2</b> per note read</span><span><b>0</b> per local check</span></p>
+  <fieldset>
+    <legend>Which strategy would you choose?</legend>
+    <p id="terms">Every strategy sees the same sequence of answers and pays for each one it requests, even if it discards it. All proposals must pass the same format and date checks.</p>
+    <div id="choices"></div>
+  </fieldset>
+  <div class="action">
+    <button id="compare" type="submit" disabled>Compare all five strategies</button>
+    <p>The registry is simulated. No live model calls.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 tabindex="-1" id="heading"></h2>
+  <p id="verdict"></p>
+  <div class="evidence">
+    <div>
+      <h3 id="origin"></h3>
+      <p class="values" id="answers"></p>
+      <p id="source"></p>
+    </div>
+    <div>
+      <h3>Practice dispatch note</h3>
+      <p class="values" id="calculation"></p>
+      <p id="note"></p>
+    </div>
+  </div>
+  <table id="comparison">
+    <caption>What reached the registry</caption>
+    <thead><tr>
+      <th scope="col">Strategy</th>
+      <th scope="col">Entry</th>
+      <th scope="col">Reason</th>
+      <th scope="col">Answers</th>
+      <th scope="col">Reads</th>
+      <th scope="col">Cost</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Each row starts with a fresh registry. Stopping leaves it empty. Cost equals the number of answers plus twice the number of reads.</p>
+  <aside><h3>Try another run</h3><p id="challenge"></p><a href="#experiment">Change the setup ↑</a></aside>
+  <details id="summary">
+    <summary>Compare results across five synthetic orders</summary>
+    <p>Only A1–A5 count here. The budget resets for each order. These cases illustrate specific failures and cannot establish model reliability.</p>
+    <table>
+      <caption id="totals"></caption>
+      <thead><tr>
+        <th scope="col">Strategy</th>
+        <th scope="col">Correct entries</th>
+        <th scope="col">Wrong entries</th>
+        <th scope="col">Safe stops</th>
+        <th scope="col">Missed orders</th>
+        <th scope="col">Unsupported entries</th>
+        <th scope="col">Cost</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>When the quantity can be verified, a different number counts as an error and stopping counts as a missed order. When evidence is missing, any entry is unsupported. Stopping counts as safe even if the strategy simply ran out of budget. Check the reason in the order breakdown.</p>
+  </details>
+</section>
+</main>
+</body>
+</html>

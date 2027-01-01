@@ -1,0 +1,142 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #122d37;
+  --sea: #006859;
+  --edge: #c6d6d2;
+  --muted: #405b62;
+  --sun: #ffcc58;
+  --mint: #e3f3ed;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #f5f8f6;
+  color: var(--ink);
+}
+body { margin: 0 }
+[hidden] { display: none !important }
+main { width: min(95%, 61rem); margin: 1.25rem auto 4rem }
+a, summary { color: var(--sea); text-underline-offset: .17em; font-weight: 650 }
+h1, h2, legend, caption { font: bold 1.7rem/1.15 Georgia, serif }
+h1, h2, h3, p { margin: 0 }
+header {
+  display: grid;
+  grid-template-columns: 1fr min(22%, 12rem);
+  align-items: center;
+  gap: 1.2rem;
+  padding: clamp(1.25rem, 3vw, 2.1rem);
+  margin: 1rem auto 1.4rem;
+  border-radius: 1rem;
+  color: white;
+  background: var(--ink);
+}
+header svg { width: 100% }
+.tag { color: var(--sun); text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; font-weight: bold }
+h1 { margin: .45rem 0 .75rem; font-size: clamp(2rem, 4.65vw, 2.88rem); text-wrap: balance }
+header p { max-width: 65ch; color: #e7eeeb }
+:focus-visible { outline: 3px solid #2a68be; outline-offset: 3px }
+.controls, .prices, .action, .brief { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center }
+.controls label { display: flex; align-items: center; gap: .6rem; font-weight: 650 }
+.controls { gap: 1rem 2rem }
+select, button { color: inherit; font: inherit; cursor: pointer; border: 1px solid #8aa7a4; border-radius: .48rem; padding: .6rem .85rem; background: white }
+select { min-height: 44px }
+.brief { margin: .9rem 0; padding: .95rem 1.15rem; background: var(--mint); border-radius: .65rem; gap: .15rem }
+#order { font-size: .92rem; color: #14574d; font-weight: 700 }
+#rule { width: 100% }
+.prices { gap: .4rem 1.6rem; margin: .9rem 0 1.3rem }
+.prices span { display: flex; gap: .5rem; align-items: center; font-size: .94rem }
+.prices b { display: grid; place-items: center; border-radius: 50%; width: 1.75rem; height: 1.75rem; font-variant-numeric: tabular-nums; background: #ffe2a2 }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0 }
+legend { padding: 0 }
+#terms, .hint, .action p { color: var(--muted); font-size: .94rem }
+#terms { margin: .5rem 0 .9rem; max-width: 92ch }
+#choices { display: grid; gap: .35rem }
+#choices label {
+  display: grid;
+  grid-template-columns: 1.2rem minmax(10rem, 23%) 1fr;
+  gap: .8rem;
+  align-items: center;
+  cursor: pointer;
+  padding: .75rem 1rem;
+  line-height: 1.35;
+  border-radius: .55rem;
+  background: white;
+  border: 1px solid var(--edge);
+}
+#choices span { font-size: .95rem }
+#choices label:hover, select:hover { border-color: var(--sea) }
+#choices label:has(input:checked) { background: var(--mint); border-color: var(--sea) }
+input { margin: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--sea) }
+.action { margin: 1rem auto }
+button { color: white; background: var(--sea); border: 0; font-weight: 700; padding: .85rem 1.3rem }
+button:hover:not(:disabled) { background: #064f45 }
+button:disabled { background: #53686e; cursor: not-allowed }
+#results { margin-top: 2rem; border-top: 1px solid var(--edge); padding-top: 1.5rem }
+#heading { scroll-margin-top: 1rem }
+#verdict { margin: .6rem 0 1.1rem }
+.evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem }
+.evidence div { background: white; border-radius: .7rem; padding: 1rem; border-top: 4px solid var(--sea) }
+.evidence div + div { border-color: #d69320 }
+h3 { font-size: 1rem }
+.evidence p:not(.values) { font-size: .92rem; color: var(--muted) }
+.values { margin: .25rem 0; font-size: clamp(1.1rem, 2vw, 1.38rem); font-weight: 750; font-variant-numeric: tabular-nums }
+table { width: 100%; border-spacing: 0; background: white; border-radius: .65rem; font-size: .9rem; font-variant-numeric: tabular-nums }
+caption { color: var(--ink); font-size: 1.44rem; text-align: left; padding-bottom: .7rem }
+th, td { padding: .78rem .6rem; vertical-align: top; text-align: left }
+td, tbody th { border-bottom: 1px solid var(--edge) }
+thead { background: var(--ink); color: white }
+thead th:first-child { border-radius: .65rem 0 0 0 }
+thead th:last-child { border-radius: 0 .65rem 0 0 }
+.selected { background: var(--mint) }
+.selected th { box-shadow: inset 4px 0 var(--sea) }
+#comparison td:first-of-type { font-weight: 650 }
+#comparison :is(th, td):nth-child(n+4), #summary td, #summary th:not(:first-child) { text-align: center }
+#comparison td:last-child { font-weight: 750 }
+small { display: block; color: var(--sea); font-size: .85rem; font-weight: 650 }
+:is([data-outcome="wrong"], [data-outcome="unsupported"]) td small { color: #9c301d }
+[data-outcome="missed"] td small { color: #7f5011 }
+.hint { margin-top: .65rem }
+aside { margin: 1.5rem 0; padding: 1.2rem; background: #fff3d3; border-left: 4px solid #ca8927; border-radius: .6rem }
+aside p { margin: .35rem 0 .65rem }
+summary { cursor: pointer; padding: .55rem 0 }
+#summary p { margin: .5rem 0 1.2rem }
+#summary table { font-size: .85rem }
+@media (max-width: 59rem) {
+  #summary th, #summary td { padding: .66rem .4rem }
+  #summary table { font-size: .8rem }
+  #choices label { grid-template-columns: 1.15rem 1fr; gap: .25rem .75rem }
+  #choices span { grid-column: 2 }
+}
+@media (max-width: 52rem) {
+  main { width: 92% }
+  header { grid-template-columns: 1fr }
+  header svg { display: none }
+  .controls { display: grid; grid-template-columns: 1.15fr 1fr; gap: .7rem }
+  .controls label { display: grid; gap: .3rem; font-size: .95rem; align-self: end; min-width: 0 }
+  select { width: 100%; min-width: 0; padding-inline: .4rem }
+  .prices { gap: .4rem .85rem }
+  table, caption, tbody { display: block }
+  table { background: transparent }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr { display: block; background: white; border-radius: .55rem; margin-bottom: .8rem; border: 1px solid var(--edge) }
+  tbody th { display: block; border-radius: .55rem .55rem 0 0; font-size: 1rem }
+  #summary table { font-size: .9rem }
+  tbody td, #summary tbody td { display: grid; grid-template-columns: 34% 1fr; column-gap: .75rem; border: 0; padding: .38rem .65rem; text-align: left !important }
+  td::before { content: attr(data-label); font-weight: 550; color: var(--muted) }
+  td small { grid-column: 2 }
+  #summary tbody td { grid-template-columns: 70% 1fr; text-align: right !important }
+  #summary td::before { text-align: left }
+}
+@media (max-width: 37rem) {
+  .evidence { grid-template-columns: 1fr }
+  .controls { grid-template-columns: 1fr }
+  button { width: 100% }
+  .action { gap: .65rem }
+  .brief { padding: .85rem }
+  #choices label { padding: .8rem }
+  td::before { overflow-wrap: anywhere }
+}
+@media print {
+  main { width: 100%; margin: 0 }
+  header, thead { color: black; background: white; padding: 0 }
+  header p, header .tag { color: black }
+  header svg, .action, a { display: none }
+  tr, .evidence, label { break-inside: avoid }
+}
