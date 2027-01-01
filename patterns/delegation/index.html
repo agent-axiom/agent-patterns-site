@@ -656,6 +656,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What saves time and what determines quality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should the timer start?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1291,6 +1308,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What saves time and what determines quality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should the timer start?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1579,6 +1613,7 @@
 <p>Now select “Также поправки к другим журналам” (“Also corrections to other logs”). The worker passes along OPS-19 and its reference to API-41. The digest now states the pilot restriction and carries both references, <code>API-41</code> and <code>OPS-19</code>. The same three reads and three messages were enough. One message grew, so the editor receives four entries instead of three in R2. This resembles an observation from MAST: a specialist can have a task constraint that never reaches the coordinator. Use your own tasks to measure how often this happens. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a></p>
 <h2 id="_3">What saves time and what determines quality</h2>
 <p>In the example, an API read takes 120 ms, a web interface read 80 ms, and an operations read 40 ms. The program runs actual asynchronous operations and simulates source latency with a timer. Sequential reads have an expected wait of <strong>240 ms</strong>, the sum of all three. Start the reads together and the expected wait becomes <strong>120 ms</strong>, determined by the slowest source. The browser and Python examples also display the observed runtime, which depends in part on scheduling and the device's load.</p>
+<p>In each mode, timing starts just before reading the logs and stops once the digest is assembled. Comparing it with the reference falls outside the measurement. Each read has its own start time. In the sequential schedule the web request goes out at 120 ms and the reply arrives at 200 ms. The read itself takes 80 ms.</p>
 <p>In each of the three scenarios, both the digest line and its evidence IDs must match for the line to pass. Here are the passing line counts for each mode.</p>
 <table>
 <thead>
@@ -1622,6 +1657,54 @@
 </div>
 <figcaption>In R2, concurrent reading halves the estimated wait. Forwarding OPS-19 with its reference to API-41 restores the third correct line with the same three messages. <span class="diagram-files"><a href="../../assets/figures/delegation.svg">Enlarge diagram</a> · <a download="delegation.excalidraw" href="../../assets/figures/delegation.excalidraw">Download Excalidraw source</a></span></figcaption>
 </figure>
+<h3 id="timers">When should the timer start?</h3>
+<p>Return to the <a href="../baseline/#timer-pair">pair of tests from Chapter 1</a>. A cinema starts its checks at 12:00 and needs a screening permit by 12:04. The permit requires two clearances.</p>
+<ul>
+<li>The auditorium check starts at 12:00, takes two minutes and costs 2 units.</li>
+<li>A request to the film copy catalogue costs 1 unit. Allow two minutes for a reply <strong>from the moment the request is sent</strong>. If it times out, use a backup source. It takes two minutes and costs 4 units.</li>
+<li>Once both clearances are in, issuing the permit takes another minute and costs 1 unit. Measure the overall deadline <strong>from the start of the task</strong>. A reply or permit exactly on its deadline counts.</li>
+</ul>
+<p>Plan S requests the catalogue clearance after the auditorium check. Plan P starts both checks together. Plan R checks the auditorium and contacts the backup at the same time, skipping the catalogue. Every request sent incurs its fee even if no reply arrives.</p>
+<p>The budget is 4. Pick the cheapest feasible plan. Break ties in the order S, P, R.</p>
+<p><strong>The catalogue takes one minute to reply. Which plans meet both limits? What if the reply takes two minutes?</strong> Before running the example, write down three times for S and P. When does the request go out? When does its timeout expire? When is the permit ready?</p>
+<p><a href="experiment.zip">Download the example</a> · <a href="timers.py">Scheduling code</a></p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> The program models a schedule without network calls. All timestamps are minutes since 12:00. “Timeout at” is the last instant at which the program accepts the reply.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timers.py<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>timers.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--delay<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<details>
+<summary>Check the times and the choice of plan</summary>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Sent</th>
+<th>Wait until</th>
+<th>One minute · reply → permit</th>
+<th>Two minutes · reply → permit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>12:02</td>
+<td>12:04</td>
+<td>12:03 → 12:04</td>
+<td>12:04 → <strong>12:05</strong></td>
+</tr>
+<tr>
+<td>P</td>
+<td>12:00</td>
+<td>12:02</td>
+<td>12:01 → 12:03</td>
+<td>12:02 → 12:03</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One minute.</strong> In P the catalogue replies first. Issuing the permit still has to wait until the auditorium check ends at 12:02. S also meets the deadline. Both plans cost 4, so S wins the tie. R costs 2 + 4 + 1 = 7.</p>
+<p><strong>Two minutes.</strong> In S the catalogue replies exactly at 12:04, but the permit is only ready at 12:05. Only P qualifies. Move the task deadline to 12:05 by adding <code>--deadline 5</code> to the second command. S qualifies again.</p>
+</details>
+<p>Start the catalogue timer for both plans at 12:00 and the program wrongly rejects S in the first run. Give the task another four minutes at dispatch and it wrongly admits S in the second. Check the reply time, the issue time and the choice of plan separately. Run <code>python3 test_timers.py</code> from the example directory to check both boundaries.</p>
 <h2 id="_4">Run from the archive and replay one model run</h2>
 <p>Extract the <a href="experiment.zip">Python example</a> and run the commands in that directory. You'll need Python 3.12. These commands require no network access or API keys.</p>
 <div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>

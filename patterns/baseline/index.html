@@ -607,6 +607,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#timer-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you pick a second test?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1383,6 +1394,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#timer-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you pick a second test?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1805,6 +1827,14 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <p>The program prints <code>value=8/8  strict=5/8</code>. D1 lists the paragraphs in reverse order. All the information for the subtraction is present, so it passes. D2 cites the same two paragraphs, 1 and 3, in a different order. Those paragraphs give 5 even though the reply says 28. In <code>result.json</code> compare <code>results.D2.answer</code> with <code>results.D2.expected</code>.</p>
 <p>Change only the first citation for D2 from <code>"1"</code> to <code>"2"</code>. Run the first command again. Expect 8/8 and 6/8. If you already have 8/8 in both columns, see whether you fixed A2 and B1 earlier. Now fix them too. Both checks should accept all eight replies.</p>
 </details>
+<h3 id="timer-pair">How do you pick a second test?</h3>
+<p>In D1 and D2 you changed the plan tier. What would you change to test response time? A task starts at 12:00 and has four minutes to finish. The catalogue has two minutes to reply once a request is sent. In the first test the request goes out at 12:00 and the reply arrives at 12:01.</p>
+<p>Suppose the program starts the catalogue timer when the task begins. Would the first test catch that bug? Design a second test in which the catalogue still takes one minute to reply.</p>
+<details>
+<summary>Compare the two starting times</summary>
+<p><strong>Change only the dispatch time.</strong> Send the request at 12:02 and the reply arrives at 12:03. Three minutes have passed since the task began, but the catalogue took just one. Accept the reply. The faulty timer would reject it. In the first test both clocks started together, so the bug went undetected.</p>
+</details>
+<p>For each new test, name the mistake it would catch. <a href="../delegation/#timers">Chapter 7</a> checks whether there is enough time left to finish the task. One run of the Chapter 7 example covers both dispatch times.</p>
 <h2 id="baseline-exercise">Exercise. What will your next question test?</h2>
 <p>Another ticket arrives.</p>
 <blockquote>
