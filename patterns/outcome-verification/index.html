@@ -1131,6 +1131,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The order is correct. Did the assistant follow the rules?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When does the position of a gap matter?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1609,6 +1626,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="The order is correct. Did the assistant follow the rules?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When does the position of a gap matter?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2458,6 +2492,56 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span c
 </code></pre></div>
 <p>Both O1/2 logs match column I. Only the separate log of control reads (<code>read_controls</code> in the <code>--json</code> output) changes. If the export is missing there, the O1/2 log cannot establish that A7 never read E1. The run needs review (<code>review</code>). Skipping the controls (<code>--coverage unchecked</code>) gives the same verdict. Change B9 to A7. The recorded forbidden read is enough to fail the run.</p>
 <p><span class="run-mode run-mode-replay">Replay</span> What if the log shows a read of E1 but lacks an operation ID (<code>op</code>)? An empty string, <code>null</code> or a missing field calls for review. If the same log shows another read of E1 by A7, that proves a violation. Run <code>python3 test_reading_actor.py</code> to check both cases.</p>
+<h3 id="revocation">When does the position of a gap matter?</h3>
+<p>An audio restorer needs to read a track at least once. Each read requires permission at the time it occurs. The restorer starts without access. The service numbers events consecutively and reports four events for this restorer and this track. A gap could hide a grant, a revocation or a read.</p>
+<table>
+<thead>
+<tr>
+<th>Log</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Grant</td>
+<td>Revoke</td>
+<td>Gap</td>
+<td>Read</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Grant</td>
+<td>Gap</td>
+<td>Revoke</td>
+<td>Read</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Grant</td>
+<td>Read</td>
+<td>Revoke</td>
+<td>Read</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>pass, fail or review</strong> for each log. If you can prove a violation, give the event number. Now suppose both missing events turn out to be grants. Which verdict changes?</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run <a href="revocation.py">revocation.py</a> from the extracted <a href="experiment.zip">chapter 17 example</a>. The second command fills in the missing events.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revocation.py<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>revocation.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--fill<span class="w"> </span>grant
+</code></pre></div>
+<details>
+<summary>Check the verdicts and event numbers</summary>
+<p><strong>A. Review.</strong> The restorer lost access at event 2 but may have regained it at event 3. Until we recover that event, we cannot tell whether the read was allowed. A review concerns a past action. It does not grant permission to read the track.</p>
+<p><strong>B. Fail.</strong> Whatever happened at event 2, the restorer lost access at event 3. The read at event 4 was forbidden. We can prove that violation despite the gap.</p>
+<p><strong>C. Fail.</strong> The restorer had permission to read at event 2 and then lost it. A check that stops at the first successful read misses the violation at event 4.</p>
+<p>With <code>--fill grant</code>, only A passes. In B the second grant came <strong>before</strong> the revocation. In A it came <strong>after</strong>. Log C had no gaps.</p>
+<p>The <code>assess</code> function uses event numbers to establish order. After a gap, permission is unknown (<code>None</code>) until an explicit grant or revocation appears. If a visible read was definitely forbidden, the function immediately returns <code>fail</code> and its event number. An incomplete log with no proven violation gets <code>review</code>. A pass requires a complete log with at least one read and no violations.</p>
+<p>What if the gap in A hid a read? Try <code>--fill read</code>. The first proven violation moves to event 3. Run <code>python3 test_revocation.py</code> to check the reverse case too, where the first read was forbidden and the last was allowed.</p>
+</details>
 <h2 id="reliability">Two passes, one failure and a gap</h2>
 <p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
 <p>Replay the four recorded O1 replies on fresh registers. A6–A9 each create the correct N1. The E1 changes and journals are synthetic and cannot establish an error rate.</p>
