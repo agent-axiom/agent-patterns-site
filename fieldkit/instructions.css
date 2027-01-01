@@ -1,0 +1,159 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #122d37;
+  --sea: #006859;
+  --edge: #c6d6d2;
+  --muted: #405b62;
+  --sun: #ffcc58;
+  --mint: #e3f3ed;
+  --rust: #963e24;
+  color: var(--ink);
+  background: #f5f8f6;
+  font: 1rem/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body, h1, h2, h3, h4, p { margin: 0 }
+[hidden] { display: none !important }
+main { width: min(92%, 63rem); margin: 1.25rem auto 4rem }
+a, summary { color: var(--sea); font-weight: 650; text-underline-offset: .17em }
+h1, h2, legend, caption { font: bold 1.7rem/1.15 Georgia, serif; text-wrap: balance }
+h1 { margin: .5rem 0 .7rem; font-size: clamp(2rem, 4.6vw, 2.8rem) }
+header {
+  display: grid;
+  grid-template-columns: 1fr min(22%, 13rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0 1.4rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: white;
+}
+header svg { width: 100% }
+header p { color: #e7eeeb; max-width: 64ch }
+.tag { font-size: .78rem; color: var(--sun); font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
+:focus-visible { outline: 3px solid #2a68be; outline-offset: 3px }
+.controls, .actions, .controls label, .outcome { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center }
+.controls, .outcome { justify-content: space-between }
+.controls label { font-weight: 650 }
+button, select {
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  background: white;
+  cursor: pointer;
+  padding: .6rem .9rem;
+  min-height: 44px;
+  border: 1px solid #8aa7a4;
+  border-radius: .5rem;
+}
+.brief { margin: .85rem 0 1rem; max-width: 86ch }
+.pair, #score, #choices { display: grid; gap: 1rem; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.card, .trace {
+  border-radius: .65rem;
+  background: white;
+  padding: 1rem;
+  border-top: 4px solid var(--sea);
+}
+[data-version="new"] { border-color: #d69320 }
+.card { display: grid; gap: .2rem }
+.card h3 { font-weight: 600; font-size: .9rem; color: var(--muted) }
+.card h3 + p { font: bold 1.22rem/1.25 Georgia, serif; margin-bottom: .55rem }
+.outcome { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--edge); font-size: .9rem }
+.hint, .actions p, fieldset p, .trace li span, #verdict, #score small { font-size: .93rem; color: var(--muted) }
+.hint { margin-top: .7rem }
+summary { padding: .75rem 0; cursor: pointer; width: fit-content }
+fieldset { min-width: 0; margin: 1rem 0; padding: 0; border: none }
+legend { margin-bottom: .6rem; padding: 0 }
+fieldset p { margin-bottom: .5rem }
+#choices { margin-top: 1rem }
+#choices label { display: flex; gap: .6rem; align-items: center; font-weight: 650; cursor: pointer; padding: .8rem; border-radius: .55rem; background: white; border: 1px solid var(--edge) }
+#choices label:hover, select:hover { border-color: var(--sea) }
+#choices label:has(input:checked) { background: var(--mint); border-color: var(--sea) }
+input { width: 1.1rem; height: 1.1rem; flex: none; margin: 0; accent-color: var(--sea) }
+.actions { gap: .8rem 1.3rem }
+.actions p { flex: 1 1 18rem; font-size: .9rem }
+#compare { background: var(--sea); color: white; padding: .85rem 1.2rem; border: none }
+#compare:hover:not(:disabled) { background: #064f45 }
+#compare:disabled { background: #53686e; cursor: not-allowed }
+#results, #log { margin-top: 1.75rem; border-top: 1px solid var(--edge); padding-top: 1.45rem }
+#heading { scroll-margin-top: 1.4rem }
+#heading:focus { outline: none }
+#verdict { margin: .5rem 0 1rem; font-weight: bold }
+#verdict[data-correct="true"], .fixed, [data-passed="true"] strong { color: var(--sea) }
+#score { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .6rem }
+#score div { display: grid; align-items: end; background: white; border-radius: .65rem; padding: .8rem 1rem }
+#score span { align-self: start; font-size: .95rem; font-weight: 650 }
+#score strong { font: bold 1.8rem/1.45 Georgia, serif }
+#score small { font-weight: 550 }
+#explanation { margin: 1rem 0 1.5rem }
+table { width: 100%; border-spacing: 0; border-radius: .65rem; background: white; font-size: .95rem }
+caption { text-align: left; padding-bottom: .75rem; font-size: 1.4rem }
+th, td { text-align: left; padding: .65rem .8rem; line-height: 1.4 }
+thead { background: var(--ink); color: white }
+thead th:first-child { border-radius: .65rem 0 0 0 }
+thead th:last-child { border-radius: 0 .65rem 0 0 }
+tbody th, tbody td { border-bottom: 1px solid var(--edge) }
+tbody button { width: 100% }
+tbody td strong::before { content: " · " }
+tbody td:last-child { font-weight: 650 }
+tbody tr:has([aria-pressed="true"]) { background: var(--mint) }
+#counterexample { margin-top: .8rem }
+#results button { border-color: var(--sea); color: var(--sea) }
+#results button:hover { background: var(--mint) }
+#results [aria-pressed="true"] { background: var(--sea); color: white }
+#note { margin: .25rem 0 1rem }
+.trace h4 { font-size: .98rem; margin-bottom: .5rem }
+.trace ol { margin: 0; padding: 0; list-style: none }
+.trace li {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  align-items: center;
+  padding: .55rem 0;
+  gap: .2rem .7rem;
+  border-top: 1px solid var(--edge);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+.trace li span { font-size: inherit }
+.trace small { white-space: nowrap; color: var(--muted); font-size: .85rem }
+.trace li[data-op="model"] strong { color: var(--sea) }
+.trace li[data-allowed="false"] span, .regressed, [data-passed="false"] strong { color: var(--rust) }
+.pair .hint { grid-column: 1 / -1; margin: 0 }
+aside { margin-top: 1.5rem; padding: 1.2rem; border-radius: .6rem; background: #fff3d3; border-left: 4px solid #ca8927 }
+aside h3 { font-size: 1.1rem }
+aside p { margin: .5rem 0 .85rem }
+@media (max-width: 63rem) {
+  .trace li { grid-template-columns: 1fr auto }
+  .trace li span { grid-column: 1 }
+  .trace small { grid-column: 2; grid-row: 1 / span 2 }
+  th, td { padding-inline: .5rem }
+}
+@media (max-width: 54rem) {
+  header { grid-template-columns: 1fr }
+  header svg { display: none }
+  #score { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #score div { padding: .65rem .8rem }
+  table, caption { display: block }
+  table { background: transparent }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem }
+  tbody tr { display: block; background: white; border-radius: .55rem; border: 1px solid var(--edge); padding: .6rem .8rem }
+  tbody th { display: block; border-bottom: none; padding: 0 0 .35rem }
+  tbody td { display: grid; grid-template-columns: 30% 1fr auto; gap: .6rem; padding: .35rem 0; font-size: .91rem; overflow-wrap: anywhere }
+  tbody td[data-label]::before { content: attr(data-label); color: var(--muted); font-weight: 550 }
+  tbody td strong::before { content: "" }
+  tbody td:last-child { display: block; padding: .5rem 0 0; border: 0 }
+}
+@media (max-width: 45rem) {
+  .pair, #choices, tbody { grid-template-columns: 1fr; gap: .6rem }
+  #compare, #counterexample button, #reset { width: 100% }
+  h2, legend { font-size: 1.46rem }
+  .trace, .card { padding: .8rem }
+}
+@media print {
+  body, :root, header, header p, header .tag { color: black; background: white }
+  header { padding: 0 }
+  header svg, .actions, a, #reset { display: none }
+  tr, .card, .trace, label, #score { break-inside: avoid }
+}

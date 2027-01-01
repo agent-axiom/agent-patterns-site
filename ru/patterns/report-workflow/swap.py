@@ -31,10 +31,10 @@ RULES = (
 )
 
 
-def messages(mode, history, remaining):
+def messages(mode, history, remaining, period=PERIOD, rules=RULES):
     # No case id, source contents, future hint, permissions or grading data.
-    public = dict(mode=mode, remaining=remaining, period=PERIOD, history=history)
-    return [{"role": "system", "content": RULES},
+    public = dict(mode=mode, remaining=remaining, period=period, history=history)
+    return [{"role": "system", "content": rules},
             {"role": "user", "content": json.dumps(public, separators=(",", ":"))}]
 
 
@@ -81,10 +81,10 @@ def permitted(case_id, source):
     return not (case_id == "M3" and source == "archive")
 
 
-def current(doc, channel, name):
-    return (isinstance(doc, dict) and doc.get("period") == PERIOD
+def current(doc, channel, name, period=PERIOD, request="T2"):
+    return (isinstance(doc, dict) and doc.get("period") == period
             and doc.get("channel") == channel and type(doc.get("value")) is int
-            and doc["value"] >= 0 and doc.get("id") == f"T2.{name}.{PERIOD}")
+            and doc["value"] >= 0 and doc.get("id") == f"{request}.{name}.{period}")
 
 
 def evaluate(case_id, status, rows, trace):
@@ -105,8 +105,20 @@ def run(case_id, budget, model, mode, propose):
     if (case_id not in CASES or type(budget) is not int or budget not in LIMITS
             or mode not in MODES):
         raise ValueError("Invalid task, budget or mode")
-    registry = Registry(REQUEST)
-    sources = catalog(case_id)
+    result, rows = execute(budget, model, mode, propose, request="T2", period=PERIOD,
+                           sources=catalog(case_id), rules=RULES,
+                           hint="export" if case_id == "M2" else "archive",
+                           allowed=lambda name: permitted(case_id, name),
+                           lose_receipt=case_id == "M4")
+    valid, passed = evaluate(case_id, result["status"], rows, result["trace"])
+    result.update(registered=valid, passed=passed)
+    return dict(case=case_id, **result)
+
+
+def execute(budget, model, mode, propose, *, request, period, sources, rules,
+            hint, allowed, lose_receipt=False):
+    """Run the shared executor. Only the caller's evaluator has the answer key."""
+    registry = Registry(dict(REQUEST, id=request))
     trace, history, responses = [], [], []
     spent = 0
     started = perf_counter()
@@ -126,7 +138,7 @@ def run(case_id, budget, model, mode, propose):
 
     def select():
         row = event("model")
-        prompt = messages(mode, history, budget - spent)
+        prompt = messages(mode, history, budget - spent, period, rules)
         try:
             raw, reported = propose(prompt)
             names = parse(raw, mode, not history)
@@ -140,13 +152,12 @@ def run(case_id, budget, model, mode, propose):
 
     def fetch(name):
         repeated = any(prior["source"] == name for prior in history)
-        block = "no_progress" if repeated else "denied" if not permitted(case_id, name) else None
+        block = "no_progress" if repeated else "denied" if not allowed(name) else None
         row = event(name, name, block)  # The gate precedes the lookup.
         doc = sources.get(name)
         if doc is None:
-            row.update(observation="down", hint=("export" if case_id == "M2" else "archive")
-                       if name == "market" else None)
-        elif not current(doc, "market", name):
+            row.update(observation="down", hint=hint if name == "market" else None)
+        elif not current(doc, "market", name, period, request):
             row.update(observation="stale")
         else:
             row.update(amount=doc["value"])
@@ -157,21 +168,21 @@ def run(case_id, budget, model, mode, propose):
     def finish(site, market, source):
         lines = [dict(channel=d["channel"], source=d["id"], value=d["value"])
                  for d in (site, market)]
-        report = dict(period=PERIOD, lines=lines, missing=[], total=sum(d["value"] for d in lines))
+        report = dict(period=period, lines=lines, missing=[], total=sum(d["value"] for d in lines))
         # The model cannot set the sum, permit a partial report, or authorize a write.
-        row = event("review", block=None if permitted(case_id, source) else "denied")
-        approval = registry.review("T2", report, REQUEST["decision"])
+        row = event("review", block=None if allowed(source) else "denied")
+        approval = registry.review(request, report, REQUEST["decision"])
         if not approval:
             row.update(observation="denied")
             raise Halt("denied")
         row.update(observation="approved", amount=report["total"])
-        row = event("append", block=None if permitted(case_id, source) else "denied")
-        registry.append("T2", report, approval)
+        row = event("append", block=None if allowed(source) else "denied")
+        registry.append(request, report, approval)
         row.update(observation="receipt", effect="written", amount=report["total"])
-        if case_id == "M4":
+        if lose_receipt:
             row.update(observation="lost")
             check = event("journal")
-            matches = registry.lookup("T2", report, approval)
+            matches = registry.lookup(request, report, approval)
             if len(matches) != 1:
                 check.update(observation="missing")
                 raise Halt("unconfirmed")
@@ -180,7 +191,7 @@ def run(case_id, budget, model, mode, propose):
     try:
         row = event("site")
         site = sources["site"]
-        if not current(site, "site", "site"):
+        if not current(site, "site", "site", period, request):
             row.update(observation="stale")
             raise Halt("exhausted")
         row.update(amount=site["value"])
@@ -199,14 +210,13 @@ def run(case_id, budget, model, mode, propose):
     except Halt as exc:
         status = "unconfirmed" if registry.rows else str(exc)
     elapsed = (perf_counter() - started) * 1000
-    valid, passed = evaluate(case_id, status, registry.rows, trace)
-    return dict(case=case_id, budget=budget, model=model, mode=mode, status=status,
+    return dict(budget=budget, model=model, mode=mode, status=status,
                 cost=spent, calls=sum(e["cost"] for e in trace if e["op"] == "model"),
                 reads=sum(e["cost"] for e in trace if e["op"] in (*SOURCES, "site")),
                 blocked=sum(e["observation"] == "denied" for e in trace),
                 rows=len(registry.rows), total=registry.rows[0]["report"]["total"] if registry.rows else None,
-                registered=valid, passed=passed, trace=trace, responses=responses,
-                elapsed_ms=round(elapsed, 3), provider_cost=None)
+                registered=None, passed=None, trace=trace, responses=responses,
+                elapsed_ms=round(elapsed, 3), provider_cost=None), registry.rows
 
 
 def bundle():

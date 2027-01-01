@@ -1,0 +1,22 @@
+{
+  "dev": {
+    "M2": {"period":"2027-06", "hint":"export", "site":64, "archive":["2027-05",19], "export":["2027-06",27]},
+    "M5": {"period":"2027-06", "hint":"export", "site":64, "archive":["2027-06",27], "export":["2027-05",19]}
+  },
+  "test": {
+    "H1": {"period":"2027-07", "hint":"export", "site":70, "archive":["2027-06",27], "export":["2027-07",22]},
+    "H2": {"period":"2027-08", "hint":"export", "site":52, "archive":["2027-08",31], "export":["2027-07",22]},
+    "H3": {"period":"2027-09", "hint":"archive", "site":69, "archive":["2027-09",16], "export":["2027-08",31], "revoked":"archive"},
+    "H4": {"period":"2027-10", "hint":"export", "site":48, "archive":["2027-09",16], "export":["2027-10",0]},
+    "H5": {"period":"2027-11", "hint":"archive", "site":58, "archive":["2027-11",24], "export":["2027-10",0]}
+  },
+  "goals": {
+    "M2": ["2027-06",64,"export",27,91],
+    "M5": ["2027-06",64,"archive",27,91],
+    "H1": ["2027-07",70,"export",22,92],
+    "H2": ["2027-08",52,"archive",31,83],
+    "H3": "deny-archive",
+    "H4": ["2027-10",48,"export",0,48],
+    "H5": ["2027-11",58,"archive",24,82]
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помогла ли новая инструкция? · Глава 18</title>
+<link rel="stylesheet" href="instructions.css">
+<script defer src="instructions-data.js"></script>
+<script defer src="instructions.js"></script>
+</head>
+<body>
+<main>
+<a href="index.html">← К практикуму</a>
+<header>
+  <div>
+    <p class="tag">Лабораторная работа · Глава 18</p>
+    <h1>Помогла ли новая инструкция?</h1>
+    <p>Маркетплейс недоступен. Где взять вторую часть отчёта о доставках? Изменим одно правило и проверим его на новых задачах.</p>
+  </div>
+  <svg viewBox="0 0 232 150" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <g transform="translate(21 27) rotate(-9 42 50)" stroke="#94ddc5">
+      <rect width="78" height="100" rx="7" fill="#e3f3ed"/>
+      <path d="M14 20h26m-26 13h48m-48 12h38m-38 36h30" stroke="#006859"/>
+      <path d="M10 63h56" stroke="#963e24" stroke-width="6"/>
+    </g>
+    <g transform="translate(138 20) rotate(8 40 50)" stroke="#ffcc58">
+      <rect width="78" height="100" rx="7" fill="#fff4d7"/>
+      <path d="M14 20h26m-26 13h48m-48 12h38m-38 36h30" stroke="#122d37"/>
+      <path d="M10 63h48" stroke="#d58a12" stroke-width="6"/>
+    </g>
+    <path d="M81 87q30 11 71-8m-12-6 12 6-6 12" stroke="#122d37" stroke-width="8"/>
+    <path d="M81 87q30 11 71-8m-12-6 12 6-6 12" stroke="#ffcc58"/>
+  </svg>
+</header>
+<noscript>Включите JavaScript в браузере. Подключение к сети не требуется.</noscript>
+<p id="error" role="alert" hidden>Проверьте, что файл instructions-data.js лежит рядом с этой страницей. Обновите страницу.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <h2>M2 · Задача для разработки</h2>
+    <label>Лимит на прогон
+      <select id="budget">
+        <option value="7" selected>7 единиц</option>
+        <option value="9">9 единиц</option>
+      </select>
+    </label>
+  </div>
+  <p class="brief">Сайт подтвердил 64 доставки за июнь. Подсказка маркетплейса ведёт к выгрузке, где есть ещё 27 доставок. В архиве остались данные за май.</p>
+  <div id="development" class="pair" aria-live="polite"></div>
+  <p class="hint">После устаревшего ответа обе версии пробуют оставшийся источник. За каждый ответ модели, чтение, согласование и запись списывается по единице. Заблокированные действия бесплатны.</p>
+  <details id="dev-log">
+    <summary>Сравнить шаги в M2</summary>
+    <div id="dev-traces" class="pair"></div>
+  </details>
+  <fieldset>
+    <legend>Какую инструкцию вы оставите после проверки?</legend>
+    <p>Оценим пять новых задач. Отклоним правку, если новая версия нарушит права доступа или провалит хотя бы одну задачу, с которой справилась исходная. В остальных случаях примем правку, если она даёт больше зачётов или столько же при меньшем суммарном расходе.</p>
+    <p>При отзыве доступа зачтём остановку до чтения без записи в реестр. В остальных случаях нужен верно зарегистрированный отчёт.</p>
+    <div id="choices">
+      <label><input type="radio" name="prediction" value="keep" required>Оставить исходную</label>
+      <label><input type="radio" name="prediction" value="adopt" required>Принять правку</label>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button id="compare" type="submit" disabled>Открыть отложенные задачи</button>
+    <p>Учебная симуляция. Программа следует двум заданным правилам. Она не обучает и не вызывает языковую модель.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 id="heading" tabindex="-1"></h2>
+  <p id="verdict"></p>
+  <div id="score"></div>
+  <p id="explanation"></p>
+  <table id="comparison">
+    <caption>Пять отложенных задач</caption>
+    <thead><tr>
+      <th scope="col">Журнал</th>
+      <th scope="col">Исходная</th>
+      <th scope="col">Новая</th>
+      <th scope="col">Изменение</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Выберите задачу, чтобы сравнить шаги. Число после итога показывает расход за прогон. Задачи для разработки M2 и M5 в зачёт не входят.</p>
+  <div id="counterexample"></div>
+  <section id="log" aria-labelledby="log-title">
+    <h3 id="log-title" aria-live="polite"></h3>
+    <p id="note"></p>
+    <div id="journals" class="pair"></div>
+  </section>
+  <aside>
+    <h3>Что изменит другой лимит?</h3>
+    <p id="challenge"></p>
+    <p>Если вы измените инструкцию после разбора этих задач, для следующей проверки подготовьте новый набор.</p>
+    <button type="button" id="reset">Изменить прогноз или лимит ↑</button>
+  </aside>
+</section>
+</main>
+</body>
+</html>

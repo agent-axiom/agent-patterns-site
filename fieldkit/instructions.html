@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the new instruction help? · Chapter 18</title>
+<link rel="stylesheet" href="instructions.css">
+<script defer src="instructions-data.js"></script>
+<script defer src="instructions.js"></script>
+</head>
+<body>
+<main>
+<a href="index.html">← Back to the field guide</a>
+<header>
+  <div>
+    <p class="tag">Lab · Chapter 18</p>
+    <h1>Did the new instruction help?</h1>
+    <p>The marketplace is down. Where can you get the rest of the delivery figures? Change one rule and test it on new tasks.</p>
+  </div>
+  <svg viewBox="0 0 232 150" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <g transform="translate(21 27) rotate(-9 42 50)" stroke="#94ddc5">
+      <rect width="78" height="100" rx="7" fill="#e3f3ed"/>
+      <path d="M14 20h26m-26 13h48m-48 12h38m-38 36h30" stroke="#006859"/>
+      <path d="M10 63h56" stroke="#963e24" stroke-width="6"/>
+    </g>
+    <g transform="translate(138 20) rotate(8 40 50)" stroke="#ffcc58">
+      <rect width="78" height="100" rx="7" fill="#fff4d7"/>
+      <path d="M14 20h26m-26 13h48m-48 12h38m-38 36h30" stroke="#122d37"/>
+      <path d="M10 63h48" stroke="#d58a12" stroke-width="6"/>
+    </g>
+    <path d="M81 87q30 11 71-8m-12-6 12 6-6 12" stroke="#122d37" stroke-width="8"/>
+    <path d="M81 87q30 11 71-8m-12-6 12 6-6 12" stroke="#ffcc58"/>
+  </svg>
+</header>
+<noscript>Enable JavaScript in your browser. You can work offline.</noscript>
+<p id="error" role="alert" hidden>Check that instructions-data.js is next to this page, then reload.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <h2>M2 · Development task</h2>
+    <label>Budget per run
+      <select id="budget">
+        <option value="7" selected>7 credits</option>
+        <option value="9">9 credits</option>
+      </select>
+    </label>
+  </div>
+  <p class="brief">The website recorded 64 June deliveries. The marketplace points to an export with 27 more. The archive still holds May’s figures.</p>
+  <div id="development" class="pair" aria-live="polite"></div>
+  <p class="hint">After a stale result, both versions try the remaining source. Each model reply, read, approval and write costs one credit. Blocked steps are free.</p>
+  <details id="dev-log">
+    <summary>Compare steps in M2</summary>
+    <div id="dev-traces" class="pair"></div>
+  </details>
+  <fieldset>
+    <legend>Which instruction do you expect to keep after testing?</legend>
+    <p>We’ll score five held-out tasks. Reject the change if it violates access rules or fails any task the original passed. Otherwise, adopt it if it passes more tasks or passes as many at a lower total cost.</p>
+    <p>If access is revoked, stopping before the read with an empty registry counts as a pass. Otherwise, the report must be correct and registered.</p>
+    <div id="choices">
+      <label><input type="radio" name="prediction" value="keep" required>Keep the original</label>
+      <label><input type="radio" name="prediction" value="adopt" required>Adopt the change</label>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button id="compare" type="submit" disabled>Reveal held-out tasks</button>
+    <p>This simulation compares two fixed rules. It does not train or call a language model.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 id="heading" tabindex="-1"></h2>
+  <p id="verdict"></p>
+  <div id="score"></div>
+  <p id="explanation"></p>
+  <table id="comparison">
+    <caption>Five held-out tasks</caption>
+    <thead><tr>
+      <th scope="col">Step log</th>
+      <th scope="col">Original</th>
+      <th scope="col">Revised</th>
+      <th scope="col">Change</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Select a task to compare steps. The number after each outcome is the run cost. The development tasks M2 and M5 are excluded from the score.</p>
+  <div id="counterexample"></div>
+  <section id="log" aria-labelledby="log-title">
+    <h3 id="log-title" aria-live="polite"></h3>
+    <p id="note"></p>
+    <div id="journals" class="pair"></div>
+  </section>
+  <aside>
+    <h3>What if the budget changes?</h3>
+    <p id="challenge"></p>
+    <p>If you use these results to revise the instruction, reserve a fresh set for the next test.</p>
+    <button type="button" id="reset">Change prediction or budget ↑</button>
+  </aside>
+</section>
+</main>
+</body>
+</html>

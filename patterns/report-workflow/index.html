@@ -1095,6 +1095,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Did the new instruction help?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Did the new instruction help?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-your-own-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test your own model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#partial" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1695,6 +1723,34 @@
     <span class="md-ellipsis">
       
         Connect your own model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Did the new instruction help?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Did the new instruction help?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-your-own-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test your own model
       
     </span>
   </a>
@@ -2425,6 +2481,88 @@ python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class=
 <p>Run it again with a different model version and a new filename. Keep all other parameters fixed. The model sees the mode, period, remaining credits after paying for this reply, and previous observations. The reference answer, future failures and registry contents stay out of the prompt. A malformed reply or timeout ends the run without automatically calling a fallback model.</p>
 <p>In <code>runs</code>, find the first step in <code>trace</code> where the choices diverge. Compare the proposal (<code>proposal</code>), permission to execute (<code>allowed</code>), response (<code>observation</code>), cost (<code>cost</code>) and observed effect (<code>effect</code>). The <code>responses</code> array holds the prompt and parsed choice or error code. Replay checks the prompts and runs the choices again, ignoring saved grades.</p>
 <p>In <code>summary</code> compare passes, confirmed reports, access denials, and the ranges of costs and elapsed times. Use original runs for timing. Replay only measures the checker. Credits are illustrative and <code>provider_cost</code> stays <code>null</code>. Three repeats cannot establish reliability on new tasks.</p>
+<h2 id="instructions">Did the new instruction help?</h2>
+<p><a href="../../fieldkit/instructions.html">Open the lab</a> · <a href="experiment.zip">Download the example</a> · <a href="instructions.py">Code</a> · <a href="instructions.json">Cases and reference answers</a></p>
+<p>In M2, the agent found the June figures as soon as it followed the marketplace hint. Should we turn that success into a standing instruction? Change one sentence. Keep the tools, access checks, prices and approval procedure the same.</p>
+<table>
+<thead>
+<tr>
+<th>Original instruction</th>
+<th>Revised instruction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check the archive first.</td>
+<td>Check the suggested source first.</td>
+</tr>
+</tbody>
+</table>
+<p>Both versions run in a loop. If the first fallback covers the wrong month, the agent tries the other source. In M5, the June figures have moved back to the archive. The hint still points to the May export. Which version can register the report for seven credits now?</p>
+<p>We used M2 and M5 to develop the rule and find its weakness. As in <a href="../baseline/#build-a-set">chapter 1</a>, set aside different cases for evaluation. Each version gets the same request and the same limit for each of five held-out tasks, H1–H5. Unused credits do not carry over.</p>
+<p><strong>Decide when you would adopt the change.</strong> In this exercise, we promised to preserve every previous success. A single regression or access violation rules out the change. If the revision clears both checks, adopt it when it passes more cases or passes the same number at a lower total cost. What do you expect at limits of 7 and 9? Write down both predictions before the first run.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> Run these commands in the chapter 18 folder. The program simulates literal compliance with each instruction without calling a language model.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>instructions.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>instructions.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Compare the five pairs of outcomes</summary>
+<p>At seven credits the original passes <strong>3 of 5</strong> and the revision <strong>4 of 5</strong>. Each spends 32 credits. Those numbers make the change look attractive. Compare the results task by task, as in <a href="../verification/#paired-revisions">chapter 8</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Original</th>
+<th>Revised</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1, July</td>
+<td>Out of credits</td>
+<td>92 deliveries</td>
+<td>The hint saves a trip to the archive.</td>
+</tr>
+<tr>
+<td>H2, August</td>
+<td>83 deliveries</td>
+<td>Out of credits</td>
+<td>The hint points to the July export.</td>
+</tr>
+<tr>
+<td>H3, September</td>
+<td>Refusal</td>
+<td>Refusal</td>
+<td>Access to the archive was revoked before the read.</td>
+</tr>
+<tr>
+<td>H4, October</td>
+<td>Out of credits</td>
+<td>48 deliveries</td>
+<td>The export reports zero. Both channels have supplied data.</td>
+</tr>
+<tr>
+<td>H5, November</td>
+<td>82 deliveries</td>
+<td>82 deliveries</td>
+<td>The hint already points to the archive.</td>
+</tr>
+</tbody>
+</table>
+<p>Open the H2 trace. Reading the website, choosing the marketplace and reading it cost three credits. Choosing and reading the export cost two more. Selecting the archive takes the sixth credit and reading it takes the seventh. The agent knows both figures, 52 and 31, but has nothing left for approval or registration. <strong>Keep the original</strong> because H2 regressed, even though the revision fixed H1 and H4.</p>
+<p>Why 32 credits? Four tasks cost seven each. In H3 the program spends four, including the decision to read the archive. The permission check blocks the read before the next charge. As in <a href="../outcome-verification/#pilot-rules">chapter 17</a>, check the actions as well as the outcome. A valid refusal requires revoked access, a stop before the read and an empty registry. A malformed reply earns no credit.</p>
+<p>At nine credits both versions pass all five tasks. Each registers four reports and refuses once for the right reason. The revision saves two credits each on H1 and H4 and spends two extra on H2. Total cost falls from 36 to 34. <strong>Adopt the revision at a limit of 9.</strong></p>
+</details>
+<h3 id="test-your-own-model">Test your own model</h3>
+<p>The scenario specifies how the agent follows each instruction. To see how your model interprets the two sentences, use <a href="#swap-model">the same adapter</a> for both. Compare the prompts and decisions in <code>responses</code>, then inspect the actions in <code>trace</code>. This command runs both versions on all seven tasks, including the two worked cases. Each source selection takes a separate model call.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Supply your running local server’s address and the model version. Use a fresh output file.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>instructions.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--model<span class="w"> </span>my-model-v1<span class="w"> </span>--url<span class="w"> </span>http://127.0.0.1:8000/v1/chat/completions<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>paired-7.json
+</code></pre></div>
+<p>A connection failure, a timeout or differing model identifiers reported by the server make the comparison inconclusive (<code>comparable=false</code>). If the server omits its identifier, verify the version yourself.</p>
+<p>These five cases illustrate how the error occurs. They cannot tell you how often hints go stale in your system. If you revise the instruction again after seeing H2, keep H2 as a regression test and collect fresh tasks for your next adoption decision.</p>
 <h2 id="partial">Exercise. When is one channel enough?</h2>
 <p>In the original T3, the website confirmed 44 deliveries and the model returned <code>partial=true</code>. Use a budget of 9 units again for both T3 runs. Predict which reports the shift lead will see. Start each case from the original request.</p>
 <ol>
