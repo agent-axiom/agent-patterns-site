@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are two tests enough? · Chapter 17</title>
+<link rel="stylesheet" href="manifest.css">
+<script defer src="manifest-data.js"></script>
+<script defer src="manifest.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Back to the workbook</a><span>Chapter 17</span></nav>
+<header>
+  <div>
+    <p class="tag">Exercise · Archive manifest</p>
+    <h1>Are two tests enough?</h1>
+    <p>One test expects acceptance and one expects rejection. Which bugs in the checker could slip through?</p>
+  </div>
+  <svg viewBox="0 0 242 146" aria-hidden="true">
+    <rect x="3" y="8" width="236" height="130" rx="15" fill="#235460"/>
+    <g stroke="#ffda83" fill="none" stroke-width="3" stroke-dasharray="6 5">
+      <path d="M72 48H166M72 99H166"/>
+    </g>
+    <g fill="#fff8db" transform="rotate(-6 50 70)">
+      <path d="M22 19h41l16 16v34H22zM22 77h41l16 16v34H22z"/>
+      <path fill="#c3964a" d="M63 19v16h16M63 77v16h16"/>
+      <g fill="#12333e" font-family="Georgia,serif" font-size="25" font-weight="bold">
+        <text x="39" y="55">X</text><text x="39" y="113">Y</text>
+      </g>
+    </g>
+    <g fill="#ffe39d"><rect x="164" y="31" width="55" height="35" rx="7"/><rect x="164" y="82" width="55" height="35" rx="7"/></g>
+    <g font-family="monospace" fill="#12333e" font-size="22"><text x="179" y="56">#2</text><text x="179" y="107">#3</text></g>
+  </svg>
+</header>
+<noscript>Enable JavaScript. No connection is required.</noscript>
+<p id="missing" hidden role="alert">Unable to load the data. Check for manifest-data.js next to this page.</p>
+<div hidden id="exercise">
+  <section class="paper">
+    <h2>E1. The archive accepted both files</h2>
+    <p>This is the first transfer of files X and Y under a new job T. The registry must gain exactly two rows, one per file. All old rows must stay intact. The manifest must list each file once with its own row ID.</p>
+    <div id="base" class="snapshots"></div>
+  </section>
+  <section class="paper">
+    <h2>Which rejection would you test first?</h2>
+    <p>Pick a single change to E1. Each version should be rejected for a different reason.</p>
+    <div id="picks"></div>
+    <div hidden id="pair">
+      <div class="snapshots" id="changed"></div>
+      <fieldset>
+        <legend>Which checker bugs would remain undetected?</legend>
+        <p id="help">Each version has one bug. Select every version that would pass both of your tests.</p>
+        <div id="choices"></div>
+      </fieldset>
+      <button type="button" id="check">Check prediction</button>
+      <div id="feedback" role="status"></div>
+      <button type="button" id="reveal" hidden aria-controls="results" aria-expanded="false">Compare all cases</button>
+    </div>
+  </section>
+  <section class="paper" id="results" tabindex="-1" hidden>
+    <h2>What each test catches</h2>
+    <p>Compare each change with E1 separately. Each faulty checker passes E1 but also accepts one invalid transfer.</p>
+    <table id="matrix">
+      <thead><tr><th scope="col">Test</th><th scope="col">Reason for rejection</th><th scope="col">Bug exposed</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="reordered"></p>
+    <p>Each of the four bugs here needs its own test. For your task, list the acceptance conditions and violate each one in isolation.</p>
+  </section>
+  <footer>
+    <p>Run this in the Chapter 17 example folder. Omit --pick and the test ID to compare all cases.</p>
+    <code id="command">python3 manifest.py --lang en</code>
+  </footer>
+</div>
+</main>
+</body>
+</html>

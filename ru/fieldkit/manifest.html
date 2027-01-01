@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Достаточно ли двух тестов? · Глава 17</title>
+<link rel="stylesheet" href="manifest.css">
+<script defer src="manifest-data.js"></script>
+<script defer src="manifest.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← К практикуму</a><span>Глава 17</span></nav>
+<header>
+  <div>
+    <p class="tag">Упражнение · Опись архива</p>
+    <h1>Достаточно ли двух тестов?</h1>
+    <p>Один тест проверяет приёмку, другой — отказ. Какие ошибки в проверяющей программе они пропустят?</p>
+  </div>
+  <svg viewBox="0 0 242 146" aria-hidden="true">
+    <rect x="3" y="8" width="236" height="130" rx="15" fill="#235460"/>
+    <g stroke="#ffda83" fill="none" stroke-width="3" stroke-dasharray="6 5">
+      <path d="M72 48H166M72 99H166"/>
+    </g>
+    <g fill="#fff8db" transform="rotate(-6 50 70)">
+      <path d="M22 19h41l16 16v34H22zM22 77h41l16 16v34H22z"/>
+      <path fill="#c3964a" d="M63 19v16h16M63 77v16h16"/>
+      <g fill="#12333e" font-family="Georgia,serif" font-size="25" font-weight="bold">
+        <text x="39" y="55">X</text><text x="39" y="113">Y</text>
+      </g>
+    </g>
+    <g fill="#ffe39d"><rect x="164" y="31" width="55" height="35" rx="7"/><rect x="164" y="82" width="55" height="35" rx="7"/></g>
+    <g font-family="monospace" fill="#12333e" font-size="22"><text x="179" y="56">#2</text><text x="179" y="107">#3</text></g>
+  </svg>
+</header>
+<noscript>Включите JavaScript. Интернет не нужен.</noscript>
+<p id="missing" hidden role="alert">Не удалось открыть данные. Проверьте, что рядом лежит manifest-data.js.</p>
+<div hidden id="exercise">
+  <section class="paper">
+    <h2>E1. Архив принял оба файла</h2>
+    <p>По новому поручению T впервые передают X и Y. В реестре должны появиться ровно две новые строки, по одной на файл. Старые записи должны сохраниться. Каждый файл должен встретиться в описи один раз, с номером своей строки.</p>
+    <div id="base" class="snapshots"></div>
+  </section>
+  <section class="paper">
+    <h2>Какой отказ проверите первым?</h2>
+    <p>Выберите одно изменение E1. У каждого варианта свой повод для отказа.</p>
+    <div id="picks"></div>
+    <div hidden id="pair">
+      <div class="snapshots" id="changed"></div>
+      <fieldset>
+        <legend>Какие ошибки проверяющего останутся незамеченными?</legend>
+        <p id="help">В каждой версии программы одна ошибка. Отметьте все версии, которые пройдут оба ваших теста.</p>
+        <div id="choices"></div>
+      </fieldset>
+      <button type="button" id="check">Проверить прогноз</button>
+      <div id="feedback" role="status"></div>
+      <button type="button" id="reveal" hidden aria-controls="results" aria-expanded="false">Сравнить все варианты</button>
+    </div>
+  </section>
+  <section class="paper" id="results" tabindex="-1" hidden>
+    <h2>Что обнаружит каждый тест</h2>
+    <p>Каждый вариант сравниваем с E1 отдельно. Ошибочная версия проходит E1, но принимает и одну неверную передачу.</p>
+    <table id="matrix">
+      <thead><tr><th scope="col">Тест</th><th scope="col">Причина отказа</th><th scope="col">Ошибка проверяющего</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="reordered"></p>
+    <p>В этом наборе у каждой из четырёх ошибок свой тест. Для своей задачи выпишите условия приёмки и нарушьте каждое по отдельности.</p>
+  </section>
+  <footer>
+    <p>В папке примеров главы 17 выполните команду. Уберите --pick и номер теста, чтобы сверить все варианты.</p>
+    <code id="command">python3 manifest.py --lang ru</code>
+  </footer>
+</div>
+</main>
+</body>
+</html>

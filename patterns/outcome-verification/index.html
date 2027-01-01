@@ -1100,6 +1100,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#manifest-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Are two tests enough to check a manifest?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1612,6 +1623,17 @@
     <span class="md-ellipsis">
       
         Whose receipt is it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manifest-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Are two tests enough to check a manifest?
       
     </span>
   </a>
@@ -2452,6 +2474,109 @@ python3<span class="w"> </span>receipt.py<span class="w"> </span>--lang<span cla
 <p>The <code>result_id</code> function checks both snapshots. It returns <code>None</code> if a previous row disappeared or changed, an extra row appeared or a listing was duplicated. A missing result and a missing receipt ID cannot pass just because the two values match.</p>
 <p>With <code>--replay</code>, both <code>o</code> and <code>n</code> appear in <strong>both snapshots</strong>. The correct receipt still points to <code>n</code>. Requiring a new row on every run would create a duplicate. If the service returns <code>o</code>, reject the receipt and ask for confirmation of <code>n</code> without publishing again. The checker only reads the snapshots.</p>
 <p>Try reversing the rows in the final snapshot. Then restore their order and replace <code>n</code> on the receipt with <code>N</code>. Reordering leaves the verdict unchanged. The uppercase ID fails the comparison. Run these checks with <code>python3 test_receipt.py</code>.</p>
+</details>
+<h3 id="manifest-check">Are two tests enough to check a manifest?</h3>
+<p>One test passed and one failed, just as you expected. Which mistakes could the checker still be making?</p>
+<p>An archive receives files X and Y for a new job T. Only the assistant writes to the register during the transfer. It must preserve every existing row, add exactly one row per file and return a manifest pairing each file with its row ID.</p>
+<p><strong>E1. A successful transfer.</strong> Here E1–E5 are manifest test cases. The row IDs are 1, 2 and 3.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Before the transfer</th>
+<th>After the transfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Job A, file X</td>
+<td>Job A, file X</td>
+</tr>
+<tr>
+<td>2</td>
+<td>—</td>
+<td>Job T, file X</td>
+</tr>
+<tr>
+<td>3</td>
+<td>—</td>
+<td>Job T, file Y</td>
+</tr>
+</tbody>
+</table>
+<p>The manifest has two entries, <strong>X → 2</strong> and <strong>Y → 3</strong>. Row 1 also points to a file named X, but it belongs to another job.</p>
+<p><strong>Choose one test that should fail.</strong> Make just one change to E1 each time.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2</td>
+<td>Swap the IDs on the manifest. The entries now read X → 3 and Y → 2.</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Append a second copy of X → 2 to the manifest.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Row 1 contains Z instead of X after the transfer.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Row 1 belongs to T instead of A in both snapshots. Both new rows were still added.</td>
+</tr>
+</tbody>
+</table>
+<p>What should the checker catch? Name three faults it could have and still give the expected verdicts on both tests. What if you reverse the order of the two entries in E1 without changing either pair?</p>
+<p><a href="../../fieldkit/manifest.html">Try your choice in the workbook</a> · <a href="manifest.py">Checker code</a> · <a href="experiment.zip">Download the example and tests</a></p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run these commands from the Chapter 17 example directory. Replace E2 in the first command with your choice. The second command runs all the checks.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>manifest.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--pick<span class="w"> </span>E2
+python3<span class="w"> </span>manifest.py<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Two correct verdicts and three hidden faults</summary>
+<p>Suppose the checker accepts E1 and rejects the swapped IDs in E2. Now give it E3. If it converts the pairs to sets, the second copy of X → 2 disappears before the comparison. A manifest with an extra entry passes.</p>
+<p>The example runs four faulty checkers. Each omits one condition and enforces the others. All four accept E1. Each also accepts exactly one of the invalid cases E2–E5.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Fault exposed</th>
+<th>Why the faulty checker accepts the transfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2</td>
+<td>Comparing columns separately</td>
+<td>Sorting the two columns independently gives the expected names and IDs. The recipient asks for X and gets Y.</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Losing duplicates</td>
+<td>A set contains X → 2 once even if the manifest lists it twice.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Checking only the new rows</td>
+<td>Both new rows are correct. Comparing row 1 across the two snapshots reveals the change.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Skipping the initial state check</td>
+<td>Row 1 stayed the same, but file X under job T now has two IDs, 1 and 2.</td>
+</tr>
+</tbody>
+</table>
+<p>In E5 the register must have no rows for T before the <strong>first transfer</strong>. When <a href="#receipt">resuming the theatre listing task</a>, a row already present could be the correct result.</p>
+<p><strong>Reordering control.</strong> In E1, put Y → 3 before X → 2. Each file still maps to the same ID and each pair occurs just once. Accept that manifest. The checker in <code>manifest.py</code> sorts whole pairs, retaining duplicates.</p>
+<p>In this set, E1 and one rejection expose only one of the four faults. For each requirement, find a test that would stop passing if you removed the corresponding check.</p>
 </details>
 <p>In a shared register a staff member might have rescheduled at the customer’s request. Check who made the change before undoing it.</p>
 <h2 id="operation-log">Who moved the E1 shipment?</h2>
