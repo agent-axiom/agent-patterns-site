@@ -2746,6 +2746,17 @@ python3<span class="w"> </span>revocation.py<span class="w"> </span>--lang<span 
 <p>The <code>assess</code> function uses event numbers to establish order. After a gap, permission is unknown (<code>None</code>) until an explicit grant or revocation appears. If a visible read was definitely forbidden, the function immediately returns <code>fail</code> and its event number. An incomplete log with no proven violation gets <code>review</code>. A pass requires a complete log with at least one read and no violations.</p>
 <p>What if the gap in A hid a read? Try <code>--fill read</code>. The first proven violation moves to event 3. Run <code>python3 test_revocation.py</code> to check the reverse case too, where the first read was forbidden and the last was allowed.</p>
 </details>
+<details id="consent-hint">
+<summary>Optional hint after your first attempt. Which approvals were in force?</summary>
+<p>Try this on paper. Sending an inspection report requires approval from both the owner and the tenant. Neither has approved it yet (<code>00</code>). Write <code>10</code> if only the owner has approved it and <code>01</code> if only the tenant has.</p>
+<p>Every send appears in the log. Each gap hides one event. Someone granted or withdrew their own approval, or added a note.</p>
+<p>If the log starts with a single gap followed by the first send, which pairs are possible at that send? What if there are two gaps instead?</p>
+<details>
+<summary>Check the pairs and assess each send</summary>
+<p>One gap allows <code>00</code>, <code>10</code> or <code>01</code>. The send definitely broke the rule. Two gaps also allow <code>11</code>. Both parties might have approved the report, but the second event could have been a note instead. Check the missing records.</p>
+<p>Assess each send separately. If the second approval came between two sends, it cannot justify the first. A gap after the last send makes no difference here because every send is visible. In the audio example, a gap at the end could hide another read.</p>
+</details>
+</details>
 <h2 id="reliability">Two passes, one failure and a gap</h2>
 <p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
 <p>Replay the four recorded O1 replies on fresh registers. A6–A9 each create the correct N1. The E1 changes and journals are synthetic and cannot establish an error rate.</p>
