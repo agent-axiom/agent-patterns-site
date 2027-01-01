@@ -1204,6 +1204,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#film-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which film fares worst?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1707,6 +1718,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#film-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which film fares worst?
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2508,6 +2530,58 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span c
 <p>Try <code>01010</code>. That fixes S2 and S4. One mistake remains, costing 3 points. In S5 both models propose <code>set 13</code> instead of <code>remove 3</code>. The results coincide while the order holds 16 packs. If the quantity rises to 20 before execution, the customer expects 17. Replaying the second model’s stored reply won’t fix this error.</p>
 </details>
 <p>Give the next shift a one-sentence rule for spending or saving. Can you apply it before seeing later messages or references? Test it on a fresh shift.</p>
+<h2 id="film-budget">Which film fares worst?</h2>
+<p>A studio has to pick the frame where a subtitle first appears. Use one rule for the whole batch. Each episode has a budget of two units. A reviewer’s answer costs one unit. Calling an independent frame counter costs two. If the counter has no data, you still pay and defer the episode.</p>
+<ul>
+<li><strong>A</strong> takes the first answer.</li>
+<li><strong>V</strong> requests three answers and takes the majority vote. If all three differ, defer.</li>
+<li><strong>J</strong> requests two answers. If they agree, accept the answer. Otherwise use the counter’s result.</li>
+<li><strong>K</strong> goes straight to the counter.</li>
+</ul>
+<p><strong>D1.</strong> Row L represents nine similar episodes of one film. Row S represents one episode of another. Only the evaluator sees the reference.</p>
+<table>
+<thead>
+<tr>
+<th>Film</th>
+<th style="text-align: right;">Weight</th>
+<th>Three answers</th>
+<th>Counter</th>
+<th style="text-align: right;">Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td style="text-align: right;">9</td>
+<td>2, 2, 2</td>
+<td>no data</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>S</td>
+<td style="text-align: right;">1</td>
+<td>3, 2, 2</td>
+<td>2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>A correct frame incurs no penalty. A deferral costs 2 points and a wrong frame costs 6. Track penalty points separately from call costs. Which rules meet the cap <strong>on every episode</strong>?</p>
+<p>First minimize the weighted total penalty. Then divide each film’s weighted penalty by the sum of its episode weights. Which rule minimizes the larger of the two means? Break ties by lower weighted spend, then by the order A, V, J, K.</p>
+<p><strong>D3.</strong> Change only the second answer for S to 3. Recheck J’s eligibility and both winners.</p>
+<p><a href="../../fieldkit/penalties.html">Open the lab</a> · <a href="../outcome-verification/experiment.zip">Download the Chapter 17 example</a></p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run both commands in the Chapter 17 example directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>penalties.py<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>penalties.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--case<span class="w"> </span>D3
+</code></pre></div>
+<details>
+<summary>Check the costs and the studio’s choice</summary>
+<p>In D1, A and K qualify. V spends 3 on each episode. J spends 2 on L because the answers agree. On S it also needs the counter, bringing the cost to 4. A single overrun disqualifies J.</p>
+<p>A wins on total penalty. Its mistake on S costs 1 × 6 = 6 points. K’s deferral on L costs 9 × 2 = 18. K wins on the worst film mean. Its means are 18 / 9 = 2 and 0, compared with 0 and 6 for A. Weighted spend is 10 for A and 20 for K. Compare each episode’s own cost with the cap of 2.</p>
+<p>In D3 both reviewers pick the wrong frame, 3. J now qualifies. It incurs the same penalty as A at twice the cost. Neither winner changes. A test that checks only the winner would miss an eligibility bug.</p>
+</details>
+<p>This exercise replays recorded answers. In a live system check the remaining budget <strong>before</strong> making a paid call. Deferring when you cannot afford the counter defines a different rule. Evaluate it separately.</p>
+<p><a href="../outcome-verification/#film-penalties">In Chapter 17</a>, check the calculation when a film spans multiple rows.</p>
 <p>You can compare a parsed request with a reference before it reaches the warehouse. What counts as completion when the assistant submits the order itself? <a href="../outcome-verification/">Chapter 17. Outcome verification and repeatability</a></p>
 
 

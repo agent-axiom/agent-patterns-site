@@ -961,6 +961,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#film-penalties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you score an entire film?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1462,6 +1473,17 @@
     <span class="md-ellipsis">
       
         How should you spend your next attempt?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#film-penalties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you score an entire film?
       
     </span>
   </a>
@@ -2133,6 +2155,18 @@ python3<span class="w"> </span>attempts.py<span class="w"> </span>--case<span cl
 <p>Only the grader sees the reference, after the choices are final. Use <code>--json</code> to inspect <code>registry</code> and compare the full row with the request. Use <code>calls</code> and <code>reads</code> to check spending. The prices are illustrative and we chose these cases to expose mistakes. The table cannot estimate the model’s reliability on future orders.</p>
 </details>
 <p>Which check should you budget for before your first call? If one read is enough, an extra generation buys you nothing. Once you have a reply, compare options using only the remaining budget.</p>
+<h3 id="film-penalties">How do you score an entire film?</h3>
+<p>In <a href="../model-cascade/#film-budget">D1</a> each film occupied one row. A won on total penalty and K on the worst film mean. What should you divide by when one film spans several rows?</p>
+<p><strong>D2.</strong> Film Y has two episodes with weights 2 and 1. The correct frame is 2 in both. Reviewers picked 3, 2 and 1 for the first episode and 3, 2 and 2 for the second. The counter returned 1 and 2 respectively. The cap is 3 per episode. V buys three answers at one unit each. Which episode will V defer? A wrong frame incurs 6 points and a deferral incurs 2. What are V’s total penalty and worst film mean?</p>
+<p><a href="../../fieldkit/penalties.html">Open the lab and select D2</a> · <a href="experiment.zip">Download the example</a> · <a href="penalties.py">Scoring code</a></p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Replay the sample. Add <code>--json</code> to see the actions taken by each rule.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>penalties.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--case<span class="w"> </span>D2
+</code></pre></div>
+<details>
+<summary>Check the numerator, denominator and spend</summary>
+<p>There is no majority on the first episode. Taking the first answer would incur 2 × 6 = 12 points. V defers. On the second episode two reviewers pick the correct frame, 2. The total penalty is 2 × 2 + 1 × 0 = 4. Film Y’s mean is 4 / (2 + 1) = 4/3. With just one film, that is also the worst mean. Dividing by the row count would give 2.</p>
+<p>V’s weighted spend is 2 × 3 + 1 × 3 = 9. Each episode costs 3, so V meets the cap. Lower the cap to 2 and check which rule now wins.</p>
+</details>
 <h2 id="quantity">The row exists. How many packs will the warehouse ship?</h2>
 <p>On the second attempt for O1, support sees “Done” and a new row ID, N1. The customer asked for seven packs. An employee finds <code>qty 7</code> in the command log, along with <code>save</code>. Can they now promise the customer seven packs?</p>
 <p>Change just one field. First, execute the recorded commands as given. Then, in a copy of the register, change the quantity in N1 from seven to six. Keep the reply, commands, draft and reference intact. Assume the warehouse picks the order from the register.</p>

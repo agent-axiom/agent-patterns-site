@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какой фильм пострадает больше? · Главы 16 и 17</title>
+<link rel="stylesheet" href="penalties.css">
+<script defer src="penalties-data.js"></script>
+<script defer src="penalties.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← К практикуму</a><span>Главы 16 и 17</span></nav>
+<header>
+  <div><p class="kicker">Лабораторная · Субтитры</p>
+    <h1>Какой фильм пострадает больше?</h1>
+    <p>Выберите одно правило для всех эпизодов. Проверьте, совпадут ли победители по общей сумме штрафов и по худшему среднему среди фильмов.</p>
+  </div>
+  <svg viewBox="0 0 276 169" aria-hidden="true">
+    <defs>
+      <pattern id="holes" width="20" height="10" patternUnits="userSpaceOnUse"><rect x="3" width="10" height="7" rx="2" fill="#12333e"/></pattern>
+    </defs>
+    <g transform="translate(4 21) rotate(-4 134 64)">
+      <rect width="268" height="132" rx="6" fill="#ffe39d"/>
+      <path fill="url(#holes)" d="M4 6h260v12H4zM4 116h260v12H4z"/>
+      <rect x="8" y="22" width="72" height="91" rx="4" fill="#29635e"/>
+      <rect x="86" y="22" width="96" height="91" rx="4" fill="#12333e"/>
+      <rect x="188" y="22" width="72" height="91" rx="4" fill="#29635e"/>
+      <g font-family="Georgia,serif" text-anchor="middle" fill="#fff" font-size="38">
+        <text x="44" y="76">3</text><text x="134" y="78" fill="#ffd460" font-size="55">2</text><text x="224" y="76">1</text>
+      </g>
+      <path d="M20 90h48m-40 8h32m43-8h62m-53 8h44m44-8h48m-40 8h32" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+  </svg>
+</header>
+<noscript>Включите JavaScript. Доступ к сети не нужен.</noscript>
+<p id="missing" hidden role="alert">Не удалось загрузить результаты. Проверьте файл penalties-data.js рядом со страницей.</p>
+<div id="lab" hidden>
+<section class="controls">
+  <label>Выборка
+    <select id="case">
+      <option value="D1">D1 · Два фильма</option>
+      <option value="D2">D2 · Три разных ответа</option>
+      <option value="D3">D3 · Одно изменение в S</option>
+    </select>
+  </label>
+  <fieldset><legend>Лимит на эпизод</legend>
+    <div class="caps"><label><input type="radio" name="cap" value="1"><span>1</span></label><label><input type="radio" name="cap" value="2"><span>2</span></label><label><input type="radio" name="cap" value="3"><span>3</span></label><label><input type="radio" name="cap" value="4"><span>4</span></label></div>
+  </fieldset>
+</section>
+<article class="panel">
+  <h2>Когда показать субтитр?</h2>
+  <p id="intro"></p>
+  <div id="input"></div>
+  <p class="note">В таблице указаны номера кадров. Эталон нужен только для оценки. Вес показывает, сколько однотипных эпизодов представляет строка.</p>
+  <div class="rules">
+    <div><b>A</b><p>Взять первый ответ.</p></div>
+    <div><b>V</b><p>Взять большинство из трёх ответов. Если все разные, отложить эпизод.</p></div>
+    <div><b>J</b><p>Спросить двоих. При совпадении принять ответ, иначе вызвать счётчик.</p></div>
+    <div><b>K</b><p>Сразу вызвать независимый счётчик.</p></div>
+  </div>
+  <p><strong>Расход.</strong> Один ответ стоит 1, вызов счётчика — 2. Если данных нет, вызов всё равно оплачен, эпизод отложен.</p>
+  <p><strong>Штраф.</strong> Ошибка — 6, отсрочка — 2, верный кадр — 0. Штраф не расходует бюджет.</p>
+</article>
+<section class="challenge">
+  <p id="question"></p>
+  <button id="show" aria-expanded="false" aria-controls="results">Сравнить правила</button>
+</section>
+<div id="results" hidden>
+  <section class="panel">
+    <h2>Как меняется выбор</h2>
+    <div id="winners" aria-live="polite"></div>
+    <p id="explain"></p>
+    <div id="scores"></div>
+    <p class="note">Если оценки равны, выбираем меньший расход с весами, затем первое правило в порядке A, V, J, K. Расчёты для исключённых правил показаны для сравнения. Денежных списаний нет.</p>
+  </section>
+  <section class="panel">
+    <h2>Какие действия оплачены</h2>
+    <div class="choice" role="group" aria-label="Разобрать правило">
+      <button data-rule="A" aria-pressed="false">A</button><button data-rule="V" aria-pressed="false">V</button><button data-rule="J" aria-pressed="false">J</button><button data-rule="K" aria-pressed="false">K</button>
+    </div>
+    <p id="verdict"></p>
+    <div id="trace"></div>
+    <div id="formula"></div>
+    <p class="note">Решения восстановлены по учебным данным. В рабочей системе проверяйте остаток перед каждым платным вызовом.</p>
+  </section>
+</div>
+<footer>В архиве примеров главы 17<code id="command" dir="ltr"></code></footer>
+</div>
+</main>
+</body>
+</html>
