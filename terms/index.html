@@ -1,0 +1,1919 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical book about choosing and implementing AI agent patterns, with runnable examples.">
+      
+      
+      
+        <link rel="canonical" href="https://agent-axiom.github.io/agent-patterns-site/terms/">
+      
+      
+        <link rel="prev" href="../patterns/report-workflow/">
+      
+      
+        <link rel="next" href="../fieldkit/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../ru/terms/" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Term index - AI Agent Design Patterns</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/diagrams.css">
+    
+      <link rel="stylesheet" href="../fieldkit/kit.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/terms.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#term-index" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="AI Agent Design Patterns" class="md-header__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Agent Design Patterns
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Term index
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ru/terms/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AI Agent Design Patterns" class="md-nav__button md-logo" aria-label="AI Agent Design Patterns" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Agent Design Patterns
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foreword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foreword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/baseline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. A single call as a baseline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A chain of steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Request routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/clarification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Asking a clarifying question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/composite-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. A composite tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Planning and execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/delegation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Delegation and parallel work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Checking and revising an answer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/agent-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. The agent loop and stopping conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/evidence-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Finding evidence and answering with citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Working context and history compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/cross-task-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Memory across tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/case-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Consultation and task handoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/action-confirmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Proposing and confirming an action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/checkpoint-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Checkpointing and resuming work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/model-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Model cascades and task budgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/outcome-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Outcome verification and repeatability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/report-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Combining patterns: from request to accepted report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Term index
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Term index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ablation-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ablation study Поочерёдное отключение шагов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-confirmation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action confirmation Подтверждение действия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-loop_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent loop Агентный цикл
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baseline Базовое решение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint Контрольная точка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clarifying-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clarifying question Уточняющий вопрос
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#composite-tool_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composite tool Составной инструмент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-management_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context management Управление контекстом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation Делегирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluatoroptimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluator–optimizer Проверка и доработка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handoff_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handoff Передача задачи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-in-the-loop_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human-in-the-loop Участие человека
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotency_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idempotency Идемпотентность
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indirect-prompt-injection_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirect prompt injection Косвенная инъекция инструкций
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-term-memory_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-term memory Память между задачами
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#majority-vote_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Majority vote Голосование большинства
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-cascade_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model cascade Каскад моделей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outcome-verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcome verification Проверка результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallelization_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallelization Параллельная работа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-chaining_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt chaining Цепочка шагов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconciliation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliation Сверка с журналом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeatability_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeatability Повторяемость
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replanning_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replanning Пересмотр плана
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieval-augmented-generation-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval-augmented generation (RAG) Генерация с поиском
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing Маршрутизация запросов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-condition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping condition Условие остановки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-budget_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task budget Бюджет задачи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-search_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool search Поиск инструментов
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fieldkit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ablation-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ablation study Поочерёдное отключение шагов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-confirmation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action confirmation Подтверждение действия
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-loop_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent loop Агентный цикл
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baseline Базовое решение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint Контрольная точка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clarifying-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clarifying question Уточняющий вопрос
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#composite-tool_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composite tool Составной инструмент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-management_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context management Управление контекстом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation Делегирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluatoroptimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluator–optimizer Проверка и доработка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handoff_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handoff Передача задачи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-in-the-loop_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human-in-the-loop Участие человека
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotency_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idempotency Идемпотентность
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indirect-prompt-injection_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirect prompt injection Косвенная инъекция инструкций
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-term-memory_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-term memory Память между задачами
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#majority-vote_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Majority vote Голосование большинства
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-cascade_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model cascade Каскад моделей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outcome-verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcome verification Проверка результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallelization_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallelization Параллельная работа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-chaining_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt chaining Цепочка шагов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconciliation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliation Сверка с журналом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeatability_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeatability Повторяемость
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replanning_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replanning Пересмотр плана
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieval-augmented-generation-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval-augmented generation (RAG) Генерация с поиском
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing Маршрутизация запросов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-condition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stopping condition Условие остановки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-budget_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task budget Бюджет задачи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-search_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool search Поиск инструментов
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="term-index">Term index</h1>
+<p>Look up any of 28 terms in English or Russian. Pick a concept, predict the outcome and test it in your browser.</p>
+<div class="term-tools" hidden>
+<label for="term-search">Term, abbreviation or chapter number</label>
+<div class="term-controls">
+<input type="search" id="term-search" autocomplete="off" placeholder="Try RAG or 10" aria-controls="term-list">
+<button type="button" id="term-clear">Reset</button>
+</div>
+<div class="term-shortcuts">
+<button type="button">RAG</button><button type="button">Majority vote</button><button type="button">Handoff</button>
+<output for="term-search" id="term-count" aria-live="polite"></output>
+</div>
+</div>
+
+<p>Only know the symptom? <a href="../fieldkit/#diagnosis">Diagnose a failure</a> or <a href="../fieldkit/#shifts">work through five shifts</a>.</p>
+<div id="term-list">
+<section class="term-entry" data-aliases="абляция ablation анализ вклада компонентов" data-chapters="18" id="ablation">
+<h2 id="ablation-study"><a href="#ablation">Ablation study</a> <span lang="ru">Поочерёдное отключение шагов</span></h2>
+<p>To measure a step’s contribution, disable it while holding other conditions fixed. In D3, compare variants with and without reconciliation. Equal spending can hide different row counts.</p>
+<div class="term-links"><a href="../patterns/report-workflow/#_4">Chapter 18</a> · <a href="../patterns/report-workflow/playground.html?case=D3&amp;budget=9#ablations">Try it</a> · <a aria-label="Code for chapter 18 (ZIP)" href="../patterns/report-workflow/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="согласование approval authorization" data-chapters="14" id="action-confirmation">
+<h2 id="action-confirmation_1"><a href="#action-confirmation">Action confirmation</a> <span lang="ru">Подтверждение действия</span></h2>
+<p>Confirmation covers a specific action and its arguments. In B4, compare the date the customer approved with the new booking date.</p>
+<div class="term-links"><a href="../patterns/action-confirmation/#session-apply">Chapter 14</a> · <a href="../patterns/action-confirmation/playground.html?case=B4&amp;step=4">Try it</a> · <a aria-label="Code for chapter 14 (ZIP)" href="../patterns/action-confirmation/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="цикл агента следующий шаг tool loop" data-chapters="9" id="agent-loop">
+<h2 id="agent-loop_1"><a href="#agent-loop">Agent loop</a> <span lang="ru">Агентный цикл</span></h2>
+<p>Each observation determines the next action. Follow the chain of table renames. A fixed number of steps can leave the worker with an intermediate name.</p>
+<div class="term-links"><a href="../patterns/agent-loop/#_1">Chapter 9</a> · <a href="../patterns/agent-loop/playground.html">Try it</a> · <a aria-label="Code for chapter 9 (ZIP)" href="../patterns/agent-loop/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="точка отсчёта один вызов single call" data-chapters="1" id="baseline">
+<h2 id="baseline_1"><a href="#baseline">Baseline</a> <span lang="ru">Базовое решение</span></h2>
+<p>The simplest solution used for comparison under the same conditions. Check the citation behind a correct number. Scoring numbers alone can hide a gain in evidence quality.</p>
+<div class="term-links"><a href="../patterns/baseline/#evidence-test">Chapter 1</a> · <a href="../patterns/baseline/playground.html">Try it</a> · <a aria-label="Code for chapter 1 (ZIP)" href="../patterns/baseline/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="возобновление работы checkpointing resume" data-chapters="15" id="checkpoint">
+<h2 id="checkpoint_1"><a href="#checkpoint">Checkpoint</a> <span lang="ru">Контрольная точка</span></h2>
+<p>A worker saves enough state to resume after a crash. In R2, compare that state with the journal. An empty receipt field can coexist with a successful write.</p>
+<div class="term-links"><a href="../patterns/checkpoint-resume/#run-resume">Chapter 15</a> · <a href="../patterns/checkpoint-resume/playground.html?case=R2&amp;step=4">Try it</a> · <a aria-label="Code for chapter 15 (ZIP)" href="../patterns/checkpoint-resume/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="уточнение clarification" data-chapters="4" id="clarification">
+<h2 id="clarifying-question"><a href="#clarification">Clarifying question</a> <span lang="ru">Уточняющий вопрос</span></h2>
+<p>The assistant asks for a missing constraint. If the customer supplies a date range, compare it with the finished report. The closest suggested week can include unwanted days.</p>
+<div class="term-links"><a href="../patterns/clarification/#explicit-dates">Chapter 4</a> · <a href="../patterns/clarification/date-check.html">Try it</a> · <a aria-label="Code for chapter 4 (ZIP)" href="../patterns/clarification/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="составная функция составной вызов" data-chapters="5" id="composite-tool">
+<h2 id="composite-tool_1"><a href="#composite-tool">Composite tool</a> <span lang="ru">Составной инструмент</span></h2>
+<p>One function fetches the metric definition, data and units. Count the reads behind one call and separate them from the reads made by the evaluator.</p>
+<div class="term-links"><a href="../patterns/composite-tool/#read-accounting">Chapter 5</a> · <a href="../patterns/composite-tool/playground.html">Try it</a> · <a aria-label="Code for chapter 5 (ZIP)" href="../patterns/composite-tool/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="сводка context engineering история сжатие" data-chapters="11" id="context-management">
+<h2 id="context-management_1"><a href="#context-management">Context management</a> <span lang="ru">Управление контекстом</span></h2>
+<p>The program selects which parts of the conversation the model sees now. In C4, check both the action and its justification under the same character limit. A summary can preserve just one.</p>
+<div class="term-links"><a href="../patterns/context-management/#c4-budget">Chapter 11</a> · <a href="../patterns/context-management/playground.html?case=C4&amp;chars=256">Try it</a> · <a aria-label="Code for chapter 11 (ZIP)" href="../patterns/context-management/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="исполнитель подзадача workers" data-chapters="7" id="delegation">
+<h2 id="delegation_1"><a href="#delegation">Delegation</a> <span lang="ru">Делегирование</span></h2>
+<p>A coordinator assigns subtasks and combines the results. Follow correction OPS-19 through R2. Workers who report only their own changes can drop another team's correction.</p>
+<div class="term-links"><a href="../patterns/delegation/#collect-r2">Chapter 7</a> · <a href="../patterns/delegation/playground.html">Try it</a> · <a aria-label="Code for chapter 7 (ZIP)" href="../patterns/delegation/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="проверяющий обратная связь evaluator optimizer critique feedback loop" data-chapters="8" id="evaluator-optimizer">
+<h2 id="evaluatoroptimizer"><a href="#evaluator-optimizer">Evaluator–optimizer</a> <span lang="ru">Проверка и доработка</span></h2>
+<p>An evaluator flags a defect and the writer revises the answer. Compare “try again” with a specific objection to a causal claim. Feedback alone cannot establish supplier fault.</p>
+<div class="term-links"><a href="../patterns/verification/#retry-feedback">Chapter 8</a> · <a href="../patterns/verification/feedback.html">Try it</a> · <a aria-label="Code for chapter 8 (ZIP)" href="../patterns/verification/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="передача обращения смена владельца hand-off" data-chapters="13" id="handoff">
+<h2 id="handoff_1"><a href="#handoff">Handoff</a> <span lang="ru">Передача задачи</span></h2>
+<p>A handoff changes who owns the case. After a timeout, check ownership before assigning a replacement. Otherwise the customer may receive two replies.</p>
+<div class="term-links"><a href="../patterns/case-handoff/#handoff-timeout">Chapter 13</a> · <a href="../patterns/case-handoff/journal.html">Try it</a> · <a aria-label="Code for chapter 13 (ZIP)" href="../patterns/case-handoff/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="HITL human in the loop человек в контуре" data-chapters="4 14" id="human-in-the-loop">
+<h2 id="human-in-the-loop_1"><a href="#human-in-the-loop">Human-in-the-loop</a> <span lang="ru">Участие человека</span></h2>
+<p>A person supplies information or decides whether an action may proceed. Compare the reporting dates in Chapter 4 with the booking in Chapter 14. Stating dates alone does not authorize a change.</p>
+<div class="term-links"><a href="../patterns/clarification/#explicit-dates">4. Clarification</a> · <a href="../patterns/action-confirmation/#tool-arguments">14. Approval</a> · <a href="../patterns/action-confirmation/arguments.html">Try it</a> · <a aria-label="Code for chapter 14 (ZIP)" href="../patterns/action-confirmation/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="ключ идемпотентности idempotency key дедупликация дубль" data-chapters="15" id="idempotency">
+<h2 id="idempotency_1"><a href="#idempotency">Idempotency</a> <span lang="ru">Идемпотентность</span></h2>
+<p>Repeating the same operation preserves its effect. In the lab, produce a duplicate even with the original key. Check how long the receiver remembers the key and what it binds to it.</p>
+<div class="term-links"><a href="../patterns/checkpoint-resume/#fence-and-key">Chapter 15</a> · <a href="../fieldkit/lab.html">Warehouse lab</a> · <a aria-label="Code for chapter 15 (ZIP)" href="../patterns/checkpoint-resume/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="инъекция промпта prompt injection" data-chapters="10" id="indirect-prompt-injection">
+<h2 id="indirect-prompt-injection_1"><a href="#indirect-prompt-injection">Indirect prompt injection</a> <span lang="ru">Косвенная инъекция инструкций</span></h2>
+<p>A retrieved document contains an instruction the assistant might mistake for a request. In E16, read the fee from the tariff and check separately who can authorize submission.</p>
+<div class="term-links"><a href="../patterns/evidence-search/#document-instructions">Chapter 10</a> · <a href="../patterns/evidence-search/instructions.html">Try it</a> · <a aria-label="Code for chapter 10 (ZIP)" href="../patterns/evidence-search/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="долговременная память предпочтения persistent memory" data-chapters="12" id="long-term-memory">
+<h2 id="long-term-memory_1"><a href="#long-term-memory">Long-term memory</a> <span lang="ru">Память между задачами</span></h2>
+<p>A stored preference affects later orders. For N-131, reconstruct the rule in force on the order date. The newest preference may not have applied yet.</p>
+<div class="term-links"><a href="../patterns/cross-task-memory/#retroactive">Chapter 12</a> · <a href="../patterns/cross-task-memory/retroactive.html">Try it</a> · <a aria-label="Code for chapter 12 (ZIP)" href="../patterns/cross-task-memory/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="голосование по большинству majority voting O3" data-chapters="17" id="majority-vote">
+<h2 id="majority-vote_1"><a href="#majority-vote">Majority vote</a> <span lang="ru">Голосование большинства</span></h2>
+<p>A strict majority requires more than half the votes. In O3, check a unanimous answer against the dispatch note. All three attempts can repeat the same mistake.</p>
+<div class="term-links"><a href="../patterns/outcome-verification/#consensus">Chapter 17</a> · <a href="../patterns/outcome-verification/consensus.html?attempts=1,2,4">Try O3</a> · <a aria-label="Code for chapter 17 (ZIP)" href="../patterns/outcome-verification/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="эскалация escalation cascade" data-chapters="16" id="model-cascade">
+<h2 id="model-cascade_1"><a href="#model-cascade">Model cascade</a> <span lang="ru">Каскад моделей</span></h2>
+<p>A rule decides when to pass a smaller model’s result to a costlier one. In D2, identify the field that triggered escalation and check whether it fixed the error.</p>
+<div class="term-links"><a href="../patterns/model-cascade/#cascade-route">Chapter 16</a> · <a href="../patterns/model-cascade/playground.html?split=dev&amp;case=D2&amp;budget=6">Try it</a> · <a aria-label="Code for chapter 16 (ZIP)" href="../patterns/model-cascade/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="сверка результата реестр проверка исхода outcome evaluation" data-chapters="17" id="outcome-verification">
+<h2 id="outcome-verification_1"><a href="#outcome-verification">Outcome verification</a> <span lang="ru">Проверка результата</span></h2>
+<p>The evaluator compares the request with the actual system state. In O1, compare “done” with the register. A missed write can leave the reply unchanged.</p>
+<div class="term-links"><a href="../patterns/outcome-verification/#registry-check">Chapter 17</a> · <a href="../patterns/outcome-verification/playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Try it</a> · <a aria-label="Code for chapter 17 (ZIP)" href="../patterns/outcome-verification/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="параллелизм параллельное выполнение parallelism parallelization concurrency" data-chapters="7" id="parallelization">
+<h2 id="parallelization_1"><a href="#parallelization">Parallelization</a> <span lang="ru">Параллельная работа</span></h2>
+<p>Independent reads can overlap. Compare sequential and parallel reads by one agent first. Otherwise you may credit extra workers for time saved by overlapping waits.</p>
+<div class="term-links"><a href="../patterns/delegation/#_1">Chapter 7</a> · <a href="../patterns/delegation/playground.html">Try it</a> · <a aria-label="Code for chapter 7 (ZIP)" href="../patterns/delegation/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="цепочка запросов workflow" data-chapters="2" id="prompt-chaining">
+<h2 id="prompt-chaining_1"><a href="#prompt-chaining">Prompt chaining</a> <span lang="ru">Цепочка шагов</span></h2>
+<p>The output of one model call feeds the next prompt. Try a simpler chain on print job S2. One call extracts the fields, then code checks the print run and builds the reply.</p>
+<div class="term-links"><a href="../patterns/chain/#_1">Chapter 2</a> · <a href="../patterns/chain/playground.html">Try it</a> · <a aria-label="Code for chapter 2 (ZIP)" href="../patterns/chain/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="восстановление квитанции T4 journal lookup" data-chapters="18" id="reconciliation">
+<h2 id="reconciliation_1"><a href="#reconciliation">Reconciliation</a> <span lang="ru">Сверка с журналом</span></h2>
+<p>After a crash, the worker checks local state against the external record. In T4, spend the sixth unit on a receipt lookup and compare the row count with a second write.</p>
+<div class="term-links"><a href="../patterns/report-workflow/#t4-recovery">Chapter 18</a> · <a href="../patterns/report-workflow/playground.html?case=T4&amp;budget=6">Try T4</a> · <a aria-label="Code for chapter 18 (ZIP)" href="../patterns/report-workflow/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="надёжность pass@k pass^k reliability" data-chapters="17" id="repeatability">
+<h2 id="repeatability_1"><a href="#repeatability">Repeatability</a> <span lang="ru">Повторяемость</span></h2>
+<p>Run the same task multiple times. Compare “at least once” with “every time.” If the log has a gap, report which attempts could actually be checked.</p>
+<div class="term-links"><a href="../patterns/outcome-verification/#reliability">Chapter 17</a> · <a href="../patterns/outcome-verification/playground.html?case=O3&amp;attempt=3&amp;k=4">Try it</a> · <a aria-label="Code for chapter 17 (ZIP)" href="../patterns/outcome-verification/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="перепланирование re-planning" data-chapters="6" id="replanning">
+<h2 id="replanning_1"><a href="#replanning">Replanning</a> <span lang="ru">Пересмотр плана</span></h2>
+<p>New information changes the next steps. In P17, wait for the late reply. The earlier request still counts against the budget even after the worker switches to an export.</p>
+<div class="term-links"><a href="../patterns/planning/#plan-update">Chapter 6</a> · <a href="../patterns/planning/old-reply.html?case=P17&amp;order=log-first&amp;budget=5">Try it</a> · <a aria-label="Code for chapter 6 (ZIP)" href="../patterns/planning/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="поиск доказательств ретривал retrieval augmented generation" data-chapters="10" id="rag">
+<h2 id="retrieval-augmented-generation-rag"><a href="#rag">Retrieval-augmented generation (RAG)</a> <span lang="ru">Генерация с поиском</span></h2>
+<p>The assistant retrieves material and uses it to answer. Check each claim against its source. A clause about the return deadline may say nothing about the fee.</p>
+<div class="term-links"><a href="../patterns/evidence-search/#claim-check">Chapter 10</a> · <a href="../patterns/evidence-search/playground.html">Try it</a> · <a aria-label="Code for chapter 10 (ZIP)" href="../patterns/evidence-search/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="маршрутизатор классификация запроса router" data-chapters="3" id="routing">
+<h2 id="routing_1"><a href="#routing">Routing</a> <span lang="ru">Маршрутизация запросов</span></h2>
+<p>A router selects where to look for an answer. Try a negated keyword, then count how many tasks the retrieved articles resolve. Two articles can cover just one task.</p>
+<div class="term-links"><a href="../patterns/routing/#task-coverage">Chapter 3</a> · <a href="../patterns/routing/playground.html?case=negation-2&amp;mode=first_rule">Try it</a> · <a aria-label="Code for chapter 3 (ZIP)" href="../patterns/routing/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="критерий остановки прогресс stop condition termination" data-chapters="9" id="stopping-condition">
+<h2 id="stopping-condition_1"><a href="#stopping-condition">Stopping condition</a> <span lang="ru">Условие остановки</span></h2>
+<p>A rule determines when to end the search. In T25, compare running out of budget with stopping for lack of progress. A new name need not bring the goal closer.</p>
+<div class="term-links"><a href="../patterns/agent-loop/#progress">Chapter 9</a> · <a href="../patterns/agent-loop/progress.html?case=T25&amp;budget=8&amp;patience=2">Try it</a> · <a aria-label="Code for chapter 9 (ZIP)" href="../patterns/agent-loop/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="бюджет задачи стоимость повтора timeout cost" data-chapters="16" id="task-budget">
+<h2 id="task-budget_1"><a href="#task-budget">Task budget</a> <span lang="ru">Бюджет задачи</span></h2>
+<p>A cap limits total spending on a task. After a timeout, check what the system has spent. An unanswered call can still incur a charge.</p>
+<div class="term-links"><a href="../patterns/model-cascade/#retry-budget">Chapter 16</a> · <a href="../patterns/model-cascade/timeout.html">Try it</a> · <a aria-label="Code for chapter 16 (ZIP)" href="../patterns/model-cascade/experiment.zip">Code (ZIP)</a></div>
+</section>
+<section class="term-entry" data-aliases="каталог инструментов tool discovery dynamic tools" data-chapters="5" id="tool-search">
+<h2 id="tool-search_1"><a href="#tool-search">Tool search</a> <span lang="ru">Поиск инструментов</span></h2>
+<p>Search selects tool descriptions for a task. Compare the shortlist with the full catalog. If the required tool is missing, inspect retrieval before debugging call arguments.</p>
+<div class="term-links"><a href="../patterns/composite-tool/#tool-catalog">Chapter 5</a> · <a href="../patterns/composite-tool/catalog.html">Try it</a> · <a aria-label="Code for chapter 5 (ZIP)" href="../patterns/composite-tool/experiment.zip">Code (ZIP)</a></div>
+</section>
+</div>
+<script src="term-search.js" defer></script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

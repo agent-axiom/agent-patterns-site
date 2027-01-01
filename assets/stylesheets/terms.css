@@ -1,0 +1,70 @@
+.term-tools {
+  padding: .8rem 1rem;
+  background: var(--md-code-bg-color);
+  border-radius: .3rem;
+}
+.term-tools label { display: block; font-size: .73rem; font-weight: 600 }
+.term-controls, .term-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  margin-top: .5rem;
+}
+.term-tools button, #term-search {
+  border-radius: .2rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  padding: .4rem .55rem;
+  line-height: 1.4;
+  color: var(--md-default-fg-color);
+}
+#term-search {
+  flex: 1 1 14rem;
+  font-size: .8rem;
+  min-width: 0;
+  background: var(--md-default-bg-color);
+}
+.term-tools button { font-size: .72rem; cursor: pointer }
+.term-tools button:hover { background: var(--md-default-bg-color) }
+.term-tools :is(button,input):focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+}
+.term-shortcuts button { font-size: .65rem; border-radius: 2rem; padding: .25rem .55rem }
+#term-count { font-size: .7rem; margin-inline-start: auto }
+.md-typeset .term-entry {
+  border-top: 1px solid var(--md-default-fg-color--lighter);
+  padding: 1.1rem 0;
+  scroll-margin-top: 4rem;
+  break-inside: avoid;
+}
+.md-typeset .term-entry:target { border-top: 3px solid var(--md-typeset-a-color) }
+.md-typeset .term-entry h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .7rem;
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0;
+}
+.md-typeset .term-entry h2 a { color: inherit }
+.md-typeset .term-entry h2 a:hover { text-decoration: underline }
+.term-entry h2 span {
+  font-size: .78rem;
+  color: var(--md-default-fg-color--light);
+  font-weight: 450;
+}
+.md-typeset .term-entry p { margin: .45rem 0 }
+.term-links { font-weight: 600; font-size: .74rem; line-height: 1.9 }
+.term-links a { display: inline-block }
+@media print {
+  .term-tools { display: none }
+}
+
+/* With scripting disabled, the language switcher is the last header item. */
+@media screen and (max-width: 40rem) {
+  .no-js .md-header .md-select__inner { left: calc(50% - 1.6rem) }
+  .no-js .md-header .md-select__inner::after { left: calc(50% + 1.6rem) }
+  #term-search { flex-basis: 8rem }
+}

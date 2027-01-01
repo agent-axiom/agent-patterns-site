@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../fieldkit/kit.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1279,6 +1281,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Term index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../fieldkit/" class="md-nav__link">
         
   
@@ -1985,6 +2014,7 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
 </code></pre></div>
 <p>If both commands are wrong (<code>still_wrong</code>), replacing one error with another adds no correct parses. Confirming a correct command also adds zero. The <strong>net gain from paid escalations</strong> (<code>paid_net</code>) is therefore the number of fixes minus the number of correct replies spoiled.</p>
 <p>In <code>extra-zero</code>, one escalation fixed an error and the other confirmed the answer. We gained one correct parse for 10 extra units. In <code>mixed</code>, the fraction of escalations that fixed an error stayed the same, one out of two. But the second call on T3 erased the gain. The cost per additional correct parse is now undefined.</p>
+<p>You already have the first reply in <a href="../outcome-verification/#consensus">Chapter 17’s O3 exercise</a>. How many more model calls and dispatch note reads do you need for a retry, a majority vote and an independent calculation?</p>
 <p>Can the total number of correct commands fall even with a <code>paid_net</code> of zero? Keep both substitutions and lower the budget per request to 5.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>

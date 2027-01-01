@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../fieldkit/kit.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1279,6 +1281,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Указатель терминов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../fieldkit/" class="md-nav__link">
         
   
@@ -1985,6 +2014,7 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
 </code></pre></div>
 <p>Если обе команды ошибочны (<code>still_wrong</code>), замена одной ошибки другой не прибавляет верных разборов. Подтверждение верной команды тоже даёт ноль. Поэтому <strong>прирост от оплаченных эскалаций</strong> (<code>paid_net</code>) равен числу исправлений минус число испорченных ответов.</p>
 <p>В прогоне <code>extra-zero</code> одна из двух эскалаций исправила ошибку, вторая подтвердила ответ. Получили один дополнительный верный разбор за 10 единиц. В <code>mixed</code> доля исправлений осталась той же, один из двух вызовов. Но вторая попытка на T3 свела прирост к нулю. Делить доплату на число дополнительных верных разборов теперь нельзя.</p>
+<p>Первый ответ уже получен. В <a href="../outcome-verification/#consensus">упражнении O3 из главы 17</a> сравните, сколько ещё вызовов модели и чтений накладной потребуют повтор, голосование и пересчёт.</p>
 <p>Может ли при нулевом <code>paid_net</code> число верных команд во всей очереди уменьшиться? Оставьте обе подмены и снизьте лимит на письмо до 5.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
