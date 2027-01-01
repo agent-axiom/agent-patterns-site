@@ -1167,6 +1167,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#kiln-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Will checking the status leave time to finish?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#recovery-review" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1700,6 +1711,17 @@
     <span class="md-ellipsis">
       
         One firing order, two kilns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiln-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Will checking the status leave time to finish?
       
     </span>
   </a>
@@ -2604,6 +2626,87 @@ python3<span class="w"> </span>kiln.py<span class="w"> </span>--lang<span class=
 <p><strong>D. Check.</strong> The retry leaves eight minutes after the original send and arrives at minute 8 + 2 = 10. Even kiln 1 has forgotten the key by then. An accepted order stays in the queue when the key expires.</p>
 <p>With <code>--shared</code>, only B changes. Kiln 2 can return the receipt issued by kiln 1. In D, even the shared store forgets the key by the time the retry arrives.</p>
 <p>The last column shows the maximum number of orders an immediate retry could leave in the queues. Add <code>--json</code> and compare both possible outcomes of the first send (<code>accepted_first</code>) in B. With the chosen action, <code>orders</code> is 1 in both cases. An immediate retry can raise <code>orders_if_retried_now</code> to 2.</p>
+</details>
+<h3 id="kiln-window">Will checking the status leave time to finish?</h3>
+<p>In case A of the <a href="#kiln">two-kiln exercise</a>, we chose to retry because it had the lower worst-case cost. The studio would now prefer to find out what happened to the original order first. Would you wait for a reply with two minutes left?</p>
+<p>The job is complete when <strong>exactly one order</strong> is queued across both kilns and the studio has a receipt. A receipt arriving exactly at the deadline counts. If the check confirms rejection, sending the order still takes two minutes.</p>
+<ol>
+<li>Check first if you can finish on time whichever way the first attempt went.</li>
+<li>Otherwise, retry immediately if that guarantees the same result by the deadline.</li>
+<li>If neither path guarantees completion, try to find out what happened. If even the check would finish too late, hand the task to the operator on call without sending another request.</li>
+</ol>
+<p>In all six cases the original outcome is unknown. A retry takes two minutes and costs two units. A check costs one unit. Three units remain. Each kiln has its own key store. The key expires exactly ten minutes after the first send.</p>
+<div class="kiln-cases">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align: right;">Elapsed, min</th>
+<th>Kiln</th>
+<th style="text-align: right;">Left, min</th>
+<th style="text-align: right;">Check, min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">7</td>
+<td>Kiln 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">7</td>
+<td>Kiln 1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">8</td>
+<td>Kiln 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">7</td>
+<td>Kiln 2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">7</td>
+<td>Kiln 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">7</td>
+<td>Kiln 2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Choose the first step for each row. Work through both possible outcomes. What will be in the queues at the deadline? Will the studio have a receipt?</p>
+<p><strong>Choose a second test.</strong> You already have case 3. Which test would also catch a mistake in key scope, case 1 or case 6?</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Write down your prediction. Extract the <a href="experiment.zip">chapter archive</a> and run <a href="kiln.py">kiln.py</a> from that directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>kiln.py<span class="w"> </span>--window<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>kiln.py<span class="w"> </span>--window<span class="w"> </span>--json
+</code></pre></div>
+<details>
+<summary>Check the decisions and try your second test</summary>
+<p><strong>1 and 2. One more minute.</strong> In both cases a retry would arrive 7 + 2 = 9 minutes after the first send. The key is still valid. In case 1, checking and then sending after a rejection would take 1 + 2 = 3 minutes. Only two remain. Retry immediately and get a receipt in two minutes either way. In case 2 you have all three minutes. Check first. If the kiln accepted the order, you get a receipt in one minute. If it rejected the order, send it and get the receipt exactly at the deadline.</p>
+<p><strong>3 and 4. A check with no guarantee of completion.</strong> In case 3 the retry would arrive exactly ten minutes after the first send. The key has expired. In case 4 the key is still valid, but only at kiln 1. Either retry risks a duplicate. Check the status in one minute. If the kiln accepted the order, collect the receipt. If it rejected the order, you have one minute left and need two to send it. Report the rejection and stop. Neither queue contains the order.</p>
+<p><strong>5 and 6. The check would finish too late.</strong> In case 5, retry immediately. In case 6, kiln 2 will not recognize the key. Mark the outcome as unknown and hand the task to the operator on call. Even if kiln 1 accepted the order, you still have no receipt.</p>
+<p>Find rows 2 and 3 in the JSON. Both have <code>action</code> set to <code>check</code>. Look in <code>outcomes</code> for the branch with <code>accepted_first: false</code>. In row 2 the assistant sends the order after rejection (<code>sent: true</code>) and one order is queued. In row 3 it sends nothing and there are no orders. The <code>complete</code> flag describes one outcome. The <code>guaranteed</code> flag is true only when the job is complete in both.</p>
+<p><strong>Choose case 6.</strong> In cases 1 and 3 the retry goes to the original kiln. Dropping the scope check changes neither answer. In case 6 the same mistake causes a retry. If kiln 1 already accepted the order, the retry creates a duplicate.</p>
+<p>Add <code>--shared</code> to the first command. Only cases 4 and 6 change. Kiln 2 now recognizes the key. In case 3 the key still expires just as the retry arrives.</p>
 </details>
 <h3 id="recovery-review">The journal misses the last check</h3>
 <p>Keep the delay in R24. Use <code>--show-at</code> to move publication to +16 s. What would you tell the engineer on call at +15 s? How would the decision change if the journal caught up at exactly +15 s?</p>
