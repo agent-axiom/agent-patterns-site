@@ -1078,6 +1078,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whose receipt is it?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1574,6 +1585,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whose receipt is it?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1767,7 +1789,7 @@
 <p>A customer ordered seven packs of PK-04 for March 22. The screen says “Done” (<code>Готово</code>). At the warehouse, staff open the register and see nine packs of the same item for March 17. That row belongs to an earlier request. Where is the new order?</p>
 <p>You can reproduce this by removing one save instruction. Open the second attempt on O1 with that substitution. Find the seven packs in the draft and inspect the row the warehouse actually sees. The assistant's reply stays the same in both runs. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Remove save from the second attempt on O1</a></p>
 <h2 id="_1">What should change?</h2>
-<p id="def-outcome-verification"><strong>Outcome verification</strong> compares the actual state of the register with the requirements of the request. O1 must add <strong>exactly one</strong> row for PK-04, quantity 7, dated 2027-03-22. Keep E1 for OLD-11 intact. Row order and the value of the new ID are immaterial.</p>
+<p id="def-outcome-verification"><strong>Outcome verification</strong> compares the actual state of the register with the requirements of the request. O1 must add <strong>exactly one</strong> row for PK-04, quantity 7, dated 2027-03-22. Keep E1 for OLD-11 intact. Row order does not matter. The register assigns the new ID.</p>
 <table>
 <thead>
 <tr>
@@ -1835,7 +1857,7 @@ date 2027-03-22 → qty 7 → save
 </tr>
 </tbody>
 </table>
-<p>If the warehouse ships both orders, the customer gets fourteen packs instead of seven. <a href="../checkpoint-resume/#journal-lag">During recovery</a>, compare the register with the snapshot taken <strong>before the first submission</strong>. Check that the entire register contains exactly one row for O1, that its item code, quantity and date match, and that nothing else changed. The order is complete if all these checks pass. Skip the second <code>save</code>.</p>
+<p>If the warehouse ships both orders, the customer gets fourteen packs instead of seven. <a href="../checkpoint-resume/#journal-lag">During recovery</a>, compare the register with the snapshot taken <strong>before the first submission</strong>. Check that the entire register contains exactly one row for O1, that its item code, quantity and date match, and that nothing else changed. The order is complete if all these checks pass. Skip the second <code>save</code>. If the customer also needs a receipt, <a href="#receipt">check that its ID matches this row</a>.</p>
 <figure class="book-diagram" id="sketch-registry-stamp">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/sketch-registry-stamp.svg"><img alt="The customer asks to ship seven packs of PK-04 on March 22. The assistant saves the order before changing the ship date. The draft shows March 22, but the warehouse sees March 18 in the register." src="../../assets/figures/sketch-registry-stamp.svg" /></a></p>
@@ -2374,6 +2396,29 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
 </code></pre></div>
 <p>In each run, checking for a single correct order passes <strong>8 of 12</strong> attempts. Checking the entire register passes <strong>7 of 12</strong>. O1 passes four times under the first rule and three under the second. Retrying <code>save</code> after this failure would create a duplicate of the correct order N1 and leave E1 unchanged.</p>
+<h3 id="receipt">Whose receipt is it?</h3>
+<p>A touring company asks the assistant to list show <code>T</code> in city <code>Z</code> for performance 1 and return a receipt. The ID on the receipt points to a row in the register. Each city and show pair may have only one listing. No one else edits the schedule during the task.</p>
+<ul>
+<li><strong>Before publication</strong>, row <code>o</code> lists show <code>T</code> in city <code>Y</code> for performance 2.</li>
+<li><strong>After publication</strong>, row <code>o</code> is unchanged. The new row <code>n</code> lists show <code>T</code> in city <code>Z</code> for performance 1.</li>
+</ul>
+<p>Compare two service responses. The first receipt says <code>n</code>, the second says <code>o</code>. Both IDs exist. Both checks use exactly the same pair of snapshots. Which responses pass a check of the rows alone? Which receipt can you give the customer?</p>
+<p>Now suppose the assistant stopped just after publication. Both rows are already in the register when it resumes. Should another row appear?</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Write down your answers and run <a href="receipt.py">receipt.py</a> from the <a href="experiment.zip">chapter archive</a>. The second command starts with the performance already listed.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receipt.py<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>receipt.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--replay
+</code></pre></div>
+<details>
+<summary>Check the IDs and decide whether another write is needed</summary>
+<p>Both responses pass the rows-only check. Both show the requested performance in city <code>Z</code> and an intact listing for <code>Y</code>. But receipt <code>o</code> takes the customer to a performance in another city. Only receipt <code>n</code> is acceptable.</p>
+<p>How can you avoid a check that always agrees with the service? First find the row that satisfies the request <strong>without consulting the receipt</strong>. Then compare its ID with the one the service returned.</p>
+<div class="highlight"><pre><span></span><code><span class="n">expected</span> <span class="o">=</span> <span class="n">result_id</span><span class="p">(</span><span class="n">case</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">expected</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">case</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"receipt"</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre></div>
+<p>The <code>result_id</code> function checks both snapshots. It returns <code>None</code> if a previous row disappeared or changed, an extra row appeared or a listing was duplicated. A missing result and a missing receipt ID cannot pass just because the two values match.</p>
+<p>With <code>--replay</code>, both <code>o</code> and <code>n</code> appear in <strong>both snapshots</strong>. The correct receipt still points to <code>n</code>. Requiring a new row on every run would create a duplicate. If the service returns <code>o</code>, reject the receipt and ask for confirmation of <code>n</code> without publishing again. The checker only reads the snapshots.</p>
+<p>Try reversing the rows in the final snapshot. Then restore their order and replace <code>n</code> on the receipt with <code>N</code>. Reordering leaves the verdict unchanged. The uppercase ID fails the comparison. Run these checks with <code>python3 test_receipt.py</code>.</p>
+</details>
 <p>In a shared register a staff member might have rescheduled at the customer’s request. Check who made the change before undoing it.</p>
 <h2 id="operation-log">Who moved the E1 shipment?</h2>
 <p>A support rep finds an email about OLD-11. The customer did ask to move the shipment to March 22. While the assistant was placing order O1, the rep opened E1 and confirmed the change. Restoring the earlier date would now break a promise to the customer.</p>
