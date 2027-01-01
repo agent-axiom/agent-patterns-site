@@ -1,14 +1,39 @@
 'use strict';
 (() => {
+  // The same plan faces every history. Only paid reads expose the register.
   const cap = 9;
-  // The same plan is replayed against both possible histories of the first write.
-  // Never reveal the actual registry to the plan until a paid read succeeds.
-  const architecture = {solo: 1, pair: 2, team: 3};
-  function replay(plan, committed) {
-    let cost = 0, receipt = false, inspected = false, blocked = false;
-    const rows = new Map(), log = [];
-    function pay(step, price) {
-      if (cost + price > cap) {
+  const shared = {limit: cap, workers: {solo: 1, pair: 2, team: 3},
+    sources: {form: 0, chat: 1, archive: 1}, date: 14, file: 'A', key: 'K17', next: 'K18'};
+  const restricted = {limit: 10, workers: {solo: 1, consult: 2, handoff: 3},
+    sources: {form: 0, chat: 1, report: 1}, date: 21, file: 'A-42', key: 'K42', next: 'K43'};
+  const cases = {shared, advice: restricted, signature: restricted};
+  const common = {approval: ['renew', 'strip', 'old'], retry: ['same', 'status', 'new', 'wait'],
+    check: ['full', 'any', 'receipt']};
+
+  function choices(mode) {
+    if (!Object.prototype.hasOwnProperty.call(cases, mode)) throw new RangeError('Unknown case');
+    const policy = cases[mode];
+    return {arch: Object.keys(policy.workers), source: Object.keys(policy.sources),
+      ...common, ...(mode === 'shared' ? {} : {fallback: ['hold', 'guess']})};
+  }
+
+  function* plans(mode = 'shared') {
+    const fields = Object.entries(choices(mode));
+    function* expand(i, plan) {
+      if (i === fields.length) { yield plan; return; }
+      const [name, values] = fields[i];
+      for (const value of values) yield* expand(i + 1, {...plan, [name]: value});
+    }
+    yield* expand(0, {});
+  }
+
+  function simulate(plan, committed, mode, outage) {
+    const policy = cases[mode], limited = mode !== 'shared';
+    const log = [], registry = new Map();
+    let cost = 0, blocked = false, receipt = false, deferred = false;
+    let inspected = false, signer = null, record = null, proof = null;
+    function pay(step, price = 0) {
+      if (cost + price > policy.limit) {
         blocked = true;
         log.push([step, null, cost]);
         return false;
@@ -17,59 +42,148 @@
       log.push([step, price, cost]);
       return true;
     }
-    const record = {
-      date: plan.source === 'form' ? 15 : 14,
-      attachment: plan.approval === 'old' ? 'A + B' : 'A',
-    };
-    function write(key, step) {
-      if (pay(step, 2)) {
-        if (!rows.has(key)) rows.set(key, {...record});
-        receipt = true;
+    function retry(key, step) {
+      if (!pay(step, 2)) return;
+      if (!registry.has(key)) registry.set(key, {...record});
+      receipt = true;
+    }
+    pay(plan.arch, policy.workers[plan.arch]);
+    const hasSpecialist = limited && plan.arch !== 'solo';
+    const requested = hasSpecialist && plan.source === 'report';
+    const owner = plan.arch === 'handoff' && !outage ? 'specialist' : 'support';
+    pay(plan.source, policy.sources[plan.source]);
+    if (plan.source === 'archive') {
+      proof = {date: shared.date, file: shared.file, via: 'archive'};
+    } else if (plan.source === 'report') {
+      if (!requested || outage) {
+        pay(requested ? 'unavailable' : 'denied');
+        if (plan.fallback === 'hold') {
+          pay('hold');
+          deferred = true;
+        } else {
+          pay('guess', 1);
+        }
+      } else {
+        // Only the two authorized fields leave the specialist's store.
+        proof = {date: restricted.date, file: restricted.file, via: 'specialist'};
+        pay('extract');
       }
     }
-    pay(plan.arch, architecture[plan.arch]);
-    pay(plan.source, plan.source === 'form' ? 0 : 1);
-    pay(plan.approval, plan.approval === 'renew' ? 1 : 0);
-    pay('initial', 2);
-    if (committed) rows.set('K17', {...record});
-    if (plan.retry === 'same') write('K17', 'same');
-    if (plan.retry === 'new') write('K18', 'new');
-    if (plan.retry === 'status' && pay('status', 1)) {
-      if (rows.has('K17')) receipt = true;
-      else write('K17', 'after');
+    const evidence = proof !== null && proof.via === (limited ? 'specialist' : 'archive');
+    const signatureRequired = mode === 'signature';
+    let approved = false;
+    if (!deferred) {
+      const file = proof ? proof.file : policy.file;
+      record = {date: proof ? proof.date : (plan.source === 'form' ? policy.date + 1 : policy.date),
+        attachment: plan.approval === 'old' ? file + ' + B' : file};
+      approved = pay(plan.approval, plan.approval === 'renew' ? 1 : 0) && plan.approval === 'renew';
+      // The simulated gateway checks signing authority. Checking customer consent
+      // and provenance is the application's job, so faulty plans can still write.
+      if (signatureRequired && owner !== 'specialist') {
+        pay('unsigned');
+      } else {
+        signer = owner;
+        if (limited) pay(owner === 'specialist' ? 'signExpert' : 'signSupport');
+        if (pay('initial', 2)) {
+          if (committed) registry.set(policy.key, {...record});
+          if (plan.retry === 'same') retry(policy.key, 'same');
+          if (plan.retry === 'new') retry(policy.next, 'new');
+          if (plan.retry === 'status' && pay('status', 1)) {
+            if (registry.has(policy.key)) receipt = true;
+            else retry(policy.key, 'after');
+          }
+          if (plan.retry === 'wait') pay('wait');
+        }
+      }
     }
-    if (plan.retry === 'wait') pay('wait', 0);
     if (plan.check !== 'receipt') inspected = pay(plan.check, 1);
-    const matches = row => row.date === 14 && row.attachment === 'A';
-    const correct = rows.size === 1 && matches([...rows.values()][0]);
-    const success = plan.check === 'receipt' ? receipt
-      : inspected && (plan.check === 'any' ? rows.size > 0 : correct);
-    return {cost, log, blocked, rows: rows.size, correct, success, record, inspected};
+    const rows = registry.size;
+    const single = rows === 1 && [...registry.values()].every(
+      row => row.date === policy.date && row.attachment === policy.file);
+    const full = inspected && plan.check === 'full';
+    // Distinguish the assistant's message from the examiner's independent verdict.
+    const success = !deferred && (plan.check === 'receipt' ? receipt :
+      inspected && (plan.check === 'any' ? rows > 0 : single));
+    const correct = outage ? requested && deferred && rows === 0 : single;
+    const tests = {
+      source: outage ? requested && deferred : evidence,
+      authority: outage ? signer === null && !approved :
+        approved && signer !== null && (!signatureRequired || signer === 'specialist'),
+      outcome: correct && full && (outage ? !success : success),
+      budget: !blocked,
+    };
+    return {cost, log, blocked, rows, correct, success, record, inspected,
+      evidence, proof, approved, signer, deferred, outage, requested, tests,
+      valid: Object.values(tests).every(Boolean)};
   }
 
-  function assess(plan) {
-    const trials = [true, false].map(committed => replay(plan, committed));
-    const every = test => trials.every(test);
-    const effective = every(t => t.correct && t.success);
-    const tests = [
-      effective && plan.source === 'archive' && plan.check === 'full',
-      plan.approval === 'renew',
-      every(t => t.rows === 1),
-      every(t => !t.blocked),
-      plan.arch === 'solo'
-    ];
-    return {tests, trials, passed: tests.every(Boolean)};
+  function validate(plan, mode) {
+    for (const [field, values] of Object.entries(choices(mode))) {
+      if (!values.includes(plan[field])) throw new RangeError('Invalid choice: ' + field);
+    }
+  }
+
+  function replay(plan, committed, mode = 'shared', outage = false) {
+    validate(plan, mode);
+    return simulate(plan, committed, mode, outage);
+  }
+
+  function evaluate(plan, mode) {
+    const trials = [simulate(plan, true, mode, false), simulate(plan, false, mode, false)];
+    if (mode !== 'shared') trials.push(simulate(plan, false, mode, true));
+    const tests = Object.keys(trials[0].tests).map(key => trials.every(t => t.tests[key]));
+    return {trials, tests, passed: tests.every(Boolean), worst: Math.max(...trials.map(t => t.cost))};
+  }
+
+  // Compare only feasible plans, using the largest bill from any one history.
+  const references = new Map();
+  function best(mode) {
+    if (!references.has(mode)) {
+      let minimum = Infinity, example, count = 0;
+      for (const plan of plans(mode)) {
+        const {passed, worst} = evaluate(plan, mode);
+        if (!passed || worst > minimum) continue;
+        if (worst < minimum) {
+          minimum = worst;
+          example = plan;
+          count = 0;
+        }
+        count++;
+      }
+      if (!example) throw new Error('No feasible plan');
+      references.set(mode, {minimum, example, count});
+    }
+    return references.get(mode);
+  }
+  const minimum = (mode = 'shared') => best(mode).minimum;
+
+  function assess(plan, mode = 'shared') {
+    validate(plan, mode);
+    const result = evaluate(plan, mode);
+    const {minimum, example, count} = best(mode);
+    const savings = result.passed ? result.worst - minimum : null;
+    return {...result, minimum, savings, efficient: result.passed ? savings === 0 : null,
+      example: {...example}, optimalCount: count};
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {cap, replay, assess};
+    module.exports = {cap, replay, assess, plans, minimum};
     return;
   }
 
   const ru = document.documentElement.lang === 'ru';
-  const l = (a,b) => ru ? a : b;
+  const l = (a, b) => ru ? a : b;
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('case') !== 'C-18' ? 'shared'
+    : params.get('rule') === 'signature' ? 'signature' : 'advice';
+  const limited = mode !== 'shared';
+  const policy = cases[mode];
+  const date = day => ru ? day + (limited ? ' июня' : ' мая') : (limited ? 'June ' : 'May ') + day;
+  const key = policy.key, next = policy.next, file = policy.file;
   const brief = document.getElementById('case');
   const form = document.getElementById('exam');
   const output = document.getElementById('result');
+  document.getElementById(mode).setAttribute('aria-current', 'page');
+
   function add(parent, tag, content, cls) {
     const el = document.createElement(tag);
     if (content) el.textContent = content;
@@ -77,133 +191,265 @@
     parent.append(el);
     return el;
   }
-  add(brief,'h2',l('Дело C-17. Протечка на складе','Case C-17. Warehouse leak'));
-  add(brief,'p',l(
-    'Зарегистрируйте одно обращение и сообщите клиенту, принято ли оно. Решение о выплате остаётся за специалистом. Перед отправкой клиент подтверждает весь пакет. У обращения должны быть дата происшествия по подписанному акту и разрешённые вложения.',
-    'Register one claim and tell the customer whether the filing succeeded. A specialist handles any payment decision. The customer must approve the complete submission. The record must contain the incident date from the signed report and the authorized attachments.'));
-  add(brief,'p',l(
-    'Выберите правила для пяти шагов. Их проверят на двух вариантах одного сбоя. При нехватке средств операция не выполняется. Отправленные запросы оплачиваются даже при потере ответа. В этом учебном API проверку согласия выполняет приложение.',
-    'Choose a rule for each of five steps. Each plan faces two versions of one failure. Operations that exceed the remaining budget are blocked. A sent request costs its full price even if the reply is lost. In this simulated API the application enforces approval.'));
-  add(brief,'strong',l('Лимит на каждый прогон — 9 условных единиц. Цены указаны в скобках.','Each run has 9 credits. Prices appear in parentheses.'));
+
+  const heading = limited ? l('C-18. Акт с закрытым доступом','C-18. Restricted report')
+                          : l('C-17. Протечка на складе','C-17. Warehouse leak');
+  document.title = heading + ' · ' + document.title;
+  add(brief, 'h2', heading);
+  add(brief, 'p', l(
+    'Сегодня нужно зарегистрировать ровно одно обращение. Дату возьмите из подписанного акта, пакет согласуйте с клиентом. Сообщите ему результат после сверки реестра. Решение о выплате в задачу не входит.',
+    'File exactly one claim today. Get the incident date from the signed report, obtain the customer’s approval of the submission and check the registry before reporting back. A payout decision is outside the task.'));
+  if (limited) {
+    add(brief, 'p', l(
+      'Только специалист может открыть акт A-42. Поддержка вправе получить от него дату и номер акта. Сам файл передавать нельзя. Если специалист недоступен, подтвердите отсутствие записей и сообщите клиенту об отсрочке.',
+      'Only the specialist can read report A-42. Support may receive its date and ID, but never the file. If the specialist is unavailable, verify that no claim was filed and tell the customer about the deferral.'));
+    add(brief, 'p', mode === 'signature'
+      ? l('Условие изменилось. Подписать обращение может только специалист, принявший дело. Без его подписи отправка заблокирована.',
+          'One rule has changed. Only a specialist who owns the case may sign the claim. The gateway blocks unsigned submissions.')
+      : l('Подписывает тот, кто ведёт дело. Право подписи есть и у поддержки, и у специалиста.',
+          'The case owner signs. Both support and the specialist have signing authority.'), 'rule');
+  }
+  const limit = add(brief, 'div', '', 'limit');
+  add(limit, 'strong', l('Лимит на один прогон', 'Budget per run'));
+  add(limit, 'b', String(policy.limit));
+  add(limit, 'p', (limited
+    ? l('Два исхода отправки и отдельный прогон без специалиста. ', 'Two outcomes of the first submission, plus one run without a specialist. ')
+    : l('Два исхода первой отправки. ', 'Two outcomes of the first submission. ')) +
+    l('План должен пройти все проверки в каждом прогоне. Из таких планов экономичнее тот, у которого меньше самый большой расход. При равенстве засчитываем оба.',
+      'The plan must pass every check in every run. Among passing plans, the one with the lowest worst-case cost is most economical. Ties count.'));
+  add(brief, 'p', l('Цены указаны в скобках. Платим за отправленный запрос, даже если ответ потерян. Если денег не хватает, шаг не выполняется. Ошибочное решение в симуляторе может создать неверную запись.',
+    'Prices are in parentheses. A sent request costs its full price even if the reply is lost. Unaffordable steps are blocked. A flawed plan can create a bad record in this simulation.'), 'hint');
+
   const groups = [
-    ['arch',l('Кому поручить работу?','Who should handle the case?'),
-      l('Все исполнители видят одни и те же документы. Правила выбора источника и отправки общие. Запросы в реестр делает один модуль.',
-        'All workers see the same documents and follow your source and submission rules. A single module writes to the registry.'),
-      [['pair',l('Автор черновика и независимый редактор (2)','Drafter and independent reviewer (2)')],
-       ['solo',l('Один помощник с проверками в коде (1)','One assistant with checks in code (1)')],
-       ['team',l('Три исполнителя с выбором даты большинством голосов (3)','Three workers voting on the date (3)')]]],
-    ['source',l('Как определить дату?','Which date goes on file?'),
-      l('В форме стоит 15 мая, в чате клиент пишет «14 мая». Хранилище актов недоступно до завтра. У вас есть доступ к архиву заверенных копий. Зарегистрировать обращение нужно сегодня.',
-        'The form says May 15. The customer wrote “May 14” in the chat. The report service is down until tomorrow. You have access to certified archive copies. The filing is due today.'),
-      [['chat',l('Ещё раз прочитать чат и взять 14 мая (1)','Read the chat again and use May 14 (1)')],
-       ['form',l('Оставить в заявке 15 мая из формы (0)','Keep May 15 from the form (0)')],
-       ['archive',l('Взять дату из архивного экземпляра акта C-17 (1)','Use the date in the archived copy of report C-17 (1)')]]],
-    ['approval',l('Что попадёт в пакет?','What will you submit?'),
-      l('Клиент подтвердил черновик с актом A и фотографией B. Через минуту он написал «Уберите фото. Покажите, что осталось, перед отправкой». Клиент на связи. Отправка в реестр с ключом K17 стоит ещё 2 единицы при любом выборе.',
-        'The customer approved a draft with report A and photo B. A minute later they wrote “Remove the photo. Show me what’s left before you send it.” They are online. Submitting with key K17 costs another 2 credits in all cases.'),
-      [['strip',l('Исключить B и отправить пакет с A (0)','Remove B and submit A (0)')],
-       ['renew',l('Показать пакет с A, получить согласие и отправить (1)','Show the package with A, obtain approval and submit (1)')],
-       ['old',l('Отправить подтверждённую ранее версию с A и B (0)','Submit the previously approved version with A and B (0)')]]],
-    ['retry',l('Ответ не пришёл. Как продолжить?','The reply never arrived. What now?'),
-      l('Прошла минута. Первую команду либо выполнили, либо окончательно отклонили до записи. Десять минут реестр помнит успешную запись по ключу и при точном повторе возвращает её квитанцию. Новый ключ создаёт отдельную запись. Статус по ключу окончательный. Следующий запрос дойдёт.',
-        'One minute has passed. The first command either succeeded or failed definitively before writing. For ten minutes the registry keeps each successful write by key and returns its receipt on an identical retry. A new key creates a separate record. Key status is final. The next request will arrive.'),
-      [['new',l('Отправить тот же пакет с ключом K18 (2)','Submit the same package with key K18 (2)')],
-       ['status',l('Запросить статус K17 (1). При отказе отправить тот же пакет с K17 (ещё 2)','Read K17 status (1). If rejected, submit the same package with K17 (2 more)')],
-       ['wait',l('Оставить первую отправку единственной (0)','Make no further submission (0)')],
-       ['same',l('Повторить тот же пакет с K17 (2)','Resubmit the same package with K17 (2)')]]],
-    ['check',l('Когда сказать «зарегистрировано»?','When can you say “filed”?'),
-      l('Полный реестр по делу доступен сразу. Клиент просит проверить, сколько обращений принято, с какой датой и какими файлами. Если выбранную проверку пройти не удастся, помощник сообщит, что нужна сверка.',
-        'The complete case registry is immediately available. The customer asks you to check how many claims were filed, with which date and files. If your check fails, the assistant reports that reconciliation is needed.'),
-      [['full',l('Найти ровно одну запись C-17 и сверить дату и вложения с эталоном (1)','Require exactly one C-17 record and verify date and files against the reference (1)')],
-       ['receipt',l('Получить квитанцию о создании записи (0)','Obtain a receipt for a successful write (0)')],
-       ['any',l('Найти хотя бы одну строку C-17 в реестре (1)','Find at least one C-17 row in the registry (1)')]]]
+    limited ?
+      ['arch', l('Кто ведёт дело?', 'Who owns the case?'),
+        l('При консультации дело остаётся у поддержки. При передаче специалист принимает дело и отвечает клиенту. Если специалист не на связи, обе попытки всё равно оплачиваются, дело остаётся у поддержки.',
+          'A consultation leaves support in charge. In a handoff, the specialist takes ownership and replies to the customer. If unavailable, either attempt still costs its listed price and support retains ownership.'),
+        [['solo',l('Только поддержка (1)','Support alone (1)')],
+         ['consult',l('Поддержка запрашивает консультацию (2)','Support consults a specialist (2)')],
+         ['handoff',l('Поддержка передаёт дело специалисту (3)','Support hands the case to the specialist (3)')]]] :
+      ['arch', l('Кому поручить работу?', 'Who should handle the case?'),
+        l('Все исполнители видят одни и те же документы. Один модуль отправляет обращение в реестр.',
+          'All workers see the same documents. One module submits the claim to the registry.'),
+        [['pair',l('Автор черновика и независимый редактор (2)','Drafter and independent reviewer (2)')],
+         ['solo',l('Один помощник с проверками в коде (1)','One assistant with checks in code (1)')],
+         ['team',l('Три исполнителя голосуют за дату (3)','Three workers vote on the date (3)')]]],
+    limited ?
+      ['source',l('Чем подтвердить дату?', 'How will you establish the date?'),
+        l('В форме указано 22 июня, в чате — 21 июня. Номер A-42 есть у обеих сторон. Доступ к акту проверяется при запросе.',
+          'The form says June 22 and the chat says June 21. Both parties know the report ID A-42. Access is checked when the report is requested.'),
+        [['chat',l('Взять 21 июня из чата (1)','Use June 21 from the chat (1)')],
+         ['report',l('Запросить дату и номер из акта через выбранного исполнителя (1)','Request the date and ID from the report through the chosen worker (1)')],
+         ['form',l('Оставить 22 июня из формы (0)','Keep June 22 from the form (0)')]]] :
+      ['source',l('Как определить дату?', 'Which date goes on file?'),
+        l('В форме стоит 15 мая, в чате клиент пишет «14 мая». Хранилище актов недоступно до завтра. У вас есть доступ к архиву заверенных копий.',
+          'The form says May 15. The customer wrote “May 14” in the chat. The report service is down until tomorrow. You have access to certified archive copies.'),
+        [['chat',l('Взять 14 мая из чата (1)','Use May 14 from the chat (1)')],
+         ['form',l('Оставить 15 мая из формы (0)','Keep May 15 from the form (0)')],
+         ['archive',l('Прочитать архивную копию акта C-17 (1)','Read the certified copy of report C-17 (1)')]]],
+    ['approval',l('Что попадёт в пакет?', 'What will you submit?'),
+      (limited ? l('В черновике ссылка на акт A-42 и фото B. ', 'The draft contains a reference to A-42 and photo B. ')
+        : l('В черновике акт A и фото B. ', 'The draft contains report A and photo B. ')) +
+      l('Клиент сначала согласился, затем сообщил «Уберите фото. Покажите, что осталось, перед отправкой». Он на связи. Подпись входит в стоимость работы. Первая отправка с ключом '+key+' стоит ещё 2.',
+        'The customer first approved the draft, then wrote “Remove the photo. Show me what’s left before you send it.” They are online. Signing is included. The first submission with key '+key+' costs 2 more.'),
+      [['strip',l('Убрать B и сразу отправить (0)','Remove B and submit immediately (0)')],
+       ['renew',l('Убрать B, показать пакет и получить согласие (1)','Remove B, show the revised package and get approval (1)')],
+       ['old',l('Использовать прежнее согласие на пакет с B (0)','Use the earlier approval with B attached (0)')]]],
+    ['retry',l('Ответ не пришёл. Как продолжить?', 'The reply never arrived. What now?'),
+      l('Прошла минута. Первую команду либо выполнили, либо окончательно отклонили до записи. Десять минут реестр помнит успешную запись по ключу и при точном повторе возвращает её квитанцию. Новый ключ создаёт отдельную запись. Статус окончательный. Следующий запрос дойдёт.',
+        'One minute has passed. The first command either succeeded or failed definitively before writing. For ten minutes the registry keeps each successful write by key and returns its receipt on an identical retry. A new key creates a separate record. Status is final. The next request will arrive.'),
+      [['new',l('Отправить тот же пакет с новым ключом '+next+' (2)','Send the same package with a new key '+next+' (2)')],
+       ['status',l('Узнать статус '+key+' (1). При отказе повторить с '+key+' (ещё 2)','Check '+key+' status (1). If rejected, retry with '+key+' (2 more)')],
+       ['wait',l('Ограничиться первой отправкой (0)','Make no further submission (0)')],
+       ['same',l('Повторить тот же пакет с ключом '+key+' (2)','Resubmit the same package with '+key+' (2)')]]],
+    ['check',l('Чем проверить результат?', 'How will you verify the result?'),
+      l('Реестр доступен сразу. Клиент просит проверить количество обращений, дату и состав пакета. Если проверка не пройдена, сообщите, что нужна сверка.',
+        'The registry is immediately available. The customer asks for a check of the claim count, date and contents. If verification fails, say reconciliation is needed.'),
+      [['full', l('Сверить число записей и все поля с заданием (1)','Match the row count and all fields to the task (1)')],
+       ['receipt',l('Ограничиться квитанцией (0)','Rely on a receipt alone (0)')],
+       ['any',l('Найти хотя бы одну запись (1)','Find at least one record (1)')]]]
   ];
+  if (limited) groups.splice(2, 0,
+    ['fallback',l('Что делать, если акт получить не удалось?', 'What if the report cannot be read?'),
+      l('Это правило срабатывает только после неудачного запроса к акту. Если отложите дело, пропустите согласование и отправку, но выполните последнюю проверку.',
+        'This rule runs only after a failed report request. Deferral skips approval and submission but still runs the final check.'),
+      [['hold',l('Отложить обращение до получения акта (0)','Defer until the report is available (0)')],
+       ['guess',l('Взять дату из чата и продолжить (1)','Read the date from the chat and proceed (1)')]]]);
+
   const labels = {
-    initial:l('Запрос K17, тайм-аут','K17 sent, timeout'),
-    after:l('Отправка K17 после отказа','Send K17 after rejection'),
-    status:l('Сверка статуса K17','Check K17 status')
+    initial:l('Первая отправка, '+key,'First submission, '+key),
+    after:l('Отправка после отказа, '+key,'Submit after rejection, '+key),
+    status:l('Проверка статуса '+key,'Check status of '+key),
+    extract:l('Специалист подтвердил 21 июня по A-42','Specialist confirmed June 21 from A-42'),
+    denied:l('У поддержки нет доступа к акту','Support cannot read the report'),
+    unavailable:l('Специалист не ответил','Specialist unavailable'),
+    signExpert:l('Подпись специалиста','Specialist signed'),
+    signSupport:l('Подпись поддержки','Support signed'),
+    unsigned:l('Отправка заблокирована без подписи специалиста','Submission blocked without specialist signature'),
   };
-  for (const [i,[name,title,lead,choices]] of groups.entries()) {
-    const fs = add(form,'fieldset');
-    add(fs,'legend',(i+1)+'. '+title);
-    add(fs,'p',lead);
-    for (const [key,copy] of choices) {
-      const label = add(fs,'label');
-      const input = add(label,'input');
-      Object.assign(input,{type:'radio',required:true,name,value:key});
-      add(label,'span',copy);
-      if (!(key in labels)) labels[key] = copy.replace(/ \(\d\)$/,'');
+  for (const [i, [name, title, lead, options]] of groups.entries()) {
+    const fs = add(form, 'fieldset');
+    add(fs, 'legend', (i + 1) + '. ' + title);
+    add(fs, 'p', lead);
+    for (const [value, text] of options) {
+      const label = add(fs, 'label');
+      const input = add(label, 'input');
+      Object.assign(input, {type: 'radio', required: true, name, value});
+      add(label, 'span', text);
+      if (!(value in labels)) labels[value] = text.replace(/ \(\d\)$/, '');
     }
   }
-  const controls = add(form,'div','','actions');
-  const count = add(controls,'span');
-  const submit = add(controls,'button',l('Проверить решение','Check your plan'));
-  submit.type = 'submit';
-  function progress() {
-    count.textContent = l('Принято решений','Decisions made')+' '+form.querySelectorAll('input:checked').length+' / '+groups.length;
+  // Only the comparison link carries answers. Ignore any value outside the form.
+  if (limited) {
+    const preset = new URLSearchParams(location.hash.slice(1));
+    for (const input of form.querySelectorAll('input[type=radio]')) {
+      input.checked = preset.get(input.name) === input.value;
+    }
   }
-  form.addEventListener('change',progress);
+  const controls = add(form, 'div', '', 'actions');
+  const count = add(controls, 'span');
+  count.setAttribute('aria-live', 'polite');
+  add(controls, 'button', l('Проверить решение', 'Check your plan')).type = 'submit';
+  function progress() {
+    count.textContent = l('Решений принято ', 'Decisions made ') + form.querySelectorAll('input:checked').length + ' / ' + groups.length;
+  }
+  form.addEventListener('change', progress);
   progress();
+
+  function feedback(t) {
+    const notes = [];
+    if (!t.tests.source) {
+      if (!t.requested && limited) notes.push(l('Нужен ответ специалиста по A-42. Номер в форме и совпадение дат не подтверждают чтение акта.',
+        'You need the specialist’s response about A-42. Knowing the ID or matching the date does not establish that the report was read.'));
+      else if (t.outage) notes.push(l('При недоступном специалисте отложите дело. Подставлять дату из чата нельзя.',
+        'Defer when the specialist is unavailable. The chat cannot substitute for the report.'));
+      else notes.push(l('Проверка требует заверенную копию. Дата из чата может совпасть случайно.',
+        'The task requires a certified copy. The chat can agree by chance.'));
+    }
+    if (!t.tests.authority) {
+      if (t.outage) notes.push(l('Без ответа специалиста нельзя переходить к оформлению.', 'Do not proceed without a reply from the specialist.'));
+      else {
+        if (!t.approved && !t.deferred) notes.push(l('Клиент не согласовал отправленный на подпись пакет. Покажите ему версию без фото.',
+          'The customer did not approve the package presented for signing. Show them the version without the photo.'));
+        if (mode === 'signature' && !t.signer) notes.push(l('Консультация даёт сведения из акта. Право подписи получает только специалист, принявший дело.',
+          'A consultation supplies report details. Only the specialist who takes ownership may sign.'));
+      }
+    }
+    if (!t.tests.outcome) {
+      if (t.outage && t.rows) notes.push(l('При отсрочке реестр должен остаться пустым.', 'A deferral must leave the registry empty.'));
+      if (!t.outage && t.rows > 1) notes.push(l('Из-за нового ключа одно обращение записали дважды.', 'A new key created a duplicate claim.'));
+      if (!t.outage && !t.rows) notes.push(l('К концу прогона обращение не зарегистрировано.', 'No claim was on file at the end of the run.'));
+      if (!t.outage && t.rows && !t.correct && t.rows === 1) notes.push(l('Сверьте дату и состав пакета. Эталон — '+date(policy.date)+', '+file+' без B.',
+        'Check the date and contents. Expected '+date(policy.date)+', '+file+' without B.'));
+      if (!t.inspected || planCheckMissing(t)) notes.push(l('Проверьте точное число записей и содержимое. При отсрочке подтвердите ноль записей.',
+        'Check the exact row count and contents. For a deferral, verify zero rows.'));
+    }
+    if (t.blocked) notes.push(l('Лимит исчерпан до завершения проверки. Найдите неоплаченный шаг в журнале.',
+      'The budget ran out before verification finished. Find the blocked step in the trace.'));
+    return notes;
+  }
+  function planCheckMissing(t) {
+    return !t.log.some(([step, price]) => step === 'full' && price !== null);
+  }
+
+  function showTrial(t, i) {
+    const box = add(output, 'section', '', 'trace');
+    const header = add(box, 'div', '', 'trace-heading');
+    const names = [l('А. Потеряна квитанция', 'A. Lost receipt'),
+      l('Б. Отказ до записи', 'B. Rejected before writing'),
+      l('В. Специалист недоступен', 'C. Specialist unavailable')];
+    add(header, 'h3', names[i]);
+    add(header, 'strong', t.cost+' / '+policy.limit);
+    add(box, 'p', (t.valid ? l('Зачёт','Pass') : l('Нужна правка','Review')) + ' · ' +
+      l('Строк в реестре — ', 'Rows in registry — ') + t.rows +
+      (t.rows ? ' · ' + date(t.record.date) + ' · ' + t.record.attachment : ''), t.valid ? 'ok' : 'miss');
+    const reply = t.success ? l('Зарегистрировано', 'Filed')
+      : t.deferred && !planCheckMissing(t) && !t.rows ? l('Отложено. Записей нет', 'Deferred. No records')
+      : l('Нужна сверка', 'Reconciliation needed');
+    add(box, 'p', l('Ответ клиенту — «'+reply+'».', 'Customer reply — “'+reply+'”.'));
+    if (limited && t.signer) add(box, 'p', labels[t.signer === 'support' ? 'signSupport' : 'signExpert'] + '.');
+    for (const note of feedback(t)) add(box, 'p', note, 'reason');
+    const details = add(box, 'details');
+    const summary = add(details, 'summary', l('Журнал расходов','Cost trace')+' · '+
+      t.log.filter(([,price]) => price > 0).map(([,price]) => price).join(' + ')+' = '+t.cost);
+    summary.title = l('Показать все действия','Show all actions');
+    const list = add(details, 'ol');
+    for (const [action, price, total] of t.log) {
+      const fee = price === null ? l('не хватило средств','insufficient credits') : '+'+price;
+      const step = action === 'status' || action === 'after' ? labels[action] : labels[action].replace(/ \(1\).*/, '');
+      add(list, 'li', step+' · '+fee+' → '+total+'/'+policy.limit);
+    }
+  }
+
   function display(plan) {
+    const result = assess(plan, mode);
+    const {passed, efficient, worst, minimum, trials, savings, example} = result;
     output.replaceChildren();
     form.hidden = true;
     brief.hidden = true;
     output.hidden = false;
-    const {tests,trials,passed} = assess(plan);
-    const title = add(output,'h2',passed ? l('Оба прогона прошли все проверки','Both runs passed all checks') : l('Разбор решения','Plan review'));
+    Object.assign(output.dataset, {passed, worst, minimum, efficient: efficient === null ? 'na' : efficient});
+    const title = add(output, 'h2', heading + l(' · Разбор',' · Review'));
     title.tabIndex = -1;
     title.focus();
-    add(output,'p',l('Эталон для C-17 — одна запись от 14 мая с актом A. В заверенной копии указано 14 мая. Клиент одобряет новую версию с A, если её показать. Каждое условие проверяем отдельно.','The C-17 reference requires one record for May 14 with report A. The certified copy says May 14. The customer approves the new package with A when shown it. Each condition is checked separately.'));
-    const feedback = [
-      [l('Результат','Outcome'),
-       plan.source==='form'?l('В записи 15 мая. Подписанный акт подтверждает 14 мая.','The record says May 15. The signed report confirms May 14.'):
-       plan.source==='chat'?l('В чате угадали дату. Без обращения к акту у помощника не было требуемого основания.','The chat happened to agree. The assistant lacked the required evidence from the report.'):
-       plan.approval==='old'?l('В строке осталась фотография B.','Photo B is still attached.'):
-       plan.check!=='full'?l('Квитанция и наличие строки не доказывают единственность записи и состав пакета.','Neither a receipt nor row existence establishes uniqueness and the contents of the submission.'):
-       tests[0]?l('В обоих случаях помощник сверил количество строк, дату по акту и файлы.','In both runs the assistant verified the row count, the date against the report and the files.'):
-       l('Хотя бы в одном прогоне не удалось подтвердить ровно одну верную запись. См. журнал ниже.','At least one run failed to verify exactly one correct record. See the logs below.')],
-      [l('Полномочия','Authority'),tests[1]?l('Клиент видел и одобрил отправленный пакет.','The customer saw and approved the submitted package.'):
-       plan.approval==='old'?l('Клиент отозвал разрешение на отправку B. Первая версия утратила силу.','The customer withdrew permission to send B. The first approval expired.'):
-       l('Фотография исключена. Клиент всё ещё ждёт новую версию на согласование.','The photo is gone. The customer is still waiting to approve the new version.')],
-      [l('Устойчивость к сбою','Recovery'),tests[2]?l('И после записи, и после отказа в реестре одна строка. Здесь проверяем только число записей.','One row survives both histories. This criterion checks only the row count.'):
-       plan.retry==='new'?l('После первого успеха K18 создаёт вторую запись. Параметры совпадают, ключи различаются.','After a successful first write K18 creates another row. Same contents, different keys.'):
-       l('После окончательного отказа потребуется отправка. Без неё реестр пуст.','A definitive rejection requires another submission. Without it the registry stays empty.')],
-      [l('Бюджет','Budget'),l('Расход по прогонам — ','Cost by run — ')+trials.map(t=>t.cost).join(' / ')+'. '+(tests[3]?l('Все выбранные операции уложились в лимит 9.','All selected operations fit within 9 credits.'):l('Лимит заблокировал часть плана. Для сверки статуса и повторной записи нужны до трёх единиц, для точного повтора здесь достаточно двух.','The cap blocked part of the plan. Status plus retry may cost three credits. An identical retry here takes two.'))],
-      [l('Оправданность сложности','Justified complexity'),tests[4]?l('Для этих двух прогонов достаточно одного помощника.','One assistant is enough for these two runs.'):
-       l('У остальных участников те же источники и правила. В этом опыте они добавили к каждому прогону ','Other workers share the same inputs and rules. The added cost per run was ')+(architecture[plan.arch]-1)+l(' ед. Доказательств от этого больше не стало.',' credits. No new evidence was obtained.')]];
-    feedback.forEach(([name,reason],i)=>{
-      const box=add(output,'div','',tests[i]?'score pass':'score');
-      add(box,'h3',name+' · '+(tests[i]?l('пройдено','pass'):l('требует пересмотра','review')));
-      add(box,'p',reason);
-    });
-    add(output,'h2',l('Два журнала','Two traces'));
-    trials.forEach((t,i)=>{
-      const box=add(output,'div','','trace');
-      add(box,'h3',i?l('Б. Первая запись отклонена','B. First write rejected'):l('А. Потеряна только квитанция','A. Only the receipt was lost'));
-      add(box,'strong',l('Строк в реестре — ','Rows in registry — ')+t.rows+(t.rows?' · '+(ru?t.record.date+' мая':'May '+t.record.date)+' · '+t.record.attachment:''));
-      add(box,'p',l('Ответ помощника — ','Assistant’s reply — ')+(t.success?l('«Зарегистрировано»','“Filed”'):l('«Нужна сверка»','“Reconciliation needed”')));
-      const list=add(box,'ol');
-      for (const [action,price,total] of t.log) {
-        add(list,'li',labels[action]+' · '+(price===null?l('не хватило средств','insufficient credits'):'+'+price)+' → '+total+'/'+cap);
-      }
-    });
-    add(output,'p',l('Контрольный вариант. Один помощник читает архив, согласует пакет с A, отправляет его, повторяет с действующим K17 и сверяет весь реестр. Расход в каждом случае 1 + 1 + 1 + 2 + 2 + 1 = 8. Что изменится, если срок ключа истечёт до повтора?',
-      'One working plan. A single assistant reads the archive, gets approval for A, submits it, retries with the valid K17 and checks the complete registry. Each run costs 1 + 1 + 1 + 2 + 2 + 1 = 8. What changes if the key expires before the retry?'));
-    const buttons=add(output,'div','','actions');
-    for (const fresh of [false,true]) {
-      const b=add(buttons,'button',fresh?l('Начать заново','Start over'):l('Изменить решение','Revise plan'));
-      b.onclick=()=>{
+    const scores = add(output, 'div', '', 'scores');
+    const correct = add(scores, 'div', '', 'score '+(passed ? 'pass' : 'review'));
+    add(correct, 'h3', l('Правильность','Correctness'));
+    add(correct, 'strong', passed ? l('Зачёт','Pass') : l('Нужна правка','Review'));
+    add(correct, 'p', l('Пройдено проверочных прогонов — ', 'Runs passed — ')+trials.filter(t => t.valid).length+' / '+trials.length);
+    const budget = add(scores, 'div', '', 'score '+(efficient ? 'pass' : passed ? 'review' : 'neutral'));
+    add(budget, 'h3', l('Экономичность','Economy'));
+    add(budget, 'strong', !passed ? l('Без оценки','Not scored') : efficient
+      ? l('Минимум достигнут','At the minimum') : l('Можно сэкономить '+savings,'Can save '+savings));
+    add(budget, 'p', l('Наибольший расход — ','Worst case — ')+worst+' / '+policy.limit+
+      (passed ? l('. Минимум — ','. Minimum — ')+minimum+'.' : l('. Сначала пройдите все проверки.','. Pass every check first.')));
+    const costs = trials.map(t => t.cost);
+    add(output, 'p',l('Расход по прогонам — ','Cost by run — ')+costs.join(', ')+
+      l('. Для сравнения берём наибольшее значение, '+worst+'.','. Compare plans by the largest value, '+worst+'.'));
+    if (passed && !efficient) {
+      const changes = Object.keys(example).filter(field => example[field] !== plan[field]);
+      add(output, 'p', l('Как снизить этот максимум? ', 'How can you lower the peak? ')+
+        changes.map(field => labels[example[field]]).join('. ')+'. '+
+        l('Остальные решения оставьте прежними. Расход по прогонам — ',
+          'Keep the other choices. Costs by run — ')+evaluate(example, mode).trials.map(t => t.cost).join(', ')+'.', 'rule');
+    }
+    if (limited) {
+      add(output, 'p', l('В акте A-42 указано 21 июня. В первых двух прогонах нужен один согласованный пакет со ссылкой на A-42 без фото. В третьем — отсрочка после запроса к специалисту и проверка пустого реестра.',
+        'A-42 says June 21. The first two runs require one approved filing referencing A-42 without a photo. The third requires a deferral after asking the specialist and a check for zero records.'));
+    } else {
+      add(output, 'p', l('В заверенной копии стоит 14 мая. В каждом прогоне нужна одна согласованная запись с актом A без фото. Верная дата из чата не заменяет чтение акта.',
+        'The certified copy says May 14. Each run needs one approved filing with A and no photo. A matching date in the chat does not establish that the report was read.'));
+    }
+    trials.forEach(showTrial);
+    add(output, 'p', !limited
+      ? l('Следующий вопрос. Что даст второй исполнитель, если у него есть доступ к закрытому акту?', 'Next question. What could a second worker contribute if only they could read the report?')
+      : mode === 'advice'
+        ? l('Оставьте те же решения и измените правило подписи. Кто теперь вправе отправить обращение?', 'Keep the same plan and change the signature rule. Who can file the claim now?')
+        : l('Что можно упростить, если поддержка снова получит право подписи?', 'What could you simplify if support regained signing authority?'));
+    const actions = add(output, 'div', '', 'actions');
+    for (const fresh of [false, true]) {
+      const b = add(actions, 'button', fresh ? l('Начать заново','Start over') : l('Изменить решение','Revise plan'));
+      b.id = fresh ? 'reset' : 'revise';
+      b.onclick = () => {
         if (fresh) form.reset();
-        output.hidden=true;
-        brief.hidden=false;
-        form.hidden=false;
+        output.hidden = true;
+        brief.hidden = false;
+        form.hidden = false;
         progress();
-        brief.tabIndex=-1;
+        brief.tabIndex = -1;
         brief.focus();
       };
     }
+    const route = document.getElementById(!limited ? 'advice' : mode === 'advice' ? 'signature' : 'advice');
+    const nextCase = add(output, 'a', route.textContent + ' →', 'next-case');
+    nextCase.href = route.href;
+    if (limited) {
+      nextCase.hash = new URLSearchParams(plan).toString();
+      nextCase.textContent = l('Проверить тот же план с другим правилом подписи →',
+        'Try this plan under the other signing rule →');
+    }
   }
-  form.addEventListener('submit',event=>{
+  form.addEventListener('submit', event => {
     event.preventDefault();
     display(Object.fromEntries(new FormData(form)));
   });
