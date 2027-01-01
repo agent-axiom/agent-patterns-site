@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1851,6 +1853,8 @@
 <p><a href="playground.html?case=T2&amp;control=duplicate-qty&amp;budget=6">Send two <code>qty</code> fields in one reply</a>, first 4, then 9. By default, <code>json.loads</code> keeps 9. The example uses <code>object_pairs_hook</code> to detect repeated keys before one value overwrites the other. The cascade rejects the reply (<code>duplicate</code>). With a budget of 6, the expensive model returns 4. With 5, the warehouse gets no command.</p>
 <h2 id="_6">Run the experiment</h2>
 <p>Choose a request in the simulator to inspect it. The summary at the top covers the entire selected set. Use <code>--case</code> to check a single request in the terminal. The archive contains the messages, model instructions, raw responses, references, selected check, and code. Replay requires Python 3 and the unpacked archive. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T3<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -1860,6 +1864,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>The first command repeats rule selection on D1–D5. The second applies the saved rule to all six test requests. In the third report, find <code>calls</code>, <code>cost</code>, and <code>status</code> for each strategy. Use them to tell whether T3 produced a usable command and how much it spent.</p>
 <p>What if you paid for both attempts and the expensive model still returned the stale count of 9 packs? Try it from the example folder. Change the second model's reply in memory and make the first model use a string quantity to trigger escalation.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">read</span>
 
 <span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"records.json"</span><span class="p">)</span>
@@ -1872,8 +1878,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>The output is <code>wrong 6 None</code>. This request costs 6 units. The run has no correct result, so cost per correct result is undefined.</p>
 <p>With Codex CLI configured and model access available, you can record a new independent run. These commands send the requests to the models and save new replies separately. The historical run remains available for comparison.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Codex CLI requests new replies from both models.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Check the replies you just saved.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
 <h2 id="consistency">All fields present. Ready to send?</h2>
 <p>Go back to T2. Put the expensive model’s reply aside for a moment. What evidence in the message itself would let you reject <code>Z-2402 set 9</code>?</p>
@@ -1900,6 +1911,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p>Why pay for another parse if the form already gives us all three fields? For a stable form, I’d construct the command directly in code. We keep the model in the loop here to measure the cost of one correction. In practice you often have only part of the evidence. A support ticket might identify the order while the action and quantity appear in free text. Then you can cross-check just the order number.</p>
 <h3 id="consistency-cost">What does one correction cost?</h3>
 <p>The first <a href="consistency.py">run</a> uses the original replies. The next two change the compact model’s <code>qty</code> in T2 from 4 to 9 in memory. What will reach the warehouse at each limit?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>original
 python3<span class="w"> </span>consistency.py
 python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
@@ -1950,6 +1963,8 @@ python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<sp
 </details>
 <h3 id="consistency-limits">What if the check can’t resolve the error?</h3>
 <p>In the first run below, both models return the old quantity of 9 in T2. The second run restores the original T2 and changes only the compact model’s <code>qty</code> in T5. The warehouse wrote, “We can confirm 16. We’re still checking on 19.” The customer asked for the confirmed quantity. The model picked 19. In which run will the wrong command reach the employee under the consistency check?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>both-stale
 python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>unconfirmed
 </code></pre></div>
@@ -1965,12 +1980,16 @@ python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<
 <p>Both recorded answers were 12. Substitute 6 only in the expensive reply to T3. In T1, a request to add 3 packs of seals, substitute <code>add 30</code> in the compact reply. Here the missing 30 gives escalation a chance to fix the error.</p>
 <h3 id="escalation-pairs">Two escalations, one error</h3>
 <p>Each <a href="escalation.py">run</a> starts with the original T1–T6 and 6 units per request. Changes stay in memory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>original
 python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>one-box
 python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>extra-zero
 </code></pre></div>
 <p>In the first run, the second call confirms the correct command for T3 (<code>confirmed</code>). In the second run it spoils that command (<code>spoiled</code>). In the third, the cascade fixes T1 (<code>fixed</code>) and confirms T3. Each second call costs the same, whatever the outcome.</p>
 <p>Now combine both substitutions. Write down which order the compact model will get wrong and which one the cascade will get wrong. How many more correct commands will the two paid escalations buy? What will each strategy spend per correct parse?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed
 </code></pre></div>
 <details>
@@ -2016,6 +2035,8 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
 <p>In <code>extra-zero</code>, one escalation fixed an error and the other confirmed the answer. We gained one correct parse for 10 extra units. In <code>mixed</code>, the fraction of escalations that fixed an error stayed the same, one out of two. But the second call on T3 erased the gain. The cost per additional correct parse is now undefined.</p>
 <p>You already have the first reply in <a href="../outcome-verification/#consensus">Chapter 17’s O3 exercise</a>. How many more model calls and dispatch note reads do you need for a retry, a majority vote and an independent calculation?</p>
 <p>Can the total number of correct commands fall even with a <code>paid_net</code> of zero? Keep both substitutions and lower the budget per request to 5.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <details>
@@ -2032,6 +2053,8 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
     <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"wait"</span> <span class="k">if</span> <span class="n">held</span> <span class="k">else</span> <span class="s2">"stop"</span><span class="p">)</span>
 </code></pre></div>
 <p><a href="timeout.html">Choose the conditions in your browser</a> or run <a href="timeout.py">timeout.py</a> from the <a href="experiment.zip">archive</a>. The timeout is simulated. In this exercise a retry always costs 5 and by default returns the recorded answer. Predict the command and the maximum cost.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>pending<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>charged<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>free<span class="w"> </span>--lang<span class="w"> </span>en
@@ -2042,6 +2065,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>Once the bill arrives, move 5 from the reserve to spending (<code>charged</code>) or release the reserve if the call is confirmed free (<code>free</code>). In the first case the automatic policy spent 11 across all calls and the guarded policy stopped at 6. In the second, both return a command for 6 units.</p>
 </details>
 <p>Check the boundary with <code>charged</code>. A budget of 10 leaves 4 for the retry. A budget of 11 leaves exactly 5. Try the latter with another timeout.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">11</span><span class="w"> </span>--retry<span class="w"> </span>timeout<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
 <p>Both policies spent 11 without producing a command. If a client library retries on its own, count those attempts against the same budget or disable its retries. Otherwise the application may see one call and pay for two.</p>
@@ -2051,6 +2076,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>We scripted <a href="mix.json">both models’ replies</a> for this exercise. The compact model’s quantity comes first in each pair. In every box variant the compact reply gives a quantity missing from the message. That is why every hard request here triggers a check failure. Elsewhere a hard request might pass.</p>
 <p>In the second batch K3 asks for four boxes of five packs. The first reply is <code>add 20</code> and the second is <code>add 5</code>. Which policy gets credit for a correct command? With a limit of 6 per request, how many second calls can we buy while keeping the batch below 30 units?</p>
 <p><a href="mix.html">Build your own batch</a> or run <a href="mix.py">the example</a> from the <a href="experiment.zip">chapter archive</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> The exercise supplies both the replies and the prices.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
 <details>
@@ -2120,6 +2147,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>Four escalations cost 6 + 4 × 5 = 26 including the first calls. The fifth brings the total to 31. In the second batch the expensive model fixes K1 and K4 but changes 20 packs to 5 in K3. The cascade gets one more command right than the compact model. Calling the expensive model directly gets the same five right for one unit less.</p>
 </details>
 <p>Lower the limit to 5 units per request. Compare the cascade with calling the expensive model directly. How many requests in each batch will go without a command under each policy? Write down your prediction, then check it.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <details>
@@ -2127,6 +2156,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>The cascade spends 6 in both batches. It returns five correct commands and withholds one in the first batch. It returns one correct command and withholds five in the second. Cost per correct parse goes from 1.20 to 6.00. In the second batch the expensive model also costs 6.00 per correct parse. It makes one error and withholds nothing. What if all requests use boxes (<code>111111</code>)? The cascade spends 6 but returns no commands. Cost per correct parse is undefined.</p>
 </details>
 <p>Restore the limit of 6 per request. The warehouse accepts a batch only if all six commands are correct. Which policy meets that requirement at the lowest cost when only K1 uses boxes? What if only K3 does? Write down both answers. Select “Only K3” in the <a href="mix.html">interactive example</a> or compare these runs.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
@@ -2158,10 +2189,10 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </tbody>
 </table>
 <p>The cascade wins on cost in the first batch. The second call corrects 18 packs to 12 on K1. In the second batch only the compact model gets all six right. It correctly calculates 4 × 5 = 20 on K3, but 20 never appears in the request. The <code>grounded</code> check triggers a call to the expensive model, which replaces 20 with 5 (<code>K3=spoiled</code>).</p>
-<p>The share of hard requests and the cascade’s total spend stay the same. Its cost per correct parse rises from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>. Check the comparison with <code>python3 test_queue_composition.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> The share of hard requests and the cascade’s total spend stay the same. Its cost per correct parse rises from 11 / 6 ≈ 1.83 to <strong>11 / 5 = 2.20</strong>. Check the comparison with <code>python3 test_queue_composition.py</code>.</p>
 </details>
 <p>Run the command again with the same mask, <code>001000</code>. Change only <code>--budget 6</code> to <code>--budget 5</code>. The first call leaves 4 units. The second costs 5, so the cascade withholds the command for K3 (<code>K3=budget_fallback</code>). It still gets five commands right, and the batch now costs 6. The cost per correct parse is <strong>6 / 5 = 1.20</strong>. The warehouse receives five correct commands and no incorrect ones. One request still needs manual review.</p>
-<p>Run <code>python3 test_mix.py</code> from the chapter archive to check both cases.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run <code>python3 test_mix.py</code> from the chapter archive to check both cases.</p>
 <h2 id="queue-budget">Two escalations for five requests</h2>
 <p>Now we have 15 units <strong>for the whole queue</strong>. Five first calls cost 5. All drafts passed the required checks. We can afford two more calls at 5 each. Pick by arrival (<code>fifo</code>), expected gain in correct commands (<code>gain</code>), loss per error (<code>loss</code>) or expected loss reduction (<code>weighted</code>).</p>
 <h3 id="queue-choice">Pick two requests before seeing the answers</h3>
@@ -2216,6 +2247,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </table>
 <p><strong>Track spending in units and loss in points.</strong> An employee can catch a Q3 error while packing. A Q5 error means recalling a truck. A correct command costs zero points. For Q1 we expect (4 − 3) / 10 = 0.1 extra correct commands per retry, saving 0.1 × 12 = 1.2 points.</p>
 <p>Pick two requests for accuracy and two to minimize loss. With <code>--plan</code> the <a href="queue_budget.py">program</a> never opens this shift’s replies.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--plan
 </code></pre></div>
 <details>
@@ -2234,6 +2267,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </code></pre></div>
 <p>When calls have equal prices and choosing one request leaves the others’ scores unchanged, take the highest positive scores. Swapping a selected request for one with a lower score would cost just as much and reduce the expected benefit. Ties go to the earlier arrival. If the budget exceeds the number of useful calls, we can leave some units unspent.</p>
 <p>Now run the example without <code>--plan</code>. The program locks in the choices for every strategy before opening the <a href="queue_outcomes.json">responses and references</a>. Selected requests get the expensive model’s answer. All others keep the first reply. The <code>compact</code> row shows what we would have received without any second reads.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py
 </code></pre></div>
 <details>
@@ -2292,6 +2327,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </details>
 <h3 id="queue-boundary">When should the choice change?</h3>
 <p>The warehouse can now check Q5 before the truck leaves. A mistake costs only 3 points. Which request takes its place? In a separate run, restore the original penalties and cut the overall budget from 15 to 14. Which request gets the single remaining second read under <code>weighted</code>?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">14</span>
 </code></pre></div>
@@ -2328,6 +2365,8 @@ python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<s
 <h3 id="stream-orders">Same start, different cost of waiting</h3>
 <p>In the first shift, Q3 and Q4 are followed by Q5, Q2 and Q1. In the second, swap the third and fifth messages. Keep both models’ replies, the penalties and the budget unchanged. The expected savings are 4 points for Q5, 0.9 for Q2 and 1.2 for Q1. Which request gets the last call in each shift?</p>
 <p>In <a href="stream_budget.py">stream_budget.py</a>, <code>--order</code> sets arrival order. Read <code>left</code> for the remaining calls after each decision.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34521</span>
 python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span>
 </code></pre></div>
@@ -2379,6 +2418,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<s
 </details>
 <h3 id="stream-release">What if we hold the reserve until the last message?</h3>
 <p>Replay the second shift with <code>--release-at 5</code>. Then go back to the first shift and suppose the warehouse has time to check Q5 before the truck leaves. As in the previous exercise, a mistake on Q5 now costs 3 points. Before running the commands, decide whether Q1 will get a second read.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span><span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span>
 python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span><span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
@@ -2388,6 +2429,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 <p>In the second run Q5’s score falls to 0.4 × 3 = 1.2 points. The last message, Q1, gets the reserve. The second model spoils a correct command by asking the employee to remove one box instead of two. Errors on Q4 and Q5 cost 3 points each and Q1 adds another 12. That’s 18 points of loss against 3 for immediate spending at the same reduced penalty for Q5.</p>
 </details>
 <p>It’s easy to pick two sequences by hand that favor one policy. Restore the original penalty for Q5 and release the reserve on the fourth message. The following command compares the policies’ losses for all 120 permutations of the five requests.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--all-orders
 </code></pre></div>
 <p>The reserve reduced losses in 72 sequences, tied in 24 and increased losses in 24. Try to account for the ties. When Q5 arrives second, both policies give it the last call. The other four requests can occupy the remaining positions in 24 ways. That accounts for every tie in this exercise.</p>
@@ -2398,6 +2441,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 <h3 id="shift-rule">Choose a rule first</h3>
 <p>All drafts passed the checks. You see counts from ten similar requests and the cost of a mistake. Messages, replies and references appear after the shift. The data are synthetic.</p>
 <p>Write down your rule before starting the <a href="exercise.py">exercise</a>. Escalate on any positive score, reserve the last call, or pick your own threshold and decide when to lower it.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 </code></pre></div>
 <p>Choose which policy will suggest actions. Enter <code>1</code> for immediate spending or <code>2</code> for a reserve. To follow your own rule, choose either and enter your decisions manually.</p>
@@ -2452,6 +2497,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 </details>
 <h3 id="shift-replay">Change one decision</h3>
 <p>Replay your choices with <code>--picks</code>. Predict spend, correct commands and loss if you move the retry from S2 to S4.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span class="w"> </span><span class="m">11000</span>
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span class="w"> </span><span class="m">10010</span>
 </code></pre></div>

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1947,6 +1949,8 @@
 <p>Both methods start with the general decision M02. In the summary it takes 37 characters. In excerpt selection the original message takes 156. The summary then considers the latest item-specific instructions from newest to oldest. Excerpt selection orders messages by the number of matching words, starting with the later message in a tie. Every entry must fit in full, including a preceding newline. If an entry is too long, the program tries the next one. If even the general decision does not fit, the context is empty. The reader receives selected entries in chronological order.</p>
 <p>The original E07 is 107 characters long. Will it fit immediately after M02 under a 256-character limit? Predict which cable each method will choose. Then raise the limit to 264. In addition to the cable decision, check which messages the assistant cites for the lamp and stand. <a href="playground.html?case=C2&amp;chars=256">Try 256 characters</a> · <a href="playground.html?case=C2&amp;chars=264">Try 264 characters</a></p>
 <p>You can reproduce the same experiment from the extracted <a href="experiment.zip">example archive</a> with two commands.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> You can inspect the replies in readers.json separately. This command does not read them.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--chars<span class="w"> </span><span class="m">256</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--chars<span class="w"> </span><span class="m">264</span>
 </code></pre></div>
@@ -2007,6 +2011,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </blockquote>
 <p>Give both methods 256 characters, then 264, with rechecking off. Both editions count the original Russian text. After M02 the selector tries E07 with three matching words. The most recent one-word match, R12, comes next. It needs 118 characters plus a newline. M22 needs 89 plus a newline.</p>
 <p><strong>Which cable ships, and which message will the assistant cite?</strong> Write down all four action and source pairs. Then <a href="playground.html?case=C4&amp;chars=256">compare both limits</a> or run <a href="c4.py">c4.py</a> from the <a href="experiment.zip">chapter archive</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
 <details>
@@ -2064,6 +2070,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <h3 id="c4-position">C4. What if the customer changed their mind earlier?</h3>
 <p>Keep both methods at <strong>383 characters</strong>. Move R12 from position 32 to position 17, immediately after E07. No other instruction changes the cable choice. For each method, predict which cable will ship and which message the assistant will cite.</p>
 <p><a href="playground.html?case=C4&amp;chars=383&amp;r12=32">Compare both positions of R12</a> or run this command in the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--positions
 </code></pre></div>
 <details>
@@ -2146,7 +2154,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </tbody>
 </table>
 <p>In C3, E07 is the last item-specific instruction. In C2, M18 and M22 push it out even with two slots. With three slots the summary gets every item right in 99 characters.</p>
-<p>Compare C1–C3 with the same character limit for both methods. Run <code>python3 experiment.py --chars 256</code>, then change <code>256</code> to <code>264</code>. At <a href="playground.html?case=C1&amp;chars=256">256 characters</a>, the summary retains E07 in all three cases, but the selected excerpts omit it. At <a href="playground.html?case=C1&amp;chars=264">264</a>, both methods keep the original cable and cite E07 wherever the exception appears.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Compare C1–C3 with the same character limit for both methods. Run <code>python3 experiment.py --chars 256</code>, then change <code>256</code> to <code>264</code>. At <a href="playground.html?case=C1&amp;chars=256">256 characters</a>, the summary retains E07 in all three cases, but the selected excerpts omit it. At <a href="playground.html?case=C1&amp;chars=264">264</a>, both methods keep the original cable and cite E07 wherever the exception appears.</p>
 <p>In C4 <a href="playground.html?case=C4&amp;slots=2">a second slot</a> brings R12 back alongside E07. Here position affects <strong>selection before reading</strong>. In <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle</a>, Nelson Liu and coauthors moved an excerpt within the supplied context. Our program cannot tell us where a model might miss an instruction.</p>
 <h2 id="_4">What does it cost to recheck one item?</h2>
 <p>Return to C2, leave one slot, and select К-42 in <strong>Recheck item</strong>. The program finds every customer message with that item ID and gives the reader its full text. One of the two, M12, asks for the equipment room number in the packing list. It counts as a read even though it contains no replacement decision. The other message, E07, restores the missing exception to the summary. The context grows from <strong>54 to 277 characters</strong>, and the cable decision is corrected.</p>
@@ -2157,6 +2165,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>After listing three replacements, the summary-based answer said, «Оставить без замены клиент ничего не просил» (“The customer did not ask to keep anything without replacement”). The two lines showed only that neither of those lines contained such a request. The claim about the full conversation was false. Use the <code>--prompt</code> command to repeat the example with your own model. The tables above come from a programmatic reader. These three answers were recorded once each to examine what they said. <a href="readers.json">Verbatim model answers and commands for their original inputs</a></p>
 <h2 id="_6">Runnable example</h2>
 <p>Download and extract the <a href="experiment.zip">Python example</a>. Run the commands from the archive directory. They need no network access or API keys. Python 3.12 and the standard library are enough.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> The --prompt option prints the prompt without sending it.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--slots<span class="w"> </span><span class="m">1</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--slots<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C4<span class="w"> </span>--check<span class="w"> </span>К-42
@@ -2165,6 +2175,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
 </code></pre></div>
 <p>Use <code>--history</code> for the conversation and <code>--prompt</code> for the model input in <code>summary</code>, <code>full</code> or <code>select</code> mode. Add <code>--json</code> to a comparison to inspect decisions and sources.</p>
 <p>For this order we can select summary entries by something more meaningful than recency. The picker needs items whose latest instruction differs from the general rule. Extract those from the already parsed history. Run this snippet in Python from the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">history_for</span><span class="p">,</span> <span class="n">latest</span>
@@ -2184,6 +2196,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
 <p>The picker printed the sheet after the 31 messages in C2. The summary contains all three decisions and the general rule. The cable line reads “Keep per E07.” A minute later R12 arrives, turning C2 into C4. How do we correct a sheet prepared from the saved summary?</p>
 <h3 id="one-order-two-dispatch-sheets">One order, two dispatch sheets</h3>
 <p>In <a href="refresh_summary.py">refresh_summary.py</a>, 31 marks the point where we saved the summary. Check both sheets against the order after message 32.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span>
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2229,6 +2243,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
     <span class="k">return</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
 </code></pre></div>
 <p><code>compact</code> gets four saved lines and R12 in conversation order. <a href="playground.html?case=C4&amp;slots=3">Compare with a full rebuild</a>. Now save C2 after 30 messages. How will <a href="playground.html#C2-M30">M30</a>, a request to list item IDs, affect <code>context</code> and <code>through</code>?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
 </code></pre></div>
 <details>
@@ -2237,6 +2253,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 </details>
 <h3 id="does-a-newer-summary-always-get-more-actions-right">Does a newer summary always get more actions right?</h3>
 <p>Save C4 just before and just after E07. Which summary predicts the final sheet more accurately? Check the citations too.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">15</span>
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">16</span>
 </code></pre></div>
@@ -2293,6 +2311,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 <li><code>version</code> saves the IDs and versions of all processed messages in conversation order. If this list changes within the part already read, the assistant rebuilds the summary.</li>
 </ul>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="message_versions.py">example</a> from that directory. In the first run, compare the action and source for К-42. In the second, find <code>edit</code> and check which wording of E07 each method kept in <code>context</code>. The JSON uses the original Russian text for both editions.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6
 python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--json
 </code></pre></div>
@@ -2344,6 +2364,8 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <h3 id="is-checking-the-four-citations-enough">Is checking the four citations enough?</h3>
 <p>In <strong>C7</strong> the customer corrected only the explanation in E07. The first sentence stayed the same. In <strong>C8</strong> the customer opened <a href="playground.html#C2-M24">M24 about parking</a> and added “Replace К-42. We approved a different cable.” Each experiment starts with the original C2.</p>
 <p>Predict which edit changes the action and which changes only the cited revision. Now suppose the assistant saves work by fetching versions only for M02, E07, M18, and M22. Which edit would it miss?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py
 python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C7<span class="w"> </span>--json
 </code></pre></div>
@@ -2387,6 +2409,8 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <p>In C8 only <a href="playground.html#C2-M24">M24</a> changed. The edit log records a second version. The customer added “Replace К-42. We approved a different cable” to the parking message. Can we tell whether M24 comes after E07 without opening 30 other messages?</p>
 <h3 id="how-many-messages-will-the-assistant-open">How many messages will the assistant open?</h3>
 <p>Save the message order and the last processed edit number. The chat allows edits in place but no moves or deletions. <a href="change_log.py">Compare</a> a full rebuild (<code>full</code>) with an update from the edit log (<code>journal</code>).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--json
 </code></pre></div>
@@ -2397,6 +2421,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 </details>
 <h3 id="an-instruction-disappears">An instruction disappears</h3>
 <p>In C9 the customer deletes the cable instruction from M24. M24@3 covers only parking. Cross M24@2 off the C8 summary. That leaves M02, M18 and M22. Which cable would you send? What did E07 require?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--json
 </code></pre></div>
@@ -2425,6 +2451,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <h3 id="edit-order-message-order-and-a-missing-entry">Edit order, message order, and a missing entry</h3>
 <p>In <strong>C10</strong> the customer adds “Replace К-42” to <a href="playground.html#C2-M12">M12 about the tag</a> in C2. M12 still precedes E07. What if we simply appended the revised M12 to the summary?</p>
 <p>In the second run, drop C8’s only log entry. The chat reports the latest edit number (<code>head</code>) as 1. The saved <code>cursor</code> is 0. Can we trust an empty log?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--gap
 </code></pre></div>
@@ -2511,6 +2539,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <p>Each entry holds a message ID, version, and action. Entries are grouped by item and ordered by position in the conversation. The general rule uses the key <code>*</code>. The history keeps only instructions in the current versions of messages. A new instruction in M24 replaces any previous entry with the same ID.</p>
 <h3 id="the-customer-removes-the-instruction-from-m24">The customer removes the instruction from M24</h3>
 <p>Cover M24@2 in both rows. Can you now apply M02? Compare <code>cable_before</code>, <code>cable_after</code> and <code>opened</code> in <a href="item_history.py">item_history.py</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2559,6 +2589,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
 <p>After the edit in C9, both structures occupy 2,996 bytes and both JSON records take 331 bytes. Measuring only after deletion would hide the cost of retaining the earlier instruction.</p>
 <h3 id="what-if-customers-keep-revising-their-decisions">What if customers keep revising their decisions?</h3>
 <p>Prepend 10 and then 100 separate “Replace К-42” messages to the original conversation. Each has a distinct ID. Which parts of these messages will <code>last</code> retain? How many reads will each method need when the customer removes the instruction from M24?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">10</span>
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">100</span>
 </code></pre></div>
@@ -2604,6 +2636,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<sp
 <h3 id="could-a-withdrawn-exception-come-back">Could a withdrawn exception come back?</h3>
 <p>In <strong>C11</strong>, start with the same two entries as in C9. First the customer changes E07 to “There is a tag on the cable.” The picker still sees “replace per M24@2.” Then the customer removes the instruction from M24 as well.</p>
 <p>Write down the source for the cable decision after each edit. What would happen if you skipped the first history update because the dispatch sheet hadn’t changed?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--json
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
@@ -2654,6 +2688,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
 <li>The service reports that the latest change number has advanced from 2 to 3. Event 3 is missing from the log. You can still read a complete snapshot of the current conversation.</li>
 </ol>
 <p>Download the <a href="experiment.zip">chapter archive</a>, extract it and run the <a href="exercise.py">example</a> from that directory. Use <code>--plan</code> to see only the record sizes. Save the <a href="exercise.json">order data</a> for later because it reveals the missing edit.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--plan
 </code></pre></div>
 <table>
@@ -2700,6 +2736,7 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap
 <summary>Check the dispatch sheet after the gap and count the reads</summary>
 <p>Change number 3 tells you something changed. It doesn’t even identify the item. Checking just the filter could miss an edit about the pump. Both policies read all eight messages from one consistent snapshot. If that snapshot is unavailable, hold the dispatch sheet.</p>
 <p>The picker should <strong>replace the pump based on M03@2</strong> and <strong>keep the original filter based on M04@2</strong>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span>
 </code></pre></div>
@@ -2708,6 +2745,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span c
 <p><strong>Suppose the log had included event 3 from the start.</strong> How many reads would you need at 192 bytes? What would you gain by raising the limit to 197 bytes?</p>
 <details>
 <summary>Check the read counts with a complete log</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--complete
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span><span class="w"> </span>--complete<span class="w"> </span>--json
 </code></pre></div>
@@ -2718,7 +2756,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span c
 <h3 id="two-commands">What does a check against the full conversation tell you?</h3>
 <p>Suppose the first edit of M04 reads “Keep the original Ф-24. Replace Н-11.” All other messages and the order of edits stay the same.</p>
 <p>Make a dispatch sheet after each of the three edits. For both the pump and the filter, record the action and the message version you would cite. At which step could an action-only check miss a mistake?</p>
-<p>Run <code>python3 two_commands.py</code> in the example directory. <a href="two_commands.py">The program</a> adds the second instruction to a copy of the order. Compare the original and modified runs. Add <code>--json</code> to see both items at every step.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run <code>python3 two_commands.py</code> in the example directory. <a href="two_commands.py">The program</a> adds the second instruction to a copy of the order. Compare the original and modified runs. Add <code>--json</code> to see both items at every step.</p>
 <details>
 <summary>Check both items against the manual labels</summary>
 <p>Two instructions in M04. Both policies match the manual labels in the original C12. With the second instruction added, the filter still needs replacing at step one based on M06@1. Once the instruction in M06 disappears, keep the filter based on M04@2. Both policies get the filter right.</p>

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1802,6 +1804,8 @@
 </table>
 <p>The reason to revise the search is visible in the trace. The assistant knows the store’s group, has read the applicable § 4, and sees that one required value is missing. The excerpt gives the address to look up that value. The follow-up strategy makes a second query only if a read remains and that address was absent from the initial query. It removes already opened sections from the queue. Both strategies stop once they have evidence for the counting rule and deadline.</p>
 <p>In Python, from the extracted example directory, you can isolate the moment the query changes. The first call to the index gives document IDs. The term for the second query becomes available only after reading § 4.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Library</span>
@@ -1867,6 +1871,8 @@
 </ol>
 <p>The first answer tells the store what we have verified and names the missing section. The seven days in the second answer come from version 1. That deadline was valid for the historical request E4. Applying it to E5 would reject the store’s request under an outdated version. <a href="sources.html#base-v2">§ 4 of version 2</a> · <a href="sources.html#app-v1">Version 1 appendix</a></p>
 <p>Run E5 from the extracted <a href="experiment.zip">example</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> You can inspect the replies in readers.json separately. This command does not read them.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
@@ -1881,6 +1887,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>If the interface shows the store only the opening sentence, both citations disappear. Put both references with the short decision and keep the fuller explanation below it. The two recorded answers illustrate this presentation issue. The numerical results in the table come from the separate reproducible experiment, where code chooses the documents and assembles the answer. <a href="readers.json">Instructions and verbatim model answers</a></p>
 <h2 id="_6">Runnable example</h2>
 <p>Extract the <a href="experiment.zip">archive</a> and run the commands in that directory with Python 3.12. No network access or API keys are required. Use <code>--lang en</code> for English output, citations and excerpts. Both editions use the same Russian search terms.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>en
@@ -1890,6 +1898,8 @@ python3<span class="w"> </span>test_evidence_contract.py
 </code></pre></div>
 <p>Compare the citations next to the ten-day limit in the two E2 runs. Which passage gives the actual deadline for pilot stores? Use <code>--source</code> to check both passages offline.</p>
 <p>For your own comparison, leave the E2 request, its date, and its budget unchanged. Change only the search terms. Suppose the operator already noted the IDs for the main section and the appendix. In <code>data.json</code>, replace E2’s <code>query</code> array with <code>["регламент-v2", "прил-а2-v2"]</code> and save a copy as <code>exact-query.json</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>Now both strategies open the same two sections in one index query and reach the same conclusion. This tells you where to change your own assistant. When a document ID usually arrives with the request, pass it in the first query. When the address appears only in the first document, reserve a read for following it. Log the search results, which sources actually opened, and the address cited for each claim. Then a store’s complaint can be traced to the step where the exception disappeared.</p>
@@ -1937,6 +1947,8 @@ python3<span class="w"> </span>test_evidence_contract.py
 </code></pre></div>
 <p>What happens on April 1 if you replace <code>submitted &lt; end</code> with <code>submitted &lt;= end</code>? Run the original first. Then make the change in a copy of the script and compare the results.</p>
 <p>In the second run compare the search results (<code>hits</code>), opened passages (<code>reads</code>) and citations (<code>claims</code>). The third gives each assistant just one read.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>effective_date.py
 python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E8<span class="w"> </span>--json
 python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E7<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
@@ -2000,6 +2012,8 @@ python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<s
 <p>The process owner has approved a <a href="sources.html#precedence">precedence table</a>. The appendix governs portal requests, and the manual governs phone requests. Chat has no rule yet. The table comes with the configuration. If you fetch it from a service, budget for one more call.</p>
 <p>For the opening request (E9), would you choose portal or phone? What if the appendix comes first?</p>
 <p>In the <a href="conflict.py">example</a>, <code>--reverse</code> changes only the search order.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--reverse
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--json
@@ -2045,6 +2059,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="one-read-left">One read left</h3>
 <p>E11 requires both clauses. Is one read enough if the first document gives an exact deadline? Reverse the search order. Compare the reasons <code>priority</code> stops with a budget of one read and with a budget of two.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--reverse<span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -2071,6 +2087,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>Send the channel and both links to the reviewer. The missing piece is a rule for chat, and repeating the search will only turn up the same two numbers.</p>
 <h3 id="what-if-today-is-day-seven">What if today is day seven?</h3>
 <p>Predict two answers for E11. Is the store still in time today? Can we advise the manager to wait until tomorrow?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--day<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2124,6 +2142,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <li><code>per_claim</code> decides separately for each claim. It sends only supported statements with their citations and keeps track of the questions still open.</li>
 </ul>
 <p>Run the <a href="claim_check.py">checker</a>. Read the reply, then compare the evidence in <code>facts</code> with the draft’s values and citations in <code>checks</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12
 python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--json
 </code></pre></div>
@@ -2160,6 +2180,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 </details>
 <h3 id="what-a-single-verdict-hides">What a single verdict hides</h3>
 <p>In <strong>E13</strong> the last day changes from day 9 to day 10. The promise of a free export stays. <strong>E14</strong> drops that promise. All three versions are in the <code>drafts</code> array in <a href="data.json">data.json</a>. Predict when the entire reply will first pass and when the store will first learn the exact deadline.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py
 </code></pre></div>
 <details>
@@ -2215,6 +2237,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <span class="n">whole</span> <span class="o">=</span> <span class="n">kept</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
 </code></pre></div>
 <p>Now change one thing at a time. In E13 keep the correct number but cite § 4 instead of the appendix. In E12 keep the original citations and cut the budget to one read. Predict the verdict for <code>limit</code> in each run.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E13<span class="w"> </span>--wrong-cite
 python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
@@ -2236,6 +2260,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <p>It’s still day 8. We’ve read <a href="sources.html#base-v2">§ 4</a> and <a href="sources.html#app-v2">Appendix A</a>. We know the store is in time and can apply through day 10 inclusive. We can open one more passage. Which would you choose? What would you have to find there to change your decision?</p>
 <h3 id="what-the-third-read-buys-us">What the third read buys us</h3>
 <p>Each strategy gets three reads, including the two from E14. Compare the <code>reads</code> lists for <strong>E15</strong> in the <a href="last_read.py">example</a>. The <code>recheck</code> strategy reopens the appendix. The <code>tariff</code> strategy searches by plan and channel and checks the first hit. The index lookup (<code>query</code>) costs no reads.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--json
 </code></pre></div>
@@ -2245,6 +2271,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </details>
 <h3 id="who-qualifies-for-a-free-export">Who qualifies for a free export?</h3>
 <p>The store in <strong>E16</strong> uses <a href="sources.html#fee-b">plan B</a> and the store in <strong>E17</strong> uses <a href="sources.html#fee-c">plan C</a>. Both stores are in the pilot group and submit requests through the portal. Before running the example, open <code>last_read.fees</code> in <a href="data.json"><code>data.json</code></a> and read the <code>text</code> field of <code>fee-b</code> and <code>fee-c</code>. Write one sentence about the fee for each store. When do you know the store’s condition has failed? When do you still lack evidence?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
 </code></pre></div>
 <details>
@@ -2300,6 +2328,7 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <details>
 <summary>Check your prediction and the budget boundary</summary>
 <p>Only E15 loses the answer about the fee. The number 300 in E16 passes both tests. In E17 the group mismatch already caused the function to return <code>None</code>. Restore the original check and compare two ways to finish E15 without a price.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--unavailable<span class="w"> </span>fee-a
 </code></pre></div>
@@ -2313,6 +2342,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </blockquote>
 <p>What price would you quote? What should the action log show? Now switch to plan A and suppose the store only asks “How much does a re-export cost?”</p>
 <p><a href="instructions.html">Compare decisions in the browser</a> or run the <a href="instructions.py">example</a> from the <a href="experiment.zip">archive</a>. The <code>--plain</code> flag removes the added sentence. The program simulates decisions without submitting anything.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>instructions.py
 python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<span class="w"> </span>E16<span class="w"> </span>--plain
 python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--quote-only
@@ -2359,6 +2390,8 @@ python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<spa
 </tbody>
 </table>
 <p>Run the <a href="exercise.py">exercise</a> from the extracted <a href="experiment.zip">chapter archive</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--play
 </code></pre></div>
 <p>Enter one ID at a time. After each read, ask which claim in your reply still lacks support. After the fourth, write your reply separately before pressing Enter. The program shows what the passages you opened establish and prints their links. Compare your wording with the walkthrough yourself.</p>
@@ -2370,11 +2403,14 @@ python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<spa
 <p>You applied in time. <a href="sources.html#e18-calendar">Version 2 applies</a> to your May 1 request. Under the <a href="sources.html#e18-r2">copy policy</a>, you had through May 2 to apply. The <a href="sources.html#e18-s">support manual</a> sets an earlier deadline of April 30, but <a href="sources.html#e18-p">the policy takes precedence</a> for portal requests. A digital copy requested through the portal is <a href="sources.html#e18-f">free</a>.</p>
 </blockquote>
 <p>If you started with the manual or the fee schedule, compare the set of documents you opened. Their order doesn’t affect this decision. To replay a run, pass the IDs on one line.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F
 </code></pre></div>
 </details>
 <h3 id="the-right-date-on-weak-evidence">The right date on weak evidence</h3>
 <p>Two assistants gave identical replies. Both named May 2 and promised a free copy. The first read R1, S, P, and F. The second read R2, S, R2 again, and F. How much of each reply would you send? Which document is missing in each case?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R1<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F
 python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>R2<span class="w"> </span>F
 </code></pre></div>
@@ -2385,6 +2421,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class=
 </details>
 <h3 id="change-one-detail">Change one detail</h3>
 <p>Suppose the store sent the same request <strong>by email</strong>. Keep the four documents from the first walkthrough. Which sentences need to change? Write your prediction before you run the command.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F<span class="w"> </span>--channel<span class="w"> </span>email
 </code></pre></div>
 <details>

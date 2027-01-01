@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1531,6 +1533,8 @@
 <p>Третий и четвёртый шаги — запасные. Как только подтверждены оба канала, исполнитель останавливается. По умолчанию на выполнение каждого плана отведено <strong>три обращения</strong>. Тайм-аут, сообщение о техработах и чтение файла за чужой месяц расходуют по одному обращению, как и успешный запрос. Четвёртый пункт может остаться на бумаге.</p>
 <p><strong>Фиксированный план</strong> сохраняет порядок. После первой неудачи у маркетплейса он сначала пробует тот же источник ещё раз. <strong>План с пересмотром</strong> учитывает вид ответа. Если истёк срок ожидания (<code>timeout</code>), он оставляет повтор на первом месте. Если источник сообщил о техработах (<code>maintenance</code>), планировщик ставит архив перед повтором. Если прямой источник недоступен или прислал непригодную запись, действует то же правило перехода к архиву. Уже полученные 64 доставки сайта сохраняются. Меняется только ещё не выполненная часть работы.</p>
 <p>Эту границу можно увидеть прямо в коде. Функция <code>revise</code> получает имя прочитанного источника, результат проверки и оставшуюся очередь. У неё нет доступа к содержимому архива или к тому, чем закончится повтор. В распакованном примере попробуйте вызвать её отдельно:</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">revise</span>
 
 <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">]</span>
@@ -1629,6 +1633,8 @@
 <p>Увеличьте лимит до четырёх. В P3 фиксированный план успеет открыть архив, а в P5 у пересмотренного плана останется повторный запрос. Обе стратегии теперь завершают четыре отчёта из пяти. В P4 четвёртая попытка не добавит июньских данных. Снижение лимита до двух даёт другую границу — обе стратегии успевают подготовить полный отчёт только в P1. В журнале стоит различать запланированный шаг и состоявшееся чтение, иначе легко приписать помощнику данные из архива, до которого он не дошёл.</p>
 <h2 id="_5">Запуск и проверка одной гипотезы</h2>
 <p>Распакуйте <a href="experiment.zip">пример для Python</a> и выполните команды в его папке. Достаточно Python 3.12 и стандартной библиотеки. Без параметров программа печатает сравнение, с <code>--case</code> можно прочитать журнал одного случая, а с флагом <code>--json</code> программа выводит в терминал результаты чтений и оставшуюся очередь в формате JSON.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
@@ -1649,6 +1655,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">scenarios</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
@@ -1663,6 +1671,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<
 <p>Представьте, что оператор сверяет заказы сайта и готов принять неполный отчёт прямо сейчас. А для месячного обзора редактору нужна сумма по двум каналам, и он готов подождать ещё один запрос. <strong>Кому вы ответите сразу, а для кого потратите последнее чтение?</strong> Запишите текст ответа на случай, если техработы продолжаются.</p>
 <p>Проверьте решение на P4 и P5. В обоих случаях первые три ответа совпадают. Поэтому правило «повторить в P5, остановиться в P4» потребовало бы знать ответ на четвёртый запрос до его отправки.</p>
 <p>В папке с <a href="experiment.zip">распакованным примером</a> запустите <a href="last_read.py">last_read.py</a>. Программа дважды проходит один и тот же сценарий с начала. Вариант <code>retry</code> выполняет оставшийся шаг, а <code>partial</code> разрешает исполнителю остановиться после отклонения майской записи. У обоих один и тот же лимит.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
 </code></pre></div>
@@ -1704,6 +1714,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </ul>
 <p>Редактор готов ждать все четыре минуты, но в обзор возьмёт только общий итог. <strong>Какой вариант вы выберете? Что изменится, если до срока останется три минуты?</strong> Запишите, в каком случае вы вообще не станете отправлять запрос. А если выгрузка придёт за две минуты и в ней снова окажется май, успеете ли вы проверить журнал?</p>
 <p>Запустите <a href="deadline.py">deadline.py</a> из <a href="experiment.zip">архива примеров</a>. Программа отсчитывает целые минуты на виртуальных часах. Ответ, полученный ровно в срок, ещё можно использовать.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>deadline.py
 python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P6<span class="w"> </span>--minutes<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
 python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -1738,7 +1750,7 @@ python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span cl
 </tbody>
 </table>
 <p>В P6 после чтения выгрузки до срока остаются две минуты. Времени на повтор хватило бы. Для него понадобилось бы пятое чтение, а лимит равен четырём. Сократите срок до трёх минут и рассмотрите <code>wait</code>. Теперь чтение есть, но в момент обещанного восстановления на запрос останется ноль минут. Исполнитель сразу отказывается от повтора (<code>insufficient_time</code>). Список дополнительных чтений <code>trace</code> пуст.</p>
-<p>А если в P4 архив недоступен? Тогда исполнитель тратит четвёртое чтение на повтор запроса к журналу. К началу P7 у него ещё четыре минуты, но чтений уже нет. Он не отправляет новых запросов (<code>read_budget</code>). Подтверждены только 64 доставки сайта. Проверьте оба варианта P7 командой <code>python3 test_planning_budget.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> А если в P4 архив недоступен? Тогда исполнитель тратит четвёртое чтение на повтор запроса к журналу. К началу P7 у него ещё четыре минуты, но чтений уже нет. Он не отправляет новых запросов (<code>read_budget</code>). Подтверждены только 64 доставки сайта. Проверьте оба варианта P7 командой <code>python3 test_planning_budget.py</code>.</p>
 <p>В P8 сравните выгрузку при лимитах четыре и пять минут. Только при пяти исполнитель получает 36 июньских доставок и может подтвердить итог 100. При лимите в четыре минуты содержимое выгрузки остаётся неизвестным. Оценку времени восстановления можно увидеть в сообщении о техработах, в поле <code>prefix[1].response.retry_after_minutes</code>. В поле <code>reason</code> различайте «ответ не пришёл» (<code>timeout</code>) и «пришёл другой месяц» (<code>wrong_period</code>).</p>
 </details>
 <p>Если редактор даёт три минуты, я бы запросил выгрузку: это единственный оставшийся способ получить общий итог в срок. Оператору, которому достаточно данных сайта, я бы ответил сразу. При четырёх минутах у редактора есть выбор. Чтобы его обосновать, я бы посмотрел, как часто к обещанному времени журнал снова отдавал данные и как часто за четыре минуты удавалось получить закрытую выгрузку за нужный месяц. В начале P6, P7 и P8 исполнитель видит одно и то же.</p>
@@ -1748,6 +1760,8 @@ python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span cl
 <p>В 12:01 по уже открытому каналу маркетплейс сообщает, что восстановление перенесли на 12:06. Исполнитель по-прежнему может прочитать <strong>один</strong> источник. Вариант <code>keep</code> сохраняет прежнее расписание. Вариант <code>revise</code> проверяет, успеет ли получить ответ, если перенесёт повтор на новое время. Если успеет, он переставит таймер. Иначе сразу запросит отдельную выгрузку.</p>
 <p>Допустим, выгрузка придёт через две минуты. Исполнитель этого заранее не знает. <strong>Успеете ли вы получить выгрузку, если уведомление придёт в 12:01? А если оно придёт ровно в 12:03, когда сработает таймер?</strong> Во втором случае сначала обработайте уведомление. Запишите, к какому источнику уйдёт четвёртый запрос и можно ли будет показать общий итог. Затем дайте исполнителю ещё минуту и проверьте, какой ответ изменится.</p>
 <p>Запустите <a href="plan_update.py">plan_update.py</a> из <a href="experiment.zip">архива примеров</a>. На виртуальных часах 12:00 соответствует минуте 0. Новая оценка восстановления — минута 6 от начала отсчёта. Все сроки в командах тоже отсчитываются от минуты 0.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>plan_update.py
 python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P9<span class="w"> </span>--minutes<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
@@ -1798,6 +1812,8 @@ t=1..3 read export
 </ul>
 <p><strong>Сколько чтений осталось в 12:04?</strong> Запишите отдельно, сколько запросов ушло и сколько ответов получено. Решите, можно ли запросить выгрузку. Изменится ли ваш подсчёт, если в 12:05 журнал вернёт все нужные данные и ответ на запрос выгрузки уже не понадобится?</p>
 <p>Вариант <code>unchecked</code> сразу запрашивает выгрузку, а <code>checked</code> сначала проверяет остаток чтений. Запустите <a href="sent_read.py">sent_read.py</a> из <a href="experiment.zip">архива примеров</a>. Во втором запуске лимит растёт до пяти чтений. Срок тот же.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>sent_read.py
 python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span class="w"> </span>P12<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span class="w"> </span>P13<span class="w"> </span>--json
@@ -1874,11 +1890,14 @@ python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span c
 </table>
 <p><strong>Для каждого случая запишите решение до запуска.</strong> Сколько чтений потрачено и сколько осталось? Какие варианты отпадают и почему? Что вы выберете для редактора? Напишите сообщение на случай, если к сроку у вас останутся только нынешние данные. Затем решите, что вы измените для оператора, которому уже пора сверять заказы сайта.</p>
 <p>Распакуйте <a href="experiment.zip">архив примеров</a>. Первая команда показывает только условия. Время в выводе отсчитывается от 12:00. Во второй команде замените <code>wait</code> своим выбором для P15. <a href="planning_exercise.py">Код упражнения</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--brief
 python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P15<span class="w"> </span>--action<span class="w"> </span><span class="nb">wait</span>
 </code></pre></div>
 <details>
 <summary>Сравнить три решения и проверить отчёт</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py
 python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P16<span class="w"> </span>--json
 </code></pre></div>
@@ -1954,6 +1973,8 @@ python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--cas
 <p>На столе у редактора две записи за закрытый июнь. Q4 сообщает о 36 доставках маркетплейса, Q5 — о 34. В первом расписании Q4 приходит в 12:05, Q5 в 12:06. Во втором они меняются местами. Моменты отправки те же. Меняется только время в пути. Если исполнитель не отправил Q5, никакого сообщения от выгрузки он не получит.</p>
 <p><strong>Как будут выглядеть три отчёта в каждом расписании?</strong> Запишите общий итог или причину, по которой его нельзя назвать. Рядом укажите число потраченных чтений. Отдельно попробуйте ответить редактору, какой источник сообщил более свежие сведения.</p>
 <p><a href="old-reply.html?case=P17&amp;order=log-first&amp;budget=5">Откройте P17 в браузере</a>. Сначала сделайте прогноз для варианта со сверкой, затем сравните все три решения и раскройте ход работы. Выберите выгрузку первым источником. Для запуска без сети возьмите <a href="experiment.zip">архив главы</a> и выполните в распакованном каталоге обе команды. <a href="old_reply.py">Код опыта</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>export-first
 </code></pre></div>
@@ -2045,6 +2066,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>На третьей строке уже нельзя начать новое чтение. На четвёртой и пятой всё ещё можно узнать что-то полезное. Если завершать цикл сразу при нулевом остатке, оба оплаченных ответа пропадут.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first<span class="w"> </span>--json
 </code></pre></div>
 <p>В <code>runs[2]</code> найдите <code>trace</code>. Поле <code>calls</code> считает отправки, <code>pending</code> хранит номера запросов в пути, <code>valid</code> — проверенные значения. После ответа Q4 останется <code>pending: ["Q5"]</code>. После Q5 список опустеет, а в <code>valid</code> будут оба числа. В событии <code>publish</code> поле <code>status</code> повторяет решение (<code>decision</code>).</p>
@@ -2092,6 +2115,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>Проверьте прогноз для P18–P20. В выводе сравните число чтений (<code>reads</code>) и основания для итога (<code>basis</code>).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P18
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P19
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P20
@@ -2104,6 +2129,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </details>
 <h3 id="old-reply-late">Ответ на минуту позже</h3>
 <p>В P21 оставим числа из P17, но второй ответ придёт в 12:07. <a href="old-reply.html?case=P21&amp;order=export-first&amp;budget=5">Выберите сначала выгрузку</a>. В 12:05 в ней 34 доставки за июнь. Что получит редактор в 12:06? Какой след оставит ответ журнала в 12:07? Затем сократите лимит до четырёх чтений. Сохранится ли вообще число 34 в этом запуске?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--json
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
 </code></pre></div>

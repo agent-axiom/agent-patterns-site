@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1421,6 +1423,8 @@
 <h2 id="_3">Запустите оба варианта</h2>
 <p>Откройте R3. Проследите путь от первой реплики до готового отчёта. В ветке с вопросом помощник получает «за неделю» и один раз считает шесть заказов. В ветке с допущением он сначала показывает девять, получает поправку и считает ещё раз. Затем переключитесь на R5. Изменилось только поведение собеседника: в первой ветке отчёт так и не построен, во второй у руководителя остаётся февральское число. <a href="playground.html">Запустить сравнение в браузере</a></p>
 <p>Для локального запуска распакуйте архив и выполните команды в его папке. Нужен Python 3.12. Данные и обе стратегии входят в комплект. <a href="experiment.zip">Скачать пример</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R3
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--json
@@ -1482,9 +1486,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Формулировка «четыре верных отчёта из пяти» подходит к обоим итогам. Для владельца процесса разница существенна. В R5 помощник, задавший вопрос, может честно показать статус «ждём выбор периода». Помощник, отправивший февральский отчёт, по одному молчанию не узнает, подошли ли даты. Ошибку видим мы, потому что в опыте заранее записали ожидание пользователя. В рабочем сервисе отсутствие жалобы не даёт такого эталона.</p>
 <h2 id="_5">Измените одно условие</h2>
 <p>Оставьте запросы, регламенты и журнал прежними. Измените только допущение для случаев с неизвестной периодичностью.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--fallback<span class="w"> </span>week
 </code></pre></div>
 <p>R1 по-прежнему должен получить февраль, хотя общим значением по умолчанию теперь стала неделя. Если переключатель изменил R1, запасной вариант перезаписал известное правило. В R3 и R5 недельный отчёт сразу попадает в цель. В R4 вместо него понадобится месячный. Получаем одну ошибку первого выбора и один пересчёт, а в конце — пять верных отчётов в ветке с допущением. Так выглядит выбор дат для R2. У команды недельный регламент, а по умолчанию выбран месяц. Код можно запустить в интерпретаторе Python в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">choose_period</span><span class="p">,</span> <span class="n">previous_interval</span>
 
@@ -1502,6 +1510,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <li>Передвиньте ответ на воскресенье 22 марта. Предскажите, изменятся ли границы в каждом отчёте.</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая команда использует ответ за неделю от 23 марта. Вторая меняет только дату ответа. <a href="experiment.zip">Архив главы</a> · <a href="delayed_reply.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--json
 python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-03-22<span class="w"> </span>--json
 </code></pre></div>
@@ -1537,6 +1547,8 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <p>В рабочей переписке свяжите сохранённые варианты с конкретным вопросом. Если пользователь уточнит «Возьмите неделю 16–22 марта», помощник получит новые границы прямо из ответа.</p>
 </details>
 <p><strong>Проверьте границу месяца.</strong> Сохраните тот же вопрос от 16 марта. Пользователь отвечает «За месяц» 1 апреля. Какой месяц возьмёт каждая реализация? Откройте <code>daily_orders</code> в файле <code>data.json</code>. Если считаете на бумаге, к данным из начала главы добавьте ещё семь заказов за 1 марта и один за 8 марта. В феврале 1-го числа было 2 заказа, 14-го — 3, а 28-го — 4. Предскажите обе суммы и проверьте себя.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--period<span class="w"> </span>month<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-04-01<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1552,6 +1564,8 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <li>Представьте, что пользователь написал «С 9 по 15 марта». Какие результаты двух веток теперь должны совпасть?</li>
 </ol>
 <p>Распакуйте архив главы и запустите обе команды в папке с <code>experiment.py</code>. Первая берёт ответ про 12–18 марта, вторая подставляет даты из контрольного случая. <a href="experiment.zip">Архив главы</a> · <a href="explicit_dates.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<span class="w"> </span><span class="m">2026</span>-03-09<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--end<span class="w"> </span><span class="m">2026</span>-03-15<span class="w"> </span>--json
@@ -1592,6 +1606,8 @@ python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<
 <h4 id="check-report-dates">За какие даты посчитаны заказы?</h4>
 <p>Обе ветки получили запрос за 9–15 марта. Что покажут отчёты, если расчёт пропустит первый день? А если последний? Затем возьмите запрос за 12–18 марта. Можно ли потерять первый день и получить прежнее число заказов?</p>
 <p>Запишите прогноз. В <a href="date-check.html">тренажёре</a> сравните каждый отчёт с запросом и нажмите «Сверить даты». В браузере вы видите результаты семи запусков Python. Чтобы повторить их, выполните первую команду в папке <a href="experiment.zip">архива главы</a>. Вторая выводит все поля одного случая. <a href="date_check.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py
 python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>same-total<span class="w"> </span>--json
 </code></pre></div>
@@ -1652,6 +1668,8 @@ python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span 
 <li>Повторите прогноз для ответа «С 9 марта» и для случая, когда пользователь больше не отвечает. В каком из этих случаев можно использовать число как итоговое?</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая команда показывает все три сценария. Вторая оставляет только сценарий без ответа. <a href="experiment.zip">Архив главы</a> · <a href="partial_dates.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<span class="w"> </span>silent<span class="w"> </span>--json
 </code></pre></div>
@@ -1711,6 +1729,8 @@ python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<sp
 <li>Предскажите результат, если пользователь уточнит «С 20 по 22 марта». В журнале за 18–22 марта заказов нет. Достаточно ли сверить только число заказов?</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая команда показывает все сценарии. Вторая оставляет случай с исправленной конечной датой. <a href="experiment.zip">Архив главы</a> · <a href="reversed_dates.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<span class="w"> </span>correct_end<span class="w"> </span>--json
 </code></pre></div>
@@ -1812,6 +1832,8 @@ python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<s
 <li>Посчитайте, сколько отчётов будет готово к рассылке и сколько останется в ожидании. Отдельно отметьте, в скольких готовых к рассылке отчётах даты расходятся с запросом пользователя.</li>
 </ol>
 <p>Распакуйте архив и запустите обе команды в папке с <code>experiment.py</code>. Первая показывает все четыре случая и сводку. Вторая оставляет D2, чтобы проследить, какое решение приняла каждая ветка в отсутствие ответа. <a href="experiment.zip">Архив главы</a> · <a href="report_destination.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>report_destination.py<span class="w"> </span>--json
 python3<span class="w"> </span>report_destination.py<span class="w"> </span>--case<span class="w"> </span>D2<span class="w"> </span>--json
 </code></pre></div>
@@ -1902,7 +1924,7 @@ python3<span class="w"> </span>report_destination.py<span class="w"> </span>--ca
 <p>Откройте D2 и найдите <code>status</code>, <code>period_source</code> и <code>reports</code> в обеих ветках. У <code>assume</code> есть отчёт за февраль, источник дат обозначен <code>assumption</code>, статус — <code>ready_to_send</code>. У <code>by_destination</code> список отчётов пуст, а статус <code>waiting_for_period</code> показывает, что помощник ждёт выбора периода. Сводка учитывает такой запрос в ожидании и отдельно считает ошибки в отчётах, готовых к рассылке.</p>
 <p>Сравните этот результат с D3. Там вопрос получает ответ до срока. В <code>reports</code> у <code>assume</code> два интервала, сначала февраль, затем 9–15 марта. У <code>by_destination</code> сразу появляется неделя. Оба отчёта готовы вовремя. В D4 регламент уже даёт даты, поэтому дополнительный вопрос ничего не добавил бы.</p>
 <p>В D1–D4 показатель <code>wrong_period_ready</code> учитывает только последний отчёт со статусом <code>ready_to_send</code>. Ноль для черновика или запроса в ожидании ничего не говорит о правильности дат. И расчёт, и проверка используют <code>previous_interval</code>. Ошибка в этой функции может повториться в эталоне.</p>
-<p>Для независимой проверки выпишите даты заранее. На 5 января 2026 года предыдущая неделя длится с 29 декабря 2025 года по 4 января 2026 года. На 1 марта 2024 года предыдущий месяц заканчивается 29 февраля. Сверьте даты с тестами из <a href="experiment.zip">архива главы</a> и запустите <code>python3 test_report_dates.py</code> в папке примера.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Для независимой проверки выпишите даты заранее. На 5 января 2026 года предыдущая неделя длится с 29 декабря 2025 года по 4 января 2026 года. На 1 марта 2024 года предыдущий месяц заканчивается 29 февраля. Сверьте даты с тестами из <a href="experiment.zip">архива главы</a> и запустите <code>python3 test_report_dates.py</code> в папке примера.</p>
 <p>В D2 запрос остался без отчёта к сроку. Если получателям нужно число вовремя, у ожидания тоже есть цена. Решите заранее, что увидит аналитик при задержке. Например, можно показать статус и даты, которые предстоит уточнить, а рассылку продолжить, когда сотрудник подтвердит период. В D1 уже есть человек, который проверит черновик, поэтому явное допущение даёт ему материал для работы.</p>
 </details>
 <p><strong>Измените одно условие.</strong> В D2 согласован недельный регламент, а пользователь по-прежнему молчит. Какие даты попадут в рассылку и сколько вопросов будет у каждой ветки? В копии <code>report_destination.py</code> замените <code>cadence</code> у D2 с <code>None</code> на <code>"week"</code> и повторите команду для D2. Сравните с D4. Порядок действий совпадёт, а даты будут разными.</p>

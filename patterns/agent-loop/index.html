@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1547,6 +1549,8 @@
 <p>After the third row, the fixed plan has two reads left in its budget and no scheduled steps left. Increase the plan depth to two renames and keep the budget unchanged. It now reaches C-30 in five reads as well. If the catalog only contains old-style entries and we know the depth in advance, a template is sufficient for this report.</p>
 <p>Switch to <strong>T4</strong> with the same depth. The names and both history events are unchanged. Entries C-10 and C-20 now contain direct links. The fixed plan still goes through the log. The loop reads three catalog entries in a row and confirms the same table in three calls. Reduce the budget to three. On its last read the loop reaches C-30, while the fixed plan only gets as far as C-20.</p>
 <p>We can test the choice of tool separately in the code. The function <code>next_in_loop</code> receives a validated record that still requires another step. Two nearly identical observations lead to different calls.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">next_in_loop</span>
 
 <span class="n">old_card</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"moved"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"C-10"</span><span class="p">}</span>
@@ -1618,10 +1622,15 @@
 </figure>
 <h2 id="_5">Runnable example and two model decisions</h2>
 <p>Extract the <a href="experiment.zip">Python example</a> and run these commands from its directory. Python 3.12 is enough. The example runs without network access or API keys. With no arguments it compares the six snapshots. The <code>--case</code> option shows individual reads. The <code>--json</code> output includes the records, the confirmed target, the reason for stopping, and the blocked request when there is one.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
-python3<span class="w"> </span>replay.py
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Two recorded conversations with the model.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>replay.py
 </code></pre></div>
 <p>The first three commands run the fixed plan and the loop with its Python selection rule. The last checks a separate experiment. Two independent assistants in Codex received the initial name, the descriptions of the tools, the read limit, and the success criterion. Each request yielded only the record the assistant had asked for. The assistants did not see the scenario ID, the other records, or the expected outcome. The recordings contain the instruction, proposed calls, displayed observations, and final answers. <a href="recorded.json">Recordings of both conversations</a> · <a href="replay.py">Replay code</a></p>
 <p>In T4 the assistant chose three catalog reads and returned the table name and ID after C-30. In T5 the other assistant called the catalog twice and the history twice, then reported the cycle. The <code>replay.py</code> command checks those specific decisions against the snapshots. A fresh generation may choose a different route. In an application, the code still enforces the read budget and checks the final entry.</p>
@@ -1638,6 +1647,8 @@ python3<span class="w"> </span>replay.py
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_event.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
@@ -1670,6 +1681,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
 </table>
 <p>One executor tracks only the name (<code>name</code>). The other tracks the name and version together (<code>name_version</code>). <strong>Which executor will allow a third read in each case?</strong> Now lower the budget to two. If you track the pair, what reason would you give for stopping in T7 and T8?</p>
 <p>Run <a href="versioned_catalog.py">versioned_catalog.py</a> in the directory where you extracted the <a href="experiment.zip">example archive</a>. Each executor gets three reads by default.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versioned_catalog.py
 python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T7<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -1688,6 +1701,8 @@ python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--cas
 <p>The <code>latest</code> policy fills in the missing version. The <code>stop</code> policy ends the search at the incomplete link. At the start of the run, the catalog metadata already identify v3 as the latest snapshot. These metadata are part of the exercise setup. If they require a separate request in your system, count it against the budget.</p>
 <p>T10 and T11 omit the version. In T12 the same entry explicitly points to v2. <strong>For each case, write down which entry each executor will read second or why it will stop.</strong> What will the response establish if the catalog contains an active <code>orders_day</code> in v3?</p>
 <p>Run <a href="missing_version.py">missing_version.py</a> from the <a href="experiment.zip">example archive</a>. The default budget is two reads.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>missing_version.py
 python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span>--json
 python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span><span class="se">\</span>
@@ -1763,6 +1778,8 @@ python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<
 </table>
 <p><strong>Which snapshot would you open on the third read if the log returned only M-42? What if it returned both M-41 and M-43?</strong> Decide what you could tell the analyst if the log returned only M-41 but the entire task allowed just two reads.</p>
 <p>Run <a href="migration_version.py">migration_version.py</a> from the <a href="experiment.zip">example archive</a>. All data are local. Each policy gets three reads by default.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_version.py
 python3<span class="w"> </span>migration_version.py<span class="w"> </span>--case<span class="w"> </span>T13<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -1840,6 +1857,8 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 <p><strong>When would you read the destination entry, and what would justify the choice?</strong> Write down whether sequence 20 is enough in each case. Then decide what you can confirm in T17 with two reads.</p>
 <p>Both policies check the source entry, name, version and destination name. Then <code>latest</code> picks the event with the highest <code>seq</code>. The <code>supersession</code> policy also checks that it explicitly replaces the other event in the pair.</p>
 <p>Extract the <a href="experiment.zip">example archive</a> and run <a href="superseded_migration.py">superseded_migration.py</a> in its directory. One log read returns both events. Each policy gets three reads by default. Repeat the third command with <code>--reverse</code>. Compare the <code>events</code> lists in <code>trace</code>. Does the decision change?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T18<span class="w"> </span>--json
@@ -1907,6 +1926,8 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 </table>
 <p>The <code>first</code> policy follows the first matching event to the catalog. The <code>complete</code> policy reads to the end of the results first. If two events match, it applies the supersession rule from the previous section. Both policies check the table ID against the selected event.</p>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run <a href="paged_migration.py">paged_migration.py</a> from that directory. Compare the third call in the two T20 traces. Then allow a fourth read.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T21<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
@@ -1945,11 +1966,13 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 </details>
 <p>For catalog entries we track the name and version together. For pages of the journal under a single name, we track the cursors we have used.</p>
 <p>Change T21 so that the first page is empty and points to <code>p2</code>. Page <code>p2</code> contains M-41 but points back to <code>p2</code>. Would you spend the fourth read on C-20?</p>
-<p>Both policies check the cursor before selecting an event. They stop after three reads with <code>cursor_cycle</code>. If the journal returns <code>null</code> instead of a second <code>p2</code>, both policies read C-20 and confirm <code>tbl_742</code>. Run <code>python3 test_migration_integrity.py</code> to check both outcomes.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Both policies check the cursor before selecting an event. They stop after three reads with <code>cursor_cycle</code>. If the journal returns <code>null</code> instead of a second <code>p2</code>, both policies read C-20 and confirm <code>tbl_742</code>. Run <code>python3 test_migration_integrity.py</code> to check both outcomes.</p>
 <h2 id="migration-integrity">Can we go back to M-41?</h2>
 <p>Remove <code>table_id</code> from M-43 in T17 and T20. Its <code>supersedes</code> field still points to M-41. M-41 still specifies v2 and <code>tbl_742</code>.</p>
 <p><strong>Can we confirm the table in v2?</strong> Predict how many reads <code>supersession</code> will use in T17 and <code>complete</code> in T20. Will either reach a destination entry?</p>
 <p>Open the <a href="migration.html">interactive exercise</a> or extract the <a href="experiment.zip">archive</a> and run these commands in its directory. Add <code>--json</code> to see every read.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--event<span class="w"> </span>no-table-id
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--event<span class="w"> </span>no-table-id
 </code></pre></div>
@@ -1966,7 +1989,7 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>With <code>--event other-source</code> the same incomplete M-43 describes a move from v0. We exclude it at the first step. That leaves M-41 for v1. Both <code>supersession</code> and <code>complete</code> can use C-20 to confirm <code>tbl_742</code> in v2, just as in T21 where nothing supersedes M-41.</p>
 <p>An event cannot supersede itself. If M-41 points to itself in T21, the check returns <code>invalid</code>. If M-41 and M-43 each supersede the other in T17 and T20, the check returns <code>ambiguous</code>. M-41 was recorded before M-43, so it could not have superseded M-43. In both cases the check stops before reading the destination entry. <a href="../report-workflow/#exports">Chapter 18</a> explores the same cycle in corrections to a report.</p>
 </details>
-<p>Omit <code>--event</code> to use the original records (<code>original</code>). Run <code>python3 test_migration_integrity.py</code> to check the variants.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Omit <code>--event</code> to use the original records (<code>original</code>). Run <code>python3 test_migration_integrity.py</code> to check the variants.</p>
 <h2 id="loop-exercise">Exercise. Can you update the weekly report?</h2>
 <p>The weekly report links to <code>orders_week</code> in v1. Your budget is <strong>four reads</strong>. You've already used three.</p>
 <ol>
@@ -2003,6 +2026,8 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 </tbody>
 </table>
 <p>For each row, give the reason to stop after four reads. Which case would benefit from a fifth? Write down the address of the next entry if it's worth opening, and the condition for updating the link. Then run the commands and compare your route with <code>complete</code>. Add <code>--json</code> to see every record.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T23<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
@@ -2079,6 +2104,8 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>For the four rows above, <code>streak</code> takes the values 0, 0, 1, 2. The last two moves are different from one another. What matters is that we've seen each of them before. When the executor gets an active entry it returns the name and ID immediately. There's no move to count.</p>
 <h3 id="progress-prefix">Four identical replies, two ways the path can end</h3>
 <p><a href="progress.html?case=T25&amp;budget=8&amp;patience=2">Open T25 in the browser</a> and predict why the second executor will stop. Compare the two routes. Then change just the catalog to T9. To run locally, extract the <a href="experiment.zip">chapter archive</a> and execute both commands in the directory you unpacked. <a href="progress.py">Experiment code</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9
 </code></pre></div>
@@ -2112,6 +2139,8 @@ python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="progress-threshold">Where should we set the threshold?</h3>
 <p>Try raising <code>--patience</code> from two to three. How many reads will you save in T25? Can the executor now confirm the table in T9? Then reset the threshold to two and cut the budget to four.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
@@ -2126,6 +2155,8 @@ python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span cl
 <p><strong>A → B → A → B → C → A → B</strong></p>
 <p>The six starting addresses are distinct. The seventh entry, B in v3, is active. Allow seven reads and work out the count after each arrow. Will the assistant reach the table with a threshold of one? What about two? What changes if you count every familiar move since the start of the search?</p>
 <p><a href="progress.html?case=T26&amp;budget=7&amp;patience=2">Check your prediction in the browser</a> or run both commands.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">1</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">2</span>
 </code></pre></div>

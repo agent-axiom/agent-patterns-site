@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1982,6 +1984,8 @@ p1 = возвраты второго месяца / заказы второго 
 <h2 id="_3">Три пути для одного текста</h2>
 <p>Первый путь сохраняет черновик. Это точка отсчёта, относительно которой считаются улучшения и ухудшения.</p>
 <p>Второй путь заново вычисляет четыре числовых утверждения и собирает их в текст. Пятое предложение, содержащее объяснение, сохраняется. Основу вычислений можно выразить несколькими строками Python.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
 
 <span class="n">p0</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
@@ -2012,14 +2016,15 @@ p1 = возвраты второго месяца / заказы второго 
 <p>Поэтому исходные ошибки равны сумме исправленных и пропущенных, а итоговые — сумме пропущенных и внесённых. Эти равенства проверяет программа. Метка последнего предложения относится к сохранённому тексту. Если формулировка изменилась, её нужно оценить заново. Синоним сам по себе ошибкой не считается.</p>
 <h2 id="_5">Запуск и полученный результат</h2>
 <p>Распакуйте <a href="experiment.zip">архив главы</a>. Для воспроизведения опытов из этой папки достаточно Python 3.10+ без сети и ключей.</p>
-<p>Запустите <a href="experiment.py">сравнение</a> командой <code>python3 experiment.py</code>. Ключ <code>--json</code> выводит подробности, <code>--check</code> проверяет вычисления и разбор. В следующих опытах программы <code>check_explanation.py</code> и <code>compare_revisions.py</code> принимают <code>--case</code> для выбора случая и <code>--dataset</code> для указания файла данных.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Запустите <a href="experiment.py">сравнение</a> командой <code>python3 experiment.py</code>. Ключ <code>--json</code> выводит подробности. В следующих опытах программы <code>check_explanation.py</code> и <code>compare_revisions.py</code> принимают <code>--case</code> для выбора случая и <code>--dataset</code> для указания файла данных.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> С ключом <code>--check</code> программа проверяет вычисления и разбор данных на контрольных примерах. Сохранённые ответы здесь не нужны.</p>
 <p>В A–F без ошибок были две сводки. После пересчёта их стало пять. В D пересчёт оставил голословный вывод об упаковке. Редактор указал, что причину роста установить нельзя. В F редактор написал «Доля возвратов осталась прежней, поскольку число заказов и число возвратов выросли вдвое». Таблица подтверждает эту связь, хотя исходный текст звучал иначе.</p>
 <p>3 декабря 2026 года Codex получил все шесть черновиков <a href="codex-prompt.txt">одним сообщением</a> без контекста книги, разметки и инструментов. <a href="codex-response.json">Единственный ответ</a> исправил все семь ошибок. Версия модели и настройки неизвестны. Счётчики для всех серий собраны в <a href="#recalculation-results">общей таблице</a>.</p>
 <h2 id="_6">Может ли проверяющий испортить ответ</h2>
 <p>В <a href="editorial_revisions.json">контрольные правки</a> мы намеренно внесли две ошибки. В C заменили верные −25% на −33,33%, в F объяснили постоянство доли новой системой контроля качества. В E остался неверный знак.</p>
 <p>Ветка <code>control</code> исправила шесть ошибок, как и пересчёт. Но верны только три сводки против пяти. Если учитывать лишь исправления, обе внесённые ошибки останутся незамеченными. Это проверка оценщика на подготовленных текстах.</p>
 <h2 id="_7">Упражнение</h2>
-<p>В первом месяце не было возвратов среди 100 заказов, во втором вернули 5 из 100. Черновик сообщает об относительном росте на 5% и связывает его с упаковкой. Сначала запишите ожидаемый результат, затем сохраните следующий код в <code>exercise.py</code> рядом с <code>experiment.py</code> и выполните <code>python3 exercise.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> В первом месяце не было возвратов среди 100 заказов, во втором вернули 5 из 100. Черновик сообщает об относительном росте на 5% и связывает его с упаковкой. Сначала запишите ожидаемый результат, затем сохраните следующий код в <code>exercise.py</code> рядом с <code>experiment.py</code> и выполните <code>python3 exercise.py</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
 
 <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
@@ -2133,6 +2138,8 @@ p1 = возвраты второго месяца / заказы второго 
 нужно установить, какое утверждение проверять и с какими данными
 его можно сопоставить.</p>
 <h3 id="run-explanation-check">Воспроизведите три решения</h3>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py
 python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S3<span class="w"> </span>--json
 </code></pre></div>
@@ -2181,6 +2188,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 </code></pre></div>
 <p>Ноль в первом месяце означает, что в доступном фрагменте нет
 записей за этот месяц.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--dataset<span class="w"> </span>my_source_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2255,6 +2264,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <p>Программа применяет <a href="revision_cases.json">правки</a> и только затем загружает <a href="revision_annotations.json">разметку</a>. Оценщик проверяет числа, вклад упаковки и обвинение поставщика. Разметка верна для этих фраз и этих версий документов. Если в журнале исправили разбивку возвратов, заново проверьте, чем подтверждается каждая фраза. Идентификатор журнала при этом может остаться прежним.</p>
 <h3 id="run-revision-comparison">Воспроизведите сравнение двух политик</h3>
 <p>В R1–R5 обе правки одного черновика написаны вручную. Попробуйте предсказать, где ограничение полей спасёт результат, а где помешает исправлению.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py
 python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--json
 </code></pre></div>
@@ -2267,6 +2278,8 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <p>Скопируйте <code>revision_cases.json</code> в <code>my_revision_cases.json</code>. В R1
 в объекте <code>scoped</code> замените список <code>source_ids</code> на
 <code>["supplier-change"]</code>. Формулировку и числовые поля оставьте прежними.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--dataset<span class="w"> </span>my_revision_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2338,6 +2351,8 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <p>В предварительной выгрузке весь прирост отнесён к несоответствию описанию. Выгрузка отозвана, поэтому причины по ней установить нельзя.</p>
 </blockquote>
 <p>Какой исходный дефект устранён, какой остался? Сначала разметьте эту правку. Затем выполните обе команды и сравните своё решение с ответами модели.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paired_revisions.py
 python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--json
 </code></pre></div>
@@ -2405,6 +2420,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Функция заменяет четыре числа в начале текста. Если дальше сказано «10 дополнительных возвратов», это утверждение нужно отдельно сверить с журналом.</p>
 <h3 id="recalculation-exercise">Запустите пример и проверьте N3</h3>
 <p>Перед запуском решите, что должно измениться в N3. Было 12 возвратов из 360 заказов, стало 18 из 480. Какое относительное изменение получится, если считать по точным долям? Что из заключения о дефекте маркировки можно оставить, если проверены два из восьми пунктов выдачи?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>recalculation.py<span class="w"> </span>--case<span class="w"> </span>N3<span class="w"> </span>--json
 </code></pre></div>
 <p>Сравните <code>draft</code>, <code>after_recalculation.response</code> и две записи <code>results</code>. В списках <code>fixed</code>, <code>missed</code> и <code>introduced</code> расчётные поля начинаются с <code>number:</code>. Формулу можно проверить вручную по исходным счётчикам, а вывод — сверить с журналом.</p>
@@ -2413,7 +2430,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Точное отношение долей равно (18/480) / (12/360) = 1,125. Относительное изменение составляет +12,5%. Начальная доля показывает 3,33% после округления. Если использовать это представление как знаменатель, получится около +12,61%. Три подтверждённых возврата из-за маркировки можно оставить со ссылкой на журнал с двумя пунктами. Причина роста по всей сети из этого журнала не следует.</p>
 </details>
 <h3 id="recalculation-results">Сравнение правок на трёх наборах</h3>
-<p>Запустите <code>python3 recalculation.py</code>. В N программа сверяет <a href="recalculation_records.json">ответы</a> с <a href="recalculation_reference.json">эталоном</a>, заданным до вызовов, и проверяет ссылку на реестр. <a href="recalculation_review.json">Объяснения и ссылки</a> оценивали, не зная режима правки.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Запустите <code>python3 recalculation.py</code>. В N программа сверяет <a href="recalculation_records.json">ответы</a> с <a href="recalculation_reference.json">эталоном</a>, заданным до вызовов, и проверяет ссылку на реестр. <a href="recalculation_review.json">Объяснения и ссылки</a> оценивали, не зная режима правки.</p>
 <p>Сначала выберите набор. В A–F один ответ охватывает сразу шесть черновиков. В M числа уже верны, а в N их нужно исправить. Сопоставляйте способы внутри одного набора. «Верно» показывает число сводок без ошибок из шести. В столбце «Ошибки» читаем слева направо <strong>исправлено / пропущено / внесено</strong> относительно исходных черновиков.</p>
 <table>
 <thead>
@@ -2484,7 +2501,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Почему восемь исправлений дали ноль верных сводок? В N код устранил все восемь числовых ошибок. Во всех шести объяснениях остались ошибки, восемь в сумме. В последней строке код исправил половину ошибок ещё до вызова модели.</p>
 <p>В N6 обе правки различили отметки (7 → 17) и возвраты с отметками (6 → 13). Только ограниченная прямо упомянула две метки у одного возврата. Эталон засчитывает обе формулировки.</p>
 <p>Для каждой модельной ветки M и N применены все шесть ответов, по вызову на черновик. В таблице указана сумма выходных токенов за шесть вызовов. Прочерк означает, что сравнимого замера нет. Входы и доля кэша различались. По этим числам нельзя судить о стоимости или надёжности на новых данных.</p>
-<p>Для новых ответов нужен настроенный Codex CLI. Выполните <a href="record_paired.py"><code>python3 record_paired.py --output new_paired.json</code></a> для M или <code>python3 recalculation.py --record --output new_recalculation.json</code> для N. Объяснения и ссылки оцените заново.</p>
+<p><span class="run-mode run-mode-model">Вызов модели</span> Обе команды передают учебные данные в Codex CLI. Перед запуском проверьте настройки и тариф. Выполните <a href="record_paired.py"><code>python3 record_paired.py --output new_paired.json</code></a> для M или <code>python3 recalculation.py --record --output new_recalculation.json</code> для N. Объяснения и ссылки оцените заново.</p>
 <h2 id="reconcile-before-recalculation">Когда пересчёт нужно отложить</h2>
 <p>В N1–N6 исходные числа уже прошли сверку. Теперь в реестре есть 20 возвратов, а число заказов указано только в сводке. Можно ли делить на 400?</p>
 <p>Обе политики получают <a href="reconciliation_cases.json">одинаковые данные</a>. Показатель, месяцы заказов и окна наблюдения совпадают. Сверяем сами счётчики. У 1 из 100 и 2 из 200 доли равны, хотя оба счётчика различаются.</p>
@@ -2528,6 +2545,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </table>
 <h3 id="reconciliation-exercise">Упражнение. Где остановиться в V4?</h3>
 <p>Посмотрите на V4. Какая доля получится по реестру? Какая — по сводке? Назовите поле, которое надо сверить, и решите, может ли читатель принять цифру из реестра сейчас.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--json
 python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--after-check<span class="w"> </span>--json
 </code></pre></div>
@@ -2537,12 +2556,14 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <p>18 из 600 дают 3%, а 18 из 500 — 3,6%. Спорный знаменатель — число заказов второго месяца. До сверки 3% остаются предварительной оценкой с пометкой <code>prefer_register</code>. Журнал закрытия периода затем подтверждает 600 заказов. В сводку не попал последний пакет из 100 заказов. На новых данных обе политики возвращают 3% со статусом <code>verified</code>.</p>
 </details>
 <h3 id="reconciliation-results">Проверим обе политики на всех случаях</h3>
-<p>Запустите <code>python3 reconcile_counts.py</code>, затем добавьте <code>--after-check</code>. До сверки обе политики подтверждают V5 и V6. На остальных четырёх случаях первая даёт оценки, вторая останавливается. После сверки обе подтверждают все шесть результатов.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Запустите <code>python3 reconcile_counts.py</code>, затем добавьте <code>--after-check</code>. До сверки обе политики подтверждают V5 и V6. На остальных четырёх случаях первая даёт оценки, вторая останавливается. После сверки обе подтверждают все шесть результатов.</p>
 <p>Только после выбора действия сопоставьте оценки с <a href="reconciliation_reference.json">эталоном</a>. В V1 нашли 500 заказов вместо 400, доля снизилась с 5% до 4%. В V3 убрали пять дублей возвратов. В V2 и V4 оценки совпали с итогом, но узнать это удалось лишь после сверки. До неё обе оценки имели статус <code>provisional</code>.</p>
 <p>В V6 при нуле возвратов из 250 заказов можно сообщить рост на 2 п. п. Относительное изменение от нуля не определено. Сравните <code>"relative": null</code> внутри готового расчёта с <code>"figures": null</code> при остановке. Только в первом случае сводку можно выпускать с оговоркой. Для предварительной оценки укажите, где проверить спорное число, например в журнале уникальных заказов за месяц.</p>
 <h2 id="retry-feedback">Когда дать редактору вторую попытку</h2>
 <p>Вспомните <a href="#run-revision-comparison">R4</a>. Редактор верно объяснил рост возвратов, но добавил запрещённое поле <code>relative</code>. Программа отклонила всю правку. В <a href="#reconciliation-policies">V1</a> тоже нельзя принять результат — в реестре нет числа заказов. <strong>В каком случае повтор поможет без новых данных?</strong> Напишите редактору одну фразу, прежде чем открывать разбор.</p>
 <p><a href="feedback.html">Сравнить три решения в браузере</a> · <a href="feedback.py">Код</a> · <a href="experiment.zip">Архив главы</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py
 python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span class="w"> </span>R4<span class="w"> </span>--general<span class="w"> </span>R1<span class="w"> </span>--specific<span class="w"> </span>R3
 </code></pre></div>
@@ -2554,7 +2575,9 @@ python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span cl
 <p>Вторая команда даёт общей просьбе R1, а точному замечанию — R3. Теперь общая просьба сработала. В R3 набор полей верен, но редактор снова приписал рост возвратов поставщику. <strong>После повтора проверьте и то, что редактора не просили менять.</strong></p>
 <p>В R1 правка сразу верна. В V1 нужно запросить число заказов за второй месяц. В обоих случаях все три стратегии дают <code>retries=0</code>.</p>
 </details>
-<p>Готовые ответы не покажут, какая просьба чаще помогает модели. Получите оба запроса командой <code>python3 feedback.py --prompts</code>. Отправьте их одной модели в отдельных диалогах с одинаковым лимитом. Подготовьте файл для ответов и замените в нём значения <code>general</code> и <code>specific</code> полученными объектами JSON.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Готовые ответы не покажут, какая просьба чаще помогает модели. Получите оба запроса командой <code>python3 feedback.py --prompts</code>. Отправьте их одной модели в отдельных диалогах с одинаковым лимитом. Подготовьте файл для ответов и замените в нём значения <code>general</code> и <code>specific</code> полученными объектами JSON.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py<span class="w"> </span>--example<span class="w"> </span>--output<span class="w"> </span>pair.json
 python3<span class="w"> </span>feedback.py<span class="w"> </span>--replies<span class="w"> </span>pair.json<span class="w"> </span>--json
 </code></pre></div>
@@ -2626,19 +2649,22 @@ python3<span class="w"> </span>feedback.py<span class="w"> </span>--replies<span
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span><span class="run-mode run-mode-replay">Воспроизведение</span> Режим зависит от выбора между keep и edit.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>FIGURES<span class="w"> </span>--explanation<span class="w"> </span>EXPLANATION<span class="w"> </span>--north<span class="w"> </span>NORTH
 </code></pre></div>
-<p>Сопоставьте общий статус с отдельными результатами для <code>Overall</code> и <code>North</code>. Режим <code>--json</code> покажет ошибки в числах, повод для сверки и допущение, если вы его выбрали. После правки сравните вход модели в <code>overall.editor.input</code> с итоговой сводкой в <code>overall.draft</code>. Упражнение работает офлайн и использует сохранённый ответ модели.</p>
+<p>Сопоставьте общий статус с отдельными результатами для <code>Overall</code> и <code>North</code>. Режим <code>--json</code> покажет ошибки в числах, повод для сверки и допущение, если вы его выбрали. После правки сравните вход модели в <code>overall.editor.input</code> с итоговой сводкой в <code>overall.draft</code>. Упражнение работает офлайн. При выборе <code>keep</code> программа не читает ответ модели. При выборе <code>edit</code> она загружает сохранённый ответ, но применяет правку только после проверки чисел.</p>
 <details>
 <summary>Разбор. Как подготовить сводку в два приёма</summary>
 <p><strong>Пересчитайте общие числа.</strong> Доли 4% и 6% верны. Разность составляет <strong>+2 п. п.</strong>, относительное изменение — <strong>+50%</strong>. Если оставить единицу «%» и запросить правку, модельный шаг будет ждать верного числового блока.</p>
 <p><strong>Разрешите менять только объяснение и ссылки.</strong> Передайте модели пересчитанную общую сводку, реестр и журнал изменений. Строку по «Северу» в запрос не включайте. Программа принимает только <code>explanation</code> и <code>source_ids</code>. Четыре числовых поля она берёт из сводки. При 600 заказах в каждом месяце число возвратов из-за нехватки крепежа выросло с 6 до 18. Число прочих возвратов осталось прежним — 18. Журнал указывает дату отмены взвешивания. Чтобы связать отмену с ростом возвратов, нужны данные о проверках конкретных посылок. <a href="chapter_exercise_edit.json">Сохранённая правка</a> оставляет вывод о вкладе категории и убирает утверждение о причине роста.</p>
 <p><strong>Отложите только складскую строку.</strong> В реестре «Севера» нет числа заказов за второй месяц. Запросите число уникальных заказов из журнала закрытия месяца. Пока его не подтвердили, можно принять общую часть. Программа вернёт <code>partial</code>. После сверки тот же набор решений даст <code>ready</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop
 python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop<span class="w"> </span>--after-check
 </code></pre></div>
 <p>В <a href="chapter_exercise_after.json">новом снимке</a> нашли 160 заказов вместо предварительных 100. Доля второго месяца по «Северу» составляет 8 / 160 = <strong>5%</strong>. Попробуйте также <code>--north assume</code> на исходных данных. Скрипт покажет 8% как предварительную оценку, а статус полной сводки останется <code>partial</code>.</p>
-<p>Проверьте границу правки командой <code>python3 test_editor_scope.py</code> из архива главы. Если модель добавит поле <code>pp</code> со значением 9, программа отклонит всю правку (<code>rejected</code>). Если она напишет «9 п. п.» внутри объяснения, состав полей останется верным. Прежняя проверка относится к другому тексту, поэтому новое объяснение нужно проверить заново (<code>needs_review</code>).</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Проверьте границу правки командой <code>python3 test_editor_scope.py</code> из архива главы. Если модель добавит поле <code>pp</code> со значением 9, программа отклонит всю правку (<code>rejected</code>). Если она напишет «9 п. п.» внутри объяснения, состав полей останется верным. Прежняя проверка относится к другому тексту, поэтому новое объяснение нужно проверить заново (<code>needs_review</code>).</p>
 </details>
 <p>А если сначала нужно найти саму таблицу? В <a href="../agent-loop/">главе 9 «Агентный цикл и условие остановки»</a> начнём со старого имени в отчёте. Проследим каждое переименование и установим, когда источник можно считать подтверждённым.</p>
 <p><a href="../../fieldkit/#shift-2">Дежурство пастуха 2 · Безупречные 25 процентов</a></p>

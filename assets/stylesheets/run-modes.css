@@ -1,0 +1,29 @@
+/* Keep command labels outside the selectable and copyable shell code. */
+.md-typeset .run-mode {
+  display: inline-block;
+  font-size: .86em;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+  padding: .04em .5em;
+  margin-inline-end: .34em;
+  border-radius: .26em;
+  border-inline-start: .22em solid currentColor;
+  color: #365574;
+  background: #eaf1f9;
+}
+.md-typeset .run-mode-replay { color: #006253; background: #e2f5ef; }
+.md-typeset .run-mode-model { color: #824108; background: #fff0ce; }
+.md-typeset .run-modes {
+  margin-block: 1.15em .35em;
+  font-size: .93em;
+  line-height: 1.6;
+  break-after: avoid;
+}
+.md-typeset .run-modes + :is(pre, .highlight, .highlighttable) { margin-top: .35em; }
+[data-md-color-scheme="slate"] .md-typeset .run-mode { color: #bcdbff; background: #243953; }
+[data-md-color-scheme="slate"] .md-typeset .run-mode-replay { color: #a1efde; background: #193f39; }
+[data-md-color-scheme="slate"] .md-typeset .run-mode-model { color: #ffdba0; background: #53351f; }
+@media print {
+  .md-typeset .run-mode { color: inherit !important; background: none !important; border: 1px solid; }
+}

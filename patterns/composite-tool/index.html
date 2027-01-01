@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1526,6 +1528,8 @@
 <p>Why give the agent this responsibility? For M2, it only needs to change the grouping in <code>get_counts</code> to <code>channel</code>. The tool returns two rows and the same formula gives a checkable answer for each channel. This interface also carries a risk. When building the formula, the agent can pick <code>placed</code> instead of <code>delivered</code>. Both fields are present and both contain integers. The division succeeds.</p>
 <h2 id="_3">What one function takes on</h2>
 <p>A composite tool places a stable operation behind one call. The function reads the definition, requests the counts for the selected month, looks up the unit by key, and uses the fields from the definition in the calculation. An ordinary program can call it too. Extract the <a href="experiment.zip">Python example</a> and run this snippet in an interpreter from the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Tools</span><span class="p">,</span> <span class="n">load_json</span>
 
 <span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data.json"</span><span class="p">))</span>
@@ -1582,12 +1586,16 @@
 <h2 id="_5">What the example actually runs</h2>
 <p>The recording contains the actions a Codex agent selected for four requests as it received results from available tools. It preserves the function names, arguments, and final selection of fields. This is one experiment, so it can't establish how often the model makes mistakes. Each run executes those actions against the data again. The composite function takes its period and grouping from the agent's <code>get_counts</code> call. Both paths calculate over the same subset. Evaluation uses a separate reference after the calculation. It checks the number and unit as well as which fields and period produced the result. <a href="decisions.json">Agent actions</a> · <a href="expected.json">References for the four requests</a></p>
 <p>For an offline run, Python 3.12 is enough. The first command compares all four requests. The second demonstrates the substitution on the March data. The third prints the arguments and results of all calls for the channel breakdown.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--wrong-denominator
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--json
 </code></pre></div>
 <h3 id="read-accounting">Who reads the data again?</h3>
 <p>Run the <a href="read_counts.py">M1 check</a> from the chapter archive. It feeds recorded actions to <code>live.py</code> in place of model replies. You can run it without Ollama.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>read_counts.py
 </code></pre></div>
 <p>Look at the first two rows of output. The <code>agent</code> row shows three reads the agent requested. On receiving <code>finish</code>, the program calls <code>replay_agent</code> to check the recording. It reads the definition, counts, and unit again. The <code>replay_agent</code> row shows these three reads. The <code>finish</code> action itself reads no source.</p>
@@ -1595,8 +1603,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>If the log changes between calculation and verification, the same query may return different counts. For mutable sources, store the tool responses along with their arguments and the snapshot version. Check the calculation against the data the agent saw.</p>
 <h3 id="record-actions">How to record a new run</h3>
 <p>You can separate evaluation of the calculation from evaluation of the model itself. With a local Ollama instance running, substitute the name of an installed model for <code>MODEL_NAME</code>. The script sends it requests, passes along the results of selected tools, and saves a new recording. Each request starts a new conversation. The script reports reads by the agent and the checker separately. The record lets you see whether the model chose a different month, grouping, or denominator. <a href="live.py">Script for new runs</a> · <a href="https://docs.ollama.com/api/chat">Ollama's local API</a></p>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Ollama selects actions.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Check the actions you just saved.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
 <h2 id="tool-catalog">Which tools can the agent see?</h2>
 <p>“What if we group orders by the month they were placed?” In M1, customers returned 10 of the 100 orders delivered in February. The export doesn't tell us how many of those orders were placed in January. For this experiment, add a separate summary. Of 125 orders placed in February, five had been returned by the same May 15 cutoff. That's <strong>4%</strong>. Dividing the original 10 by 125 would still mix two populations.</p>
@@ -1623,6 +1636,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
 <p>The two counters use <code>count</code> in place of <code>rate</code>. If search can return just one card, which will it show? Can you answer the question with it?</p>
 <p><a href="catalog.html">Try the comparison in your browser</a> · <a href="catalog.py">Code</a> · <a href="experiment.zip">Chapter archive</a></p>
 <p><strong>Now try K2.</strong> “What's the return rate for February orders?” The tags are <code>returns</code>, <code>rate</code> and <code>orders</code>. Dynamic search shows two cards, ranked by the number of matching tags. When the customer leaves the date basis unspecified, the agent picks the first function of the right kind. Which one will it choose? What changes if the report defaults to delivery month? Write down your prediction, then run these commands in the extracted folder.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py
 python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K4<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K2<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
@@ -1678,6 +1693,8 @@ python3<span class="w"> </span>catalog.py<span class="w"> </span>--k<span class=
 <li>For a control, multiply every marketplace count by four. That gives 24 returns out of 80 deliveries. Keep the website figures as they were. Predict what happens to the channel rates, their mean, and the overall rate.</li>
 </ol>
 <p>Extract the archive and run both commands from the directory containing <code>experiment.py</code>. The first uses February's data. The second changes only the marketplace volume in a copy of the data. <a href="experiment.zip">Chapter archive</a> · <a href="channel_shares.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py
 python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>equal-volume<span class="w"> </span>--json
 </code></pre></div>
@@ -1728,6 +1745,8 @@ python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<s
 <p>In the JSON output, <code>breakdown</code> includes the period, cutoff date, definition version, and unit. <code>channels</code> gives the rates together with their numerators and denominators. <code>pooled</code> gives the combined counts and the overall rate. For comparison, the script returns the mean separately in <code>mean</code>. It also uses the source counts and rounds only at the end. The comparison then isolates how each calculation assigns weights. The trace shows the same three reads, with one read for the grouped data.</p>
 </details>
 <p><strong>Check the edge cases for the tool.</strong> What rows should it give when there are records but zero deliveries? What should it report when there are no records for the month? Predict the results and compare the statuses of the two runs.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>march<span class="w"> </span>--json
 python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>april<span class="w"> </span>--json
 </code></pre></div>
@@ -1743,6 +1762,8 @@ python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<s
 <li>Suppose both rows are present and both show zero deliveries. What can you say about completeness and the overall rate?</li>
 </ol>
 <p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run sets marketplace returns and deliveries to zero. The second removes the marketplace row from a copy of the February data. <a href="experiment.zip">Chapter archive</a> · <a href="channel_coverage.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--json
 python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>missing-channel<span class="w"> </span>--json
 </code></pre></div>
@@ -1783,6 +1804,8 @@ python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case
 <p>The tool returns the reporting period, snapshot date, and metric definition version with the return and delivery counts. If a missing row arrives later, those fields help you check that it belongs to the same set of orders before recalculating the total.</p>
 </details>
 <p><strong>Check a genuine zero percent.</strong> The marketplace reports 20 deliveries and zero returns. Predict its rate and the overall rate, then check the result.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>zero-returns<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1799,6 +1822,8 @@ python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case
 <li>Now suppose the marketplace row arrives on May 22 with a May 15 snapshot. It contains 6 returns out of 20 deliveries. How does this change the checked result?</li>
 </ol>
 <p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run uses two different snapshot dates. The second uses a late row for the requested date. <a href="experiment.zip">Chapter archive</a> · <a href="snapshot_dates.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>same-snapshot<span class="w"> </span>--json
 </code></pre></div>
@@ -1831,6 +1856,8 @@ python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<s
 <p>For the original report, request the missing row with the same delivery period, definition <code>v1</code>, and May 15 cutoff. If the analyst wants to refresh the report, record the new cutoff and obtain both rows as of that date. The three fields and the source counts let a caller verify the total.</p>
 </details>
 <p><strong>Try two rows with the new cutoff.</strong> The website also has a May 22 update with 5 returns out of 80 deliveries. The marketplace still has 7 out of 20 as of May 22. First keep the request for May 15. Then explicitly change it to May 22. Predict when <code>checked</code> will return a rate.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>wrong-snapshot<span class="w"> </span>--json
 python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>new-snapshot<span class="w"> </span>--json
 </code></pre></div>
@@ -1847,6 +1874,8 @@ python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<s
 <li>Suppose the marketplace sends 6 out of 20 under <code>v1</code>. What rate will both branches return?</li>
 </ol>
 <p>Extract the archive and run the commands from the directory containing <code>experiment.py</code>. The first run uses two different definitions. In the second, both rows use <code>v1</code>. <a href="experiment.zip">Chapter archive</a> · <a href="metric_versions.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--json
 python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>same-version<span class="w"> </span>--json
 </code></pre></div>
@@ -1878,6 +1907,8 @@ python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<
 <p>A count of orders with a registered return cannot tell you how many orders meet the completed-return criterion. Renaming a field or changing its version label leaves the old count in place. To switch definitions, request both channel rows under the intended rule or recalculate them from events with order IDs and the dates when returns were registered and completed.</p>
 </details>
 <p><strong>Try two rows under the new version.</strong> The website sends 3 out of 80 under <code>v2</code> and the marketplace sends 4 out of 20 under <code>v2</code>. First keep the request for <code>v1</code>. Then explicitly request <code>v2</code>. Predict when <code>checked</code> will return a rate.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>wrong-version<span class="w"> </span>--json
 python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>new-version<span class="w"> </span>--json
 </code></pre></div>
@@ -1894,6 +1925,8 @@ python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<
 <li>Suppose <code>R3</code> has 7 out of 20 under the same key. What does simple summation give? What would you need to know before choosing between 6 and 7?</li>
 </ol>
 <p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first run shows an exact repeat. The second uses two rows with the same key and different counts. <a href="experiment.zip">Chapter archive</a> · <a href="duplicate_channels.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--json
 python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--case<span class="w"> </span>conflict<span class="w"> </span>--json
 </code></pre></div>
@@ -1929,7 +1962,7 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 <p>The code uses <code>tuple(row[field] for field in KEY_FIELDS)</code> to build the key. It keeps the counts from the first receipt. If the same key arrives with the same counts, only one row goes into the calculation. The <code>duplicates</code> list retains the key and both receipt IDs. You can then explain why the calculation used two of the three received rows.</p>
 <p>When counts differ, the tool adds an entry to <code>conflicts</code>. The <code>changed_counts</code> field identifies which count differs. In this example it is <code>returned</code>. The <code>checked</code> branch returns <code>conflicting_duplicate</code> and leaves <code>overall</code> empty. Receipt order alone tells you nothing about which counts are authoritative. If the source issues corrections, you need a revision number and a replacement rule, or confirmation from the source.</p>
 </details>
-<p><strong>Check what belongs in the key.</strong> Run the control with <code>python3 duplicate_channels.py --case clean --json</code>. Both branches receive one row per channel. Now suppose the website and marketplace send identical counts. The channel field gives them distinct keys, so both rows contribute. If the source sends warehouse partitions for each channel, find the partition identifier and check how the source guarantees that orders do not overlap across partitions.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <strong>Check what belongs in the key.</strong> Run the control with <code>python3 duplicate_channels.py --case clean --json</code>. Both branches receive one row per channel. Now suppose the website and marketplace send identical counts. The channel field gives them distinct keys, so both rows contribute. If the source sends warehouse partitions for each channel, find the partition identifier and check how the source guarantees that orders do not overlap across partitions.</p>
 <h2 id="chapter-exercise">Final exercise. Decide which rows belong in the overall rate</h2>
 <p>An analyst requests the return rate across all orders delivered in February 2026. The report covers the website and marketplace, uses the May 15 snapshot, and applies definition <code>v1</code>. Under that definition, an order contributes to the numerator if at least one return was registered by the snapshot date.</p>
 <p>The tool receives a batch of rows from several exports. Some rows may belong to other reports. Use the analyst's request to define the scope, then decide which rows in the batch can be used. Labels such as <code>R1</code> and <code>R2</code> identify individual receipts. Each fraction gives the number of orders with a return over the number of delivered orders.</p>
@@ -1966,6 +1999,8 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 <li>Decide whether the tool can return an overall rate. Write down the resulting fraction or the reason the tool would stop.</li>
 </ol>
 <p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first shows all four cases. The second isolates F2 so you can check which marketplace rows were excluded. <a href="experiment.zip">Chapter archive</a> · <a href="validate_breakdown.py">Exercise source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--json
 python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--case<span class="w"> </span>F2<span class="w"> </span>--json
 </code></pre></div>
@@ -2003,6 +2038,8 @@ python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--ca
 <h3 id="check-return-counts">Which error can an overall rate hide?</h3>
 <p>In F2 a new marketplace row, <code>R4</code>, arrives for February. It uses the May 15 snapshot and definition <code>v1</code>. Try three versions of the row in turn — 0 / 0, 1 / 0 and 21 / 20. What happens if you add each pair of counts to the website's 4 / 80? When would you send the report, and when would you ask for a correction?</p>
 <p>Write down your predictions. Pick a row in the <a href="count-check.html">interactive example</a> and select “Check counts.” To repeat all eight cases, run the first command in the extracted <a href="experiment.zip">chapter archive</a>. The second shows both outcomes for 21 / 20. <a href="count_check.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
 python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span class="w"> </span>excess<span class="w"> </span>--json
 </code></pre></div>
@@ -2063,7 +2100,7 @@ python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span
     <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delivered"</span><span class="p">]:</span>
         <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"exceeds_delivered"</span><span class="p">)</span>
 </code></pre></div>
-<p>Compare <code>6.0 / 20</code> with <code>6 / 20</code> in the interactive example. Both give 10% without validation. Which row would you ask the source to send again? Run <code>python3 test_return_counts.py</code> in the example directory. One test adds a repeat of a valid row and changes only the type of a count.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Compare <code>6.0 / 20</code> with <code>6 / 20</code> in the interactive example. Both give 10% without validation. Which row would you ask the source to send again? Run <code>python3 test_return_counts.py</code> in the example directory. One test adds a repeat of a valid row and changes only the type of a count.</p>
 </details>
 <h2 id="_6">Where to draw the tool boundary</h2>
 <p>For a card displaying one agreed metric, I'd give the agent a composite function. A change to the definition can then reach the calculation in one place, and the user can check the number against the returned counts. For an analyst investigating channels, I'd keep access to more detailed data. A high return rate on the marketplace tells you where to ask the next question. It doesn't tell you why customers returned their orders.</p>

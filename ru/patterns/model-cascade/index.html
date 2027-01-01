@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1851,6 +1853,8 @@
 <p><a href="playground.html?case=T2&amp;control=duplicate-qty&amp;budget=6">Передайте два поля <code>qty</code> в одном ответе</a>, сначала 4, затем 9. Обычный <code>json.loads</code> оставит 9. В примере <code>object_pairs_hook</code> позволяет заметить повтор до того, как одно значение вытеснит другое. Каскад отклоняет ответ (<code>duplicate</code>). При лимите 6 дорогая модель возвращает 4. При лимите 5 склад остаётся без команды.</p>
 <h2 id="_6">Запустите опыт</h2>
 <p>В симуляторе выберите обращение для подробного разбора. Сводка вверху относится ко всему выбранному набору. Для проверки одного обращения в терминале служит <code>--case</code>. В архиве лежат письма, инструкция моделям, сырые ответы, эталоны, выбранная проверка и код. Для воспроизведения достаточно Python 3 и распакованного архива. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T3<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -1860,6 +1864,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Первая команда повторит выбор правила на D1–D5. Вторая применит сохранённое правило ко всем шести тестовым обращениям. В третьем отчёте найдите поля <code>calls</code>, <code>cost</code> и <code>status</code> каждой стратегии. По ним можно проверить, получился ли на T3 готовый результат и сколько было списано.</p>
 <p>Что произойдёт, если вы оплатили обе попытки, а дорогая модель всё-таки вернула устаревшие 9 упаковок? Это можно проверить из папки с примером. Изменим ответ второй модели только в памяти, а в первый положим число строкой, чтобы вызвать переход.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">read</span>
 
 <span class="n">records</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"records.json"</span><span class="p">)</span>
@@ -1872,8 +1878,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Получится <code>wrong 6 None</code>. Стоимость этого обращения известна — 6 единиц. Верных результатов в прогоне нет, поэтому вычислить стоимость одного верного невозможно.</p>
 <p>Если у вас настроен Codex CLI с доступом к моделям, можно получить новую независимую запись. Следующие команды отправят обращения моделям и сохранят новые ответы в отдельный файл. Исторический прогон останется доступен для сравнения.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Codex CLI получит новые ответы обеих моделей.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Проверить только что сохранённые ответы.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json
 </code></pre></div>
 <h2 id="consistency">Все поля заполнены. Можно отправлять?</h2>
 <p>Вернитесь к T2. Как по самому письму, ещё до второго вызова, отклонить команду <code>Z-2402 set 9</code>?</p>
@@ -1900,6 +1911,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p>Зачем вообще платить за второй разбор, если из формы можно извлечь все три поля? Для стабильной формы я бы сразу составил команду в коде. Здесь мы оставили маршрут через модель, чтобы измерить цену одного исправления. На практике часто доступна лишь часть сведений. Например, из карточки обращения известен номер заказа, а действие и количество нужно извлечь из свободного текста. Тогда сверить удастся только номер.</p>
 <h3 id="consistency-cost">Сколько стоит одно исправление</h3>
 <p>Первый запуск <a href="consistency.py">consistency.py</a> использует исходные ответы. В двух следующих меняем <code>qty</code> компактной модели в T2 с 4 на 9. Что получит склад при каждом лимите?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>original
 python3<span class="w"> </span>consistency.py
 python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
@@ -1950,6 +1963,8 @@ python3<span class="w"> </span>consistency.py<span class="w"> </span>--budget<sp
 </details>
 <h3 id="consistency-limits">Что произойдёт, если проверка не поможет?</h3>
 <p>В первом прогоне ниже обе модели возвращают в T2 прежнее количество 9. Во втором восстановим исходный T2 и изменим только <code>qty</code> компактной модели в T5. Склад написал «16 подтверждаем, 19 пока под вопросом». Клиент попросил внести подтверждённое количество. Модель выбрала 19. В каком из этих двух случаев сотрудник получит ошибочную команду, даже если включить сверку?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>both-stale
 python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<span class="w"> </span>unconfirmed
 </code></pre></div>
@@ -1965,12 +1980,16 @@ python3<span class="w"> </span>consistency.py<span class="w"> </span>--scenario<
 <p>В исходной записи обе модели вернули 12. Подставим 6 только в дорогой ответ на T3. В T1, где просят добавить 3 упаковки пломб, подставим <code>add 30</code> в ответ компактной модели. Числа 30 в письме нет. Здесь эскалация может исправить ошибку.</p>
 <h3 id="escalation-pairs">Две эскалации и одна ошибка</h3>
 <p>Каждый запуск <a href="escalation.py">escalation.py</a> начинается с исходных T1–T6. Лимит на письмо — 6. Подмены остаются в памяти.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>original
 python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>one-box
 python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>extra-zero
 </code></pre></div>
 <p>В первом прогоне второй вызов в T3 подтверждает верную команду (<code>confirmed</code>). Во втором он портит её (<code>spoiled</code>). В третьем каскад исправляет T1 (<code>fixed</code>) и подтверждает T3. Каждый второй вызов стоит пять единиц независимо от результата.</p>
 <p>Теперь совместите обе подмены. Запишите, в каком заказе ошибётся компактная модель, а в каком — каскад. Сколько верных команд прибавится за две оплаченные эскалации? Сколько будет стоить один верный разбор у каждого варианта?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed
 </code></pre></div>
 <details>
@@ -2016,6 +2035,8 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
 <p>В прогоне <code>extra-zero</code> одна из двух эскалаций исправила ошибку, вторая подтвердила ответ. Получили один дополнительный верный разбор за 10 единиц. В <code>mixed</code> доля исправлений осталась той же, один из двух вызовов. Но вторая попытка на T3 свела прирост к нулю. Делить доплату на число дополнительных верных разборов теперь нельзя.</p>
 <p>Первый ответ уже получен. В <a href="../outcome-verification/#consensus">упражнении O3 из главы 17</a> сравните, сколько ещё вызовов модели и чтений накладной потребуют повтор, голосование и пересчёт.</p>
 <p>Может ли при нулевом <code>paid_net</code> число верных команд во всей очереди уменьшиться? Оставьте обе подмены и снизьте лимит на письмо до 5.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<span class="w"> </span>mixed<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <details>
@@ -2032,6 +2053,8 @@ python3<span class="w"> </span>escalation.py<span class="w"> </span>--scenario<s
     <span class="k">return</span> <span class="n">finish</span><span class="p">(</span><span class="s2">"wait"</span> <span class="k">if</span> <span class="n">held</span> <span class="k">else</span> <span class="s2">"stop"</span><span class="p">)</span>
 </code></pre></div>
 <p><a href="timeout.html">Выберите условия в браузере</a> или запустите <a href="timeout.py">timeout.py</a> из <a href="experiment.zip">архива</a>. Тайм-аут смоделирован. По условиям опыта повтор всегда стоит 5 и по умолчанию возвращает сохранённый ответ. Предскажите команду и максимальный расход.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>pending<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>charged<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span class="w"> </span>free<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2042,6 +2065,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>После сверки перенесите 5 из резерва в расход (<code>charged</code>) или снимите резерв, если списания точно не будет (<code>free</code>). В первом случае потрачено 11 единиц с автоматическим повтором и 6 с проверкой остатка. Во втором обе укладываются в 6 и возвращают команду.</p>
 </details>
 <p>Проверьте границу при <code>charged</code>. С лимитом 10 на повтор остаётся 4, с лимитом 11 — ровно 5. Запустите второй случай с ещё одним тайм-аутом.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">11</span><span class="w"> </span>--retry<span class="w"> </span>timeout<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Оба варианта потратили 11, команды нет. Если библиотека сама повторяет запрос, включите её попытки в тот же расчёт или отключите встроенные повторы. Иначе приложение увидит один вызов там, где счёт выставят за два.</p>
@@ -2051,6 +2076,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p><a href="mix.json">Ответы обеих моделей</a> заданы вручную. В парах <code>plain</code> и <code>boxed</code> первым идёт ответ компактной модели. Во всех письмах про короба компактная модель возвращает число, которого нет в тексте. Поэтому <code>grounded</code> отклонит каждый такой ответ.</p>
 <p>Во второй очереди в K3 просят добавить четыре короба по пять упаковок. Первый ответ — <code>add 20</code>, второй — <code>add 5</code>. Прежде чем запускать пример, решите, какой способ даст верную команду. Сколько переходов может позволить себе каскад при лимите 6 на письмо, чтобы потратить на очередь меньше 30 единиц?</p>
 <p><a href="mix.html">Соберите свою очередь</a> или запустите <a href="mix.py">пример</a> из <a href="experiment.zip">архива главы</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы и цены заданы условиями опыта.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2120,6 +2147,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>При четырёх переходах каскад потратит 6 + 4 × 5 = 26. Пятый поднимает расход до 31. Во второй очереди дорогая модель исправила K1 и K4, но в K3 вместо 20 упаковок оставила 5. Верных команд стало на одну больше, чем у компактной. Столько же дала дорогая модель напрямую, на единицу дешевле.</p>
 </details>
 <p>Снизьте лимит до 5 единиц на письмо. Сравните каскад с прямым вызовом дорогой модели. Сколько писем останется без команды в каждой очереди? Запишите прогноз, затем проверьте его.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2127,6 +2156,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--billing<span 
 <p>Каскад тратит 6 в обеих очередях. В первой он выдаёт пять верных команд и одну удерживает. Во второй выдаёт одну верную и удерживает пять. За верный разбор выходит 1,20 и 6,00. Дорогая модель во второй очереди тоже обходится в 6,00 за верный разбор. Вместо пяти пропусков у неё одна ошибка. Если во всех шести письмах укажут короба (<code>111111</code>), каскад не выдаст ни одной команды. Цена верного разбора не определена.</p>
 </details>
 <p>Верните лимит 6 на письмо. Склад примет очередь, только если все шесть команд верны. Какой способ обойдётся дешевле всего при этом условии, если в коробах заказали только K1? А если только K3? Запишите оба ответа. В <a href="mix.html">интерактивном примере</a> выберите «Только K3» или сравните два запуска.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">100000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="w"> </span><span class="m">001000</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2158,10 +2189,10 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </tbody>
 </table>
 <p>В первой очереди выгоднее каскад. В K1 второй вызов исправил 18 упаковок на 12. Во второй очереди все шесть команд верны только у компактной модели. В K3 она верно вычислила 4 × 5 = 20, но числа 20 в письме нет. Проверка <code>grounded</code> вызвала дорогую модель, и та заменила 20 на 5 (<code>K3=spoiled</code>).</p>
-<p>Доля сложных писем и расход каскада одинаковы. Цена верного разбора выросла с 11 / 6 ≈ 1,83 до <strong>11 / 5 = 2,20</strong>. Сравнение можно проверить командой <code>python3 test_queue_composition.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Доля сложных писем и расход каскада одинаковы. Цена верного разбора выросла с 11 / 6 ≈ 1,83 до <strong>11 / 5 = 2,20</strong>. Сравнение можно проверить командой <code>python3 test_queue_composition.py</code>.</p>
 </details>
 <p>Повторите команду с той же маской <code>001000</code>, заменив <code>--budget 6</code> на <code>--budget 5</code>. После первого вызова остаётся 4 единицы, а второй стоит 5. Каскад пропускает K3 (<code>K3=budget_fallback</code>). Верных команд по-прежнему пять, расход на очередь снизился до 6. За верный разбор вышло <strong>6 / 5 = 1,20</strong>. Склад получил пять верных команд и ни одной ошибочной. Одно письмо осталось для ручного разбора.</p>
-<p>Проверьте оба случая командой <code>python3 test_mix.py</code> из архива главы.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Проверьте оба случая командой <code>python3 test_mix.py</code> из архива главы.</p>
 <h2 id="queue-budget">Две эскалации на пять заявок</h2>
 <p>Теперь у нас 15 единиц <strong>на всю очередь</strong>. Пять писем уже разобраны за 5. Все прошли обязательные проверки. Остатка хватит на два повторных разбора по 5. Выберем письма по порядку (<code>fifo</code>), ожидаемому приросту верных команд (<code>gain</code>), цене ошибки (<code>loss</code>) или ожидаемому снижению потерь (<code>weighted</code>).</p>
 <h3 id="queue-choice">Выберите два письма до просмотра ответов</h3>
@@ -2216,6 +2247,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </table>
 <p><strong>Бюджет считаем в единицах, потери — в баллах.</strong> Ошибка в Q3 поправима при сборке, в Q5 придётся возвращать машину. Верная команда стоит ноль баллов. Для Q1 ожидаем (4 − 3) / 10 = 0,1 дополнительной верной команды на повтор, или 0,1 × 12 = 1,2 балла экономии.</p>
 <p>Выберите две заявки ради точности и две ради снижения потерь. В режиме <code>--plan</code> <a href="queue_budget.py">программа</a> не читает ответы текущей смены.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--plan
 </code></pre></div>
 <details>
@@ -2233,6 +2266,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
     <span class="k">return</span> <span class="n">gain</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">*</span> <span class="n">item</span><span class="o">.</span><span class="n">loss</span>
 </code></pre></div>
 <p>При равных тарифах и независимых оценках берём самые высокие положительные оценки. При равенстве — более раннее письмо. Остаток можно сохранить. Теперь программа зафиксирует выбор и откроет <a href="queue_outcomes.json">результаты</a>. Сравните их с <code>compact</code>, где повторов нет.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py
 </code></pre></div>
 <details>
@@ -2289,6 +2324,8 @@ python3<span class="w"> </span>mix.py<span class="w"> </span>--mask<span class="
 </details>
 <h3 id="queue-boundary">Когда стоит изменить выбор</h3>
 <p>Склад успевает проверить Q5 до отгрузки. Теперь цена ошибки в нём всего 3 балла. Какое письмо займёт его место? Отдельно верните исходные цены и уменьшите общий бюджет с 15 до 14. Кому достанется единственный повтор по правилу <code>weighted</code>?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">14</span>
 </code></pre></div>
@@ -2323,6 +2360,8 @@ python3<span class="w"> </span>queue_budget.py<span class="w"> </span>--budget<s
 <h3 id="stream-orders">Одинаковое начало, разная цена ожидания</h3>
 <p>В первой смене после Q3 и Q4 приходят Q5, Q2 и Q1. Во второй поменяем местами третье и пятое письма. Ответы обеих моделей, цены ошибок и бюджет оставим прежними. У Q5 ожидаемая экономия 4 балла, у Q2 — 0,9, у Q1 — 1,2. Определите, какое письмо получит последний вызов в каждой смене.</p>
 <p>В <a href="stream_budget.py">stream_budget.py</a> цифры <code>--order</code> задают порядок писем, <code>left</code> показывает остаток вызовов после решения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34521</span>
 python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span>
 </code></pre></div>
@@ -2374,6 +2413,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<s
 </details>
 <h3 id="stream-release">А если держать резерв до последнего письма?</h3>
 <p>Повторите вторую смену с <code>--release-at 5</code>. Затем вернитесь к первой и представьте, что склад успевает проверить Q5 до отгрузки. Как в предыдущем опыте, цена ошибки в Q5 теперь 3 балла. Прежде чем запускать команды, решите, дойдёт ли очередь до повторного разбора Q1.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--order<span class="w"> </span><span class="m">34125</span><span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span>
 python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release-at<span class="w"> </span><span class="m">5</span><span class="w"> </span>--q5-loss<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
@@ -2383,6 +2424,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 <p>Во втором прогоне оценка Q5 падает до 0,4 × 3 = 1,2 балла. Резерв достаётся последнему письму Q1. Там вторая модель портит правильную команду и предлагает снять один короб вместо двух. Ошибки в Q4 и Q5 стоят по 3 балла, в Q1 — ещё 12. Получаем 18 баллов потерь против 3 при немедленном расходе с той же сниженной ценой Q5.</p>
 </details>
 <p>Проверим оба правила на всех 120 перестановках пяти писем. Без дополнительных параметров скрипт вернёт исходную цену Q5 и откроет резерв с четвёртого письма.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--all-orders
 </code></pre></div>
 <p>Резерв выиграл в 72 случаях, проиграл в 24. Откуда 24 ничьи? Если Q5 идёт вторым, оба правила отдают ему последний вызов. Остальные четыре письма можно расставить 24 способами.</p>
@@ -2392,6 +2435,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 <p>На пять писем выделено 15 единиц. После пяти первых разборов по единице хватит на два повтора по 5. Цель — <strong>свести к минимуму потери от ошибок</strong>. Остаток тратить необязательно.</p>
 <h3 id="shift-rule">Сначала выберите правило</h3>
 <p>Все черновики прошли проверку. В <a href="exercise.py">упражнении</a> вы видите оценки по десяти похожим письмам и цену ошибки. Эталоны откроются после смены. Запишите правило до запуска.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Для подсказок выберите <code>1</code> (сразу) или <code>2</code> (резерв). Любую подсказку можно отклонить.</p>
@@ -2446,6 +2491,8 @@ python3<span class="w"> </span>stream_budget.py<span class="w"> </span>--release
 </details>
 <h3 id="shift-replay">Измените одно решение</h3>
 <p>Параметр <code>--picks</code> воспроизводит ваш выбор. Предскажите, как изменятся расход, число верных команд и потери, если перенести повтор с S2 на S4.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru<span class="w"> </span>--picks<span class="w"> </span><span class="m">11000</span>
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru<span class="w"> </span>--picks<span class="w"> </span><span class="m">10010</span>
 </code></pre></div>

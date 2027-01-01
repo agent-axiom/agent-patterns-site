@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1405,10 +1407,14 @@
 <h2 id="_3">Compare the two versions</h2>
 <p>Start with request S2. Read the customer's message and both replies, then change the extracted quantity back to 120. See which check detects the change. The interactive example retains the original Russian request and responses. <a href="playground.html">Run the example in the browser</a></p>
 <p>You can run the same experiment locally without network access or API keys. Download and extract the archive, and run these commands in the resulting directory. Python 3.12 is enough. The first run prints the comparison, and the second shows the trace for S4. <a href="experiment.zip">Download the Python example</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S4
 </code></pre></div>
 <p>After the second run, open Python in the same folder and execute just the last two steps. The fields and rules are sufficient for them. The reference answer stays out of these steps and is used later to score the result.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">chain</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_reply</span><span class="p">,</span> <span class="n">validate_fields</span>
@@ -1472,6 +1478,8 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
         <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
     <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_run.py
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--records<span class="w"> </span>copies-120.json
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--records<span class="w"> </span>copies-250.json
@@ -1512,12 +1520,16 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <p><strong>Full replay.</strong> Before validation, the program reconstructs all three fields from the change log. For each field, it finds the last change and retains the message ID. You can check this version by hand and use it as a baseline for a more selective strategy.</p>
 <p><strong>Selective update.</strong> For each field, the program keeps its value and source together. After M2 it resolves only the quantity. After M3 it resolves only the size. Both strategies validate the entire current order and render the draft again. Otherwise the field could correctly show A5 while the operator's letter still said A4.</p>
 <p>Download the <a href="experiment.zip">chapter archive</a> and run the <a href="late_correction.py">late correction example</a> in the same folder as <code>chain.py</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L1
 </code></pre></div>
 <p>Count fields resolved <strong>after the initial extraction</strong>. Across the two corrections in L1, full replay resolves six fields and selective update resolves two. Both strategies validate twice and render two drafts. These figures count fields and processing steps. To estimate latency or the cost of model-based extraction, measure those on the model you intend to use. This experiment runs locally on prepared records.</p>
 <h3 id="late-correction-same-reply">When the same reply hides a mistake</h3>
 <p>For L2, the customer initially requests layout M-900, size A5, and 250 copies. They then change the quantity to 240. Before you run the case, predict two outcomes. Will the letter change? What record would tell the operator whether the chain picked up the correction?</p>
 <p>Test your prediction against the two records. In <code>stale_control</code> the program deliberately submits the old fields for validation after M2.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L2<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1561,6 +1573,8 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <p><strong>Automatic rollback</strong> interprets M4 as “undo the last edit.” The most recent edit changed A4 to A5, so the program restores M2, with its run of 80 copies. The layout, size, and quantity pass the same checks as before. The operator gets a draft in one turn. This policy gives “previous” a precise meaning inside the program. The customer may have a different convention in mind.</p>
 <p><strong>A clarifying question</strong> names the difference between the alternatives. For example, “Would you like A4 with 80 copies, or the original A4 order for 120?” A yes to a question about A4 alone would fit both orders. Choosing a quantity identifies one version in this history. M3 stays current while the customer chooses. Once the choice arrives, the program takes all three fields from the selected version, validates them, and prepares a fresh draft.</p>
 <p>The <a href="experiment.zip">chapter archive</a> contains the <a href="previous_version.py">version rollback example</a>. It reconstructs the L1 history and runs both strategies against the same messages up to and including M4. The <code>ask</code> branch presents two options. In this experiment M5 carries the selected option’s ID, <code>M2</code> or <code>M1</code>, as if the customer had selected a button on a form. The <code>auto</code> branch rolls back as soon as it receives M4. Both run locally on prepared data.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R2
 python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--json
 </code></pre></div>
@@ -1608,6 +1622,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>The operator offers two options in this order. The first is M2, A4 with 80 copies. The second is M1, A4 with 120 copies. The customer replies in M5, “The first option, but make it 100 copies.”</p>
 <p>Write down which version the customer selected and which message should supply each field. What draft would restoring the whole version produce? What would the draft say if it also used the second part of the reply? Predict whether both sets of fields pass validation.</p>
 <p>Download and extract the chapter archive. Run the example from the directory containing <code>chain.py</code>. Both branches receive the same two values extracted in advance from M5, <code>option=1</code> and <code>copies=100</code>. The script selects the first option in the order shown to the customer. <a href="experiment.zip">Chapter archive</a> · <a href="restore_with_correction.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py
 </code></pre></div>
 <details>
@@ -1643,6 +1659,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>The validator sees the order fields and the print shop's rules. Both 80 and 100 are allowed, so both drafts pass validation. To catch the dropped correction, compare the quantity used in the draft with M5. The <code>--json</code> output shows this check as <code>kept_requested_copies</code>.</p>
 </details>
 <p><strong>Test the limit.</strong> Change 100 to 250 in the reply. The print shop accepts orders of 1 to 200 copies. Write down what validation should report for each branch and what quantity saved M2 should retain. Then run the example and compare <code>fields</code>, <code>validation</code>, and <code>draft</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">250</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1653,6 +1671,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>Continue the 250-copy case. After M5, the order with layout M-207 and size A4 is waiting for a corrected quantity. In M6 the customer answers the quantity question with “Then make it 180.”</p>
 <p>Predict what fields the validator receives if the handler sees only the values extracted from M6. Then suppose the handler also receives the order fields saved after M5. Write down what information it would have to ask the customer for in each case.</p>
 <p>Extract the chapter archive and run the example from the directory containing <code>chain.py</code>. Both branches receive the same prepared update, <code>copies=180</code>. The example already links the number to the quantity question and compares what fields reach the validator. <a href="experiment.zip">Chapter archive</a> · <a href="resume_after_clarification.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py
 </code></pre></div>
 <details>
@@ -1689,6 +1709,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>The code builds two sets of fields and sends both through the same validator. In the <code>--json</code> output, <code>pending</code> still holds the quantity of 250. That is the state before the reply. Both new records contain 180, and only <code>with_pending</code> has the decision <code>ready_for_review</code>.</p>
 </details>
 <p><strong>Try a quantity above the limit.</strong> If the customer says “Then make it 201,” which fields will each branch ask about? Write down your prediction, then compare it with <code>validation.requested_fields</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">201</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1704,6 +1726,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <li>Make the same prediction with catalog v1 still in effect. Which results should match?</li>
 </ol>
 <p>Extract the archive, run both commands from the directory containing <code>chain.py</code>, and compare <code>checked_fields</code> and <code>validation.requested_fields</code>. The first run uses v2 after M6. The second keeps v1. <a href="experiment.zip">Chapter archive</a> · <a href="revalidate_after_policy_change.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--json
 python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--unchanged<span class="w"> </span>--json
 </code></pre></div>
@@ -1747,13 +1771,23 @@ python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w">
 <h2 id="_5">When to split out a step</h2>
 <p>If the operator only needs a standard draft today and the direct call works on new orders, five examples don't justify a redesign. A chain becomes useful when the next participant needs the intermediate fields. For example, an operator might need the original out-of-range quantity, or a production specialist might want to change the catalog independently of how customers phrase orders.</p>
 <p>To try one request on your own model, print both instructions and pass each to a separate fresh chat. For the direct version, assess the completed reply. For the chain, you can also compare the extracted fields with the order, see the validation decision, and trace how the reply was built.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> Both commands only print prompts.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>direct<span class="w"> </span>--case<span class="w"> </span>S2
 python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>extract<span class="w"> </span>--case<span class="w"> </span>S2
 </code></pre></div>
 <p>If you have Ollama running, you can record a new run for all five orders. Replace <code>MODEL_NAME</code> with the name of an installed local model. The script runs the model once per instruction. Put <code>--output</code> before <code>ollama</code>. Starting with <code>ollama</code>, the recorder passes the rest of the command to the model runner. Once the recording succeeds, <code>chain.py</code> reads the same file as UTF-8. It checks the answers against the same references. <a href="record.py">Recording script</a> · <a href="https://docs.ollama.com/cli">Ollama commands</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> List installed models without generating a reply.</div>
+
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>ls
-python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
-python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Collect fresh replies with the specified Ollama command.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Check the replies you just saved.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
 </code></pre></div>
 <p>Here, we knew the order of the steps in advance. What happens when we first need to decide <strong>which</strong> handler should receive a request? That's the subject of <a href="../routing/">Chapter 3 on request routing</a>.</p>
 

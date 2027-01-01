@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1531,6 +1533,8 @@
 <p>Steps three and four are fallbacks. As soon as both channels are confirmed, the executor stops. By default, each plan gets <strong>three reads</strong>. A timeout, maintenance notice, and file from the wrong month each cost one read, just like a successful request. The fourth action may remain on paper.</p>
 <p>A <strong>fixed plan</strong> keeps its order. After the first marketplace failure, it tries the same source again. A <strong>revisable plan</strong> considers the kind of response. A timeout (<code>timeout</code>) keeps the retry next. A maintenance notice (<code>maintenance</code>) moves the archive ahead of the retry. The same rule moves to the archive if the direct source is unavailable or returns an unusable record. The 64 deliveries already obtained from the website are retained. The change only affects work that has yet to run.</p>
 <p>This boundary is visible in the code. <code>revise</code> receives the name of the source just read, the validation result, and the remaining queue. It doesn't see the archive's contents or the retry outcome. Try calling it in the extracted example.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">revise</span>
 
 <span class="n">pending</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"market"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">]</span>
@@ -1629,6 +1633,8 @@
 <p>Raise the limit to four. In P3, the fixed plan has time to open the archive, and in P5, the revised plan has budget left for a retry. Both strategies now complete four reports out of five. A fourth attempt in P4 adds no June data. Lowering the limit to two shows a different boundary. Both strategies produce a complete report only in P1. The log should distinguish a planned action from a completed read so the assistant doesn't get credit for archive data it never reached.</p>
 <h2 id="_5">Run the experiment and test one hypothesis</h2>
 <p>Extract the <a href="experiment.zip">Python example</a> and run these commands in its directory. Python 3.12 and the standard library are enough. With no arguments the program prints the comparison. With <code>--case</code> it traces one case. With <code>--json</code> it prints the results of each read and the remaining queue to the terminal as JSON.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
@@ -1649,6 +1655,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">scenarios</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_signal.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<span class="w"> </span>p5-timeout.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--case<span class="w"> </span>P5<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
@@ -1663,6 +1671,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--scenarios<
 <p>An operator is reconciling website orders and can use a partial report right away. The editor of the monthly review needs the combined total and can wait for one more request. <strong>Who gets an immediate answer, and who gets the last read?</strong> Write the message you would send if maintenance were still in progress.</p>
 <p>Test your decision on P4 and P5. The first three responses are identical in both cases. A rule like “retry in P5, stop in P4” would require knowing the answer to the fourth request before sending it.</p>
 <p>Run <a href="last_read.py">last_read.py</a> in the directory where you extracted the <a href="experiment.zip">Python example</a>. The program runs each scenario twice from the start. The <code>retry</code> policy takes the remaining step. The <code>partial</code> policy lets the executor stop after rejecting the May record. Both have the same read limit.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
 </code></pre></div>
@@ -1704,6 +1714,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </ul>
 <p>The editor can wait all four minutes but will publish only a combined total. <strong>Which option would you choose? What changes if you have only three minutes?</strong> Write down when you'd skip sending a request altogether. If the export arrives in two minutes and covers May again, can you still check the log?</p>
 <p>Run <a href="deadline.py">deadline.py</a> from the <a href="experiment.zip">example archive</a>. The program uses a virtual clock that counts whole minutes. A response that arrives exactly at the deadline still counts.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>deadline.py
 python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P6<span class="w"> </span>--minutes<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
 python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -1738,7 +1750,7 @@ python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span cl
 </tbody>
 </table>
 <p>In P6 the export leaves two minutes on the clock. A retry would fit in the remaining time. It would take a fifth read, outside the budget. Now shorten the deadline to three minutes and look at <code>wait</code>. You have a read left, but by the promised recovery time you'll have zero minutes for the request. The executor rules out the retry immediately (<code>insufficient_time</code>). The <code>trace</code> of additional reads is empty.</p>
-<p>What if the archive is unavailable in P4? The executor spends the fourth read retrying the log. When P7 starts, it still has four minutes but no reads left. It sends no further requests (<code>read_budget</code>). Only the website's 64 deliveries are confirmed. Run <code>python3 test_planning_budget.py</code> to check both versions of P7.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> What if the archive is unavailable in P4? The executor spends the fourth read retrying the log. When P7 starts, it still has four minutes but no reads left. It sends no further requests (<code>read_budget</code>). Only the website's 64 deliveries are confirmed. Run <code>python3 test_planning_budget.py</code> to check both versions of P7.</p>
 <p>In P8 compare the export with four minutes and with five. Only the five-minute run receives the 36 June deliveries and confirms a total of 100. At four minutes the timeout leaves the export's contents unknown. The retry estimate is in the maintenance notice at <code>prefix[1].response.retry_after_minutes</code>. The <code>reason</code> field distinguishes “no response” (<code>timeout</code>) from “received figures for the wrong month” (<code>wrong_period</code>).</p>
 </details>
 <p>With three minutes to spare, I'd request the export for the editor. It's the only remaining way to get a combined total on time. For an operator who can use the website figures alone, I'd reply immediately. With four minutes, the editor has a choice. To weigh the options, I'd check how often the log recovered as promised and how often a closed export for the right month arrived within four minutes. P6, P7, and P8 look identical to the executor at the start.</p>
@@ -1748,6 +1760,8 @@ python3<span class="w"> </span>deadline.py<span class="w"> </span>--case<span cl
 <p>At 12:01 the marketplace announces on the existing status stream that it now expects service to resume at 12:06. The executor still has <strong>one</strong> read left. The <code>keep</code> policy sticks to the original schedule. The <code>revise</code> policy checks whether a retry at the new recovery time would still finish by the deadline. If so, it reschedules the timer. Otherwise it requests the separate export immediately.</p>
 <p>Suppose the export takes two minutes to arrive. The executor doesn't know that in advance. <strong>Would the export arrive in time if the notice came at 12:01? What if the notice arrived at 12:03, just as the timer fired?</strong> In the second case, process the notice first. Write down which source gets the fourth request and whether you can report a combined total. Then allow one extra minute and predict which result will change.</p>
 <p>Run <a href="plan_update.py">plan_update.py</a> from the <a href="experiment.zip">example archive</a>. On the virtual clock, 12:00 is minute 0. The new recovery estimate is minute 6 from that starting point. The deadlines in the commands are also relative to minute 0.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>plan_update.py
 python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>plan_update.py<span class="w"> </span>--case<span class="w"> </span>P9<span class="w"> </span>--minutes<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
@@ -1798,6 +1812,8 @@ t=1..3 read export
 </ul>
 <p><strong>How many reads are left at 12:04?</strong> Write down how many requests were sent and how many responses arrived. Decide whether you can request the export. Would your count change if the log returned everything you needed at 12:05 and you no longer needed the export response?</p>
 <p>The <code>unchecked</code> policy requests the export immediately. The <code>checked</code> policy checks the remaining read budget before dispatch. Run <a href="sent_read.py">sent_read.py</a> from the <a href="experiment.zip">example archive</a>. The deadline stays the same throughout. In the second run, we authorize five reads for both policies.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>sent_read.py
 python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span class="w"> </span>P12<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span class="w"> </span>P13<span class="w"> </span>--json
@@ -1874,11 +1890,14 @@ python3<span class="w"> </span>sent_read.py<span class="w"> </span>--case<span c
 </table>
 <p><strong>Write down your decision for each case before running the program.</strong> How many reads have you spent? How many remain? Which actions can you rule out, and why? What would you choose for the editor? Draft a message in case you reach the deadline with only the data you have now. Then consider what you'd change for an operator who needs to start reconciling website orders.</p>
 <p>Extract the <a href="experiment.zip">example archive</a>. The first command shows only the inputs. Times in the output are minutes since 12:00. In the second command, replace <code>wait</code> with your choice for P15. <a href="planning_exercise.py">Exercise code</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--brief
 python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P15<span class="w"> </span>--action<span class="w"> </span><span class="nb">wait</span>
 </code></pre></div>
 <details>
 <summary>Compare the three choices and check the report</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>planning_exercise.py
 python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--case<span class="w"> </span>P16<span class="w"> </span>--json
 </code></pre></div>
@@ -1954,6 +1973,8 @@ python3<span class="w"> </span>planning_exercise.py<span class="w"> </span>--cas
 <p>The editor has two records for a closed June period. Q4 reports 36 marketplace deliveries and Q5 reports 34. On the first schedule Q4 arrives at 12:05 and Q5 at 12:06. On the second they trade places. We send the requests at the same times as before. Only the time each spends in transit changes. An executor that never sent Q5 will hear nothing from the export service.</p>
 <p><strong>What will the three reports say on each schedule?</strong> Write down the combined total or the reason for withholding it. Next to each outcome, record how many reads the executor spent. As a separate question, can you tell the editor which source has fresher data?</p>
 <p><a href="old-reply.html?case=P17&amp;order=log-first&amp;budget=5">Open P17 in the browser</a>. First predict the outcome of reconciliation, then compare the three decisions and expand their event logs. Switch the first reply from the log to the export. To run offline, extract the <a href="experiment.zip">chapter archive</a> and run both commands in that directory. <a href="old_reply.py">Experiment code</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>export-first
 </code></pre></div>
@@ -2045,6 +2066,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>By the third row we can't start another read. Rows four and five can still teach us something. A loop that exits as soon as the balance hits zero will miss both replies we've already paid for.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P17<span class="w"> </span>--order<span class="w"> </span>log-first<span class="w"> </span>--json
 </code></pre></div>
 <p>Find <code>trace</code> in <code>runs[2]</code>. The <code>calls</code> field counts requests sent, <code>pending</code> lists outstanding request IDs, and <code>valid</code> holds validated counts. After Q4 replies, you should see <code>pending: ["Q5"]</code>. Once Q5 replies, the list is empty and <code>valid</code> holds both counts. In the <code>publish</code> event, <code>status</code> echoes <code>decision</code>.</p>
@@ -2092,6 +2115,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>Check your predictions for P18–P20. Compare the number of reads (<code>reads</code>) and the sources behind each total (<code>basis</code>).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P18
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P19
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P20
@@ -2104,6 +2129,8 @@ python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span c
 </details>
 <h3 id="old-reply-late">One minute too late</h3>
 <p>In P21 keep the counts from P17 but let the second reply arrive at 12:07. <a href="old-reply.html?case=P21&amp;order=export-first&amp;budget=5">Start with the export</a>. It shows 34 June deliveries at 12:05. What will the editor get at 12:06? What trace will the marketplace log's reply leave at 12:07? Then reduce the limit to four reads. Will the number 34 even appear in this run?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--json
 python3<span class="w"> </span>old_reply.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--order<span class="w"> </span>export-first<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
 </code></pre></div>

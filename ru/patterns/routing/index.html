@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1848,10 +1850,12 @@ API и экспорт данных. В каждой коллекции по тр
 <a href="cases.json">cases.json</a>. Новый скрипт использует поисковую функцию из старого.
 Нужен Python 3.12. Эксперимент использует стандартную библиотеку и локальные данные.</p>
 <p>Выполните эти команды из распакованной папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
 python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
-<p>Файлы данных находятся относительно скрипта. В JSON сохраняются выбранные
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Файлы данных находятся относительно скрипта. В JSON сохраняются выбранные
 статьи, маршруты, причины возврата и все счётчики. Старый опыт по-прежнему
 запускается командой <code>python3 compare.py</code>, в том числе с параметром <code>--json</code>.</p>
 <p>Чтобы проследить один запрос, найдите в выводе <code>negation-2</code>. Видно, как первое
@@ -1964,15 +1968,21 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<
    В вопросах с двумя темами укажите, какую задачу пользователь хочет решить первой.</li>
 </ol>
 <p>Откройте терминал в папке с вашей копией и запустите сравнение.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py
 </code></pre></div>
 <p>В разделе «Итого» у всех трёх стратегий в знаменателе должно быть <strong>6</strong>.
 Числитель зависит от ваших вопросов. Если видите 12, проверьте, какую копию
 скрипта вы запустили и какой <code>extra_cases.json</code> лежит рядом с ней.</p>
 <p>До изменения правила сохраните полный отчёт.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>before.json
 </code></pre></div>
 <p>Измените только одно правило. Например, при нескольких совпадениях ищите в объединении подходящих разделов. Повторите опыт на тех же шести вопросах. Для каждого запуска выбирайте новое имя файла.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<span class="w"> </span>after.json
 </code></pre></div>
 <p>В обоих отчётах найдите один и тот же вопрос по <code>id</code> в массиве <code>cases</code> и выберите стратегию в <code>results</code>. Если <code>expected_in_candidates</code> равно <code>false</code>, нужная статья выбыла до ранжирования. Если статья осталась, а ответ неверен, посмотрите, какая статья оказалась первой и не пуста ли выдача.</p>
@@ -2048,10 +2058,12 @@ python3<span class="w"> </span>compare_three.py<span class="w"> </span>--output<
 <p>Распакуйте <a href="experiment.zip">архив главы</a> в отдельную папку, откройте в ней
 терминал и запустите команды. Python использует только файлы из архива.
 Интернет и ключ модели не нужны.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P1
 python3<span class="w"> </span>compare_two_tasks.py
 </code></pre></div>
-<p>Первые строки вывода показывают, какие правила сработали. Затем для каждого
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Первые строки вывода показывают, какие правила сработали. Затем для каждого
 режима напечатаны выбранные разделы, идентификаторы статей в выдаче и число
 оценок. Строка «Отсечены маршрутом» означает, что статьи не было в наборе
 кандидатов. «Не прошли отбор» означает, что статья в наборе была, но получила
@@ -2141,6 +2153,8 @@ python3<span class="w"> </span>compare_two_tasks.py
 <li>Только в копии откройте <code>cases.json</code>. В правиле <code>integration</code> замените список <code>keywords</code> на <code>["webhook", "api", "выгрузка"]</code>. Запросы, статьи и порядок правил оставьте прежними.</li>
 <li>Выполните команды из листинга 3.7 сначала в исходной папке, затем в изменённой. Последняя команда проверяет все шесть запросов.</li>
 </ol>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--json
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--json
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--json
@@ -2185,6 +2199,8 @@ python3<span class="w"> </span>compare_two_tasks.py
 <p>В режиме <code>one</code> у P4 первым остался «Доступ». Потерю в P5 ничто не возместило. Поиск по всей справке от словаря не зависит.</p>
 </details>
 <p>Вернитесь в <strong>исходную папку</strong>. Программа <a href="route_change.py"><code>route_change.py</code></a> повторит оба прогона, изменив только копию словаря в памяти. Добавьте <code>--json</code>, чтобы получить оба отчёта целиком. Вторая команда проверяет результаты, включая пропуски по отдельным запросам.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>route_change.py
 python3<span class="w"> </span>test_routing_change.py
 </code></pre></div>
@@ -2252,6 +2268,8 @@ python3<span class="w"> </span>test_routing_change.py
 замените «И где взять API-токен?» на «Где взять API-токен?».
 Перед запуском предскажите, изменятся ли совпавшие словари, число оценок
 и причина пропуска статьи о ключе API.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3
 python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--case<span class="w"> </span>P3<span class="w"> </span>--dataset<span class="w"> </span>my_two_tasks.json
 </code></pre></div>
@@ -2326,6 +2344,8 @@ python3<span class="w"> </span>compare_two_tasks.py<span class="w"> </span>--cas
 <p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте в отдельную папку
 и выполните команды в ней. Нужен Python 3.10 или новее. Доступ к сети
 и ключ модели не нужны.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_split.py
 python3<span class="w"> </span>compare_split.py<span class="w"> </span>--case<span class="w"> </span>U2<span class="w"> </span>--json
 </code></pre></div>
@@ -2410,6 +2430,8 @@ webhook верна.</p>
 <code>expected_article_id</code> равным <code>api-production</code>. Первую задачу
 оставьте прежней. Для первого прогона сохраните <code>shared_scope</code>.
 Так мы намеренно предложим коду неверное общее условие.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_split.py<span class="w"> </span>--case<span class="w"> </span>U2<span class="w"> </span>--dataset<span class="w"> </span>my_split_cases.json
 </code></pre></div>
 <p>Затем удалите поле <code>shared_scope</code> и повторите команду. Сравните
@@ -2484,6 +2506,8 @@ webhook верна.</p>
 <p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте в отдельную папку
 и выполните команды. Скрипт использует локальный JSON и стандартную
 библиотеку Python.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>task_coverage.py
 python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--json
 </code></pre></div>
@@ -2544,6 +2568,8 @@ python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<sp
 <code>query</code>: «How do I pay my invoice <strong>by card</strong> and get an API key?»
 В задаче <code>pay</code> оставьте в <code>accepts</code> только <code>setup-guide</code> и <code>pay-card</code>.
 Не меняйте сами выдачи. Повторите оценку на прежних кандидатах.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--dataset<span class="w"> </span>my_coverage.json
 </code></pre></div>
 <details>
@@ -2570,6 +2596,8 @@ python3<span class="w"> </span>task_coverage.py<span class="w"> </span>--case<sp
 </code></pre></div>
 <h3 id="run-bounded-follow-up">Проверьте два бюджета и один ошибочный сигнал</h3>
 <p>Распакуйте <a href="experiment.zip">архив главы</a>. До запуска предскажите, сколько повторов оплатит бюджет 6 для каждой ветки и что изменится при бюджете 9. Команды работают офлайн на Python 3.10 или новее.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2611,6 +2639,8 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
 </table>
 <p>Оба выполненных повтора находят <code>failure-email</code>, где указаны событие «Сбой доставки» и канал «Электронная почта». При бюджете 6 широкий повтор вернёт <code>follow_up_budget</code>. В отчёте только первый проход и три потраченные оценки. Сам факт остановки ничего не говорит о наличии нужной статьи в справке. При бюджете 5 остановятся обе ветки с повтором. Для бюджета 2 не начнётся даже первый проход.</p>
 <p>Теперь представьте, что метки статьи <code>delivery-csv-7d</code> остались от старой версии, где якобы были и уведомления. Предскажите, что станет с покрытием и числом проходов, если текст по-прежнему объясняет только выгрузку.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span><span class="w"> </span>--stale-tags<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2676,6 +2706,8 @@ python3<span class="w"> </span>retry_search.py<span class="w"> </span>--budget<s
 <p>Во всех маршрутах лимит выдачи — две статьи. Варианты <code>whole</code> и <code>split</code> ещё и оценивают одни и те же шесть статей. В первом режиме каждую сравниваем с цельным запросом, во втором — с её подзапросом. Слова для сравнения и правило разрешения ничьей те же, что в начале главы. Подзапросы мы задали заранее, поэтому опыт показывает последствия выбора маршрута, без оценки качества автоматического разбиения.</p>
 <h3 id="run-routing-exercise">Проверьте свой выбор</h3>
 <p><a href="experiment.zip">Скачайте архив главы</a>, распакуйте в отдельный каталог и запустите команду с Python 3.10 или новее. Подставьте имя выбранного маршрута вместо <code>ROUTE</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>routing_exercise.py<span class="w"> </span>--route<span class="w"> </span>ROUTE<span class="w"> </span>--json
 </code></pre></div>
 <p>Сопоставьте <code>returned</code> и <code>hits</code>. Первое поле перечисляет найденные статьи, второе показывает, какая из них засчитана для каждой задачи. Если задача не покрыта, <code>excluded_by_route</code> укажет на отсутствие подходящих статей в выбранных разделах. <code>within_scope_but_missing</code> покажет, что подходящая статья была среди кандидатов, но не попала в выдачу. В <code>passes</code> видны запрос, порядок кандидатов и совпавшие слова для каждого прохода.</p>

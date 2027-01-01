@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1841,6 +1843,8 @@
 <p><strong>Память с областью действия.</strong> Из известных правил берём действовавшие на дату заказа. Сначала ищем просьбу для его номера, иначе выбираем общее правило с самой поздней датой начала. При равенстве дат берём более позднее подтверждение. Нет подходящего правила — формат неизвестен.</p>
 <p><span id="backdated"></span><strong>Заказ задним числом.</strong> В отдельном примере нет разовых исключений. 1 апреля «Вега» попросила XLSX для всех заказов (V1), 1 мая перешла на PDF (V2). Обе просьбы вступили в силу сразу. 5 мая вы открываете заказ от 10 апреля. Какой формат и какое подтверждение выберете? Что изменится для заказа от 1 мая?</p>
 <p><a href="playground.html?example=backdated">Сравните три случая в браузере</a> или распакуйте <a href="experiment.zip">архив главы</a> и выполните команду в папке примера. Для этого опыта используется <a href="backdated.json">отдельный набор данных</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы в readers.json можно изучить отдельно. Эта команда их не читает.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>backdated.json
 </code></pre></div>
 <details>
@@ -1963,24 +1967,32 @@
 <p>Проверьте P4 и P6. Для бригады формат остался верным, для соседнего заказа он ошибочен. Итог второй стратегии снизился до <strong>8 из 10</strong>.</p>
 <h2 id="_6">Что может исправить модель после чтения памяти</h2>
 <p>Для P5 двум отдельным собеседникам в Codex передали один и тот же вопрос про N-123. Каждый получил ровно одну запись памяти вместе с исходной цитатой. Собеседник, которому показали S4, заметил номер другого заказа и предложил уточнить формат у клиента. Он избежал ошибочного PDF, но у него не было мартовской договорённости, чтобы предложить XLSX. Второй собеседник получил S2, выбрал XLSX и сослался на дату перехода.</p>
-<p>Таблица оценивает выбор записи программой. Сравните <a href="readers.json">ответы модели</a> с исходными запросами. Чтобы воспроизвести запросы, запустите <code>experiment.py</code> с <code>--prompt P5 --mode latest</code> и <code>--prompt P5 --mode scoped</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Таблица оценивает выбор записи программой. Сравните <a href="readers.json">ответы модели</a> с исходными запросами. Чтобы воспроизвести запросы, запустите <code>experiment.py</code> с <code>--prompt P5 --mode latest</code> и <code>--prompt P5 --mode scoped</code>. Обе команды только печатают запрос.</p>
 <h2 id="_7">Запускаемый пример с памятью на диске</h2>
 <p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Программа работает без сети и ключей API.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--miswrite
 </code></pre></div>
 <p>Эти команды воспроизводят сравнение на корпусе. Чтобы проверить именно память <strong>между отдельными запусками</strong>, используйте имя нового файла SQLite. Сначала сохраните только те подтверждения, которые поступили до конца апреля, и спросите про выездную бригаду.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite<span class="w"> </span>--through<span class="w"> </span><span class="m">2026</span>-04-30
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 </code></pre></div>
 <p>В базе ещё нет S4. Обе стратегии предложат XLSX по S2. Рядом программа напишет «Формат ошибочен», потому что сравнивает ответ из этой неполной базы с эталоном по полной истории. Теперь добавьте майское подтверждение отдельным запуском.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P5
 </code></pre></div>
 <p>В P4 оба способа дают PDF по S4, в P5 только второй возвращается к XLSX. Повторите последнюю команду в другом терминале из того же каталога. Результат сохранится. Повторный импорт тех же записей не создаёт дублей.</p>
 <p>Есть ещё один способ проверить оценщик. Представьте, что после переноса базы сохранилась только самая старая просьба S1. Для заказа выездной бригады она случайно даёт правильный формат. Проверьте это в Python из той же папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span>
@@ -1998,6 +2010,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
 </blockquote>
 <p>В <a href="../evidence-search/#document-instructions">главе 10</a> мы проверяли, можно ли подать заявку. Здесь само сохранение настройки влияет на будущие заказы. Первый помощник записывает каждую такую просьбу в память, второй сначала проверяет её источник. Что получит склад по N-119 и по N-123, когда памятки уже не будет в диалоге? Изменится ли ответ, если ту же просьбу подтвердит управляющий «Севера» в настройках компании?</p>
 <p><a href="origin.html">Проверьте прогноз в браузере</a> или запустите <a href="origin.py">пример</a> из <a href="experiment.zip">архива</a>. Каждый запуск начинается с S1–S4. В первом источником служит памятка, во втором — подтверждение управляющего. В обоих случаях слова и дата совпадают.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>origin.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span class="w"> </span>manager<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2027,6 +2041,8 @@ python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span cl
 <p>При следующем запросе <code>refresh</code> заново прочитает и S2, и S5. Стереть S2 из базы нельзя — она нужна для мая. Ждать июня тоже нельзя — июньские листы готовят в мае.</p>
 <h3 id="_9">В какой момент расходятся ответы</h3>
 <p>В P12 и P13 помощник видит один и тот же список внутри каждой ветви. Почему только в P13 ответы различаются?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <table>
@@ -2058,6 +2074,8 @@ python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span cl
 <p>В P12 у <code>refresh</code> уже есть S5, но заказ майский. В P13 заказ назначен на первый день действия S5. В P15–P17 у обоих верны и исключение для бригады, и обычный майский заказ, и формат «Юга». Итого 5/7 и 7/7.</p>
 <h3 id="_10">Почему после перезапуска ошибка исчезла</h3>
 <p>Предскажите результат перезапуска после записи S5.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--restart<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P13<span class="w"> </span>--json
 </code></pre></div>
@@ -2110,6 +2128,8 @@ python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span 
 <p><a href="retroactive.html">Проверьте решение в браузере</a> или запустите <a href="retroactive.py">пример</a> из <a href="experiment.zip">архива главы</a>. Во втором запуске пропала D42. Как изменится ответ клиенту?</p>
 <p><strong>Один номер у двух компаний.</strong> У «Юга» тоже есть N-131 от 1 июня. В списке заказов первой стоит строка «Юга». Представьте, что программа берёт первый N-131 из списка, а в журнале уже сверяет и компанию, и номер. Какой файл она назовёт без D42? Изменится ли ответ, если поменять строки местами?</p>
 <p>Запустите третью команду. Замените <code>south-first</code> на <code>north-first</code>, чтобы поменять строки местами. Затем оставьте только заказ «Юга» (<code>south-only</code>) и попробуйте вариант с двумя строками «Севера» (<code>duplicate</code>). Когда можно определить формат, даже если отправку подтвердить не удаётся? Когда придётся сначала сверить сам заказ?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>missing<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>missing<span class="w"> </span>--orders<span class="w"> </span>south-first<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2120,7 +2140,7 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 <p><strong>После исправления — XLSX по S2.</strong> Заказ остался на 1 июня. Новая граница PDF проходит 3 июня, поэтому на день заказа снова действует апрельское правило.</p>
 <p><strong>Отправили N-131.pdf по D42.</strong> Квитанция совпала с решением на день отправки. Она ничего не говорит о получении файла клиентом. Без D42 ответ такой — «По заказу N-131 не удалось подтвердить, какой файл отправили». У D41 другой клиент, у D43 другой заказ.</p>
 <p><strong>Один номер у двух компаний.</strong> Если взять первый N-131, то при «Юге» в первой строке программа найдёт D41 и назовёт чужой файл <code>south-131.csv</code>. Проверка квитанции по двум полям пройдёт, ведь компания уже выбрана неверно. Перестановка строк скроет ошибку.</p>
-<p>Для пары <code>north</code> и <code>N-131</code> порядок строк ничего не меняет. С D42 отправка PDF подтверждена. Без D42 неизвестен только отправленный файл (<code>unknown</code>). Оба расчёта остаются в силе. Если у «Севера» нет такого заказа (<code>missing_order</code>) или найдены две строки (<code>duplicate_order</code>), помощник останавливается до чтения предпочтений и журнала. Проверить все варианты можно командой <code>python3 test_order_identity.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Для пары <code>north</code> и <code>N-131</code> порядок строк ничего не меняет. С D42 отправка PDF подтверждена. Без D42 неизвестен только отправленный файл (<code>unknown</code>). Оба расчёта остаются в силе. Если у «Севера» нет такого заказа (<code>missing_order</code>) или найдены две строки (<code>duplicate_order</code>), помощник останавливается до чтения предпочтений и журнала. Проверить все варианты можно командой <code>python3 test_order_identity.py</code>.</p>
 </details>
 <h3 id="replacement-order">Почему недостаточно добавить строку</h3>
 <p>Если просто дописать S5a в историю, <code>decision</code> отбросит её как слишком позднюю для заказа. В списке останется S5 с прежней датой. Программа по-прежнему предложит PDF.</p>
@@ -2136,6 +2156,8 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 </code></pre></div>
 <p>Связь <code>S5a → S5</code> задана в <a href="retroactive.json">данных</a>. Ветвь <code>replace=False</code> показывает ошибку простого добавления. Обе записи остаются в SQLite. При запросе на 1 июня <code>from_db</code> ещё не видит S5a, при запросе на 12 июня S5 исключается до сравнения дат. Если бы клиент лишь подтвердил переход на PDF с 3 июня, стоило бы уточнить, отменяет ли он прежнюю дату.</p>
 <p>Замените только квитанцию. С какими правилами теперь совпадёт отправка?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>alternate<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2150,6 +2172,8 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 </ul>
 <h3 id="_11">Две успешные записи и одна потерянная правка</h3>
 <p>Каждый меняет одно поле вместе с источником и сохраняет всю карточку. В P18 первым пишет A, в P19 — B. Предскажите формат, порядок строк и версию для N-140. <a href="concurrent_updates.py">Пример</a> задаёт порядок записи через два соединения с SQLite. <a href="concurrent_updates.json">Исходная карточка и просьбы</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P18<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P19<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2190,6 +2214,8 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--ca
 <p>В P18 после A версия уже 8. У B условие <code>version = 7</code> даёт ноль строк. B открывает версию 8. Сортировка по S6 та же, значит, можно применить S8 к новой копии и сохранить её при <code>version = 8</code>. Обновилась одна строка. Отсюда <code>rows=[0, 1]</code>. Если заменить только номер версии, B снова запишет PDF. При ещё одном конфликте пример откладывает выдачу.</p>
 <h3 id="_12">Обе просьбы меняют формат</h3>
 <p>В P20 вместо S8 к B приходит S9 с просьбой всегда присылать CSV. A уже сохранил XLSX по S7. Приоритет неизвестен. Можно ли выдать лист N-140?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P20<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2214,11 +2240,15 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--js
 </details>
 <h3 id="_13">Проверка сразу после удаления и после перезапуска</h3>
 <p><a href="forget.py">Пример</a> переносит результат P18 в четыре базы SQLite. Каждое поле хранится по ключу «клиент, поле». Сравните ответы сразу после удаления настройки (P21) и после перезапуска (P22).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P21<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P22<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <h3 id="_14">Что вернёт запоздавшая копия формата?</h3>
 <p>Варианты <code>both</code> и <code>marker</code> очищают кэш. Первый удаляет строку из базы. Второй оставляет версию 10, заменив значение и источник на <code>NULL</code>. В P23 из очереди приходит старая копия версии 9. Какой формат выберет каждый вариант? В каком случае придётся задать вопрос клиенту?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2270,7 +2300,7 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 </code></pre></div>
 <p><code>excluded.version</code> — входящая версия, <code>prefs.version</code> — сохранённая. Если строки нет, сравнивать не с чем. Номера выдаёт один источник. Повтору нужен исходный номер. Храните отметку об удалении, пока возможна доставка старых копий из очереди или выгрузки.</p>
 <h3 id="xlsx">Когда XLSX снова уместен</h3>
-<p>Клиент снова просит XLSX для следующих заказов (S11, версия 11). В P24 его принимают все четыре варианта. В P25 после очередной доставки версии 9 проверьте <code>python3 forget.py --case P25 --json</code>. У <code>marker</code> в <code>answer</code> и <code>stored</code> должна остаться S11, у сортировки — S8, у «Юга» — CSV по S3. Здесь «забыть» означает прекратить применение формата. Копии прежней просьбы ещё могут существовать.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Клиент снова просит XLSX для следующих заказов (S11, версия 11). В P24 его принимают все четыре варианта. В P25 после очередной доставки версии 9 проверьте <code>python3 forget.py --case P25 --json</code>. У <code>marker</code> в <code>answer</code> и <code>stored</code> должна остаться S11, у сортировки — S8, у «Юга» — CSV по S3. Здесь «забыть» означает прекратить применение формата. Копии прежней просьбы ещё могут существовать.</p>
 <h2 id="preference-scope">Анна передала заказ Борису. Чей формат выбрать?</h2>
 <p>Анна из «Севера» открывает заказ № 150 и просит подготовить комплектовочный лист в XLSX. До конца смены она не успевает закончить сборку. Заказ принимает Борис. Он привык загружать позиции в свою программу из CSV. Какой файл ему выдать?</p>
 <p>Вот четыре просьбы в том порядке, в котором их получил помощник. Для этого опыта считаем, что все они вступают в силу сразу. Личный формат нужен сотруднику, который сейчас работает с заказом. Указание для конкретного заказа действует до конца сборки, даже если сменился исполнитель.</p>
@@ -2343,6 +2373,8 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 <p>Это порядок поиска в <a href="scope.py">примере</a>. Если совпадений нет, помощник спрашивает клиента.</p>
 <h3 id="_16">Смените сотрудника, затем смените заказ</h3>
 <p>В P28 все выдали Анне XLSX для № 150. Предскажите, что получит Борис по тому же заказу (P29), затем Анна по новому (P30). В <a href="scope.json">данных</a> S14 появляется после P27.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P32<span class="w"> </span>--json
 </code></pre></div>
@@ -2500,6 +2532,8 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 </tbody>
 </table>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="exercise.py">упражнение</a> из каталога архива. Нужен Python 3.12 или новее. Программа создаст временную базу SQLite.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Введите шесть ответов в одну строку через пробел в порядке P35–P40. Например, ответ для предыдущего заказа № 159 выглядел бы как <code>PDF/S12</code>. Для запроса уточнения введите <code>?</code>. Программа отметит верные ответы и подскажет, где перепроверить формат или источник. Чтобы сделать ещё одну попытку, запустите команду снова.</p>
@@ -2548,6 +2582,7 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2557,6 +2592,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 <details>
 <summary>Достаточно ли очистить базу и кэш? Проверьте два сбоя</summary>
 <p>В первом запуске (<code>db_only</code>) из базы удалили личную настройку Анны, а в кэше оставили её копию. Во втором (<code>both</code>) удалили обе копии. Отметку об удалении не сохранили ни в одном из случаев. Для каждого запуска укажите первый запрос, в котором помощник выберет неверный формат.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>db_only<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>both<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2566,6 +2602,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span cl
 <details>
 <summary>Что изменится, если помощник заново прочтёт S12?</summary>
 <p>Ночью помощник снова извлёк из S12 просьбу присылать PDF и присвоил записи версию 3. Она новее отметки об удалении версии 2. Но Анна попросила присылать PDF до отмены S16. Какой файл получит Анна для заказа № 163? Что изменится, если после S16 она сама напишет «Снова присылайте мне PDF» (S17)?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--reextract<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Для каждого варианта программа начинает с одной и той же отметки S16. Повторное извлечение смоделировано без вызова модели.</p>

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1403,6 +1405,7 @@
 <p><strong>A bug we found</strong></p>
 <p>While testing chapter 4, we moved the start of the calculation from March 9 to March 10. Six orders became two. Both strategies still reported a date match. One checked the arguments going into the calculation. The other always returned True. We moved the check to where the program can inspect the dates on the finished report.</p>
 <p><a href="../patterns/clarification/#check-report-dates">Chapter 4</a> · <a href="../patterns/clarification/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>late-start
 </code></pre></div>
 <p>Both closest and exact should show two orders and matches_requested=False. Replace late-start with same-total. The exact row shows ten orders again, but the start date is wrong.</p>
@@ -1418,6 +1421,7 @@
 <p><strong>A bug we found</strong></p>
 <p>Testing the composite tool in chapter 5 showed us how neatly a valid total could hide an impossible row. In another case, one return and zero deliveries in the second channel produced a plausible overall rate of 6.3%. The tool now checks each row before adding it.</p>
 <p><a href="../patterns/composite-tool/#check-return-counts">Chapter 5</a> · <a href="../patterns/composite-tool/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
 </code></pre></div>
 <p>Find excess and one-without-delivery. Both identify R4. Compare them with zero. If R4 has zero returns and zero deliveries, the combined rate is 5%.</p>
@@ -1433,6 +1437,7 @@
 <p><strong>A bug we found</strong></p>
 <p>In chapter 9 we worked with table names. In T20 we removed the table ID from event M-43 on the second log page. The reader discarded the entire damaged event and confirmed the old table again. That same event had cancelled the old destination. We separated the cancellation check from validation of the new target.</p>
 <p><a href="../patterns/agent-loop/#migration-integrity">Chapter 9</a> · <a href="../patterns/agent-loop/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_demo.py<span class="w"> </span>--bundle
 </code></pre></div>
 <p>Compare result.target in T20. You should see tbl_951 for original, null for no-table-id and tbl_742 for other-source. In the last case the amendment concerns a different transition.</p>
@@ -1448,6 +1453,7 @@
 <p><strong>A bug we found</strong></p>
 <p>We found this bug in the simulated catalog in chapter 15. The draft, row K1 and the receipt shared a nested dictionary. Setting edition to 4 changed what the history appeared to confirm. The catalog now saves an independent snapshot. The separate SQLite example was unaffected.</p>
 <p><a href="../patterns/checkpoint-resume/#snapshot-integrity">Chapter 15</a> · <a href="../patterns/checkpoint-resume/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
 </code></pre></div>
 <p>Look for conflict and K1=v3 in R2 reconcile v4. In the separate CAT-417 test compare new v4 with in_place v4. Both should return conflict. The catalog still has one row for revision 3. An unchanged retry returns the original receipt.</p>
@@ -1463,6 +1469,7 @@
 <p><strong>A bug we found</strong></p>
 <p>While preparing chapter 18 we swapped the availability of the two sources without changing the model output. Both strategies registered a marketplace-only report. A single Boolean had lost the condition on the permission. The allowed channels are now recorded separately from the model’s interpretation.</p>
 <p><a href="../patterns/report-workflow/#partial">Chapter 18</a> · <a href="../patterns/report-workflow/experiment.zip">Download the example</a>. Unzip the archive and run the command in the example directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial.py<span class="w"> </span>--check
 </code></pre></div>
 <p>For T3-market the old check says pass and the corrected program returns no_data. T3-site registers R1. Try T3-false. The client’s permission to use the website alone still holds even with partial=false.</p>
@@ -1471,6 +1478,8 @@
 <h2 id="project">My project. One proof print</h2>
 <p>The photographer approved v3. The retoucher uploaded v4. The print shop’s reply went missing. How do you check that just one print of the approved revision entered the queue?</p>
 <p><a href="starter.zip">Download the project and worksheet (ZIP)</a> · Python 3.12, standard library only. Unzip the archive. Open README.en.md and compare three strategies from the project directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>project.py
 python3<span class="w"> </span>project.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v

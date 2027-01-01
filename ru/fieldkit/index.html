@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1403,6 +1405,7 @@
 <p><strong>Как мы поймали ошибку</strong></p>
 <p>При проверке примера к главе 4 мы сдвинули начало расчёта с 9 на 10 марта. Было шесть заказов, осталось два. Обе версии программы по-прежнему сообщали, что даты совпали. Одна сверяла даты, переданные на вход, другая всегда возвращала True. Мы перенесли проверку туда, где уже можно прочитать даты готового отчёта.</p>
 <p><a href="../patterns/clarification/#check-report-dates">Глава 4</a> · <a href="../patterns/clarification/experiment.zip">Скачать пример</a>. Распакуйте ZIP и выполните команду в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>late-start
 </code></pre></div>
 <p>В строках closest и exact должно быть по два заказа и matches_requested=False. Затем замените late-start на same-total. В строке exact вновь десять заказов, но дата начала неверна.</p>
@@ -1418,6 +1421,7 @@
 <p><strong>Как мы поймали ошибку</strong></p>
 <p>Когда мы проверяли составной инструмент из главы 5, выяснилось, что итог скрывает невозможную строку. Особенно убедительно выглядел другой случай. При одном возврате и нуле доставок во втором канале программа выдала вполне правдоподобные 6,3 %. Теперь проверка проходит по каждой строке до сложения.</p>
 <p><a href="../patterns/composite-tool/#check-return-counts">Глава 5</a> · <a href="../patterns/composite-tool/experiment.zip">Скачать пример</a>. Распакуйте ZIP и выполните команду в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
 </code></pre></div>
 <p>Найдите excess и one-without-delivery. В обоих случаях проверка указывает на R4. Сравните с zero. При 0 возвратов и 0 доставок в R4 общая доля равна 5 %.</p>
@@ -1433,6 +1437,7 @@
 <p><strong>Как мы поймали ошибку</strong></p>
 <p>В главе 9 вместо адресов мы работали с именами таблиц. В опыте T20 убрали идентификатор таблицы из события M-43 на второй странице журнала. Код отбросил испорченное событие целиком и снова подтвердил старую таблицу. Но именно M-43 отменяло прежнее назначение. Мы разделили проверку отмены и проверку новой цели.</p>
 <p><a href="../patterns/agent-loop/#migration-integrity">Глава 9</a> · <a href="../patterns/agent-loop/experiment.zip">Скачать пример</a>. Распакуйте ZIP и выполните команду в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_demo.py<span class="w"> </span>--bundle
 </code></pre></div>
 <p>В T20 сравните поле result.target. Для original в нём tbl_951, для no-table-id — null, для other-source — tbl_742. В последнем случае поправка относится к другому переходу.</p>
@@ -1448,6 +1453,7 @@
 <p><strong>Как мы поймали ошибку</strong></p>
 <p>Такую ошибку мы нашли в имитации каталога из главы 15. У черновика, записи K1 и квитанции оказался общий вложенный словарь. Стоило присвоить полю edition значение 4, и история начинала подтверждать четвёртую редакцию. Теперь при записи сохраняется независимый снимок. В опыте с отдельной базой SQLite этой ошибки не было.</p>
 <p><a href="../patterns/checkpoint-resume/#snapshot-integrity">Глава 15</a> · <a href="../patterns/checkpoint-resume/experiment.zip">Скачать пример</a>. Распакуйте ZIP и выполните команду в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
 </code></pre></div>
 <p>В строке R2 reconcile v4 найдите conflict и K1=v3. В отдельном опыте CAT-417 сопоставьте new v4 и in_place v4. Обе попытки должны дать conflict. У каталога остаётся одна запись третьей редакции. Повтор без правки возвращает прежнюю квитанцию.</p>
@@ -1463,6 +1469,7 @@
 <p><strong>Как мы поймали ошибку</strong></p>
 <p>При подготовке главы 18 мы поменяли доступность двух источников, оставив ответ модели прежним. Обе стратегии зарегистрировали отчёт только по маркетплейсу. Одного логического поля хватило, чтобы потерять условие заказчика. Теперь допустимый состав отчёта хранится отдельно от предположения модели.</p>
 <p><a href="../patterns/report-workflow/#partial">Глава 18</a> · <a href="../patterns/report-workflow/experiment.zip">Скачать пример</a>. Распакуйте ZIP и выполните команду в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial.py<span class="w"> </span>--check
 </code></pre></div>
 <p>В T3-market старое правило даёт pass, исправленная программа возвращает no_data. В T3-site она регистрирует R1. Проверьте T3-false. Даже при partial=false разрешение заказчика на данные сайта сохраняется.</p>
@@ -1471,6 +1478,8 @@
 <h2 id="project">Мой проект. Один пробный отпечаток</h2>
 <p>Фотограф одобрил версию v3. Ретушёр загрузил v4. Вдобавок типография потеряла ответ на запрос печати. Как убедиться, что в очередь попал ровно один отпечаток нужной версии?</p>
 <p><a href="starter.zip">Скачать проект и шаблон (ZIP)</a> · Python 3.12, без внешних библиотек. Распакуйте архив. В папке проекта откройте README.ru.md и сравните три стратегии.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>project.py
 python3<span class="w"> </span>project.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v

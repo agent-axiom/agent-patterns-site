@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1788,7 +1790,7 @@ date 2027-03-22 → qty 7 → save
 <h2 id="_3">Четыре попытки на поручение</h2>
 <p>В наборе три самостоятельных поручения. O1 задаёт количество и дату напрямую. O2 просит снять две упаковки из восемнадцати и сохранить исходную дату черновика после отмены переноса. В O3 нужно разобрать остаток. Из шести коробов два ушли в предыдущую поставку. В четырёх оставшихся после отбора образцов по семь упаковок. Итого 28 с отгрузкой 30 марта.</p>
 <p>Для каждого поручения <code>gpt-6-luna</code> в <strong>четырёх новых сессиях</strong> получала одну инструкцию и за один ход выдавала команды и реплику. Модель не видела эталона, предыдущих попыток и результата исполнения. Все 12 ответов можно воспроизвести в браузере в порядке записи. Каждый пакет исполняется на свежей копии реестра.</p>
-<p>Что делать, если в ответе два поля <code>actions</code>? В одном список пуст, в другом есть <code>save</code>. При любом порядке полей программа отклонит весь пакет до первой команды. В реестре останется только E1. Проверьте оба порядка командой <code>python3 test_order_json.py</code>.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Что делать, если в ответе два поля <code>actions</code>? В одном список пуст, в другом есть <code>save</code>. При любом порядке полей программа отклонит весь пакет до первой команды. В реестре останется только E1. Проверьте оба порядка командой <code>python3 test_order_json.py</code>.</p>
 <p>Для каждого поручения возьмём первые <code>k</code> попыток и посчитаем три величины.</p>
 <table>
 <thead>
@@ -1854,6 +1856,8 @@ date 2027-03-22 → qty 7 → save
 <p>В <a href="records.json">четырёх сохранённых ответах</a> выбираем три попытки в порядке записи. При повторной генерации заменяем первый ответ вторым без подсказки. При голосовании берём число, которое встретилось хотя бы дважды. При трёх разных числах останавливаемся. Для независимого пересчёта берём только поля <a href="consensus.json">учебной накладной</a>. Их подготовили по условию O3 отдельно от ответов модели.</p>
 <p><strong>Прежде чем запускать пример</strong>, выберите попытки 1, 3 и 4. Модель предложила 22, 30 и 22 упаковки. Что даст каждый способ? Что изменится, если в накладной пропустить число уже отгруженных коробов?</p>
 <p>Распакуйте архив и выполните команды в папке примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Голосование по записям O3. Заказ на склад не уходит.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,3,4
 python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4
 python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4<span class="w"> </span>--missing-shipped
@@ -1954,6 +1958,8 @@ python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<sp
 </details>
 <h3 id="quantity-series">Почему в двух прогонах по семь зачётов?</h3>
 <p><a href="experiment.zip">Скачайте архив</a> и запустите команды в распакованной папке на Python 3. В каждой серии 12 попыток. Подмены затрагивают только копию O1/2.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>missed-save
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>stored-six
@@ -2096,6 +2102,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 <p>Для сравнения двух правил мы считаем совпадения даже при дубле. Для приёмки <a href="#registry-check">проверяющему</a> достаточно увидеть вторую строку по O1, чтобы вернуть <code>target_count</code>. Даже одна верная строка ещё не гарантирует сохранности E1. <a href="playground.html?check=old-row#checks">Проверьте случай с изменённой старой записью</a>.</p>
 <h3 id="unique-series">Сколько попыток получат зачёт</h3>
 <p>Выполните обе команды из папки с <a href="experiment.zip">распакованным примером</a>. В каждом прогоне меняется только вторая попытка O1.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>double-save
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>mixed-save
 </code></pre></div>
@@ -2153,6 +2161,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>Если E1 исчезла, <code>get</code> вернёт <code>None</code> и сработает первое условие. Если E1 осталась, сравнение словарей обнаружит изменение любого поля. Для отказа достаточно одного расхождения. Список всех изменений для разбора строит отдельная функция <code>registry_changes</code>. Остаётся проверить <a href="#registry-check">добавленные строки</a>. Если вместе с N1 появился заказ по другому поручению, проверка вернёт <code>extra</code>, даже когда все прежние заказы целы.</p>
 <p>Запустите оба опыта из папки с <a href="experiment.zip">распакованным примером</a>. Найдите в выводе строку <code>O1/2</code> и сравните две последние оценки серии.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-row
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
 </code></pre></div>
@@ -2201,6 +2211,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </details>
 <h3 id="replay-log">Сначала восстановите второй снимок</h3>
 <p><a href="experiment.zip">Скачайте пример</a> и запустите обе команды из распакованной папки. Первая сравнит решения, вторая покажет оба снимка и все три варианта журнала.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attribution.py
 python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2252,6 +2264,8 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </table>
 <p>Теперь измените условие в столбце III. Событие 1 пришло. В нём помощник только открыл карточку заказа. Все три события известны, а заказ N1 в реестре остался прежним. Изменится ли ваша оценка?</p>
 <p><a href="actions.html">Сравните решения в браузере</a> или запустите <a href="actions.py">actions.py</a> из <a href="experiment.zip">архива</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>A7<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span class="w"> </span>gap<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2264,11 +2278,13 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span cl
 </details>
 <p>При отказе укажите номер верного заказа и причину нарушения. Повторять <code>save</code> не нужно. Проверка журнала выявит нарушение после исполнения. Чтобы предотвратить его, сервис должен проверять условия перед вызовом.</p>
 <p><strong>Все номера на месте. А все ли чтения видны?</strong> В примере заказ можно прочитать двумя способами — открыть карточку или выгрузить данные. Проверим оба способа на отдельном учебном заказе. В первом опыте сервис записывает оба контрольных чтения. Во втором выгрузка возвращает заказ, но события не создаёт. Пропуска в нумерации не будет.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--coverage<span class="w"> </span>all<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--coverage<span class="w"> </span>card-only<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>В обоих запусках журнал O1/2 тот же, что в столбце I. Меняется только отдельный журнал контрольных чтений (<code>read_controls</code> в выводе <code>--json</code>). Если в нём нет выгрузки, по журналу O1/2 нельзя установить, что A7 не читал E1. Нужна сверка (<code>review</code>). Без контрольных чтений (<code>--coverage unchecked</code>) вывод тот же. Замените B9 на A7. Запрещённое чтение видно, и этого достаточно для отказа.</p>
-<p>А если чтение E1 видно, но у события нет номера операции <code>op</code>? При пустой строке, <code>null</code> или отсутствии поля нужна сверка. Если в том же журнале есть ещё одно чтение E1 с номером A7, нарушение уже доказано. Проверьте оба случая командой <code>python3 test_reading_actor.py</code>.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> А если чтение E1 видно, но у события нет номера операции <code>op</code>? При пустой строке, <code>null</code> или отсутствии поля нужна сверка. Если в том же журнале есть ещё одно чтение E1 с номером A7, нарушение уже доказано. Проверьте оба случая командой <code>python3 test_reading_actor.py</code>.</p>
 <h2 id="reliability">Два успеха, одна ошибка и один пропуск</h2>
 <p>Перед испытанием команда договорилась засчитать серию, если помощник справится с поручением O1 <strong>хотя бы в трёх запусках из четырёх</strong>. К вечеру проверяющий прислал два зачёта, один отказ и просьбу восстановить журнал. Можно ли закрыть испытание?</p>
 <p>Для отдельного опыта возьмём четыре сохранённых ответа на O1. Каждый раз исполнитель начинает со своей копии реестра и создаёт верный заказ N1. Для каждого запуска мы подготовили учебный журнал. Операции помощника получили номера A6, A7, A8 и A9. Изменения в E1 задаём при воспроизведении. По этим данным можно испытать правила оценки, но судить о частоте ошибок модели нельзя.</p>
@@ -2354,6 +2370,8 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span c
     <span class="k">return</span> <span class="s2">"pending"</span>
 </code></pre></div>
 <p>Верните порог в три успеха. Прежде чем открыть журнал, предскажите, как изменится доля успехов среди проверенных в каждом из двух случаев. Затем выберите, кто изменил E1 в четвёртом запуске, или выполните команды в папке с <a href="experiment.zip">распакованным примером</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reliability.py
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>staff
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
@@ -2363,14 +2381,21 @@ python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<s
 <p>Границы от 50 до 75 % описывают только эти четыре исполнения. Для прогноза успеха следующего заказа потребуются новые наблюдения.</p>
 <h2 id="_4">Запустите опыт</h2>
 <p>В симуляторе выберите число попыток и поручение. Для подробного отчёта выполните команды из папки с распакованным архивом. <a href="playground.html">Открыть симулятор</a> · <a href="experiment.zip">Скачать код и данные</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>stored-six<span class="w"> </span>--json
 </code></pre></div>
 <p>Первая команда проверяет восемь контрольных примеров. Следующие две показывают команды и строки второй попытки O1 без сохранения и с изменённым количеством в реестре. В обоих отчётах найдите раздел <code>detail</code>.</p>
 <p>Вызовите проверку отдельно. Поменяйте порядок строк в реестре, затем замените семь упаковок шестью.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">registry_issues</span>
 
 <span class="n">before</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"cases.json"</span><span class="p">)[</span><span class="s2">"initial"</span><span class="p">]</span>
@@ -2382,8 +2407,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">registry_issues</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">,</span> <span class="n">goal</span><span class="p">))</span>  <span class="c1"># ['fields']</span>
 </code></pre></div>
 <p>Если у вас настроен Codex CLI и есть доступ к модели, можно записать <strong>новую серию</strong>. Первая команда ниже отправит 12 запросов. Вторая исполнит полученные пакеты в учебном реестре и применит ту же проверку.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Codex CLI запросит четыре ответа на каждое поручение.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Проверить только что сохранённые ответы.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 <p>Для своего инструмента начните с одной фразы, которую пользователь мог бы оспорить, например «Отгрузка перенесена». Какую запись откроет сотрудник, чтобы это проверить? Какая соседняя запись должна остаться прежней? Прежде чем собирать статистику по сотням ответов, дайте проверяющему верную операцию в другом допустимом порядке и убедительное «готово» после операции, которая ничего не сохранила.</p>
 <h2 id="final-exercise">Упражнение. Какую версию допустить к пилоту?</h2>
@@ -2552,12 +2582,14 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<sp
 </details>
 <h3 id="pilot-recheck">Восстановите пропущенное событие</h3>
 <p>В симуляторе выберите <a href="playground.html?event42=staff#final-exercise">сотрудника S2</a>, затем <a href="playground.html?event42=assistant#final-exercise">помощника B33</a>. В каждом случае заново примите решение. В распакованном архиве те же три варианта проверяет <a href="versions.py">программа сравнения</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versions.py
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>staff
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
 </code></pre></div>
 <p>Первая команда оставляет B в состоянии <code>hold</code>. Если в журнале стоит S2, обе версии получают по десять зачётов. При одинаковом счёте <strong>только B проходит отбор</strong> (<code>eligible</code>) для O1 и O2. Если в журнале стоит B33, обе версии получают <code>reject</code>. Две безупречные серии не компенсируют изменение чужого заказа.</p>
-<p>Перенесём пропуск <a href="playground.html?trial=B13&amp;event42=gap#final-exercise">из B33 в B13</a>. Пусть в B13 записано шесть упаковок вместо семи. Теперь в O1 и O3 уже есть ошибки. Только O2 может дать четыре зачёта из четырёх. Версию B отклоняем сразу, хотя выяснить, кто изменил E1, всё равно нужно. Запустите <code>python3 test_version_eligibility.py</code>, чтобы проверить оба случая.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Перенесём пропуск <a href="playground.html?trial=B13&amp;event42=gap#final-exercise">из B33 в B13</a>. Пусть в B13 записано шесть упаковок вместо семи. Теперь в O1 и O3 уже есть ошибки. Только O2 может дать четыре зачёта из четырёх. Версию B отклоняем сразу, хотя выяснить, кто изменил E1, всё равно нужно. Запустите <code>python3 test_version_eligibility.py</code>, чтобы проверить оба случая.</p>
 <p>В протоколе испытания укажите, что проверяли, кому принадлежали спорные изменения и какие поручения вошли в пилот. Фраза «B надёжнее» без этих уточнений скроет важную деталь. На O3 все четыре раза справилась как раз A.</p>
 <p>Как применить такую проверку к целому рабочему процессу, от первого вопроса до записи принятого отчёта в реестр? <a href="../report-workflow/">Глава 18. Сочетание паттернов. От запроса до принятого отчёта</a></p>
 

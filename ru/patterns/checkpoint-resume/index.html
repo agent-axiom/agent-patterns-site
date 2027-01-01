@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1799,6 +1801,8 @@
 <p>В <a href="playground.html?case=R4&amp;step=3">R4</a> запись прошла, но журнал ещё пуст. В ответ на <code>unknown</code> исполнитель выбирает <code>wait</code>. Пока можно сообщить «Запрос отправлен. Ждём подтверждения». Вторая сверка находит K1.</p>
 <p>В <a href="playground.html?case=R5&amp;step=4">R5</a> артикул FLT-42 совпал, но квитанция выдана для CAT-392 и редакции 2. Проверяющий знает, что CAT-417 потерялся. Исполнитель даже после десяти пустых ответов не знает, дойдёт ли запрос позже. Когда время истечёт, передайте на ручную сверку номер поручения, параметры и последнюю попытку.</p>
 <p>Зачем хранить номер попытки? В R6 каталог отклонил A1. Исполнитель начал A2, получил K1 и снова остановился до сохранения квитанции. Проверьте обе попытки в одном журнале из папки с <a href="experiment.zip">распакованным примером</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">lookup</span>
@@ -1820,6 +1824,8 @@
 <h3 id="snapshot-integrity">Что именно подтверждает K1?</h3>
 <p>Вернитесь к R2. После публикации квитанции кто-то исправил <code>payload.edition</code> с 3 на 4 <strong>только в контрольной точке</strong>. Номер поручения CAT-417 и номер попытки A1 не менялись.</p>
 <p>Какую редакцию вы увидите в K1? Появится ли K2? <a href="playground.html?case=R2&amp;step=4&amp;edit_local=1">Пройдите четвёртый шаг с локальной правкой</a>, затем снимите флажок и сравните результаты. В папке <a href="experiment.zip">распакованного примера</a> выполните команду и посмотрите первые три строки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
 </code></pre></div>
 <details>
@@ -1909,6 +1915,8 @@
 <h2 id="_4">Остановите процесс на своём компьютере</h2>
 <p>В браузере мы воспроизводим сбой. Локально процесс действительно остановится. Одна база SQLite хранит контрольную точку, другая — строки и журнал каталога. Для всех примеров главы достаточно Python 3.12 и стандартной библиотеки. <a href="experiment.zip">Скачать архив</a></p>
 <p>Начните из папки с распакованными файлами. Выберите для каждого варианта новое имя каталога. Команда <code>start</code> намеренно завершается с кодом <strong>75</strong> сразу после записи во внешнюю базу. Следующую команду запустите отдельно, чтобы прочитать сведения с диска в новом процессе.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span class="w"> </span>./with-journal<span class="w"> </span>--mode<span class="w"> </span>reconcile
@@ -1917,6 +1925,8 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span c
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
 </code></pre></div>
 <p>Первая команда <code>status</code> уже покажет одну строку. Первая сверка оставит шаг открытым. Команда <code>publish</code> делает квитанцию видимой для чтения. После второй сверки у исполнителя будет сохранена K1, а в каталоге останется одна строка. Теперь воспроизведите тот же сбой с простым повтором.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-repeat
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>publish<span class="w"> </span>./with-repeat
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span class="w"> </span>./with-repeat<span class="w"> </span>--mode<span class="w"> </span>repeat
@@ -1924,8 +1934,10 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span c
 </code></pre></div>
 <p>Должны появиться K1 и K2. К этому моменту локальная отметка «готово» сохранена, поэтому ещё один <code>resume</code> ничего не добавит. Дубль возник при первом возобновлении.</p>
 <p>Что произойдёт, если через другое соединение с SQLite изменить номер редакции с 3 на 4 после сверки, но до сохранения K1? В <code>disk_demo.py</code> оператор <code>UPDATE</code> проверяет поручение, попытку, состояние <code>pending</code> и исходные параметры. Если ни одна строка не подошла, исполнитель останавливается. Новые параметры сохраняются, а квитанция к ним не привязывается. При следующем запуске <code>resume</code> с параметром <code>--mode reconcile</code> он перечитает контрольную точку и передаст расхождение на ручную сверку. В каталоге останется одна строка K1 для редакции 3.</p>
-<p>В R6 метод <code>send</code> сохраняет в памяти снимок отправленного поручения и номер попытки. Если до сохранения квитанции параметры изменятся, <code>checkpoint</code> передаст шаг на ручную сверку. Проверьте оба случая командой <code>python3 test_resume_revision.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> В R6 метод <code>send</code> сохраняет в памяти снимок отправленного поручения и номер попытки. Если до сохранения квитанции параметры изменятся, <code>checkpoint</code> передаст шаг на ручную сверку. Проверьте оба случая командой <code>python3 test_resume_revision.py</code>.</p>
 <p>Все шесть историй можно прогнать одной командой. Для R6 проследите, какой номер попытки остаётся в контрольной точке при втором сбое. Для R5 повторите запуск с намеренной ошибкой и сравните состояние шага при одинаковом числе строк.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R6<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--trust-empty
@@ -1941,6 +1953,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <h3 id="journal-receipt">Какую попытку подтверждает квитанция</h3>
 <p>Предскажите номер попытки и квитанцию в каждой контрольной точке. Сколько строк будет в истории сразу после первого решения и к концу опыта?</p>
 <p>В <a href="lag.py">lag.py</a> ключ <code>--first</code> останавливает опыт после первого решения. Вторая команда покажет весь ход событий с начала.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -1980,6 +1994,8 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lang<span class="
 <h3 id="journal-deadline">Квитанция опоздала на секунду</h3>
 <p>Параметр <code>--lag</code> задаёт задержку публикации K1 в секундах от перезапуска. При совпадении времени публикации и сверки квитанция уже видна.</p>
 <p>Сравните задержки 0, 2, 5 и 6 секунд (R7–R10). Когда оба исполнителя закроют шаг по K1? Когда проверяющий увидит ровно одну строку, а помощник всё ещё не сможет сказать «готово»?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">0</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2020,6 +2036,7 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 </tbody>
 </table>
 <p>В R9 и R10 второй исполнитель прочитал журнал трижды. Что он узнал на третьем чтении?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2031,6 +2048,8 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>До сбоя W1 мог читать журнал и менять карточку FLT-42. Пока процесс стоял, ему оставили только чтение. Локальную контрольную точку он по-прежнему может обновлять. В ней остались открытая попытка A1 и прежний список прав.</p>
 <p>В R3 каталог окончательно отклонил A1. В R2 он принял A1 и опубликовал квитанцию K1. <strong>В каком случае W1 может завершить шаг сам?</strong> Предскажите, что появится в истории редакций и в контрольной точке.</p>
 <p><a href="permissions.html">Сравнить решения в браузере</a> или запустить <a href="permissions.py">permissions.py</a> из <a href="experiment.zip">архива</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span>none<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2068,6 +2087,8 @@ python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span
     <span class="k">return</span> <span class="n">changed</span>
 </code></pre></div>
 <p>Предскажите, сколько строк изменит каждый исполнитель.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2103,6 +2124,8 @@ python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span
 </details>
 <h3 id="claim-receipt">R12. Когда уже поздно проверять владельца</h3>
 <p>Теперь разрешите отправку. В обоих вариантах сохранить квитанцию может только тот, чьё имя осталось в <code>owner</code>. Предскажите, сколько квитанций попадёт в контрольную точку и сколько строк появится в каталоге.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>claim.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2146,6 +2169,8 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--json
 </details>
 <h3 id="claim-unknown">R13. Если отказа не было</h3>
 <p>Замените отказ <a href="#journal-lag">запоздавшей квитанцией</a>. В истории уже есть K1 по A1. Должен ли теперь хотя бы один исполнитель получить право на A2?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--json
 </code></pre></div>
@@ -2185,6 +2210,8 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span cl
 </table>
 <p>В контрольную точку попадает первая квитанция действующего владельца. Предскажите, что увидит пользователь, если помощник проверит одну лишь контрольную точку. А что увидит проверяющий в истории редакций?</p>
 <p>В <a href="fence.py">fence.py</a> время и порядок доставки заданы в сценарии. У каждой версии своя база SQLite в памяти.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--json
 </code></pre></div>
@@ -2209,6 +2236,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class
 <h3 id="fence-register">R15 и R16. Кто успел сообщить каталогу о передаче</h3>
 <p>Поменяйте местами только два последних события. Аренда W1 уже истекла, но его запрос пришёл в 10:00:11. Какие два числа сравнит каталог? Сможет ли он узнать, что координатор уже выдал 42?</p>
 <p>В R16 порядок запросов тот же. Добавим один шаг. Владелец W2 сначала регистрирует 42 в каталоге и получает подтверждение. В этом прогоне регистрация успевает завершиться до прихода запроса W1. Она меняет только порог, без добавления редакции.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R15<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R16<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2245,6 +2274,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class
 </details>
 <h3 id="fence-replay">R17. Тот же запрос пришёл дважды</h3>
 <p>Вернитесь к порядку из R14. На тринадцатой секунде в каталог повторно пришёл запрос W2 с тем же номером 42. Предскажите число дублей в каждой версии. Поможет ли замена <code>&lt;=</code> на <code>&lt;</code>? Прежде чем ответить, посмотрите на первую запись W2 после регистрации в R16.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R17<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2267,6 +2298,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 </ul>
 <p>В <code>fenced</code> каталог проверяет токен, в <code>key</code> — ключ и параметры, в <code>combined</code> — и то и другое. Что получит W2 на редакцию 4? Сможет ли он потом восстановить K1?</p>
 <p>В выводе <code>v3</code> и <code>v4</code> обозначают редакции, стрелка показывает изменение порога токена.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2303,12 +2336,15 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 </tbody>
 </table>
 <p>Если вернуть K1 по одному лишь ключу CAT-417, помощник может ошибочно подтвердить запись четвёртой редакции. Проверьте <code>R19.combined.history</code> в JSON. Там одна строка с <code>edition</code> равным 3. После конфликта исходная запись сохранилась.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--json
 </code></pre></div>
 <p>Если клиент действительно поручил добавить следующую редакцию, заведите новое поручение. Автоматически менять ключ после <code>conflict</code> опасно. Опечатка в номере редакции тогда превратится в отдельную запись.</p>
 </details>
 <h3 id="key-stale">R20. Знакомый ключ у прежнего владельца</h3>
 <p>После записи W2 до каталога дошли две команды от W1 с токеном 41. Первая в точности повторяет CAT-417. Вторая касается нового поручения CAT-418 на редакцию 4. У какого из трёх вариантов появится K2? Какой вернёт прежнему владельцу K1?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R20<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2336,6 +2372,8 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <h3 id="key-handoff">R21. Кто записал вторую строку?</h3>
 <p>Поручение CAT-417 переходит к W3 с токеном 43. W3 повторяет редакцию 3, чтобы восстановить K1. Затем до каталога доходит команда W2 с токеном 42 по новому поручению CAT-418. Следом W3 отправляет то же поручение с токеном 43.</p>
 <p>Сначала решите, каким станет порог после возврата K1. Затем сравните <code>R21.key.history</code> и <code>R21.combined.history</code>. Обе истории заканчиваются на K2. Какое поле покажет ошибку?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--json
 </code></pre></div>
@@ -2427,25 +2465,31 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <li><code>review</code> — передать открытое поручение на ручную проверку.</li>
 </ul>
 <p>В <a href="exercise.py">упражнении</a> введите пять кодов через пробел в порядке R22–R26. Для пропуска поставьте <code>?</code>. Программа отметит верные решения и даст подсказки по остальным.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
-<p>Теперь проверьте отдельный случай. Через две секунды после старта каталог записал редакцию 3. Ещё через секунду W1 повторяет запрос с тем же ключом CAT-417 и редакцией 4. Изменится ли ответ, если W1 исправит исходный словарь на месте вместо того, чтобы создать новый? Запишите прогноз, выполните <code>python3 snapshots.py</code> и сравните последние три строки вывода.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Теперь проверьте отдельный случай. Через две секунды после старта каталог записал редакцию 3. Ещё через секунду W1 повторяет запрос с тем же ключом CAT-417 и редакцией 4. Изменится ли ответ, если W1 исправит исходный словарь на месте вместо того, чтобы создать новый? Запишите прогноз, выполните <code>python3 snapshots.py</code> и сравните последние три строки вывода.</p>
 <details>
 <summary>Проверить решения и ответить пользователю</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
 <p>Получается <code>standby claim retry done done</code>. На девятой секунде аренда W1 ещё действует. Через секунду W2 принимает A2. В R23 отметка <code>stale</code> относится к запоздавшей копии W1. Каталог уже зарегистрировал 42 и отклонил 41.</p>
 <p>В R24 журнал вернул <code>unknown</code>, а команда записи — <code>replay</code> и K1. Каталог помнит результат по ключу ещё до публикации в журнале. Сравните в JSON <code>steps.R24.after</code> и <code>history</code>. Квитанцию сохранил W2. Единственную строку записал W1.</p>
 <p>«Третья редакция FLT-42 сохранена один раз. Квитанция K1. Повторно нажимать „Сохранить“ не нужно».</p>
-<p><strong>Повтор в +3 с.</strong> В последних трёх строках вывода <a href="snapshots.py"><code>snapshots.py</code></a> сравните <code>unchanged</code>, <code>new</code> и <code>in_place</code>. Каталог отдельно запомнил параметры по ключу CAT-417. За редакцию 3 он возвращает прежнюю квитанцию (<code>replay K1</code>). Для редакции 4 оба способа дают <code>conflict</code>. В истории остаётся одна строка. Чтобы проверить все условия, запустите из папки примера <code>python3 test_catalog_snapshots.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> <strong>Повтор в +3 с.</strong> В последних трёх строках вывода <a href="snapshots.py"><code>snapshots.py</code></a> сравните <code>unchanged</code>, <code>new</code> и <code>in_place</code>. Каталог отдельно запомнил параметры по ключу CAT-417. За редакцию 3 он возвращает прежнюю квитанцию (<code>replay K1</code>). Для редакции 4 оба способа дают <code>conflict</code>. В истории остаётся одна строка. Чтобы проверить все условия, запустите из папки примера <code>python3 test_catalog_snapshots.py</code>.</p>
 </details>
 <h3 id="recovery-cutoff">Перенесите R24 на одну секунду</h3>
 <p>Теперь W2 получает управление ровно в +12 с. Остальные события идут по расписанию. Какие ответы изменятся? Когда у W2 появится основание сказать «готово»?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
 <summary>Сравнить ожидание и повтор в +12 с</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--unsafe<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2481,10 +2525,13 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span cl
 </details>
 <h3 id="recovery-review">Журнал опоздал к последней сверке</h3>
 <p>Оставьте задержку R24. Параметром <code>--show-at</code> перенесите публикацию квитанции на +16 с. Что передать дежурному в +15 с? Как изменится решение, если журнал успеет ровно к +15 с?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
 <summary>Проверить срок и составить запись для дежурного</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--json
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>

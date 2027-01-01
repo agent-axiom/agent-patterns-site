@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1935,6 +1937,8 @@
 <p>In the customer reply the model used Cyrillic <code>А</code> (U+0410) in <code>A18</code> instead of Latin <code>A</code> (U+0041). An exact lookup would miss the record. The <a href="experiment.py">code</a> copies <code>record</code> from the verified finding so the interface can build a link from it.</p>
 <h2 id="_7">Runnable example</h2>
 <p>Download and extract the <a href="experiment.zip">Python example</a>. Run the commands from the archive directory. Python 3.12 and the standard library are enough. The documents and messages are teaching fixtures, and the example needs no network access or API keys.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> The brief.py command only prepares the model input.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3<span class="w"> </span>--step<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3<span class="w"> </span>--snapshot-only
@@ -1945,6 +1949,8 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 </code></pre></div>
 <p>The first command stops after M2. The second runs through to the reply. Compare the packet, finding and outbox in the JSON.</p>
 <p>Swap the correction and acceptance. Who received M2, who replied and which record did they cite? Run this snippet from the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ticket</span>
@@ -1963,6 +1969,8 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 <p>Return to acceptance in H3. Add a delivery address to M1 and a phone number to M2. The specialist needs to check a charge, can look up the invoice and service records by invoice number and can reply in the ticket.</p>
 <p>What would you send besides the ticket ID, invoice number, revision and reference to M2? Would forwarding just the latest message avoid sharing contact details? Could the specialist choose the right record with only the four fields listed above?</p>
 <p><a href="packet.html">Build a packet in your browser</a> or run the <a href="packet.py">example</a> from the <a href="experiment.zip">archive</a>. The first command compares the whole conversation with a packet that adds the disputed line to the four fields. The second keeps just those four.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> You can inspect the replies in readers.json separately. This command does not read them.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>packet.py
 python3<span class="w"> </span>packet.py<span class="w"> </span>--fields
 </code></pre></div>
@@ -1979,6 +1987,8 @@ python3<span class="w"> </span>packet.py<span class="w"> </span>--fields
 <p>The messages have preassigned service codes. The <code>project</code> function builds a fresh packet from an explicit list of fields. A courier’s note in the thread stays out of this packet. The counter checks for just two known sample values. A zero count cannot establish that arbitrary text is free of personal information.</p>
 <p>For your own task, decide what the recipient needs to do and <a href="https://openai.github.io/openai-agents-python/handoffs/">select the fields before handoff</a>. If the specialist must call the customer back, reconsider whether to include the number.</p>
 <p><strong>What else can the specialist see?</strong> Keep the same five fields in the packet. Can the specialist learn the customer’s address even if the system forwards no messages?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>packet.py<span class="w"> </span>--inputs
 </code></pre></div>
 <p>In <code>isolated</code>, the specialist receives only the packet. If the system appends the latest message M2 (<code>last</code>), the specialist sees the phone number. Both messages together (<code>all</code>) reveal the address and phone number. In <code>tool</code>, the delivery lookup returns the address even though the specialist receives no messages.</p>
@@ -2006,6 +2016,8 @@ python3<span class="w"> </span>packet.py<span class="w"> </span>--fields
 </code></pre></div>
 <p>The second strategy, <code>reconsult</code>, passes the original finding to <code>Ticket.send</code> unchanged. If the method returns <code>stale</code>, support can request another consultation. Before running the program, predict the number of record checks, the number of replies and the adjustment for each strategy.</p>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run these commands from that directory. The program uses only the Python 3.12 standard library. Each call to <code>check_line</code> simulates one consultation about a single invoice line.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8
 python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--json
 </code></pre></div>
@@ -2053,6 +2065,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <h3 id="is-checking-the-amount-enough">Is checking the amount enough?</h3>
 <p>In <strong>H9</strong>, change one condition. Replace A18 with A19, a record confirming both carries upstairs. The customer still disputes the second charge. In <strong>H10</strong>, go back to the original invoice and leave out correction M2. <a href="reconsult.json">Scenario data</a></p>
 <p>Predict which case needs only one consultation to answer the customer’s question. Then check where grading the amount alone would miss a mistake.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H9<span class="w"> </span>--json
 python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H10
 </code></pre></div>
@@ -2062,6 +2076,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <p>In H10 the customer asked only about delivery. Both strategies answer using M1 and A17 after a single consultation. A version mismatch is what triggers another check.</p>
 </details>
 <h3 id="when-the-budget-allows-only-one-consultation">When the budget allows only one consultation</h3>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 <p>The <code>reconsult</code> run shows one <code>stale</code> attempt, an empty outbox and a final status of <code>needs_review</code>. Support still owns the ticket and must arrange a review of A18. The adjustment for the carry upstairs remains unknown. Quoting the zero from the delivery check would mislead the customer.</p>
@@ -2070,6 +2086,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <p>“I already sent the number and the photo. Why are you asking for them again?” Neither item appears on the support screen. Before replying, find out who spoke to the customer and what that person passed on.</p>
 <p>Correction M2 arrived before offer T1. The customer disputes the second charge for carrying goods upstairs. A specialist checks the charge. Only support can file the adjustment request, which requires a waybill number and a photo of the page bearing the recipient’s signature.</p>
 <p><a href="journal.html">Step through the log</a>. At each step decide who owns the ticket and what the evidence allows them to do. To replay the same events locally, run <a href="journal.py">journal.py</a> from the <a href="experiment.zip">chapter archive</a> with Python 3.12 or later.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--step<span class="w"> </span><span class="m">7</span>
 </code></pre></div>
 <table>
@@ -2136,6 +2154,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <li><code>auto</code> creates a separate offer T2 for B while keeping T1 open to acceptance if still pending.</li>
 <li><code>checked</code> reads the owner and tries to replace T1 only while it is pending.</li>
 </ul>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H12
 </code></pre></div>
@@ -2145,6 +2165,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </details>
 <h3 id="when-a-read-goes-stale">When a read goes stale</h3>
 <p>In <strong>H13</strong>, support sees T1 pending. A accepts between the read and the write. The <code>split</code> strategy inserts T2 in a separate statement after the read. Why does the ticket end up with two owners?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H13<span class="w"> </span>--split
 </code></pre></div>
 <p>Nothing prevents the insert. Under <code>checked</code>, <code>replace_pending</code> tests the old offer in the same statement that replaces it.</p>
@@ -2154,6 +2176,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </code></pre></div>
 <p>If A already accepted, we see <code>replace rows=0</code>. That count cannot tell us who owns the ticket. Support reads the registry again and finds A.</p>
 <p>In <strong>H14</strong> B accepts T2 first. A clicks Accept in an old window. Now A’s attempt changes zero rows. No pending T1 for A remains.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py
 </code></pre></div>
 <table>
@@ -2189,6 +2213,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </table>
 <h3 id="does-one-reply-mean-one-person-did-the-work">Does one reply mean one person did the work?</h3>
 <p>Allow just one final reply per ticket. Predict the number of checks of A18 and the number of queued replies in H11.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--json
 </code></pre></div>
@@ -2201,6 +2227,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 <h3 id="h15-support-still-needs-the-photo">H15. Support still needs the photo</h3>
 <p>Go back to step 4. What would you write if A returned ОБ-73 now? With <code>forward</code>, support sees M1 and M2. With <code>with_results</code> it also gets the finding on A18 and the evidence the customer sent the specialist. Their conversation lives in a separate thread.</p>
 <p><a href="handback.py">handback.py</a> starts from H4 just before the reply. In H4, M2 arrived after acceptance. In both paths A has checked M2 by the time the ticket returns.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15
 python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15<span class="w"> </span>--json
 </code></pre></div>
@@ -2211,6 +2239,8 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="which-questions-are-necessary">Which questions are necessary?</h3>
 <p>In <strong>H16</strong>, the return follows M4, as in row 6 of the log. In <strong>H17</strong> the customer has supplied neither item yet.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py
 </code></pre></div>
 <table>
@@ -2256,6 +2286,8 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 <p>Ask only for the number in H15. The number appears in <code>repeated</code> and the photo in <code>missed</code>. The same request repeats one question and omits another.</p>
 <h3 id="what-changes-with-a-shared-log">What changes with a shared log?</h3>
 <p>Give support access to the specialist’s conversation with the customer. The internal finding still lives elsewhere. What changes in H16?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H16<span class="w"> </span>--journal
 </code></pre></div>
 <details>
@@ -2266,10 +2298,14 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 <p>At step 7 support has a link to F52 but cannot open it. The assistant drafts “Please send the photo again.” A second copy goes into the same storage system. Who could read it?</p>
 <h3 id="two-identical-denials">Two identical denials</h3>
 <p>Compare <strong>H18</strong> and <strong>H20</strong>. Stop the <a href="attachment.py">example</a> after the first attempt to open F52.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--first
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--first
 </code></pre></div>
 <p>Both runs show <code>denied</code>. The <code>resend</code> policy already asks for a copy. The <code>inspect</code> policy requests an access review. This is a consultation. Support still owns the ticket. When would support have grounds to request a new photo?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H18
 python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20
 </code></pre></div>
@@ -2322,6 +2358,8 @@ python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span cla
 <p>If storage denies access again, <code>steps</code> stops at <code>pending</code>. This example allows one access review.</p>
 <h3 id="who-should-get-the-next-question">Who should get the next question?</h3>
 <p>In H19 the photo opens immediately, but the bottom of the page with the signature is cropped out. In H21 access is restricted. In H22 the storage service times out. In which case should support ask the customer for a new photo?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
 </code></pre></div>
@@ -2413,6 +2451,8 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 <p><strong>H28.</strong> The specialist is authorized to open F81 for this ticket. The photo shows the top of the page. The bottom edge where the signature should be is cut off. Choose the next action. Send the final reply (<code>reply</code>), request a new photo of the entire page (<code>retake</code>) or keep the access question under internal review (<code>hold</code>).</p>
 <h3 id="check-your-decisions">Check your decisions</h3>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
 <p>Enter six space-separated answers in H23–H28 order using Latin letters. Use <code>?</code> to skip a step. Read the hints and run the command again to retry.</p>
@@ -2459,6 +2499,7 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2469,6 +2510,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <h3 id="two-outcomes-without-a-request-to-the-customer">Two outcomes without a request to the customer</h3>
 <p>Keep the agreement, the events around T1 and the correction M2 fixed. In the first run the entire page and signature are visible after the access review. In the second, policy bars the specialist from opening F81. Predict the decision at H28 and the number of final replies in each run.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span><span class="nb">complete</span>
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span>restricted
 </code></pre></div>

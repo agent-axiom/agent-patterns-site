@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1982,6 +1984,8 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 <h2 id="_3">Three ways to handle the same text</h2>
 <p>The first way keeps the draft as written. This is the baseline for counting improvements and damage.</p>
 <p>The second recomputes four numerical claims and assembles them into a text. It preserves the fifth sentence, which contains the explanation. The core calculation takes a few lines of Python.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
 
 <span class="n">p0</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
@@ -2012,13 +2016,14 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 <p>Initial errors equal fixed plus missed, and final errors equal missed plus introduced. The program checks both identities. The explanation's label applies to the recorded text. Revised wording needs a fresh assessment. A synonym alone does not count as an error.</p>
 <h2 id="_5">Run and inspect the results</h2>
 <p>Unpack the <a href="experiment.zip">chapter archive</a>. Replays run in that folder with Python 3.10+ and its standard library, offline without keys.</p>
-<p>Run <a href="experiment.py">the comparison</a> with <code>python3 experiment.py</code>. Use <code>--json</code> for details or <code>--check</code> to test calculations and parsing. In the next experiments, <code>check_explanation.py</code> and <code>compare_revisions.py</code> accept <code>--case</code> to select a case and <code>--dataset</code> to specify a data file.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Run <a href="experiment.py">the comparison</a> with <code>python3 experiment.py</code>. Use <code>--json</code> for details. In the next experiments, <code>check_explanation.py</code> and <code>compare_revisions.py</code> accept <code>--case</code> to select a case and <code>--dataset</code> to specify a data file.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> With <code>--check</code>, the program tests calculation and parsing on predefined inputs without reading the saved replies.</p>
 <p>In A–F, two drafts started out correct. Recalculation brought the count to five. In D, recalculation left the packaging claim untouched. The editor explained that the figures could not establish a cause. See the <a href="#recalculation-results">comparison across all three sets</a> for the error counts.</p>
 <p>On December 3, 2026, Codex received <a href="codex-prompt.txt">all six drafts in one message</a> without manuscript context, tools or annotations. Its <a href="codex-response.json">single reply</a> fixed all seven errors. In F the editor correctly explained that both counts doubled. The record omits the model version and settings. Six cases cannot establish reliability on new drafts.</p>
 <h2 id="_6">Can checking make an answer worse?</h2>
 <p>We deliberately introduced errors in <a href="editorial_revisions.json">handwritten controls</a>. In C we replaced −25% with −33.33%. In F we credited a new quality control system without evidence. E kept the wrong sign. Like recalculation, <code>control</code> fixed six errors, but the two new errors left only three correct summaries instead of five.</p>
 <h2 id="_7">Exercise</h2>
-<p>No orders were returned out of 100 in month one. In month two, there were 5 returns out of 100. The draft says the rate increased by 5% relative to the original and blames packaging. Write down what you expect, then save the following as <code>exercise.py</code> next to <code>experiment.py</code> and run <code>python3 exercise.py</code>. The string literals stay in Russian because the parser expects exactly those field names.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> No orders were returned out of 100 in month one. In month two, there were 5 returns out of 100. The draft says the rate increased by 5% relative to the original and blames packaging. Write down what you expect, then save the following as <code>exercise.py</code> next to <code>experiment.py</code> and run <code>python3 exercise.py</code>. The string literals stay in Russian because the parser expects exactly those field names.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">arithmetic_correction</span>
 
 <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
@@ -2091,6 +2096,8 @@ relative change as a percentage = (p1 − p0) / p0 × 100
 </code></pre></div>
 <p><code>change</code> is the overall rate change. The categories exhaust the summary. If <code>packaging_pp</code> equals that change, the other category contributes zero. Even if packaging explains part of the increase, the word “all” calls for correction unless it explains all of it. Exact fractions are compared and only the displayed values are rounded. The example verifies one predetermined claim. For arbitrary text, first decide exactly which claim to check and which data could support it.</p>
 <h3 id="run-explanation-check">Reproduce the three decisions</h3>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py
 python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S3<span class="w"> </span>--json
 </code></pre></div>
@@ -2133,6 +2140,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"packaging"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
 </code></pre></div>
 <p>Zero in the first month means the available fragment contains no entries for that month.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--dataset<span class="w"> </span>my_source_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2191,6 +2200,8 @@ python3<span class="w"> </span>check_explanation.py<span class="w"> </span>--cas
 <p>This gives the same three counts as earlier. Removing the accusation fixes an error. Leaving it after revision misses an error. Altering a number or losing a supported claim introduces an error. “All risky statements were removed” tells only part of the story. What remains in the summary matters too.</p>
 <h3 id="run-revision-comparison">Reproduce the two-policy comparison</h3>
 <p>We wrote both edits for each case by hand. Predict where limiting the scope will help and where it might block a correction.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py
 python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--json
 </code></pre></div>
@@ -2199,6 +2210,8 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <h3 id="revision-source-exercise">The source opens. Does it support the claim?</h3>
 <p>Take the correct R1 patch. What happens if you cite the supplier change record in place of the return log? Predict whether the program will apply the patch and what the evaluator will find.</p>
 <p>Copy <code>revision_cases.json</code> to <code>my_revision_cases.json</code>. In R1, replace <code>source_ids</code> in the <code>scoped</code> object with <code>["supplier-change"]</code>. Keep the wording and numerical fields unchanged.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--case<span class="w"> </span>R1<span class="w"> </span>--dataset<span class="w"> </span>my_revision_cases.json<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2266,6 +2279,8 @@ python3<span class="w"> </span>compare_revisions.py<span class="w"> </span>--cas
 <p>The preliminary export attributed the whole increase to items failing to match their descriptions. That export was withdrawn, so we cannot determine the reasons from it.</p>
 </blockquote>
 <p>Which original error did the editor fix? Which one remains? Grade this edit first. Then run both commands and compare your assessment with the model’s replies.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paired_revisions.py
 python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--json
 </code></pre></div>
@@ -2333,6 +2348,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>Only the four leading figures change. A number in the explanation, such as “10 additional returns,” still needs checking against the log.</p>
 <h3 id="recalculation-exercise">Run the example and check N3</h3>
 <p>Before running the example, decide what you would change in N3. Returns went from 12 on 360 orders to 18 on 480 orders. What is the relative change from the exact rates? How much of the explanation about labeling defects can you keep if the log covers two of eight pickup points?</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>recalculation.py<span class="w"> </span>--case<span class="w"> </span>N3<span class="w"> </span>--json
 </code></pre></div>
 <p>Compare <code>draft</code>, <code>after_recalculation.response</code>, and the two entries in <code>results</code>. Within <code>fixed</code>, <code>missed</code>, and <code>introduced</code>, error IDs for the calculated fields start with <code>number:</code>. Check the calculation against the original counts and check the explanation against the log.</p>
@@ -2341,7 +2358,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>The ratio of the exact rates is (18/480) / (12/360) = 1.125. The relative change is +12.5%. The first rate displays as 3.33% after rounding. Using that displayed value as the denominator yields about +12.61%. You can retain the three confirmed labeling-related returns and cite the log covering two pickup points. The log cannot establish the cause of the increase across the network.</p>
 </details>
 <h3 id="recalculation-results">Comparing revisions across three sets</h3>
-<p>Run <code>python3 recalculation.py</code>. For N, the program checks <a href="recalculation_records.json">recorded replies</a> against a <a href="recalculation_reference.json">reference</a> frozen before the calls and verifies the citation for the register totals. The <a href="recalculation_review.json">review of explanations and citations</a> hid the branch labels.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Run <code>python3 recalculation.py</code>. For N, the program checks <a href="recalculation_records.json">recorded replies</a> against a <a href="recalculation_reference.json">reference</a> frozen before the calls and verifies the citation for the register totals. The <a href="recalculation_review.json">review of explanations and citations</a> hid the branch labels.</p>
 <p>Choose a set first. In A–F a single response covers six drafts. In M the numbers are already correct. In N they need fixing. Compare methods within a set. “Correct” counts error-free summaries out of six. Read the error counts as <strong>fixed / missed / introduced</strong> relative to the original drafts.</p>
 <table>
 <thead>
@@ -2412,7 +2429,7 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 <p>How could eight fixes yield zero correct summaries? In N, code fixed all eight numerical errors. Every draft still had a flawed explanation, with eight errors across the six drafts. In the last row, code had already fixed half the errors before the model saw the text.</p>
 <p>In N6 both edits distinguish tags (7 → 17) from tagged returns (6 → 13). Only the scoped edit explicitly mentions two tags on one return. Both meet the reference criteria.</p>
 <p>Each model branch in M and N made one call per draft and applied all six replies. Tokens are the total output tokens for those six calls. A dash means no comparable measurement. Input lengths and cache hits varied. These totals cannot establish cost or predict reliability on new drafts.</p>
-<p>Both editions use the same Russian inputs and replies. To collect new replies with a configured Codex CLI, run <a href="record_paired.py"><code>python3 record_paired.py --output new_paired.json</code></a> for M or <code>python3 recalculation.py --record --output new_recalculation.json</code> for N. Review the new explanations and citations separately.</p>
+<p><span class="run-mode run-mode-model">Model call</span> Both editions use the same Russian inputs and replies. Check your plan’s pricing before sending the sample data to Codex CLI. To collect new replies, run <a href="record_paired.py"><code>python3 record_paired.py --output new_paired.json</code></a> for M or <code>python3 recalculation.py --record --output new_recalculation.json</code> for N. Review the new explanations and citations separately.</p>
 <h2 id="reconcile-before-recalculation">When to postpone the recalculation</h2>
 <p>In N1–N6, the program received counts that had already been checked against the register. Now suppose the register lists 20 returns but omits the order count. The summary lists 400 orders. We can plug in 400 and calculate a rate, or we can verify which orders and which snapshot that row represents. The same choice arises when the register and the summary disagree.</p>
 <p>We compare two policies. Both start with the <a href="reconciliation_cases.json">same initial data</a> and use the formulas from earlier in the chapter. In this example the sources describe the same metric, order months, and completed observation windows. We compare order and return counts separately for each month. Even equal rates, such as 1 in 100 and 2 in 200, can come from different underlying totals.</p>
@@ -2456,6 +2473,8 @@ python3<span class="w"> </span>paired_revisions.py<span class="w"> </span>--case
 </table>
 <h3 id="reconciliation-exercise">Exercise. Where should V4 stop?</h3>
 <p>Look at V4. What rate would you get from the register? What rate would you get from the summary? Identify the field you need to check and decide whether the reader can accept the register figure now.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--json
 python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case<span class="w"> </span>V4<span class="w"> </span>--after-check<span class="w"> </span>--json
 </code></pre></div>
@@ -2465,13 +2484,15 @@ python3<span class="w"> </span>reconcile_counts.py<span class="w"> </span>--case
 <p>18 out of 600 is 3%. 18 out of 500 is 3.6%. The disputed denominator is the second month's order count. Before reconciliation, 3% is a provisional estimate with the reason <code>prefer_register</code>. The period closing log then confirms 600 orders. The summary was missing the final batch of 100. On the new data, both policies return 3% with status <code>verified</code>.</p>
 </details>
 <h3 id="reconciliation-results">Compare both policies across all cases</h3>
-<p>Run <code>python3 reconcile_counts.py</code> and then add <code>--after-check</code>. Both policies verify V5 and V6 immediately. On the other four cases one policy returns estimates and the other stops. After reconciliation both verify all six results.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Run <code>python3 reconcile_counts.py</code> and then add <code>--after-check</code>. Both policies verify V5 and V6 immediately. On the other four cases one policy returns estimates and the other stops. After reconciliation both verify all six results.</p>
 <p>The evaluator compares the displayed figures with the <a href="reconciliation_reference.json">reference</a> after the policy has made its decision. V1 and V3 produce wrong estimates. In V1, the review finds 500 orders, changing the second month's rate from 5% to 4%. In V3, the register had five duplicate return entries. The estimates in V2 and V4 match the figures confirmed later. Their initial status remains <code>provisional</code>. The match is visible in hindsight.</p>
 <p>V6 passes without assumptions. Zero returns on 250 orders gives an initial rate of 0%. We can report an increase of 2 percentage points, and the relative change is undefined. The JSON expresses this as <code>"relative": null</code> inside <code>figures</code>. A stop sets the whole <code>figures</code> field to <code>null</code>. The next step can distinguish a missing report from a report with one undefined statistic.</p>
 <p>Keep those outcomes distinct in the report itself. A provisional estimate can show how sensitive a conclusion is to a disputed denominator. To use the rate in the summary, trace the count to evidence the reader can check, such as a log that identifies the unique orders in the relevant month.</p>
 <h2 id="retry-feedback">When to give the editor another attempt</h2>
 <p>Recall <a href="#run-revision-comparison">R4</a>. The editor explained the increase correctly but included a forbidden field, <code>relative</code>. The program rejected the entire edit. In <a href="#reconciliation-policies">V1</a> we also had to stop. The register lacked an order count. <strong>Which problem could a retry solve without new data?</strong> Write one sentence to the editor before opening the answer.</p>
 <p><a href="feedback.html">Compare three decisions in the browser</a> · <a href="feedback.py">Code</a> · <a href="experiment.zip">Chapter archive</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py
 python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span class="w"> </span>R4<span class="w"> </span>--general<span class="w"> </span>R1<span class="w"> </span>--specific<span class="w"> </span>R3
 </code></pre></div>
@@ -2483,7 +2504,9 @@ python3<span class="w"> </span>feedback.py<span class="w"> </span>--case<span cl
 <p>The second command assigns R1 to the general request and R3 to the specific note. Now the general request works. R3 has the right fields but blames the supplier again. <strong>After a retry, recheck even the parts you didn't ask the editor to change.</strong></p>
 <p>In the R1 control the first edit already passes. In V1 obtain the second month's order count first. All three policies report <code>retries=0</code> in both cases.</p>
 </details>
-<p>These choices cannot tell you which prompt works more often with a model. For your own comparison, run <code>python3 feedback.py --prompts</code>. Send the two Russian prompts to the same model in separate sessions with identical limits. The first command below creates a sample file. Replace the values under <code>general</code> and <code>specific</code> with the JSON objects you received before running the second command.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> These choices cannot tell you which prompt works more often with a model. For your own comparison, run <code>python3 feedback.py --prompts</code>. Send the two Russian prompts to the same model in separate sessions with identical limits. The first command below creates a sample file. Replace the values under <code>general</code> and <code>specific</code> with the JSON objects you received before running the second command.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>feedback.py<span class="w"> </span>--example<span class="w"> </span>--output<span class="w"> </span>pair.json
 python3<span class="w"> </span>feedback.py<span class="w"> </span>--replies<span class="w"> </span>pair.json<span class="w"> </span>--json
 </code></pre></div>
@@ -2555,19 +2578,22 @@ python3<span class="w"> </span>feedback.py<span class="w"> </span>--replies<span
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span><span class="run-mode run-mode-replay">Replay</span> The mode depends on whether you choose keep or edit.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>FIGURES<span class="w"> </span>--explanation<span class="w"> </span>EXPLANATION<span class="w"> </span>--north<span class="w"> </span>NORTH
 </code></pre></div>
-<p>Compare the report status with the separate results for <code>Overall</code> and <code>North</code>. Add <code>--json</code> to see the numerical errors, reconciliation issue, and any assumption you chose. After an edit, compare the input in <code>overall.editor.input</code> with the revised summary in <code>overall.draft</code>. The exercise replays a recorded model reply and runs entirely offline.</p>
+<p>Compare the report status with the separate results for <code>Overall</code> and <code>North</code>. Add <code>--json</code> to see the numerical errors, reconciliation issue, and any assumption you chose. After an edit, compare the input in <code>overall.editor.input</code> with the revised summary in <code>overall.draft</code>. The exercise runs offline. With <code>keep</code>, the program never reads a model reply. With <code>edit</code>, it loads the recorded reply but only applies the revision after the figures pass verification.</p>
 <details>
 <summary>Answer. Preparing the report in two stages</summary>
 <p><strong>Recalculate the overall figures.</strong> The 4% and 6% rates are correct. Their difference is <strong>+2 percentage points</strong>, and the relative increase is <strong>+50%</strong>. If you keep the percent unit and request an edit, the model step waits for verified figures.</p>
 <p><strong>Let the model change only the explanation and citations.</strong> Give the model the recomputed overall summary, the register, and the change log. Leave the North warehouse line out of the request. The program accepts only <code>explanation</code> and <code>source_ids</code> in the reply and keeps the four numeric fields from the summary. Each month had 600 orders. Returns for missing fasteners rose from 6 to 18. Other returns held steady at 18. The log tells us when weight checks stopped. Linking that change to the increase in returns would require records of checks on the parcels involved. The <a href="chapter_exercise_edit.json">recorded revision</a> keeps the finding about missing fasteners and removes the causal claim.</p>
 <p><strong>Hold the warehouse line.</strong> The North register lacks the second month's order count. Ask for the number of unique orders from the period closing log. Accept the overall summary while awaiting that count. The script returns <code>partial</code>. With the reconciled data, the same choices yield <code>ready</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop
 python3<span class="w"> </span>chapter_exercise.py<span class="w"> </span>--figures<span class="w"> </span>recalculate<span class="w"> </span>--explanation<span class="w"> </span>edit<span class="w"> </span>--north<span class="w"> </span>stop<span class="w"> </span>--after-check
 </code></pre></div>
 <p>The <a href="chapter_exercise_after.json">new snapshot</a> establishes 160 orders in place of the preliminary 100. North's month two rate is 8 / 160 = <strong>5%</strong>. Try <code>--north assume</code> with the initial data as well. The script shows 8% as a provisional estimate, and the report stays <code>partial</code>.</p>
-<p>Run <code>python3 test_editor_scope.py</code> from the chapter archive. If the model adds a <code>pp</code> field with the value 9, the program rejects the entire edit (<code>rejected</code>). If the model writes “9 percentage points” in the explanation, the fields still match the schema. The previous review covered a different text, so the new explanation needs its own review (<code>needs_review</code>).</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Run <code>python3 test_editor_scope.py</code> from the chapter archive. If the model adds a <code>pp</code> field with the value 9, the program rejects the entire edit (<code>rejected</code>). If the model writes “9 percentage points” in the explanation, the fields still match the schema. The previous review covered a different text, so the new explanation needs its own review (<code>needs_review</code>).</p>
 </details>
 <p>What if we need to find the original table first? In <a href="../agent-loop/">Chapter 9, Agent loops and stopping conditions</a>, we start from an old name in a report, follow each rename, and determine when we have reached the authoritative source.</p>
 <p><a href="../../fieldkit/#shift-2">Shift 2 · A perfect 25 percent</a></p>

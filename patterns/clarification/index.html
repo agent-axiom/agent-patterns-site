@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1421,6 +1423,8 @@
 <h2 id="_3">Run both versions</h2>
 <p>Open R3. Follow the conversation from the first message to the finished report. In the question branch, the assistant receives “the week” and counts six orders once. In the assumption branch, it first shows nine, receives a correction, and recalculates. Now switch to R5. Only the user's behavior changes. The first branch never produces a report, and the second leaves the manager with the February count. The browser example retains the original dialogue and data. <a href="playground.html">Run the comparison in the browser</a></p>
 <p>To run it locally, extract the archive and run the commands in that directory. You'll need Python 3.12. The data and both strategies are included. <a href="experiment.zip">Download the example</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R3
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--json
@@ -1482,9 +1486,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>“Four correct reports out of five” describes both outcomes. The difference matters to the process owner. In R5, the assistant that asks can accurately display “waiting for the period.” An assistant that sent the February report can't tell from silence whether the dates were suitable. We can see the error because the experiment records the user's intent in advance. A live service can't use absence of complaints as that reference.</p>
 <h2 id="_5">Change one condition</h2>
 <p>Leave the requests, rules, and log unchanged. Change only the fallback for unknown cadence.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--fallback<span class="w"> </span>week
 </code></pre></div>
 <p>R1 should still use February even with the new weekly fallback. If that switch changed R1, the fallback overrode a known rule. In R3 and R5 the weekly report is right straight away. R4 now needs a monthly report. That gives one incorrect first choice and one recalculation, leading to five correct reports for the assumption branch. Here is how dates are selected in R2. The team's rule is weekly and the fallback is monthly. Run this in the Python interpreter in the example's directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">choose_period</span><span class="p">,</span> <span class="n">previous_interval</span>
 
@@ -1502,6 +1510,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <li>Move the reply to Sunday, March 22. Predict whether the dates in either report will change.</li>
 </ol>
 <p>Extract the chapter archive and run these commands from the directory containing <code>experiment.py</code>. The first run uses a reply of “the week” on March 23. The second changes only the reply date. <a href="experiment.zip">Chapter archive</a> · <a href="delayed_reply.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--json
 python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-03-22<span class="w"> </span>--json
 </code></pre></div>
@@ -1537,6 +1547,8 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <p>In a live conversation, associate the saved options with the specific question. If the user says “Use the week of March 16–22,” the reply supplies new dates directly.</p>
 </details>
 <p><strong>Test the month boundary.</strong> Keep the same question from March 16. The user replies “The month” on April 1. Which month will each implementation use? Open <code>daily_orders</code> in <code>data.json</code>. If you are working on paper, add seven orders on March 1 and one on March 8 to the figures at the start of the chapter. In February, there were two orders on the 1st, three on the 14th, and four on the 28th. Predict both totals, then run the comparison.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--period<span class="w"> </span>month<span class="w"> </span>--reply-on<span class="w"> </span><span class="m">2026</span>-04-01<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1552,6 +1564,8 @@ python3<span class="w"> </span>delayed_reply.py<span class="w"> </span>--reply-o
 <li>Suppose the user replies, “From March 9 through March 15.” Which results should now match?</li>
 </ol>
 <p>Extract the chapter archive and run both commands from the directory containing <code>experiment.py</code>. The first uses the March 12–18 reply. The second uses the dates from the control case. <a href="experiment.zip">Chapter archive</a> · <a href="explicit_dates.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<span class="w"> </span><span class="m">2026</span>-03-09<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--end<span class="w"> </span><span class="m">2026</span>-03-15<span class="w"> </span>--json
@@ -1592,6 +1606,8 @@ python3<span class="w"> </span>explicit_dates.py<span class="w"> </span>--start<
 <h4 id="check-report-dates">Which dates does the report cover?</h4>
 <p>Both branches receive a request for March 9–15. What will the reports show if the calculation skips the first day? What if it skips the last day? Now try March 12–18. Can you drop the first day and still get the same order count?</p>
 <p>Write down your predictions. In the <a href="date-check.html">interactive example</a>, compare each report with the request and select “Check dates.” The browser shows the results of seven Python runs. To reproduce them, run the first command in the extracted <a href="experiment.zip">chapter archive</a>. The second command shows every field for one case. <a href="date_check.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>date_check.py
 python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span class="w"> </span>same-total<span class="w"> </span>--json
 </code></pre></div>
@@ -1652,6 +1668,8 @@ python3<span class="w"> </span>date_check.py<span class="w"> </span>--case<span 
 <li>Repeat your prediction for “From March 9” and for no reply. In which of these cases can you use the count as final?</li>
 </ol>
 <p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first command shows all three scenarios. The second runs only the case with no reply. <a href="experiment.zip">Chapter archive</a> · <a href="partial_dates.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<span class="w"> </span>silent<span class="w"> </span>--json
 </code></pre></div>
@@ -1711,6 +1729,8 @@ python3<span class="w"> </span>partial_dates.py<span class="w"> </span>--case<sp
 <li>Predict the result if the user clarifies, “From March 20 through March 22.” The log has zero orders for March 18–22. Is checking only the count enough?</li>
 </ol>
 <p>Extract the chapter archive and run the commands from the directory containing <code>experiment.py</code>. The first command shows every scenario. The second runs the case with a corrected end date. <a href="experiment.zip">Chapter archive</a> · <a href="reversed_dates.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<span class="w"> </span>correct_end<span class="w"> </span>--json
 </code></pre></div>
@@ -1812,6 +1832,8 @@ python3<span class="w"> </span>reversed_dates.py<span class="w"> </span>--case<s
 <li>Count how many reports will be ready for distribution and how many requests will wait. Separately count the reports ready for distribution whose dates differ from what the user intended.</li>
 </ol>
 <p>Extract the archive and run both commands from the directory containing <code>experiment.py</code>. The first prints all four cases and the summary. The second isolates D2 so you can trace each decision when the user has not replied. <a href="experiment.zip">Chapter archive</a> · <a href="report_destination.py">Example source</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>report_destination.py<span class="w"> </span>--json
 python3<span class="w"> </span>report_destination.py<span class="w"> </span>--case<span class="w"> </span>D2<span class="w"> </span>--json
 </code></pre></div>
@@ -1902,7 +1924,7 @@ python3<span class="w"> </span>report_destination.py<span class="w"> </span>--ca
 <p>In D2, find <code>status</code>, <code>period_source</code>, and <code>reports</code> for both branches. The <code>assume</code> branch has a February report, a period source of <code>assumption</code>, and a status of <code>ready_to_send</code>. For <code>by_destination</code>, the report list is empty and <code>waiting_for_period</code> tells you that the assistant is waiting for a choice. The summary counts this request as waiting and separately counts the errors in reports ready for distribution.</p>
 <p>Compare this with D3. The user replies by the deadline. In <code>reports</code>, <code>assume</code> has two periods, February and then March 9–15. The <code>by_destination</code> branch calculates the week straight away. Both reports are ready on time. In D4, the agreed schedule already supplies the dates, so asking would add no information.</p>
 <p>In D1–D4, <code>wrong_period_ready</code> checks the final report only when the status is <code>ready_to_send</code>. A zero for a draft or a pending request tells you nothing about date accuracy. Both the calculation and the check use <code>previous_interval</code>, so a calendar error in that function could affect the reference dates too.</p>
-<p>For an independent check, write down the expected dates first. On January 5, 2026, the previous week runs from December 29, 2025, through January 4, 2026. On March 1, 2024, the previous month ends on February 29. Compare these dates with the tests in the <a href="experiment.zip">chapter archive</a> and run <code>python3 test_report_dates.py</code> in the example directory.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> For an independent check, write down the expected dates first. On January 5, 2026, the previous week runs from December 29, 2025, through January 4, 2026. On March 1, 2024, the previous month ends on February 29. Compare these dates with the tests in the <a href="experiment.zip">chapter archive</a> and run <code>python3 test_report_dates.py</code> in the example directory.</p>
 <p>In D2, the request has no report at the deadline. Waiting also has a cost if recipients need the number on time. Decide in advance what the analyst should see when the report is delayed. For example, show the status and the dates that need checking, then resume distribution when someone confirms the period. In D1, an analyst is already in place to review the draft, so a stated assumption gives them something they can work with.</p>
 </details>
 <p><strong>Change one condition.</strong> In D2 the schedule now calls for a weekly report, and the user still does not reply. Which dates will be ready for distribution, and how many questions will each branch ask? In a copy of <code>report_destination.py</code>, change D2's <code>cadence</code> from <code>None</code> to <code>"week"</code> and rerun D2. Compare it with D4. The steps should match and the dates should differ.</p>

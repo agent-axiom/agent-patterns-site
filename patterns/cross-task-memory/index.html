@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1841,6 +1843,8 @@
 <p><strong>Scoped memory.</strong> Keep only known rules in force on the order date. Give priority to a request for this order number. Otherwise choose the standing preference with the latest effective date. Break ties by the date of confirmation. If no rule applies, leave the format unknown.</p>
 <p><span id="backdated"></span><strong>Reopening an older order.</strong> This separate example has no one-off exceptions. On April 1 Vega asked for XLSX for all orders (V1). On May 1 the customer switched to PDF (V2). Both requests took effect immediately. On May 5 you reopen an April 10 order. Which format and source would you choose? What changes for a May 1 order?</p>
 <p><a href="playground.html?example=backdated">Compare all three cases in the browser</a> or extract the <a href="experiment.zip">chapter archive</a> and run this command in its directory. The example uses a <a href="backdated.json">separate dataset</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> You can inspect the replies in readers.json separately. This command does not read them.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>backdated.json
 </code></pre></div>
 <details>
@@ -1963,24 +1967,32 @@
 <p>Try P4 and P6. The crew still gets the right format, but the other order now gets the wrong one. The scoped strategy drops to <strong>8 of 10</strong>.</p>
 <h2 id="_6">What can a model correct after reading memory?</h2>
 <p>For P5, two independent assistants in Codex received the same question about N-123. Each saw one memory record with its original quote. The assistant that saw S4 noticed a different order number and suggested asking the customer. It avoided choosing PDF, but it never saw the March arrangement that would have supported XLSX. The second assistant saw S2, selected XLSX, and cited the effective date.</p>
-<p>The table scores record selection by the program. Compare the <a href="readers.json">recorded model replies</a> with their inputs. Reproduce the inputs by running <code>experiment.py</code> with <code>--prompt P5 --mode latest</code> and <code>--prompt P5 --mode scoped</code>.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> The table scores record selection by the program. Compare the <a href="readers.json">recorded model replies</a> with their inputs. Reproduce the inputs by running <code>experiment.py</code> with <code>--prompt P5 --mode latest</code> and <code>--prompt P5 --mode scoped</code>. Both commands only print the prompt.</p>
 <h2 id="_7">Runnable example with on-disk memory</h2>
 <p>Download and extract the <a href="experiment.zip">Python example</a>. Run all commands from its directory. Python 3.12 and the standard library are enough. No network access or API keys are needed.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>P5<span class="w"> </span>--miswrite
 </code></pre></div>
 <p>These commands reproduce the comparison on the corpus. To test memory <strong>across distinct runs</strong>, choose a new SQLite filename. Save only confirmations that arrived by the end of April, then ask about the field crew.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite<span class="w"> </span>--through<span class="w"> </span><span class="m">2026</span>-04-30
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 </code></pre></div>
 <p>The database does not contain S4 yet. Both strategies choose XLSX under S2. The program labels the format wrong because it grades the answer from this incomplete database against the full-history reference. Now import the May confirmation in a separate run.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>ingest<span class="w"> </span>memory.sqlite
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P4
 python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span class="w"> </span>memory.sqlite<span class="w"> </span>--case<span class="w"> </span>P5
 </code></pre></div>
 <p>Both methods return PDF under S4 for P4. Only scoped memory returns to XLSX for P5. Repeat the last command in a second terminal in the same directory. The answer persists. Reimporting the same records creates no duplicates.</p>
 <p>There is one more way to test the grader. Suppose that after moving the database, only the oldest request S1 survived. It happens to give the right format for the field crew. Check this in Python from the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span>
@@ -1998,6 +2010,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>ask<span cla
 </blockquote>
 <p>In <a href="../evidence-search/#document-instructions">Chapter 10</a> we checked whether to submit a request. Here a write can affect future orders. One assistant saves every proposal. The other checks its source first. What will the warehouse get for N-119 and then N-123, once the guide is out of the conversation? What if Sever’s manager confirms the same request in company settings?</p>
 <p><a href="origin.html">Check your prediction in the browser</a> or run the <a href="origin.py">example</a> from the <a href="experiment.zip">archive</a>. Each run starts with S1–S4. The first uses the guide, the second the manager’s confirmation.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>origin.py
 python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span class="w"> </span>manager
 </code></pre></div>
@@ -2027,6 +2041,8 @@ python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span cl
 <p>The next lookup reloads both S2 and S5. May orders still need S2. Waiting until June to refresh would leave operators preparing June sheets in May with a stale list.</p>
 <h3 id="when-do-the-answers-diverge">When do the answers diverge?</h3>
 <p>Each strategy sees the same list in P12 as in P13. Why do the answers diverge only in P13?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py
 </code></pre></div>
 <table>
@@ -2058,6 +2074,8 @@ python3<span class="w"> </span>origin.py<span class="w"> </span>--source<span cl
 <p>In P12, <code>refresh</code> already has S5, but the order is for May. In P13 the order date reaches the start of S5. Both strategies handle the crew exception, an ordinary May order and Yug’s format correctly in P15–P17. The scores are 5/7 and 7/7.</p>
 <h3 id="why-did-restarting-make-the-error-disappear">Why did restarting make the error disappear?</h3>
 <p>Predict the result if <code>--restart</code> clears both local caches just after saving S5.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>preference.py<span class="w"> </span>--restart
 python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span class="w"> </span>P13<span class="w"> </span>--json
 </code></pre></div>
@@ -2112,6 +2130,8 @@ python3<span class="w"> </span>preference.py<span class="w"> </span>--case<span 
 <p><a href="retroactive.html">Check your answers in the browser</a> or run <a href="retroactive.py">the example</a> from the <a href="experiment.zip">chapter archive</a>. In the second run D42 is missing. What would you tell the customer?</p>
 <p><strong>Two companies, one order number.</strong> Yug also has an order numbered N-131 dated June 1. Its row comes first. Imagine a program that picks the first N-131 it finds, then matches both company and order number in the dispatch log. Which file will it report if D42 is missing? What happens if you reverse the rows?</p>
 <p>Run the third command. Replace <code>south-first</code> with <code>north-first</code> to reverse the rows. Then try a list with only Yug’s order (<code>south-only</code>) and one with two rows for Sever (<code>duplicate</code>). When can you still recommend a format without knowing which file went out? When must you resolve the order first?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py
 python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>missing
 python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>missing<span class="w"> </span>--orders<span class="w"> </span>south-first
@@ -2122,7 +2142,7 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 <p><strong>After the correction, XLSX under S2.</strong> The order date is still June 1. PDF now takes effect on June 3, so the April rule covers this order again.</p>
 <p><strong>The service sent N-131.pdf, according to D42.</strong> The file matched the recommendation on the day it went out. The receipt says nothing about whether the customer received it. Without D42, say “I couldn’t verify which attachment we sent for N-131.” D41 belongs to another customer and D43 to another order.</p>
 <p><strong>Two companies, one order number.</strong> With Yug first, taking the first N-131 would produce D41 and the wrong file, <code>south-131.csv</code>. Both fields on the receipt match because the program already picked the wrong company. Reversing the rows hides the bug.</p>
-<p>For the pair <code>north</code> and <code>N-131</code>, row order makes no difference. D42 confirms that a PDF went out. Without D42, only the actual attachment is unknown (<code>unknown</code>). Both recommendations still hold. With no matching order (<code>missing_order</code>) or two matches (<code>duplicate_order</code>), the assistant stops before looking up preferences or checking the log. Run <code>python3 test_order_identity.py</code> to check these cases.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> For the pair <code>north</code> and <code>N-131</code>, row order makes no difference. D42 confirms that a PDF went out. Without D42, only the actual attachment is unknown (<code>unknown</code>). Both recommendations still hold. With no matching order (<code>missing_order</code>) or two matches (<code>duplicate_order</code>), the assistant stops before looking up preferences or checking the log. Run <code>python3 test_order_identity.py</code> to check these cases.</p>
 </details>
 <h3 id="replacement-order">Why appending a row can leave the old date in force</h3>
 <p>Append S5a as an ordinary request and <code>decision</code> will discard it because its effective date falls after the order date. S5 still applies from June 1. The error survives the correction.</p>
@@ -2138,6 +2158,8 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 </code></pre></div>
 <p>The <a href="retroactive.json">fixture</a> supplies the link <code>S5a → S5</code>. Setting <code>replace=False</code> reproduces the append-only mistake. SQLite keeps both records. As of June 1, <code>from_db</code> cannot see S5a. As of June 12, the resolver excludes S5 before testing effective dates. If the customer had simply requested PDFs starting June 3, we would need to ask whether that changed the earlier start date.</p>
 <p>Change only the receipt. Which recommendation does the file match now?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span class="w"> </span>alternate
 </code></pre></div>
 <details>
@@ -2157,6 +2179,8 @@ python3<span class="w"> </span>retroactive.py<span class="w"> </span>--case<span
 <p>In P18, A saves first, then B. Each assistant edits one field in a local copy and submits the entire profile. In P19, reverse only the order of the writes. In both cases the two reads finish before the first write.</p>
 <p>Predict what the picker will get in P19. Write down the format, the sort order and both sources. Will the final version number differ from P18?</p>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="concurrent_updates.py">example</a> from the directory containing the <a href="concurrent_updates.json">scenario data</a>. Use Python 3.12 or later. Two connections to a temporary SQLite database execute operations in a fixed order. This reproduces the overlap between tasks without random delays. After the writes, the program opens a third connection to read the final profile.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P18
 python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P19
 </code></pre></div>
@@ -2201,6 +2225,8 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--ca
 <p>That explains <code>rows=[0, 1]</code>. The first attempt changed zero rows and the second changed one. If B simply substituted 8 in the condition and resubmitted the old copy, the database would accept it, PDF and all. If the version changes again while B prepares the retry, the program stops and holds the sheet.</p>
 <h3 id="both-requests-change-the-format">Both requests change the format</h3>
 <p>In P20, B gets S9 requesting CSV for all orders instead of S8. A has saved XLSX under S7. Neither request takes precedence. Can the picker use the sheet for N-140?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--case<span class="w"> </span>P20
 python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2222,6 +2248,8 @@ python3<span class="w"> </span>concurrent_updates.py<span class="w"> </span>--js
 </details>
 <h3 id="check-immediately-after-deletion-and-again-after-a-restart">Check immediately after deletion and again after a restart</h3>
 <p>Download and extract the <a href="experiment.zip">chapter archive</a>. Run the <a href="forget.py">example</a> from that directory. The program replays P18 and copies the result into four identical temporary SQLite databases. To delete a single preference, we store each field in a separate row keyed by customer and field name.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P21
 python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P22
 </code></pre></div>
@@ -2230,6 +2258,8 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 <h3 id="can-a-delayed-copy-restore-the-default">Can a delayed copy restore the default?</h3>
 <p>Before S10, a copy of the format from version 9 entered a synchronization queue. Suppose delivery takes so long that the copy arrives after P22. For P23, choose between two approaches. Both evict the cache entry. The <code>both</code> strategy deletes the database row. The <code>marker</code> strategy keeps version 10 under the same key and sets both the value and the source to <code>NULL</code>.</p>
 <p>In P23 the queued copy of version 9 finally arrives. Which format will each strategy return? Will either ask the customer to choose?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span class="w"> </span>P23
 </code></pre></div>
 <details>
@@ -2281,7 +2311,7 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 </code></pre></div>
 <p><code>excluded.version</code> is the incoming version and <code>prefs.version</code> the stored one. Without a row there is nothing to compare. One source assigns versions. Retries must retain their original number. Keep the deletion marker while old copies can still arrive from queues or exports.</p>
 <h3 id="when-xlsx-is-right-again">When XLSX is right again</h3>
-<p>The customer asks for XLSX again (S11, version 11). All four strategies accept it in P24. After another delivery of version 9 in P25, run <code>python3 forget.py --case P25 --json</code>. Check S11 in <code>marker</code> under <code>answer</code> and <code>stored</code>, S8 for sorting and CSV under S3 for Yug. Here “forget” means to stop applying a preference. Copies of the earlier request can still exist.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> The customer asks for XLSX again (S11, version 11). All four strategies accept it in P24. After another delivery of version 9 in P25, run <code>python3 forget.py --case P25 --json</code>. Check S11 in <code>marker</code> under <code>answer</code> and <code>stored</code>, S8 for sorting and CSV under S3 for Yug. Here “forget” means to stop applying a preference. Copies of the earlier request can still exist.</p>
 <h2 id="preference-scope">Anna handed the order to Boris. Whose format applies?</h2>
 <p>Anna at Sever opens order 150 and asks for an XLSX picking sheet. Her shift ends before she finishes picking the order. Boris takes over. He normally imports the items into his application from a CSV file. Which file should he get?</p>
 <p>Here are four requests in the order the assistant received them. Each takes effect immediately in this example. A personal preference belongs to the person currently working on the order. A request for a specific order applies until picking is complete, even across a shift change.</p>
@@ -2354,6 +2384,8 @@ python3<span class="w"> </span>forget.py<span class="w"> </span>--case<span clas
 <p>This is the lookup order in the <a href="scope.py">example</a>. If nothing matches, the assistant asks the customer.</p>
 <h3 id="change-the-employee-then-change-the-order">Change the employee, then change the order</h3>
 <p>In P28 all three strategies give Anna XLSX for order 150. Predict what Boris gets for the same order (P29), then what Anna gets for a new one (P30). In the <a href="scope.json">data</a> S14 arrives after P27.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scope.py
 python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class="w"> </span>P32<span class="w"> </span>--json
 </code></pre></div>
@@ -2511,6 +2543,8 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 </tbody>
 </table>
 <p>Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="exercise.py">exercise</a> from that directory. Use Python 3.12 or later. The program creates a temporary SQLite database.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
 <p>Enter six space-separated answers on one line in order from P35 to P40. For example, the answer for the previous order, 159, would have been <code>PDF/S12</code>. Enter <code>?</code> to ask for clarification. The program marks correct answers and tells you where to recheck the format or the source. Run the command again for another attempt.</p>
@@ -2559,6 +2593,7 @@ python3<span class="w"> </span>scope.py<span class="w"> </span>--case<span class
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2568,6 +2603,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 <details>
 <summary>Is clearing the database and cache enough? Test two failures</summary>
 <p>In the first run (<code>db_only</code>), delete Anna’s personal preference from the database and leave the cached copy in place. In the second (<code>both</code>), delete both copies of her preference. Neither run stores a deletion marker. For each run, predict the first request where the assistant will choose the wrong format.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>db_only
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span class="w"> </span>both
 </code></pre></div>
@@ -2577,6 +2613,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--mode<span cl
 <details>
 <summary>What if the assistant reads S12 again?</summary>
 <p>Overnight, the assistant extracts Anna’s PDF request from S12 again and gives the record version 3. That beats the version 2 deletion marker. But Anna sent S12 before she withdrew the request in S16. Which file will she receive for order 163? What if she sends a new message after S16 saying “Please send me PDFs again” (S17)?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--reextract
 </code></pre></div>
 <p>Each trial starts with the same S16 marker. The program simulates extraction without calling a model.</p>

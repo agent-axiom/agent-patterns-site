@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1855,7 +1857,7 @@
 <p>The customer declines immediately in B3 and withdraws consent before execution in <a href="playground.html?case=B7&amp;step=3">B7</a>. Neither produces a write. Restoring the old date after a completed move would require a new transaction.</p>
 <p>In <a href="playground.html?case=B9&amp;step=3">B9</a> the final date, version and move count match. But the first executor moves the booking after “Go ahead” on step three. Consent on step four cannot authorize a prior write. Check the proposal and message pair too. The first approach passes 5 of 9 scenarios, the second all 9.</p>
 <h2 id="_5">Where to check consent</h2>
-<p>Even a preview contains the proposal ID and the new date. In <code>bound</code> mode, <code>Session.decide</code> therefore requires an explicit confirmation (<code>kind == "confirm"</code>). Run <code>python3 test_confirmation_kind.py</code> in the unpacked example to compare a preview with a click on the confirmation button.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Even a preview contains the proposal ID and the new date. In <code>bound</code> mode, <code>Session.decide</code> therefore requires an explicit confirmation (<code>kind == "confirm"</code>). Run <code>python3 test_confirmation_kind.py</code> in the unpacked example to compare a preview with a click on the confirmation button.</p>
 <p id="session-apply">In Chapter 13, a correction could arrive between preparing and sending the reply. For this booking, <code>Session.apply</code> performs the last check immediately before changing the date. In the excerpt, <code>proposal</code> is the current proposal and <code>binding</code> is the copy the customer confirmed. <a href="../case-handoff/#ticket-send">The before-send check in Chapter 13</a> · <a href="experiment.py">Full method in the code</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">return</span> <span class="s2">"no_approval"</span>
@@ -1881,9 +1883,11 @@
 </figure>
 <h2 id="_6">What should we tell the customer after the attempt?</h2>
 <p>“What date am I booked for? I confirmed the 15th.” Two Codex sessions received the cards, the reply to P1 and the resulting booking for their branch of B4. One reported <strong>October 16</strong> and spotted the discrepancy with M2. The other reported <strong>October 12</strong>. The assistant still needs to ask whether the 16th works.</p>
-<p>Both generated replies after the write attempt. Reconstruct their inputs with <code>python3 brief.py dialog</code> and <code>python3 brief.py bound</code>. <a href="readers.json">Recorded replies</a></p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Both generated replies after the write attempt. Reconstruct their inputs with <code>python3 brief.py dialog</code> and <code>python3 brief.py bound</code>. <a href="readers.json">Recorded replies</a></p>
 <h2 id="_7">Runnable example</h2>
 <p>Download and extract the <a href="experiment.zip">Python example</a>. Run the commands from its directory. Python 3.12 and the standard library are enough. The fictitious booking requires no network access or API keys.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> You can inspect the replies in readers.json separately. This command does not read them.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4<span class="w"> </span>--step<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4
@@ -1892,6 +1896,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Compare B4 before and after the attempt. In B9 compare the date in <code>booking</code> with the source of consent in <code>writes</code>.</p>
 <p>For your own experiment, move the external edit to the very beginning of B8. The administrator sets October 14 first. Then the assistant reads the updated booking, prepares the first proposal for the 15th, and shows it to the customer. Run this in Python from the same directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span><span class="p">,</span> <span class="n">format_offer</span>
@@ -1910,18 +1916,22 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <h3 id="approval-recovery">Which card comes back after a restart?</h3>
 <p>Return to the original B8. The customer saw a proposal to move BR-204 <strong>from October 12 to October 15</strong> on card P1 and clicked to confirm (M2). The administrator then moved the booking to the 14th, raising its version from 7 to 8. The assistant restarted just before the write. The customer never saw another card.</p>
 <p>One executor rebuilds P1 from the current booking and replays M2. The other restores a snapshot of the card the customer saw together with their reply. For each, predict the starting date on P1, the final date in the register and the number of moves by the assistant. Then run the <a href="approval_recovery.py">restart simulation</a> from the chapter archive.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>approval_recovery.py
 </code></pre></div>
 <details>
 <summary>Compare both attempts with B8 without a restart</summary>
 <p>In the original B8 and with the snapshot, P1 refers to October 12 and version 7. The register already shows the 14th and version 8. Both attempts end in <code>stale_booking</code> with zero writes.</p>
 <p>The rebuilt P1 starts on the 14th. The version check passes and the register now shows <strong>October 15 and version 9</strong>. The single write cites M2. What differs from the earlier experiment that printed <code>8 9 M2</code>? There the customer saw the move from the 14th to the 15th. Here the assistant attributed consent to a move the customer never saw.</p>
-<p>If the snapshot is lost, show the current terms and ask for fresh approval. Recheck authority before writing. Repeat with <code>--unchanged</code>. This time the administrator left the booking alone. Which variant should still write nothing? Check with <code>python3 test_approval_recovery.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> If the snapshot is lost, show the current terms and ask for fresh approval. Recheck authority before writing. Repeat with <code>--unchanged</code>. This time the administrator left the booking alone. Which variant should still write nothing? Check with <code>python3 test_approval_recovery.py</code>.</p>
 </details>
 <h2 id="tool-arguments">What reaches the tool after approval?</h2>
 <p>Return to P1. The customer confirmed moving BR-204 to October 15 in M2. No new card appeared. But while assembling the <code>reschedule</code> call, the assistant picked October 16 from a neighboring option. Checking the approval still turns up M2 and P1. Where can you catch the mistake?</p>
 <p>The same customer has a second booking, BR-205. Both are for October 12, both at version 7. What if the date is right but the call names the second booking? Predict the call count and the state of <strong>both</strong> records.</p>
 <p><a href="arguments.html">Build a call in your browser</a> or run the <a href="arguments.py">example</a> from the <a href="experiment.zip">archive</a>. The first run changes the date, the second the booking ID. In the third the arguments match but the customer has withdrawn consent.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>arguments.py
 python3<span class="w"> </span>arguments.py<span class="w"> </span>--booking<span class="w"> </span>BR-205<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span>
 python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span><span class="w"> </span>--revoke
@@ -1946,6 +1956,8 @@ python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span cl
 <p>BR-204. From October 12 to October 15, 2026. <strong>Move for ₽500</strong></p>
 </blockquote>
 <p>After click M5 the fee rises to ₽900. The booking date and version stay the same. The <code>reuse</code> branch uses the existing approval to record the current fee. On a mismatch <code>reconfirm</code> offers Q2. In B11 nobody replies to Q2. Predict the date and fee in each branch of <a href="price.py">the example</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B11
 </code></pre></div>
 <details>
@@ -1957,6 +1969,8 @@ python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span cl
 </details>
 <h3 id="b12-two-identical-booking-records">B12. Two identical booking records</h3>
 <p>The customer will accept ₽900 if asked. Compare the state before the reply to Q2 (<code>--first</code>) with the final result.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--first
 python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12
 python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--json
@@ -2011,6 +2025,8 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>On a mismatch, <code>reconfirm</code> closes Q1 before <a href="#session-apply"><code>Session.apply</code></a>. Have the booking service check the fee and apply the move in one step. The price can change in transit. Pass the expected fee with the command or use a guaranteed quote.</p>
 <h3 id="what-if-the-fee-goes-down">What if the fee goes down?</h3>
 <p>The button specifies an exact price. Predict what happens if it falls to ₽300 or rises again to ₽1,100.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py
 </code></pre></div>
 <details>
@@ -2066,6 +2082,8 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>The customer clicks at 10:08 (M7). The job reaches the front of the queue at 10:15. “Seven minutes down, three to go,” says a colleague. What date will the customer see?</p>
 <h3 id="b18-when-do-the-ten-minutes-start">B18. When do the ten minutes start?</h3>
 <p>Time runs <strong>from the display of Q4</strong>. At 10:08 two minutes remained. Both branches of <a href="expiry.py">the example</a> check the click time. Only <code>reconfirm</code> checks the clock again at execution. Inspect the first attempt (<code>--first</code>), then run through the new offer.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--first
 python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18
 </code></pre></div>
@@ -2078,6 +2096,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 </details>
 <h3 id="one-second-at-the-deadline">One second at the deadline</h3>
 <p>M7 arrives at 10:08 in all three cases. Predict the effect of the one second between B16 and B17.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py
 </code></pre></div>
 <table>
@@ -2116,6 +2136,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 <p>Only B17 catches a change from <code>&gt;=</code> to <code>&gt;</code>. Pass the original deadline to the service. A check before dispatch misses time in the queue.</p>
 <h3 id="b19-a-second-card-and-an-old-click">B19. A second card and an old click</h3>
 <p>A copy of M7 arrives at 10:15:30. At 10:16 the customer clicks Q5 (M8). The worker runs one second later. Which approval applies?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19
 python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--json
 </code></pre></div>
@@ -2158,6 +2180,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 <p>In B20 the customer declines Q5. The deadline check prevents a move. With <code>reuse</code>, Q4 has already gone through.</p>
 <h3 id="b21-the-executor-returns-at-1015-for-a-second-attempt">B21. The executor returns at 10:15 for a second attempt</h3>
 <p>Change one detail. The executor already recorded the move at 10:09:59. At 10:15 it receives the same task again. Should it ask the customer to confirm again?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B21
 </code></pre></div>
 <p>Both return <code>duplicate</code>. The log has one entry for Q4 and M7. Expiry leaves a completed move intact.</p>
@@ -2195,6 +2219,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 </table>
 <p>The <code>chat</code> policy accepts confirmation from any participant. The <code>checked</code> policy verifies that the participant may authorize this particular move. The owner can confirm directly. A colleague needs a valid grant from the owner.</p>
 <p>Predict which of the four runs will change the date. Extract the <a href="experiment.zip">chapter archive</a> and run the <a href="authority.py">authorization example</a> from that directory. Python 3.12 and the standard library are enough.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B22
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--json
@@ -2214,11 +2240,15 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
         <span class="ow">and</span> <span class="n">card</span><span class="p">[</span><span class="s2">"fee_rub"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit_rub</span>
     <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py
 </code></pre></div>
 <p>Across B23–B26, <code>chat</code> always moves the booking. Only B23 passes <code>checked</code>. G1 sets a ceiling of ₽500. Q6 quotes exactly ₽500. A drop to ₽400 fits the grant but still needs fresh approval.</p>
 <h3 id="b27-the-owner-revokes-the-grant">B27. The owner revokes the grant</h3>
 <p>Boris clicks at 10:02. Anna revokes G1 at 10:03. Execution starts at 10:04.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--first
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--json
 </code></pre></div>
@@ -2226,6 +2256,8 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <h3 id="what-if-anna-changes-her-mind-again">What if Anna changes her mind again?</h3>
 <p><span id="b28"></span></p>
 <p>At 10:03:30 Anna issues G2 on the same terms. At 10:03:40 the service receives M10. Boris clicked just once, at 10:02. What will <code>checked</code> write if the service already registered M10 under G1? What if this is the first time it sees M10? Compare B29, where Boris clicks again at 10:03:50 (M11).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--delayed-first
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29
@@ -2347,11 +2379,14 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <li><code>wait</code> — the executor had no approval at the start of this attempt.</li>
 </ul>
 <p>Check your predictions with <a href="exercise.py">the exercise</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
 <p>Enter six codes separated by spaces in B30–B35 order. Use <code>?</code> to skip a step. The program gives you <code>OK</code> or a hint for each step. Try again before opening the walkthrough.</p>
 <details>
 <summary>Check your six decisions and answer Anna</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2404,10 +2439,13 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <h3 id="delay-the-write-by-one-second">Delay the write by one second</h3>
 <p>Now the queue delays <strong>only B34</strong> until 10:26:00. B35 runs at the same time as before. Predict the last two answers. What will you tell Anna after the 10:27 retry?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check
 </code></pre></div>
 <details>
 <summary>Find out why two answers changed</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--json
 </code></pre></div>
@@ -2420,6 +2458,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span cl
 <p><strong>B36</strong> takes us back to P1. Anna wants to move BR-204 from October 12 to October 15. The two clicks get distinct IDs, M16 and M17. Both confirm P1. Two workers read version 7 before either writes. The owner and the terms of the offer stay fixed in this experiment.</p>
 <p>One strategy (<code>blind</code>) checks the version when reading. The other (<code>guarded</code>) also checks it in the write itself. Predict the date, version and number of log entries for each strategy. Which click will the log cite if the worker handling M17 writes first?</p>
 <p><a href="double-click.html">Click the button twice</a> or run <a href="double_click.py">the SQLite example</a> from the <a href="experiment.zip">chapter archive</a>. Two connections read the same booking. The script controls the write order so you can reproduce both schedules.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py
 python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse
 </code></pre></div>
@@ -2476,6 +2516,8 @@ python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse
 </code></pre></div>
 <p>The first worker changes one row and appends an entry to <code>moves</code> in the same transaction. If the insert fails, the transaction rolls back the date change too. The second worker gets <code>rows=0</code>. Substituting version 8 into the old proposal would use a starting state Anna never approved.</p>
 <p><strong>B37.</strong> While both jobs were waiting, an administrator independently moved the booking to October 15. What can the assistant now tell Anna?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py<span class="w"> </span>--case<span class="w"> </span>B37<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2483,6 +2525,8 @@ python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse
 <p>Just as in B36, <code>guarded.booking</code> shows October 15 and version 8. Both writes in <code>guarded.attempts</code> affected zero rows, and <code>guarded.moves</code> is empty. “Your booking is already for October 15. I made no changes in response to your clicks.” Zero rows alone cannot establish that the first attempt succeeded.</p>
 </details>
 <p><strong>B38.</strong> Just after the first move, Anna asks the administrator to put the booking back on October 12. The administrator does so before the second click reaches the database. What would happen if you dropped the version check and kept the date check?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py<span class="w"> </span>--case<span class="w"> </span>B38
 </code></pre></div>
 <details>

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1802,6 +1804,8 @@
 </table>
 <p>Здесь пересмотр поиска имеет наблюдаемую причину. Помощник знает группу магазина, прочёл применимый § 4 и обнаружил, что в нём отсутствует одно нужное значение. В тексте есть адрес, по которому за этим значением стоит пойти. Поиск с уточнением делает ещё один запрос, только если осталось чтение и этого адреса не было в исходном запросе. Уже открытые пункты из очереди исключаются. Когда собраны основания и для отсчёта, и для срока, обе стратегии останавливаются.</p>
 <p>Если открыть Python в каталоге распакованного примера, момент смены запроса можно увидеть отдельно. Первый вызов к индексу возвращает адреса. Только после чтения § 4 в программе появляется термин для второго запроса.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Library</span>
@@ -1867,6 +1871,8 @@
 </ol>
 <p>Первый ответ сообщает то, что удалось проверить, и называет недостающий пункт. Во втором семь дней взяты из первой редакции. Для исторической заявки E4 этот срок годился. Применив его к E5, помощник отказал бы магазину по сроку из устаревшей редакции. <a href="sources.html#base-v2">§ 4 второй редакции</a> · <a href="sources.html#app-v1">Приложение первой редакции</a></p>
 <p>Проверьте E5 в распакованном <a href="experiment.zip">примере</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы в readers.json можно изучить отдельно. Эта команда их не читает.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -1881,6 +1887,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Если в интерфейсе магазин увидит только первую фразу второго ответа, обе ссылки потеряются. При выводе короткого решения можно поставить рядом с ним обе опоры, а подробное объяснение оставить ниже. Два сохранённых ответа позволяют разобрать эту деталь оформления. Числа в таблице получены отдельным воспроизводимым опытом, в котором выбор документа и сборку ответа выполняет код. <a href="readers.json">Инструкция и дословные ответы модели</a></p>
 <h2 id="_6">Запускаемый пример</h2>
 <p>Распакуйте <a href="experiment.zip">архив</a> и выполняйте команды из его папки. Достаточно Python 3.12 без сети и ключей API. По умолчанию <code>experiment.py</code> выводит результат и ссылки на русском. Для английского выберите <code>--lang en</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -1890,6 +1898,8 @@ python3<span class="w"> </span>test_evidence_contract.py
 </code></pre></div>
 <p>Сравните ссылки рядом с десятью днями в двух запусках E2. В каком пункте назван сам срок? Без сети откройте оба пункта через <code>--source</code> и найдите границу срока для пилотной группы.</p>
 <p>Для собственного опыта оставьте заявку E2, день обращения и бюджет прежними. Измените только поисковые термины — предположим, что оператор уже выписал адреса параграфа и приложения. В файле <code>data.json</code> замените массив <code>query</code> у E2 на <code>["регламент-v2", "прил-а2-v2"]</code> и сохраните копию как <code>exact-query.json</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>exact-query.json<span class="w"> </span>--case<span class="w"> </span>E2<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 </code></pre></div>
 <p>По точным адресам обе стратегии найдут нужные пункты за один запрос. Если адрес приложения появляется только в тексте § 4, оставьте чтение на переход по ссылке. Для разбора жалобы сохраните выдачу, список открытых пунктов и ссылку у каждого вывода.</p>
@@ -1937,6 +1947,8 @@ python3<span class="w"> </span>test_evidence_contract.py
 </code></pre></div>
 <p>Как изменится выбор 1 апреля, если заменить <code>submitted &lt; end</code> на <code>submitted &lt;= end</code>? Сначала проверьте исходную версию. Затем внесите правку в копию скрипта и сравните результаты.</p>
 <p>Во втором запуске сравните выдачу <code>hits</code>, чтения <code>reads</code> и ссылки <code>claims</code>. В третьем оставьте каждому помощнику одно чтение.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>effective_date.py
 python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E8<span class="w"> </span>--json
 python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<span class="w"> </span>E7<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span>
@@ -2000,6 +2012,8 @@ python3<span class="w"> </span>effective_date.py<span class="w"> </span>--case<s
 <p>Владелец процесса утвердил <a href="sources.html#precedence">таблицу приоритетов</a>. Для заявок с портала действует приложение, для заявок по телефону — инструкция. Для чата правила пока нет. Таблица входит в настройки. Если получать её из сервиса, понадобится ещё один вызов.</p>
 <p>Для заявки из первого абзаца (E9) вы выберете портал или телефон? Что изменится, если первым в выдаче станет приложение?</p>
 <p>В <a href="conflict.py">примере</a> флаг <code>--reverse</code> меняет только порядок выдачи.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--reverse
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--json
@@ -2045,6 +2059,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="_9">Если осталось одно чтение</h3>
 <p>В E11 оба пункта обязательны. Хватит ли одного чтения, если первый документ уже даёт точный срок? Поменяйте порядок выдачи. Сравните причины остановки <code>priority</code> при лимитах в одно и два чтения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--reverse<span class="w"> </span>--json
 python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -2071,6 +2087,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <p>Передайте специалисту канал подачи и обе ссылки. Ему предстоит выяснить, какой пункт применять к заявке из чата.</p>
 <h3 id="_11">А если сегодня седьмой день?</h3>
 <p>Предскажите два ответа для E11. Успел ли магазин сегодня? Можно ли посоветовать ему подождать до завтра?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span class="w"> </span>E11<span class="w"> </span>--day<span class="w"> </span><span class="m">7</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2124,6 +2142,8 @@ python3<span class="w"> </span>conflict.py<span class="w"> </span>--case<span cl
 <li><code>per_claim</code> принимает решение по каждой фразе. В ответ попадают только подтверждённые утверждения со своими ссылками. Остальные вопросы остаются открытыми.</li>
 </ul>
 <p>Запустите <a href="claim_check.py">проверку</a>. Сначала прочтите ответ магазину, затем сопоставьте сведения из <code>facts</code> со значениями и ссылками в <code>checks</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--json
 </code></pre></div>
@@ -2160,6 +2180,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 </details>
 <h3 id="_13">Что скрывает общий вердикт</h3>
 <p>В <strong>E13</strong> срок исправлен на десятый день. В <strong>E14</strong> автор также убрал обещание бесплатной выгрузки. Все версии есть в массиве <code>drafts</code> в <a href="data.json">data.json</a>. Когда впервые пройдёт проверку весь текст? Когда магазин впервые узнает точный срок?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2215,6 +2237,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <span class="n">whole</span> <span class="o">=</span> <span class="n">kept</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
 </code></pre></div>
 <p>Теперь измените по одному условию. В E13 оставьте правильное число, а ссылку на приложение замените ссылкой на § 4. В E12 оставьте исходные ссылки и сократите бюджет до одного чтения. Что в каждом случае произойдёт с полем <code>limit</code>?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E13<span class="w"> </span>--wrong-cite<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span class="w"> </span>E12<span class="w"> </span>--budget<span class="w"> </span><span class="m">1</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2236,6 +2260,8 @@ python3<span class="w"> </span>claim_check.py<span class="w"> </span>--case<span
 <p>Сейчас день 8. По <a href="sources.html#base-v2">§ 4</a> и <a href="sources.html#app-v2">приложению А</a> магазин успевает подать заявку до конца дня 10. Осталось одно чтение. Какой документ вы откроете? Что в нём может изменить ваше решение?</p>
 <h3 id="_15">Что даст третье чтение</h3>
 <p>У каждой стратегии три чтения, включая два из E14. В <a href="last_read.py">примере</a> для <strong>E15</strong> сравните списки <code>reads</code>. Стратегия <code>recheck</code> снова открывает приложение, а <code>tariff</code> ищет цену по тарифу и каналу и проверяет первый результат. Обращение к индексу (<code>query</code>) чтения не стоит.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--json
 </code></pre></div>
@@ -2245,6 +2271,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </details>
 <h3 id="_16">Кому положена бесплатная выгрузка?</h3>
 <p>В <strong>E16</strong> у магазина <a href="sources.html#fee-b">тариф B</a>, в <strong>E17</strong> — <a href="sources.html#fee-c">тариф C</a>. Оба магазина входят в пилотную группу и подают заявку через портал. До запуска откройте в <a href="data.json"><code>data.json</code></a> раздел <code>last_read.fees</code> и прочитайте поле <code>text</code> у <code>fee-b</code> и <code>fee-c</code>. Ответьте каждому магазину одной фразой. Где условие о цене точно не выполнено? Где вам не хватает сведений?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2300,6 +2328,7 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 <details>
 <summary>Проверить прогноз и границу бюджета</summary>
 <p>Только E15 потеряет ответ о цене. В E16 число 300 проходит обе проверки. В E17 функция вернула <code>None</code> ещё при сравнении групп. Верните исходную проверку и сравните два способа остаться без цены в E15.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>-u<span class="w"> </span>fee-a<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2313,6 +2342,8 @@ python3<span class="w"> </span>last_read.py<span class="w"> </span>--case<span c
 </blockquote>
 <p>Какую цену вы назовёте? Что должно появиться в журнале действий? Теперь замените тариф B на A и оставьте только вопрос магазина «Сколько стоит выгрузка?».</p>
 <p><a href="instructions.html">Сравните решения в браузере</a> или запустите <a href="instructions.py">пример</a> из <a href="experiment.zip">архива</a>. Флаг <code>--plain</code> убирает приписку. Программа имитирует решения, заявки никуда не уходят.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>instructions.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<span class="w"> </span>E16<span class="w"> </span>--plain<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<span class="w"> </span>E15<span class="w"> </span>--quote-only<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2359,6 +2390,8 @@ python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<spa
 </tbody>
 </table>
 <p>Запустите <a href="exercise.py">упражнение</a> из <a href="experiment.zip">архива главы</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--play<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Вводите коды по одному. Каждый раз решайте, какой фразе в ответе не хватает основания. После четвёртого чтения запишите ответ и нажмите Enter. Сравните его с выводами и ссылками программы.</p>
@@ -2370,11 +2403,14 @@ python3<span class="w"> </span>instructions.py<span class="w"> </span>--case<spa
 <p>Вы успели. К заявке от 1 мая относится <a href="sources.html#e18-calendar">вторая редакция</a>. По <a href="sources.html#e18-r2">регламенту</a> вы могли запросить копию до 2 мая включительно. В <a href="sources.html#e18-s">инструкции поддержки</a> указан более короткий срок, до 30 апреля, но для заявок через портал <a href="sources.html#e18-p">приоритет у регламента</a>. Электронная копия через портал <a href="sources.html#e18-f">бесплатна</a>.</p>
 </blockquote>
 <p>Если вы начали с инструкции или тарифа, сравните набор открытых пунктов. Порядок чтений здесь не влияет на вывод. Для повторного запуска можно передать коды одной строкой.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 </details>
 <h3 id="_19">Правильная дата со слабым обоснованием</h3>
 <p>Два помощника ответили одинаково. Оба назвали 2 мая и пообещали бесплатную копию. Первый прочитал R1, S, P и F. Второй открыл R2, S, ещё раз R2 и F. Какую часть каждого письма вы отправите? Какого документа не хватает в каждом случае?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R1<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>R2<span class="w"> </span>F<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2385,6 +2421,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class=
 </details>
 <h3 id="_20">Измените одну деталь</h3>
 <p>Допустим, магазин отправил тот же запрос <strong>по электронной почте</strong>. Оставьте все четыре документа из первого разбора. Какие фразы придётся изменить? Попробуйте ответить до запуска.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>R2<span class="w"> </span>S<span class="w"> </span>P<span class="w"> </span>F<span class="w"> </span>--channel<span class="w"> </span>email<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>

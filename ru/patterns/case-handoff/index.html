@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1935,6 +1937,8 @@
 <p>В ответе клиенту модель подставила в <code>A18</code> кириллическую <code>А</code> (U+0410) вместо латинской <code>A</code> (U+0041). Поиск по точному ключу пропустит акт. Поэтому <a href="experiment.py">код</a> копирует <code>record</code> из проверенного заключения. По этому полю можно построить ссылку.</p>
 <h2 id="_7">Запускаемый пример</h2>
 <p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Запустите команды из каталога архива. Достаточно Python 3.12 со стандартной библиотекой. Все акты и переписка учебные, пример работает без сети и ключей API.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Команда brief.py только готовит текст для модели.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3<span class="w"> </span>--step<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>H3<span class="w"> </span>--snapshot-only
@@ -1945,6 +1949,8 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 </code></pre></div>
 <p>Первая команда останавливается после M2, вторая доводит спор до ответа. В JSON сравните пакет, заключение и исходящие сообщения.</p>
 <p>В той же папке поменяйте местами поправку и приёмку. Кто получил M2, кто ответил клиенту и на какой акт сослался?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ticket</span>
@@ -1963,6 +1969,8 @@ python3<span class="w"> </span>brief.py<span class="w"> </span>handoff
 <p>Вернёмся к приёмке в H3. Добавим в M1 адрес доставки, а в M2 — телефон клиента. Специалисту нужно проверить начисление. Он может открыть счёт и акты по номеру счёта и ответить прямо в обращении.</p>
 <p>Что вы передадите помимо номера обращения, номера счёта, версии и ссылки на M2? Достаточно ли переслать последнюю реплику? Сможет ли специалист выбрать акт, если оставить только четыре перечисленных поля?</p>
 <p><a href="packet.html">Соберите пакет в браузере</a> или запустите <a href="packet.py">пример</a> из <a href="experiment.zip">архива</a>. Первая команда сравнит всю переписку с пакетом, куда добавили спорную строку. Вторая оставит только четыре поля.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы в readers.json можно изучить отдельно. Эта команда их не читает.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>packet.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>packet.py<span class="w"> </span>--fields<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -1979,6 +1987,8 @@ python3<span class="w"> </span>packet.py<span class="w"> </span>--fields<span cl
 <p>Коды услуг в опыте размечены заранее. Функция <code>project</code> собирает новый пакет по списку полей. Примечание курьера из переписки в этот пакет не попадёт. Счётчик ищет только два известных учебных значения. Ноль в нём не гарантирует, что из произвольного текста удалены все личные сведения.</p>
 <p>Для своей задачи сначала определите, что получатель должен сделать, и <a href="https://openai.github.io/openai-agents-python/handoffs/">отберите поля до передачи</a>. Если специалисту предстоит перезвонить клиенту, отдельно решите, нужен ли ему номер.</p>
 <p><strong>Что специалист увидит помимо пакета?</strong> Оставьте в пакете те же пять полей. Может ли специалист узнать адрес клиента, даже если система не передаст ни одной реплики?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>packet.py<span class="w"> </span>--inputs<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>В режиме <code>isolated</code> специалист получает только пакет. Если система добавит последнюю реплику M2 (<code>last</code>), он увидит телефон, а если обе реплики (<code>all</code>) — адрес и телефон. В режиме <code>tool</code> переписки нет, но адрес возвращает сервис доставки.</p>
@@ -2006,6 +2016,8 @@ python3<span class="w"> </span>packet.py<span class="w"> </span>--fields<span cl
 </code></pre></div>
 <p>Второй вариант, <code>reconsult</code>, передаёт в <code>Ticket.send</code> заключение в исходном виде. Если метод вернул <code>stale</code>, поддержка может запросить ещё одну консультацию. Перед запуском запишите для каждого варианта число сверок с актами, число ответов клиенту и сумму корректировки.</p>
 <p>В <a href="reconsult.py">reconsult.py</a> один вызов <code>check_line</code> моделирует консультацию по одной строке счёта.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--json
 </code></pre></div>
@@ -2053,6 +2065,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <h3 id="_8">Можно ли проверить только сумму?</h3>
 <p>В <strong>H9</strong> изменим одно условие опыта. Вместо A18 дан акт A19, который подтверждает оба подъёма. Клиент по-прежнему оспаривает второй. В <strong>H10</strong> вернёмся к исходному счёту и уберём поправку M2. <a href="reconsult.json">Условия трёх сценариев</a></p>
 <p>Предскажите, в каком из этих случаев одного заключения хватит, чтобы ответить по существу. Затем проверьте, где оценка по сумме пропустит ошибку.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H9<span class="w"> </span>--json
 python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H10<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2062,6 +2076,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <p>В H10 клиент спрашивал только о доставке. Обе ветви отвечают по M1 и A17 за одну консультацию. Вторую сверку запускает расхождение версий.</p>
 </details>
 <h3 id="_9">Если второй консультации в бюджете нет</h3>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span class="w"> </span>H8<span class="w"> </span>--limit<span class="w"> </span><span class="m">1</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>В <code>reconsult</code> видим <code>stale</code>, пустую очередь исходящих и статус <code>needs_review</code>. Поддержке ещё предстоит проверить A18. Ноль из заключения о доставке к подъёму не относится.</p>
@@ -2070,6 +2086,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <p>«Я уже отправил номер и фотографию. Зачем вы просите их снова?» В карточке поддержки пока нет ни того ни другого. Прежде чем отвечать клиенту, выясним, с кем он говорил и что этот сотрудник передал дальше.</p>
 <p>Поправка M2 поступила до назначения T1. Клиент оспаривает второй подъём на этаж. Специалист проверяет начисление, а заявку на корректировку в этой службе оформляет только поддержка. Для неё нужны номер накладной и снимок страницы с подписью получателя.</p>
 <p><a href="journal.html">Откройте журнал по шагам</a>. На каждом шаге решите, кто ведёт обращение и что можно сделать с имеющимися сведениями. В терминале запустите <a href="journal.py">journal.py</a> из папки с примерами.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--step<span class="w"> </span><span class="m">7</span>
 </code></pre></div>
 <table>
@@ -2136,6 +2154,8 @@ python3<span class="w"> </span>reconsult.py<span class="w"> </span>--case<span c
 <li><code>auto</code> создаёт для B новое назначение T2, оставляя T1 в силе.</li>
 <li><code>checked</code> читает владельца и пытается заменить T1 только пока оно ожидает приёмки.</li>
 </ul>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H12<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2145,6 +2165,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </details>
 <h3 id="_11">Когда результат чтения успел устареть</h3>
 <p>В <strong>H13</strong> поддержка видит ожидающее T1. Между чтением и записью работу принимает A. Вариант <code>split</code> после чтения добавляет T2 отдельной командой. Почему теперь у обращения два владельца?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H13<span class="w"> </span>--split<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Вставке T2 ничто не мешает. В <code>checked</code> функция <code>replace_pending</code> проверяет старое назначение в самой команде замены.</p>
@@ -2154,6 +2176,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </code></pre></div>
 <p>Если A уже принял работу, получим <code>replace rows=0</code>. Из нуля нельзя узнать имя владельца. Поддержка перечитывает реестр и находит A.</p>
 <p>В <strong>H14</strong> сначала B принимает T2, затем A нажимает «Принять» в старом окне. Теперь ноль строк изменит попытка A. Ожидающего T1 на его имя уже нет.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <table>
@@ -2189,6 +2213,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 </table>
 <h3 id="_12">Один ответ означает, что работу сделал один человек?</h3>
 <p>Разрешите один итоговый ответ на всё обращение. Предскажите число сверок A18 и число ответов в H11.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span class="w"> </span>H11<span class="w"> </span>--unique<span class="w"> </span>--json
 </code></pre></div>
@@ -2201,6 +2227,8 @@ python3<span class="w"> </span>timeout.py<span class="w"> </span>--case<span cla
 <h3 id="h15">H15. Номер есть, снимка пока нет</h3>
 <p>Вернёмся к шагу 4. Что вы напишете клиенту, если A вернёт ОБ-73 прямо сейчас? В <code>forward</code> поддержка видит M1 и M2. В <code>with_results</code> она получает ещё и заключение по A18 с теми сведениями, которые клиент прислал специалисту. Его переписка хранится отдельно.</p>
 <p><a href="handback.py">handback.py</a> берёт состояние H4 перед отправкой ответа. Там сообщение M2 пришло после приёмки. К моменту возврата A уже проверил M2 в обоих случаях.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H15<span class="w"> </span>--json
 </code></pre></div>
@@ -2211,6 +2239,8 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="_13">Как отличить лишний вопрос от необходимого</h3>
 <p>В <strong>H16</strong> возврат состоялся после M4, как в строке 6 журнала. В <strong>H17</strong> клиент ещё ничего не прислал.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <table>
@@ -2256,6 +2286,8 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 <p>Если в H15 спросить только номер, он попадёт в <code>repeated</code>, а снимок — в <code>missed</code>. Одна просьба одновременно лишняя и недостаточная.</p>
 <h3 id="_14">Что меняет общий журнал</h3>
 <p>Откройте поддержке переписку специалиста с клиентом. Внутреннее заключение по-прежнему хранится отдельно. Что изменится в H16?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span class="w"> </span>H16<span class="w"> </span>--journal<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2266,10 +2298,14 @@ python3<span class="w"> </span>handback.py<span class="w"> </span>--case<span cl
 <p>В строке 7 у поддержки есть ссылка F52, а открыть файл не удалось. Помощник предлагает написать клиенту «Пришлите снимок ещё раз». Повторная копия попадёт в то же хранилище. Кто сможет её прочитать?</p>
 <h3 id="_15">Два одинаковых отказа</h3>
 <p>Сравните <strong>H18</strong> и <strong>H20</strong>. Сначала остановите <a href="attachment.py">пример</a> после первой попытки открыть F52.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H18<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H20<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Оба раза получили <code>denied</code>. Ветвь <code>resend</code> уже просит копию. Ветвь <code>inspect</code> запрашивает проверку прав. Это консультация. Обращение остаётся у поддержки. Когда у неё появится основание просить новый снимок?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H18
 python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span class="w"> </span>H20
 </code></pre></div>
@@ -2322,6 +2358,8 @@ python3<span class="w"> </span>journal.py<span class="w"> </span>--case<span cla
 <p>Если хранилище снова откажет, <code>steps</code> остановится на <code>pending</code>. В этом опыте разрешена одна проверка прав.</p>
 <h3 id="_17">Кому адресовать следующий вопрос</h3>
 <p>В H19 снимок открылся сразу, но нижний край страницы с подписью обрезан. В H21 доступ запрещён, в H22 хранилище не ответило вовремя. В каком случае нужно попросить клиента прислать новый снимок?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attachment.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span class="w"> </span>H21<span class="w"> </span>--json
 </code></pre></div>
@@ -2413,6 +2451,8 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 <p><strong>H28.</strong> Специалисту разрешили открыть F81 по этому обращению. На снимке видна верхняя часть страницы. Нижний край, где должна стоять подпись, обрезан. Выберите следующее действие. Можно отправить итоговый ответ (<code>reply</code>), попросить новый снимок всей страницы (<code>retake</code>) или оставить вопрос о доступе на внутренней проверке (<code>hold</code>).</p>
 <h3 id="_19">Проверьте свои решения</h3>
 <p>Запустите <a href="exercise.py">упражнение</a> в папке с примерами.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Введите шесть ответов латиницей через пробел в порядке H23–H28. Пропуск обозначьте знаком <code>?</code>. Получив подсказки, запустите проверку ещё раз.</p>
@@ -2459,6 +2499,7 @@ python3<span class="w"> </span>attachment.py<span class="w"> </span>--case<span 
 </tr>
 </tbody>
 </table>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2469,6 +2510,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <h3 id="_20">Два исхода без просьбы к клиенту</h3>
 <p>Оставьте договор, события T1 и поправку M2 прежними. В первом запуске после проверки прав видна вся страница с подписью. Во втором правила запрещают специалисту открыть F81. Предскажите решение H28 и число итоговых ответов в каждом запуске.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span><span class="nb">complete</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--photo<span class="w"> </span>restricted<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>

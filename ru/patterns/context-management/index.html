@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1947,6 +1949,8 @@
 <p>Оба способа сначала берут общее решение M02. В сводке это одна фраза длиной 37 символов, в отборе — исходная реплика длиной 156. Затем сводка перебирает последние решения по артикулам от новых к старым, а отбор — реплики по числу совпавших слов, при равенстве начиная с более поздней. Каждая запись должна поместиться целиком вместе с переводом строки перед ней. Слишком длинную пропускаем и пробуем следующую. Если места не хватает даже на общее решение, контекст остаётся пустым. Выбранные записи читатель получает в исходном порядке.</p>
 <p>Исходная E07 занимает 107 символов. Поместится ли она сразу после M02 при лимите 256? Предскажите, какой кабель выберет каждый способ. Затем поднимите лимит до 264. Кроме решения по кабелю проверьте, на какие реплики помощник ссылается в строках лампы и стойки. <a href="playground.html?case=C2&amp;chars=256">Попробовать лимит 256</a> · <a href="playground.html?case=C2&amp;chars=264">Попробовать лимит 264</a></p>
 <p>Из распакованного <a href="experiment.zip">архива с примером</a> тот же опыт можно повторить двумя командами.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы в readers.json можно изучить отдельно. Эта команда их не читает.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--chars<span class="w"> </span><span class="m">256</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--chars<span class="w"> </span><span class="m">264</span>
 </code></pre></div>
@@ -2007,6 +2011,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </blockquote>
 <p>Дайте обоим способам 256, затем 264 символа без перепроверки. После M02 отбор пробует E07 с тремя совпадениями. Среди реплик с одним совпадением первой идёт самая поздняя, R12. Ей нужно 118 символов плюс перевод строки, следующей M22 — 89 плюс перевод строки.</p>
 <p><strong>Какой кабель уедет и на какую реплику сошлётся помощник?</strong> Запишите четыре пары «действие, основание». Затем <a href="playground.html?case=C4&amp;chars=256">сравните оба лимита</a> или запустите <a href="c4.py">c4.py</a> из <a href="experiment.zip">архива главы</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2064,6 +2070,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <h3 id="c4-position">C4. Если клиент передумал раньше</h3>
 <p>Перенесите R12 с 32-го места на 17-е, сразу за E07. Лимит тот же, <strong>383 символа</strong>. Какой кабель отправят по сводке и какой по фрагментам? Для каждого решения запишите код реплики.</p>
 <p><a href="playground.html?case=C4&amp;chars=383&amp;r12=32">Сравните оба порядка</a> или выполните команду из той же папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>c4.py<span class="w"> </span>--lang<span class="w"> </span>ru<span class="w"> </span>--positions
 </code></pre></div>
 <details>
@@ -2146,7 +2154,7 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </tbody>
 </table>
 <p>В C3 последней командой по отдельной позиции стала E07. В C2 её вытесняют M18 и M22 даже при двух местах. При трёх сводка верна для всех позиций и занимает 99 символов.</p>
-<p>Сравните C1–C3 при одинаковом лимите. Запустите <code>python3 experiment.py --chars 256</code>, затем замените <code>256</code> на <code>264</code>. При <a href="playground.html?case=C1&amp;chars=256">256 символах</a> сводка сохраняет E07 во всех трёх случаях, а отбор фрагментов теряет её. При <a href="playground.html?case=C1&amp;chars=264">264</a> оба способа оставляют кабель без замены со ссылкой на E07 независимо от места оговорки.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Сравните C1–C3 при одинаковом лимите. Запустите <code>python3 experiment.py --chars 256</code>, затем замените <code>256</code> на <code>264</code>. При <a href="playground.html?case=C1&amp;chars=256">256 символах</a> сводка сохраняет E07 во всех трёх случаях, а отбор фрагментов теряет её. При <a href="playground.html?case=C1&amp;chars=264">264</a> оба способа оставляют кабель без замены со ссылкой на E07 независимо от места оговорки.</p>
 <p>В C4 <a href="playground.html?case=C4&amp;slots=2">второе место</a> возвращает R12 к E07. Здесь порядок влияет на <strong>отбор до чтения</strong>. В <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle</a> Нельсон Лю и соавторы перемещали уже переданный фрагмент. Наш опыт не показывает, где модель упустит инструкцию.</p>
 <h2 id="_4">Сколько стоит перепроверить одну позицию</h2>
 <p>В C2 оставьте одно место и выберите К-42 в поле «Перепроверить позицию». Читатель получит обе реплики клиента с этим артикулом. M12 о номере аппаратной тоже расходует чтение, хотя распоряжения о замене там нет. E07 возвращает исключение. Контекст сводки вырос с <strong>54 до 277 символов</strong>, кабель оставили.</p>
@@ -2157,6 +2165,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>В ответе по сводке за списком из трёх замен появилась фраза «Оставить без замены клиент ничего не просил». По двум переданным строкам можно сказать только, что в них нет такой просьбы. Утверждение обо всей переписке оказалось ложным. Повторить опыт со своей моделью можно с помощью команды <code>--prompt</code>. Таблицы выше получены программным читателем, а эти три ответа сохранены по одному разу для разбора формулировок. <a href="readers.json">Дословные ответы и команды для их исходных запросов</a></p>
 <h2 id="_6">Запускаемый пример</h2>
 <p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Команды работают без сети и ключей API. Достаточно Python 3.12 со стандартной библиотекой.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Параметр --prompt выводит запрос без отправки.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--slots<span class="w"> </span><span class="m">1</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>--slots<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>C4<span class="w"> </span>--check<span class="w"> </span>К-42
@@ -2165,6 +2175,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
 </code></pre></div>
 <p><code>--history</code> выводит переписку. <code>--prompt</code> готовит запрос к модели в режиме <code>summary</code>, <code>full</code> или <code>select</code>. Для проверки решений и источников добавьте к сравнению <code>--json</code>.</p>
 <p>Для этой заявки у сводки есть более содержательный критерий отбора, чем давность. Комплектовщику нужны позиции, по которым последнее решение расходится с общим. Извлечём их из уже разобранной истории. Этот фрагмент можно выполнить в Python из той же папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">history_for</span><span class="p">,</span> <span class="n">latest</span>
@@ -2184,6 +2196,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--prompt<spa
 <p>Комплектовщик распечатал лист после 31 сообщения C2. В сводке есть все три решения и общее правило. В строке К-42 стоит «оставить по E07». Через минуту приходит R12. Теперь перед нами C4. Как исправить лист, если помощник сохранил сводку до отмены?</p>
 <h3 id="_7">Один заказ, два отгрузочных листа</h3>
 <p>В <a href="refresh_summary.py">примере</a> число 31 задаёт момент сохранения. Оба листа проверим после 32-го сообщения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">31</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2229,6 +2243,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
     <span class="k">return</span> <span class="p">{</span><span class="s2">"through"</span><span class="p">:</span> <span class="n">end</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
 </code></pre></div>
 <p><code>compact</code> получает четыре строки и R12 в порядке переписки. <a href="playground.html?case=C4&amp;slots=3">Сравните с полной пересборкой</a>. А если сохранить C2 после 30 реплик? Как <a href="playground.html#C2-M30">просьба M30</a> указать артикулы в описи изменит <code>context</code> и <code>through</code>?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--case<span class="w"> </span>C2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2237,6 +2253,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 </details>
 <h3 id="_9">Всегда ли более свежая сводка даёт больше верных ответов?</h3>
 <p>Сравните сводки C4 непосредственно до и после E07. Какая из них точнее предскажет окончательный лист? Проверьте также основания.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--through<span class="w"> </span><span class="m">16</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2293,6 +2311,8 @@ python3<span class="w"> </span>refresh_summary.py<span class="w"> </span>--throu
 <li><code>version</code> сохраняет пары «идентификатор, версия» для всех обработанных сообщений в порядке переписки. Если этот список изменился на уже прочитанном участке, помощник пересобирает сводку.</li>
 </ul>
 <p>В <a href="message_versions.py">примере</a> сравните решения по К-42, а в JSON — поле <code>edit</code> и редакцию E07 в <code>context</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C6<span class="w"> </span>--json
 </code></pre></div>
@@ -2344,6 +2364,8 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <h3 id="_12">Достаточно ли проверить четыре ссылки из сводки?</h3>
 <p>В <strong>C7</strong> клиент исправил только пояснение в E07. Первая фраза осталась прежней. В <strong>C8</strong> он открыл <a href="playground.html#C2-M24">сообщение M24 о парковке</a> и дописал в конце «К-42 — заменить. Согласовали другой кабель». Каждый опыт начинается с исходной C2.</p>
 <p>Предскажите, в каком случае изменится действие, а в каком — только ссылка на редакцию. Теперь представьте, что помощник экономит на проверке и запрашивает версии только для M02, E07, M18 и M22. Какую правку он пропустит?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>message_versions.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case<span class="w"> </span>C7<span class="w"> </span>--json
 </code></pre></div>
@@ -2387,6 +2409,8 @@ python3<span class="w"> </span>message_versions.py<span class="w"> </span>--case
 <p>В C8 изменилось только <a href="playground.html#C2-M24">M24</a>. В журнале правок появилась запись о второй версии. К сообщению о парковке клиент дописал «К-42 — заменить. Согласовали другой кабель». Как узнать, что стоит позже, M24 или E07, не открывая остальные 30 сообщений?</p>
 <h3 id="_13">Сколько текстов откроет помощник</h3>
 <p>Сохраним порядок сообщений и номер обработанной правки. Чат разрешает править сообщения на месте. Перемещать и удалять их нельзя. <a href="change_log.py">Сравним</a> полную пересборку (<code>full</code>) и обновление по журналу (<code>journal</code>).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--json
 </code></pre></div>
@@ -2397,6 +2421,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 </details>
 <h3 id="_14">Из сообщения убрали распоряжение</h3>
 <p>В C9 клиент стёр из M24 слова о кабеле. В M24@3 осталась только парковка. Вычеркните M24@2 из сводки C8. Остались M02, M18 и M22. Какой кабель вы отправите? А что требовала E07?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C9<span class="w"> </span>--json
 </code></pre></div>
@@ -2425,6 +2451,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <h3 id="_16">Два порядка и один пропуск</h3>
 <p>В <strong>C10</strong> клиент дописал «К-42 — заменить» в <a href="playground.html#C2-M12">M12 о бирке</a> из исходной C2. Правка свежая, но M12 стоит перед E07. Что случится, если просто приписать исправленную M12 в конец сводки?</p>
 <p>Во втором запуске уберём единственную запись из журнала C8. Чат отдельно сообщает номер последней правки <code>head</code>. Он равен 1, а сохранённая позиция <code>cursor</code> равна 0. Можно ли доверять пустому журналу?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_log.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span class="w"> </span>C8<span class="w"> </span>--gap<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2511,6 +2539,8 @@ python3<span class="w"> </span>change_log.py<span class="w"> </span>--case<span 
 <p>Для каждой команды храним идентификатор сообщения, версию и действие. Группируем команды по артикулам в порядке переписки. Ключ <code>*</code> отведён для общего правила. От каждого сообщения берём только действующую редакцию.</p>
 <h3 id="m24">Убрали команду из M24</h3>
 <p>Закройте в таблице M24@2. Можно ли теперь применить M02? В <a href="item_history.py">примере</a> сравните <code>cable_before</code>, <code>cable_after</code> и <code>opened</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2559,6 +2589,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--json
 <p>После правки в C9 обе структуры занимают по 2 996 байт, обе записи JSON — по 331 байту. Если измерять только после удаления, цена хранения предыдущей команды останется незаметной.</p>
 <h3 id="_18">Если клиент меняет решение много раз</h3>
 <p>Добавьте перед исходной перепиской сначала 10, затем 100 отдельных сообщений «К-42 — заменить». У каждого свой идентификатор. Что сохранит <code>last</code> от этих сообщений? Как изменится число чтений после удаления команды из M24?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">10</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<span class="w"> </span><span class="m">100</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2604,6 +2636,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--extra<sp
 <h3 id="_19">Можно ли вернуть уже отменённое исключение?</h3>
 <p>В <strong>C11</strong> начните с тех же двух записей, что и в C9. Сначала клиент заменил текст E07 на «На кабеле есть бирка». Комплектовщик всё ещё видит «заменить по M24@2». Затем клиент убрал команду и из M24.</p>
 <p>Запишите основание для выбора кабеля после каждой правки. Что произойдёт, если пропустить обновление истории на первом шаге, раз отгрузочный лист остался прежним?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--case<span class="w"> </span>C11<span class="w"> </span>--json
 python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2654,6 +2688,8 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap<span
 <li>Сервис сообщает, что номер последнего изменения вырос с 2 до 3. События 3 в журнале нет. Прочитать текущую переписку целиком по-прежнему можно.</li>
 </ol>
 <p>Скачайте <a href="experiment.zip">архив главы</a>, распакуйте его и в каталоге с файлами запустите <a href="exercise.py">пример</a> с ключом <code>--plan</code>. Вы увидите только размеры записей. В <a href="exercise.json">данных заказа</a> есть и пропущенная правка, поэтому пока отложите этот файл.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--plan<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <table>
@@ -2700,6 +2736,7 @@ python3<span class="w"> </span>item_history.py<span class="w"> </span>--gap<span
 <summary>Сверить отгрузочный лист после пропуска и посчитать чтения</summary>
 <p>Номер 3 говорит, что в переписке что-то изменилось. Из него нельзя узнать даже артикул. Если проверить только фильтр, можно пропустить правку по насосу. Оба способа заново открывают восемь сообщений одного среза. Если срез недоступен, отгрузочный лист пока выдавать нельзя.</p>
 <p>В лист идут <strong>замена насоса по M03@2</strong> и <strong>исходный фильтр по M04@2</strong>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span><span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2708,6 +2745,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span c
 <p><strong>Теперь предположим, что событие 3 было в журнале с самого начала.</strong> Как изменится число чтений при лимите 192 байта? Что даст увеличение лимита до 197 байт?</p>
 <details>
 <summary>Сверить число чтений при полном журнале</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--complete<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span class="w"> </span><span class="m">197</span><span class="w"> </span>--complete<span class="w"> </span>--json
 </code></pre></div>
@@ -2718,7 +2756,7 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--limit<span c
 <h3 id="two-commands">Что проверяет сверка с полной перепиской?</h3>
 <p>Пусть в первой правке M04 клиент напишет «Ф-24 — оставить без замены. Н-11 — заменить». Остальные сообщения и порядок правок те же.</p>
 <p>Составьте свой отгрузочный лист после каждой из трёх правок. Для насоса и фильтра запишите действие и версию сообщения, на которую сошлётесь. На каком шаге ошибка может остаться незамеченной, если проверять только действие?</p>
-<p>Запустите <code>python3 two_commands.py --lang ru</code> в папке примера. <a href="two_commands.py">Программа</a> сама добавит вторую команду в копию заказа. Сравните исходный вариант с изменённым. Ключ <code>--json</code> покажет оба артикула на каждом шаге.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Запустите <code>python3 two_commands.py --lang ru</code> в папке примера. <a href="two_commands.py">Программа</a> сама добавит вторую команду в копию заказа. Сравните исходный вариант с изменённым. Ключ <code>--json</code> покажет оба артикула на каждом шаге.</p>
 <details>
 <summary>Сверить оба артикула с ручной разметкой</summary>
 <p>Два распоряжения в M04. В исходном C12 обе стратегии совпали с ручной разметкой. Добавим вторую команду. На первом шаге фильтр по-прежнему заменяем по M06@1. После удаления команды из M06 оставляем его по M04@2. С фильтром обе стратегии справились.</p>

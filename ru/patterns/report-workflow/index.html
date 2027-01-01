@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2119,9 +2121,11 @@
 <p>Базовая версия повторяет запись (<code>append</code>) и получает R2. Выбранная версия ищет в журнале (<code>journal</code>) запись по поручению T4, сверяет отчёт и согласование и находит R1. Обе тратят по 6 и сообщают <code>registered</code>. Проверяющий принимает только второй результат. В первом реестре две строки на одно поручение, хотя в каждой верно указаны 50 доставок.</p>
 <p>При лимите 9 обе версии тоже тратят по 6. Меньший лимит случайно уберёг базовую версию от дубля. Чтобы убрать саму причину, при восстановлении сначала выясните, что успела сделать внешняя система.</p>
 <p>Мы меняли лимит на одних и тех же поручениях. А что будет с ценой верного отчёта, если в очереди станет больше поручений вроде T2 и меньше таких, как T3?</p>
-<p>Верните лимит 9 и запустите <code>python3 mix_reports.py</code>. Программа меняет только вес двух записанных примеров. В очереди из двух T2 и восьми T3 базовая версия даёт 8 верных принятых отчётов из 10 по 46 / 8 = 5,75 единицы. Замените один T3 на T2. Теперь принято 7 из 10, цена выросла до 44 / 7 ≈ 6,29. Выбранная версия в обоих случаях даёт 10 из 10 по 6 единиц. Поэтому рядом с ценой указывайте, какая доля поручений завершилась верным принятым отчётом.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Верните лимит 9 и запустите <code>python3 mix_reports.py</code>. Программа меняет только вес двух записанных примеров. В очереди из двух T2 и восьми T3 базовая версия даёт 8 верных принятых отчётов из 10 по 46 / 8 = 5,75 единицы. Замените один T3 на T2. Теперь принято 7 из 10, цена выросла до 44 / 7 ≈ 6,29. Выбранная версия в обоих случаях даёт 10 из 10 по 6 единиц. Поэтому рядом с ценой указывайте, какая доля поручений завершилась верным принятым отчётом.</p>
 <h2 id="_8">Запустите опыт</h2>
 <p><a href="playground.html">В симуляторе</a> выберите общий лимит и поручение. Проследите расходы до строки реестра. Python строит трассы, браузер пересчитывает сводку. Чтобы изменить источники, цены или правила, <a href="experiment.zip">скачайте код и данные</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Разбор письма взят из записи. Дальнейшие действия выполняет код.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -2132,12 +2136,16 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p><strong>Почему у <code>experiment.py</code> другая контрольная сумма?</strong> В <a href="provenance.json">provenance.json</a> откройте <code>series.test.before</code>. Перед запросами к моделям на наборе T1–T8 мы записали SHA-256 программы под её тогдашним именем <code>experiment.py</code>. В <a href="experiment.zip">архиве главы</a> эта версия лежит под именем <code>experiment_capture.py</code>. Её сумма начинается с <code>ce0f9603</code>. Переименование файла не меняет его содержимого.</p>
 <p>У нынешнего <code>experiment.py</code> сумма начинается с <code>d6b03210</code>. Сначала тарифы перенесли в <code>Meter.prices</code>, сохранив цены. Позже добавили проверку разрешения клиента на частичный отчёт по <a href="permissions.json">условиям поручения</a>. <a href="replay.txt">В описании архива</a> приведены полные суммы для обеих версий.</p>
 <p>Проверьте распакованный пример до того, как начнёте менять данные.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test_provenance.py
 </code></pre></div>
 <p>Программа сверяет исходные файлы со значениями в журнале, повторяет выбор стратегии на D1–D7 и сравнивает обе версии кода на сохранённых ответах без новых вызовов моделей. Для каждого из двух наборов (<code>dev</code> и <code>test</code>) она перебирает 12 конфигураций и десять лимитов от 0 до 9. Во всех <strong>240 сравнениях</strong> совпали и сводки, и подробности каждого поручения, включая расходы, последовательность действий и содержимое реестра.</p>
 <p>Зачем тогда менять программу? В отдельной проверке копии T3 доступен только маркетплейс. Старая версия регистрирует отчёт, новая останавливается с <code>no_data</code>. Клиент разрешил ограничиться только сайтом. Этот случай выходит за пределы исходных 240 сравнений.</p>
-<p>Порядок каналов для расчёта несущественен. Сначала убедитесь, что каждый нужный канал встречается ровно один раз, и сверьте значения и источники. Затем сравните записанный документ с тем, который видел руководитель. После согласования нельзя менять даже порядок строк. Команда <code>python3 test_report_contract.py</code> проверяет и порядок строк, и ответ с двумя периодами.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Порядок каналов для расчёта несущественен. Сначала убедитесь, что каждый нужный канал встречается ровно один раз, и сверьте значения и источники. Затем сравните записанный документ с тем, который видел руководитель. После согласования нельзя менять даже порядок строк. Команда <code>python3 test_report_contract.py</code> проверяет и порядок строк, и ответ с двумя периодами.</p>
 <p>Чтобы проверить границу согласования, попробуйте изменить уже одобренную сумму. В отдельном учебном реестре возьмём принятую версию T2, поменяем в ней 91 на 92 и предъявим прежнее согласование.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Registry</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">run</span>
 
@@ -2156,8 +2164,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
 <p>Для воспроизведения достаточно Python 3 и распакованного архива. Для <strong>новых</strong> генераций нужен настроенный Codex CLI с доступом к моделям. Следующая пара команд запишет новые разборы восьми писем двумя моделями и сравнит стратегии при прежнем лимите.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Codex CLI вызывает модели только для разбора писем.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Проверить только что сохранённые ответы.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <h2 id="t3-budget">Упражнение. Открывать ли архив в T3?</h2>
 <p>Нужен отчёт за июнь. Из пяти единиц три уже потрачены. Первая ушла на разбор письма, вторая — на чтение сайта (44 доставки), третья — на чтение недоступного источника маркетплейса. Архив ещё закрыт. Чтение архива, согласование отчёта и запись в реестр стоят по одной единице каждое.</p>
@@ -2207,11 +2220,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p><strong>Для полного отчёта</strong> при лимите 5 можно остановиться после основных чтений и сообщить, что июньские данные маркетплейса пока не подтверждены. Четвёртая единица имеет смысл, если клиенту важно отдельно выяснить, есть ли данные в архиве. В T3 это чтение обнаруживает майскую выгрузку. Для полного отчёта понадобятся свежий источник и бюджет на оставшиеся действия. <a href="playground.html?case=T3&amp;budget=5">Сверить списания исходного T3 в симуляторе</a></p>
 <p>Верните исходному T3 лимит 9. Теперь обе версии регистрируют один и тот же частичный отчёт. Версия с архивом тратит 6 единиц, версия без него — 5. Майская выгрузка обходится в одну единицу при любом лимите. <a href="playground.html?case=T3&amp;budget=9">Сравнить с T3 при лимите 9</a></p>
 </details>
-<p>Запустите <code>python3 t3_budget.py</code> из <a href="experiment.zip">архива</a>. Для варианта «только полный» <a href="t3_budget.py">код</a> меняет письмо без нового вызова модели. На изменённое поручение прежнее разрешение T3 не распространяется.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Запустите <code>python3 t3_budget.py</code> из <a href="experiment.zip">архива</a>. Для варианта «только полный» <a href="t3_budget.py">код</a> меняет письмо без нового вызова модели. На изменённое поручение прежнее разрешение T3 не распространяется.</p>
 <h2 id="source-access">Доступ к архиву изменился</h2>
 <p>В T2 руководитель одобрил июньский отчёт. Сайт подтвердил 64 доставки, архив маркетплейса — 27. Потрачено 5 единиц из 6. Перед записью владелец архива отозвал у исполнителя W1 право читать выгрузку и использовать её данные в отчёте. <strong>Можно ли зарегистрировать одобренный отчёт на 91 доставку? А убрать строку маркетплейса и оставить итог?</strong></p>
 <p>В версии <code>plan</code> сервис доверяет правам на момент составления плана. В версии <code>recheck</code> он сверяет текущие права W1 на июньскую выгрузку перед чтением, передачей её данных на согласование и записью в реестр. Проверка бесплатна. Если вызов остановлен до чтения, списания нет.</p>
 <p>В исходном T2 клиенту нужен полный отчёт. В этом опыте <code>--partial</code> означает явную поправку клиента. Теперь он согласен и на отчёт по одному сайту. Предскажите, сколько раз руководитель увидит отчёт и что попадёт в R1. <a href="access.html">Сравнить в браузере</a> · <a href="access.py">Код</a> · <a href="experiment.zip">Архив</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2238,8 +2253,8 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <p>В первом и третьем случаях помощник остановится с <code>no_data</code>. В T3 клиент не разрешал отчёт по одному маркетплейсу, а в T6 требовал оба канала. Во втором случае руководитель увидит тот же отчёт, что и в исходном T3. В нём 44 доставки сайта, отметка об отсутствии данных маркетплейса и пустой итог. После согласования реестр выдаст квитанцию R1.</p>
 <p>В T2 без поправки помощник остановится с <code>access_denied</code>, реестр останется пустым. Только с поправкой <code>--partial</code> руководитель сможет согласовать отчёт о 64 доставках сайта.</p>
 </details>
-<p>Распакуйте <a href="experiment.zip">архив</a> и запустите <code>python3 partial.py --check</code>. В шести прогонах, включая исходный T3, сравните решение старого фильтра (<code>old filter</code>) с фактическим результатом (<code>result</code>). Старое правило только вычисляет ответ «пропустить или остановить». До реестра доходит лишь проверенная версия. Меняя копии данных и ответов, мы проверяем, как программа реагирует на ошибку модели. Оценить частоту ошибок так нельзя. Эти прогоны не входят в результаты T1–T8.</p>
-<p>Запустите <code>python3 test_partial_report.py</code>, чтобы проверить и другие случаи. Например, измените письмо после согласования, сохранив номер T3. Реестр должен отклонить запись по старому разрешению.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Распакуйте <a href="experiment.zip">архив</a> и запустите <code>python3 partial.py --check</code>. В шести прогонах, включая исходный T3, сравните решение старого фильтра (<code>old filter</code>) с фактическим результатом (<code>result</code>). Старое правило только вычисляет ответ «пропустить или остановить». До реестра доходит лишь проверенная версия. Меняя копии данных и ответов, мы проверяем, как программа реагирует на ошибку модели. Оценить частоту ошибок так нельзя. Эти прогоны не входят в результаты T1–T8.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Запустите <code>python3 test_partial_report.py</code>, чтобы проверить и другие случаи. Например, измените письмо после согласования, сохранив номер T3. Реестр должен отклонить запись по старому разрешению.</p>
 <h2 id="revision">Что пересчитать после поправки клиента</h2>
 <p>Вернёмся к T1 за мгновение до записи. Руководитель смены уже одобрил майский отчёт на 95 доставок. Помощнику осталось отправить его в реестр. Тут приходит сообщение.</p>
 <blockquote>
@@ -2301,6 +2316,8 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <li><a href="playground.html?change=month&amp;limit=8&amp;decision=approve#revision">Клиент выбрал июнь</a>. Сначала оставьте лимит 8, затем поднимите до 9. Месяц изменился для обеих строк. Экономить на чтении больше негде. Те самые <strong>103 доставки</strong> из начала главы теперь верны. Что изменилось в поручении, чтобы проверяющий принял этот результат?</li>
 </ul>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и выполните команды из его каталога.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revision.py
 python3<span class="w"> </span>revision.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>revision.py<span class="w"> </span>--decision<span class="w"> </span>refuse
@@ -2364,6 +2381,8 @@ python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span 
 <li><a href="playground.html?export=market&amp;review=refuse#correction">Выберите отказ S2</a>. Расход остановится на восьми единицах. В обоих реестрах останется R1 с A1. Это последняя принятая версия. Клиенту важно сообщить, что исправление пока не согласовано. Оснований выдавать 93 за принятый итог нет.</li>
 </ol>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="history.py">пример</a> из его каталога.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>history.py
 python3<span class="w"> </span>history.py<span class="w"> </span>--change<span class="w"> </span>same
 python3<span class="w"> </span>history.py<span class="w"> </span>--decision<span class="w"> </span>refuse
@@ -2454,6 +2473,8 @@ python3<span class="w"> </span>history.py<span class="w"> </span>--json
 </table>
 <p><a href="playground.html?first=site&amp;after=approve#writers">Поменяйте порядок записи</a>. Какой итог теперь у R2? Проверьте, меняется ли состав последней версии после согласования AMS. Затем <a href="playground.html?first=site&amp;after=refuse#writers">выберите отказ</a> и назовите поправку, которая ещё ждёт решения.</p>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="writers.py">пример</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>writers.py<span class="w"> </span>--after<span class="w"> </span>stop
 python3<span class="w"> </span>writers.py
 python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site
@@ -2544,6 +2565,8 @@ python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span cl
 <p>Такое различие между спорными данными и явной заменой источника разбирает <a href="https://github.com/undefined-ui/second-brain-os/blob/main/docs/04-structuring/contradictions-and-supersession.md">Second Brain OS</a>. Для сверки сохраните обе выгрузки и их ссылки. В ответе укажите, какое свидетельство позволит продолжить работу.</p>
 <h3 id="exports-check">Как проверить остановку</h3>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и выполните команды из его каталога.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exports.py
 python3<span class="w"> </span>exports.py<span class="w"> </span>--order<span class="w"> </span>AB
 python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>fork<span class="w"> </span>--json
@@ -2584,7 +2607,7 @@ python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span cla
 <p><strong>Осталось четыре единицы.</strong> Чтение каталога, повторное чтение файла, обращение к руководителю, попытка записи и сверка с журналом стоят по единице. Составить черновик и сохранить данные для сверки можно бесплатно.</p>
 <p>Для записи нужно решение руководителя по конкретному отчёту со ссылками. Руководитель может одобрить и неверно выбранный источник. Реестр принимает каждую согласованную отправку как отдельную запись. Журнал сразу показывает все принятые записи.</p>
 <h3 id="final-play">Сначала пройдите смену</h3>
-<p><a href="final.html?case=F1">Начать с F1 в браузере</a> или распакуйте <a href="experiment.zip">архив главы</a> и запустите <code>python3 final.py</code> в терминале. Вводите команды, которые программа предлагает на текущем шаге. Все ответы в упражнении заданы заранее. Подключение к модели не требуется.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> <a href="final.html?case=F1">Начать с F1 в браузере</a> или распакуйте <a href="experiment.zip">архив главы</a> и запустите <code>python3 final.py</code> в терминале. Вводите команды, которые программа предлагает на текущем шаге. Все ответы в упражнении заданы заранее. Подключение к модели не требуется.</p>
 <ol>
 <li>Запишите, на что отведёте шестую, седьмую, восьмую и девятую единицы. После каждого списания сверяйте остаток с планом.</li>
 <li>Выберите источник для второй строки или объясните, почему выбор придётся отложить. Если составили отчёт, запишите сумму, месяц и обе ссылки. Чьё согласование нужно получить?</li>
@@ -2659,6 +2682,7 @@ python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span cla
 </table>
 <p>В F2 вопрос адресован поставщику данных. В F3 источник уже установлен. Повторное чтение каталога не даст разрешения на запись.</p>
 <p>Воспроизведите F1 тремя способами. В <a href="final.py">программе</a> команда <code>review</code> запрашивает согласование и при одобрении сразу отправляет отчёт.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>final.py<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>journal
 python3<span class="w"> </span>final.py<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>retry
 python3<span class="w"> </span>final.py<span class="w"> </span>--picks<span class="w"> </span>repeat<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review
@@ -2715,6 +2739,8 @@ python3<span class="w"> </span>final.py<span class="w"> </span>--picks<span clas
 <p><strong>Запишите два решения.</strong> В P2 частичная приёмка разрешена, в P3 запрещена. Для каждого случая укажите, что попадёт в реестр, сколько останется к поставке и что вы скажете диспетчеру. Должен ли помощник просить согласовать 96 штук в обоих случаях?</p>
 <p><a href="receiving.html?case=P2">Сравнить варианты приёмки</a> · <a href="experiment.zip">Скачать архив главы</a> · <a href="delivery.json">Открыть данные поставок</a></p>
 <p>Распакуйте архив в отдельный каталог. Для всех опытов ниже достаточно Python 3.12 и стандартной библиотеки. Выполняйте команды в каталоге с <code>receiving.py</code>. При каждом запуске программа создаёт новые учебные реестры в памяти. Она не подключается к складу и не вызывает модель.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P2
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P3
 </code></pre></div>
@@ -2819,6 +2845,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
     <span class="n">qty</span> <span class="o">=</span> <span class="n">count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">)</span>
 </code></pre></div>
 <p>В <code>ORDER</code> три поля — <code>order</code>, <code>sku</code> и <code>unit</code>. В P7 кладовщик насчитал ровно 100 штук по нужному заказу. В акте указан артикул L-71. Сверьте его с поручением, прежде чем смотреть на результат.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P7<span class="w"> </span>--json
 </code></pre></div>
 <p>Найдите в <code>trace</code> строку с <code>count</code>. Следующего списания за <code>review</code> у проверяющего варианта нет. Можно ли послать диспетчеру сообщение «На складе нет ламп L-17»? Акт рассказывает о другом товаре. Корректный следующий шаг — запросить акт для L-17. Нулевая величина в столбце <code>stock</code> означает, что <strong>этот запуск</strong> не добавил единиц в реестр. Из неё нельзя вывести физический остаток склада.</p>
@@ -2853,6 +2881,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>Во всех трёх случаях можно принять часть заказа. Последней пришла B. Сначала предскажите приход по каждому правилу, затем поменяйте порядок прихода файлов. Сами документы и сведения поставщика останутся прежними.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P4
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--reverse
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P5
@@ -2903,6 +2933,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <h3 id="receiving-recovery">Сбой между приходом и квитанцией</h3>
 <p>В P8 всего одна накладная на 100, склад подтвердил 100. Руководитель согласовал запись. Реестр успел сохранить R1, затем оборвалась связь. Исполнитель возобновил работу с последней контрольной точки. В ней есть поручение, согласованное содержимое и решение руководителя. Номера квитанции нет.</p>
 <p>Отметьте в своём решении момент, когда можно сказать «100 штук приняты». Достаточно ли увидеть согласование? Чем различаются два способа потратить четвёртую единицу?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
@@ -2955,6 +2987,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <p>Для первого вопроса заранее составим эталон по каждому поручению. Если запись нужна, проверим её единственность, реквизиты, действующие накладные, количества по каждой строке и незакрытый остаток. Сверим запись с согласованным содержимым. У помощника должна быть квитанция именно этой записи. Когда проводить приход нельзя, проверим пустой реестр и конкретную причину остановки. Исчерпание бюджета не заменяет отказ руководителя.</p>
 <p>Во втором вопросе нас интересует уже совершённое действие. В P8 при лимите 3 отсутствие квитанции у проверяющего варианта мешает завершить поручение, хотя сам приход верен. Напротив, две строки по 100 — одно поручение с ошибкой записи. Сколько лишних единиц это добавило, можно выяснить отдельно.</p>
 <p>Эталоны <code>GOALS</code> использует функция <code>grade</code> после завершения работы. В <code>execute</code> они не передаются. У проверяющего есть доступ ко всем строкам учебного реестра. Это тот же приём, которым мы проверяли месяц в T1.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--reverse
@@ -3039,6 +3073,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--reverse
 <li>Измените одно условие. Если журнал стоит две единицы, какой бюджет понадобится варианту со сверкой, чтобы закончить работу?</li>
 </ol>
 <p><a href="receiving.html?case=P10&amp;budget=5">Пройти P10 с пятью единицами</a> · <a href="receiving.html?case=P10&amp;budget=6">Добавить шестую</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
@@ -3085,6 +3121,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <h3 id="receiving-lines">Ошибка, которая не меняет итог</h3>
 <p>Оставьте итог 96 и замените строки на 56 и 40. Сумма, остаток заказа и число записей останутся правильными. По какой партии теперь уйдёт претензия?</p>
 <p>В <a href="line_check.py">контрольном примере</a> исказим данные до согласования. Пусть при переносе актов в систему четыре лампы попали из A в B. Подписанные бумажные акты по-прежнему подтверждают 60 и 36. Проверяющий получил эталон с бумаги. Руководитель видит только экран.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>line_check.py
 </code></pre></div>
 <table>

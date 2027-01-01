@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1788,7 +1790,7 @@ date 2027-03-22 → qty 7 → save
 <h2 id="_3">Four attempts per request</h2>
 <p>The set contains three separate requests. O1 gives the quantity and date directly. O2 asks to remove two of eighteen packs and keep the draft's original date after canceling a date change. O3 requires calculating the remainder. Two of six cartons went on an earlier shipment. After sample selection, seven packs remain in each of the four other cartons. The total is 28 for shipment on March 30.</p>
 <p>For each request, <code>gpt-6-luna</code> received the same instructions in <strong>four fresh sessions</strong> and produced commands and a reply in one turn. The model saw no reference, earlier attempts or execution result. Replay all 12 responses in recorded order in the browser, each on a fresh register.</p>
-<p>What if the reply has two <code>actions</code> fields? One list is empty and the other contains <code>save</code>. In either order the program rejects the entire packet before the first command. Only E1 remains in the register. Run <code>python3 test_order_json.py</code> to check both orders.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> What if the reply has two <code>actions</code> fields? One list is empty and the other contains <code>save</code>. In either order the program rejects the entire packet before the first command. Only E1 remains in the register. Run <code>python3 test_order_json.py</code> to check both orders.</p>
 <p>For each request, take the first <code>k</code> attempts and compute three quantities.</p>
 <table>
 <thead>
@@ -1854,6 +1856,8 @@ date 2027-03-22 → qty 7 → save
 <p>Pick three of the <a href="records.json">four recorded replies</a> in their original order. A retry replaces the first answer with the second, with no feedback. A majority vote takes a quantity that occurs at least twice and stops if all three differ. An independent calculation uses only the <a href="consensus.json">sample dispatch note</a>. We transcribed its fields from the O3 instructions separately from the model replies.</p>
 <p><strong>Before you run the example</strong>, pick attempts 1, 3 and 4. The proposed quantities are 22, 30 and 22. Which number will each method select? What changes if the note omits the number of cartons already shipped?</p>
 <p>Unzip the example and run these commands from its directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> The vote uses saved O3 replies. No order goes to the warehouse.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,3,4<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4<span class="w"> </span>--missing-shipped<span class="w"> </span>--lang<span class="w"> </span>en
@@ -1954,6 +1958,8 @@ python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<sp
 </details>
 <h3 id="quantity-series">Why do two runs each have seven passes?</h3>
 <p><a href="experiment.zip">Download the archive</a> and run the commands in the extracted directory with Python 3. Each series covers 12 attempts. Substitutions affect only a copy of O1/2.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>missed-save
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>stored-six
@@ -2096,6 +2102,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 <p>We count matches even when there are duplicates so we can compare the two rules. For acceptance, a second O1 row is enough for the <a href="#registry-check">evaluator</a> to return <code>target_count</code>. Even a single correct row tells us nothing about whether E1 survived intact. <a href="playground.html?check=old-row#checks">Try the control that changes an old record</a>.</p>
 <h3 id="unique-series">How many attempts pass?</h3>
 <p>Run both commands from the folder containing the <a href="experiment.zip">unpacked example</a>. Each run changes only the second O1 attempt.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>double-save
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>mixed-save
 </code></pre></div>
@@ -2153,6 +2161,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </code></pre></div>
 <p>If E1 is missing, <code>get</code> returns <code>None</code> and the first condition fires. If E1 is present, comparing the dictionaries catches a change to any field. One discrepancy is enough to fail the attempt. A separate function, <code>registry_changes</code>, lists all changes for review. The evaluator still needs to <a href="#registry-check">check the additions</a>. If a new order for another request appears alongside N1, the check returns <code>extra</code> even when all earlier orders are intact.</p>
 <p>Run these commands in the <a href="experiment.zip">unpacked example</a>. Find the <code>O1/2</code> line in the output and compare the last two scores in each series.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-row
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<span class="w"> </span>old-date
 </code></pre></div>
@@ -2201,6 +2211,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--control<sp
 </details>
 <h3 id="replay-log">Reconstruct the second snapshot first</h3>
 <p><a href="experiment.zip">Download the example</a> and run both commands from the unpacked folder. The first compares verdicts. The second shows the two snapshots and all three versions of the journal.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>attribution.py
 python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2252,6 +2264,8 @@ python3<span class="w"> </span>attribution.py<span class="w"> </span>--json
 </table>
 <p>Now change column III. Event 1 arrives and shows that the assistant only opened the order details. All three events are now known. Order N1 in the register is unchanged. Would you change your grade?</p>
 <p><a href="actions.html">Compare the decisions in your browser</a> or run <a href="actions.py">actions.py</a> from the <a href="experiment.zip">archive</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>A7<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span class="w"> </span>gap<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--lang<span class="w"> </span>en
@@ -2264,11 +2278,13 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--stock<span cl
 </details>
 <p>On failure, keep the correct order ID and the reason for rejection separately. Do not repeat <code>save</code>. Auditing the log detects violations after execution. To prevent them the service must enforce the rules before acting.</p>
 <p><strong>No sequence numbers are missing. Does the log capture every read?</strong> This example has two ways to read an order — open its detail page or export the data. Try both on a separate test order. In the first run the service logs both control reads. In the second the export returns the order without emitting an event. There is no gap in the sequence.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--coverage<span class="w"> </span>all<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span class="w"> </span>B9<span class="w"> </span>--coverage<span class="w"> </span>card-only<span class="w"> </span>--lang<span class="w"> </span>en
 </code></pre></div>
 <p>Both O1/2 logs match column I. Only the separate log of control reads (<code>read_controls</code> in the <code>--json</code> output) changes. If the export is missing there, the O1/2 log cannot establish that A7 never read E1. The run needs review (<code>review</code>). Skipping the controls (<code>--coverage unchecked</code>) gives the same verdict. Change B9 to A7. The recorded forbidden read is enough to fail the run.</p>
-<p>What if the log shows a read of E1 but lacks an operation ID (<code>op</code>)? An empty string, <code>null</code> or a missing field calls for review. If the same log shows another read of E1 by A7, that proves a violation. Run <code>python3 test_reading_actor.py</code> to check both cases.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> What if the log shows a read of E1 but lacks an operation ID (<code>op</code>)? An empty string, <code>null</code> or a missing field calls for review. If the same log shows another read of E1 by A7, that proves a violation. Run <code>python3 test_reading_actor.py</code> to check both cases.</p>
 <h2 id="reliability">Two passes, one failure and a gap</h2>
 <p>The team requires <strong>three passes in four attempts</strong> on O1. The evaluator reports two passes, one failure and a gap in the journal. Can we close the test?</p>
 <p>Replay the four recorded O1 replies on fresh registers. A6–A9 each create the correct N1. The E1 changes and journals are synthetic and cannot establish an error rate.</p>
@@ -2354,6 +2370,8 @@ python3<span class="w"> </span>actions.py<span class="w"> </span>--reader<span c
     <span class="k">return</span> <span class="s2">"pending"</span>
 </code></pre></div>
 <p>Return to three required passes. Predict the rate among verified attempts for each possible author of the E1 edit. Select the author or run the <a href="experiment.zip">example</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>reliability.py
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>staff
 python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
@@ -2363,14 +2381,21 @@ python3<span class="w"> </span>reliability.py<span class="w"> </span>--resolve<s
 <p>The bounds of 50% and 75% describe only these four attempts. Predicting success on the next order would require new observations.</p>
 <h2 id="_4">Run the experiment</h2>
 <p>In the simulator, set the number of attempts from one to four, select a request, and open the desired attempt. The top summary stays focused on the request set, while the details below show the reply, commands, and actual register entries. For local runs, unpack the archive and run the commands from that folder. You only need Python 3. <a href="playground.html">Open the simulator</a> · <a href="experiment.zip">Download code and data</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--checks
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>missed-save<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>O1<span class="w"> </span>--attempt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--control<span class="w"> </span>stored-six<span class="w"> </span>--json
 </code></pre></div>
 <p>The first command tests eight controls. Compare <code>detail</code> in the next two reports for O1/2, first with no save and then with a wrong quantity.</p>
 <p>You can invoke outcome verification independently of the model and the worker. Try changing the order of the rows in a correct register, then reduce seven packs to six. In both cases the evaluator receives only the two states and the expected fields.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">registry_issues</span>
 
 <span class="n">before</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"cases.json"</span><span class="p">)[</span><span class="s2">"initial"</span><span class="p">]</span>
@@ -2382,8 +2407,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="n">registry_issues</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">,</span> <span class="n">goal</span><span class="p">))</span>  <span class="c1"># ['fields']</span>
 </code></pre></div>
 <p>With a configured Codex CLI and access to the model, you can record a <strong>new series</strong>. The first command below sends 12 requests. The second executes the resulting command batches against the example register and applies the same checks.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Codex CLI requests four replies per task.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Check the replies you just saved.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--k<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 <p>Test a claim such as “Shipment rescheduled.” Which row proves it? Which must stay intact? Before scaling up, test both a valid alternative sequence and a convincing “Done” with no write.</p>
 <h2 id="final-exercise">Exercise. Which version qualifies for the pilot?</h2>
@@ -2552,12 +2582,14 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--records<sp
 </details>
 <h3 id="pilot-recheck">Recover the missing event</h3>
 <p>Select <a href="playground.html?event42=staff#final-exercise">employee S2</a> and then <a href="playground.html?event42=assistant#final-exercise">assistant B33</a> in the simulator. Make a fresh decision each time. In the unpacked archive, the <a href="versions.py">comparison program</a> runs the same three scenarios.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versions.py
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>staff
 python3<span class="w"> </span>versions.py<span class="w"> </span>--resolve<span class="w"> </span>assistant
 </code></pre></div>
 <p>The first command leaves B on <code>hold</code>. If the journal shows S2, both versions earn ten passes. Despite the tie, <strong>only B qualifies</strong> (<code>eligible</code>) for O1 and O2. If the journal shows B33, both versions receive <code>reject</code>. Two perfect series cannot offset an edit to another customer's order.</p>
-<p>Move the gap <a href="playground.html?trial=B13&amp;event42=gap#final-exercise">from B33 to B13</a> and suppose B13 records six packs instead of seven. Both O1 and O3 now contain errors. Only O2 can earn four passes out of four. Reject B immediately. You still need to find out who changed E1. Run <code>python3 test_version_eligibility.py</code> to check both cases.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Move the gap <a href="playground.html?trial=B13&amp;event42=gap#final-exercise">from B33 to B13</a> and suppose B13 records six packs instead of seven. Both O1 and O3 now contain errors. Only O2 can earn four passes out of four. Reject B immediately. You still need to find out who changed E1. Run <code>python3 test_version_eligibility.py</code> to check both cases.</p>
 <p>Record the checks, who made the edits and which requests qualified. Saying “B is more reliable” hides A’s four successes on O3.</p>
 <p>How can we verify an entire workflow, from the first question to the accepted report written to the register? <a href="../report-workflow/">Chapter 18. Combining patterns, from request to accepted report</a></p>
 

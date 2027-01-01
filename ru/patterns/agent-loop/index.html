@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1547,6 +1549,8 @@
 <p>У фиксированного плана после третьей строки остаются два разрешённых чтения, но заканчиваются предусмотренные шаги. Увеличьте глубину плана до двух переходов, сохранив бюджет. Теперь он дойдёт до C-30 за те же пять чтений. Если в системе бывают только старые карточки и глубина заранее известна, для этого отчёта хватит шаблона.</p>
 <p>Переключитесь на <strong>T4</strong> с той же глубиной. Цепочка имён и обе записи истории сохранились. Изменилось содержимое карточек: в C-10 и C-20 появились прямые ссылки. Фиксированный план всё ещё идёт через журнал. Цикл читает три карточки подряд и подтверждает ту же таблицу за три обращения. Сократите бюджет до трёх. На своём последнем чтении цикл получает C-30, тогда как фиксированный план успевает дойти только до C-20.</p>
 <p>В коде выбор инструмента можно проверить отдельно. Функции <code>next_in_loop</code> передаётся уже проверенная запись, после которой работу ещё нужно продолжить. Два почти одинаковых наблюдения дают разные запросы.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">next_in_loop</span>
 
 <span class="n">old_card</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"moved"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"C-10"</span><span class="p">}</span>
@@ -1618,10 +1622,15 @@
 </figure>
 <h2 id="_5">Запускаемый пример и два решения модели</h2>
 <p>Распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в его папке и работают без сети и ключей API. Достаточно Python 3.12. Без параметров программа сравнивает шесть снимков. Параметр <code>--case</code> показывает отдельные чтения, а <code>--json</code> сохраняет в выводе записи, подтверждённую цель, причину остановки и заблокированный запрос, если он был.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T5<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--json
-python3<span class="w"> </span>replay.py
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Два сохранённых диалога с моделью.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>replay.py
 </code></pre></div>
 <p>Первые три команды исполняют фиксированный план и цикл с правилом выбора на Python. Последняя проверяет другой опыт. Двум отдельным помощникам в Codex сообщили начальное имя, назначение инструментов, лимит чтений и критерий успеха. На каждый запрос помощник получал только одну запрошенную запись. Номер сценария, остальные карточки и ожидаемый исход в диалог не передавались. Сохранены инструкция, последовательность предложенных вызовов, показанные наблюдения и заключительные ответы. <a href="recorded.json">Запись двух диалогов</a> · <a href="replay.py">Код воспроизведения</a></p>
 <p>В T4 помощник сам выбрал три чтения каталога и после C-30 вернул имя и идентификатор таблицы. В T5 другой помощник дважды обратился к каталогу и дважды к истории, после чего указал на кольцо. Команда <code>replay.py</code> сверяет эти конкретные решения со снимками. Новая генерация может выбрать другой маршрут. За бюджет чтений и подтверждение конечной карточки в приложении по-прежнему отвечает код.</p>
@@ -1638,6 +1647,8 @@ python3<span class="w"> </span>replay.py
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_event.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>wrong-event.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--case<span class="w"> </span>T3<span class="w"> </span>--hops<span class="w"> </span><span class="m">2</span>
@@ -1670,6 +1681,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
 </table>
 <p>Один исполнитель запоминает только имя (<code>name</code>), другой — пару «имя, версия» (<code>name_version</code>). <strong>Кто из них разрешит третье чтение в каждом случае?</strong> Теперь сократите бюджет до двух. Какую причину остановки вы назовёте в T7 и T8, если следите за парой?</p>
 <p>Запустите <a href="versioned_catalog.py">versioned_catalog.py</a> в папке с <a href="experiment.zip">распакованным примером</a>. По умолчанию у каждого исполнителя три чтения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>versioned_catalog.py
 python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--case<span class="w"> </span>T7<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -1688,6 +1701,8 @@ python3<span class="w"> </span>versioned_catalog.py<span class="w"> </span>--cas
 <p>Сравним два правила. При отсутствии версии <code>latest</code> подставляет последний снимок, а <code>stop</code> останавливается на неполной ссылке. В начале прогона из метаданных уже известно, что последний снимок — v3. Эти метаданные уже входят в условия примера. Если для них нужен отдельный запрос, учитывайте его в бюджете.</p>
 <p>В T10 и T11 поле версии отсутствует. В T12 в той же карточке явно указана v2. <strong>Для каждого случая запишите, какую карточку вторым запросом откроет каждый исполнитель или почему он остановится.</strong> Что докажет ответ каталога, если в v3 найдётся действующая <code>orders_day</code>?</p>
 <p>Запустите <a href="missing_version.py">missing_version.py</a> из <a href="experiment.zip">архива примеров</a>. По умолчанию разрешены два чтения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>missing_version.py
 python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span>--json
 python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<span class="w"> </span>T10<span class="w"> </span><span class="se">\</span>
@@ -1763,6 +1778,8 @@ python3<span class="w"> </span>missing_version.py<span class="w"> </span>--case<
 </table>
 <p><strong>Какой снимок вы откроете третьим чтением, если журнал вернёт только M-42? А если вместе придут M-41 и M-43?</strong> Решите также, что вы сможете сообщить аналитику, если в ответе только M-41, но на всю задачу отведено два чтения.</p>
 <p>Запустите <a href="migration_version.py">migration_version.py</a> из <a href="experiment.zip">архива примеров</a>. Данные хранятся локально. По умолчанию у каждого варианта три чтения.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_version.py
 python3<span class="w"> </span>migration_version.py<span class="w"> </span>--case<span class="w"> </span>T13<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
@@ -1840,6 +1857,8 @@ python3<span class="w"> </span>migration_version.py<span class="w"> </span>--cas
 <p><strong>В каком случае вы откроете карточку назначения и чем обоснуете выбор?</strong> Запишите, достаточно ли номера 20 в каждом из трёх случаев. Затем решите, что можно подтвердить в T17, если на всю задачу отведено два чтения.</p>
 <p>Оба варианта проверяют исходную карточку, имя, версию и имя назначения. Затем <code>latest</code> выбирает событие с наибольшим <code>seq</code>, а <code>supersession</code> дополнительно проверяет, что оно явно отменяет более раннюю запись.</p>
 <p>Распакуйте <a href="experiment.zip">архив примеров</a> и запустите <a href="superseded_migration.py">superseded_migration.py</a> в его папке. Одно чтение журнала даёт оба события. Лимит — три чтения на вариант. Повторите третью команду с ключом <code>--reverse</code>. В <code>trace</code> сравните списки <code>events</code>. Изменится ли решение?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span><span class="w"> </span>--json
 python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T18<span class="w"> </span>--json
@@ -1907,6 +1926,8 @@ python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--
 </table>
 <p>Исполнитель <code>first</code> открывает карточку по первому подходящему событию. Исполнитель <code>complete</code> сначала дочитывает журнал. Если подходят две записи, он применяет правило отмены из предыдущего раздела. Оба сверяют идентификатор таблицы с выбранным событием.</p>
 <p>Распакуйте <a href="experiment.zip">архив главы</a> и запустите <a href="paged_migration.py">paged_migration.py</a> из его папки. Сравните третье обращение в двух трассировках T20. Затем разрешите четвёртое чтение.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T21<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
@@ -1945,11 +1966,13 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 </details>
 <p>Для карточек мы запоминаем пару «имя, версия». При поиске по одному имени в журнале запоминаем использованные курсоры.</p>
 <p>Изменим T21. Первая страница пуста и отсылает к <code>p2</code>. На странице <code>p2</code> есть M-41, но следующей страницей журнал снова называет <code>p2</code>. Стоит ли тратить четвёртое чтение на карточку C-20?</p>
-<p>Оба исполнителя проверяют курсор до выбора события, поэтому останавливаются после трёх чтений с причиной <code>cursor_cycle</code>. Если вместо повторного <code>p2</code> журнал вернёт <code>null</code>, оба прочитают C-20 и подтвердят <code>tbl_742</code>. Проверьте оба исхода командой <code>python3 test_migration_integrity.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Оба исполнителя проверяют курсор до выбора события, поэтому останавливаются после трёх чтений с причиной <code>cursor_cycle</code>. Если вместо повторного <code>p2</code> журнал вернёт <code>null</code>, оба прочитают C-20 и подтвердят <code>tbl_742</code>. Проверьте оба исхода командой <code>python3 test_migration_integrity.py</code>.</p>
 <h2 id="migration-integrity">Можно ли вернуться к M-41?</h2>
 <p>Уберём <code>table_id</code> из M-43 в T17 и T20. Поле <code>supersedes</code> всё ещё указывает на M-41, где есть и версия v2, и идентификатор <code>tbl_742</code>.</p>
 <p><strong>Можно ли подтвердить таблицу в v2?</strong> Предскажите число чтений для <code>supersession</code> в T17 и <code>complete</code> в T20. Дойдёт ли кто-нибудь из них до карточки назначения?</p>
 <p>Откройте <a href="migration.html">тренажёр</a> или распакуйте <a href="experiment.zip">архив</a> и выполните команды в его папке. Добавьте <code>--json</code>, чтобы увидеть каждое чтение.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>superseded_migration.py<span class="w"> </span>--case<span class="w"> </span>T17<span class="w"> </span>--event<span class="w"> </span>no-table-id
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T20<span class="w"> </span>--event<span class="w"> </span>no-table-id
 </code></pre></div>
@@ -1966,7 +1989,7 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>С параметром <code>--event other-source</code> та же неполная M-43 описывает переход из v0. Её исключаем на первом шаге. Для v1 остаётся M-41. Теперь <code>supersession</code> и <code>complete</code> подтверждают <code>tbl_742</code> в v2 по карточке C-20. Такой же результат даёт T21, где M-41 никто не отменял.</p>
 <p>Событие не может отменить само себя. Если в T21 M-41 ссылается на себя, проверка вернёт <code>invalid</code>. Если в T17 и T20 M-41 и M-43 отменяют друг друга, проверка вернёт <code>ambiguous</code>. По номеру <code>seq</code> видно, что M-41 появилось раньше M-43 и не могло его отменить. В обоих случаях проверка останавливается до чтения карточки назначения. В <a href="../report-workflow/#exports">главе 18</a> такой же цикл встретится в поправках к отчёту.</p>
 </details>
-<p>Без параметра <code>--event</code> вы получите исходные записи (<code>original</code>). Проверить все варианты можно командой <code>python3 test_migration_integrity.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Без параметра <code>--event</code> вы получите исходные записи (<code>original</code>). Проверить все варианты можно командой <code>python3 test_migration_integrity.py</code>.</p>
 <h2 id="loop-exercise">Упражнение. Можно ли обновить недельный отчёт?</h2>
 <p>В недельном отчёте стоит ссылка на <code>orders_week</code> в v1. На всю задачу отведено <strong>четыре чтения</strong>. Первые три уже сделаны.</p>
 <ol>
@@ -2003,6 +2026,8 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 </tbody>
 </table>
 <p>Для каждого случая назовите причину остановки. Где поможет пятое чтение? Какую карточку вы откроете и при каком условии замените ссылку? Сверьте свой маршрут с <code>complete</code>. Для подробной трассировки добавьте <code>--json</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T22<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
 python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<span class="w"> </span>T23<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span>
@@ -2079,6 +2104,8 @@ python3<span class="w"> </span>paged_migration.py<span class="w"> </span>--case<
 <p>В таблице выше <code>streak</code> равен 0, 0, 1, 2. Последние два перехода разные, но оба уже встречались. Если карточка действующая, исполнитель сразу возвращает имя и идентификатор.</p>
 <h3 id="progress-prefix">Четыре одинаковых ответа, два разных продолжения</h3>
 <p><a href="progress.html?case=T25&amp;budget=8&amp;patience=2">Откройте T25</a>, предскажите причину остановки и сравните маршруты. Смените только каталог на T9. Или запустите <a href="progress.py">пример</a> из распакованного <a href="experiment.zip">архива главы</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9
 </code></pre></div>
@@ -2112,6 +2139,8 @@ python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span cl
 </details>
 <h3 id="progress-threshold">Где поставить порог</h3>
 <p>Попробуйте увеличить <code>--patience</code> с двух до трёх. Сколько чтений удастся сохранить в T25? Успеет ли исполнитель подтвердить таблицу в T9? Затем верните порог два и уменьшите бюджет до четырёх.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T25<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--patience<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T9<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
@@ -2126,6 +2155,8 @@ python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span cl
 <p><strong>A → B → A → B → C → A → B</strong></p>
 <p>Все шесть исходных адресов различны. Седьмая карточка B в v3 действующая. При лимите семь вычислите счётчик после каждой стрелки. Дойдёт ли помощник до таблицы при пороге один? А при двух? Что изменится, если считать все знакомые переходы с начала работы?</p>
 <p><a href="progress.html?case=T26&amp;budget=7&amp;patience=2">Проверьте прогноз в браузере</a> или выполните обе команды.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">1</span>
 python3<span class="w"> </span>progress.py<span class="w"> </span>--case<span class="w"> </span>T26<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--patience<span class="w"> </span><span class="m">2</span>
 </code></pre></div>

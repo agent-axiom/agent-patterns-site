@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -443,6 +445,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Как запустить примеры из печатной книги">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как читать пометки у команд
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1249,6 +1268,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Как запустить примеры из печатной книги">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как читать пометки у команд
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1336,7 +1372,7 @@
 <p>Проверка полноты изменила ровно один ответ. Если бы для испытания мы взяли только A, B и D, оба правила прошли бы проверку. Именно поэтому стоит сохранить пару B и C вместе. По ней видно, какое поле ответа сервиса влияет на решение.</p>
 </details>
 <h3 id="replay-one-page">Повторите сравнение</h3>
-<p>Сохраните фрагмент в <code>copies.py</code> и выполните <code>python3 copies.py</code>. Подойдёт Python 3.12 без дополнительных библиотек. В каждой строке вывода сначала идёт буква случая, затем ответ по видимым записям и ответ с учётом полноты. Значение <code>unknown</code> означает, что одного чтения не хватило.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Сохраните фрагмент в <code>copies.py</code> и выполните <code>python3 copies.py</code>. Подойдёт Python 3.12 без дополнительных библиотек. В каждой строке вывода сначала идёт буква случая, затем ответ по видимым записям и ответ с учётом полноты. Значение <code>unknown</code> означает, что одного чтения не хватило.</p>
 <div class="highlight"><pre><span></span><code><span class="n">CASES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"A"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v7"</span><span class="p">,</span> <span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
     <span class="s2">"B"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
@@ -1440,7 +1476,14 @@
 <li>Найдите номер главы. Название ведёт к тексту, а ссылка <strong>ZIP</strong> рядом с ним скачивает код и данные. Распакуйте каждый архив в отдельную папку, чтобы файлы разных глав с одинаковыми именами не заменили друг друга.</li>
 <li>Откройте терминал в этой папке и выполните команду из книги. Если команда не под рукой, раскройте в оглавлении «Примеры и упражнения» под нужной частью и выберите разбор.</li>
 </ol>
+<h3 id="run-modes">Как читать пометки у команд</h3>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Программа читает сохранённые ответы или действия модели. Можно проверить результат, не оплачивая новый запрос.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Программа выполняет правила на учебных данных. Например, имитирует отказ сервиса или готовит текст запроса без отправки.</p>
+<p><span class="run-mode run-mode-model">Вызов модели</span> Программа запрашивает новый ответ. Для этого нужна настроенная модель. Перед запуском проверьте, куда уйдут данные и сколько стоит запрос.</p>
+<p>Смотрите на параметры команды. Например, в главе 8 <code>recalculation.py</code> читает готовые ответы, а с <code>--record</code> запрашивает новые. Для первого знакомства с каждой главой достаточно файлов из архива.</p>
 <p>Начните с <a href="patterns/baseline/">главы 1</a>. Скачайте <a href="patterns/baseline/experiment.zip">архив с примерами</a> и в папке с файлом <code>baseline.py</code> выполните команду для Python 3.12.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
 <p>В Windows с программой запуска <code>py</code> используйте <code>py -3.12 baseline.py</code>. В последней строке найдите <code>Пройдено 5/5</code>. Это значит, что все пять сохранённых ответов прошли проверку. Программа работает без сети и ключа API.</p>

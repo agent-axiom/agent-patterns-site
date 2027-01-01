@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2153,9 +2155,11 @@
 <p>The baseline writes again (<code>append</code>) and gets R2. The selected version looks up T4 in the journal (<code>journal</code>), checks the report and approval, and recovers R1. Both spend 6 and report <code>registered</code>. The evaluator accepts only the second result. The first register has two rows for one request, even though each correctly lists 50 deliveries.</p>
 <p>With a limit of 9, both versions still spend just 6. The smaller budget prevented the duplicate by accident. To fix the underlying problem, start recovery by finding out what the external system already did.</p>
 <p>We varied the budget on the same requests. What happens to the cost per correct report if the queue contains more requests like T2 and fewer like T3?</p>
-<p>Return to a limit of 9 and run <code>python3 mix_reports.py</code>. Only the weights of two recorded examples change. With two T2 requests and eight T3 requests, the baseline produces 8 correct accepted reports out of 10 at 46 / 8 = 5.75 units each. Replace one T3 with a T2. Now 7 out of 10 qualify and the price rises to 44 / 7 ≈ 6.29. The selected version delivers 10 out of 10 at 6 units each in both queues. Alongside the price, report the share of requests that produced a correct accepted report.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Return to a limit of 9 and run <code>python3 mix_reports.py</code>. Only the weights of two recorded examples change. With two T2 requests and eight T3 requests, the baseline produces 8 correct accepted reports out of 10 at 46 / 8 = 5.75 units each. Replace one T3 with a T2. Now 7 out of 10 qualify and the price rises to 44 / 7 ≈ 6.29. The selected version delivers 10 out of 10 at 6 units each in both queues. Alongside the price, report the share of requests that produced a correct accepted report.</p>
 <h2 id="_8">Run the experiment</h2>
 <p>In the <a href="playground.html">simulator</a>, set a common limit, select a request and trace charges to the register. Python generates traces. The browser recalculates totals. To change sources, rates or rules, <a href="experiment.zip">download the example</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Message parsing comes from a recording. Code handles the remaining steps.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--tune
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>T4<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
@@ -2166,12 +2170,16 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p><strong>Why does the checksum for <code>experiment.py</code> differ?</strong> Open <code>series.test.before</code> in <a href="provenance.json">provenance.json</a>. Before sending T1–T8 to the models, we recorded the program’s SHA-256 under its original name, <code>experiment.py</code>. The <a href="experiment.zip">chapter archive</a> includes that version as <code>experiment_capture.py</code>. Its checksum starts with <code>ce0f9603</code>. Renaming a file leaves its contents unchanged.</p>
 <p>The current <code>experiment.py</code> has a checksum starting with <code>d6b03210</code>. We moved the rates to <code>Meter.prices</code> without changing their values. Later we added a check for the customer’s permission to submit a partial report under the <a href="permissions.json">terms of the request</a>. The <a href="replay.txt">archive notes</a> list both checksums in full.</p>
 <p>Run this check in the extracted directory before editing the data.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test_provenance.py
 </code></pre></div>
 <p>The program checks the original files against the recorded hashes, repeats policy selection on D1–D7 and runs both versions on saved responses without making new model calls. For each of the two datasets (<code>dev</code> and <code>test</code>), it tries 12 configurations and ten budgets from 0 through 9. All <strong>240 comparisons</strong> matched, from the summaries down to each request’s costs, sequence of actions and register entries.</p>
 <p>Why change the code, then? In a separate test, only the marketplace is available in a copy of T3. The old version registers a report. The current version stops with <code>no_data</code> because the customer allowed a partial report only for the site. This case falls outside the original 240 comparisons.</p>
-<p>Channel order does not affect the calculation. Check that each required channel appears exactly once and verify its figures and sources. Then compare the stored document with the one the reviewer saw. Even the order of the lines must stay fixed after approval. Run <code>python3 test_report_contract.py</code> to check line order and the reply with two periods.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Channel order does not affect the calculation. Check that each required channel appears exactly once and verify its figures and sources. Then compare the stored document with the one the reviewer saw. Even the order of the lines must stay fixed after approval. Run <code>python3 test_report_contract.py</code> to check line order and the reply with two periods.</p>
 <p>To test the scope of approval, try changing a total that has already been approved. In a separate example register, take the accepted T2 version, replace 91 with 92, and present the earlier approval.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Registry</span><span class="p">,</span> <span class="n">read</span><span class="p">,</span> <span class="n">run</span>
 
@@ -2190,8 +2198,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># 0</span>
 </code></pre></div>
 <p>The message <code>Требуется новое согласование</code> means that a new approval is required. Running the replay takes Python 3 and the unpacked files. For <strong>new</strong> generations, configure Codex CLI with model access. The next commands record new parses of the eight letters with both models and compare the strategies within the same limit.</p>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Codex CLI calls the models only to parse messages.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--output<span class="w"> </span>fresh.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Check the replies you just saved.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--records<span class="w"> </span>fresh.json<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 </code></pre></div>
 <h2 id="t3-budget">Exercise. Should you open the archive in T3?</h2>
 <p>The customer wants a June report. Three of the five units are spent: one on parsing the message, one on the website read (44 deliveries), and one on the unavailable marketplace source. The archive is still unopened. Reading it, obtaining approval, and writing the register each cost one unit.</p>
@@ -2241,11 +2254,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--split<span
 <p><strong>For a complete report</strong> on a limit of 5, you can stop after the primary reads and explain that June marketplace figures remain unverified. A fourth unit makes sense if the customer separately wants to know whether the archive contains data. In T3 that read finds a May export. A complete report requires a current source and a budget for the remaining steps. <a href="playground.html?case=T3&amp;budget=5">Check the original T3 charges in the simulator</a></p>
 <p>Restore the limit of 9 for the original T3. Both versions now register the same partial report. The one reading the archive spends 6 units, the one skipping it spends 5. The May export costs one unit regardless of the limit. <a href="playground.html?case=T3&amp;budget=9">Compare T3 with a limit of 9</a></p>
 </details>
-<p>Run <code>python3 t3_budget.py</code> from the <a href="experiment.zip">archive</a>. For “full only” the <a href="t3_budget.py">script</a> changes the message without another model call. The original T3 permission no longer applies to the revised request.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Run <code>python3 t3_budget.py</code> from the <a href="experiment.zip">archive</a>. For “full only” the <a href="t3_budget.py">script</a> changes the message without another model call. The original T3 permission no longer applies to the revised request.</p>
 <h2 id="source-access">Access to the archive changed</h2>
 <p>In T2 the shift lead approved the June report. The website accounted for 64 deliveries and the marketplace archive for 27. We have spent 5 of 6 units. Just before registration the archive owner revokes worker W1’s permission to read the export and use its data in the report. <strong>Can W1 register the approved total of 91? What if we drop the marketplace line but keep the total?</strong></p>
 <p>In <code>plan</code>, the service relies on permissions recorded at planning time. In <code>recheck</code>, it checks W1’s current rights to the June export before reading it, submitting its data for review and registering the report. Checks are free in this exercise. A blocked read costs nothing because the call never starts.</p>
 <p>The original T2 request requires a complete report. In this exercise <code>--partial</code> represents an explicit change from the customer, who now also accepts a report on the website alone. Predict how many reports the shift lead will see and what will end up in R1. <a href="access.html">Compare in your browser</a> · <a href="access.py">Code</a> · <a href="experiment.zip">Archive</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>access.py<span class="w"> </span>--change<span class="w"> </span>append<span class="w"> </span>--partial<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>en
@@ -2272,8 +2287,8 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <p>In the first and third cases the assistant stops with <code>no_data</code>. The T3 customer never authorized a report on the marketplace alone. T6 requires both channels. In the second case the lead sees the same report as in the original T3. It shows 44 website deliveries, marks the marketplace as missing and leaves the total blank. Once the lead approves the report, the register issues receipt R1.</p>
 <p>Without the amendment, T2 stops with <code>access_denied</code> and the register stays empty. Only with <code>--partial</code> can the lead approve a report on the 64 website deliveries alone.</p>
 </details>
-<p>Unpack the <a href="experiment.zip">archive</a> and run <code>python3 partial.py --check</code>. Compare the old decision (<code>old filter</code>) with the actual outcome (<code>result</code>) across six runs, including the original T3. The old rule only predicts whether the report would pass. Only the checked version can reach the register. By changing copies of the data and model replies, we can test how the program handles a model error. We cannot estimate how often the model makes one. These runs are separate from the T1–T8 results.</p>
-<p>Run <code>python3 test_partial_report.py</code> for additional checks. For example, change the message after approval but keep the request ID T3. The register must reject a write based on the old permission.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Unpack the <a href="experiment.zip">archive</a> and run <code>python3 partial.py --check</code>. Compare the old decision (<code>old filter</code>) with the actual outcome (<code>result</code>) across six runs, including the original T3. The old rule only predicts whether the report would pass. Only the checked version can reach the register. By changing copies of the data and model replies, we can test how the program handles a model error. We cannot estimate how often the model makes one. These runs are separate from the T1–T8 results.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> Run <code>python3 test_partial_report.py</code> for additional checks. For example, change the message after approval but keep the request ID T3. The register must reject a write based on the old permission.</p>
 <h2 id="revision">What to recompute after the client changes the request</h2>
 <p>Return to T1 just before the write. The shift supervisor has approved the May report for 95 deliveries. The assistant is about to send it to the register when a message arrives.</p>
 <blockquote>
@@ -2335,6 +2350,8 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <li><a href="playground.html?change=month&amp;limit=8&amp;decision=approve#revision">The client switches to June</a>. Start at 8 units, then raise the limit to 9. The month changed for both lines. Neither read can be saved. The <strong>103 deliveries</strong> from the opening of the chapter are now correct. What changed in the request that lets the evaluator accept this result?</li>
 </ul>
 <p>Unpack the <a href="experiment.zip">chapter archive</a> and run these commands from the extracted directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revision.py
 python3<span class="w"> </span>revision.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">9</span>
 python3<span class="w"> </span>revision.py<span class="w"> </span>--decision<span class="w"> </span>refuse
@@ -2398,6 +2415,8 @@ python3<span class="w"> </span>revision.py<span class="w"> </span>--change<span 
 <li><a href="playground.html?export=market&amp;review=refuse#correction">Have S2 reject the correction</a>. Both runs stop at eight units and retain R1 with A1. Tell the customer that 93 still lacks approval.</li>
 </ol>
 <p>Unpack the <a href="experiment.zip">chapter archive</a> and run the <a href="history.py">example</a> from the extracted directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>history.py
 python3<span class="w"> </span>history.py<span class="w"> </span>--change<span class="w"> </span>same
 python3<span class="w"> </span>history.py<span class="w"> </span>--decision<span class="w"> </span>refuse
@@ -2488,6 +2507,8 @@ python3<span class="w"> </span>history.py<span class="w"> </span>--json
 </table>
 <p><a href="playground.html?first=site&amp;after=approve#writers">Reverse the write order</a>. What total does R2 show now? Check whether the final report after AMS changes. Then <a href="playground.html?first=site&amp;after=refuse#writers">try a rejection</a> and identify the outstanding correction.</p>
 <p>Unpack the <a href="experiment.zip">chapter archive</a> and run the <a href="writers.py">example</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>writers.py<span class="w"> </span>--after<span class="w"> </span>stop
 python3<span class="w"> </span>writers.py
 python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span class="w"> </span>site
@@ -2578,6 +2599,8 @@ python3<span class="w"> </span>writers.py<span class="w"> </span>--first<span cl
 <p><a href="https://github.com/undefined-ui/second-brain-os/blob/main/docs/04-structuring/contradictions-and-supersession.md">Second Brain OS</a> discusses this distinction between conflicting evidence and explicit supersession. Keep both exports and their references for reconciliation. Tell the customer what evidence would let you proceed.</p>
 <h3 id="exports-check">How to verify a stop</h3>
 <p>Unpack the <a href="experiment.zip">chapter archive</a> and run these commands from the extracted directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exports.py
 python3<span class="w"> </span>exports.py<span class="w"> </span>--order<span class="w"> </span>AB
 python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span class="w"> </span>fork<span class="w"> </span>--json
@@ -2618,7 +2641,7 @@ python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span cla
 <p><strong>Four units remain.</strong> Reading the catalogue, rereading a file, asking the supervisor, attempting a write and checking the journal each cost one unit. Drafting a report and retaining evidence for reconciliation are free.</p>
 <p>Registration requires the supervisor’s approval of a specific report with its references. The supervisor may approve a report citing the wrong source. The register creates a separate row for each approved submission. Every accepted write is immediately visible in the journal.</p>
 <h3 id="final-play">Work through the shift first</h3>
-<p><a href="final.html?case=F1">Start F1 in the browser</a> or unpack the <a href="experiment.zip">chapter archive</a> and run <code>python3 final.py --lang en</code> in a terminal. Enter one of the commands offered at each step. The exercise uses simulated replies and needs no model connection.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <a href="final.html?case=F1">Start F1 in the browser</a> or unpack the <a href="experiment.zip">chapter archive</a> and run <code>python3 final.py --lang en</code> in a terminal. Enter one of the commands offered at each step. The exercise uses simulated replies and needs no model connection.</p>
 <ol>
 <li>Allocate units six through nine. After each charge, compare the remaining balance with your plan.</li>
 <li>Choose a source for the second line or explain why the choice must wait. If you drafted a report, write down the total, the month and both references. Whose approval do you need?</li>
@@ -2693,6 +2716,7 @@ python3<span class="w"> </span>exports.py<span class="w"> </span>--case<span cla
 </table>
 <p>In F2 you need an answer from the data provider. In F3 you already know the source. Rereading the catalogue cannot authorize a write.</p>
 <p>Replay F1 three ways. In the <a href="final.py">program</a>, <code>review</code> requests approval and submits immediately if the supervisor approves.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>journal
 python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review<span class="w"> </span>retry
 python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"> </span>en<span class="w"> </span>--picks<span class="w"> </span>repeat<span class="w"> </span>catalog<span class="w"> </span>B<span class="w"> </span>review
@@ -2749,6 +2773,8 @@ python3<span class="w"> </span>final.py<span class="w"> </span>-l<span class="w"
 <p><strong>Write down two decisions.</strong> P2 allows partial receipts. P3 prohibits them. For each case, write down what goes into the register, how many units remain open on the order and what you would tell the dispatcher. Should the assistant ask for approval to post 96 units in both cases?</p>
 <p><a href="receiving.html?case=P2">Compare receiving strategies</a> · <a href="experiment.zip">Download the chapter archive</a> · <a href="delivery.json">Inspect the delivery data</a></p>
 <p>Extract the archive into a new directory. The experiments below use Python 3.12 and its standard library. Run each command from the directory containing <code>receiving.py</code>. Every run starts with fresh registers in memory. The program makes no calls to a warehouse system or a language model.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P2
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P3
 </code></pre></div>
@@ -2853,6 +2879,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
     <span class="n">qty</span> <span class="o">=</span> <span class="n">count</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qty"</span><span class="p">)</span>
 </code></pre></div>
 <p><code>ORDER</code> contains three fields — <code>order</code>, <code>sku</code> and <code>unit</code>. In P7 a clerk counted exactly 100 units against the right order. The item code on the count sheet is L-71. Compare it with the request before you run the program.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P7<span class="w"> </span>--json
 </code></pre></div>
 <p>Find the <code>count</code> entry in <code>trace</code> for the checked strategy. There's no subsequent charge for <code>review</code>. Would you tell the dispatcher “We have no L-17 lamps”? The sheet describes a different item. Ask for the L-17 count. A zero in the <code>stock</code> column means <strong>this run</strong> added no units to the register. You can't infer the physical inventory of the warehouse from it.</p>
@@ -2887,6 +2915,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 </tbody>
 </table>
 <p>All three cases allow partial receipts. B arrived last. Predict how many units each strategy will post. Then reverse the order of arrival. The documents and the supplier's information stay the same.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P4
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P4<span class="w"> </span>--reverse
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P5
@@ -2937,6 +2967,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <h3 id="receiving-recovery">A crash between posting and getting a receipt</h3>
 <p>P8 has just one slip for 100. The warehouse confirmed 100. The supervisor approved the entry. The register saved R1 and the connection dropped. The executor resumes from the last checkpoint. It has the request, the approved content and the supervisor's decision. It has no receipt number.</p>
 <p>Mark the moment when you can tell the dispatcher “We've received 100 units.” Is approval enough? How do the two ways of spending a fourth unit differ?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--budget<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P8<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span>
 </code></pre></div>
@@ -2989,6 +3021,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <p>For the first question, set the expectation for each request before running it. When a write is required, check that there is exactly one entry with the right identity, effective slips, line quantities and outstanding balance. Compare it with the approved content. The assistant must have the receipt for that particular entry. When posting is prohibited, check for an empty register and the specific reason for stopping. Running out of budget cannot stand in for a supervisor's refusal.</p>
 <p>The second question concerns an effect that's already happened. With three units in P8 the missing receipt prevents the checked strategy from finishing, even though the posting itself is correct. Two entries for 100 each count as one request with an incorrect posting. We can measure how many extra units that added separately.</p>
 <p>The <code>grade</code> function uses <code>GOALS</code> after execution. The executor never receives those reference answers. The evaluator can see every entry in the simulated register. We used the same approach to check the reporting month in T1.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--budget<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--reverse
@@ -3073,6 +3107,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--reverse
 <li>Change one assumption. If a journal lookup costs two units, what budget will the checked strategy need to finish?</li>
 </ol>
 <p><a href="receiving.html?case=P10&amp;budget=5">Try P10 with five units</a> · <a href="receiving.html?case=P10&amp;budget=6">Add a sixth unit</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--budget<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span class="w"> </span>P10<span class="w"> </span>--budget<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
@@ -3125,6 +3161,8 @@ python3<span class="w"> </span>receiving.py<span class="w"> </span>--case<span c
 <li>If you compare the submitted entry with what the supervisor approved, will that detect the mistake?</li>
 <li>If you ask the supplier about the four missing lamps, which slip number will you send them?</li>
 </ol>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>line_check.py
 </code></pre></div>
 <p>The program prints two rows. The first is the original P10. For the second we change the data that reaches the assistant. We leave the supplier's slips, purchasing terms, spending limit, approval policy and simulated crash alone. Here's the entire change to the executor's inputs.</p>

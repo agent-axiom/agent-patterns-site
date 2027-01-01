@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -443,6 +445,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="How to run the examples from the print edition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the command labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1249,6 +1268,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How to run the examples from the print edition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the command labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1336,7 +1372,7 @@
 <p>Checking completeness changed exactly one answer. Had we tested only A, B, and D, both rules would have passed. That's why it pays to keep B and C together. The pair isolates the field in the service response that changes the decision.</p>
 </details>
 <h3 id="replay-one-page">Run the Comparison</h3>
-<p>Save this snippet as <code>copies.py</code> and run <code>python3 copies.py</code>. Python 3.12 and its standard library are sufficient. Each output line gives the case letter, the answer based on visible entries alone, and the answer that accounts for completeness. The value <code>unknown</code> means that one read wasn't enough.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Save this snippet as <code>copies.py</code> and run <code>python3 copies.py</code>. Python 3.12 and its standard library are sufficient. Each output line gives the case letter, the answer based on visible entries alone, and the answer that accounts for completeness. The value <code>unknown</code> means that one read wasn't enough.</p>
 <div class="highlight"><pre><span></span><code><span class="n">CASES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"A"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v7"</span><span class="p">,</span> <span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
     <span class="s2">"B"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"v6"</span><span class="p">],</span> <span class="kc">True</span><span class="p">),</span>
@@ -1440,7 +1476,14 @@
 <li>Find the chapter number. The title opens the chapter. The <strong>ZIP</strong> link next to it downloads the code and data. Extract each archive into its own folder so files with the same name from different chapters stay separate.</li>
 <li>Open a terminal in that folder and run the command in the book. To look up a command, expand “Examples and exercises” at the end of the relevant part in the table of contents and select the example.</li>
 </ol>
+<h3 id="run-modes">How to read the command labels</h3>
+<p><span class="run-mode run-mode-replay">Replay</span> The program reads saved model replies or actions. You can check the outcome without paying for another request.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> The program runs rules on sample data. It may simulate a service failure or prepare a prompt without sending it.</p>
+<p><span class="run-mode run-mode-model">Model call</span> The program requests a fresh response. Configure the model first. Check where the data will go and what the call will cost.</p>
+<p>Check the arguments as well as the filename. In chapter 8, for example, <code>recalculation.py</code> reads saved replies. Add <code>--record</code> to request new ones. You can start every chapter with just the files in its archive.</p>
 <p>For a quick check, download the <a href="patterns/baseline/experiment.zip">Chapter 1 archive</a>. In the folder containing <code>baseline.py</code>, run this command with Python 3.12.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
 <p>On Windows with the <code>py</code> launcher, use <code>py -3.12 baseline.py</code>. Look for <code>Пройдено 5/5</code> (“5/5 passed”) on the last line. All five saved responses passed the check. The script runs offline without an API key.</p>

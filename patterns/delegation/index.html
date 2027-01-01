@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1529,6 +1531,8 @@
     <span class="k">return</span> <span class="n">assemble</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span>
 </code></pre></div>
 <p>Extract the chapter archive and run this one command in its directory. The script loads the three R2 logs from <code>data.json</code> and runs <code>asyncio.run(collect(journals, handoff="linked"))</code>. This rule tells every worker to include corrections to other logs' entries. <a href="experiment.zip">Download the example</a> · <a href="collect_r2.py">Open collect_r2.py</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>collect_r2.py
 </code></pre></div>
 <p>The command prints the digest line for API-41. The fixture retains the original Russian text, which says that order exports are available only to the pilot group.</p>
@@ -1618,12 +1622,16 @@
 </figure>
 <h2 id="_4">Run from the archive and replay one model run</h2>
 <p>Extract the <a href="experiment.zip">Python example</a> and run the commands in that directory. You'll need Python 3.12. These commands require no network access or API keys.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span><span class="nb">local</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked<span class="w"> </span>--json
 </code></pre></div>
 <p>The detailed output shows the entries each worker read, the IDs in their message, and the evidence for the final digest lines. The browser and these commands use two predefined selection rules. The first rule loses OPS-19 on every run.</p>
 <p>What if we simply ask a worker to select material for the overall digest? For R2 we opened three separate Codex contexts. Each got an instruction and the text of one log, including entry IDs. It saw no other logs, answers, or reference. Workers selected identifiers. The program uses the selections to pass the complete original entries to the assembler, so paraphrasing couldn't change the result. <a href="recorded.json">Instruction, inputs, and recorded responses</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Three saved worker replies.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>replay.py
 </code></pre></div>
 <p>In this run, the operations worker selected <strong>both</strong> OPS-18 and OPS-19. The assembler restored the pilot restriction, and all three digest lines passed. The command repeats assembly using the recorded responses. One such run shows a worker can forward a correction under a general instruction. It doesn't measure how often that will happen on new releases. <a href="replay.py">Replay code</a></p>
@@ -1641,6 +1649,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>slower_web.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span><span class="se">\</span>
@@ -1652,6 +1662,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
 <p>The editor is considering publishing the digest after 120 ms. The first snapshot uses that cutoff. The second waits for all three logs. A response right at the cutoff counts. Late arrivals can't change a message that has already gone out.</p>
 <p><strong>What can you tell stores at 120 ms?</strong> Write a short preview. Then predict how many logs the assembler will have and how many of the three lines will pass if you move the cutoff to 200 ms. Will that require another read?</p>
 <p>Run <a href="late_correction.py">late_correction.py</a> from the <a href="experiment.zip">example archive</a>. The program simulates the schedule using predefined delays and makes no network requests. The digest lines use the original Russian text.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py
 python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutoff-ms<span class="w"> </span><span class="m">200</span><span class="w"> </span>--json
 </code></pre></div>
@@ -1688,8 +1700,8 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 <p>At 200 ms OPS-18 adds the seven-day retention period. OPS-19 supplies the corrected wording. “Order exports are available only to stores in the pilot group [API-41, OPS-19].” In the second command the snapshots match because the operations log arrives exactly at the cutoff. Waiting for the last log adds <strong>80 ms</strong> in this simulation. Both policies started the same three reads.</p>
 </details>
 <p>Under the “own corrections only” rule, the editor received all three messages. The operations extract included OPS-18 but lost OPS-19 in the handoff. Here even OPS-18 is absent at 120 ms because the log hasn't arrived. Before changing the worker's instructions, check which sources the assembler had at publication time.</p>
-<p><strong>What if the correction arrives before the original entry?</strong> Keep the cutoff at 200 ms and delay the API log until 240 ms. Which lines can you publish at the cutoff? Check your prediction with <code>python3 late_correction.py --api-ms 240 --cutoff-ms 200</code>.</p>
-<p>At 200 ms, WEB-12 and OPS-18 are ready. The line <code>pending: OPS-19 -&gt; API-41</code> means the assembler has set the correction aside until the original arrives. At 240 ms it rebuilds the digest with both references. The number of correct lines rises from two to three without another read. If all logs arrive and API-41 is still missing, assembly stops. Run <code>python3 test_delegation_edges.py</code> to check this case and the recorded inputs.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <strong>What if the correction arrives before the original entry?</strong> Keep the cutoff at 200 ms and delay the API log until 240 ms. Which lines can you publish at the cutoff? Check your prediction with <code>python3 late_correction.py --api-ms 240 --cutoff-ms 200</code>.</p>
+<p><span class="run-mode run-mode-replay">Replay</span> At 200 ms, WEB-12 and OPS-18 are ready. The line <code>pending: OPS-19 -&gt; API-41</code> means the assembler has set the correction aside until the original arrives. At 240 ms it rebuilds the digest with both references. The number of correct lines rises from two to three without another read. If all logs arrive and API-41 is still missing, assembly stops. Run <code>python3 test_delegation_edges.py</code> to check this case and the recorded inputs.</p>
 <p>For a final digest, I'd match the required logs against the ones received and apply corrections across the whole digest. An empty log and a missing response are different outcomes. If the deadline passes with a log still pending, you can show a draft that spells out the gaps. Once the log arrives, rebuild and replace the draft. If the earlier text has gone out, send a correction to the same readers.</p>
 <h2 id="correction-priority">Two corrections to the same change</h2>
 <p>A store manager in the North region calls support the morning after a release. Yesterday the digest said that pilot stores could export orders. Today the same line says “all stores in the North region.” His store isn't in the pilot. Who cleared it to start exporting?</p>
@@ -1752,6 +1764,8 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 </tbody>
 </table>
 <p><a href="priority.html?case=D1&amp;order=web-ops-api">Open D1 in the browser</a>, predict what <code>rank</code> will do and compare the decisions. Swap WEB and OPS. Alternatively, extract the <a href="experiment.zip">chapter archive</a> and run these commands in the directory you unpacked.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>web-ops-api
 python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>ops-web-api
 </code></pre></div>
@@ -1818,6 +1832,8 @@ python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span cl
 </tbody>
 </table>
 <p>D2 represents a different release where the web team owns the access list. D6 reproduces a loss during delegation. The operations worker read OPS-19 but left it out of the handoff. The full logs for D6 still restrict exports to pilot stores.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D4
 python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D6<span class="w"> </span>--order<span class="w"> </span>ops-api-web<span class="w"> </span>--json
 python3<span class="w"> </span>priority.py
@@ -1926,6 +1942,8 @@ python3<span class="w"> </span>priority.py
 </table>
 <p><strong>Under each policy, who opened a page or notice with the correction?</strong> List the readers. Separately count how many notices were sent, delivered, and opened. Write a correction that B can understand without following a link.</p>
 <p>Run <a href="digest_correction.py">digest_correction.py</a> from the <a href="experiment.zip">example archive</a>. The program simulates the activity of fictional readers. It sends no messages. Both policies use the same three log reads as before.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>digest_correction.py
 python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--policy<span class="w"> </span>explicit<span class="w"> </span>--json
 </code></pre></div>
@@ -1945,6 +1963,8 @@ python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--pol
 <p>Compare two policies. The <code>all</code> policy resends the notice to every original recipient. The <code>failed_only</code> policy retries only confirmed delivery failures. In this example, the channel delivers each successful send as a separate message.</p>
 <p><strong>Who gets a second copy if every retry now succeeds?</strong> For each policy, list the retry recipients and count the additional attempts and duplicate copies. What would you do if the channel had given no response for C instead of reporting a failure?</p>
 <p>Run <a href="retry_delivery.py">retry_delivery.py</a> from the <a href="experiment.zip">example archive</a>. The program simulates retries locally. It sends no messages and makes no additional log requests. In the second command, delivery to C fails again.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_delivery.py
 python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-fails<span class="w"> </span>--json
 </code></pre></div>
@@ -1987,6 +2007,8 @@ python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-
 <p>The <code>immediate</code> policy resends the notice to C at once. The <code>reconcile</code> policy first asks the channel for the status of the original attempt. If delivery is confirmed, we're done. If the channel confirms that the attempt ended without delivery, retry. If the outcome is still unknown, defer the decision until the next status check.</p>
 <p>In this experiment every retry succeeds. The channel delivers identical messages separately. <strong>How many copies will C get if the first notice arrived and only the receipt was lost?</strong> Try a lookup that returns “delivered” and one that returns “unknown.” What changes if the response is still “unknown” but the first attempt actually failed?</p>
 <p>Run <a href="delivery_status.py">delivery_status.py</a> from the <a href="experiment.zip">example archive</a>. Both sending and status checks are simulated locally.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_status.py
 python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<span class="w"> </span>U4<span class="w"> </span>--json
 </code></pre></div>
@@ -2039,6 +2061,8 @@ python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<
 <p>In K1 the channel accepted the notice at minute zero, but the receipt was lost. In K2 the channel never accepted the notice. The editor can't tell which happened. Five minutes later the editor makes a second attempt, <code>C-2</code>. The recipient and text stay the same. The <code>same_key</code> policy reuses the saved key, while <code>new_key</code> generates a fresh one.</p>
 <p><strong>How many copies will C receive in each case?</strong> Predict when the two attempts will share a delivery ID. Move the retry from minute five to minute ten. Which predictions change?</p>
 <p>Run <a href="same_key.py">same_key.py</a> from the <a href="experiment.zip">example archive</a>. The program uses a virtual clock. It makes no network requests and needs no additional reads of the release logs.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>same_key.py
 python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span class="w"> </span>K1<span class="w"> </span>--minutes<span class="w"> </span><span class="m">10</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2112,12 +2136,15 @@ python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span cl
 <p>The wording hasn't changed. Assume zero transmission delay in this example. For any message the channel accepted, the send and acceptance times coincide. The key remains valid for ten minutes after acceptance. It keeps attempt history separately, so you can still look up a status after a key expires.</p>
 <p><strong>Write a plan for each store.</strong> Who gets an immediate retry? Whose status will you check? Decide what you'll do if the channel confirms delivery, reports a definitive failure, or still says “unknown.” Specify the key for each retry. If you defer a decision, assign someone to check again and set a time.</p>
 <p>Run <a href="delivery_exercise.py">delivery_exercise.py</a> in the directory where you extracted the <a href="experiment.zip">example archive</a>. The program uses a virtual clock and sends no messages.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--brief
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span>--action<span class="w"> </span>check
 </code></pre></div>
 <p>Run the second command for C, D, and E. Every run starts from the same inputs. Predict how many copies and confirmed deliveries your plan will leave. Mark any count the editor cannot verify.</p>
 <details>
 <summary>Check the plan and find potential duplicates</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span>--json
@@ -2128,6 +2155,7 @@ python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--sto
 <p>For <strong>D</strong>, exactly ten minutes have passed. Any key record from that first attempt has expired. I'd leave a note for the editor on duty. “D, R2 correction from v1 to v2. First attempt's outcome unknown. Retry deferred. Check the original attempt again at minute 15.” For <strong>E</strong> the channel confirmed delivery even though the key had expired. No retry needed.</p>
 <p>That gives us <strong>three lookups, two retries, and four confirmed deliveries</strong>. Only the simulation data reveal that all five stores have one copy each. The editor still can't count D as either a confirmed delivery or a failure.</p>
 <p>Change one decision at a time to see when a duplicate appears.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check+new_key
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>D<span class="w"> </span><span class="se">\</span>

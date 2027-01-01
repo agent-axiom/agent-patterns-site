@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1501,6 +1503,8 @@
 <p>Такой формат имеет цену. Читатель справедливо примет «тридцать суток» как ответ на Q1, а программа ожидает строку <code>"30"</code>. Мы выбрали этот договор для машинного интерфейса и указали его в инструкции. Для помощника, который пишет человеку свободным текстом, пришлось бы отдельно оценивать смысл и уместность формулировки. <a href="questions.json">Точные вопросы</a> · <a href="expected.json">Условия зачёта</a></p>
 <h2 id="_3">Запустите опыт</h2>
 <p><a href="experiment.zip">Скачайте архив с примером</a>, распакуйте его и откройте терминал в полученной папке. Для первого прогона достаточно Python 3.12 и его стандартной библиотеки.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
 <p>Команда сверяет пять сохранённых ответов с эталонами. <strong>Новых вызовов модели нет.</strong> Для исходного прогона 4 декабря 2026 года в Codex мы дали модели пять отдельных заданий. В каждом был один вопрос и одна и та же памятка. Каждый раз начинали с чистого контекста и сохраняли первый ответ. Модель не видела эталонов и результатов проверки. Версия модели и настройки генерации в записи не указаны. <a href="recorded.json">Сохранённые ответы</a> · <a href="baseline.py">Код примера</a></p>
@@ -1529,11 +1533,18 @@
 <p>Почему полезно смотреть на первые две строки? Помощник, который отвечает «сведений недостаточно» на любой вопрос, тоже пройдёт Q4 и Q5. Если в проверке оставить только такие обращения, он получит безупречный счёт, хотя не сможет даже назвать срок тарифа. На этих пяти случаях польза прямого вызова состоит в сочетании двух способностей — ответить там, где основание есть, и вовремя остановиться там, где его нет.</p>
 <h2 id="_4">Получите новый ответ</h2>
 <p>Посмотрите, какой текст получит модель для Q5. Команда <code>--prompt</code> только печатает его.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Только печать запроса для Q5.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--prompt<span class="w"> </span>Q5
 </code></pre></div>
 <p>Текст можно целиком вставить в новый чат и проверить, даст ли модель обещание о восстановлении. Для повторения всех пяти генераций в примере есть режим локального Ollama. Если сервис запущен и модель уже установлена, подставьте её имя из первой колонки вывода <code>ollama list</code> вместо <code>MODEL_NAME</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Показать установленные модели без генерации ответа.</div>
+
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
-python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Ollama ответит на пять вопросов.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
 </code></pre></div>
 <p>С ключом <code>--model</code> программа отправит в Ollama <strong>пять запросов, по одному на вопрос</strong>. В теле каждого POST меняется только вопрос в тексте промпта. Параметр <code>--output</code> сохраняет отчёт в <code>my-run.json</code>. Если такое имя уже занято, программа остановится с кодом <code>2</code> до обращения к модели.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
@@ -1553,6 +1564,8 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
 <span class="n">answers</span><span class="p">[</span><span class="s2">"Q5"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"known"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"да"</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">]})</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>make_candidate.py
 python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<span class="w"> </span>candidate.json
 </code></pre></div>
@@ -1626,6 +1639,8 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<sp
 <p><strong>Предскажите два счёта.</strong> Сколько раз верно выбрано действие «ответить или остановиться» и дано точное значение? Сколько из этих ответов можно отправить вместе с указанными ссылками? Отдельно проверьте B2. Почему для разницы двух сроков там оставили всего один абзац?</p>
 <p><a href="playground.html">Проверить и исправить ссылки в браузере</a> · <a href="experiment.zip">Скачать архив главы</a></p>
 <p>Из распакованного архива выполните две команды. Первая проверяет таблицу, вторая заменяет все шесть ответов отказом за недостатком сведений. Исходные файлы останутся прежними. Понадобится Python 3.12. Модель запускать не нужно.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span class="w"> </span>ru<span class="w"> </span>--abstain
 </code></pre></div>
@@ -1702,6 +1717,8 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span cl
 <p>Начните с одного обращения, на которое два инженера поддержки ответили по-разному. Удалите имена клиентов и внутренние идентификаторы. Сохраните обстоятельство, из-за которого ответы разошлись. В нашем случае это слово «тестовое». Если при обезличивании оставить просто «пространство», спор уже нельзя будет разрешить по памятке.</p>
 <h3 id="1_1">Шаг 1. Зафиксируйте, что знал помощник</h3>
 <p>Сделайте рабочую копию примера. Команда создаст новый каталог <code>my-cases</code> рядом с местом запуска. Если он уже существует, укажите другое имя. Программа откажется перезаписывать вашу разметку.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--init<span class="w"> </span>my-cases<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
 </code></pre></div>
@@ -1776,6 +1793,8 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="p">}</span>
 </code></pre></div>
 <p>Какие абзацы указаны в D1 и D2, если не учитывать порядок? Какую ссылку нужно заменить при переходе с Базового на Про? Сколько ответов из восьми засчитает каждая проверка? Теперь прогоните свою версию. Вторая команда создаёт файл <code>result.json</code> в текущей папке. Откройте его в UTF-8 и найдите поле <code>results.D2.expected.why</code>. Если вы взяли эталон из разбора, в нём сохранится выражение <code>30 − 2 = 28</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
@@ -1791,7 +1810,7 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <p>У нас тестовое пространство на Про. В понедельник делали резервную копию. Можно ли в среду восстановить из неё файл со сметой?</p>
 </blockquote>
 <p>Один инженер предлагает добавить в эталон <code>"2"</code> и сослаться на абзац 3. Другой предлагает ответить «нет», потому что двое суток уже прошли. Составьте две строки для своего набора. Пусть одна проверяет правило хранения, а вторая сохраняет исходную просьбу клиента. Решите, какие сведения нужно получить для каждой строки и что случится со счётом, если помощник дважды ответит «2».</p>
-<p>Запишите вопросы и эталоны под новыми идентификаторами E1 и E2. Для обоих ответов возьмите <code>{"status":"known","value":"2","evidence":["3"]}</code>. Начните с восьми исправленных строк. Выполните <code>python3 casebook.py --folder my-cases</code> и лишь затем откройте разбор.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Запишите вопросы и эталоны под новыми идентификаторами E1 и E2. Для обоих ответов возьмите <code>{"status":"known","value":"2","evidence":["3"]}</code>. Начните с восьми исправленных строк. Выполните <code>python3 casebook.py --folder my-cases</code> и лишь затем откройте разбор.</p>
 <details>
 <summary>Проверить решение и выбрать следующий шаг</summary>
 <p>Для E1 подойдёт «Сколько суток хранится копия тестового пространства на Про?». Принимаем <code>"2"</code> по абзацу 3. Для E2 оставляем просьбу о смете. Понедельник и среда не задают точный интервал в часах. Даже если выяснить время до минуты, памятка не скажет, входила ли смета в копию. Эталон — <code>insufficient</code>, <code>null</code> и пустой список ссылок. В <code>why</code> укажите недостающие сведения.</p>

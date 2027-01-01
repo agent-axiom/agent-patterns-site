@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1855,7 +1857,7 @@
 <p>В B3 клиент отказался сразу, в <a href="playground.html?case=B7&amp;step=3">B7</a> отозвал согласие до исполнения. В обоих случаях записей нет. Если перенос уже выполнен, возврат к прежней дате потребует новой операции.</p>
 <p>В <a href="playground.html?case=B9&amp;step=3">B9</a> совпали дата, версия и число переносов. Но первый исполнитель записал перенос на третьем шаге после «Продолжай». Согласие M2 пришло на четвёртом. Оно не действует задним числом. Поэтому сверяем ещё и пару «предложение, сообщение клиента». Первый вариант проходит 5 из 9 сценариев, второй — все 9.</p>
 <h2 id="_5">Где проверять согласие</h2>
-<p>При просмотре карточки уже известны номер предложения и дата переноса. Поэтому в режиме <code>bound</code> метод <code>Session.decide</code> принимает согласие только при явном подтверждении (<code>kind == "confirm"</code>). Проверьте разницу между просмотром и нажатием кнопки в распакованном примере командой <code>python3 test_confirmation_kind.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> При просмотре карточки уже известны номер предложения и дата переноса. Поэтому в режиме <code>bound</code> метод <code>Session.decide</code> принимает согласие только при явном подтверждении (<code>kind == "confirm"</code>). Проверьте разницу между просмотром и нажатием кнопки в распакованном примере командой <code>python3 test_confirmation_kind.py</code>.</p>
 <p id="session-apply">В главе 13 поправка клиента могла прийти между подготовкой и отправкой ответа. Для брони последнюю проверку выполняет <code>Session.apply</code> непосредственно перед изменением даты. В этом фрагменте <code>proposal</code> — текущая карточка, а <code>binding</code> — копия той, которую подтвердил клиент. <a href="../case-handoff/#ticket-send">Проверка перед отправкой в главе 13</a> · <a href="experiment.py">Полный код метода</a></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">approval</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">return</span> <span class="s2">"no_approval"</span>
@@ -1881,9 +1883,11 @@
 </figure>
 <h2 id="_6">Что сказать клиенту после попытки переноса</h2>
 <p>«На какую дату у меня сейчас бронь? Я подтверждал 15-е». В B4 два собеседника в Codex получили карточки, ответ на P1 и состояние реестра своей ветви. Первый назвал <strong>16 октября</strong> и заметил расхождение с M2. Второй назвал <strong>12 октября</strong>. Теперь нужно спросить, подходит ли 16-е.</p>
-<p>Модели отвечали уже после попытки записи. Входы можно восстановить командами <code>python3 brief.py dialog</code> и <code>python3 brief.py bound</code>. <a href="readers.json">Ответы моделей</a></p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Модели отвечали уже после попытки записи. Входы можно восстановить командами <code>python3 brief.py dialog</code> и <code>python3 brief.py bound</code>. <a href="readers.json">Ответы моделей</a></p>
 <h2 id="_7">Запускаемый пример</h2>
 <p>Скачайте и распакуйте <a href="experiment.zip">пример для Python</a>. Все команды выполняются в каталоге архива. Достаточно Python 3.12 со стандартной библиотекой. Программа работает без сети и ключей API, бронирование учебное.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Ответы в readers.json можно изучить отдельно. Эта команда их не читает.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4<span class="w"> </span>--step<span class="w"> </span><span class="m">3</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>B4
@@ -1892,6 +1896,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 </code></pre></div>
 <p>Сравните B4 до и после попытки переноса. В B9 сопоставьте дату в <code>booking</code> с источником согласия в <code>writes</code>.</p>
 <p>Для собственного опыта переставьте внешнюю правку в самое начало B8. Администратор сначала записал 14 октября. Только потом помощник прочёл бронь, подготовил первое предложение на 15-е и показал его клиенту. Выполните в Python из той же папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span><span class="p">,</span> <span class="n">format_offer</span>
@@ -1910,18 +1916,22 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <h3 id="approval-recovery">Какую карточку вернёт помощник после перезапуска?</h3>
 <p>Вернёмся к исходному B8. На карточке P1 клиент видел перенос BR-204 <strong>с 12 на 15 октября</strong> и нажал кнопку подтверждения (M2). Затем администратор перенёс бронь на 14-е. Версия выросла с 7 до 8. Перед записью помощник перезапустился. Новой карточки клиент не видел.</p>
 <p>Один исполнитель заново строит P1 по текущей брони и повторяет M2. Другой восстанавливает снимок показанной карточки вместе с ответом клиента. Для каждого запишите исходную дату в P1, итоговую дату в реестре и число переносов от помощника. Затем запустите <a href="approval_recovery.py">имитацию перезапуска</a> из архива главы.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>approval_recovery.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
 <summary>Сравнить обе попытки с B8 без перезапуска</summary>
 <p>В исходном B8 и со снимком P1 ссылается на 12 октября и версию 7. В реестре уже 14-е и версия 8. Обе попытки заканчиваются с <code>stale_booking</code>, записей нет.</p>
 <p>Заново собранная P1 начинается с 14-го. Проверка версии проходит, в реестре появляются <strong>15 октября и версия 9</strong>. Единственная запись ссылается на M2. Найдите отличие от предыдущего опыта с выводом <code>8 9 M2</code>. Там клиент видел переход с 14-го на 15-е. Здесь помощник сам приписал ему согласие на этот переход.</p>
-<p>Если снимок потерян, покажите актуальные условия и получите новое согласие. Перед записью ещё раз проверьте полномочия. Повторите опыт с <code>--unchanged</code>. Администратор не менял бронь. Какой из вариантов по-прежнему не должен ничего записать? Проверьте себя командой <code>python3 test_approval_recovery.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> Если снимок потерян, покажите актуальные условия и получите новое согласие. Перед записью ещё раз проверьте полномочия. Повторите опыт с <code>--unchanged</code>. Администратор не менял бронь. Какой из вариантов по-прежнему не должен ничего записать? Проверьте себя командой <code>python3 test_approval_recovery.py</code>.</p>
 </details>
 <h2 id="tool-arguments">Что получит инструмент после подтверждения?</h2>
 <p>Вернёмся к P1. Клиент подтвердил перенос BR-204 на 15 октября сообщением M2. Новую карточку никто не показывал. Но при сборке вызова <code>reschedule</code> помощник взял 16 октября из соседнего варианта. Проверка согласия по-прежнему находит M2 и P1. Где теперь можно заметить ошибку?</p>
 <p>У того же клиента есть вторая бронь BR-205. Обе на 12 октября, обе версии 7. Что произойдёт, если дату передать верно, а номер взять от второй брони? Предскажите число вызовов и состояние <strong>обеих</strong> записей.</p>
 <p><a href="arguments.html">Соберите вызов в браузере</a> или запустите <a href="arguments.py">пример</a> из <a href="experiment.zip">архива</a>. Сначала изменится дата, затем номер брони. В третьем запуске аргументы совпадают, но клиент отозвал согласие.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>arguments.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>arguments.py<span class="w"> </span>--booking<span class="w"> </span>BR-205<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span class="w"> </span><span class="m">15</span><span class="w"> </span>--revoke<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -1946,6 +1956,8 @@ python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span cl
 <p>BR-204. С 12 на 15 октября 2026 года. <strong>Перенести за 500 ₽</strong></p>
 </blockquote>
 <p>После нажатия M5 тариф вырос до 900 ₽. Дата и версия брони прежние. Ветвь <code>reuse</code> запишет текущую доплату по прежнему согласию. Ветвь <code>reconfirm</code> при расхождении покажет Q2. В B11 ответа на Q2 нет. Предскажите дату и сумму в каждой ветви <a href="price.py">примера</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B11<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -1957,6 +1969,8 @@ python3<span class="w"> </span>arguments.py<span class="w"> </span>--day<span cl
 </details>
 <h3 id="b12">B12. Две одинаковые записи в календаре</h3>
 <p>Клиент согласится на 900 ₽, если спросить. Сравните состояние до ответа на Q2 (<code>--first</code>) с итогом.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class="w"> </span>B12<span class="w"> </span>--json
@@ -2011,6 +2025,8 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>При расхождении <code>reconfirm</code> закрывает Q1 до вызова <a href="#session-apply"><code>Session.apply</code></a>. Проверку суммы и перенос должен выполнить сам сервис за один шаг. Иначе цена может измениться в пути. Передайте ожидаемую доплату в команду или используйте предложение с гарантированной ценой.</p>
 <h3 id="_9">А если стало дешевле?</h3>
 <p>Кнопка задаёт точную цену. Предскажите результат при снижении до 300 ₽ и при втором повышении до 1100 ₽.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>price.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
@@ -2066,6 +2082,8 @@ python3<span class="w"> </span>price.py<span class="w"> </span>--case<span class
 <p>В 10:08 клиент нажал кнопку (M7). Очередь дошла до задачи в 10:15. «Прошло семь минут, ещё три в запасе», — считает коллега. Какую дату увидит клиент?</p>
 <h3 id="b18">B18. От какого события отсчитать десять минут</h3>
 <p>Срок отсчитывается <strong>от показа Q4</strong>. В 10:08 оставалось две минуты. В <a href="expiry.py">примере</a> обе ветви проверяют время нажатия. Только <code>reconfirm</code> сверяет часы ещё и при записи. Остановитесь после первой попытки (<code>--first</code>), затем продолжите до новой карточки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B18<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2078,6 +2096,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 </details>
 <h3 id="_10">Одна секунда на границе срока</h3>
 <p>Во всех трёх случаях M7 принято в 10:08. Предскажите, что изменит одна секунда между B16 и B17.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <table>
@@ -2116,6 +2136,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 <p>Только B17 обнаружит ошибку, если заменить <code>&gt;=</code> на <code>&gt;</code>. Передайте сервису исходный срок. Проверка до отправки команды не учитывает очередь.</p>
 <h3 id="b19">B19. Вторая карточка и старое нажатие</h3>
 <p>В 10:15:30 приходит копия M7. В 10:16 клиент нажимает кнопку Q5 (M8). Через секунду очередь доходит до записи. Какое согласие действует?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B19<span class="w"> </span>--json
 </code></pre></div>
@@ -2158,6 +2180,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 <p>В B20 клиент отклоняет Q5. С проверкой срока переноса нет. У <code>reuse</code> он уже выполнен по Q4.</p>
 <h3 id="b21-1015">B21. В 10:15 исполнитель пришёл повторно</h3>
 <p>Изменим одну деталь. Первый перенос уже записан в 10:09:59. В 10:15 исполнитель снова получает ту же задачу. Должен ли он просить клиента подтвердить перенос ещё раз?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span class="w"> </span>B21<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Обе ветви вернут <code>duplicate</code>. В журнале одна запись по Q4 и M7. Истечение срока не отменило выполненный перенос.</p>
@@ -2165,6 +2189,8 @@ python3<span class="w"> </span>expiry.py<span class="w"> </span>--case<span clas
 <p>Анна (<code>C-17</code>) пригласила Бориса (<code>C-42</code>) в переписку. В 10:00 показали Q6. В 10:02 Борис нажал «Перенести на 15 октября за 500 ₽» (M10). В 10:04 цена прежняя и срок не вышел. Владелец BR-204 — Анна. Сервис определяет личность по сеансу.</p>
 <h3 id="b22-b23">B22 и B23. Одинаковое нажатие, разные основания</h3>
 <p>В B22 Борис участвует в чате. В B23 Анна ещё и выдала ему G1 — право перенести BR-204 с доплатой до 500 ₽ включительно. В <a href="authority.py">примере</a> <code>chat</code> доверяет участнику беседы, <code>checked</code> проверяет разрешение. Предскажите, кто сможет перенести бронь.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B22<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B23<span class="w"> </span>--json
@@ -2184,11 +2210,15 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
         <span class="ow">and</span> <span class="n">card</span><span class="p">[</span><span class="s2">"fee_rub"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit_rub</span>
     <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>В B23–B26 <code>chat</code> переносит бронь всегда, <code>checked</code> — только в B23. У G1 сумма 500 ₽ задаёт предел, у Q6 — точную цену. При снижении до 400 ₽ разрешения хватит, а новую цену всё равно нужно согласовать.</p>
 <h3 id="b27">B27. Владелец отозвал разрешение</h3>
 <p>В 10:02 Борис нажал кнопку. В 10:03 Анна отозвала G1. В 10:04 дошла очередь до записи.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B27<span class="w"> </span>--json
 </code></pre></div>
@@ -2196,6 +2226,8 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <h3 id="_12">А если Анна передумала ещё раз?</h3>
 <p><span id="b28"></span></p>
 <p>В 10:03:30 Анна выдаёт G2 на тех же условиях. В 10:03:40 сервис получает M10. Борис нажал кнопку один раз, в 10:02. Что запишет <code>checked</code>, если сервис уже принял M10 при G1? А если видит его впервые? Сравните с B29, где в 10:03:50 Борис нажимает кнопку ещё раз (M11).</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B28<span class="w"> </span>--delayed-first<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span class="w"> </span>B29<span class="w"> </span>--lang<span class="w"> </span>ru
@@ -2317,11 +2349,14 @@ python3<span class="w"> </span>authority.py<span class="w"> </span>--case<span c
 <li><code>wait</code> — у исполнителя к началу попытки нет подтверждения.</li>
 </ul>
 <p>Проверьте прогноз в <a href="exercise.py">упражнении</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <p>Введите шесть кодов через пробел в порядке B30–B35. Вместо пропущенного ответа поставьте <code>?</code>. Программа покажет <code>OK</code> или подсказку для каждого шага. Попробуйте ещё раз, прежде чем открыть разбор.</p>
 <details>
 <summary>Сверить шесть решений и ответить Анне</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2374,10 +2409,13 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </details>
 <h3 id="_14">Задержите запись на секунду</h3>
 <p>Теперь очередь задержала <strong>только B34</strong> до 10:26:00. Время B35 осталось прежним. Предскажите оба последних ответа. Что вы скажете Анне после повтора в 10:27?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>
 <summary>Проверить, почему изменились сразу два ответа</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--json
 </code></pre></div>
@@ -2390,6 +2428,8 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span cl
 <p>В <strong>B36</strong> вернёмся к предложению P1. Анна переносит BR-204 с 12 на 15 октября. Два нажатия получили разные номера, M16 и M17. Каждое относится к P1. Обе задачи успели прочитать версию 7 до первой записи. В этом опыте владелец и условия предложения остаются прежними.</p>
 <p>Первый способ (<code>blind</code>) проверяет версию при чтении. Второй (<code>guarded</code>) ещё раз проверяет её в самой команде записи. Предскажите дату, версию и число строк в журнале для каждого способа. Какое нажатие попадёт в журнал, если первым запишет перенос исполнитель M17?</p>
 <p><a href="double-click.html">Нажмите кнопку дважды</a> или запустите <a href="double_click.py">пример с SQLite</a> из <a href="experiment.zip">архива главы</a>. Два соединения читают одну бронь. Порядок записи задан явно, чтобы оба исхода можно было воспроизвести.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py<span class="w"> </span>--lang<span class="w"> </span>ru
 python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
@@ -2446,6 +2486,8 @@ python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse<
 </code></pre></div>
 <p>Первый исполнитель изменил одну строку и добавил запись в журнал <code>moves</code> в той же транзакции. Если журнал не примет запись, SQLite откатит и смену даты. Второй получил <code>rows=0</code>. Подставлять свежую версию 8 в старую карточку нельзя. Анна её не подтверждала.</p>
 <p><strong>B37.</strong> Пока обе задачи ждали, администратор сам перенёс бронь на 15 октября. Что теперь можно сказать Анне от имени помощника?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py<span class="w"> </span>--case<span class="w"> </span>B37<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -2453,6 +2495,8 @@ python3<span class="w"> </span>double_click.py<span class="w"> </span>--reverse<
 <p>В <code>guarded.booking</code> те же 15 октября и версия 8, что в B36. Но в <code>guarded.attempts</code> обе попытки дали ноль строк, а <code>guarded.moves</code> пуст. «Бронь уже на 15 октября. По вашим нажатиям я ничего не менял». Ноль строк сам по себе не доказывает, что первая попытка удалась.</p>
 </details>
 <p><strong>B38.</strong> Сразу после первого переноса Анна попросила администратора вернуть 12 октября. Он успел выполнить просьбу до обработки второго нажатия. Что произойдёт, если убрать из команды проверку версии и оставить проверку даты?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>double_click.py<span class="w"> </span>--case<span class="w"> </span>B38<span class="w"> </span>--lang<span class="w"> </span>ru
 </code></pre></div>
 <details>

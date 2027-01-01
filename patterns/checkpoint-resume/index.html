@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1799,6 +1801,8 @@
 <p>In <a href="playground.html?case=R4&amp;step=3">R4</a> the write succeeded but the journal is still empty. The worker gets <code>unknown</code> and chooses <code>wait</code>. It can report “Request sent. Waiting for confirmation.” A second check finds K1.</p>
 <p>In <a href="playground.html?case=R5&amp;step=4">R5</a> the SKU matches FLT-42, but the receipt belongs to CAT-392 and revision 2. The evaluator knows CAT-417 was lost. Even ten empty replies cannot tell the worker whether it might still arrive. At the deadline, pass the request ID, parameters and latest attempt to a human reviewer.</p>
 <p>Why keep the attempt number? In R6 the catalog rejected A1. The worker started A2, received K1 and crashed again before saving it. Query the same journal twice from the <a href="experiment.zip">extracted example</a> directory.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare</span><span class="p">,</span> <span class="n">lookup</span>
@@ -1820,6 +1824,8 @@
 <h3 id="snapshot-integrity">What does K1 actually confirm?</h3>
 <p>Return to R2. After the receipt becomes visible, someone changes <code>payload.edition</code> from 3 to 4 <strong>only in the checkpoint</strong>. The request ID is still CAT-417 and the attempt is still A1.</p>
 <p>Which revision will K1 show? Will there be a K2? <a href="playground.html?case=R2&amp;step=4&amp;edit_local=1">Open step four with the local edit</a>, then clear the checkbox and compare the results. In the <a href="experiment.zip">extracted example</a> directory, run this command and read the first three lines.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshots.py
 </code></pre></div>
 <details>
@@ -1909,6 +1915,8 @@
 <h2 id="_4">Stop the process on your own computer</h2>
 <p>The browser replays a crash. Locally, the process actually exits. One SQLite database holds the checkpoint, another the catalog rows and journal. All chapter examples use Python 3.12 and its standard library. <a href="experiment.zip">Download the archive</a></p>
 <p>Start from the unpacked folder. Give each run a fresh directory name. <code>start</code> intentionally exits with code <strong>75</strong> right after writing to the external database. Run the next command separately to read the saved state from disk in a new process.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span class="w"> </span>./with-journal<span class="w"> </span>--mode<span class="w"> </span>reconcile
@@ -1917,6 +1925,8 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span c
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span class="w"> </span>./with-journal
 </code></pre></div>
 <p>The first <code>status</code> already shows one row. The first reconciliation leaves the step open. <code>publish</code> makes the receipt visible for lookup. After the second reconciliation the worker has saved K1, and the catalog still has one row. Now reproduce the same crash with a simple retry.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>disk_demo.py<span class="w"> </span>start<span class="w"> </span>./with-repeat
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>publish<span class="w"> </span>./with-repeat
 python3<span class="w"> </span>disk_demo.py<span class="w"> </span>resume<span class="w"> </span>./with-repeat<span class="w"> </span>--mode<span class="w"> </span>repeat
@@ -1924,8 +1934,10 @@ python3<span class="w"> </span>disk_demo.py<span class="w"> </span>status<span c
 </code></pre></div>
 <p>You should see K1 and K2. By this point the local “done” checkpoint is saved, so another <code>resume</code> adds nothing. The duplicate occurred during the first recovery.</p>
 <p>What if a second SQLite connection changes the edition from 3 to 4 after the worker checks the journal but before it saves K1? In <code>disk_demo.py</code>, the <code>UPDATE</code> statement checks the operation, attempt, <code>pending</code> state, and original parameters. If no row matches, the worker stops. The new parameters stay in place without a receipt. The next time you run <code>resume</code> with <code>--mode reconcile</code>, the worker rereads the checkpoint and flags the mismatch for manual review. The catalog still has just one row, K1 for edition 3.</p>
-<p>In R6, <code>send</code> keeps a snapshot of the submitted request and its attempt number in memory. If the parameters change before the worker saves the receipt, <code>checkpoint</code> flags the step for manual review. Run <code>python3 test_resume_revision.py</code> to check both cases.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> In R6, <code>send</code> keeps a snapshot of the submitted request and its attempt number in memory. If the parameters change before the worker saves the receipt, <code>checkpoint</code> flags the step for manual review. Run <code>python3 test_resume_revision.py</code> to check both cases.</p>
 <p>You can replay all six stories with one command. For R6, track which attempt number is in the checkpoint at the second crash. For R5, replay the intentional bug and compare step states with the same number of rows.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R6<span class="w"> </span>--json
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R5<span class="w"> </span>--trust-empty
@@ -1941,6 +1953,8 @@ Checkpoint A2 done K2
 <h3 id="journal-receipt">Which attempt does the receipt confirm?</h3>
 <p>Predict the attempt and receipt IDs in each checkpoint. How many rows will the history show after the first decision and at the end?</p>
 <p>In <a href="lag.py">lag.py</a>, <code>--first</code> stops after the first decision. The second command replays the whole sequence from the start.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--first
 python3<span class="w"> </span>lag.py
 </code></pre></div>
@@ -1980,6 +1994,8 @@ python3<span class="w"> </span>lag.py
 <h3 id="journal-deadline">One second too late</h3>
 <p>Set <code>--lag</code> to the delay in seconds from restart to publication of K1. A lookup at the exact moment of publication can see K1.</p>
 <p>Try delays of 0, 2, 5 and 6 seconds (R7–R10). When will both workers close the step with K1? When will the evaluator see exactly one row while the assistant still lacks evidence to report success?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">0</span>
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span>
@@ -2020,6 +2036,7 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 </tbody>
 </table>
 <p>Compare the last two rows. In both runs the second worker read the journal three times. What did it learn on the third read?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json
 python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w"> </span><span class="m">6</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2031,6 +2048,8 @@ python3<span class="w"> </span>lag.py<span class="w"> </span>--lag<span class="w
 <p>Before the crash, W1 could read the journal and update FLT-42. During the outage W1 lost write access to the catalog. W1 can still update the local checkpoint, which holds open attempt A1 and a snapshot of the old permissions.</p>
 <p>In R3 the catalog definitively rejected A1. In R2 it accepted A1 and published receipt K1. <strong>When can W1 finish the step alone?</strong> Predict what will appear in the revision history and in the checkpoint.</p>
 <p><a href="permissions.html">Compare the decisions in your browser</a> or run <a href="permissions.py">permissions.py</a> from the <a href="experiment.zip">archive</a>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--access<span class="w"> </span>none<span class="w"> </span>--lang<span class="w"> </span>en
@@ -2068,6 +2087,8 @@ python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span
     <span class="k">return</span> <span class="n">changed</span>
 </code></pre></div>
 <p>Predict how many rows each worker will update.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--before-send
 </code></pre></div>
 <details>
@@ -2103,6 +2124,8 @@ python3<span class="w"> </span>permissions.py<span class="w"> </span>--case<span
 </details>
 <h3 id="claim-receipt">R12. When is it too late to check ownership?</h3>
 <p>Now let the workers send. Under both policies, only the worker named in <code>owner</code> can save a receipt. Predict how many receipts will reach the checkpoint and how many rows the catalog will contain.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py
 python3<span class="w"> </span>claim.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2146,6 +2169,8 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--json
 </details>
 <h3 id="claim-unknown">R13. What if there was no rejection?</h3>
 <p>Replace the rejection with a <a href="#journal-lag">delayed receipt</a>. The history already holds K1 for A1. Should either worker be allowed to claim A2?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown
 python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span class="w"> </span>--json
 </code></pre></div>
@@ -2185,6 +2210,8 @@ python3<span class="w"> </span>claim.py<span class="w"> </span>--unknown<span cl
 </table>
 <p>Only the current owner can save the first receipt in the checkpoint. What would a user learn if the assistant checked only the checkpoint? What would an evaluator see in the revision history?</p>
 <p>In <a href="fence.py">fence.py</a> the scenario sets timing and delivery order. Each policy uses its own in-memory SQLite database.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R14<span class="w"> </span>--json
 </code></pre></div>
@@ -2209,6 +2236,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class
 <h3 id="fence-register">R15 and R16. When does the catalog learn about the handoff?</h3>
 <p>Swap only the last two events. W1’s lease has expired, but its request arrives at 10:00:11. Which two numbers will the catalog compare? Can it tell that the coordinator has already issued 42?</p>
 <p>R16 keeps this arrival order and adds one step. W2 first registers 42 with the catalog and waits for acknowledgment. In this run registration completes before W1’s request arrives. Registration raises the floor without appending a revision.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R15
 python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R16
 </code></pre></div>
@@ -2245,6 +2274,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class
 </details>
 <h3 id="fence-replay">R17. The same request arrives twice</h3>
 <p>Return to the order in R14. At thirteen seconds the catalog receives another copy of W2’s request with the same token 42. Predict the duplicate count under each policy. Would changing <code>&lt;=</code> to <code>&lt;</code> help? Before answering, consider W2’s first write after registration in R16.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>fence.py<span class="w"> </span>--case<span class="w"> </span>R17
 python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 </code></pre></div>
@@ -2267,6 +2298,8 @@ python3<span class="w"> </span>fence.py<span class="w"> </span>--json
 </ul>
 <p>Compare three policies. The <code>fenced</code> catalog checks only the token. The <code>key</code> catalog checks the key and parameters. The <code>combined</code> catalog checks both. Predict the reply to W2’s request for revision 4. Can W2 still recover K1 afterward?</p>
 <p>In the output, <code>v3</code> and <code>v4</code> are revisions. The arrow shows how the token floor changes.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R18
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19
 </code></pre></div>
@@ -2303,12 +2336,15 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 </tbody>
 </table>
 <p>Simply looking up CAT-417 and returning K1 could lead the assistant to report that revision four was saved. Open <code>R19.combined.history</code> in the JSON output. Its only row has <code>edition</code> set to 3. On conflict the catalog kept the original row and withheld the receipt for the changed request.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R19<span class="w"> </span>--json
 </code></pre></div>
 <p>If the client really wants to add another revision, start a new request. Automatically switching keys after a <code>conflict</code> could turn a typo in the revision number into a separate write.</p>
 </details>
 <h3 id="key-stale">R20. A familiar key from a former owner</h3>
 <p>After W2’s write, two commands arrive from W1 with token 41. The first repeats CAT-417 exactly. The second carries a new request, CAT-418 for revision 4. Which policy will produce K2? Which will return K1 to the former owner?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R20
 </code></pre></div>
 <details>
@@ -2336,6 +2372,8 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <h3 id="key-handoff">R21. Who wrote the second row?</h3>
 <p>W3 takes over CAT-417 with token 43 and resends revision 3 to recover K1. Then W2’s command for a new request, CAT-418, arrives with token 42. W3 sends the same request with token 43.</p>
 <p>First predict the floor after the catalog returns K1. Then compare <code>R21.key.history</code> with <code>R21.combined.history</code>. Both end at K2. Which field reveals the mistake?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21
 python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span class="w"> </span>R21<span class="w"> </span>--json
 </code></pre></div>
@@ -2427,25 +2465,31 @@ python3<span class="w"> </span>idempotency.py<span class="w"> </span>--case<span
 <li><code>review</code> — refer the open request for manual review.</li>
 </ul>
 <p>In the <a href="exercise.py">exercise</a>, enter five space-separated codes in R22–R26 order. Use <code>?</code> to skip a step. The program marks correct answers and offers hints for the rest.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--check
 </code></pre></div>
-<p>Now try a separate case. Two seconds after the start, the catalog records revision 3. One second later, W1 retries with the same key, CAT-417, and revision 4. Would the response change if W1 edited the original dictionary in place instead of creating a new one? Write down your prediction, run <code>python3 snapshots.py</code> and compare the last three lines of output.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Now try a separate case. Two seconds after the start, the catalog records revision 3. One second later, W1 retries with the same key, CAT-417, and revision 4. Would the response change if W1 edited the original dictionary in place instead of creating a new one? Write down your prediction, run <code>python3 snapshots.py</code> and compare the last three lines of output.</p>
 <details>
 <summary>Check your decisions and reply to the user</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--json
 </code></pre></div>
 <p>The sequence is <code>standby claim retry done done</code>. At nine seconds W1 still holds the lease. A second later W2 takes over A2. In R23, <code>stale</code> refers to the delayed copy from W1. The catalog has registered 42 and rejects 41.</p>
 <p>In R24 the journal returns <code>unknown</code>, while the write command returns <code>replay</code> and K1. Both answers are consistent. The catalog can retrieve the result by key before its journal can show it. Inspect <code>steps.R24.after</code> in the JSON report. W2 saved the receipt. W1 wrote the only row in <code>history</code>.</p>
 <p>“Revision three of FLT-42 was saved once. The receipt is K1. There’s no need to click Save again.”</p>
-<p><strong>Retry at +3 s.</strong> Compare <code>unchanged</code>, <code>new</code> and <code>in_place</code> in the last three lines printed by <a href="snapshots.py"><code>snapshots.py</code></a>. The catalog saved a separate copy of the parameters under CAT-417. For revision 3, it returns the original receipt (<code>replay K1</code>). Both ways of submitting revision 4 yield <code>conflict</code>. The history still has one row. Run <code>python3 test_catalog_snapshots.py</code> in the example directory to check these conditions.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <strong>Retry at +3 s.</strong> Compare <code>unchanged</code>, <code>new</code> and <code>in_place</code> in the last three lines printed by <a href="snapshots.py"><code>snapshots.py</code></a>. The catalog saved a separate copy of the parameters under CAT-417. For revision 3, it returns the original receipt (<code>replay K1</code>). Both ways of submitting revision 4 yield <code>conflict</code>. The history still has one row. Run <code>python3 test_catalog_snapshots.py</code> in the example directory to check these conditions.</p>
 </details>
 <h3 id="recovery-cutoff">Delay R24 by one second</h3>
 <p>Now W2 gets control at exactly +12 s. All other events stay on schedule. Which answers change? When can W2 report success?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--check
 </code></pre></div>
 <details>
 <summary>Compare waiting with forcing a retry after expiry</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--unsafe
 </code></pre></div>
@@ -2481,10 +2525,13 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span cl
 </details>
 <h3 id="recovery-review">The journal misses the last check</h3>
 <p>Keep the delay in R24. Use <code>--show-at</code> to move publication to +16 s. What would you tell the engineer on call at +15 s? How would the decision change if the journal caught up at exactly +15 s?</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--check
 </code></pre></div>
 <details>
 <summary>Check the deadline and prepare the handoff note</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">16</span><span class="w"> </span>--json
 python3<span class="w"> </span>exercise.py<span class="w"> </span>--late<span class="w"> </span>--show-at<span class="w"> </span><span class="m">15</span>
 </code></pre></div>

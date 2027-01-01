@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1529,6 +1531,8 @@
     <span class="k">return</span> <span class="n">assemble</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span>
 </code></pre></div>
 <p>Распакуйте архив главы и выполните в его папке одну команду. Скрипт берёт из <code>data.json</code> три журнала сценария R2 и запускает <code>asyncio.run(collect(journals, handoff="linked"))</code>. По этому правилу каждый исполнитель передаёт и поправки к чужим записям. <a href="experiment.zip">Скачать пример</a> · <a href="collect_r2.py">Открыть collect_r2.py</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>collect_r2.py
 </code></pre></div>
 <p>Команда печатает одну строку сводки для API-41.</p>
@@ -1618,12 +1622,16 @@
 </figure>
 <h2 id="_4">Запуск из архива и один прогон с моделью</h2>
 <p>Распакуйте <a href="experiment.zip">пример для Python</a> и выполните команды в его папке. Нужен Python 3.12. Сеть и ключи API для этих команд не требуются.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span><span class="nb">local</span>
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>R2<span class="w"> </span>--handoff<span class="w"> </span>linked<span class="w"> </span>--json
 </code></pre></div>
 <p>В подробном выводе видны записи, которые исполнитель прочитал, идентификаторы в переданном сообщении и основания строк готовой сводки. В браузере и в этих командах отбор выполняют два заданных правила. Потеря OPS-19 воспроизводится при каждом запуске первого правила.</p>
 <p>А как поведёт себя исполнитель, если просто попросить его отобрать материал для общего дайджеста? Для R2 мы открыли три отдельных контекста Codex. Каждый получил одну инструкцию и текст одного журнала, включая идентификаторы записей. Соседние журналы, чужие ответы и эталон ему не показывали. Исполнители выбирали идентификаторы. По ним программа передаёт сборщику исходные записи целиком, так что перефразирование здесь не влияет на результат. <a href="recorded.json">Инструкция, входы и сохранённые ответы</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Три сохранённых ответа исполнителей.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>replay.py
 </code></pre></div>
 <p>В этом прогоне исполнитель эксплуатации выбрал <strong>обе</strong> записи — OPS-18 и OPS-19. Сборщик восстановил ограничение пилотной группой, и проверку прошли три строки из трёх. Команда повторяет сборку по сохранённым ответам. Один такой прогон показывает, что исполнитель способен передать поправку по общей инструкции. Насколько часто он будет это делать на новых выпусках, мы здесь не измеряли. <a href="replay.py">Код воспроизведения</a></p>
@@ -1641,6 +1649,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
     <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
 <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>slower_web.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span>--case<span class="w"> </span>R2
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span class="w"> </span>slower-web.json<span class="w"> </span><span class="se">\</span>
@@ -1652,6 +1662,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--data<span 
 <p>Редактору предлагают выпускать дайджест через 120 мс. Одну версию фиксируем на этой отметке. Вторую собираем, дождавшись всех журналов. Ответ ровно на границе входит в сводку. Поздние ответы не меняют уже отправленный текст.</p>
 <p><strong>Что можно сообщить магазинам на отметке 120 мс?</strong> Напишите короткую предварительную сводку. Затем предскажите, сколько журналов успеет получить сборщик и сколько из трёх строк пройдёт проверку, если перенести границу на 200 мс. Понадобится ли ещё одно чтение?</p>
 <p>Запустите <a href="late_correction.py">late_correction.py</a> из <a href="experiment.zip">архива примеров</a>. Программа воспроизводит расписание по заданным задержкам без сетевых запросов.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py
 python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutoff-ms<span class="w"> </span><span class="m">200</span><span class="w"> </span>--json
 </code></pre></div>
@@ -1688,8 +1700,8 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 <p>На отметке 200 мс OPS-18 добавляет срок хранения в семь суток. OPS-19 уточняет доступность экспорта. «Экспорт заказов доступен только пилотной группе магазинов [API-41, OPS-19]». Во второй команде обе версии совпадают: ответ эксплуатации пришёл ровно к сроку. Ожидание последнего журнала добавляет <strong>80 мс</strong> по расписанию модели. В обоих вариантах начаты одни и те же три чтения.</p>
 </details>
 <p>При отборе «только свои поправки» редактор получил все три сообщения. В выдержке эксплуатации была OPS-18, а OPS-19 потерялась при передаче. Здесь к 120 мс нет даже OPS-18: журнал ещё не пришёл. Прежде чем менять инструкцию исполнителю, проверьте, какие источники сборщик успел учесть к моменту публикации.</p>
-<p><strong>Что, если поправка придёт раньше исходной записи?</strong> Оставьте срок 200 мс, а ответ API задержите до 240 мс. Какие строки уже можно опубликовать? Проверьте прогноз командой <code>python3 late_correction.py --api-ms 240 --cutoff-ms 200</code>.</p>
-<p>К 200 мс готовы WEB-12 и OPS-18. Строка <code>pending: OPS-19 -&gt; API-41</code> означает, что сборщик отложил поправку до получения исходной записи. К 240 мс он пересоберёт сводку с обоими основаниями. Число верных строк вырастет с двух до трёх без нового чтения. Если все журналы пришли, а API-41 так и нет, сборка остановится. Проверьте этот случай и сверку входных данных командой <code>python3 test_delegation_edges.py</code>.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> <strong>Что, если поправка придёт раньше исходной записи?</strong> Оставьте срок 200 мс, а ответ API задержите до 240 мс. Какие строки уже можно опубликовать? Проверьте прогноз командой <code>python3 late_correction.py --api-ms 240 --cutoff-ms 200</code>.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> К 200 мс готовы WEB-12 и OPS-18. Строка <code>pending: OPS-19 -&gt; API-41</code> означает, что сборщик отложил поправку до получения исходной записи. К 240 мс он пересоберёт сводку с обоими основаниями. Число верных строк вырастет с двух до трёх без нового чтения. Если все журналы пришли, а API-41 так и нет, сборка остановится. Проверьте этот случай и сверку входных данных командой <code>python3 test_delegation_edges.py</code>.</p>
 <p>Для итогового выпуска я бы сверял список обязательных журналов со списком полученных и применял поправки ко всей сводке. Получить пустой журнал и не дождаться ответа — разные исходы. Если срок истёк, а журнал ещё в пути, можно показать черновик с явными пропусками. Когда журнал придёт, пересоберите и замените черновик. Если прежний текст уже разослан, отправьте исправление тем же читателям.</p>
 <h2 id="correction-priority">Две поправки к одному изменению</h2>
 <p>После выпуска в поддержку звонит директор магазина из Северного региона. Вчера в дайджесте было написано, что экспорт доступен пилотной группе. Сегодня директор видит в той же строке «всем магазинам Северного региона». Его магазин в пилот не входит. Кто разрешил подключить его к экспорту?</p>
@@ -1752,6 +1764,8 @@ python3<span class="w"> </span>late_correction.py<span class="w"> </span>--cutof
 </tbody>
 </table>
 <p><a href="priority.html?case=D1&amp;order=web-ops-api">Откройте D1 в браузере</a>, выберите свой прогноз для <code>rank</code> и сравните решения. Поменяйте WEB и OPS местами. Или распакуйте <a href="experiment.zip">архив главы</a> и выполните команды в каталоге с примерами.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>web-ops-api
 python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--order<span class="w"> </span>ops-web-api
 </code></pre></div>
@@ -1818,6 +1832,8 @@ python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span cl
 </tbody>
 </table>
 <p>D2 описывает другой выпуск, где список доступа ведёт веб-команда. D6 воспроизводит потерю при делегировании. Исполнитель эксплуатации прочитал OPS-19, но пропустил её в выдержке. В полных журналах D6 по-прежнему действует ограничение пилота.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D4
 python3<span class="w"> </span>priority.py<span class="w"> </span>--case<span class="w"> </span>D6<span class="w"> </span>--order<span class="w"> </span>ops-api-web<span class="w"> </span>--json
 python3<span class="w"> </span>priority.py
@@ -1926,6 +1942,8 @@ python3<span class="w"> </span>priority.py
 </table>
 <p><strong>Кто в каждом варианте открыл страницу или сообщение с исправлением?</strong> Выпишите имена и отдельно посчитайте попытки отправки, доставки и открытия сообщений. Напишите исправление так, чтобы B мог понять, что изменилось, даже если не перейдёт по ссылке.</p>
 <p>Запустите <a href="digest_correction.py">digest_correction.py</a> из <a href="experiment.zip">архива примеров</a>. Программа локально воспроизводит действия вымышленных читателей. Для обоих вариантов достаточно прежних трёх чтений журналов.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>digest_correction.py
 python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--policy<span class="w"> </span>explicit<span class="w"> </span>--json
 </code></pre></div>
@@ -1945,6 +1963,8 @@ python3<span class="w"> </span>digest_correction.py<span class="w"> </span>--pol
 <p>Сравним два правила. Вариант <code>all</code> повторяет всю рассылку. Вариант <code>failed_only</code> повторяет отправку только тем, для кого подтверждена ошибка доставки. В нашем примере канал доставляет каждую успешную отправку отдельным сообщением.</p>
 <p><strong>Кто получит вторую копию, если теперь все отправки пройдут успешно?</strong> Для каждого правила выпишите получателей повтора, число дополнительных попыток и число лишних копий. Что вы сделаете, если по C вместо сообщения об ошибке не придёт никакого ответа?</p>
 <p>Запустите <a href="retry_delivery.py">retry_delivery.py</a> из <a href="experiment.zip">архива примеров</a>. Программа моделирует доставку на прежних данных о трёх журналах. Во второй команде доставка для C снова завершается ошибкой.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>retry_delivery.py
 python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-fails<span class="w"> </span>--json
 </code></pre></div>
@@ -1987,6 +2007,8 @@ python3<span class="w"> </span>retry_delivery.py<span class="w"> </span>--still-
 <p>Вариант <code>immediate</code> повторяет отправку сразу. Вариант <code>reconcile</code> запрашивает статус <code>C-1</code>. Если доставка подтверждена, работа закончена. Если попытка окончательно завершилась без доставки, отправляем ещё раз. При неизвестном статусе откладываем повтор до следующей сверки.</p>
 <p>В этом опыте все повторные отправки успешны. Канал не объединяет одинаковые сообщения. <strong>Сколько копий получит C, если первое сообщение дошло, а потерялось только подтверждение?</strong> Рассмотрите ответы «доставлено» и «неизвестно» на запрос статуса. Что изменится при том же ответе «неизвестно», если первая попытка на самом деле не удалась?</p>
 <p>Запустите <a href="delivery_status.py">delivery_status.py</a> из <a href="experiment.zip">архива примеров</a>. Отправка и проверка статуса моделируются локально.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_status.py
 python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<span class="w"> </span>U4<span class="w"> </span>--json
 </code></pre></div>
@@ -2039,6 +2061,8 @@ python3<span class="w"> </span>delivery_status.py<span class="w"> </span>--case<
 <p>В K1 канал принял сообщение на нулевой минуте, но подтверждение потерялось. В K2 канал вообще не принял сообщение. Редактор не знает, какой из этих случаев произошёл. Через пять минут он предпринимает вторую попытку <code>C-2</code>. Получатель и текст прежние. Вариант <code>same_key</code> использует сохранённый ключ, а <code>new_key</code> создаёт новый.</p>
 <p><strong>Сколько копий получит C в каждом случае?</strong> Предскажите, когда у двух попыток будет один номер доставки. Измените время повтора с пяти минут на десять и проверьте, где изменится ваш прогноз.</p>
 <p>Запустите <a href="same_key.py">same_key.py</a> из <a href="experiment.zip">архива примеров</a>. Время в программе виртуальное. Программа не обращается к сети и не запрашивает журналы выпуска повторно.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>same_key.py
 python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span class="w"> </span>K1<span class="w"> </span>--minutes<span class="w"> </span><span class="m">10</span><span class="w"> </span>--json
 </code></pre></div>
@@ -2112,12 +2136,15 @@ python3<span class="w"> </span>same_key.py<span class="w"> </span>--case<span cl
 <p>Текст исправления не менялся. Время передачи в этом примере считаем нулевым. Если канал принял сообщение, это произошло в момент отправки. Ключ действует десять минут с момента приёма. История попыток хранится отдельно, поэтому запросить статус можно и после истечения срока ключа.</p>
 <p><strong>Составьте план для каждого магазина.</strong> Кому вы отправите исправление повторно сразу? Чей статус проверите? Запишите, что будете делать, если канал подтвердит доставку, сообщит об окончательном отказе или снова ответит «неизвестно». Для каждого повтора укажите ключ. Если откладываете решение, назначьте время следующей проверки и ответственного.</p>
 <p>В папке с <a href="experiment.zip">распакованным примером</a> запустите <a href="delivery_exercise.py">delivery_exercise.py</a>. Программа воспроизводит условия на виртуальных часах и никому не пишет.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--brief
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span>--action<span class="w"> </span>check
 </code></pre></div>
 <p>Во второй команде замените C на D, затем на E. Каждый запуск начинается с исходных данных. Сколько доставок вы сможете подтвердить, если выполните свой план? Сколько копий может оказаться у получателей? Отметьте, для кого точного ответа пока нет.</p>
 <details>
 <summary>Сверить план и найти возможные дубли</summary>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span>--json
@@ -2128,6 +2155,7 @@ python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--sto
 <p>У <strong>D</strong> прошло ровно десять минут. Если канал записал ключ при первой попытке, его срок уже истёк. Я бы оставил запись для дежурного редактора. «D, исправление R2, переход с v1 на v2. Исход первой отправки неизвестен. Повтор отложен. На пятнадцатой минуте снова проверить статус первой попытки». Для <strong>E</strong> канал подтвердил доставку, хотя ключ уже истёк. Повтор не нужен.</p>
 <p>Итого — <strong>три запроса статуса, две повторные отправки, четыре подтверждённые доставки</strong>. Только при проверке по данным симуляции видно, что у всех пяти магазинов по одной копии. У редактора по-прежнему нет оснований записать D ни в число подтверждённых доставок, ни в число отказов.</p>
 <p>Измените по одному решению и проверьте, где появится дубль.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>C<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check+new_key
 python3<span class="w"> </span>delivery_exercise.py<span class="w"> </span>--store<span class="w"> </span>D<span class="w"> </span><span class="se">\</span>

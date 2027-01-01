@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1405,10 +1407,14 @@
 <h2 id="_3">Проверьте оба варианта</h2>
 <p>Начните с заявки S2. Прочитайте сообщение клиента и оба ответа, затем верните в извлечённые поля прежний тираж 120. Посмотрите, какая проверка заметит подмену. <a href="playground.html">Запустить пример в браузере</a></p>
 <p>Тот же опыт можно повторить локально без сети и ключей API. Скачайте архив, распакуйте его и выполните команды в полученной папке. Достаточно Python 3.12. Первый запуск печатает сравнение, второй показывает разбор заявки S4. <a href="experiment.zip">Скачать пример для Python</a></p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S4
 </code></pre></div>
 <p>После второго запуска можно открыть Python в той же папке и выполнить только два последних шага. Им достаточно полей и регламента. Эталон ответа понадобится позже, когда будем оценивать результат.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">chain</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_reply</span><span class="p">,</span> <span class="n">validate_fields</span>
@@ -1472,6 +1478,8 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
         <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
     <span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>change_run.py
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--records<span class="w"> </span>copies-120.json
 python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class="w"> </span>S2<span class="w"> </span>--records<span class="w"> </span>copies-250.json
@@ -1512,12 +1520,16 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <p><strong>Полный пересчёт.</strong> Перед проверкой программа заново восстанавливает все три поля из накопленного журнала. Для каждого поля она находит последнее изменение и сохраняет номер реплики. Эту версию легко проверить вручную. Она пригодится и как точка отсчёта для более экономной стратегии.</p>
 <p><strong>Выборочное обновление.</strong> Программа хранит для каждого поля пару «значение и источник». После M2 она заново определяет только тираж, после M3 — только формат. Проверку и сборку черновика обе ветки выполняют по всей актуальной заявке. Иначе после правильного обновления формата в письме всё ещё могло бы остаться A4.</p>
 <p>В <a href="experiment.zip">архиве главы</a> запустите <a href="late_correction.py">пример с поправками</a> в той же папке, что и <code>chain.py</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L1
 </code></pre></div>
 <p>Сравните, сколько полей пришлось восстановить <strong>после первоначального извлечения</strong>. За две поправки L1 полный пересчёт обработал шесть полей, выборочный — два. Каждый способ дважды проверил заявку и дважды собрал черновик. Мы считали поля и вызовы этапов. Для оценки задержки или стоимости модельного извлечения понадобятся отдельные замеры на выбранной модели. Этот опыт работает локально на подготовленных записях.</p>
 <h3 id="late-correction-same-reply">Когда одинаковое письмо скрывает ошибку</h3>
 <p>В L2 клиент сначала указывает M-900, A5 и 250 экземпляров. Следом он меняет тираж на 240. До запуска предскажите две вещи. Изменится ли текст письма? По какой записи оператор отличит обработанную поправку от пропущенной?</p>
 <p>Проверьте прогноз по двум записям. В выводе <code>stale_control</code> программа намеренно подставляет старые поля в проверку после M2.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>late_correction.py<span class="w"> </span>--case<span class="w"> </span>L2<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1561,6 +1573,8 @@ python3<span class="w"> </span>chain.py<span class="w"> </span>--case<span class
 <p><strong>Автоматический откат</strong> трактует M4 как команду «отменить последнюю правку». Последней была смена A4 на A5, поэтому программа возвращает версию M2 с тиражом 80. Макет, формат и тираж проходят ту же проверку, что и прежде. Оператор получает черновик за один ход. При такой политике слово «предыдущий» уже имеет точное значение для программы. Клиент этого правила мог и не знать.</p>
 <p><strong>Уточняющий вопрос</strong> показывает клиенту, чем различаются варианты. Например, «Вернуть A4 с тиражом 80 экземпляров или исходный A4 с тиражом 120?» Ответ «да» на вопрос про A4 подошёл бы к обоим заказам. Выбор тиража здесь указывает на одну конкретную версию. Пока клиент выбирает, рабочей остаётся M3. После выбора программа берёт все три поля из выбранной версии, проверяет их и готовит новый черновик.</p>
 <p>В <a href="experiment.zip">архиве главы</a> есть <a href="previous_version.py">пример возврата к версии</a>. Он восстанавливает историю L1 и сравнивает два способа на одних и тех же сообщениях до M4 включительно. Ветка <code>ask</code> показывает два варианта. Ответ M5 в опыте — идентификатор выбранного варианта, <code>M2</code> или <code>M1</code>, как при нажатии кнопки в форме. Ветка <code>auto</code> выполняет откат сразу после M4. Обе работают локально на подготовленных данных.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R2
 python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case<span class="w"> </span>R3<span class="w"> </span>--json
 </code></pre></div>
@@ -1608,6 +1622,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>Оператор предлагает два варианта в таком порядке. Первый — M2, формат A4 и 80 экземпляров. Второй — M1, формат A4 и 120 экземпляров. В ответе M5 клиент пишет «Первый вариант, но тираж 100».</p>
 <p>Запишите, какую версию выбрал клиент и из какой реплики следует взять каждое поле. Какой черновик получится при восстановлении всей версии? Какой получится, если учесть и вторую часть ответа? Предскажите, пройдут ли оба набора полей проверку.</p>
 <p>Скачайте и распакуйте архив главы. Из папки с <code>chain.py</code> запустите пример. На вход обеим веткам поступает готовый разбор реплики M5 — <code>option=1</code> и <code>copies=100</code>. Скрипт выбирает первый вариант в том порядке, в котором их показали клиенту. <a href="experiment.zip">Архив главы</a> · <a href="restore_with_correction.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py
 </code></pre></div>
 <details>
@@ -1643,6 +1659,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>Проверяющий видит поля заявки и правила типографии. Тиражи 80 и 100 допустимы, поэтому оба черновика проходят проверку. Чтобы увидеть потерю поправки, сравните использованный тираж с M5. В выводе <code>--json</code> это показывает поле <code>kept_requested_copies</code>.</p>
 </details>
 <p><strong>Проверьте границу.</strong> Замените в реплике 100 на 250. Типография принимает от 1 до 200 экземпляров. Запишите, что покажет проверка каждой ветки и какой тираж останется в сохранённой M2. После этого запустите пример и сравните <code>fields</code>, <code>validation</code> и <code>draft</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>restore_with_correction.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">250</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1653,6 +1671,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>Продолжим случай с тиражом 250. После M5 заявка с макетом M-207 и форматом A4 ждёт уточнения тиража. Оператор просит уточнить тираж. Клиент отвечает в M6 «Тогда 180».</p>
 <p>Предскажите, какие поля получит проверяющий, если обработчик видит только результат разбора M6. Повторите прогноз для обработчика, который также получает поля заявки, сохранённые после M5. Запишите, какие сведения придётся запросить у клиента в каждом случае.</p>
 <p>Распакуйте архив и запустите пример из папки с <code>chain.py</code>. Обе ветки получают готовую поправку <code>copies=180</code>. В этом опыте мы заранее связали число с вопросом о тираже и сравниваем, какие поля после этого попадут на проверку. <a href="experiment.zip">Архив главы</a> · <a href="resume_after_clarification.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py
 </code></pre></div>
 <details>
@@ -1689,6 +1709,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <p>Код собирает два набора полей и передаёт каждый в одну и ту же функцию проверки. В выводе <code>--json</code> запись <code>pending</code> по-прежнему содержит тираж 250. Это состояние до ответа. Тираж 180 появляется в обеих новых записях, а решение <code>ready_for_review</code> — только в <code>with_pending</code>.</p>
 </details>
 <p><strong>Попробуйте тираж выше предела.</strong> Если клиент ответит «Тогда 201», какие поля запросит каждая ветка? Сначала запишите прогноз, затем сопоставьте его с <code>validation.requested_fields</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>resume_after_clarification.py<span class="w"> </span>--copies<span class="w"> </span><span class="m">201</span><span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1704,6 +1726,8 @@ python3<span class="w"> </span>previous_version.py<span class="w"> </span>--case
 <li>Повторите прогноз для случая, в котором каталог v1 остался в силе. Какие результаты должны совпасть?</li>
 </ol>
 <p>Распакуйте архив, запустите обе команды из папки с <code>chain.py</code> и сравните <code>checked_fields</code> и <code>validation.requested_fields</code>. Первая команда использует v2 после M6, вторая оставляет v1. <a href="experiment.zip">Архив главы</a> · <a href="revalidate_after_policy_change.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--json
 python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w"> </span>--unchanged<span class="w"> </span>--json
 </code></pre></div>
@@ -1747,13 +1771,23 @@ python3<span class="w"> </span>revalidate_after_policy_change.py<span class="w">
 <h2 id="_5">Когда стоит выделить шаг</h2>
 <p>Если сегодня оператору нужен только стандартный черновик и результат прямого вызова устраивает его на новых заявках, пяти примеров недостаточно, чтобы оправдать переделку. У цепочки появляется практический смысл, когда промежуточные поля нужны следующему участнику работы. Например, оператору важно увидеть исходный тираж вне диапазона, а технолог хочет менять каталог независимо от того, как клиенты формулируют заявки.</p>
 <p>Чтобы попробовать одну заявку на своей модели, выведите обе инструкции и передайте каждую в отдельный новый чат. У прямого варианта можно оценить готовый ответ. В цепочке можно ещё сопоставить извлечённые поля с заявкой, посмотреть решение проверки и увидеть, как из него получился текст.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Обе команды выводят текст запроса.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>direct<span class="w"> </span>--case<span class="w"> </span>S2
 python3<span class="w"> </span>chain.py<span class="w"> </span>--prompt<span class="w"> </span>extract<span class="w"> </span>--case<span class="w"> </span>S2
 </code></pre></div>
 <p>Если у вас работает Ollama, можно собрать новую запись сразу для всех пяти заявок. Подставьте имя установленной локальной модели вместо <code>MODEL_NAME</code>. Скрипт запускает модель отдельно для каждой инструкции. Параметр <code>--output</code> поставьте перед <code>ollama</code>. Начиная со слова <code>ollama</code>, сборщик передаёт все аргументы программе запуска модели. После успешной записи <code>chain.py</code> прочитает тот же файл в UTF-8. Эталоны останутся прежними. <a href="record.py">Скрипт сбора ответов</a> · <a href="https://docs.ollama.com/cli">Команды Ollama</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span> Показать установленные модели без генерации ответа.</div>
+
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>ls
-python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
-python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Новые ответы через указанную команду Ollama.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>record.py<span class="w"> </span>--output<span class="w"> </span>my-records.json<span class="w"> </span>ollama<span class="w"> </span>run<span class="w"> </span>MODEL_NAME
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Проверить только что сохранённые ответы.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>chain.py<span class="w"> </span>--records<span class="w"> </span>my-records.json
 </code></pre></div>
 <p>В этой главе порядок работы был известен заранее. Следующий вопрос возникает, когда заранее неизвестно, <strong>какой</strong> обработчик должен получить запрос. Этому посвящена <a href="../routing/">глава 3 о маршрутизации</a>.</p>
 

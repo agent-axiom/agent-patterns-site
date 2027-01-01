@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1526,6 +1528,8 @@
 <p>Зачем оставлять агенту этот выбор? Для M2 достаточно поменять группировку в <code>get_counts</code> на <code>channel</code>. Инструмент вернёт две строки, и одна формула даст проверяемый ответ по каждому каналу. Но у такого интерфейса есть цена. При сборке формулы агент по-прежнему может выбрать поле <code>placed</code> вместо <code>delivered</code>. Оба присутствуют в ответе, оба содержат целые числа. Деление выполнится без ошибки.</p>
 <h2 id="_3">Что берёт на себя одна функция</h2>
 <p>У составного инструмента стабильная работа спрятана за одним вызовом. Функция сама читает определение, запрашивает количества за нужный месяц, по ключу находит единицу и подставляет в расчёт поля из определения. Её можно вызвать и из обычной программы. Распакуйте <a href="experiment.zip">пример для Python</a> и запустите этот фрагмент в интерпретаторе из той же папки.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">Tools</span><span class="p">,</span> <span class="n">load_json</span>
 
 <span class="n">sources</span> <span class="o">=</span> <span class="n">Tools</span><span class="p">(</span><span class="n">load_json</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data.json"</span><span class="p">))</span>
@@ -1582,12 +1586,16 @@
 <h2 id="_5">Что именно исполняет пример</h2>
 <p>В записи — действия, которые агент в Codex выбрал для четырёх запросов, получая ответы доступных ему инструментов. Сохранены имена функций, их аргументы и завершающий выбор полей. Это запись одного опыта, по ней нельзя оценить, как часто модель ошибается. При каждом запуске программа заново исполняет эти действия на данных. Период и группировку для составной функции берём из того же вызова <code>get_counts</code>, который использовал агент. Так оба пути считают одну и ту же выборку. Отдельный эталон нужен только после расчёта. В нём проверяются и число, и единица, и то, из каких полей и за какой период получен результат. <a href="decisions.json">Действия агента</a> · <a href="expected.json">Эталоны четырёх запросов</a></p>
 <p>Для офлайн-запуска достаточно Python 3.12. Первая команда сравнит все четыре запроса, вторая покажет подмену на мартовских данных, третья напечатает все аргументы и результаты вызовов для разбивки по каналам.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M3<span class="w"> </span>--wrong-denominator
 python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--json
 </code></pre></div>
 <h3 id="read-accounting">Кто читает повторно?</h3>
 <p>Запустите <a href="read_counts.py">проверку M1</a> из архива главы. Скрипт подставляет в <code>live.py</code> действия из записи вместо ответов модели. Ollama для этого запуска не нужна.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>read_counts.py
 </code></pre></div>
 <p>В первой части вывода найдите две строки. В строке <code>agent</code> — три чтения по выбору агента. Получив <code>finish</code>, программа проверяет запись через <code>replay_agent</code>. Она заново читает определение, количества и единицу. Эти три чтения видны в строке <code>replay_agent</code>. Само действие <code>finish</code> источник не запрашивает.</p>
@@ -1595,8 +1603,13 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--case<span 
 <p>Если журнал обновился между расчётом и проверкой, один и тот же запрос может вернуть другие числа. Для изменяемых источников сохраняйте ответы инструментов вместе с аргументами и версией среза. Проверяйте расчёт по тем данным, которые видел агент.</p>
 <h3 id="record-actions">Как получить новую запись</h3>
 <p>Можно отделить проверку расчёта от проверки самой модели. Если у вас запущен локальный Ollama, подставьте имя установленной модели вместо <code>MODEL_NAME</code>. Скрипт отправит ей тексты запросов, будет передавать результаты выбранных инструментов и сохранит новую запись. Для каждого запроса начинается новый диалог. Скрипт выводит число чтений агента и проверяющей программы отдельно. Сравните выбор месяца, группировки и знаменателя. <a href="live.py">Скрипт для новых прогонов</a> · <a href="https://docs.ollama.com/api/chat">Локальный API Ollama</a></p>
+<div class="run-modes"><span class="run-mode run-mode-model">Вызов модели</span> Ollama выбирает действия.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>live.py<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-decisions.json
-python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Воспроизведение</span> Проверить сохранённые действия.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<span class="w"> </span>my-decisions.json
 </code></pre></div>
 <h2 id="tool-catalog">Какие инструменты увидит агент</h2>
 <p>«А если считать по месяцу оформления?» В M1 мы знаем, что из 100 февральских доставок вернули 10. Сколько из этих заказов оформили ещё в январе, в выгрузке не сказано. Для нового опыта добавим отдельную сводку. Из 125 заказов, оформленных в феврале, к тому же 15 мая вернули 5. Получаем <strong>4 %</strong>. Делить прежние 10 на 125 по-прежнему нельзя.</p>
@@ -1623,6 +1636,8 @@ python3<span class="w"> </span>experiment.py<span class="w"> </span>--decisions<
 <p>У двух счётчиков вместо <code>rate</code> стоит <code>count</code>. Какую карточку вернёт поиск, если показать можно только одну? Хватит ли её для ответа?</p>
 <p><a href="catalog.html">Проверить выбор в браузере</a> · <a href="catalog.py">Код</a> · <a href="experiment.zip">Архив главы</a></p>
 <p><strong>Теперь разберите K2.</strong> «Какова доля возвратов по заказам за февраль?» Метки — <code>returns</code>, <code>rate</code>, <code>orders</code>. Динамический поиск покажет две карточки в порядке убывания числа совпадений. Если клиент не уточнил, по какой дате считать, агент берёт первую подходящую функцию. Какую он выберет? Что изменится, если по умолчанию считать по месяцу доставки? Запишите прогноз и выполните команды из папки примера.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py
 python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K4<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
 python3<span class="w"> </span>catalog.py<span class="w"> </span>--case<span class="w"> </span>K2<span class="w"> </span>--k<span class="w"> </span><span class="m">2</span>
@@ -1678,6 +1693,8 @@ python3<span class="w"> </span>catalog.py<span class="w"> </span>--k<span class=
 <li>В контрольном случае увеличим все счётчики маркетплейса в четыре раза. Получится 24 возврата на 80 доставок. Сайт остаётся прежним. Предскажите, что произойдёт с долями по каналам, их средним и общей долей.</li>
 </ol>
 <p>Распакуйте архив и выполните обе команды в папке с <code>experiment.py</code>. Первая использует февральские данные, вторая меняет только объём маркетплейса в копии данных. <a href="experiment.zip">Архив главы</a> · <a href="channel_shares.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py
 python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>equal-volume<span class="w"> </span>--json
 </code></pre></div>
@@ -1728,6 +1745,8 @@ python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<s
 <p>В JSON у <code>breakdown</code> есть период, дата среза, версия определения и единица. В <code>channels</code> возвращаются доли вместе с числителями и знаменателями. В <code>pooled</code> лежат сводные количества и общая доля. Для сравнения скрипт отдельно выводит среднее в <code>mean</code>. Оно тоже вычисляется из исходных количеств с округлением только на последнем шаге. Так можно сравнить именно способы задать веса. Трасса показывает те же три чтения, включая одно чтение сгруппированных данных.</p>
 </details>
 <p><strong>Проверьте границы контракта.</strong> Какие строки должен вернуть инструмент, если записи есть, а доставок ноль? Что он сообщит, если записей за месяц вовсе нет? Предскажите результат и сравните статусы двух запусков.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>march<span class="w"> </span>--json
 python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<span class="w"> </span>april<span class="w"> </span>--json
 </code></pre></div>
@@ -1743,6 +1762,8 @@ python3<span class="w"> </span>channel_shares.py<span class="w"> </span>--case<s
 <li>Представьте, что обе строки на месте, но в обеих по нулю доставок. Какой вывод можно сделать о полноте данных и что покажет общий процент?</li>
 </ol>
 <p>Распакуйте архив и выполните команды в папке с <code>experiment.py</code>. Первая команда ставит два нуля в счётчики возвратов и доставок маркетплейса. Вторая убирает эту строку из копии февральских данных. <a href="experiment.zip">Архив главы</a> · <a href="channel_coverage.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--json
 python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>missing-channel<span class="w"> </span>--json
 </code></pre></div>
@@ -1783,6 +1804,8 @@ python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case
 <p>Инструмент возвращает период, дату среза и версию определения вместе с количеством возвратов и доставок. Такое описание позволяет при следующем чтении проверить, что пришедшая строка относится к той же выборке, прежде чем пересчитывать итог.</p>
 </details>
 <p><strong>Проверьте настоящий ноль процентов.</strong> Маркетплейс сообщает о 20 доставках и нуле возвратов. Предскажите его долю и общий процент, затем сверяйтесь с результатом.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case<span class="w"> </span>zero-returns<span class="w"> </span>--json
 </code></pre></div>
 <details>
@@ -1799,6 +1822,8 @@ python3<span class="w"> </span>channel_coverage.py<span class="w"> </span>--case
 <li>Теперь представьте, что 22 мая пришла строка маркетплейса на срезе за 15 мая. В ней 6 возвратов из 20. Изменится ли решение проверяющей ветки?</li>
 </ol>
 <p>Распакуйте архив и выполните команды в папке с <code>experiment.py</code>. Первая берёт строки с разными датами среза. Вторая использует поздно полученную строку на запрошенную дату. <a href="experiment.zip">Архив главы</a> · <a href="snapshot_dates.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--json
 python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>same-snapshot<span class="w"> </span>--json
 </code></pre></div>
@@ -1831,6 +1856,8 @@ python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<s
 <p>Если нужен исходный отчёт, запросите недостающую строку с тем же периодом доставки, определением <code>v1</code> и датой среза 15 мая. Если аналитик решил обновить отчёт, зафиксируйте новую дату и получите строки обоих каналов на неё. Принимающая сторона сможет проверить общий итог по трём реквизитам выборки и по исходным количествам.</p>
 </details>
 <p><strong>Проверьте две строки с новой датой.</strong> Сайт тоже обновился на 22 мая и вернул 5 из 80. Маркетплейс по-прежнему даёт 7 из 20 на ту же дату. Сначала отчёт всё ещё запрошен на 15 мая. Затем аналитик явно просит пересчитать его на 22 мая. Предскажите, когда <code>checked</code> вернёт общий процент.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>wrong-snapshot<span class="w"> </span>--json
 python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<span class="w"> </span>new-snapshot<span class="w"> </span>--json
 </code></pre></div>
@@ -1847,6 +1874,8 @@ python3<span class="w"> </span>snapshot_dates.py<span class="w"> </span>--case<s
 <li>Представьте, что маркетплейс прислал 6 из 20 по <code>v1</code>. Какой итог теперь вернут обе ветки?</li>
 </ol>
 <p>Запустите команды из папки с <code>experiment.py</code> в распакованном архиве. Первая использует строки с разными версиями определения. Во второй обе строки рассчитаны по <code>v1</code>. <a href="experiment.zip">Архив главы</a> · <a href="metric_versions.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--json
 python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>same-version<span class="w"> </span>--json
 </code></pre></div>
@@ -1878,6 +1907,8 @@ python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<
 <p>Счётчик заказов с зарегистрированным возвратом не показывает, сколько заказов прошли критерий завершения. Переименование поля или замена метки версии оставит прежний счётчик. Для перехода на новое определение запросите строки обоих каналов по нужному правилу или пересчитайте оба канала из событий с идентификаторами заказов и датами регистрации и завершения возвратов.</p>
 </details>
 <p><strong>Проверьте две строки по новой версии.</strong> Сайт прислал 3 из 80 по <code>v2</code>, а маркетплейс — 4 из 20 по <code>v2</code>. Сначала запрос сохраняет <code>v1</code>. Затем аналитик явно выбирает <code>v2</code>. Предскажите, когда <code>checked</code> вернёт число.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>wrong-version<span class="w"> </span>--json
 python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<span class="w"> </span>new-version<span class="w"> </span>--json
 </code></pre></div>
@@ -1894,6 +1925,8 @@ python3<span class="w"> </span>metric_versions.py<span class="w"> </span>--case<
 <li>Представьте, что в <code>R3</code> указано 7 из 20 с тем же ключом. Какой итог выдаст простое суммирование? Что нужно выяснить, прежде чем выбрать между 6 и 7?</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая показывает точный повтор, вторая — две строки с одним ключом и разными счётчиками. <a href="experiment.zip">Архив главы</a> · <a href="duplicate_channels.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--json
 python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--case<span class="w"> </span>conflict<span class="w"> </span>--json
 </code></pre></div>
@@ -1929,7 +1962,7 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 <p>Код собирает ключ выражением <code>tuple(row[field] for field in KEY_FIELDS)</code>. Для первого получения он сохраняет счётчики. Если приходит тот же ключ с теми же счётчиками, в расчёт по-прежнему идёт одна строка. В <code>duplicates</code> остаются ключ и номера обоих получений. Так можно объяснить, почему расчёт использовал две строки из трёх.</p>
 <p>При расхождении инструмент добавляет запись в <code>conflicts</code>. Поле <code>changed_counts</code> называет различающийся счётчик. В нашем опыте это <code>returned</code>. Ветка <code>checked</code> возвращает <code>conflicting_duplicate</code> и оставляет <code>overall</code> пустым. Порядок получения сам по себе ничего не говорит об актуальности счётчиков. Если источник публикует исправления, нужны номер ревизии и правило замены или явное подтверждение от источника.</p>
 </details>
-<p><strong>Проверьте границы ключа.</strong> Запустите контроль <code>python3 duplicate_channels.py --case clean --json</code>. Здесь обе ветки получают по одной строке на канал. Затем представьте, что сайт и маркетплейс прислали одинаковые количества. Их ключи различаются по каналу, поэтому обе строки участвуют в расчёте. Если источник вместо одной строки на канал отдаёт части по складам, уточните, где находится идентификатор части и как источник гарантирует, что заказы в частях не пересекаются.</p>
+<p><span class="run-mode run-mode-scenario">Сценарий</span> <strong>Проверьте границы ключа.</strong> Запустите контроль <code>python3 duplicate_channels.py --case clean --json</code>. Здесь обе ветки получают по одной строке на канал. Затем представьте, что сайт и маркетплейс прислали одинаковые количества. Их ключи различаются по каналу, поэтому обе строки участвуют в расчёте. Если источник вместо одной строки на канал отдаёт части по складам, уточните, где находится идентификатор части и как источник гарантирует, что заказы в частях не пересекаются.</p>
 <h2 id="chapter-exercise">Итоговое упражнение. Какие строки войдут в общий итог</h2>
 <p>Аналитик запрашивает долю возвратов по всем доставленным в феврале 2026 года заказам. Для отчёта нужны сайт и маркетплейс, дата среза 15 мая и определение <code>v1</code>. По этому определению заказ попадает в числитель, если к дате среза по нему зарегистрировали хотя бы один возврат.</p>
 <p>Инструмент получил пачку строк из нескольких выгрузок. В пачке могут находиться строки для других отчётов. Задайте границы выборки по запросу аналитика, затем решите, какие строки из пачки можно использовать. Номера <code>R1</code>, <code>R2</code> и другие обозначают отдельные получения. Дробь в таблице показывает число заказов с возвратами и число доставленных заказов.</p>
@@ -1966,6 +1999,8 @@ python3<span class="w"> </span>duplicate_channels.py<span class="w"> </span>--ca
 <li>Решите, можно ли вернуть общую долю. Запишите итоговую дробь или причину, по которой инструмент остановится.</li>
 </ol>
 <p>Распакуйте архив главы и запустите команды из папки с <code>experiment.py</code>. Первая покажет результаты всех четырёх случаев. Вторая оставит только F2, чтобы было проще проверить, какие строки маркетплейса исключили. <a href="experiment.zip">Архив главы</a> · <a href="validate_breakdown.py">Код упражнения</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--json
 python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--case<span class="w"> </span>F2<span class="w"> </span>--json
 </code></pre></div>
@@ -2003,6 +2038,8 @@ python3<span class="w"> </span>validate_breakdown.py<span class="w"> </span>--ca
 <h3 id="check-return-counts">Какую ошибку скрывает общая доля?</h3>
 <p>В F2 пришла строка маркетплейса <code>R4</code> за февраль. Дата среза — 15 мая, версия — <code>v1</code>. Рассмотрите по очереди три варианта её счётчиков — 0 / 0, 1 / 0 и 21 / 20. Что получится, если сразу прибавить их к 4 / 80 сайта? В каком случае вы отправите отчёт, а в каких запросите исправление?</p>
 <p>Запишите прогноз. В <a href="count-check.html">тренажёре</a> выберите строку и нажмите «Проверить счётчики». Чтобы повторить все восемь опытов, выполните первую команду в папке <a href="experiment.zip">архива главы</a>. Вторая покажет оба результата для 21 / 20. <a href="count_check.py">Код примера</a></p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>count_check.py
 python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span class="w"> </span>excess<span class="w"> </span>--json
 </code></pre></div>
@@ -2063,7 +2100,7 @@ python3<span class="w"> </span>count_check.py<span class="w"> </span>--case<span
     <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delivered"</span><span class="p">]:</span>
         <span class="k">raise</span> <span class="n">InvalidCounts</span><span class="p">(</span><span class="n">receipt</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">,</span> <span class="s2">"exceeds_delivered"</span><span class="p">)</span>
 </code></pre></div>
-<p>Сравните в тренажёре <code>6.0 / 20</code> и <code>6 / 20</code>. Без проверки в обоих случаях получится 10%. Какую строку придётся запросить заново? Запустите <code>python3 test_return_counts.py</code> в папке примера. Один из тестов добавляет к правильной строке повтор, в котором изменился только тип счётчика.</p>
+<p><span class="run-mode run-mode-replay">Воспроизведение</span> Сравните в тренажёре <code>6.0 / 20</code> и <code>6 / 20</code>. Без проверки в обоих случаях получится 10%. Какую строку придётся запросить заново? Запустите <code>python3 test_return_counts.py</code> в папке примера. Один из тестов добавляет к правильной строке повтор, в котором изменился только тип счётчика.</p>
 </details>
 <h2 id="_6">Где провести границу инструмента</h2>
 <p>Для карточки с одним согласованным показателем я бы дал агенту составную функцию. Тогда изменение определения попадёт в расчёт в одном месте, а пользователь сможет проверить число по возвращённым количествам. Для аналитика, который исследует каналы, я бы сохранил доступ к более подробным данным. Большая доля возвратов на маркетплейсе указывает, где задать следующий вопрос. Сама по себе она не объясняет причин возвратов.</p>

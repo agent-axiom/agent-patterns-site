@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/terms.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/run-modes.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1501,6 +1503,8 @@
 <p>This format comes with a trade-off. A reader would reasonably accept “thirty days” for Q1, while the program expects the string <code>"30"</code>. We chose that contract for a machine interface and put it in the instruction. An assistant writing free-form text for people would also need an evaluation of meaning and wording. <a href="questions.json">Exact questions</a> · <a href="expected.json">Acceptance criteria</a></p>
 <h2 id="_3">Run the experiment</h2>
 <p><a href="experiment.zip">Download the example archive</a>, extract it, and open a terminal in the resulting directory. The first run uses Python 3.12 and its standard library.</p>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py
 </code></pre></div>
 <p>This command checks five saved answers against their references. <strong>It makes no model calls.</strong> On December 4, 2026, we gave Codex five separate tasks, each with one question and the same guide. We started each task with a fresh context and kept the first reply. The model saw neither the reference answers nor the scores. The recording omits the model version and generation settings. <a href="recorded.json">Recorded answers</a> · <a href="baseline.py">Example code</a></p>
@@ -1529,11 +1533,18 @@
 <p>Why look at the first two rows? An assistant that says “not enough information” to every question would pass Q4 and Q5. If we tested only those requests, it would get a perfect score without being able to state a retention period. On these five cases, the value of the direct call comes from doing two things well. It answers where the guide provides a basis and stops where the basis is missing.</p>
 <h2 id="_4">Get a new answer</h2>
 <p>Inspect the text the model would receive for Q5. The <code>--prompt</code> option only prints the prompt.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> Print the Q5 prompt without sending it.</div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--prompt<span class="w"> </span>Q5
 </code></pre></div>
 <p>You can paste the complete text into a new chat and see whether the model promises recovery. To generate all five answers again, the example supports a local Ollama instance. If the service is running and a model is already installed, replace <code>MODEL_NAME</code> with its name from the first column of <code>ollama list</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> List installed models without generating a reply.</div>
+
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>list
-python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> Ollama will answer five questions.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span class="w"> </span>MODEL_NAME<span class="w"> </span>--output<span class="w"> </span>my-run.json
 </code></pre></div>
 <p>With <code>--model</code>, the script sends <strong>five requests to Ollama, one per question</strong>. Only the question in the prompt changes between POST requests. The <code>--output</code> option saves the report to <code>my-run.json</code>. If the file already exists, the program exits with code <code>2</code> before calling the model.</p>
 <div class="highlight"><pre><span></span><code><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
@@ -1553,6 +1564,8 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--model<span c
 <span class="n">answers</span><span class="p">[</span><span class="s2">"Q5"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"known"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"да"</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">]})</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 </code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>make_candidate.py
 python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<span class="w"> </span>candidate.json
 </code></pre></div>
@@ -1626,6 +1639,8 @@ python3<span class="w"> </span>baseline.py<span class="w"> </span>--responses<sp
 <p><strong>Predict two scores.</strong> How many replies correctly decide whether to answer and give the exact value? How many can you send with the supplied citations? Look closely at B2. Why does the difference between two retention periods require just one paragraph here?</p>
 <p><a href="playground.html">Check and edit the citations in your browser</a> · <a href="experiment.zip">Download the chapter archive</a></p>
 <p>Run these commands in the extracted directory. The first evaluates the table. The second substitutes “insufficient information” for all six replies without changing the files. You'll need Python 3.12. Both runs work offline.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--abstain
 </code></pre></div>
@@ -1702,6 +1717,8 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--lang<span cl
 <p>Start with a ticket that two support engineers answered differently. Remove customer names and internal identifiers. Keep the detail that led the answers to diverge. In our case it's the word “test.” Redact that down to “workspace” and the guide can no longer settle the disagreement.</p>
 <h3 id="step-1-record-what-the-assistant-knew">Step 1. Record what the assistant knew</h3>
 <p>Make a working copy. The following command creates a new directory called <code>my-cases</code> in your current directory. If it already exists, choose another name. The program refuses to overwrite your work.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--init<span class="w"> </span>my-cases<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
 </code></pre></div>
@@ -1777,6 +1794,8 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <span class="p">}</span>
 </code></pre></div>
 <p>Ignoring the order of the citations, which paragraphs do D1 and D2 cite? Which citation needs to change when you switch from Basic to Pro? How many of the eight answers will pass each check? Run your edited set. The second command creates <code>result.json</code> in the current directory. Open it as UTF-8 and find <code>results.D2.expected.why</code>. If you used the reference answer from the walkthrough, the file will contain the expression <code>30 − 2 = 28</code>.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
+
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases
 python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span class="w"> </span>my-cases<span class="w"> </span>--output<span class="w"> </span>result.json
 </code></pre></div>
@@ -1792,7 +1811,7 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <p>We have a test workspace on Pro. We made a backup on Monday. Can we restore the cost estimate file from it on Wednesday?</p>
 </blockquote>
 <p>One engineer suggests putting <code>"2"</code> in the reference answer and citing paragraph 3. Another suggests answering “no” because two days have passed. Write two entries for your set. Have one test the retention rule and the other preserve the customer's original request. Decide what information each needs and what will happen if the assistant answers “2” twice.</p>
-<p>Save the questions and reference answers as E1 and E2. For both replies use <code>{"status":"known","value":"2","evidence":["3"]}</code>. Start with eight corrected entries. Run <code>python3 casebook.py --folder my-cases</code> before opening the solution.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> Save the questions and reference answers as E1 and E2. For both replies use <code>{"status":"known","value":"2","evidence":["3"]}</code>. Start with eight corrected entries. Run <code>python3 casebook.py --folder my-cases</code> before opening the solution.</p>
 <details>
 <summary>Check your decision and choose the next step</summary>
 <p>For E1 ask “How many days are backups kept in a test workspace on Pro?” Accept <code>"2"</code> from paragraph 3. For E2 keep the request about the estimate. Monday and Wednesday don't determine the exact elapsed hours. Even with precise times, the guide can't tell us whether the backup contained the file. The reference answer is <code>insufficient</code>, <code>null</code> and an empty list of citations. Record the missing facts in <code>why</code>.</p>
