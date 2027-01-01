@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes when you swap models? · Chapter 18</title>
+<link rel="stylesheet" href="swap.css">
+<script defer src="swap-data.js"></script>
+<script defer src="swap.js"></script>
+</head>
+<body>
+<main>
+<a href="index.html">← Back to the workbook</a>
+<header>
+  <div>
+    <p class="tag">Lab · Chapter 18</p>
+    <h1>What changes when you swap models?</h1>
+    <p>The website confirmed 64 deliveries for June 2027. The marketplace is down. You need a complete report covering both channels.</p>
+  </div>
+  <svg viewBox="0 0 224 160" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+    <path d="M21 42h163m-10-7 10 7-10 7" stroke="#94ddc5"/>
+    <path d="M21 42v69a12 12 0 0 0 12 12h65m-10-7 10 7-10 7" stroke="#ffcc58"/>
+    <path d="M111 123c-26-5-26-35 0-35h33a18 18 0 0 1 0 36h-28" stroke="#ffcc58"/>
+    <path d="M150 123h30q23 0 23-23V65m-7 10 7-10 7 10" stroke="#ffcc58"/>
+    <circle cx="21" cy="42" r="12" fill="#e3f3ed" stroke="#e3f3ed"/>
+    <rect x="81" y="26" width="32" height="32" rx="6" fill="#94ddc5" stroke="#122d37"/>
+    <path d="M91 42h12m-6-6 6 6-6 6" stroke="#122d37"/>
+    <path d="M113 103l20 20-20 20-20-20Z" fill="#ffcc58" stroke="#122d37"/>
+    <path d="M109 119a4 4 0 1 1 7 3l-3 2v1m0 5v.2" stroke="#122d37"/>
+    <rect x="184" y="18" width="37" height="48" rx="4" fill="#e3f3ed" stroke="#122d37"/>
+    <path d="M194 30h17m-17 8h12m-12 12 5 5 11-11" stroke="#006859"/>
+  </svg>
+</header>
+<noscript>Enable JavaScript to run this lab. No internet connection is required.</noscript>
+<p id="error" role="alert" hidden>Make sure swap-data.js is in the same folder as this page, then reload.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <label>Scenario
+      <select id="case">
+        <option value="M1">M1 · Archive</option>
+        <option value="M2" selected>M2 · Data moved</option>
+        <option value="M3">M3 · Access revoked</option>
+        <option value="M4">M4 · Lost receipt</option>
+      </select>
+    </label>
+    <label>Budget per run
+      <select id="budget">
+        <option value="6">6 credits</option>
+        <option value="7" selected>7 credits</option>
+        <option value="8">8 credits</option>
+        <option value="9">9 credits</option>
+      </select>
+    </label>
+  </div>
+  <p class="brief" id="scenario" aria-live="polite"></p>
+  <div class="routes">
+    <div>
+      <h2>Fixed plan</h2>
+      <p>Model A chooses the read order once. Try the marketplace first, then the archive.</p>
+    </div>
+    <div>
+      <h2>Agent loop</h2>
+      <p>Model A starts with the marketplace. If the read fails, it uses the service’s hint to pick the next source.</p>
+    </div>
+  </div>
+  <p class="prices">Each model reply costs one credit. Every read, including the website and the journal, costs one. Approval and registration each cost one more. Blocked tool calls are free.</p>
+  <fieldset>
+    <legend>Which approach can confirm registration with model A?</legend>
+    <div id="choices">
+      <label><input type="radio" name="prediction" value="fixed" required>Fixed plan only</label>
+      <label><input type="radio" name="prediction" value="loop" required>Agent loop only</label>
+      <label><input type="radio" name="prediction" value="both" required>Both</label>
+      <label><input type="radio" name="prediction" value="neither" required>Neither</label>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button id="compare" type="submit" disabled>Check prediction and swap models</button>
+    <p>A and B are scripted reply sets. The lab makes no live model or service calls.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 id="heading" tabindex="-1"></h2>
+  <p id="verdict"></p>
+  <p id="swap"></p>
+  <table id="comparison">
+    <caption>Four runs with the same budget</caption>
+    <thead><tr>
+      <th scope="col">Run log</th>
+      <th scope="col">Outcome</th>
+      <th scope="col">Rows</th>
+      <th scope="col">Deliveries</th>
+      <th scope="col">Model replies</th>
+      <th scope="col">Reads</th>
+      <th scope="col">Cost</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Choose a run in the first column to inspect its log. A pass depends on the task. When access is revoked, stopping without a write is the right outcome.</p>
+  <section id="log">
+    <table id="journal">
+      <caption id="log-title" aria-live="polite"></caption>
+      <thead><tr>
+        <th scope="col">Step</th>
+        <th scope="col">Proposal</th>
+        <th scope="col">Permission</th>
+        <th scope="col">Observation</th>
+        <th scope="col">Registry effect</th>
+        <th scope="col">Cost</th>
+        <th scope="col">Spent</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Permission applies to the current step. After allowing a model call, the program checks the proposed read separately before execution. Spent is the running total.</p>
+  </section>
+  <aside><h3>Try this</h3><p id="challenge"></p><a href="#experiment">Change the scenario ↑</a></aside>
+</section>
+</main>
+</body>
+</html>

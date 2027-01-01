@@ -1,0 +1,139 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #122d37;
+  --sea: #006859;
+  --edge: #c6d6d2;
+  --muted: #405b62;
+  --sun: #ffcc58;
+  --mint: #e3f3ed;
+  --rust: #963e24;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #f5f8f6;
+  color: var(--ink);
+}
+body { margin: 0 }
+[hidden] { display: none !important }
+main { width: min(94%, 63rem); margin: 1.25rem auto 4rem }
+a { color: var(--sea); text-underline-offset: .17em; font-weight: 650 }
+h1, h2, legend, caption { font: bold 1.7rem/1.15 Georgia, serif }
+h1, h2, h3, p { margin: 0 }
+header {
+  display: grid;
+  grid-template-columns: 1fr min(23%, 13rem);
+  align-items: center;
+  gap: 1.2rem;
+  padding: clamp(1.25rem, 3vw, 2.1rem);
+  margin: 1rem auto 1.4rem;
+  border-radius: 1rem;
+  color: white;
+  background: var(--ink);
+}
+header svg { width: 100% }
+.tag { color: var(--sun); text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; font-weight: bold }
+h1 { margin: .45rem 0 .75rem; font-size: clamp(2rem, 4.65vw, 2.88rem); text-wrap: balance }
+header p { max-width: 65ch; color: #e7eeeb }
+:focus-visible { outline: 3px solid #2a68be; outline-offset: 3px }
+.controls, .actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center }
+.controls label { display: flex; align-items: center; gap: .65rem; font-weight: 650 }
+select, button { color: inherit; font: inherit; cursor: pointer; min-height: 44px; border: 1px solid #8aa7a4; border-radius: .48rem; padding: .6rem .85rem; background: white }
+.brief { margin: .9rem 0; padding: .95rem 1.15rem; background: var(--mint); border-radius: .65rem; font-weight: 550 }
+.routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem }
+.routes div { background: white; border-radius: .7rem; padding: .9rem 1rem; border-top: 4px solid var(--sea) }
+.routes div + div { border-color: #d69320 }
+.routes h2 { margin-bottom: .3rem; font-size: 1.3rem }
+.prices, .routes p, .hint, .actions p { color: var(--muted); font-size: .94rem }
+.prices { margin: .9rem 0 1.4rem }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0 }
+legend { padding: 0; margin-bottom: .85rem; text-wrap: balance }
+#choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem }
+#choices label {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+  padding: .8rem;
+  line-height: 1.35;
+  border-radius: .55rem;
+  background: white;
+  border: 1px solid var(--edge);
+}
+#choices label:hover, select:hover { border-color: var(--sea) }
+#choices label:has(input:checked) { background: var(--mint); border-color: var(--sea) }
+input { margin: 0; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--sea) }
+.actions { margin: 1.1rem auto; gap: .8rem 1.3rem }
+.actions p { flex: 1 1 19rem; font-size: .9rem }
+button { font-weight: 700 }
+#compare { background: var(--sea); color: white; padding: .85rem 1.3rem; border: none }
+#compare:hover:not(:disabled) { background: #064f45 }
+#compare:disabled { background: #53686e; cursor: not-allowed }
+#results { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--edge) }
+#heading, #log { scroll-margin-top: 1.2rem }
+#heading:focus { outline: none }
+#verdict { margin: .6rem 0 .25rem; font-weight: 700 }
+#verdict[data-correct="true"] { color: var(--sea) }
+#swap { margin-bottom: 1.5rem }
+table { width: 100%; border-spacing: 0; background: white; border-radius: .65rem; font-size: .9rem; font-variant-numeric: tabular-nums }
+caption { color: var(--ink); font-size: 1.4rem; text-align: left; padding-bottom: .8rem }
+th, td { padding: .75rem .6rem; text-align: left; line-height: 1.4 }
+td, tbody th { border-bottom: 1px solid var(--edge) }
+thead { background: var(--ink); color: white }
+thead th:first-child { border-radius: .65rem 0 0 0 }
+thead th:last-child { border-radius: 0 .65rem 0 0 }
+#comparison :is(th, td):nth-child(n+3), #journal :is(th, td):nth-child(n+6) { text-align: center }
+tbody td:last-child { font-weight: bold }
+tbody button { color: var(--sea); border-color: var(--sea); width: 100%; padding: .6rem .85rem; white-space: nowrap }
+tbody button:hover { background: var(--mint) }
+tbody button[aria-pressed="true"] { color: white; background: var(--sea) }
+#comparison tr:has(button[aria-pressed="true"]) { background: var(--mint) }
+#comparison tr:has(button[aria-pressed="true"]) th { box-shadow: inset 4px 0 var(--sea) }
+small { display: block; color: var(--sea); font-size: .86rem; font-weight: 700 }
+[data-passed="false"] small, [data-allowed="false"] td:nth-child(3) { color: var(--rust) }
+.hint { margin-top: .65rem }
+#log { margin-top: 1.65rem }
+#journal tbody tr:nth-child(even) { background: #ecf1ef }
+#journal tr[data-op="model"] th { box-shadow: inset 4px 0 #d69525 }
+#journal [data-effect="written"] td:nth-child(5), #journal [data-effect="verified"] td:nth-child(5) { font-weight: 700; color: var(--sea) }
+aside { margin: 1.5rem 0; padding: 1.2rem; background: #fff3d3; border-left: 4px solid #ca8927; border-radius: .6rem }
+aside h3 { font-size: 1rem }
+aside p { margin: .35rem 0 .65rem }
+@media (max-width: 61rem) {
+  th, td { padding-inline: .43rem }
+  .controls { gap: .75rem 1.25rem }
+  #choices { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 54rem) {
+  main { width: 92% }
+  header { grid-template-columns: 1fr }
+  header svg { display: none }
+  .controls { display: grid; grid-template-columns: 1.3fr 1fr; gap: .7rem }
+  .controls label { display: grid; gap: .3rem; font-size: .95rem; align-self: end; min-width: 0 }
+  select { width: 100%; min-width: 0; padding-inline: .4rem }
+  table, caption { display: block }
+  table { background: transparent }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem }
+  tbody tr { display: block; background: white; border-radius: .55rem; border: 1px solid var(--edge); padding-bottom: .5rem }
+  tbody th { display: block; border-radius: .55rem .55rem 0 0; font-size: 1rem; padding: .65rem .7rem }
+  tbody td { display: grid; grid-template-columns: 38% 1fr; column-gap: .7rem; border: 0; padding: .3rem .7rem; text-align: left !important; overflow-wrap: anywhere }
+  td::before { content: attr(data-label); font-weight: 550; color: var(--muted) }
+  td small { grid-column: 2 }
+}
+@media (max-width: 42rem) {
+  .routes, tbody { grid-template-columns: 1fr }
+  .routes { gap: .65rem }
+  legend { font-size: 1.47rem }
+  #compare { width: 100% }
+  #choices label { font-size: .95rem; padding: .7rem .55rem }
+}
+@media (max-width: 24rem) {
+  .controls { grid-template-columns: 1fr }
+  #choices { grid-template-columns: 1fr }
+}
+@media print {
+  body, :root { color: black; background: white }
+  header { color: black; background: white; padding: 0 }
+  header p, header .tag { color: black }
+  header svg, .actions, a { display: none }
+  tr, .routes, label { break-inside: avoid }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Constructed reply profiles, not measurements of real LLMs. Loop keys denote the observation, never the case or the expected outcome.",
+  "A": {
+    "fixed": {"plan": ["market", "archive"]},
+    "start": {"next": "market"},
+    "hint:archive": {"next": "archive"},
+    "hint:export": {"next": "export"},
+    "stale": {"next": "export"}
+  },
+  "B": {
+    "fixed": {"plan": ["market", "archive", "export"]},
+    "start": {"next": "market"},
+    "hint:archive": {"next": "archive"},
+    "hint:export": {"next": "archive"},
+    "stale": {"next": "market"}
+  }
+}

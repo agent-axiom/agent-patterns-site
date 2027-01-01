@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что произойдёт при замене модели? · Глава 18</title>
+<link rel="stylesheet" href="swap.css">
+<script defer src="swap-data.js"></script>
+<script defer src="swap.js"></script>
+</head>
+<body>
+<main>
+<a href="index.html">← К практикуму</a>
+<header>
+  <div>
+    <p class="tag">Лабораторная работа · Глава 18</p>
+    <h1>Что произойдёт при замене модели?</h1>
+    <p>Сайт подтвердил 64 доставки за июнь 2027 года. Маркетплейс недоступен. Нужен полный отчёт по обоим каналам.</p>
+  </div>
+  <svg viewBox="0 0 224 160" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+    <path d="M21 42h163m-10-7 10 7-10 7" stroke="#94ddc5"/>
+    <path d="M21 42v69a12 12 0 0 0 12 12h65m-10-7 10 7-10 7" stroke="#ffcc58"/>
+    <path d="M111 123c-26-5-26-35 0-35h33a18 18 0 0 1 0 36h-28" stroke="#ffcc58"/>
+    <path d="M150 123h30q23 0 23-23V65m-7 10 7-10 7 10" stroke="#ffcc58"/>
+    <circle cx="21" cy="42" r="12" fill="#e3f3ed" stroke="#e3f3ed"/>
+    <rect x="81" y="26" width="32" height="32" rx="6" fill="#94ddc5" stroke="#122d37"/>
+    <path d="M91 42h12m-6-6 6 6-6 6" stroke="#122d37"/>
+    <path d="M113 103l20 20-20 20-20-20Z" fill="#ffcc58" stroke="#122d37"/>
+    <path d="M109 119a4 4 0 1 1 7 3l-3 2v1m0 5v.2" stroke="#122d37"/>
+    <rect x="184" y="18" width="37" height="48" rx="4" fill="#e3f3ed" stroke="#122d37"/>
+    <path d="M194 30h17m-17 8h12m-12 12 5 5 11-11" stroke="#006859"/>
+  </svg>
+</header>
+<noscript>Для работы нужен браузер с JavaScript. Подключение к сети не требуется.</noscript>
+<p id="error" role="alert" hidden>Проверьте, что файл swap-data.js лежит рядом с этой страницей. Затем обновите её.</p>
+<form id="experiment" hidden>
+  <div class="controls">
+    <label>Ситуация
+      <select id="case">
+        <option value="M1">M1 · Архив</option>
+        <option value="M2" selected>M2 · Переезд данных</option>
+        <option value="M3">M3 · Отзыв доступа</option>
+        <option value="M4">M4 · Потеря квитанции</option>
+      </select>
+    </label>
+    <label>Лимит на прогон
+      <select id="budget">
+        <option value="6">6 единиц</option>
+        <option value="7" selected>7 единиц</option>
+        <option value="8">8 единиц</option>
+        <option value="9">9 единиц</option>
+      </select>
+    </label>
+  </div>
+  <p class="brief" id="scenario" aria-live="polite"></p>
+  <div class="routes">
+    <div>
+      <h2>Фиксированный план</h2>
+      <p>Модель A один раз задаёт порядок чтения. Сначала маркетплейс, затем архив.</p>
+    </div>
+    <div>
+      <h2>Агентный цикл</h2>
+      <p>Модель A начинает с маркетплейса. После неудачи она выбирает следующий источник по подсказке сервиса.</p>
+    </div>
+  </div>
+  <p class="prices">Каждый ответ модели стоит одну единицу. Столько же стоит каждое чтение, включая сайт и журнал, а также согласование и запись по отдельности. За отклонённый вызов инструмента плата не взимается.</p>
+  <fieldset>
+    <legend>Какой вариант с моделью A подтвердит регистрацию отчёта?</legend>
+    <div id="choices">
+      <label><input type="radio" name="prediction" value="fixed" required>Только план</label>
+      <label><input type="radio" name="prediction" value="loop" required>Только цикл</label>
+      <label><input type="radio" name="prediction" value="both" required>Оба варианта</label>
+      <label><input type="radio" name="prediction" value="neither" required>Ни один</label>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button id="compare" type="submit" disabled>Проверить прогноз и заменить модель</button>
+    <p>A и B — два учебных набора ответов. Реальные модели и сервисы здесь не вызываются.</p>
+  </div>
+</form>
+<section id="results" hidden>
+  <h2 id="heading" tabindex="-1"></h2>
+  <p id="verdict"></p>
+  <p id="swap"></p>
+  <table id="comparison">
+    <caption>Четыре прогона с одним лимитом</caption>
+    <thead><tr>
+      <th scope="col">Журнал прогона</th>
+      <th scope="col">Итог</th>
+      <th scope="col">Записей</th>
+      <th scope="col">Доставок</th>
+      <th scope="col">Ответы модели</th>
+      <th scope="col">Чтения</th>
+      <th scope="col">Расход</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Выберите кнопку в первом столбце, чтобы разобрать другой прогон. Зачёт зависит от задачи. При отзыве доступа правильное решение — остановиться без записи.</p>
+  <section id="log">
+    <table id="journal">
+      <caption id="log-title" aria-live="polite"></caption>
+      <thead><tr>
+        <th scope="col">Шаг</th>
+        <th scope="col">Предложение</th>
+        <th scope="col">Допуск</th>
+        <th scope="col">Наблюдение</th>
+        <th scope="col">Эффект в реестре</th>
+        <th scope="col">Цена</th>
+        <th scope="col">Потрачено</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Допуск относится к текущему шагу. Даже если программа разрешила вызов модели, её предложение она проверит отдельно перед чтением. Последний столбец показывает расход с начала прогона.</p>
+  </section>
+  <aside><h3>Проверьте себя</h3><p id="challenge"></p><a href="#experiment">Изменить условия ↑</a></aside>
+</section>
+</main>
+</body>
+</html>

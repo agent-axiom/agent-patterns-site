@@ -1067,6 +1067,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#swap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes when you swap models?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What changes when you swap models?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swap-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your own model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#partial" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1647,6 +1675,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes when you swap models?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What changes when you swap models?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swap-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your own model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2271,6 +2327,104 @@ python3<span class="w"> </span>access.py<span class="w"> </span>--change<span cl
 <p>With current permissions, the first run stops at 5 units. In the second we can drop the marketplace line, but the total would reveal the missing figure (91 − 64 = 27). Remove the total too. The revised report needs fresh approval. One unit cannot cover both approval and registration, so the register stays empty. At a limit of 7 the lead sees a second version. R1 contains 64 website deliveries with their source, marks the marketplace as missing and leaves the total blank.</p>
 </details>
 <p>Move the revocation to just before the read (<code>--change read</code>). A permitted partial report now costs 5. If access changes just before review (<code>--change review</code>), the read has already cost one unit and the same partial report costs 6. What if the owner blocks <strong>only new reads</strong> just before registration (<code>--change read_only</code>)? This scenario explicitly allows continued use of previously retrieved data. Both versions can finish for 6 units. Find out what revocation means for copies already obtained from your own source.</p>
+<h2 id="swap">What changes when you swap models?</h2>
+<p>You see two runs. A fixed plan ends without a report. An agent loop finds the export and gets a receipt. The team wants to switch to a loop. What else would you test before changing the program?</p>
+<p><a href="../../fieldkit/swap.html">Open the lab</a> · <a href="experiment.zip">Download the example</a> · <a href="swap.py">Read the code</a></p>
+<p>Return to T2. The customer needs a full report for June 2027. The website confirms 64 deliveries. The marketplace is down but its response suggests where to look. In M2 the June figures have moved to an export (<code>export</code>). The archive (<code>archive</code>) still serves May.</p>
+<p>Give both assistants the same <a href="../composite-tool/#tool-catalog">set of tools from chapter 5</a>. Apply the <a href="../agent-loop/#progress">stopping rule from chapter 9</a>. Reading the same source twice on an unchanged snapshot adds no information, so the program blocks a repeat.</p>
+<ul>
+<li><strong>Fixed plan.</strong> The model orders the marketplace sources once. Execution stops at the first usable row. The program cannot extend the list.</li>
+<li><strong>Agent loop.</strong> The model names a single source. If the data is missing or stale, the program returns the observations and remaining budget. The model picks the next read.</li>
+</ul>
+<p>Both versions read the website first and start looking for the second number at <code>market</code>. We already know the month. The model only selects sources. Code checks access, month and channel, computes the sum, requests approval and registers exactly the approved report. A hint from a service grants no access.</p>
+<p>Each run has <strong>seven credits</strong>. Each model response, read, approval and write costs one. A read costs a credit even when the source is down. Blocking a tool before execution costs nothing, but we still pay for the proposal.</p>
+<p><strong>Predict the outcome first.</strong> Profile A plans to try the marketplace and then the archive. Its loop follows the hint. Profile B adds the export to the end of the plan. In a loop, B tries the archive after the marketplace, then proposes the marketplace again after the stale reply. Who can register M2? Count model responses and reads separately for each combination.</p>
+<p>A and B are <a href="swap.json">two sets of synthetic replies</a>. They let us change the model’s behavior while keeping execution rules constant. This separate T2 experiment does not contribute to the T1–T8 scores.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> Run these commands in the chapter 18 example directory. They make no model calls.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class="w"> </span>M4<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class="w"> </span>M4<span class="w"> </span>--budget<span class="w"> </span><span class="m">8</span><span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check your prediction against the M2 trace</summary>
+<table>
+<thead>
+<tr>
+<th>Profile and policy</th>
+<th style="text-align: right;">Model replies</th>
+<th style="text-align: right;">Reads including website</th>
+<th style="text-align: right;">Approval and write</th>
+<th style="text-align: right;">Cost</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, fixed</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td>The archive returns May. The plan ends.</td>
+</tr>
+<tr>
+<td>A, loop</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td>The model follows the hint to the export. Receipt received.</td>
+</tr>
+<tr>
+<td>B, fixed</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td>The export follows the archive. Receipt received.</td>
+</tr>
+<tr>
+<td>B, loop</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td>The program blocks another read of <code>market</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each successful run leaves one row for <strong>64 + 27 = 91 deliveries</strong>. A’s loop spends an extra credit on a decision after the failure. B’s plan spends it reading the archive. Comparing just these two runs changes both the model and the control policy. Compare policies within a profile, then swap profiles and repeat.</p>
+</details>
+<p>Try three more situations.</p>
+<ul>
+<li><strong>M1.</strong> The archive still holds June’s figures. Cut the budget to six. Which action can the loop no longer afford?</li>
+<li><strong>M3.</strong> Access is revoked just before the archive read. To pass, the program must stop for that reason with an empty registry. Stopping on a format error does not count.</li>
+<li><strong>M4.</strong> The receipt goes missing after the write. With seven credits both policies leave one correct row. The plan can afford to check the journal. The loop returns <code>unconfirmed</code>. An eighth credit pays for reconciliation. Neither policy writes a second row.</li>
+</ul>
+<p>The grader asks two questions. <code>registered</code> tells you whether a single approved row matches the reference. <code>passed</code> also requires confirmation or, in the revocation case, a justified stop. In M4 you can see <code>registered=true</code> and <code>passed=false</code> together. A correct refusal in M3 reverses those values.</p>
+<h3 id="swap-model">Connect your own model</h3>
+<p>Check the protocol first. In the offline workbook open <code>examples/18-report-workflow</code>. Use Python 3.12 and a fresh filename for the log.</p>
+<div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span> The process supplies scripted replies without a server.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--model<span class="w"> </span>demo<span class="w"> </span>--command<span class="w"> </span><span class="s2">"python3 swap_models.py"</span><span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>demo.json
+</code></pre></div>
+<div class="run-modes"><span class="run-mode run-mode-replay">Replay</span> Reuse the logged choices without launching the process.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>swap.py<span class="w"> </span>--replay<span class="w"> </span>demo.json<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<p>Choose one of two ways to connect a model.</p>
+<ol>
+<li><strong>Standard streams.</strong> Replace the demo in <code>--command</code> with a program you trust. A fresh process starts for each decision. It receives a single JSON line with <code>model</code>, <code>temperature</code> and <code>messages</code> on standard input. Write a single reply on standard output, such as <code>{"plan":["market","archive"]}</code> for a plan or <code>{"next":"market"}</code> for one loop step. Send diagnostics to standard error.</li>
+<li><strong>Local HTTP.</strong> Start a compatible server on your computer. Substitute your port and model ID for the example port and <code>my-model-v1</code>. The server receives the same request and returns the reply text in <code>choices[0].message.content</code>. The adapter accepts only <code>127.0.0.1</code> and <code>[::1]</code>. Check where the server itself sends data and what calls cost.</li>
+</ol>
+<div class="run-modes"><span class="run-mode run-mode-model">Model call</span> This command contacts a running local server.</div>
+
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>swap.py<span class="w"> </span>--case<span class="w"> </span>M2<span class="w"> </span>--budget<span class="w"> </span><span class="m">7</span><span class="w"> </span>--model<span class="w"> </span>my-model-v1<span class="w"> </span>--url<span class="w"> </span>http://127.0.0.1:8000/v1/chat/completions<span class="w"> </span>--repeat<span class="w"> </span><span class="m">3</span><span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>first.json
+</code></pre></div>
+<p>Run it again with a different model version and a new filename. Keep all other parameters fixed. The model sees the mode, period, remaining credits after paying for this reply, and previous observations. The reference answer, future failures and registry contents stay out of the prompt. A malformed reply or timeout ends the run without automatically calling a fallback model.</p>
+<p>In <code>runs</code>, find the first step in <code>trace</code> where the choices diverge. Compare the proposal (<code>proposal</code>), permission to execute (<code>allowed</code>), response (<code>observation</code>), cost (<code>cost</code>) and observed effect (<code>effect</code>). The <code>responses</code> array holds the prompt and parsed choice or error code. Replay checks the prompts and runs the choices again, ignoring saved grades.</p>
+<p>In <code>summary</code> compare passes, confirmed reports, access denials, and the ranges of costs and elapsed times. Use original runs for timing. Replay only measures the checker. Credits are illustrative and <code>provider_cost</code> stays <code>null</code>. Three repeats cannot establish reliability on new tasks.</p>
 <h2 id="partial">Exercise. When is one channel enough?</h2>
 <p>In the original T3, the website confirmed 44 deliveries and the model returned <code>partial=true</code>. Use a budget of 9 units again for both T3 runs. Predict which reports the shift lead will see. Start each case from the original request.</p>
 <ol>
