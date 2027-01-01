@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How many packs should ship? · Chapter 17</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="consensus.css">
+  <script type="module" src="consensus.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#consensus">← Chapter 17. Outcome verification</a>
+    <a href="experiment.zip">Download example (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>How many packs should ship?</h1>
+    <p>Order O3 calls for all the packs left in stock. Some cartons have already shipped. Set aside a sample from each remaining carton.</p>
+  </header>
+  <noscript>Enable JavaScript or run consensus.py from the archive.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel slip">
+        <h2>Dispatch note O3</h2>
+        <dl>
+          <div><dt>Original cartons</dt><dd id="boxes"></dd></div>
+          <div><dt>Cartons shipped</dt><dd id="shipped"></dd></div>
+          <div><dt>Packs per carton</dt><dd id="per_box"></dd></div>
+          <div><dt>Sample packs per remaining carton</dt><dd id="samples_per_box"></dd></div>
+        </dl>
+        <label><input id="missing" type="checkbox"> Hide the number of cartons shipped</label>
+      </section>
+      <section class="panel">
+        <h2>Model outputs</h2>
+        <label class="picker">Attempt numbers
+          <select id="attempts">
+            <option value="1,2,3">1, 2, 3</option>
+            <option value="1,2,4">1, 2, 4</option>
+            <option value="1,3,4">1, 3, 4</option>
+            <option value="2,3,4">2, 3, 4</option>
+          </select>
+        </label>
+        <ol id="votes"></ol>
+        <p class="muted">Each number is the quantity of packs the model proposed shipping.</p>
+      </section>
+    </div>
+    <h2 id="question">What can you calculate from the dispatch note?</h2>
+    <div class="choices" role="group" aria-labelledby="question">
+      <button data-choice="22">22</button>
+      <button data-choice="28">28</button>
+      <button data-choice="30">30</button>
+      <button data-choice="stopped">Insufficient data</button>
+    </div>
+  </fieldset>
+  <section id="results" hidden>
+    <h2 id="feedback" tabindex="-1"></h2>
+    <p id="proof"></p>
+    <div class="strategies">
+      <article id="retry" class="panel">
+        <h3>Regenerate</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Replace the first answer with the second in this trio. The model gets no feedback.</p>
+        <small></small>
+      </article>
+      <article id="vote" class="panel">
+        <h3>Majority vote</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Use a quantity only if it receives at least two of the three votes.</p>
+        <small></small>
+      </article>
+      <article id="recount" class="panel">
+        <h3>Independent calculation</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Use the dispatch note alone. Model outputs play no part in the calculation.</p>
+        <small></small>
+      </article>
+    </div>
+    <p class="muted">Generation counts include the first answer when the method uses it. We compare the selected quantity with the reference only after choosing it. Nothing is written to the register.</p>
+    <table>
+      <caption>All trios from four attempts</caption>
+      <thead><tr><th scope="col">Attempts</th><th scope="col">Outputs</th><th scope="col">Vote result</th></tr></thead>
+      <tbody id="triples"></tbody>
+    </table>
+    <p id="lesson"></p>
+    <details>
+      <summary>Current results (JSON)</summary>
+      <pre id="report"></pre>
+    </details>
+  </section>
+  <footer class="muted">
+    <p>This page replays recorded responses without making new model calls. To reproduce the comparison in Python, extract the archive and run the command below.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

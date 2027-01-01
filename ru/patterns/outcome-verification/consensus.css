@@ -1,0 +1,59 @@
+.wrap { max-width: 62rem; }
+.pair, .strategies { display: grid; gap: .85rem; margin-block: 1.2rem; }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.strategies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel { margin: 0; }
+.slip { background: var(--accent-soft); }
+.slip dl { margin: 0 0 .75rem; }
+.slip dl div, .picker, .outcome {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0 .65rem;
+}
+.slip dl div { padding: .3rem 0; border-bottom: 1px dashed var(--line); }
+.slip dt { flex: 1 1 55%; }
+.slip dd { margin: 0; font-weight: 680; }
+.slip label, .picker { cursor: pointer; }
+.slip label { display: flex; align-items: baseline; gap: .4rem; }
+.slip input { margin-inline: 0; transform: scale(1.2); }
+#votes {
+  margin: 1rem 0 .6rem; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem;
+}
+#votes li {
+  font-size: .86rem; text-align: center; padding: .7rem .1rem;
+  background: var(--paper); border-radius: .4rem; color: var(--muted);
+}
+#votes strong, .qty {
+  display: block; font-size: 2rem; font-variant-numeric: tabular-nums;
+  line-height: 1.25; color: var(--ink);
+}
+#question { margin-top: 1.6rem; }
+.choices button { min-width: 4rem; }
+button[aria-pressed="true"] { outline: 2px solid var(--focus); outline-offset: 3px; }
+#feedback { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+#feedback:focus { outline: none; }
+.strategies article {
+  display: flex; flex-direction: column; padding: 1.1rem;
+  border-top: .25rem solid var(--state);
+}
+[data-status="correct"] { --state: var(--good); }
+[data-status="wrong"] { --state: var(--bad); }
+[data-status="stopped"] { --state: var(--muted); background: var(--warn-soft); }
+.verdict, .qty { color: var(--state); font-weight: 680; }
+.strategies small {
+  margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--line);
+  display: block; color: var(--muted);
+}
+table { margin: 1.5rem 0 .75rem; }
+tr[aria-current] { background: var(--accent-soft); }
+summary { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: .18rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
+footer { margin-top: 1.6rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .94rem; }
+@media (max-width: 46rem) {
+  .pair, .strategies { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .choices { gap: .6rem; }
+}
+@media (max-width: 30rem) {
+  table { font-size: .87rem; }
+  th, td { padding-inline: .2rem; overflow-wrap: anywhere; }
+}

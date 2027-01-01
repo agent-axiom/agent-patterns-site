@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сколько упаковок отправить? · Глава 17</title>
+  <link rel="stylesheet" href="../../assets/stylesheets/sample-experiments.css">
+  <link rel="stylesheet" href="consensus.css">
+  <script type="module" src="consensus.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topnav">
+    <a href="./#consensus">← Глава 17. Проверка результата</a>
+    <a href="experiment.zip">Скачать пример (ZIP)</a>
+  </nav>
+  <header class="lab-header">
+    <h1>Сколько упаковок отправить?</h1>
+    <p>В заказ O3 должны попасть все оставшиеся упаковки. Часть коробов уже отгрузили. Из каждого оставшегося короба нужно взять образец.</p>
+  </header>
+  <noscript>Включите JavaScript или запустите consensus.py из архива.</noscript>
+  <p class="error" id="error" role="alert"></p>
+  <fieldset disabled>
+    <div class="pair">
+      <section class="panel slip">
+        <h2>Накладная O3</h2>
+        <dl>
+          <div><dt>Коробов в начале</dt><dd id="boxes"></dd></div>
+          <div><dt>Коробов отгружено</dt><dd id="shipped"></dd></div>
+          <div><dt>Упаковок в коробе</dt><dd id="per_box"></dd></div>
+          <div><dt>На образцы из каждого оставшегося короба</dt><dd id="samples_per_box"></dd></div>
+        </dl>
+        <label><input id="missing" type="checkbox"> Скрыть число отгруженных коробов</label>
+      </section>
+      <section class="panel">
+        <h2>Ответы модели</h2>
+        <label class="picker">Номера попыток
+          <select id="attempts">
+            <option value="1,2,3">1, 2, 3</option>
+            <option value="1,2,4">1, 2, 4</option>
+            <option value="1,3,4">1, 3, 4</option>
+            <option value="2,3,4">2, 3, 4</option>
+          </select>
+        </label>
+        <ol id="votes"></ol>
+        <p class="muted">Каждое число — количество упаковок, которое модель предложила отправить.</p>
+      </section>
+    </div>
+    <h2 id="question">Что даст пересчёт по накладной?</h2>
+    <div class="choices" role="group" aria-labelledby="question">
+      <button data-choice="22">22</button>
+      <button data-choice="28">28</button>
+      <button data-choice="30">30</button>
+      <button data-choice="stopped">Недостаточно данных</button>
+    </div>
+  </fieldset>
+  <section id="results" hidden>
+    <h2 id="feedback" tabindex="-1"></h2>
+    <p id="proof"></p>
+    <div class="strategies">
+      <article id="retry" class="panel">
+        <h3>Повторная генерация</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Берём второй ответ в тройке вместо первого. Подсказок модели не даём.</p>
+        <small></small>
+      </article>
+      <article id="vote" class="panel">
+        <h3>Голосование</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Берём количество, за которое подано хотя бы два голоса из трёх.</p>
+        <small></small>
+      </article>
+      <article id="recount" class="panel">
+        <h3>Независимый пересчёт</h3>
+        <div class="outcome"><strong class="qty"></strong> <span class="verdict"></span></div>
+        <p>Считаем по накладной, не заглядывая в ответы модели.</p>
+        <small></small>
+      </article>
+    </div>
+    <p class="muted">Число генераций включает первый ответ. Для оценки сравниваем выбранное количество с эталоном. В реестр ничего не записываем.</p>
+    <table>
+      <caption>Все тройки из четырёх попыток</caption>
+      <thead><tr><th scope="col">Попытки</th><th scope="col">Ответы</th><th scope="col">Итог голосования</th></tr></thead>
+      <tbody id="triples"></tbody>
+    </table>
+    <p id="lesson"></p>
+    <details>
+      <summary>Данные текущего опыта (JSON)</summary>
+      <pre id="report"></pre>
+    </details>
+  </section>
+  <footer class="muted">
+    <p>Страница воспроизводит сохранённые ответы без новых вызовов модели. Чтобы повторить опыт на Python, распакуйте архив и выполните команду.</p>
+    <code id="command"></code>
+  </footer>
+</main>
+</body>
+</html>

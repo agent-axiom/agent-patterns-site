@@ -935,6 +935,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#consensus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three answers agree. Should the order ship?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quantity" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1352,6 +1363,17 @@
     <span class="md-ellipsis">
       
         Four attempts per request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consensus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three answers agree. Should the order ship?
       
     </span>
   </a>
@@ -1797,6 +1819,58 @@ date 2027-03-22 → qty 7 → save
 <p>Remove <code>save</code> only from <strong>O1’s second attempt</strong>. Seven packs stay in the draft. Compare the original reply alongside it. O1 now scores <strong>yes, no, yes, yes</strong>.</p>
 <p>That gives <strong>7 of 12</strong>. <strong>Two of three</strong> requests (O1 and O2) pass at least once. Only O2 passes every time. At <code>k = 1</code> the change is invisible. Switch to <code>k = 2</code>. Which column changed despite the same “Done”? <a href="playground.html?case=O1&amp;attempt=2&amp;k=2&amp;control=missed-save">Compare attempts</a></p>
 <p>“At least once” allows several chances. The customer gets one run. Retrying a live order can create a duplicate. See <a href="../checkpoint-resume/">Chapter 15</a> for recovery after a write.</p>
+<h2 id="consensus">Three answers agree. Should the order ship?</h2>
+<p>Go back to O3 <strong>before writing to the register</strong>. The model proposes shipping 22 packs. Two more attempts give the same number. You can ask the model again or read the dispatch note. What quantity would you send to the warehouse?</p>
+<p><a href="consensus.html?attempts=1,2,4">Try attempts 1, 2 and 4</a> · <a href="experiment.zip">Download the example</a> · <a href="consensus.py">Python code</a></p>
+<p>Pick three of the <a href="records.json">four recorded replies</a> in their original order. A retry replaces the first answer with the second, with no feedback. A majority vote takes a quantity that occurs at least twice and stops if all three differ. An independent calculation uses only the <a href="consensus.json">sample dispatch note</a>. We transcribed its fields from the O3 instructions separately from the model replies.</p>
+<p><strong>Before you run the example</strong>, pick attempts 1, 3 and 4. The proposed quantities are 22, 30 and 22. Which number will each method select? What changes if the note omits the number of cartons already shipped?</p>
+<p>Unzip the example and run these commands from its directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,3,4<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4<span class="w"> </span>--lang<span class="w"> </span>en
+python3<span class="w"> </span>consensus.py<span class="w"> </span>--attempts<span class="w"> </span><span class="m">1</span>,2,4<span class="w"> </span>--missing-shipped<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Check your predictions and count the calls</summary>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Attempts 1, 3, 4</th>
+<th style="text-align: right;">Attempts 1, 2, 4</th>
+<th style="text-align: right;">Generations</th>
+<th style="text-align: right;">Dispatch note reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retry</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Majority vote</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Independent calculation</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Counts start at the beginning of each approach. If you already have the first reply, a retry takes one additional generation and a vote takes two. You can calculate the quantity directly without calling a model. The example replays saved responses, makes no live calls and never executes <code>save</code>. It checks the <a href="expected.json">reference quantity</a> only after each method has made its choice.</p>
+<p>Two of the six cartons have already shipped. Each of the four remaining cartons held eight packs. Set one pack aside from each for sampling. That leaves <strong>(6 − 2) × (8 − 1) = 28</strong> packs to ship.</p>
+<p>On the third run, the calculation stops. The missing field tells us how many cartons have already shipped. Without it, we cannot tell how many cartons to sample. An explicit zero would give 42 packs. The other methods still return 22 because they use the same recorded replies.</p>
+</details>
+<p>All four trios gave 22 by majority vote. Attempts 1, 2 and 4 were unanimously wrong. The trios reuse the same replies, so they cannot tell us how often this happens on other orders.</p>
+<p>A retry gives you one more candidate. A vote selects among candidates. None of the O3 replies contains 28. If the required fields are available, calculate the quantity directly. If a field is missing, ask for it. Even a correct draft still needs to match the row the warehouse will use.</p>
 <h2 id="quantity">The row exists. How many packs will the warehouse ship?</h2>
 <p>On the second attempt for O1, support sees “Done” and a new row ID, N1. The customer asked for seven packs. An employee finds <code>qty 7</code> in the command log, along with <code>save</code>. Can they now promise the customer seven packs?</p>
 <p>Change just one field. First, execute the recorded commands as given. Then, in a copy of the register, change the quantity in N1 from seven to six. Keep the reply, commands, draft and reference intact. Assume the warehouse picks the order from the register.</p>
