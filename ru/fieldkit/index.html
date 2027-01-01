@@ -1286,6 +1286,8 @@
 <div class="kit-actions">
 <p><a href="lab.html">Сломай агента</a> <a href="exam.html">Страховой случай</a> <a href="#project">Мой проект</a></p>
 </div>
+<p><strong><a href="fieldkit.zip">Скачать практикум для работы без интернета</a></strong> · Русский и английский языки</p>
+<p>Распакуйте <code>fieldkit.zip</code> целиком и откройте <code>index.html</code> в браузере. Тренажёр, пять дежурств с разборами и экзамен работают без сервера и ключа API. Для запуска примеров и проекта нужен Python 3.12 со стандартной библиотекой. Печатные памятки лежат в папке <code>print</code>.</p>
 <p>В <a href="lab.html">тренажёре</a> найдите самое маленькое изменение условий, при котором появится дубль. В итоговом экзамене проверьте, когда можно сэкономить на втором исполнителе и когда без него дело остановится. Оба опыта работают в браузере без ключа API.</p>
 <ul>
 <li><a href="exam.html">C-17. Общий архив</a>. Сравните один и тот же план при потере квитанции и при отказе до записи.</li>
@@ -1440,7 +1442,7 @@
 <div class="run-modes"><span class="run-mode run-mode-scenario">Сценарий</span></div>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>migration_demo.py<span class="w"> </span>--bundle
 </code></pre></div>
-<p>В T20 сравните поле result.target. Для original в нём tbl_951, для no-table-id — null, для other-source — tbl_742. В последнем случае поправка относится к другому переходу.</p>
+<p>В T20 сравните поле <code>result.target</code>. Для <code>original</code> значение <code>table_id</code> равно <code>tbl_951</code>, для <code>other-source</code> — <code>tbl_742</code>. В случае <code>other-source</code> поправка относится к другому переходу. При <code>no-table-id</code> весь объект <code>target</code> равен <code>null</code>.</p>
 </details>
 <p><strong>В вашем проекте.</strong> Найдите в своей системе отмену. Уберите один реквизит замены и проверьте, какое старое решение снова вступит в силу.</p>
 <h3 id="shift-4">16:05 · Квитанция, которая меняет показания</h3>
