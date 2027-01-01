@@ -1834,7 +1834,12 @@ python3<span class="w"> </span>casebook.py<span class="w"> </span>--folder<span 
 <summary>Compare the two starting times</summary>
 <p><strong>Change only the dispatch time.</strong> Send the request at 12:02 and the reply arrives at 12:03. Three minutes have passed since the task began, but the catalogue took just one. Accept the reply. The faulty timer would reject it. In the first test both clocks started together, so the bug went undetected.</p>
 </details>
-<p>For each new test, name the mistake it would catch. <a href="../delegation/#timers">Chapter 7</a> checks whether there is enough time left to finish the task. One run of the Chapter 7 example covers both dispatch times.</p>
+<p><strong>What if the program restarts the task clock instead?</strong> Send the request at 12:02 again. It takes one minute to prepare the result after the reply arrives. Your first test gets a reply at 12:03 and a finished result at 12:04. For the second test, choose an instant reply or a reply at 12:04. Which one exposes the bug? Write down the event that starts each clock.</p>
+<details>
+<summary>Check when the task finishes</summary>
+<p>The two minutes for the reply start at dispatch. The four minutes for the task start when the task begins. An instant reply gives you a finished result at 12:03. Both programs accept it, just as they did in the first test. Choose the reply at 12:04. The reply is on time, but the task finishes at 12:05. The deadline was 12:04. The faulty program allows until 12:06.</p>
+</details>
+<p>For each new test, name the mistake it would catch. <a href="../delegation/#timers">Chapter 7</a> checks whether there is enough time left to finish the task. Run <code>python3 timers.py --pair --lang en</code> in the Chapter 7 example directory and compare the last two columns.</p>
 <h2 id="baseline-exercise">Exercise. What will your next question test?</h2>
 <p>Another ticket arrives.</p>
 <blockquote>

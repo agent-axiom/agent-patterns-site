@@ -1667,6 +1667,8 @@
 <p>Plan S requests the catalogue clearance after the auditorium check. Plan P starts both checks together. Plan R checks the auditorium and contacts the backup at the same time, skipping the catalogue. Every request sent incurs its fee even if no reply arrives.</p>
 <p>The budget is 4. Pick the cheapest feasible plan. Break ties in the order S, P, R.</p>
 <p><strong>The catalogue takes one minute to reply. Which plans meet both limits? What if the reply takes two minutes?</strong> Before running the example, write down three times for S and P. When does the request go out? When does its timeout expire? When is the permit ready?</p>
+<p><strong>Choose the second test.</strong> In the first test the catalogue always replies in one minute. Add one more possible outcome. In A, the catalogue sometimes replies immediately. In B, it sometimes takes two minutes. Pick one plan before sending the request. It must meet both limits for either delay.</p>
+<p>Which test catches a program that restarts the four-minute task clock at dispatch? For S and P, write down when the permit is ready under each delay. Compare the plan the correct program would choose with the one the faulty program would choose.</p>
 <p><a href="experiment.zip">Download the example</a> · <a href="timers.py">Scheduling code</a></p>
 <p><span class="run-mode run-mode-scenario">Scenario</span> The program models a schedule without network calls. All timestamps are minutes since 12:00. “Timeout at” is the last instant at which the program accepts the reply.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timers.py<span class="w"> </span>--lang<span class="w"> </span>en
@@ -1705,6 +1707,16 @@ python3<span class="w"> </span>timers.py<span class="w"> </span>--lang<span clas
 <p><strong>Two minutes.</strong> In S the catalogue replies exactly at 12:04, but the permit is only ready at 12:05. Only P qualifies. Move the task deadline to 12:05 by adding <code>--deadline 5</code> to the second command. S qualifies again.</p>
 </details>
 <p>Start the catalogue timer for both plans at 12:00 and the program wrongly rejects S in the first run. Give the task another four minutes at dispatch and it wrongly admits S in the second. Check the reply time, the issue time and the choice of plan separately. Run <code>python3 test_timers.py</code> from the example directory to check both boundaries.</p>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <strong>Check your choice of test.</strong> The program lists issue times in the same order as the reply delays. All timestamps are minutes since 12:00. “From start” shows the correct choice. The last column deliberately restarts the task clock at dispatch.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>timers.py<span class="w"> </span>--pair<span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
+<details>
+<summary>Which second test exposes the bug?</summary>
+<p><strong>A. The bug stays hidden.</strong> With a one-minute reply or an instant reply, S issues the permit at 12:04 or 12:03 respectively. P issues it at 12:03 either way. Both programs choose S.</p>
+<p><strong>B. The bug changes the plan.</strong> With a one-minute or two-minute reply, S issues the permit at 12:04 or 12:05. The possibility of finishing a minute late rules out S before the task starts. P finishes at 12:03 either way. The faulty program moves the deadline for S from 12:04 to 12:06 and picks S. The bug has no effect on P because dispatch coincides with the start of the task.</p>
+<p>Run <code>python3 timers.py --pair --deadline 5 --lang en</code>. The cinema now genuinely allows until 12:05. Both programs choose S. Compare the issue times. They stayed the same. Only the acceptance rule changed.</p>
+<p>To locate the first difference, run <code>python3 timers.py --pair --json</code>. In case <code>B</code>, compare the second row for S under <code>fixed</code> and <code>restarted</code> at <code>schedules.S[1]</code>. Both rows have <code>arrived</code> and <code>expires</code> equal to 4 and <code>finish</code> equal to 5. Only <code>eligible</code> changes. Checking just the reply time would miss the bug.</p>
+</details>
 <h2 id="_4">Run from the archive and replay one model run</h2>
 <p>Extract the <a href="experiment.zip">Python example</a> and run the commands in that directory. You'll need Python 3.12. These commands require no network access or API keys.</p>
 <div class="run-modes"><span class="run-mode run-mode-scenario">Scenario</span></div>
