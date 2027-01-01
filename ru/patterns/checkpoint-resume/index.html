@@ -1784,6 +1784,8 @@
 </tr>
 </tbody>
 </table>
+<p>В <a href="playground.html?case=R3&amp;step=4">R3</a> журнал подтвердил окончательный отказ по A1 до записи. Попытка A2 создаст первую строку K1. В <a href="playground.html?case=R4&amp;step=3">R4</a> строка K1 уже есть, но квитанция ещё не видна. Если отправить A2, появится дубль K2.</p>
+<p>Даже если при последней сверке журнал пуст, оставьте A1 открытой. В <a href="#journal-deadline">задании о запоздавшей квитанции</a> сравните задержки в пять и шесть секунд. Что узнает исполнитель в каждом случае?</p>
 <p id="run-resume">Посмотрим, что происходит при первом возобновлении в R2. Метод <code>Run.resume</code> берёт из контрольной точки поручение (<code>intent</code>) и номер последней попытки (<code>attempt</code>). Какая ветка запишет ещё одну строку в каталог? <a href="experiment.py">Исходный код примера</a></p>
 <div class="highlight"><pre><span></span><code><span class="n">status</span><span class="p">,</span> <span class="n">receipt</span> <span class="o">=</span> <span class="s2">"unknown"</span><span class="p">,</span> <span class="kc">None</span>
 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"reconcile"</span><span class="p">:</span>

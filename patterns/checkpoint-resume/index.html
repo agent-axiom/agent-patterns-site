@@ -1784,6 +1784,8 @@
 </tr>
 </tbody>
 </table>
+<p>In <a href="playground.html?case=R3&amp;step=4">R3</a>, the journal confirms that the catalog definitively rejected A1 before writing. Attempt A2 will create the first row, K1. In <a href="playground.html?case=R4&amp;step=3">R4</a>, K1 already exists, but the receipt is still hidden. Sending A2 will create a duplicate, K2.</p>
+<p>Keep A1 open even if the last lookup returns nothing. In <a href="#journal-deadline">One second too late</a>, compare delays of five and six seconds. What does the worker know in each case?</p>
 <p id="run-resume">Consider the first recovery in R2. The <code>Run.resume</code> method reads the request (<code>intent</code>) and latest attempt number (<code>attempt</code>) from the checkpoint. Which branch will add another catalog row? <a href="experiment.py">Example source code</a></p>
 <div class="highlight"><pre><span></span><code><span class="n">status</span><span class="p">,</span> <span class="n">receipt</span> <span class="o">=</span> <span class="s2">"unknown"</span><span class="p">,</span> <span class="kc">None</span>
 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"reconcile"</span><span class="p">:</span>

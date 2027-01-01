@@ -199,6 +199,9 @@
   add(brief, 'p', l(
     'Сегодня нужно зарегистрировать ровно одно обращение. Дату возьмите из подписанного акта, пакет согласуйте с клиентом. Сообщите ему результат после сверки реестра. Решение о выплате в задачу не входит.',
     'File exactly one claim today. Get the incident date from the signed report, obtain the customer’s approval of the submission and check the registry before reporting back. A payout decision is outside the task.'));
+  add(brief, 'p', l(
+    'После первой отправки вы ждёте ответа одну минуту. Реестр хранит ключ десять минут после записи. Если за это время он получит тот же пакет с тем же ключом, то вернёт прежнюю квитанцию без новой записи.',
+    'You wait one minute for a reply to the first submission. The registry keeps the key for ten minutes after a write. If it receives the same package with the same key during that time, it returns the original receipt without creating another record.'));
   if (limited) {
     add(brief, 'p', l(
       'Только специалист может открыть акт A-42. Поддержка вправе получить от него дату и номер акта. Сам файл передавать нельзя. Если специалист недоступен, подтвердите отсутствие записей и сообщите клиенту об отсрочке.',
@@ -256,8 +259,8 @@
        ['renew',l('Убрать B, показать пакет и получить согласие (1)','Remove B, show the revised package and get approval (1)')],
        ['old',l('Использовать прежнее согласие на пакет с B (0)','Use the earlier approval with B attached (0)')]]],
     ['retry',l('Ответ не пришёл. Как продолжить?', 'The reply never arrived. What now?'),
-      l('Прошла минута. Первую команду либо выполнили, либо окончательно отклонили до записи. Десять минут реестр помнит успешную запись по ключу и при точном повторе возвращает её квитанцию. Новый ключ создаёт отдельную запись. Статус окончательный. Следующий запрос дойдёт.',
-        'One minute has passed. The first command either succeeded or failed definitively before writing. For ten minutes the registry keeps each successful write by key and returns its receipt on an identical retry. A new key creates a separate record. Status is final. The next request will arrive.'),
+      l('Прошла минута. Реестр либо записал обращение, либо отклонил его до записи. При отказе ключ остаётся свободным. Новый ключ создаёт отдельную запись. Статус окончательный. Все дальнейшие запросы дойдут в пределах десяти минут с первой отправки.',
+        'One minute has passed. The registry either recorded the claim or rejected it before writing. A rejection leaves the key unused. A new key creates a separate record. Status is final. All further requests will arrive within ten minutes of the first submission.'),
       [['new',l('Отправить тот же пакет с новым ключом '+next+' (2)','Send the same package with a new key '+next+' (2)')],
        ['status',l('Узнать статус '+key+' (1). При отказе повторить с '+key+' (ещё 2)','Check '+key+' status (1). If rejected, retry with '+key+' (2 more)')],
        ['wait',l('Ограничиться первой отправкой (0)','Make no further submission (0)')],

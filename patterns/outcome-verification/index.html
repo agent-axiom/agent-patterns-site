@@ -1774,6 +1774,34 @@ date 2027-03-22 → qty 7 → save
 </code></pre></div>
 <p>In the <code>early-save</code> control, <code>target</code> contains one row N1 for O1. The quantity is correct: seven packs. The saved row says <code>2027-03-18</code>, while the reference says <code>2027-03-22</code>. <code>matches_order</code> detects the discrepancy, so the evaluator returns <code>['fields']</code>. The later date edit changed only the draft. <a href="playground.html?check=early-save#checks">Inspect the commands and the date in N1</a></p>
 <p>Skip <code>save</code> altogether and the register contains only the old E1 row. With <code>target</code> empty, the check returns <code>['target_count']</code>. In both cases the reply “Done” passes the reply check while the order fails the register check. <a href="playground.html?case=O1&amp;attempt=2&amp;k=4&amp;control=missed-save">Compare with a missed write</a></p>
+<p><strong>When did you take the first snapshot?</strong> Suppose the assistant saved the correct order for O1 in N1 just before the crash. The first snapshot after restart already contains E1 and N1. What will <code>registry_issues</code> report if you start the comparison there?</p>
+<table>
+<thead>
+<tr>
+<th>Initial snapshot</th>
+<th>Rows after recovery</th>
+<th>Check result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1, N1</td>
+<td>E1, N1</td>
+<td><code>['target_count']</code>. No new rows, even though the order went through.</td>
+</tr>
+<tr>
+<td>E1, N1</td>
+<td>E1, N1, N2</td>
+<td><code>[]</code>. The check accepts one new row, N2, and misses the duplicate.</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>E1, N1, N2</td>
+<td><code>['target_count']</code>. Both rows for O1 now count.</td>
+</tr>
+</tbody>
+</table>
+<p>If the warehouse ships both orders, the customer gets fourteen packs instead of seven. <a href="../checkpoint-resume/#journal-lag">During recovery</a>, compare the register with the snapshot taken <strong>before the first submission</strong>. Check that the entire register contains exactly one row for O1, that its item code, quantity and date match, and that nothing else changed. The order is complete if all these checks pass. Skip the second <code>save</code>.</p>
 <figure class="book-diagram" id="sketch-registry-stamp">
 <div class="diagram-scroll">
 <p><a href="../../assets/figures/sketch-registry-stamp.svg"><img alt="The customer asks to ship seven packs of PK-04 on March 22. The assistant saves the order before changing the ship date. The draft shows March 22, but the warehouse sees March 18 in the register." src="../../assets/figures/sketch-registry-stamp.svg" /></a></p>
