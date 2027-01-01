@@ -2569,16 +2569,106 @@ python3<span class="w"> </span>exercise.py<span class="w"> </span>--picks<span c
 <p>A correct frame incurs no penalty. A deferral costs 2 points and a wrong frame costs 6. Track penalty points separately from call costs. Which rules meet the cap <strong>on every episode</strong>?</p>
 <p>First minimize the weighted total penalty. Then divide each film’s weighted penalty by the sum of its episode weights. Which rule minimizes the larger of the two means? Break ties by lower weighted spend, then by the order A, V, J, K.</p>
 <p><strong>D3.</strong> Change only the second answer for S to 3. Recheck J’s eligibility and both winners.</p>
+<p><strong>Check only the winners first.</strong> For D1 and D3, write down two letters each. The first is the winner on total penalty, the second on the worst mean. A colleague suggests excluding J whenever the cap is below four units per episode. Would the two letters reveal the change?</p>
+<p><strong>Before running the example, answer three more questions.</strong> Which rules stayed within the cap on every episode? What were the total penalty and worst mean for each eligible rule? When penalties tie, which rule wins on spend?</p>
 <p><a href="../../fieldkit/penalties.html">Open the lab</a> · <a href="../outcome-verification/experiment.zip">Download the Chapter 17 example</a></p>
 <p><span class="run-mode run-mode-scenario">Scenario</span> Run both commands in the Chapter 17 example directory.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>penalties.py<span class="w"> </span>--lang<span class="w"> </span>en
 python3<span class="w"> </span>penalties.py<span class="w"> </span>--lang<span class="w"> </span>en<span class="w"> </span>--case<span class="w"> </span>D3
 </code></pre></div>
+<p><span class="run-mode run-mode-scenario">Scenario</span> <strong>What does a tie cost?</strong> In the lab, switch back to D1 and raise the cap to 4. First pick the earliest rule in A, V, J, K order among those with the lowest total penalty. Then take spend into account. How much does the studio’s bill change across all ten episodes?</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>penalties.py<span class="w"> </span>--case<span class="w"> </span>D1<span class="w"> </span>--budget<span class="w"> </span><span class="m">4</span><span class="w"> </span>--lang<span class="w"> </span>en
+</code></pre></div>
 <details>
 <summary>Check the costs and the studio’s choice</summary>
 <p>In D1, A and K qualify. V spends 3 on each episode. J spends 2 on L because the answers agree. On S it also needs the counter, bringing the cost to 4. A single overrun disqualifies J.</p>
 <p>A wins on total penalty. Its mistake on S costs 1 × 6 = 6 points. K’s deferral on L costs 9 × 2 = 18. K wins on the worst film mean. Its means are 18 / 9 = 2 and 0, compared with 0 and 6 for A. Weighted spend is 10 for A and 20 for K. Compare each episode’s own cost with the cap of 2.</p>
-<p>In D3 both reviewers pick the wrong frame, 3. J now qualifies. It incurs the same penalty as A at twice the cost. Neither winner changes. A test that checks only the winner would miss an eligibility bug.</p>
+<p>In D3 both reviewers pick the wrong frame, 3. Two answers suffice on S. J stays within the cap because it never calls the counter.</p>
+<p><strong>What do the two letters miss?</strong> You wrote A and K both times. Yet only A and K qualify in D1, while A, J and K qualify in D3. Requiring four units up front would exclude J in D3. Count only the calls made on the recorded path.</p>
+<p><strong>Check how much was lost.</strong> Suppose you miss one of the nine deferrals on L when adding up K’s penalties in D1. Keep all nine episodes in the denominator. K now scores 16 points instead of 18, and its worst mean falls from 2 to 16 / 9. Both winners stay the same. Check the inputs to catch the error. Nine deferrals at two points each give 18.</p>
+</details>
+<details>
+<summary>Which rules qualify, and what does the tie cost?</summary>
+<p>The table lists only eligible rules.</p>
+<table>
+<thead>
+<tr>
+<th>Case · cap</th>
+<th>Rule</th>
+<th style="text-align: right;">Total penalty</th>
+<th style="text-align: right;">Worst mean</th>
+<th style="text-align: right;">Weighted spend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 · 2</td>
+<td>A</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>D1 · 2</td>
+<td>K</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>D3 · 2</td>
+<td>A</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>D3 · 2</td>
+<td>J</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>D3 · 2</td>
+<td>K</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>D1 · 4</td>
+<td>A</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>D1 · 4</td>
+<td>V</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>D1 · 4</td>
+<td>J</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>D1 · 4</td>
+<td>K</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When does spend matter?</strong> In D3, A and J each incur 6 penalty points. A spends 10 units and J spends 20. Picking the first rule in the list would still give A the win on total penalty. To test whether the program actually compares spend, make the cheaper rule come second.</p>
+<p><strong>D1 with a cap of 4.</strong> All four rules qualify. V and J both score zero penalty points. V comes first in the list and costs 10 × 3 = 30 units. Under J, nine pairs agree and only S needs the counter. J spends 9 × 2 + 4 = 22 and wins on both measures. Picking V would cost the studio 8 extra units.</p>
+<p>Lower the cap to 3. J still costs less overall, but S alone needs 4 units. V wins on both measures. Check eligibility first, then use weighted spend to break ties. Run <code>python3 penalties.py --case D1 --budget 3 --lang en</code> to verify.</p>
 </details>
 <p>This exercise replays recorded answers. In a live system check the remaining budget <strong>before</strong> making a paid call. Deferring when you cannot afford the counter defines a different rule. Evaluate it separately.</p>
 <p><a href="../outcome-verification/#film-penalties">In Chapter 17</a>, check the calculation when a film spans multiple rows.</p>
