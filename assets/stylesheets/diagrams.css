@@ -80,8 +80,9 @@
   }
 }
 
-/* Exercise 17.6. Keep the fourth event in view alongside the gap and the revocation. */
+/* Keep the conditions side by side in the short comparisons in chapters 15 and 17. */
 @media screen and (max-width: 580px) {
+  .md-typeset .kiln-cases table:not([class]) :is(th, td),
   #revocation + p + :is(table, .md-typeset__scrollwrap) :is(th, td) {
     min-width: 0;
     padding-inline: clamp(.2em, 8vw - 23px, 1em);
